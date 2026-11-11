@@ -182,8 +182,8 @@ pub(crate) fn successful(receipt: &CommandReceipt) -> bool {
 /// commands. Default invocation never starts tests, images or benchmarks.
 ///
 /// The old CPU/lyon image and benchmark producers were removed on 2026-11-11.
-/// GPU line images and paired benchmarks use the gpu-line-v1 fixed producers.
-/// Other profiles cannot execute image or benchmark commands.
+/// GPU line images and paired benchmarks use the gpu-line-v1/v2 fixed
+/// producers. Other profiles cannot execute image or benchmark commands.
 pub fn run(
     root: &Path,
     standard_path: &Path,
@@ -192,10 +192,10 @@ pub fn run(
     flags: ExecutionFlags,
 ) -> Result<AcceptanceReport> {
     standard.validate()?;
-    if flags.images && standard.id != "gpu-line-v1" {
+    if flags.images && !crate::is_gpu_line_profile(&standard.id) {
         return Err("GPU line image execution is not wired into the fixed runner: the retired CPU mesh image targets were removed and the new GPU line experiment requires a new profile/runner. No PASS is produced.".into());
     }
-    if flags.benchmarks && standard.id != "gpu-line-v1" {
+    if flags.benchmarks && !crate::is_gpu_line_profile(&standard.id) {
         return Err("GPU line benchmark execution is not wired into the fixed runner: the retired stroke benchmark target was removed and no GPU line benchmark profile exists. No PASS is produced.".into());
     }
     fs::create_dir(output.join("logs"))?;

@@ -1,4 +1,8 @@
-"""Official Agg side of the frozen, shared-input CPU-readable-output benchmark."""
+"""Official Agg side of the frozen, shared-input paired benchmark.
+
+The readback endpoint includes `buffer_rgba()` and a CPU bytes copy. The
+render-target completion endpoint stops when `canvas.draw()` returns.
+"""
 import hashlib
 import json
 import sys
@@ -14,8 +18,17 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 
+READBACK_ENDPOINT = "update_and_draw_to_completion"
+RENDER_COMPLETION_ENDPOINT = "update_and_draw_to_render_target_completion"
+
+
 def main():
-    input_path, output_path = map(Path, sys.argv[1:])
+    if len(sys.argv) not in {3, 4}:
+        raise ValueError("usage: paired_agg.py <input.json> <output.json> [endpoint]")
+    input_path, output_path = map(Path, sys.argv[1:3])
+    endpoint = sys.argv[3] if len(sys.argv) == 4 else READBACK_ENDPOINT
+    if endpoint not in {READBACK_ENDPOINT, RENDER_COMPLETION_ENDPOINT}:
+        raise ValueError("unsupported paired endpoint")
     raw = input_path.read_bytes()
     workload = json.loads(raw)
     if matplotlib.__version__ != "3.11.2" or workload["schema_version"] != 1:
@@ -46,19 +59,28 @@ def main():
                 axes.set_xlim(view[:2])
                 axes.set_ylim(view[2:])
             canvas.draw()
-            rgba = bytes(canvas.buffer_rgba())
+            if endpoint == READBACK_ENDPOINT:
+                rgba = bytes(canvas.buffer_rgba())
+                if len(rgba) != 640 * 480 * 4:
+                    raise ValueError("unexpected RGBA size")
+                pixel_readback_bytes = len(rgba)
+                readback_calls = 1
+            else:
+                pixel_readback_bytes = 0
+                readback_calls = 0
             elapsed = perf_counter_ns() - started
-            if len(rgba) != 640 * 480 * 4:
-                raise ValueError("unexpected RGBA size")
             if index >= warmup:
                 samples.append(elapsed)
     identity = {"matplotlib": matplotlib.__version__, "backend": matplotlib.get_backend(),
                 "python": sys.version, "executable": sys.executable, "numpy": np.__version__,
                 "agg_sha256": hashlib.sha256(Path(_backend_agg.__file__).read_bytes()).hexdigest()}
     with output_path.open("x", encoding="utf-8") as stream:
-        json.dump({"schema_version": 1, "endpoint": "update_and_draw_to_completion",
+        json.dump({"schema_version": 1, "endpoint": endpoint,
                    "input_sha256": hashlib.sha256(raw).hexdigest(),
-                   "samples_ns": samples, "identity": identity}, stream, indent=2)
+                   "samples_ns": samples,
+                   "pixel_readback_bytes": pixel_readback_bytes,
+                   "readback_calls": readback_calls,
+                   "identity": identity}, stream, indent=2)
 
 
 if __name__ == "__main__":

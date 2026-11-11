@@ -2,7 +2,7 @@
 
 从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API 与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
 
-**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。首版支持 opaque、Butt cap、Miter/Bevel join、MSAA 4x。2026-11-11 C03 基础版收尾复验：核心测试 45/45、验收工具 17/17、workspace 全 feature 62/62；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED；统一五闸门最终运行 `152403` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED；窗口动画/resize/最小化恢复观察成功；六组五轮配对测速已执行。矩形裁剪归 C04，Round 本轮不实现。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
+**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。首版支持 opaque、Butt cap、Miter/Bevel join、MSAA 4x。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04，Round 本轮不实现。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
 
 ## 开发前必读
 
@@ -53,7 +53,7 @@ Rust 实验调用模块 ←────── 提取清晰的模块接口
 
 本轮由助手 AI 承担主要代码实现与已授权对照实验，主代理负责接口拆分、时间盒、代码/证据审核和集成。每位助手独占指定文件，任务写明绝对截止时间，到期交接实际产物和未完成项。单机性能计时串行；不以多个助手同时跑基准代替有效测量。完整安排见一个月实施计划。
 
-统一入口提供 `cargo accept plan/run/evaluate`。[gpu-line-v1 标准](acceptance/standards/gpu-line-v1.json) 固定 23 帧图像及六组 Agg/GX 配对工作量，接入 `--execute-images` / `--execute-benchmarks`；默认仍只做工程检查。2026-11-11 C03 基础版收尾的最终完整运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 已跑通：engineering/semantics PASS，image/performance REVIEW_REQUIRED，resources NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。Baseline、图像/性能阈值、SSIM、资源生命周期仍待完成，不能宣称统一 PASS。 [执行协议](docx/10-unified-acceptance.md) / [C03 收尾交接](reports/2026-11-11-gpu-line-c03-closure.md)
+统一入口提供 `cargo accept plan/run/evaluate`。[gpu-line-v2 标准](acceptance/standards/gpu-line-v2.json) 是当前主性能 profile：端点 `update_and_draw_to_render_target_completion`，官方 Agg 停于 `canvas.draw()` 返回，GX 等待本次绘制 submission 完成，双方均无 CPU 像素读回，也不含窗口 present/vsync。`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。2026-11-11 干净完整运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为 engineering/semantics PASS、image/performance REVIEW_REQUIRED、resources NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。Baseline、图像/性能阈值、SSIM、资源生命周期仍待完成，不能宣称统一 PASS。 [执行协议](docx/10-unified-acceptance.md) / [主端点交接](reports/2026-11-11-gpu-line-render-completion-baseline.md)
 
 ## 目录：开发只进 GX 项目
 
@@ -135,9 +135,9 @@ Chart IR / FrameProgram 是架构候选。先允许直接 Rust 批量执行，�
 
 ## 当前状态与第一步
 
-已有：开发手册、架构研究、Cargo workspace、experimental Line2D 状态与原子更新、LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线、Rust 模块调用程序、DX12 硬件队列探针、独立官方 Python 环境。新增 `tests/unit/gpu_line.rs` 边界回归源码（prepare 失效/重复点/精度/join 参考数学）与 `gx-gpu-line` 离屏验证/拒绝/性能入口。C03 基础版收尾实际执行：核心 45/45、验收工具 17/17、workspace 全 feature 测试 62/62、20 cases/23 帧 GPU/Agg 图像对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、9 项 typed rejection、统一五闸门最终运行 `152403` 与六组五轮配对测速。历史 stroke 专用用例随旧实现删除，不能用历史 43/43 证明当前树。尚无冻结图像阈值或已确认的性能收益。
+已有：开发手册、架构研究、Cargo workspace、experimental Line2D 状态与原子更新、LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线、Rust 模块调用程序、DX12 硬件队列探针、独立官方 Python 环境。新增 `tests/unit/gpu_line.rs` 边界回归源码（prepare 失效/重复点/精度/join 参考数学）与 `gx-gpu-line` 离屏验证/拒绝/性能入口。主性能端点复验实际执行：核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66、20 cases/23 帧 GPU/Agg 图像对照（0 硬失败，REVIEW_REQUIRED）、六组五轮配对测速（新端点无像素读回）。C03 的窗口捕获、typed rejection 与历史回执保留。历史 stroke 专用用例随旧实现删除，不能用历史 43/43 证明当前树。尚无冻结图像阈值或已确认的性能收益。
 
-本次已执行构建、严格 Clippy、Naga WGSL 验证、核心/验收测试、真实 GPU 离屏与窗口实验、官方 Agg 图像对照和性能测量。统一验收主性能端点为 **REVIEW_REQUIRED**（exit 2）：工程/语义 PASS，图像/性能待审，资源 NOT_RUN；图像阈值与性能预算未冻结，不能写成通过。 [主端点交接](reports/2026-11-11-gpu-line-render-completion-baseline.md)；[C03 收尾](reports/2026-11-11-gpu-line-c03-closure.md)；[首轮统一验收历史](reports/2026-11-11-gpu-line-unified-acceptance-run.md)。旧 `gx-stroke-comparison` 的 CPU 网格诊断与 `gx-gpu-offscreen` 的真实 GPU 候选均为历史结果，全部 REVIEW_REQUIRED，且对应实现已删除；CPU/GPU 历史图片都不能证明新管线正确或更快。需要 Python API 时才增加 gx-python/maturin。第一个完整验收切片包含线、轴、刻度文字、范围/数据更新和 Resize；设备探针、CPU 网格和旧 GPU 候选均不能代替新 GPU line 的完整图表结果。
+本轮主端点修改已执行构建、严格 Clippy、核心/验收测试、真实 GPU 离屏图像对照与无读回配对测速；C03 的窗口实验保留为历史证据。统一验收主性能端点为 **REVIEW_REQUIRED**（exit 2）：工程/语义 PASS，图像/性能待审，资源 NOT_RUN；图像阈值与性能预算未冻结，不能写成通过。 [主端点交接](reports/2026-11-11-gpu-line-render-completion-baseline.md)；[C03 收尾](reports/2026-11-11-gpu-line-c03-closure.md)；[首轮统一验收历史](reports/2026-11-11-gpu-line-unified-acceptance-run.md)。旧 `gx-stroke-comparison` 的 CPU 网格诊断与 `gx-gpu-offscreen` 的真实 GPU 候选均为历史结果，全部 REVIEW_REQUIRED，且对应实现已删除；CPU/GPU 历史图片都不能证明新管线正确或更快。需要 Python API 时才增加 gx-python/maturin。第一个完整验收切片包含线、轴、刻度文字、范围/数据更新和 Resize；设备探针、CPU 网格和旧 GPU 候选均不能代替新 GPU line 的完整图表结果。
 
 一个月目标按 [本月功能清单提议版](docx/08-one-month-delivery-plan.md) 排期：核心切片合计 70 权重，扩展项合计 30。该分母仍待用户确认；当前既不声明整个 Matplotlib 的覆盖率，也不预记 accepted 得分。
 

@@ -1,5 +1,6 @@
 use super::{EXPERIMENT, binary, checked_command, execute, python, read, write};
 use crate::evidence::Receipt;
+use crate::standard::ENDPOINT_RENDER_COMPLETION;
 use crate::{Result, Standard, sha256, workspace_path};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -98,6 +99,7 @@ fn command(
     id: &str,
     round: usize,
     side: &str,
+    endpoint: &str,
 ) -> (String, std::path::PathBuf, Vec<String>) {
     let input = output.join("benchmark-inputs").join(format!("{id}.json"));
     let result = output
@@ -117,6 +119,9 @@ fn command(
     };
     args.push(input.display().to_string());
     args.push(result.display().to_string());
+    if endpoint == ENDPOINT_RENDER_COMPLETION {
+        args.push(endpoint.to_string());
+    }
     (format!("benchmark-{id}-{round}-{side}"), program, args)
 }
 
@@ -149,6 +154,7 @@ pub(super) fn collect(
     }
     fs::create_dir(output.join("benchmark-inputs"))?;
     fs::create_dir(output.join("paired"))?;
+    let endpoint = standard.performance.endpoint.as_str();
     let mut workloads = Vec::new();
     let mut baseline_identity = None;
     let mut environment = None;
@@ -172,7 +178,7 @@ pub(super) fn collect(
                 ["candidate", "baseline"]
             };
             for side in sides {
-                let (id, program, args) = command(root, output, &spec.id, round, side);
+                let (id, program, args) = command(root, output, &spec.id, round, side, endpoint);
                 if !execute(root, output, receipt, &id, &program, args)? {
                     return Ok(());
                 }
@@ -187,6 +193,7 @@ pub(super) fn collect(
                 &input_value,
                 &input_hash,
                 spec.frames_per_round,
+                endpoint,
             )?;
             for (previous, current) in [
                 (&mut baseline_identity, &baseline["identity"]),
@@ -225,7 +232,11 @@ pub(super) fn collect(
         &json!({
             "gpu":environment.ok_or("no paired candidate")?, "os":std::env::consts::OS,
             "arch":std::env::consts::ARCH, "cpu":std::env::var("PROCESSOR_IDENTIFIER").ok(),
-            "endpoint":"CPU-readable RGBA; GX normal draw + readback; Agg draw + RGBA copy; no timestamps or display",
+            "endpoint": if endpoint == ENDPOINT_RENDER_COMPLETION {
+                "render-target completion; GX draw + Queue::submit + Device::poll Wait on that submission; Agg draw return; no pixel readback; no window present/vsync"
+            } else {
+                "CPU-readable RGBA; GX normal draw + readback; Agg draw + RGBA copy; no timestamps or display"
+            },
             "dimensions":[640,480],"dpi":100,"width_points":2,"msaa":4,
         "cap":"butt","join":"bevel",
         }),
@@ -240,7 +251,7 @@ pub(super) fn collect(
             "schema_version":1,"standard_sha256":receipt.standard_sha256,"source_sha256":receipt.source_sha256,
             "baseline_sha256":sha256(&output.join("performance-baseline.json"))?,
             "environment_sha256":sha256(&output.join("performance-environment.json"))?,
-            "endpoint":"update_and_draw_to_completion","workloads":workloads
+            "endpoint":endpoint,"workloads":workloads
         }),
     )?;
     Ok(())
@@ -252,6 +263,7 @@ fn validate_raw(
     input: &Value,
     hash: &str,
     frames: usize,
+    endpoint: &str,
 ) -> Result<()> {
     for raw in [baseline, candidate] {
         let samples = raw["samples_ns"]
@@ -259,13 +271,20 @@ fn validate_raw(
             .ok_or("missing paired samples")?;
         if raw["schema_version"] != 1
             || raw["input_sha256"] != hash
-            || raw["endpoint"] != "update_and_draw_to_completion"
+            || raw["endpoint"] != endpoint
             || samples.len() != frames
             || samples
                 .iter()
                 .any(|sample| sample.as_u64().is_none_or(|n| n == 0))
         {
             return Err("invalid paired input identity, endpoint or samples".into());
+        }
+    }
+    if endpoint == ENDPOINT_RENDER_COMPLETION {
+        for raw in [baseline, candidate] {
+            if raw["pixel_readback_bytes"] != 0 || raw["readback_calls"] != 0 {
+                return Err("render-completion endpoint performed pixel readback".into());
+            }
         }
     }
     if baseline["identity"]["matplotlib"] != "3.11.2"
@@ -299,6 +318,11 @@ fn validate_raw(
             || frame["draw_calls"] != 2
         {
             return Err("resident resource/draw count invariant violated".into());
+        }
+        if endpoint == ENDPOINT_RENDER_COMPLETION
+            && (frame["pixel_readback_bytes"] != 0 || frame["readback_calls"] != 0)
+        {
+            return Err("render-completion frame performed pixel readback".into());
         }
         if input["mode"] != "update" {
             if frame["point_upload_bytes"] != 0
@@ -391,7 +415,11 @@ pub(crate) fn verify(root: &Path, output: &Path, standard: &Standard) -> Result<
             return Err("paired raw/input hash mismatch".into());
         }
     }
+    let endpoint = standard.performance.endpoint.as_str();
     let performance = read(&output.join("performance.json"))?;
+    if performance["endpoint"] != endpoint {
+        return Err("performance endpoint differs from profile".into());
+    }
     let baseline_identity = read(&output.join("performance-baseline.json"))?;
     let environment = read(&output.join("performance-environment.json"))?;
     for spec in &standard.performance.workloads {
@@ -417,7 +445,7 @@ pub(crate) fn verify(root: &Path, output: &Path, standard: &Standard) -> Result<
         }
         for (round, item) in rounds.iter().enumerate() {
             for side in ["baseline", "candidate"] {
-                let (id, program, args) = command(root, output, &spec.id, round, side);
+                let (id, program, args) = command(root, output, &spec.id, round, side, endpoint);
                 let matches: Vec<_> = receipt.commands.iter().filter(|c| c.id == id).collect();
                 if matches.len() != 1 {
                     return Err("missing/duplicate paired command".into());
@@ -433,6 +461,7 @@ pub(crate) fn verify(root: &Path, output: &Path, standard: &Standard) -> Result<
                 &generated,
                 &sha256(&input_path)?,
                 spec.frames_per_round,
+                endpoint,
             )?;
             if baseline["identity"] != baseline_identity
                 || candidate["identity"] != environment["gpu"]
@@ -460,14 +489,17 @@ pub(crate) fn verify(root: &Path, output: &Path, standard: &Standard) -> Result<
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::standard::ENDPOINT_READBACK;
 
     fn records() -> (Value, Value, Value) {
         let input = json!({"mode":"static","data":[[[0.0,0.0],[1.0,1.0]]]});
         let baseline = json!({"schema_version":1,"input_sha256":"input",
-            "endpoint":"update_and_draw_to_completion","samples_ns":vec![100_u64;20],
+            "endpoint":ENDPOINT_READBACK,"samples_ns":vec![100_u64;20],
+            "pixel_readback_bytes":640*480*4,"readback_calls":1,
             "identity":{"matplotlib":"3.11.2","backend":"Agg","agg_sha256":"a".repeat(64)}});
         let candidate = json!({"schema_version":1,"input_sha256":"input",
-            "endpoint":"update_and_draw_to_completion","samples_ns":vec![80_u64;20],
+            "endpoint":ENDPOINT_READBACK,"samples_ns":vec![80_u64;20],
+            "pixel_readback_bytes":640*480*4,"readback_calls":1,
             "identity":{"release":true,"sample_count":4,"format":"Rgba8UnormSrgb","device_type":"IntegratedGpu"},
             "peak_rss_bytes":1000,"work":vec![json!({"buffer_creations":0,"vertices":24,"draw_calls":2,
                 "point_upload_bytes":0,"run_id_upload_bytes":0,"data_point_scans":0});20]});
@@ -477,20 +509,131 @@ mod tests {
     #[test]
     fn rejects_hidden_point_upload_and_mismatched_shared_input() {
         let (baseline, mut candidate, input) = records();
-        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_ok());
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_READBACK
+            )
+            .is_ok()
+        );
         candidate["work"][3]["point_upload_bytes"] = json!(8);
-        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_READBACK
+            )
+            .is_err()
+        );
         let (_, candidate, _) = records();
-        assert!(validate_raw(&baseline, &candidate, &input, "different-input", 20).is_err());
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "different-input",
+                20,
+                ENDPOINT_READBACK
+            )
+            .is_err()
+        );
+    }
+
+    fn render_completion_records() -> (Value, Value, Value) {
+        let (mut baseline, mut candidate, input) = records();
+        baseline["endpoint"] = json!(ENDPOINT_RENDER_COMPLETION);
+        baseline["pixel_readback_bytes"] = json!(0);
+        baseline["readback_calls"] = json!(0);
+        candidate["endpoint"] = json!(ENDPOINT_RENDER_COMPLETION);
+        candidate["pixel_readback_bytes"] = json!(0);
+        candidate["readback_calls"] = json!(0);
+        let Some(frames) = candidate["work"].as_array_mut() else {
+            panic!("work frames");
+        };
+        for frame in frames {
+            frame["pixel_readback_bytes"] = json!(0);
+            frame["readback_calls"] = json!(0);
+        }
+        (baseline, candidate, input)
+    }
+
+    #[test]
+    fn render_completion_rejects_readback_and_old_endpoint() {
+        let (baseline, candidate, input) = render_completion_records();
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_RENDER_COMPLETION
+            )
+            .is_ok()
+        );
+        let (mut old_baseline, candidate, input) = render_completion_records();
+        old_baseline["endpoint"] = json!(ENDPOINT_READBACK);
+        assert!(
+            validate_raw(
+                &old_baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_RENDER_COMPLETION
+            )
+            .is_err()
+        );
+        let (baseline, mut readback_candidate, input) = render_completion_records();
+        readback_candidate["readback_calls"] = json!(1);
+        readback_candidate["work"][2]["readback_calls"] = json!(1);
+        assert!(
+            validate_raw(
+                &baseline,
+                &readback_candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_RENDER_COMPLETION
+            )
+            .is_err()
+        );
     }
 
     #[test]
     fn rejects_software_adapter_and_missing_samples() {
         let (baseline, mut candidate, input) = records();
         candidate["identity"]["device_type"] = json!("Cpu");
-        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_READBACK
+            )
+            .is_err()
+        );
         let (_, mut candidate, _) = records();
         candidate["samples_ns"] = json!([]);
-        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+        assert!(
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input,
+                "input",
+                20,
+                ENDPOINT_READBACK
+            )
+            .is_err()
+        );
     }
 }

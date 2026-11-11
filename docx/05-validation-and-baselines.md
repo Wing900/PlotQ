@@ -106,7 +106,8 @@ CPU 官方 Matplotlib/Agg 出图持续作为图像一致性参考，独立环境
 | 测量场景 | 计时终点与用途 | 对照要求 |
 |---|---|---|
 | GPU 窗口 | 输入更新到请求显示、帧间隔、跳过和积压；可靠反馈可用时再测实际呈现 | 固定尺寸、DPI、刷新/同步策略、输入序列与功能；原版窗口链路同条件测量，记录窗口后端差异 |
-| 离屏导出 | 更新数据到取得 CPU RGBA；包含 GX 读回和 Agg 图像复制 | 两边实际画相同内容，像素尺寸和可用结果一致；PNG 编码另列 |
+| GPU render target 完成（当前主性能） | 更新开始到绘制实际完成；GX 等待本次 submission，Agg 停在 `canvas.draw()` 返回；双方无像素读回 | 同输入、尺寸、DPI、AA、cap/join；不含窗口 present/vsync；`gpu-line-v2` |
+| 离屏导出 | 更新数据到取得 CPU RGBA；包含 GX 读回和 Agg 图像复制 | 两边实际画相同内容，像素尺寸和可用结果一致；PNG 编码另列；`gpu-line-v1` 历史端点 |
 | 几何准备 | 数据到网格，记录点/顶点/索引数量和分配 | 用于定位 CPU 工作，整帧测量仍包含此成本 |
 | GPU 阶段 | 显卡上的绘制与纹理复制，优先使用设备时间戳 | 记录支持能力；CPU 等待时间单独报告 |
 
@@ -124,7 +125,9 @@ CPU 官方 Matplotlib/Agg 出图持续作为图像一致性参考，独立环境
 
 窗口直显记录 `input_received`、`commit`、`cpu_submit` 和 `present_requested`。GPU 完成与窗口提交显示分别记录，提交显示可以先于 GPU 完成。能获取实际呈现反馈时再报告 `presentation_confirmed`。按视图版本核对最新输入是否出现在后续帧中，并记录事件合并、跳过的帧和取帧背压。
 
-离屏导出记录从数据更新到 CPU 取得像素的耗时，包含复制、等待和读回。窗口直显与离屏导出分别建立对照。窗口提交时间按代理延迟报告，实际呈现延迟使用相应呈现反馈。CPU/GPU 时间域未校准时禁止直接相减。
+主性能端点记录从数据/视图更新前到 render target 绘制实际完成。GX 使用 `Device::poll(PollType::Wait { submission_index: Some(本次提交), timeout })`，只接受 `WaitSucceeded/QueueEmpty`；不读回像素。官方 Agg 停在 `canvas.draw()` 返回。CPU 完成通知等待属于该项墙钟时间，不能称为纯 GPU kernel 时间或实际上屏延迟。
+
+离屏导出记录从数据更新到 CPU 取得像素的耗时，包含复制、等待和读回；它保留为 PNG/图像验证与历史 `gpu-line-v1` 端点。窗口直显与离屏导出分别建立对照。窗口提交时间按代理延迟报告，实际呈现延迟使用相应呈现反馈。CPU/GPU 时间域未校准时禁止直接相减。不同端点的样本不得拼接成加速结论。
 
 至少覆盖：小图、中等图、大规模点/线；视口改变、数据改变、文字/布局改变；full-recompute 和可选 incremental。禁止只测稳定静态输入。纯 kernel benchmark 标注排除项，不能当作完整图表 FPS。
 

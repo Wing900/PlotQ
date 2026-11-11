@@ -5,18 +5,21 @@
 | Profile | 必需闸门 | 输入 | 能说明什么 |
 |---|---|---|---|
 | `engineering-v1.json` | engineering | 无场景 | 仅工程检查范围；局部 PASS 不代表图像、语义、资源、性能或项目验收 |
-| `gpu-line-v1.json` | engineering / semantics / image / resources / performance | 20 场景、23 帧；128/16384 点 × static/pan/update 六测速规格 | 新 GPU 折线固定执行入口；首轮五闸门已执行；Baseline/阈值待审核，资源 runner 尚未实现 |
+| `gpu-line-v2.json` | engineering / semantics / image / resources / performance | 20 场景、23 帧；128/16384 点 × static/pan/update 六测速规格 | **当前主性能 profile**；端点 `update_and_draw_to_render_target_completion`，无像素读回；Baseline/阈值待审核，资源 runner 尚未实现 |
+| `gpu-line-v1.json` | engineering / semantics / image / resources / performance | 同上（共享 fixtures） | 历史 CPU-readable-RGBA/导出 profile；端点 `update_and_draw_to_completion`；不得用于新主性能判定 |
 | `stroke-gpu-v1.json` | 已退役（历史 profile） | `tests/fixtures/stroke-v1` 四场景（历史输入） | 曾针对已删除的 CPU/lyon stroke mesh 与 wgpu 离屏绘制；**不适用于当前 GPU line 路线** |
 
-`stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前使用 `gpu-line-v1`：图像输入位于 `tests/fixtures/gpu-line-v1/`，测速位于 `tests/fixtures/gpu-line-timing-v1/`。独立实验结果不会自动转成统一回执。
+`stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前主性能使用 `gpu-line-v2`：图像输入位于 `tests/fixtures/gpu-line-v1/`，测速规格位于 `tests/fixtures/gpu-line-timing-v1/`。`gpu-line-v1` 保留并可显式执行，用于历史读回/导出复验；它不承担主性能判定。独立实验结果不会自动转成统一回执。
 
-image/benchmark 执行仅支持 `gpu-line-v1`，其他 profile 明确拒绝。2026-11-11 首轮完整执行已跑通；C03 基础版收尾复验 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 仍为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。首轮修正了三个关键 ROI，并修复语义日志识别；不得报告统一 PASS。完整执行和判定契约见 [开发手册](../../docx/10-unified-acceptance.md)，证据见 [C03 收尾](../../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+image/benchmark 执行支持 `gpu-line-v1/v2`，其他 profile 明确拒绝。2026-11-11 主端点干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。新端点无 CPU 像素读回；small p95 仍退化。详细证据见 [主端点交接](../../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
 
 ## 当前未完成的判定条件
 
 各 profile 共用 schema_version 1。当前 `baseline_manifest` 为 null、`thresholds_calibrated` 为 false，图像阈值和性能目标为 null，内存预算未冻结。图像审批 promotion 与 SSIM 尚未实现；资源 runner NOT_RUN。缺失证据、空阈值、缺参考图集均不能解释为默认通过。
 
 `engineering-v1` 没有图像/性能场景。它仅在自己的 engineering 范围内判定；其中保留的空图像/性能字段不为该 profile 增加闸门，也不把其他闸门标为通过。
+
+`performance.endpoint` 是新字段：`update_and_draw_to_completion` 表示历史 CPU RGBA 读回端点，`update_and_draw_to_render_target_completion` 表示绘制 completion、无像素读回。标准未声明时按历史 v1 端点解释；v2 必须显式声明新端点。不同端点的原始样本不能混用。
 
 `required_gates` 采用显式字符串集合；每个结果应同时记录 profile ID、标准文件 SHA-256、实际源码身份和所用证据。调用方必须显示该范围，禁止只输出不带范围的 PASS。
 

@@ -1,6 +1,6 @@
 # 每日开发流程：从一个问题到可验收提交
 
-当前 GPU 折线任务选 `gpu-line-v1`，先执行只读 plan 校验固定输入；测试/图像/测速仍需明确授权，使用对应执行标志。提交前审查五闸报告，分别记录 PASS、REVIEW_REQUIRED 和 NOT_RUN；历史独立实验不能替代新 runner 回执。执行协议见 [10](10-unified-acceptance.md)，本次接线交接见 [报告](../reports/2026-11-11-gpu-line-acceptance-wiring.md)。
+当前 GPU 折线主性能任务选 `gpu-line-v2`，端点为“更新开始 → 绘制实际完成”，无像素读回；历史 CPU-readable-RGBA/导出复验保留 `gpu-line-v1`。先执行只读 plan 校验固定输入；测试/图像/测速仍需明确授权，使用对应执行标志。提交前审查五闸报告，分别记录 PASS、REVIEW_REQUIRED 和 NOT_RUN；历史独立实验不能替代新 runner 回执。执行协议见 [10](10-unified-acceptance.md)，主端点交接见 [报告](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
 
 ## 1. 一天的工作单位
 

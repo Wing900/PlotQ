@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "id": "gpu-line-v2",
+  "scope": "GPU-resident 2D opaque lines: Butt, Miter/Bevel, MSAA4, 23 fixed frames. Primary endpoint is update and draw to render-target completion; GX waits for the exact submission, with no CPU pixel readback and no window present/vsync. Baseline/threshold approval pending; miter-limited-bevel is an explicit semantic review case.",
+  "required_gates": [
+    "engineering",
+    "semantics",
+    "image",
+    "resources",
+    "performance"
+  ],
+  "fixture_root": "tests/fixtures/gpu-line-v1",
+  "expected_renderer": "wgpu",
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null,
+    "baseline_sha256": null,
+    "workloads": [
+      {
+        "id": "small-static",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/small-static.json",
+        "input_sha256": "0a2ad67a5dc857808793dd4982a455482396f749e61581c4094da2823409286b",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-pan",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/small-pan.json",
+        "input_sha256": "aa22c6249da2201a2f61cc8b1e5f4bfcc2af17a132686b7be1ea3d29ea73a5ab",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-update",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/small-update.json",
+        "input_sha256": "668991ca9a82cf34dc3717757f80df4edd477242f125791e4833a6738bb35563",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "dense-static",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/dense-static.json",
+        "input_sha256": "e779cf12c42f3e82a7c62990253ea85c702e82c50bee5c7a3672eaa17fe089b8",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-pan",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/dense-pan.json",
+        "input_sha256": "4f1cb3c75df6462c65f4642580f5a21bc84aabcc15a08c729d13defd6c5bc9c6",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-update",
+        "input_path": "tests/fixtures/gpu-line-timing-v1/dense-update.json",
+        "input_sha256": "12f95ab7254faa63929db5199e750039b1f0e3e2d43f76b609f9eedb69507e16",
+        "frames_per_round": 40,
+        "small": false
+      }
+    ],
+    "endpoint": "update_and_draw_to_render_target_completion"
+  },
+  "cases": [
+    {
+      "id": "horizontal-frame-0",
+      "input_sha256": "d0ec43fb956916b8dffa0d415896464c0a58e8011e588c115b20f02c7fc2ea40",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "left-cap",
+          "bounds": [
+            52,
+            224,
+            84,
+            256
+          ],
+          "invariant": "compare"
+        },
+        {
+          "name": "right-cap",
+          "bounds": [
+            556,
+            224,
+            588,
+            256
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "vertical-frame-0",
+      "input_sha256": "14b6e6e6e923b928b02995f28a4b59d6461bea11ca5e75f250da01d637010fac",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "diagonal-frame-0",
+      "input_sha256": "cef33d1fd02202d3178b7aa10361cea36493d8c3018b124e83468dd89084e0ad",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "right-angle-miter-frame-0",
+      "input_sha256": "224bf7cc93e35ea3bf6e8ef88d43b4259901558f7f4ff74990462ac52b05dd4c",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "miter-join",
+          "bounds": [
+            296,
+            356,
+            344,
+            404
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "right-angle-bevel-frame-0",
+      "input_sha256": "211af9a4361704219552e3016177e96a3673c8b31a1261089ab312be16d44f7a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "bevel-join",
+          "bounds": [
+            296,
+            356,
+            344,
+            404
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "sharp-miter-frame-0",
+      "input_sha256": "87bca9c6a7c47b0efbaba0f007e35e49675869062ea91ecd0b73b5233a07c600",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "sharp-join",
+          "bounds": [
+            320,
+            192,
+            416,
+            288
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "miter-limited-bevel-frame-0",
+      "input_sha256": "0b95f44fc02efec2da6b7f107b3a2cd144ff89160a8bec7c802a8cff2377904b",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "limited-join",
+          "bounds": [
+            320,
+            192,
+            416,
+            288
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "foldback-frame-0",
+      "input_sha256": "dbd9cb0112e7a3a82e32e31f04960e1c3c97b9e07e880bbe473463cd8916403d",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "foldback-end",
+          "bounds": [
+            496,
+            210,
+            544,
+            270
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "nan-break-frame-0",
+      "input_sha256": "513758fcce53e59fabfc20da24eaff5688d1b5a6b0163075a47dc181c1a5d448",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "gap-must-stay-empty",
+          "bounds": [
+            280,
+            220,
+            360,
+            260
+          ],
+          "invariant": "empty"
+        }
+      ]
+    },
+    {
+      "id": "inf-break-frame-0",
+      "input_sha256": "24a557ca27227e94f71a36cd499e43582ab5f01939be6d0a4ce2c220ee461fa0",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "inf-gap-must-stay-empty",
+          "bounds": [
+            280,
+            124,
+            360,
+            364
+          ],
+          "invariant": "empty"
+        }
+      ]
+    },
+    {
+      "id": "duplicate-points-frame-0",
+      "input_sha256": "7a9ed9a6004acdc09e2168ca70fa47ca992abaaaf72bd2f124f5f850cd1a105e",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "empty-frame-0",
+      "input_sha256": "8681e90d7720e06c770ca71b876081f86993eb60fac8e5c7b478e8e5058a72b5",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "single-frame-0",
+      "input_sha256": "24e7d13de10c9b09e47175fb5d11d5971602a6298e40d9142481c11f75f92225",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "multi-line-frame-0",
+      "input_sha256": "078ff8fb1b2fc80840b5b973cb79f810b1bf4366bf28b88f27fc908a98d251f0",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "center-overlap",
+          "bounds": [
+            280,
+            200,
+            360,
+            280
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "reverse-x-frame-0",
+      "input_sha256": "1ebb7c626b3e323d8acfd98a8d12e53567808b5980f3659e2075b3594c26be75",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "reverse-y-frame-0",
+      "input_sha256": "0f5a8ebb6df0cda5ca015cb665776f1b8723cde14b512cdc39d226bd2a38b954",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "large-offset-frame-0",
+      "input_sha256": "af96a07dc5b50f6ef5810e33c05ff26e9a334f55ac2aa28af6a312235283fa72",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "precision-path",
+          "bounds": [
+            48,
+            0,
+            592,
+            208
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "data-update-frame-0",
+      "input_sha256": "e88d8b9dbb0c7e2df69c45876bde9815b060f96cafc9f3dbba89a4cd021f2913",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "data-update-frame-1",
+      "input_sha256": "3eb951037f01adca64cb4f68009038c255d39b89cf43bf3f77a2fea6b5d209f1",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "view-update-frame-0",
+      "input_sha256": "02acc7bd22d88f4e8b0b5522fe5db7e5d979daaaa9e8db9f5d03179715f9ce26",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "view-update-frame-1",
+      "input_sha256": "c8e17bcc203ba65be820f0366a1173ff0093b100392ce054f4e07ccf27284e27",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "resize-frame-0",
+      "input_sha256": "c144be19a5919ab110745bbbe10329f2426a6ce1f256df9da4bab55c80bf34df",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "resize-frame-1",
+      "input_sha256": "a1626ee221ac75ba605419cdd9bf2141a6c73cc3955ea5b41f9bc09b91eed71a",
+      "width": 400,
+      "height": 300,
+      "dpi": 100.0,
+      "rois": []
+    }
+  ]
+}

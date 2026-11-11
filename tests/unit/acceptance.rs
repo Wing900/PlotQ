@@ -1,7 +1,8 @@
 //! Acceptance boundary specifications; execution requires explicit authorization.
 
 use gx_acceptance::{
-    ExecutionFlags, Gate, GateOutcome, Standard, Status, aggregate, workspace_path,
+    ENDPOINT_READBACK, ENDPOINT_RENDER_COMPLETION, ExecutionFlags, Gate, GateOutcome, Standard,
+    Status, aggregate, workspace_path,
 };
 
 fn gate(status: Status, required: bool) -> GateOutcome {
@@ -158,5 +159,22 @@ fn gpu_line_rois_cover_join_tips_and_precision_path() -> gx_acceptance::Result<(
             "precision path point {point:?}"
         );
     }
+    Ok(())
+}
+
+#[test]
+fn gpu_line_v2_declares_render_completion_without_readback() -> gx_acceptance::Result<()> {
+    let standard: Standard =
+        serde_json::from_str(include_str!("../../acceptance/standards/gpu-line-v2.json"))?;
+    standard.validate()?;
+    assert_eq!(standard.id, "gpu-line-v2");
+    assert_eq!(standard.performance.endpoint, ENDPOINT_RENDER_COMPLETION);
+    assert_eq!(standard.cases.len(), 23);
+    assert_eq!(standard.performance.workloads.len(), 6);
+
+    let mut invalid: Standard =
+        serde_json::from_str(include_str!("../../acceptance/standards/gpu-line-v2.json"))?;
+    invalid.performance.endpoint = ENDPOINT_READBACK.into();
+    assert!(invalid.validate().is_err());
     Ok(())
 }

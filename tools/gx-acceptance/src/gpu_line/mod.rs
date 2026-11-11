@@ -13,6 +13,10 @@ use std::{fs, path::Path, time::Duration};
 
 const EXPERIMENT: &str = "experiments/2026-11-11-gpu-line";
 
+pub(crate) fn supports_profile(id: &str) -> bool {
+    matches!(id, "gpu-line-v1" | "gpu-line-v2")
+}
+
 pub(super) fn read(path: &Path) -> Result<Value> {
     Ok(serde_json::from_slice(&fs::read(path)?)?)
 }
@@ -91,7 +95,7 @@ pub(super) fn receipt(root: &Path, evidence: &Path, standard: &Standard) -> Resu
     let receipt: Receipt =
         serde_json::from_slice(&fs::read(evidence.join("gx-run-receipt.json"))?)?;
     let profile = read(&evidence.join("gpu-line-standard.json"))?;
-    if standard.id != "gpu-line-v1"
+    if !supports_profile(&standard.id)
         || !receipt.complete
         || receipt.schema_version != 1
         || receipt.source_sha256 != inventory_hash(&source_identity(root)?)?
@@ -131,8 +135,8 @@ pub(crate) fn collect(
 /// Read-only input/profile integrity check; launches no worker, GPU or test.
 pub fn validate_inputs(root: &Path, standard: &Standard) -> Result<()> {
     standard.validate()?;
-    if standard.id != "gpu-line-v1" {
-        return Err("expected gpu-line-v1 profile".into());
+    if !supports_profile(&standard.id) {
+        return Err("expected a supported GPU line profile".into());
     }
     image::validate_fixtures(root, standard)?;
     benchmark::validate_inputs(root, standard)?;

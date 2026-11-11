@@ -16,6 +16,27 @@ impl OffscreenRenderer {
         self.draw_frame(&[request])
     }
 
+    /// Wait for the submission created by the most recent draw call.
+    ///
+    /// This is the primary render-completion endpoint: it waits on the exact
+    /// [`wgpu::SubmissionIndex`] returned by `Queue::submit`, with a bounded
+    /// timeout. It performs no texture copy, buffer mapping or pixel readback.
+    /// A failed or timed-out wait is returned as [`RenderError::Poll`].
+    pub fn wait_for_last_draw(&self, timeout: Duration) -> Result<(), RenderError> {
+        let submission = self
+            .last_draw_submission
+            .clone()
+            .ok_or_else(|| RenderError::Poll("no draw submission to wait for".into()))?;
+        let status = self
+            .device
+            .poll(wgpu::PollType::Wait {
+                submission_index: Some(submission),
+                timeout: Some(timeout),
+            })
+            .map_err(map_poll_error)?;
+        ensure_wait_finished(status)
+    }
+
     /// Drop resident GPU buffers for one line.
     pub fn remove_line(&mut self, id: LineId) -> bool {
         self.line.remove_line(id)
@@ -157,5 +178,43 @@ impl OffscreenRenderer {
             submit,
         });
         Ok(started.elapsed())
+    }
+}
+
+fn map_poll_error(error: wgpu::PollError) -> RenderError {
+    RenderError::Poll(error.to_string())
+}
+
+fn ensure_wait_finished(status: wgpu::PollStatus) -> Result<(), RenderError> {
+    if status.wait_finished() {
+        Ok(())
+    } else {
+        Err(RenderError::Poll(format!(
+            "submission completed without WaitSucceeded/QueueEmpty: {status:?}"
+        )))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ensure_wait_finished, map_poll_error};
+    use crate::render::RenderError;
+
+    #[test]
+    fn completion_accepts_only_finished_wait_statuses() {
+        assert!(ensure_wait_finished(wgpu::PollStatus::QueueEmpty).is_ok());
+        assert!(ensure_wait_finished(wgpu::PollStatus::WaitSucceeded).is_ok());
+        assert!(matches!(
+            ensure_wait_finished(wgpu::PollStatus::Poll),
+            Err(RenderError::Poll(_))
+        ));
+    }
+
+    #[test]
+    fn poll_timeout_is_a_typed_rendering_error() {
+        assert!(matches!(
+            map_poll_error(wgpu::PollError::Timeout),
+            RenderError::Poll(_)
+        ));
     }
 }

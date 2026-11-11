@@ -10,8 +10,17 @@ use serde::Deserialize;
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::{
-    error::Error, fs, hint::black_box, io::Write, path::PathBuf, process::Command, time::Instant,
+    error::Error,
+    fs,
+    hint::black_box,
+    io::Write,
+    path::PathBuf,
+    process::Command,
+    time::{Duration, Instant},
 };
+
+const ENDPOINT_READBACK: &str = "update_and_draw_to_completion";
+const ENDPOINT_RENDER_COMPLETION: &str = "update_and_draw_to_render_target_completion";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -26,8 +35,20 @@ struct Input {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let arguments: Vec<_> = std::env::args_os().skip(1).collect();
-    if arguments.len() != 2 {
-        return Err("usage: paired <input.json> <new-output.json>".into());
+    if !matches!(arguments.len(), 2 | 3) {
+        return Err(
+            "usage: paired <input.json> <new-output.json> [render_target_completion]".into(),
+        );
+    }
+    let endpoint = arguments
+        .get(2)
+        .map(|value| value.to_string_lossy().into_owned())
+        .unwrap_or_else(|| ENDPOINT_READBACK.to_string());
+    if !matches!(
+        endpoint.as_str(),
+        ENDPOINT_READBACK | ENDPOINT_RENDER_COMPLETION
+    ) {
+        return Err("unsupported paired endpoint".into());
     }
     let bytes = fs::read(&arguments[0])?;
     let input: Input = serde_json::from_slice(&bytes)?;
@@ -60,6 +81,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     )?;
     let mut samples = Vec::new();
     let mut work = Vec::new();
+    let mut pixel_readback_bytes = 0_u64;
+    let mut readback_calls = 0_u64;
     for (index, ranges) in input.views.iter().enumerate() {
         let started = Instant::now();
         if input.mode == "update" {
@@ -82,8 +105,14 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ..LineAppearance::default()
             },
         })?;
-        let image = renderer.readback()?;
-        black_box(&image.rgba);
+        if endpoint == ENDPOINT_RENDER_COMPLETION {
+            renderer.wait_for_last_draw(Duration::from_secs(10))?;
+        } else {
+            let image = renderer.readback()?;
+            black_box(&image.rgba);
+            pixel_readback_bytes = u64::try_from(image.rgba.len())?;
+            readback_calls = 1;
+        }
         let elapsed = u64::try_from(started.elapsed().as_nanos())?;
         if index >= input.warmup_frames {
             let stats = renderer.last_line_stats().ok_or("missing work counters")?;
@@ -104,7 +133,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             work.push(json!({"point_upload_bytes":stats.point_upload_bytes,
                 "run_id_upload_bytes":stats.run_id_upload_bytes, "data_point_scans":stats.data_point_scans,
                 "buffer_creations":stats.buffer_creations, "draw_calls":stats.draw_calls,
-                "vertices":stats.segment_vertex_count + stats.join_vertex_count}));
+                "vertices":stats.segment_vertex_count + stats.join_vertex_count,
+                "pixel_readback_bytes":pixel_readback_bytes,
+                "readback_calls":readback_calls}));
         }
     }
     let info = renderer.info();
@@ -117,7 +148,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let peak_rss_bytes: u64 = String::from_utf8(rss.stdout)?.trim().parse()?;
     let output = json!({"schema_version":1, "input_sha256":format!("{:x}", Sha256::digest(&bytes)),
-        "endpoint":"update_and_draw_to_completion", "samples_ns":samples, "work":work,
+        "endpoint":endpoint, "samples_ns":samples, "work":work,
+        "pixel_readback_bytes":pixel_readback_bytes, "readback_calls":readback_calls,
         "peak_rss_bytes":peak_rss_bytes,
         "identity":{"adapter":info.adapter,"backend":info.backend,"device_type":info.device_type,
             "driver":info.driver,"format":info.format,"sample_count":info.sample_count,"release":true}});

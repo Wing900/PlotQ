@@ -2,7 +2,7 @@
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
-Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；新增 `gpu-line-v1` 接入 GPU 折线图像与 Agg/GX 配对测速。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
+Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
 
 此前独立 GPU 折线验证保留其原始结果。新统一入口已于 2026-11-11 完成首轮五闸门执行：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。首轮修复了语义日志误判、三个关键 ROI 漏检与 evaluate 路径规范化；图像 Baseline、阈值、性能目标仍待冻结，资源 runner 尚未实现，不宣称统一验收 PASS。旧证据不会自动变成新 profile 的执行证据。 [首轮完整执行交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)
 
@@ -11,7 +11,8 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 | 标准 | 文件 | 范围 |
 |---|---|---|
 | engineering-v1 | [engineering-v1.json](../acceptance/standards/engineering-v1.json) | 本 profile 的格式、构建和 lint 等工程检查；通过仅代表该工程范围 |
-| `gpu-line-v1` | [gpu-line-v1.json](../acceptance/standards/gpu-line-v1.json) | 五闸门；20 场景/23 帧、六组配对工作量；Baseline/阈值待审核，完整验收尚未通过 |
+| `gpu-line-v2` | [gpu-line-v2.json](../acceptance/standards/gpu-line-v2.json) | **当前主性能 profile**；五闸门；端点 `update_and_draw_to_render_target_completion`，无像素读回；20 场景/23 帧、六组配对工作量 |
+| `gpu-line-v1` | [gpu-line-v1.json](../acceptance/standards/gpu-line-v1.json) | 历史 CPU-readable-RGBA/导出 profile；端点 `update_and_draw_to_completion`；仍可显式执行历史复验，不得用于新主性能判定 |
 | `stroke-gpu-v1` | [stroke-gpu-v1.json](../acceptance/standards/stroke-gpu-v1.json) | **已退役**：曾针对已删除的 CPU/lyon 描边 mesh 与旧 GPU renderer；不适用于当前 GPU line，历史证据不能 PASS |
 
 标准声明 required/optional 检查和版本身份。required 列表为空属于配置错误；required 任意项缺失、未运行、不支持或待审核时，整体无法 PASS。optional 的高分和通过数量无法补偿 required 缺项。标准版本、阈值、用例分母和支持范围的变化需要审查，不能通过改标准关闭实际回归。
@@ -19,10 +20,10 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 | 闸门 | 检查内容 | 当前边界 |
 |---|---|---|
 | 工程 | 格式、指定构建与 lint 的真实命令、退出码、源码/配置身份 | 只认可绑定当前证据的检查；历史报告中的“构建通过”自述无法替代实际工程证据 |
-| 语义 | 变换锚点、断段、退化输入、状态/错误及其他声明契约 | 固定 runner 执行 `line2d_contract` + `axis_ticks_contract` + `gpu_line_contract`（带 gpu feature）；首轮实际执行核心 45 个与验收工具 15 个测试并通过。历史 43 个/8 个结果与已删除 stroke 用例不能计为当前通过 |
-| GPU 图像 | 固定输入、官方 Agg、真实硬件 renderer、图像身份、ROI 与结构 | `gpu-line-v1` 固定调用候选生成、官方 Agg、差异报告；首轮 23 帧无硬失败，miter 尖端与 large-offset 全路径 ROI 已修正；Baseline/阈值未批准时保持 REVIEW_REQUIRED |
+| 语义 | 变换锚点、断段、退化输入、状态/错误及其他声明契约 | 固定 runner 执行 `line2d_contract` + `axis_ticks_contract` + `gpu_line_contract`（带 gpu feature）；当前执行核心 47 个与验收工具 19 个测试并通过。历史 43 个/8 个结果与已删除 stroke 用例不能计为当前通过 |
+| GPU 图像 | 固定输入、官方 Agg、真实硬件 renderer、图像身份、ROI 与结构 | `gpu-line-v1/v2` 固定调用候选生成、官方 Agg、差异报告；23 帧无硬失败，miter 尖端与 large-offset 全路径 ROI 已修正；Baseline/阈值未批准时保持 REVIEW_REQUIRED |
 | 资源 | 分配/释放、容量预算、持续更新、队列、设备和 session 生命周期 | 当前资源 runner 未实现，固定为 NOT_RUN；执行标志不能产生虚构 PASS |
-| 性能 | 采集配对的绘制耗时，判定目标图提速、小图慢帧和峰值内存 | `gpu-line-v1` 首轮完成六组五轮交替配对；static/pan 零扫描零上传，dense p50 约 1.81–2.96×，small p95 约 3.1–4.4× 基线；预算未冻结，保持 REVIEW_REQUIRED |
+| 性能 | 采集配对的绘制耗时，判定目标图提速、小图慢帧和峰值内存 | `gpu-line-v2` 完成六组五轮交替配对；static/pan 零扫描零上传，dense p50 为 2.43–4.24×，small-static/pan p50 为 1.22–1.94×，small-update p50 为 0.84×；small p95 仍退化 +128.88% 到 +505.25%。预算未冻结，保持 REVIEW_REQUIRED |
 
 五闸门扩展 [质量与 Baseline](05-validation-and-baselines.md) 的语义/图像双闸门与性能/资源要求。工程 profile 可独立使用；GPU line 的资源、Baseline、阈值缺口仍会阻止五闸完整通过。
 
@@ -46,7 +47,7 @@ cargo accept run --standard <path> --output <NEW-dir> [--execute-tests] [--execu
 cargo accept plan --standard acceptance/standards/engineering-v1.json
 ```
 
-实现前先选 profile：纯工程变化用 `engineering-v1`，当前 GPU 折线用 `gpu-line-v1`。后者的 plan 额外检查冻结输入哈希、帧清单与测速规格，不启动 GPU 或测试。
+实现前先选 profile：纯工程变化用 `engineering-v1`，当前 GPU 折线主性能用 `gpu-line-v2`，历史导出/读回复验用 `gpu-line-v1`（仍可显式执行，不承担主性能判定）。GPU line profile 的 plan 额外检查冻结输入哈希、帧清单与测速规格，不启动 GPU 或测试。
 
 ### evaluate：只评估既有证据
 
@@ -71,8 +72,8 @@ cargo accept run --standard acceptance/standards/engineering-v1.json --output '<
 | 标志 | 执行能力边界 | 授权要求 |
 |---|---|---|
 | `--execute-tests` | 核心带 gpu feature 的 lib、line2d/axis/gpu_line 契约，以及验收工具测试 | 用户须明确要求执行；编译测试 target 与执行测试分别记录 |
-| `--execute-images` | 仅 `gpu-line-v1`：Release 候选、锁定 Agg、图像差异报告与 Rust 像素核查 | 需要用户授权图像实验；其他 profile 仍拒绝执行 |
-| `--execute-benchmarks` | 仅 `gpu-line-v1`：六工作量、每组至少五轮、交替顺序串行配对 | 需要用户授权测速；离屏 CPU 可读 RGBA 端点，不能当成显示帧率 |
+| `--execute-images` | 仅 `gpu-line-v1/v2`：Release 候选、锁定 Agg、图像差异报告与 Rust 像素核查 | 需要用户授权图像实验；其他 profile 仍拒绝执行 |
+| `--execute-benchmarks` | 仅 `gpu-line-v1/v2`：六工作量、每组至少五轮、交替顺序串行配对。v2 在绘制提交后等待该次 submission；v1 含 CPU RGBA 读回 | 需要用户授权测速；不含窗口 present/vsync，不能当成显示帧率 |
 
 标志仅控制工具执行能力，不能替代用户授权。脚本包装、助手调用或加入日程均不会扩大授权。资源 runner 保持 NOT_RUN；空阈值无法产生性能 PASS。工程检查、正确性输出、性能计时分阶段；同机计时串行执行。
 
@@ -80,11 +81,11 @@ cargo accept run --standard acceptance/standards/engineering-v1.json --output '<
 
 ```powershell
 # 只读配置与输入校验，可随时使用
-cargo accept plan --standard acceptance/standards/gpu-line-v1.json
+cargo accept plan --standard acceptance/standards/gpu-line-v2.json
 
 # 以下仅在用户授权对应执行后运行；输出目录必须全新
-cargo accept run --standard acceptance/standards/gpu-line-v1.json --output '<NEW-dir>' --execute-tests --execute-images --execute-benchmarks
-cargo accept evaluate --standard acceptance/standards/gpu-line-v1.json --evidence '<run-dir>' --output '<NEW-evaluation-dir>'
+cargo accept run --standard acceptance/standards/gpu-line-v2.json --output '<NEW-dir>' --execute-tests --execute-images --execute-benchmarks
+cargo accept evaluate --standard acceptance/standards/gpu-line-v2.json --evidence '<run-dir>' --output '<NEW-evaluation-dir>'
 ```
 
 输入：`tests/fixtures/gpu-line-v1/` 的共享 cases.json 与 23 份精确 frame 输入；测速规格在 `tests/fixtures/gpu-line-timing-v1/`，128/16384 点分别覆盖 static/pan/update，10 帧预热、40 帧测量、至少五轮配对。冻结输入从既有确定性规格建立，不包含或批准任何候选/官方 PNG。
@@ -189,7 +190,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 | 闸门 | 结果 | 说明 |
 |---|---|---|
 | Engineering | PASS | fmt、默认/GPU 构建、严格 lint 与 receipt 身份一致 |
-| Semantics | PASS | 核心 45/45、验收工具 15/15；日志 target 与空摘要检查已修复 |
+| Semantics | PASS | 当时核心 45/45、验收工具 15/15；日志 target 与空摘要检查已修复 |
 | Image | REVIEW_REQUIRED | 23 帧无硬失败；空/单点空白、gap ROI 为空；阈值未冻结 |
 | Resources | NOT_RUN | 资源 runner 未实现 |
 | Performance | REVIEW_REQUIRED | 六组五轮配对完成；预算未冻结 |
@@ -213,11 +214,30 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪和 Round 不在本轮范围。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
 
+### 5.4 2026-11-11 主性能端点：更新到绘制完成
+
+新的主 profile 为 `gpu-line-v2`，端点 ID 为 `update_and_draw_to_render_target_completion`。官方 Agg 侧从数据/视图更新前开始，到 `canvas.draw()` 返回停止，不调用 `buffer_rgba()`/`bytes()`。GX 侧同样从更新前开始，包含 prepare、上传、编码、`Queue::submit`，再用 `Device::poll(PollType::Wait { submission_index: Some(本次索引), timeout })` 等待本次 submission 完成；只接受 `WaitSucceeded/QueueEmpty`，不执行纹理复制或 `map_async`。
+
+最终干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/`，标准哈希 `452093a5…`，源码哈希 `14733fe9…`，exit 2；只读复验 `153405` 同样为 `REVIEW_REQUIRED`。五闸门：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
+
+60 个 paired raw 记录的 `endpoint` 均为新值，`pixel_readback_bytes=0`、`readback_calls=0`。static/pan 仍为零扫描零上传；update 保持设计内扫描/上传；12N 顶点、2 draw/run。
+
+| 场景 | 最低 p50（Agg/GX） | 最差 p95 变化 | 峰值 RSS |
+|---|---:|---:|---:|
+| small-static | 1.9409× | +142.29% | 111,312,896 B |
+| small-pan | 1.2182× | +128.88% | 111,316,992 B |
+| small-update | 0.8383× | +505.25% | 111,546,368 B |
+| dense-static | 4.2415× | −11.53% | 114,614,272 B |
+| dense-pan | 3.9056× | +4.12% | 114,683,904 B |
+| dense-update | 2.4339× | +30.18% | 115,359,744 B |
+
+small p95 与 dense-update p95 仍退化，slow-frame 问题存在。CPU 完成通知等待属于墙钟端点；该结果不是纯 GPU kernel 时间，也不是实际上屏延迟。运行 `152725` 与另一条 C03 canonical 测速重叠，保留为无效争用证据，不进入结论；`153036` 是 GPU 空闲后的干净重跑。完整交接见 [主端点交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
+
 `evaluate` 从证据目录读取 `performance.json`。缺少测速数据时性能为 `NOT_RUN`。数据对应旧标准或旧源码时也为 `NOT_RUN`。标准尚未指定参考版本、场景和预算时为 `REVIEW_REQUIRED`。格式错误、样本不足、输入身份不符或超出预算时为 `FAIL`。
 
 在标准的 `performance` 中锁定 `baseline_sha256`、三项预算及 `workloads`。每个场景指定 `id`、`input_sha256`、`frames_per_round` 和 `small`。至少配置一个小图场景和一个目标场景。场景哈希覆盖输入、帧序列和绘制条件。
 
-`performance.json` 使用 `schema_version: 1`，包含 `standard_sha256`、`source_sha256`、`baseline_sha256`、`environment_sha256` 和 `endpoint: "update_and_draw_to_completion"`。前两个哈希对应验收结果的标准身份和 `evidence_source.current_source_sha256`。验收工具核对同目录 `performance-baseline.json` 和 `performance-environment.json` 的文件哈希。每个进程的原始样本放在 `benchmark/`。
+`performance.json` 使用 `schema_version: 1`，包含 `standard_sha256`、`source_sha256`、`baseline_sha256`、`environment_sha256` 和标准声明的 `endpoint`。`gpu-line-v1` 使用 `update_and_draw_to_completion`（含 CPU RGBA 读回）；`gpu-line-v2` 使用 `update_and_draw_to_render_target_completion`（GX 等待本次 submission，无像素读回）。前两个哈希对应验收结果的标准身份和 `evidence_source.current_source_sha256`。验收工具核对同目录 `performance-baseline.json` 和 `performance-environment.json` 的文件哈希。每个进程的原始样本放在 `benchmark/`。
 
 `workloads` 中每项包含 `id`、`input_sha256` 和 `rounds`。每轮记录唯一 `id`、`order`（`baseline_first` 或 `candidate_first`）、`baseline_ns` 与 `candidate_ns` 正整数数组、`candidate_peak_rss_bytes`。每个场景至少五轮，两种顺序均须出现。每侧每轮至少 20 个正式帧，帧数与标准一致。预热不计入数组。端点为收到更新开始至本帧绘制完成，比较双方采用同一可观测终点和绘制条件。
 

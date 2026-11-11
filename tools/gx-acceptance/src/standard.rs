@@ -51,10 +51,23 @@ pub struct ImageThresholds {
     pub min_ssim: Option<f64>,
 }
 
+/// Explicit performance endpoint identifiers.
+pub const ENDPOINT_READBACK: &str = "update_and_draw_to_completion";
+/// Render-target completion endpoint; no CPU pixel readback.
+pub const ENDPOINT_RENDER_COMPLETION: &str = "update_and_draw_to_render_target_completion";
+
+fn default_performance_endpoint() -> String {
+    ENDPOINT_READBACK.to_string()
+}
+
 /// Frozen performance objectives; execution remains a separate permission.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct PerformanceStandard {
+    /// Exact wall-clock endpoint. Missing in the historical v1 standard means
+    /// the CPU-readable-RGBA endpoint.
+    #[serde(default = "default_performance_endpoint")]
+    pub endpoint: String,
     /// Required independent paired rounds.
     pub min_paired_rounds: usize,
     /// Pending until an explicit speed target is approved.
@@ -231,6 +244,18 @@ impl Standard {
         }
         if self.performance.min_paired_rounds < 5 {
             return Err("performance acceptance requires at least five paired rounds".into());
+        }
+        if !matches!(
+            self.performance.endpoint.as_str(),
+            ENDPOINT_READBACK | ENDPOINT_RENDER_COMPLETION
+        ) {
+            return Err("unsupported performance endpoint".into());
+        }
+        if self.id == "gpu-line-v1" && self.performance.endpoint != ENDPOINT_READBACK {
+            return Err("gpu-line-v1 requires the CPU-readable-RGBA endpoint".into());
+        }
+        if self.id == "gpu-line-v2" && self.performance.endpoint != ENDPOINT_RENDER_COMPLETION {
+            return Err("gpu-line-v2 requires the render-target completion endpoint".into());
         }
         if self.performance.max_memory_bytes == Some(0)
             || self

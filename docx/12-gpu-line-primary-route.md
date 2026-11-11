@@ -82,9 +82,10 @@ LineRenderer::encode(&existing_pass, &plan)
 1. 数据/精度协议：**首版已实现**。`prepare.rs` 固定 anchor/local 编码、finite run、重复点折叠、Revision 消费和精度 guard；`resources.rs` 已接入 points/run-id/uniform buffer 与容量/Revision 状态。
 2. GPU 子集：**首版已实现**。2D 线性/反向轴、单色 opaque、屏幕宽度、Butt cap、Miter/Bevel join、miter limit、MSAA 4x；NaN/Inf 断线、重复点与空/单点策略由 prepare 分段。dash、透明、Round、曲线后续单列。
 3. 接入：**首版完成**。Surface/离屏/窗口 demo/诊断已改用 `LineRenderRequest`；同帧先 prepare，再在一个已有 render pass 中 clear 一次并编码多线/多 run。
-4. 验证：**已执行**。核心 45/45、验收工具 17/17、workspace 全 feature 测试 62/62；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获成功；静态/缩放/更新性能已测量。
+4. 验证：**已执行**。核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获成功；静态/缩放/更新性能已测量。
 5. 统一验收：**C03 基础版收尾已执行**。最终运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 的 `gpu-line-v1` 五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。最终源码 `77d852…`，23 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 仍未冻结/实现。详见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
-6. 后续：C04 矩形绘图区裁剪尚未实现；Round cap/join 由后续能力扩展负责，当前接口仍显式拒绝。
+6. 主性能端点：**已改为 render-target completion**。`gpu-line-v2` 从更新前计到官方 Agg `canvas.draw()` 返回或 GX 本次 submission 的 `Device::poll(Wait)` 完成，双方无 CPU 像素读回；`gpu-line-v1` 保留为历史读回/导出 profile，仍可显式执行历史复验但不承担主性能判定。干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为 REVIEW_REQUIRED，small p95 与 dense-update p95 仍退化，预算未冻结。详见 [主端点交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
+7. 后续：C04 矩形绘图区裁剪尚未实现；Round cap/join 由后续能力扩展负责，当前接口仍显式拒绝。
 
 ## 6. 精度和验收
 
@@ -94,4 +95,4 @@ anchor/local 是候选编码，不是精度保证。f64 anchor 与 view_origin �
 
 正确性：关键坐标对 f64 oracle；图像对锁定 Matplotlib/Agg；覆盖断线、尖角、反向轴、宽度、DPI、巨大偏移和支持边界。沿用语义与图像双闸门，未冻结图像阈值时保留 REVIEW_REQUIRED。
 
-性能：分别测静态重绘、缩放平移、全量替换；配对、相同画质/分辨率，显示与读回分开。当前首版每次 run 提交两条 strip、合计 12N 顶点与 2 draw，旧 6N 假设不能沿用；收益必须实测。记录 CPU 活跃时间、Render Pass GPU timestamp、上传字节、分配/资源创建、draw/submit 次数和帧延迟。普通 timestamp 不直接拆分 Vertex/Fragment 时间；submit 返回不等于 GPU 完成。无阈值或正式对照时只报告测量。
+性能：主端点分别测静态重绘、缩放平移、全量替换；配对、相同画质/分辨率。`gpu-line-v2` 不含像素读回，`gpu-line-v1` 的读回结果只作历史/导出参考，不能与新端点拼接成加速结论。当前首版每次 run 提交两条 strip、合计 12N 顶点与 2 draw，旧 6N 假设不能沿用；收益必须实测。记录 CPU 活跃时间、Render Pass GPU timestamp、上传字节、分配/资源创建、draw/submit 次数和帧延迟。普通 timestamp 不直接拆分 Vertex/Fragment 时间；submit 返回不等于 GPU 完成。无阈值或正式对照时只报告测量。

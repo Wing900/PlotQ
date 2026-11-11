@@ -334,6 +334,8 @@ mod tests {
         let mut standard = Standard::load(&root.join("acceptance/standards/gpu-line-v1.json"))?;
         assert_eq!(standard.cases.len(), 23);
         validate_fixtures(root, &standard)?;
+        let v2 = Standard::load(&root.join("acceptance/standards/gpu-line-v2.json"))?;
+        validate_fixtures(root, &v2)?;
         standard.cases[0].input_sha256 = "0".repeat(64);
         assert!(validate_fixtures(root, &standard).is_err());
         Ok(())

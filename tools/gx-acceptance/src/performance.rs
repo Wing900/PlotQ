@@ -102,7 +102,7 @@ fn assess(
 ) -> Result<(Status, Vec<String>)> {
     let evidence: Evidence = serde_json::from_slice(bytes)?;
     if evidence.schema_version != 1
-        || evidence.endpoint != "update_and_draw_to_completion"
+        || evidence.endpoint != standard.endpoint
         || !valid_sha256(&evidence.environment_sha256)
         || !valid_sha256(&evidence.baseline_sha256)
         || !valid_sha256(&evidence.standard_sha256)

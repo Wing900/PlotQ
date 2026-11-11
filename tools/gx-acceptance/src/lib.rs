@@ -8,6 +8,11 @@ mod standard;
 
 pub use evidence::evaluate;
 pub use gpu_line::validate_inputs as validate_gpu_line_inputs;
+
+/// Whether a profile is served by the GPU line image/benchmark adapter.
+pub fn is_gpu_line_profile(id: &str) -> bool {
+    gpu_line::supports_profile(id)
+}
 pub use runner::{ExecutionFlags, run};
 pub use standard::*;
 

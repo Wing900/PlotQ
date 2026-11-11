@@ -66,7 +66,7 @@ fn update_example() -> Result<(), Box<dyn std::error::Error>> {
 - `experiments/2026-11-10-line2d/`：Rust 调用器，创建输入、联合提交、打印 Revision 与分段数；没有断言、性能计时或绘图。
 - `experiments/2026-11-10-wgpu-probe/`：独立 Windows DX12 探针，枚举 adapter、选择硬件 GPU、创建 device/queue、提交 4 字节 buffer clear 并限时等待完成。没有 shader、线条或图像输出；不依赖引擎，暂不升格成产品 render 模块。
 - `tests/unit/line2d.rs`：正式语义回归源码，通过核心 crate 的显式 `[[test]]` 入口关联。覆盖联合更新回滚、过期更新、样式更新保持 allocation、数据所有权移交、无变化更新、非有限值断段、XY 长度及颜色错误。编写与执行分开，未经用户要求不得运行。
-- 旧 `tests/unit/stroke.rs`（11 个几何/变换用例）随 CPU mesh 实现删除；保留 `tests/unit/line2d.rs` 与 `tests/unit/axis_ticks.rs`。2026-11-11 统一运行已执行核心 45/45（含 line2d 8/8、axis 24/24、gpu_line 10/10 与库内 3/3）与验收工具 17/17；历史 43/43 不能证明当前树。旧 `gx-stroke-comparison` 与 `gx-gpu-offscreen` 可执行 target 已删除，历史四场景结果全部 REVIEW_REQUIRED，不能用于新 GPU line。
+- 旧 `tests/unit/stroke.rs`（11 个几何/变换用例）随 CPU mesh 实现删除；保留 `tests/unit/line2d.rs` 与 `tests/unit/axis_ticks.rs`。2026-11-11 统一运行已执行核心 47/47（含 line2d 8/8、axis 24/24、gpu_line 10/10 与库内 5/5）与验收工具 19/19；历史 43/43 不能证明当前树。旧 `gx-stroke-comparison` 与 `gx-gpu-offscreen` 可执行 target 已删除，历史四场景结果全部 REVIEW_REQUIRED，不能用于新 GPU line。
 
 workspace 默认只选择核心 crate；`cargo build --workspace` 才连同实验一起构建。核心已不再直接依赖 lyon；旧描边 Adapter 及其 mesh 类型已删除。Line2D 模型仍不依赖第三方类型。wgpu 30.0.1 与 pollster 0.4.0 用于 `gpu` feature 的 Surface/离屏目标和 `render/line` 骨架，准确解析版本保存在 Cargo.lock。原设备探针只启用 std/dx12；新 GPU line 的首版绘制已实现，图像/性能验证未执行。
 

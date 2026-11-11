@@ -46,17 +46,8 @@ impl OffscreenRenderer {
     /// from the later texture-copy and mapping wait. The wait is bounded by
     /// the same 10 s timeout as the explicit readback.
     pub fn wait_last_draw(&self) -> Result<Duration, RenderError> {
-        let submission = self
-            .last_draw_submission
-            .clone()
-            .ok_or_else(|| RenderError::Poll("no draw submission to wait for".into()))?;
         let started = Instant::now();
-        self.device
-            .poll(wgpu::PollType::Wait {
-                submission_index: Some(submission),
-                timeout: Some(Duration::from_secs(10)),
-            })
-            .map_err(|error| RenderError::Poll(error.to_string()))?;
+        self.wait_for_last_draw(Duration::from_secs(10))?;
         Ok(started.elapsed())
     }
 
