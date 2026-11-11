@@ -122,9 +122,34 @@ pub struct AcceptanceReport {
     pub limitations: Vec<String>,
 }
 
-/// Hash original file bytes; paths and environment secrets are never expanded.
+/// Hash original bytes; paths and environment secrets are never expanded.
 pub fn sha256(path: &Path) -> Result<String> {
     Ok(format!("{:x}", Sha256::digest(fs::read(path)?)))
+}
+
+/// Hash text source after Git-style CRLF-to-LF normalization.
+///
+/// Source and standard identity must be stable across Windows checkouts with
+/// autocrlf and LF checkouts. Raw input/evidence/log hashes continue to use
+/// [`sha256`].
+pub fn canonical_sha256(path: &Path) -> Result<String> {
+    Ok(format!(
+        "{:x}",
+        Sha256::digest(normalize_text_bytes(&fs::read(path)?))
+    ))
+}
+
+fn normalize_text_bytes(bytes: &[u8]) -> Vec<u8> {
+    let mut normalized = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        if bytes[index] == b'\r' && bytes.get(index + 1) == Some(&b'\n') {
+            index += 1;
+        }
+        normalized.push(bytes[index]);
+        index += 1;
+    }
+    normalized
 }
 
 /// Refuse replacement of an existing output directory.
@@ -187,7 +212,7 @@ pub fn source_identity(root: &Path) -> Result<Vec<FileIdentity>> {
                     .strip_prefix(root)?
                     .to_string_lossy()
                     .replace('\\', "/"),
-                sha256: sha256(path)?,
+                sha256: canonical_sha256(path)?,
             });
         }
         Ok(())
@@ -216,4 +241,19 @@ pub fn source_identity(root: &Path) -> Result<Vec<FileIdentity>> {
 /// Hash a sorted source inventory to associate executions with exact content.
 pub fn inventory_hash(files: &[FileIdentity]) -> Result<String> {
     Ok(format!("{:x}", Sha256::digest(serde_json::to_vec(files)?)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::normalize_text_bytes;
+
+    #[test]
+    fn canonical_text_hash_normalizes_crlf() {
+        assert_eq!(normalize_text_bytes(b"a\r\nb\r\n"), b"a\nb\n");
+    }
+
+    #[test]
+    fn canonical_text_hash_preserves_lone_cr() {
+        assert_eq!(normalize_text_bytes(b"a\rb"), b"a\rb");
+    }
 }

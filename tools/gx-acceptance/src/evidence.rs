@@ -8,7 +8,7 @@ use tiny_skia::Pixmap;
 
 use crate::{
     AcceptanceReport, CaseStandard, FileIdentity, Gate, GateOutcome, Result, Standard, Status,
-    aggregate, inventory_hash, sha256, source_identity, workspace_path,
+    aggregate, canonical_sha256, inventory_hash, sha256, source_identity, workspace_path,
 };
 
 #[derive(Debug, Deserialize)]
@@ -646,7 +646,7 @@ pub fn evaluate(
     evidence: &Path,
 ) -> Result<AcceptanceReport> {
     standard.validate()?;
-    let standard_hash = sha256(standard_path)?;
+    let standard_hash = canonical_sha256(standard_path)?;
     let source_files = source_identity(root)?;
     let source_hash = inventory_hash(&source_files)?;
     let receipt = if evidence.join("gx-run-receipt.json").exists() {

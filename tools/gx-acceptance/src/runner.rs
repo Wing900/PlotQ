@@ -6,7 +6,8 @@ use std::time::{Duration, Instant};
 
 use crate::evidence::{CommandReceipt, Receipt};
 use crate::{
-    AcceptanceReport, Result, Standard, evaluate, inventory_hash, sha256, source_identity,
+    AcceptanceReport, Result, Standard, canonical_sha256, evaluate, inventory_hash, sha256,
+    source_identity,
 };
 
 /// Execution permissions passed explicitly on this invocation's command line.
@@ -202,7 +203,7 @@ pub fn run(
     let mut receipt = Receipt {
         schema_version: 1,
         complete: false,
-        standard_sha256: sha256(standard_path)?,
+        standard_sha256: canonical_sha256(standard_path)?,
         source_sha256: inventory_hash(&source)?,
         commands: Vec::new(),
         execute_tests: flags.tests,
