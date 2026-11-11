@@ -10,7 +10,7 @@
 
 `stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前使用 `gpu-line-v1`：图像输入位于 `tests/fixtures/gpu-line-v1/`，测速位于 `tests/fixtures/gpu-line-timing-v1/`。独立实验结果不会自动转成统一回执。
 
-image/benchmark 执行仅支持 `gpu-line-v1`，其他 profile 明确拒绝。2026-11-11 首轮完整执行已跑通：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。首轮修正了三个关键 ROI，并修复语义日志识别；不得报告统一 PASS。完整执行和判定契约见 [开发手册](../../docx/10-unified-acceptance.md)，证据见 [首轮交接](../../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+image/benchmark 执行仅支持 `gpu-line-v1`，其他 profile 明确拒绝。2026-11-11 首轮完整执行已跑通；C03 基础版收尾复验 `output/2026-11-11/150452-accept-gpu-line-c03-final/` 仍为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。首轮修正了三个关键 ROI，并修复语义日志识别；不得报告统一 PASS。完整执行和判定契约见 [开发手册](../../docx/10-unified-acceptance.md)，证据见 [C03 收尾](../../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
 ## 当前未完成的判定条件
 

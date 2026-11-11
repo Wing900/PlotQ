@@ -1,6 +1,6 @@
 # GPU 折线主路线与 lyon 退出计划
 
-决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Miter/Bevel、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 统一五闸门首轮为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。验证交接见 [GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Miter/Bevel、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `150452` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，Round 未实现。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
 ## 1. 来源与工作区
 
@@ -83,7 +83,8 @@ LineRenderer::encode(&existing_pass, &plan)
 2. GPU 子集：**首版已实现**。2D 线性/反向轴、单色 opaque、屏幕宽度、Butt cap、Miter/Bevel join、miter limit、MSAA 4x；NaN/Inf 断线、重复点与空/单点策略由 prepare 分段。dash、透明、Round、曲线后续单列。
 3. 接入：**首版完成**。Surface/离屏/窗口 demo/诊断已改用 `LineRenderRequest`；同帧先 prepare，再在一个已有 render pass 中 clear 一次并编码多线/多 run。
 4. 验证：**已执行**。核心 45/45、验收工具 15/15、workspace 全 feature 测试 60/60；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获成功；静态/缩放/更新性能已测量。
-5. 统一验收：**首轮已执行**。`gpu-line-v1` 五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。首轮修复语义日志误判、三个 ROI 漏检与冻结输入 CRLF 身份问题；图像阈值、性能预算、SSIM、资源 runner 仍未冻结/实现。详见 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+5. 统一验收：**C03 基础版收尾已执行**。最终运行 `output/2026-11-11/150452-accept-gpu-line-c03-final/` 的 `gpu-line-v1` 五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。最终源码 `7f998c16…`，23 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 仍未冻结/实现。详见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+6. 后续：C04 矩形绘图区裁剪尚未实现；Round cap/join 由后续能力扩展负责，当前接口仍显式拒绝。
 
 ## 6. 精度和验收
 

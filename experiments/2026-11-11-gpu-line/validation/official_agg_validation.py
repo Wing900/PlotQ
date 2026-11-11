@@ -118,7 +118,7 @@ def render_frame(frame: dict, directory: Path) -> dict:
     write_new_json(directory / "baseline-identity.json", identity)
     figure.clear()
     return {
-        "case": directory.parent.parent.name,
+        "case": directory.parent.name,
         "frame": directory.name,
         "reference_sha256": identity["reference_sha256"],
         "width": width,
