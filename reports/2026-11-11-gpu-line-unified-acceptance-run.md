@@ -1,4 +1,4 @@
-> **后续（2026-11-11）**：C03 基础版收尾复验最终运行 `output/2026-11-11/150452-accept-gpu-line-c03-final/`，源码 `7f998c16…`，exit 2，五闸门状态不变（工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN）。修复了 Agg 根身份 `case` 元数据并重跑；候选/参考 PNG 与修复前一致。small p95 与 dense p95 仍退化，预算未冻结。详见 [C03 基础版收尾](2026-11-11-gpu-line-c03-closure.md)。下文保留首轮原始事实。
+> **后续（2026-11-11）**：C03 基础版收尾复验最终运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/`，源码 `77d852…`，exit 2，五闸门状态不变（工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN）。修复了 Agg 根身份 `case` 元数据与 CRLF/LF source/standard 哈希口径并重跑；候选/参考 PNG 与修复前一致。small p95 与 dense p95 仍退化，预算未冻结。详见 [C03 基础版收尾](2026-11-11-gpu-line-c03-closure.md)。下文保留首轮原始事实。
 
 # GPU line 统一验收首轮完整执行
 

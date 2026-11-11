@@ -207,11 +207,11 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 ### 5.3 2026-11-11 C03 基础版收尾复验
 
-最终运行 `output/2026-11-11/150452-accept-gpu-line-c03-final/`，源码哈希 `7f998c16…`，标准哈希 `a81a8684…`，exit 2。五闸门状态与首轮一致：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
+最终运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/`，源码哈希 `77d852…`，标准哈希 `a81a8684…`，exit 2。五闸门状态与首轮一致：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
 
-最终六组五轮配对：small-static / small-pan / small-update 的最低 p50 提速为 1.1138× / 1.2154× / 0.9082×，最差 p95 变化为 +384.69% / +241.61% / +291.61%；dense-static / dense-pan / dense-update 的最低 p50 提速为 3.1335× / 2.8760× / 2.0045×，最差 p95 变化为 +17.69% / +38.52% / +12.04%；峰值 RSS 约 115–119 MB。静态/视图更新的扫描、点上传、run-id 上传和 buffer 创建为 0；全量更新按设计扫描/上传全部点。端点包含离屏读回，不能当作窗口显示性能。
+最终六组五轮配对：small-static / small-pan / small-update 的最低 p50 提速为 1.0831× / 1.1182× / 0.7442×，最差 p95 变化为 +272.37% / +192.11% / +250.16%；dense-static / dense-pan / dense-update 的最低 p50 提速为 3.4339× / 3.0035× / 2.1084×，最差 p95 变化为 -2.90% / -3.01% / +14.15%；峰值 RSS 约 115–119 MB。静态/视图更新的扫描、点上传、run-id 上传和 buffer 创建为 0；全量更新按设计扫描/上传全部点。端点包含离屏读回，不能当作窗口显示性能。
 
-同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`150642`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪和 Round 不在本轮范围。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
+同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪和 Round 不在本轮范围。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
 
 `evaluate` 从证据目录读取 `performance.json`。缺少测速数据时性能为 `NOT_RUN`。数据对应旧标准或旧源码时也为 `NOT_RUN`。标准尚未指定参考版本、场景和预算时为 `REVIEW_REQUIRED`。格式错误、样本不足、输入身份不符或超出预算时为 `FAIL`。
 

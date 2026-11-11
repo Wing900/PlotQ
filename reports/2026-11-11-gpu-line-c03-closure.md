@@ -1,9 +1,9 @@
 # GPU line C03 基础版收尾验证
 
 日期：2026-11-11
-基础版提交：`HEAD`（本任务提交；SHA 见最终交付消息）
-最终完整运行：`output/2026-11-11/150452-accept-gpu-line-c03-final/`
-最终只读 evaluate：`output/2026-11-11/150642-accept-gpu-line-c03-evaluate/`
+基础版提交：`a6990b4`（元数据/报告）+ `fd691dd`（canonical hash 工具修复）；交接文档提交见最终交付消息
+最终完整运行：`output/2026-11-11/152403-accept-gpu-line-c03-canonical/`
+最终只读 evaluate：`output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate/`
 
 ## 0. 状态分开记录
 
@@ -66,7 +66,7 @@ execution=NONE
 
 ```powershell
 cargo accept run --standard acceptance/standards/gpu-line-v1.json `
-  --output output/2026-11-11/150452-accept-gpu-line-c03-final `
+  --output output/2026-11-11/152403-accept-gpu-line-c03-canonical `
   --execute-tests --execute-images --execute-benchmarks
 ```
 
@@ -76,7 +76,7 @@ cargo accept run --standard acceptance/standards/gpu-line-v1.json `
 exit 2
 overall REVIEW_REQUIRED
 standard_sha256  a81a86847670f100511eb491e1458d5bf595203c121d542c4b18e39716b622eb
-source_sha256    7f998c16e7566d85adb09067df75b85d407a4c1f4cc8fe729994a44f7c994308
+source_sha256    77d852edc8fcf694c18f78897d629d72972c0bde61eeec26f2dbd4c3b7006aad
 ```
 
 `gx-run-receipt.json` 记录 **73 条固定命令全部 exit 0、complete=true**。CLI 在聚合状态为 `REVIEW_REQUIRED` 时按约定返回 2，cargo 将其显示为“process didn't exit successfully”；这不是测试、图像或测速命令失败。
@@ -85,16 +85,16 @@ source_sha256    7f998c16e7566d85adb09067df75b85d407a4c1f4cc8fe729994a44f7c99430
 
 ```powershell
 cargo accept evaluate --standard acceptance/standards/gpu-line-v1.json `
-  --evidence output/2026-11-11/150452-accept-gpu-line-c03-final `
-  --output output/2026-11-11/150642-accept-gpu-line-c03-evaluate
+  --evidence output/2026-11-11/152403-accept-gpu-line-c03-canonical `
+  --output output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate
 ```
 
 结果：`REVIEW_REQUIRED`（exit 2），工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。
 `evidence_source`：
 
 ```text
-current_source_sha256   7f998c16...
-producer_source_sha256  7f998c16...
+current_source_sha256   77d852...
+producer_source_sha256  77d852...
 same_source_runner_receipt true
 image_source_relation   same_source_content
 ```
@@ -105,17 +105,17 @@ image_source_relation   same_source_content
 |---|---:|---|
 | `output/2026-11-11/150044-accept-gpu-line-c03` | 64 | 输出目录被预建，工具按设计拒绝覆盖；未执行检查 |
 | `output/2026-11-11/150050-accept-gpu-line-c03` | 2 | 修复根身份元数据前的完整运行；保留，不作为最终证据 |
-| `output/2026-11-11/150452-accept-gpu-line-c03-final` | 2 | 最终完整运行；`REVIEW_REQUIRED` |
-| `output/2026-11-11/150642-accept-gpu-line-c03-evaluate` | 2 | 最终只读复验；`REVIEW_REQUIRED` |
+| `output/2026-11-11/152403-accept-gpu-line-c03-canonical` | 2 | 最终完整运行；`REVIEW_REQUIRED` |
+| `output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate` | 2 | 最终只读复验；`REVIEW_REQUIRED` |
 
-`150050` 的候选/参考 PNG 与最终运行逐文件哈希一致；最终运行只修正了根 `baseline-identity.json` 的 `case` 元数据。该修复改变源码身份，所以使用新目录重跑并绑定 `7f998c16...`。
+`150050`、`150452`、`152403` 的候选/参考/差异 PNG 逐文件哈希一致；最终运行只修正了根 `baseline-identity.json` 的 `case` 元数据和 source/standard 哈希口径。两轮修复都改变源码身份，所以最终使用新目录重跑并绑定 `77d852...`。
 
 ## 3. 五闸门
 
 | 闸门 | 状态 | 证据 |
 |---|---|---|
 | Engineering | **PASS** | fmt、核心默认/GPU 构建、核心与验收工具严格 lint；命令、日志、源码/标准哈希一致 |
-| Semantics | **PASS** | 核心 45/45、验收工具 15/15；receipt 绑定最终源码 |
+| Semantics | **PASS** | 核心 45/45、验收工具 17/17；receipt 绑定最终源码 |
 | Image | **REVIEW_REQUIRED** | 23 帧重算，无硬失败；Baseline/阈值/负例/SSIM 未批准 |
 | Resources | **NOT_RUN** | 资源 runner 未实现；未用历史自述替代 |
 | Performance | **REVIEW_REQUIRED** | 六组五轮配对完成；速度/尾延迟/内存预算未冻结 |
@@ -148,14 +148,14 @@ git diff --check                                   PASS
 测试分布：
 
 ```text
-gx-acceptance lib             5 passed
+gx-acceptance lib             7 passed
 acceptance_contract          10 passed
 core lib                      3 passed
 axis_ticks_contract          24 passed
 gpu_line_contract            10 passed
 line2d_contract               8 passed
                              ---------
-workspace total              60 passed, 0 failed
+workspace total              62 passed, 0 failed
 ```
 
 缓存/旧计划契约：
@@ -237,10 +237,10 @@ all 23 candidate/reference shapes are 640x480 or 400x300 RGBA
 可审证据：
 
 ```text
-output/2026-11-11/150452-accept-gpu-line-c03-final/images/summary.md
-output/2026-11-11/150452-accept-gpu-line-c03-final/inspection/contact-1.png
-output/2026-11-11/150452-accept-gpu-line-c03-final/inspection/contact-2.png
-output/2026-11-11/150452-accept-gpu-line-c03-final/inspection/roi-*.png
+output/2026-11-11/152403-accept-gpu-line-c03-canonical/images/summary.md
+output/2026-11-11/152403-accept-gpu-line-c03-canonical/inspection/contact-1.png
+output/2026-11-11/152403-accept-gpu-line-c03-canonical/inspection/contact-2.png
+output/2026-11-11/152403-accept-gpu-line-c03-canonical/inspection/roi-*.png
 ```
 
 ## 6. 性能
@@ -258,12 +258,12 @@ Agg: draw + RGBA copy
 
 | workload | Agg p50 ms | GX p50 ms | 最低 p50 提速 | 最差 p95 变化 | 峰值 RSS |
 |---|---:|---:|---:|---:|---:|
-| small-static | 0.928 | 0.796 | 1.1138× | +384.69% | 115,073,024 B |
-| small-pan | 1.114 | 0.880 | 1.2154× | +241.61% | 115,310,592 B |
-| small-update | 0.991 | 1.051 | 0.9082× | +291.61% | 115,269,632 B |
-| dense-static | 2.954 | 0.856 | 3.1335× | +17.69% | 118,235,136 B |
-| dense-pan | 3.192 | 0.990 | 2.8760× | +38.52% | 118,628,352 B |
-| dense-update | 3.139 | 1.335 | 2.0045× | +12.04% | 119,222,272 B |
+| small-static | 1.312 | 0.906 | 1.0831× | +272.37% | 116,355,072 B |
+| small-pan | 1.493 | 1.237 | 1.1182× | +192.11% | 115,302,400 B |
+| small-update | 1.422 | 1.611 | 0.7442× | +250.16% | 115,290,112 B |
+| dense-static | 4.045 | 1.058 | 3.4339× | -2.90% | 118,308,864 B |
+| dense-pan | 4.240 | 1.369 | 3.0035× | -3.01% | 118,681,600 B |
+| dense-update | 4.153 | 1.857 | 2.1084× | +14.15% | 119,287,808 B |
 
 工作量（每帧）：
 
@@ -279,7 +279,7 @@ Agg: draw + RGBA copy
 - 静态与视图更新在 warmup 后零全点扫描、零点/run-id 上传、零 buffer 创建；
 - 全量更新按设计扫描/上传全部点；
 - 12N 顶点、2 draw/run 与实现声明一致；
-- dense 组 p50 有 2.00–3.13× 提升，但 p95 仍退化 12–39%；small 组 p50 只在 0.91–1.22× 区间，p95 退化 242–385%。这是一组不稳定的离屏读回尾延迟数据，不能据此宣称整体加速；
+- dense 组 p50 有 2.11–3.43× 提升，p95 变化为 -3% 到 +14%；small 组 p50 在 0.74–1.12× 区间，p95 退化 192–272%。这是一组不稳定的离屏读回尾延迟数据，不能据此宣称整体加速；
 - 峰值 RSS 约 115–119 MB；
 - 阈值、小图 p95 上限、内存预算和 Baseline 均未冻结，性能闸门保持 `REVIEW_REQUIRED`。
 
@@ -288,8 +288,10 @@ Agg: draw + RGBA copy
 - 修复 `experiments/2026-11-11-gpu-line/validation/official_agg_validation.py` 的根身份 case：
   - 旧：`directory.parent.parent.name`，所有帧写成 `"cases"`；
   - 新：`directory.parent.name`，最终 23 帧正确对应 20 个 case。
-- 最终运行 `150452` 的参考/候选/差异 PNG 与修复前 `150050` 逐文件哈希一致；本修复只改证据身份元数据，不改产品渲染。
+- 修复 acceptance 工具的源码/标准身份哈希：源码和标准文本在哈希前做 Git 风格 CRLF→LF 规范化；输入 fixture、图像、日志仍按原始字节哈希。这样 Windows CRLF 工作区与 LF checkout 得到同一 `source_sha256` / `standard_sha256`。
+- 最终运行 `152403` 的参考/候选/差异 PNG 与 `150452`、`150050` 逐文件哈希一致；两轮修复分别只改证据身份元数据和哈希口径，不改产品渲染。
 - 预建输出目录 `150044` 被工具以 exit 64 拒绝，未执行检查；这是防覆盖保护，不属于验收失败。
+- `151230` 的 post-commit evaluate 与另一助手未提交的 v2/render-completion 改动并发，`receipt()` 重算源码时看到变化，性能闸门报 FAIL；该目录保留为并发失败证据，不作为最终结论。干净 checkout 的 `152837` 是最终复验。
 - 未发现声明范围内的产品渲染缺陷；未通过改官方图、删场景或放宽阈值求通过。
 
 ## 8. 待批准与后续
@@ -347,9 +349,9 @@ LineAppearance { cap, join, miter_limit }
 最终证据绑定：
 
 ```text
-source_sha256    7f998c16e7566d85adb09067df75b85d407a4c1f4cc8fe729994a44f7c994308
+source_sha256    77d852edc8fcf694c18f78897d629d72972c0bde61eeec26f2dbd4c3b7006aad
 standard_sha256  a81a86847670f100511eb491e1458d5bf595203c121d542c4b18e39716b622eb
-baseline_sha256  783f387054e148b717089a6dfa1a6a7130abf152052fcfcd94af8a9e6a13699c
+baseline_sha256  692a2b56a821adaeb3406691595ab3416d7ec6a9a81a496f7e2129cd4b99dea4
 environment_sha256 ac2d1e30f60adac4d6dd431ea02ba10abc484584e730e25a8a5becc2b1a71627
 ```
 

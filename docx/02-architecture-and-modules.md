@@ -56,7 +56,7 @@ matplotlib-GX-dev/
 
 Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当前依赖，构建缓存进入 output/build/cargo。Python 构建与根 pyproject.toml 在绑定任务接入。先通过 Rust module 隔离职责，需要独立发布或依赖隔离时再拆 crate。当前源码契约见 [07](07-line2d-first-module.md)。
 
-当前核心已实现 model、`solve::LinearTransform`、`solve::axis` 的线性刻度定位/格式化子集、`geometry::finite_runs`，以及 `render::line` 的首版 2D GPU 折线；不再直接依赖 lyon。solve 与 geometry 不依赖 wgpu 或 Python；`render/line` 通过 `gpu` feature 编译，只接收外层提供的 target，不拥有窗口或第二套 device/queue。构建、严格 lint 与 Naga WGSL 解析/验证结果见 [GPU 折线首版实现交接](../reports/2026-11-11-gpu-line-implementation.md)。2026-11-11 统一运行已执行核心 45/45、验收工具 15/15、workspace 全 feature 60/60 测试与真实 GPU 图像/配对测速；五闸门总状态 REVIEW_REQUIRED。线性轴官方对照 15/15 MATCH 属于历史证据；旧 43 个回归结果不能证明当前树，stroke 专用用例已随旧实现删除。
+当前核心已实现 model、`solve::LinearTransform`、`solve::axis` 的线性刻度定位/格式化子集、`geometry::finite_runs`，以及 `render::line` 的首版 2D GPU 折线；不再直接依赖 lyon。solve 与 geometry 不依赖 wgpu 或 Python；`render/line` 通过 `gpu` feature 编译，只接收外层提供的 target，不拥有窗口或第二套 device/queue。构建、严格 lint 与 Naga WGSL 解析/验证结果见 [GPU 折线首版实现交接](../reports/2026-11-11-gpu-line-implementation.md)。2026-11-11 统一运行已执行核心 45/45、验收工具 17/17、workspace 全 feature 62/62 测试与真实 GPU 图像/配对测速；五闸门总状态 REVIEW_REQUIRED。线性轴官方对照 15/15 MATCH 属于历史证据；旧 43 个回归结果不能证明当前树，stroke 专用用例已随旧实现删除。
 
 | 核心模块 | 职责与契约 | 典型验证 |
 |---|---|---|

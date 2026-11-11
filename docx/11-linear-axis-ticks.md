@@ -1,6 +1,6 @@
 # 线性坐标轴刻度模块
 
-状态：experimental / validation evidence present; not accepted。验证记录：axis 正式测试 24/24、官方数值对照 15/15 MATCH；这些用例已随 2026-11-11 统一运行在核心 45/45 中再次通过，workspace 全 feature 测试 60/60。微基准已测量，性能阈值未冻结。轴尚未接入完整图表或文字布局，能力保持 experimental。算法来源、兼容差异和交接见 [线性轴刻度报告](../reports/2026-11-11-linear-axis-ticks.md)。
+状态：experimental / validation evidence present; not accepted。验证记录：axis 正式测试 24/24、官方数值对照 15/15 MATCH；这些用例已随 2026-11-11 统一运行在核心 45/45 中再次通过，workspace 全 feature 测试 62/62。微基准已测量，性能阈值未冻结。轴尚未接入完整图表或文字布局，能力保持 experimental。算法来源、兼容差异和交接见 [线性轴刻度报告](../reports/2026-11-11-linear-axis-ticks.md)。
 
 ## 1. 职责与边界
 

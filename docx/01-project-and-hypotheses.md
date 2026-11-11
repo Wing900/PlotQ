@@ -13,11 +13,11 @@
 ## 2. 当前真实状态
 
 - 官方源码镜像已存在；锁定信息见项目 README。
-- GX 已实现 experimental Line2D 数据/原子更新、f64 LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线与线性轴刻度；旧 CPU/lyon StrokeGenerator 和旧 mesh renderer 已删除。旧 4 组官方 Agg 与 tiny-skia CPU 网格诊断、四场景 GPU 候选均为历史结果（REVIEW_REQUIRED），对应实现已退出，不能证明新管线正确或更快。本次完成删除、首版 GPU 管线、接口、构建与真实 GPU 验证：核心 45/45、验收工具 15/15、workspace 全 feature 测试 60/60、23 帧官方 Agg 对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、typed rejection 与六组五轮配对测速。统一五闸门首轮总状态 REVIEW_REQUIRED，图像/性能待审、资源 NOT_RUN。
+- GX 已实现 experimental Line2D 数据/原子更新、f64 LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线与线性轴刻度；旧 CPU/lyon StrokeGenerator 和旧 mesh renderer 已删除。旧 4 组官方 Agg 与 tiny-skia CPU 网格诊断、四场景 GPU 候选均为历史结果（REVIEW_REQUIRED），对应实现已退出，不能证明新管线正确或更快。本次完成删除、首版 GPU 管线、接口、构建与真实 GPU 验证：核心 45/45、验收工具 17/17、workspace 全 feature 测试 62/62、23 帧官方 Agg 对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、typed rejection 与六组五轮配对测速。统一五闸门首轮总状态 REVIEW_REQUIRED，图像/性能待审、资源 NOT_RUN。
 - 尚无本项目已验收的 GPU 图表、Baseline 图集或冻结性能预算；统一测试/图像入口已运行，资源 runner 仍未实现。
 - Cargo workspace 与依赖锁已建立；旧几何诊断实验 target 已删除，Python 绑定和 pyproject.toml 按后续任务建设。Line2D 模型契约见 [07](07-line2d-first-module.md)，旧描边契约已退役见 [09](09-stroke-generator.md)，新 GPU line 入口见 [12](12-gpu-line-primary-route.md)，其他候选模块的实现状态由模块文档和最近交接分别记录。
 - 独立 `.venv-baseline/` 已核验 Matplotlib 3.11.2 wheel、导入路径和 Agg；系统 Python 的 3.10.8 保持独立。尚无经审核冻结的图像 Baseline 和阈值；当前实验产物以实际报告为准。
-- 已执行本次构建、严格 lint、Naga WGSL 验证、核心 45/45、验收工具 15/15 与 workspace 全 feature 60/60 测试；首轮统一五闸门结果见 [交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。线性轴官方对照 15/15 MATCH 与 Release 微基准属于历史证据，性能阈值未冻结。本次收尾建立本地 Git 提交，不 push。
+- 已执行本次构建、严格 lint、Naga WGSL 验证、核心 45/45、验收工具 17/17 与 workspace 全 feature 62/62 测试；首轮统一五闸门结果见 [交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。线性轴官方对照 15/15 MATCH 与 Release 微基准属于历史证据，性能阈值未冻结。本次收尾建立本地 Git 提交，不 push。
 
 ## 3. 为什么允许重构
 
