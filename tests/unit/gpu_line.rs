@@ -342,8 +342,8 @@ fn round_plan_counts_multiple_runs_without_crossing_breaks()
 }
 
 #[test]
-fn round_join_on_two_point_run_has_no_disc_or_join_pass(
-) -> Result<(), Box<dyn std::error::Error>> {
+fn round_join_on_two_point_run_has_no_disc_or_join_pass() -> Result<(), Box<dyn std::error::Error>>
+{
     let line = make_line(vec![[0.0, 0.0], [10.0, 0.0]])?;
     let mut preparer = LinePreparer::default();
     let outcome = preparer.prepare(&line, &view()?)?;

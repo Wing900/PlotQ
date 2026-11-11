@@ -65,7 +65,7 @@ Line2D f64 数据 + 显式 f64 view + cap/join 样式
 
 模块需要明确：显示坐标原点/轴向/单位、point/DPI 换算、f64→f32 策略、退化输入、cap/join、裁剪所属阶段、容量限制、错误与缓冲区所有权。当前 `geometry::finite_runs` 保留复用；CPU prepare、静态 WGSL 与首版 GPU 绘制已实现。2026-11-11 首轮统一运行已完成 23 帧官方 Agg 图像对照与六组五轮配对测速；图像/性能预算未冻结，结论保持 REVIEW_REQUIRED。
 
-旧 lyon 三角化已删除，不再作为第三方候选或 fallback。首版目标为 2D 线性轴、opaque、Butt cap、Miter/Bevel join、MSAA 4x；dash、透明、Round 和 CPU 几何 fallback 明确拒绝。
+旧 lyon 三角化已删除，不再作为第三方候选或 fallback。首版目标为 2D 线性轴、opaque、Butt/Round cap、Miter/Bevel/Round join、MSAA 4x；dash、透明、Square cap 和 CPU 几何 fallback 明确拒绝。
 
 首次对照使用同一份中立输入：直线、折线拐角、NaN 断点、重复点、宽度变化、反向轴与大偏移坐标。逐项核对输入/编码，再用冻结官方 Agg 输出检查描边轮廓及端点/连接区域。新 GPU 绘制首轮已执行；历史 mesh 图片仍不能当成本次 GPU line 验收。
 

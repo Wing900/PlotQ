@@ -745,11 +745,13 @@ pub fn evaluate(
         gates.push(outcome(gate, required, status, detail));
     }
     let status = aggregate(&gates)?;
-    let producer = read_json(&image_root.join(if crate::is_gpu_line_profile(&standard.id) {
-        "gpu-line-evidence.json"
-    } else {
-        "run.json"
-    }))
+    let producer = read_json(
+        &image_root.join(if crate::is_gpu_line_profile(&standard.id) {
+            "gpu-line-evidence.json"
+        } else {
+            "run.json"
+        }),
+    )
     .ok();
     let producer_hash = producer
         .as_ref()

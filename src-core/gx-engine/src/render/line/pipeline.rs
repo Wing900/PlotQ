@@ -186,31 +186,37 @@ pub(crate) fn create_pipelines(
         device,
         &shader,
         &pipeline_layout,
-        format,
-        sample_count,
-        wgpu::PrimitiveTopology::TriangleStrip,
-        "vs_segment",
-        "GX line segment pipeline",
+        PipelineSpec {
+            format,
+            sample_count,
+            topology: wgpu::PrimitiveTopology::TriangleStrip,
+            vertex_entry: "vs_segment",
+            label: "GX line segment pipeline",
+        },
     );
     let join = create_pipeline(
         device,
         &shader,
         &pipeline_layout,
-        format,
-        sample_count,
-        wgpu::PrimitiveTopology::TriangleStrip,
-        "vs_join",
-        "GX line join pipeline",
+        PipelineSpec {
+            format,
+            sample_count,
+            topology: wgpu::PrimitiveTopology::TriangleStrip,
+            vertex_entry: "vs_join",
+            label: "GX line join pipeline",
+        },
     );
     let disc = create_pipeline(
         device,
         &shader,
         &pipeline_layout,
-        format,
-        sample_count,
-        wgpu::PrimitiveTopology::TriangleList,
-        "vs_disc",
-        "GX line round cap/join pipeline",
+        PipelineSpec {
+            format,
+            sample_count,
+            topology: wgpu::PrimitiveTopology::TriangleList,
+            vertex_entry: "vs_disc",
+            label: "GX line round cap/join pipeline",
+        },
     );
     if let Some(error) = pollster::block_on(error_scope.pop()) {
         return Err(LineError::Pipeline(error.to_string()));
@@ -223,27 +229,31 @@ pub(crate) fn create_pipelines(
     })
 }
 
+struct PipelineSpec<'a> {
+    format: wgpu::TextureFormat,
+    sample_count: u32,
+    topology: wgpu::PrimitiveTopology,
+    vertex_entry: &'a str,
+    label: &'a str,
+}
+
 fn create_pipeline(
     device: &wgpu::Device,
     shader: &wgpu::ShaderModule,
     layout: &wgpu::PipelineLayout,
-    format: wgpu::TextureFormat,
-    sample_count: u32,
-    topology: wgpu::PrimitiveTopology,
-    vertex_entry: &str,
-    label: &str,
+    spec: PipelineSpec<'_>,
 ) -> wgpu::RenderPipeline {
     device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-        label: Some(label),
+        label: Some(spec.label),
         layout: Some(layout),
         vertex: wgpu::VertexState {
             module: shader,
-            entry_point: Some(vertex_entry),
+            entry_point: Some(spec.vertex_entry),
             compilation_options: Default::default(),
             buffers: &[],
         },
         primitive: wgpu::PrimitiveState {
-            topology,
+            topology: spec.topology,
             strip_index_format: None,
             front_face: wgpu::FrontFace::Ccw,
             cull_mode: None,
@@ -253,7 +263,7 @@ fn create_pipeline(
         },
         depth_stencil: None,
         multisample: wgpu::MultisampleState {
-            count: sample_count,
+            count: spec.sample_count,
             mask: !0,
             alpha_to_coverage_enabled: false,
         },
@@ -262,7 +272,7 @@ fn create_pipeline(
             entry_point: Some("fs_main"),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
-                format,
+                format: spec.format,
                 blend: Some(wgpu::BlendState::REPLACE),
                 write_mask: wgpu::ColorWrites::ALL,
             })],

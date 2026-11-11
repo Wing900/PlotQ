@@ -403,16 +403,16 @@ impl LineResources {
                 .ok_or(LineError::InvalidConfiguration {
                     name: "line uniform buffer",
                 })?;
-            let uniforms = LineUniforms::new(
+            let uniforms = LineUniforms::new(LineUniformInput {
                 anchor_offset,
                 scale,
                 target,
                 half_width,
                 appearance,
                 arc_segments,
-                line.style().color,
-                plan.point_count,
-            )?;
+                color_srgb: line.style().color,
+                point_count: plan.point_count,
+            })?;
             queue.write_buffer(&buffers.uniform, 0, &uniforms.to_bytes());
             self.uniform_key = Some(key);
             uniform_upload_bytes = UNIFORM_BYTES;
@@ -584,6 +584,18 @@ fn pack_run_ids(prepared: &PreparedLine) -> Result<Vec<u8>, LineError> {
     Ok(bytes)
 }
 
+/// Inputs for one 64-byte line uniform write.
+struct LineUniformInput {
+    anchor_offset: [f64; 2],
+    scale: [f64; 2],
+    target: LineTargetInfo,
+    half_width: f32,
+    appearance: LineAppearance,
+    arc_segments: u32,
+    color_srgb: [f32; 4],
+    point_count: u32,
+}
+
 /// 64-byte uniform layout. Offsets must match `Uniforms` in `line.wgsl`.
 struct LineUniforms {
     anchor_offset: [f32; 2],
@@ -599,38 +611,29 @@ struct LineUniforms {
 }
 
 impl LineUniforms {
-    fn new(
-        anchor_offset: [f64; 2],
-        scale: [f64; 2],
-        target: LineTargetInfo,
-        half_width: f32,
-        appearance: LineAppearance,
-        arc_segments: u32,
-        color_srgb: [f32; 4],
-        point_count: u32,
-    ) -> Result<Self, LineError> {
+    fn new(input: LineUniformInput) -> Result<Self, LineError> {
         let anchor_offset = [
-            finite_f32(anchor_offset[0], "anchor_offset")?,
-            finite_f32(anchor_offset[1], "anchor_offset")?,
+            finite_f32(input.anchor_offset[0], "anchor_offset")?,
+            finite_f32(input.anchor_offset[1], "anchor_offset")?,
         ];
         let scale = [
-            finite_f32(scale[0], "scale")?,
-            finite_f32(scale[1], "scale")?,
+            finite_f32(input.scale[0], "scale")?,
+            finite_f32(input.scale[1], "scale")?,
         ];
-        if !half_width.is_finite() || half_width <= 0.0 {
+        if !input.half_width.is_finite() || input.half_width <= 0.0 {
             return Err(LineError::InvalidConfiguration { name: "half_width" });
         }
-        if !(MIN_ARC_SEGMENTS..=MAX_ARC_SEGMENTS).contains(&arc_segments) {
+        if !(MIN_ARC_SEGMENTS..=MAX_ARC_SEGMENTS).contains(&input.arc_segments) {
             return Err(LineError::InvalidConfiguration {
                 name: "arc_segments",
             });
         }
-        let join_mode = match appearance.join {
+        let join_mode = match input.appearance.join {
             LineJoin::Miter => 0,
             LineJoin::Bevel => 1,
             LineJoin::Round => 2,
         };
-        let cap_mode = match appearance.cap {
+        let cap_mode = match input.appearance.cap {
             LineCap::Butt => 0,
             LineCap::Round => 1,
             LineCap::Square => {
@@ -642,19 +645,19 @@ impl LineUniforms {
         Ok(Self {
             anchor_offset,
             scale,
-            viewport: [target.width as f32, target.height as f32],
-            half_width,
-            miter_limit: appearance.miter_limit,
+            viewport: [input.target.width as f32, input.target.height as f32],
+            half_width: input.half_width,
+            miter_limit: input.appearance.miter_limit,
             color: [
-                srgb_to_linear(color_srgb[0]),
-                srgb_to_linear(color_srgb[1]),
-                srgb_to_linear(color_srgb[2]),
-                color_srgb[3],
+                srgb_to_linear(input.color_srgb[0]),
+                srgb_to_linear(input.color_srgb[1]),
+                srgb_to_linear(input.color_srgb[2]),
+                input.color_srgb[3],
             ],
-            point_count,
+            point_count: input.point_count,
             join_mode,
             cap_mode,
-            arc_segments,
+            arc_segments: input.arc_segments,
         })
     }
 
@@ -754,38 +757,47 @@ mod tests {
         assert_eq!(u32_at(60), 24);
     }
 
+    fn arc_segments(value: f64) -> u32 {
+        match super::arc_segments_for_half_width(value) {
+            Ok(value) => value,
+            Err(error) => panic!("arc segment calculation failed: {error}"),
+        }
+    }
+
     #[test]
     fn arc_segments_track_half_width_and_stay_bounded() {
-        assert_eq!(super::arc_segments_for_half_width(0.1).unwrap(), 8);
-        assert_eq!(super::arc_segments_for_half_width(1.0).unwrap(), 8);
-        let medium = super::arc_segments_for_half_width(10.0).unwrap();
+        assert_eq!(arc_segments(0.1), 8);
+        assert_eq!(arc_segments(1.0), 8);
+        let medium = arc_segments(10.0);
         assert!((12..=20).contains(&medium), "unexpected medium N={medium}");
-        assert_eq!(super::arc_segments_for_half_width(1000.0).unwrap(), 32);
+        assert_eq!(arc_segments(1000.0), 32);
         assert!(super::arc_segments_for_half_width(0.0).is_err());
         assert!(super::arc_segments_for_half_width(f64::NAN).is_err());
     }
 
     #[test]
     fn uniform_round_modes_and_arc_segments_are_encoded() {
-        let uniforms = LineUniforms::new(
-            [0.0, 0.0],
-            [64.0, 48.0],
-            LineTargetInfo {
+        let uniforms = match LineUniforms::new(super::LineUniformInput {
+            anchor_offset: [0.0, 0.0],
+            scale: [64.0, 48.0],
+            target: LineTargetInfo {
                 width: 640,
                 height: 480,
                 sample_count: 4,
             },
-            3.0,
-            LineAppearance {
+            half_width: 3.0,
+            appearance: LineAppearance {
                 cap: LineCap::Round,
                 join: LineJoin::Round,
                 miter_limit: 4.0,
             },
-            24,
-            [0.0, 0.0, 0.0, 1.0],
-            9,
-        )
-        .expect("round uniform must be valid");
+            arc_segments: 24,
+            color_srgb: [0.0, 0.0, 0.0, 1.0],
+            point_count: 9,
+        }) {
+            Ok(value) => value,
+            Err(error) => panic!("round uniform failed: {error}"),
+        };
         let bytes = uniforms.to_bytes();
         let u32_at = |offset: usize| {
             let mut slot = [0_u8; 4];

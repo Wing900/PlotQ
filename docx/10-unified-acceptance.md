@@ -12,6 +12,7 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 |---|---|---|
 | engineering-v1 | [engineering-v1.json](../acceptance/standards/engineering-v1.json) | 本 profile 的格式、构建和 lint 等工程检查；通过仅代表该工程范围 |
 | `gpu-line-v1` | [gpu-line-v1.json](../acceptance/standards/gpu-line-v1.json) | 五闸门；20 场景/23 帧、六组配对工作量；Baseline/阈值待审核，完整验收尚未通过 |
+| `gpu-line-round-v1` | [gpu-line-round-v1.json](../acceptance/standards/gpu-line-round-v1.json) | 五闸门；19 场景/22 帧 Round cap/join、六组配对工作量；Baseline/阈值待审核，资源 runner 未实现 |
 | `stroke-gpu-v1` | [stroke-gpu-v1.json](../acceptance/standards/stroke-gpu-v1.json) | **已退役**：曾针对已删除的 CPU/lyon 描边 mesh 与旧 GPU renderer；不适用于当前 GPU line，历史证据不能 PASS |
 
 标准声明 required/optional 检查和版本身份。required 列表为空属于配置错误；required 任意项缺失、未运行、不支持或待审核时，整体无法 PASS。optional 的高分和通过数量无法补偿 required 缺项。标准版本、阈值、用例分母和支持范围的变化需要审查，不能通过改标准关闭实际回归。
@@ -211,7 +212,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 最终六组五轮配对：small-static / small-pan / small-update 的最低 p50 提速为 1.0831× / 1.1182× / 0.7442×，最差 p95 变化为 +272.37% / +192.11% / +250.16%；dense-static / dense-pan / dense-update 的最低 p50 提速为 3.4339× / 3.0035× / 2.1084×，最差 p95 变化为 -2.90% / -3.01% / +14.15%；峰值 RSS 约 115–119 MB。静态/视图更新的扫描、点上传、run-id 上传和 buffer 创建为 0；全量更新按设计扫描/上传全部点。端点包含离屏读回，不能当作窗口显示性能。
 
-同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪和 Round 不在本轮范围。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
+同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪不在本轮范围；Round cap/join 已另立 `gpu-line-round-v1` 标准与证据。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
 
 `evaluate` 从证据目录读取 `performance.json`。缺少测速数据时性能为 `NOT_RUN`。数据对应旧标准或旧源码时也为 `NOT_RUN`。标准尚未指定参考版本、场景和预算时为 `REVIEW_REQUIRED`。格式错误、样本不足、输入身份不符或超出预算时为 `FAIL`。
 

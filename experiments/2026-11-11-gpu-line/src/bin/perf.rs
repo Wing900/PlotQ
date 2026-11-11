@@ -88,10 +88,7 @@ fn main() -> Result<()> {
         None => LineJoin::Miter,
     };
     let width_points = match arguments.next() {
-        Some(value) => value
-            .to_str()
-            .ok_or("invalid width")?
-            .parse::<f64>()?,
+        Some(value) => value.to_str().ok_or("invalid width")?.parse::<f64>()?,
         None => 2.0,
     };
     if arguments.next().is_some() {
@@ -393,7 +390,8 @@ fn join_name(join: LineJoin) -> &'static str {
     }
 }
 
-fn peak_rss() -> Option<u64> {    let query = format!("(Get-Process -Id {}).PeakWorkingSet64", std::process::id());
+fn peak_rss() -> Option<u64> {
+    let query = format!("(Get-Process -Id {}).PeakWorkingSet64", std::process::id());
     let output = Command::new("powershell.exe")
         .args(["-NoProfile", "-NonInteractive", "-Command", &query])
         .output()

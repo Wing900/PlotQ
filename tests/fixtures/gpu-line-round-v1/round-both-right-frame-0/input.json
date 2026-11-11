@@ -1,0 +1,81 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 8.0,
+      "cap": "round",
+      "join": "round",
+      "miter_limit": 4.0,
+      "visible": true,
+      "points": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          2.0
+        ],
+        [
+          5.0,
+          8.0
+        ]
+      ]
+    }
+  ],
+  "rois": [
+    {
+      "name": "join",
+      "bounds": [
+        272,
+        336,
+        368,
+        432
+      ],
+      "invariant": "compare"
+    },
+    {
+      "name": "first-cap",
+      "bounds": [
+        96,
+        352,
+        160,
+        416
+      ],
+      "invariant": "compare"
+    },
+    {
+      "name": "last-cap",
+      "bounds": [
+        288,
+        64,
+        352,
+        128
+      ],
+      "invariant": "compare"
+    }
+  ]
+}
