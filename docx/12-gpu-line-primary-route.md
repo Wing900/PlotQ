@@ -1,6 +1,6 @@
 # GPU 折线主路线与 lyon 退出计划
 
-决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Round cap、Miter/Bevel/Round join、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `152403` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，本轮未实现；Round cap/join 已实现并建立 `gpu-line-round-v1` 独立标准与证据。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Round cap、Miter/Bevel/Round join、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `152403` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，本轮未实现；Round cap/join 已实现并建立 `gpu-line-round-v1` 独立标准与证据。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[Round cap/join](../reports/2026-11-11-gpu-line-round-cap-join.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
 ## 1. 来源与工作区
 

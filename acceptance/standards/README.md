@@ -9,7 +9,7 @@
 | `gpu-line-round-v1.json` | engineering / semantics / image / resources / performance | 19 场景、22 帧 Round cap/join；128/16384 点 × static/pan/update 六测速规格 | Round fan 固定执行入口；图像/性能待审核；资源 runner 尚未实现 |
 | `stroke-gpu-v1.json` | 已退役（历史 profile） | `tests/fixtures/stroke-v1` 四场景（历史输入） | 曾针对已删除的 CPU/lyon stroke mesh 与 wgpu 离屏绘制；**不适用于当前 GPU line 路线** |
 
-`stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前使用 `gpu-line-v1` 与 `gpu-line-round-v1`：Round 图像输入位于 `tests/fixtures/gpu-line-round-v1/`，测速位于 `tests/fixtures/gpu-line-round-timing-v1/`。独立实验结果不会自动转成统一回执。
+`stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前使用 `gpu-line-v1` 与 `gpu-line-round-v1`：Round 图像输入位于 `tests/fixtures/gpu-line-round-v1/`，测速位于 `tests/fixtures/gpu-line-round-timing-v1/`。Round 实现与证据见 [Round cap/join 报告](../../reports/2026-11-11-gpu-line-round-cap-join.md)。独立实验结果不会自动转成统一回执。
 
 image/benchmark 执行支持 `gpu-line-v1` 与 `gpu-line-round-v1`，其他 profile 明确拒绝。2026-11-11 首轮完整执行已跑通；C03 基础版收尾复验 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 仍为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。首轮修正了三个关键 ROI，并修复语义日志识别；不得报告统一 PASS。完整执行和判定契约见 [开发手册](../../docx/10-unified-acceptance.md)，证据见 [C03 收尾](../../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
