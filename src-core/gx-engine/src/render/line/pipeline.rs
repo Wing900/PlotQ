@@ -2,8 +2,8 @@ use std::ops::Range;
 
 use crate::model::LineId;
 
-use super::LineError;
 use super::resources::LineUpdate;
+use super::{LineCap, LineError, LineJoin};
 
 /// Outer-owned target metadata for one line frame.
 ///
@@ -28,9 +28,13 @@ pub struct LineDrawStats {
     pub point_count: u32,
     /// Vertices submitted by segment strips.
     pub segment_vertex_count: u64,
-    /// Vertices submitted by join strips.
+    /// Vertices submitted by join strips. Zero when Round joins replace the strip.
     pub join_vertex_count: u64,
-    /// Non-indexed draw calls: two per finite run.
+    /// Vertices submitted by the Round cap/join disc pass.
+    pub disc_vertex_count: u64,
+    /// Draw calls submitted by the Round cap/join disc pass.
+    pub disc_draw_calls: u32,
+    /// Total non-indexed draw calls across segment, join and disc passes.
     pub draw_calls: u32,
     /// Point bytes uploaded during this prepare call.
     pub point_upload_bytes: u64,
@@ -48,6 +52,9 @@ pub struct LineDrawStats {
 pub(crate) struct PlannedLine {
     pub(crate) id: LineId,
     pub(crate) runs: Vec<Range<u32>>,
+    pub(crate) cap: LineCap,
+    pub(crate) join: LineJoin,
+    pub(crate) arc_segments: u32,
 }
 
 /// Prepared frame draw list. Resource uploads have already been queued before
@@ -100,6 +107,8 @@ impl LineFramePlan {
         self.stats.point_count += update.plan.point_count;
         self.stats.segment_vertex_count += update.plan.segment_vertex_count;
         self.stats.join_vertex_count += update.plan.join_vertex_count;
+        self.stats.disc_vertex_count += update.plan.disc_vertex_count;
+        self.stats.disc_draw_calls += update.plan.disc_draw_calls;
         self.stats.draw_calls += update.plan.draw_calls;
         self.stats.point_upload_bytes += update.point_upload_bytes;
         self.stats.run_id_upload_bytes += update.run_id_upload_bytes;
@@ -109,6 +118,9 @@ impl LineFramePlan {
         self.items.push(PlannedLine {
             id,
             runs: update.runs,
+            cap: update.appearance.cap,
+            join: update.appearance.join,
+            arc_segments: update.arc_segments,
         });
     }
 }
@@ -117,6 +129,7 @@ pub(crate) struct LinePipelines {
     pub(crate) bind_group_layout: wgpu::BindGroupLayout,
     pub(crate) segment: wgpu::RenderPipeline,
     pub(crate) join: wgpu::RenderPipeline,
+    pub(crate) disc: wgpu::RenderPipeline,
 }
 
 pub(crate) fn create_pipelines(
@@ -175,6 +188,7 @@ pub(crate) fn create_pipelines(
         &pipeline_layout,
         format,
         sample_count,
+        wgpu::PrimitiveTopology::TriangleStrip,
         "vs_segment",
         "GX line segment pipeline",
     );
@@ -184,8 +198,19 @@ pub(crate) fn create_pipelines(
         &pipeline_layout,
         format,
         sample_count,
+        wgpu::PrimitiveTopology::TriangleStrip,
         "vs_join",
         "GX line join pipeline",
+    );
+    let disc = create_pipeline(
+        device,
+        &shader,
+        &pipeline_layout,
+        format,
+        sample_count,
+        wgpu::PrimitiveTopology::TriangleList,
+        "vs_disc",
+        "GX line round cap/join pipeline",
     );
     if let Some(error) = pollster::block_on(error_scope.pop()) {
         return Err(LineError::Pipeline(error.to_string()));
@@ -194,6 +219,7 @@ pub(crate) fn create_pipelines(
         bind_group_layout,
         segment,
         join,
+        disc,
     })
 }
 
@@ -203,6 +229,7 @@ fn create_pipeline(
     layout: &wgpu::PipelineLayout,
     format: wgpu::TextureFormat,
     sample_count: u32,
+    topology: wgpu::PrimitiveTopology,
     vertex_entry: &str,
     label: &str,
 ) -> wgpu::RenderPipeline {
@@ -216,7 +243,7 @@ fn create_pipeline(
             buffers: &[],
         },
         primitive: wgpu::PrimitiveState {
-            topology: wgpu::PrimitiveTopology::TriangleStrip,
+            topology,
             strip_index_format: None,
             front_face: wgpu::FrontFace::Ccw,
             cull_mode: None,

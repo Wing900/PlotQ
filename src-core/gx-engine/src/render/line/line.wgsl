@@ -21,7 +21,7 @@ struct Uniforms {
     point_count: u32,
     join_mode: u32,
     cap_mode: u32,
-    _pad: u32,
+    arc_segments: u32,
 };
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
@@ -153,6 +153,27 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
         }
     }
     return to_ndc(corners[corner]);
+}
+
+// Round cap/join pass:
+// A triangle-list fan fills a full disc at each selected node. The disc is
+// additive with the segment rectangles: on the inner side it overlaps pixels
+// already covered by the rectangles, while on the outer side it supplies the
+// round cap/join. Opaque output means the overlap is color-neutral.
+@vertex
+fn vs_disc(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    let stride = 3u * u.arc_segments;
+    let node = vertex_index / stride;
+    let local = vertex_index % stride;
+    let tri = local / 3u;
+    let corner = local % 3u;
+    let p = screen_point(points[node]);
+
+    let arc_index = tri + select(0u, 1u, corner == 2u);
+    let angle = 6.283185307179586 * f32(arc_index) / f32(u.arc_segments);
+    let arc = p + vec2<f32>(cos(angle), sin(angle)) * u.half_width;
+    let position = select(arc, p, corner == 0u);
+    return to_ndc(position);
 }
 
 @fragment
