@@ -159,7 +159,9 @@ fn main() -> Result<()> {
             } else {
                 expected_segment
             };
-            let expected_draws = if join == LineJoin::Round {
+            let expected_draws = if cap == LineCap::Round && join == LineJoin::Round {
+                if points == 2 { 3 } else { 4 }
+            } else if join == LineJoin::Round {
                 if points == 2 { 1 } else { 2 }
             } else if cap == LineCap::Round {
                 4

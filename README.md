@@ -1,10 +1,10 @@
 # Matplotlib-GX
 
-**2026-11-11 整合：无读回完成等待与 Round 分支已整合。下文分支测试/图像结果均为历史证据，当前整合树尚未运行测试、渲染或测速。Round 保持 experimental，几何成本待专项优化。新专项标准 `gpu-line-round-v2` 固定 24 帧并采用无读回主端点。见 [整合交接](reports/2026-11-11-round-integration.md)。**
+**2026-11-11 最终 Round 复验：修复 cap stride `3N+3`/`3N` 混用，cap 与 join stride 分离；最终运行 `185313` 完成工程/语义/24 帧图像/六组五轮配对，图像与性能保持 REVIEW_REQUIRED，资源 NOT_RUN。半圆 cap 与合并 cap draw 经配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 [stride 修复与优化结论](reports/2026-11-11-round-cap-stride-verification.md)。**
 
 从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API 与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
 
-**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。当前实现支持 opaque、Butt/Round cap、Miter/Bevel/Round join、MSAA 4x。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04，Round 已整合但当前树待复验。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
+**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。当前实现支持 opaque、Butt/Round cap、Miter/Bevel/Round join、MSAA 4x。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04；Round 已整合并完成复验，仍保持 experimental，性能和图像阈值待审。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
 
 ## 开发前必读
 

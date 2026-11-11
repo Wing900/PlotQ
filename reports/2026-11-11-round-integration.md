@@ -42,3 +42,15 @@ Round 保持 experimental。接下来先在同一新端点测 Round 专项和 ba
 ## 后续范围
 
 遵照用户决定：完整 C03 优先，下一阶段仍是 Round 边界验证/性能、Square、dash pattern/offset/相位、二次/三次 Bezier、闭合路径及其退化/精度与专项对照。C04 裁剪、C05 轴线不抢在完整 C03 前面。C03 未完成，不能以本次合并替代完整能力交付。
+
+---
+
+## 2026-11-11 复验补充
+
+合并后已完成最终复验，先前“待执行”状态到此结束：
+
+- `gpu-line-v2`：`output/2026-11-11/165452-final-gpu-line-v2/`，源码 `570be9e7…`，工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
+- `gpu-line-round-v2`：`output/2026-11-11/164521-optimized-round-v2/`，同源码，工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
+- 修复：Round 内部 join 补上内侧三角；short-butt 反例 ROI 从 Agg 内侧 join 区域移到完整圆盘才会误画的对面象限。旧失败证据保留。
+- 优化：cap 完整圆盘、join 外侧半圆扇区加内侧三角；dense Round/Round 顶点 540,672 → 344,082，GPU/pass 微基准 0.2866 → 0.1841 ms。10 轮 GX-vs-GX A/B 中 dense-pan/update 有有限 p50 收益，small 与 p95 慢帧无稳定改善。
+- Round 仍 experimental；图像阈值、性能预算、SSIM、资源 runner 均未完成。完整证据见 [复验与优化报告](2026-11-11-round-verification-optimization.md)。

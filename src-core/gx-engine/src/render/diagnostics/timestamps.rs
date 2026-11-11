@@ -4,7 +4,8 @@ use std::{
 };
 
 use super::super::{OffscreenRenderer, ReadbackTiming, RenderError, RenderImage};
-use crate::render::line::LineRenderRequest;
+use super::DrawCpuStages;
+use crate::render::line::{LineRenderRequest, LineTargetInfo};
 
 /// GPU timestamp durations for one stamped diagnostic frame.
 #[derive(Debug, Clone, Copy, Default)]
@@ -30,6 +31,23 @@ pub struct SplitTiming {
     pub timestamp_read: Duration,
 }
 
+/// CPU stages and optional GPU timestamp for one render-completion draw.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct CompletionTiming {
+    /// Line preparation, uploads and draw-plan construction.
+    pub prepare: Duration,
+    /// Render-pass encoding (clear and line draws).
+    pub encode: Duration,
+    /// `Queue::submit` call.
+    pub submit: Duration,
+    /// Blocking wait for the exact draw submission.
+    pub wait: Duration,
+    /// GPU render-pass timestamp range, absent when unsupported.
+    pub gpu: Option<GpuTiming>,
+    /// CPU time for the separate timestamp resolve/map submission.
+    pub timestamp_read: Duration,
+}
+
 /// Lazily allocated timestamp resources. Diagnostic only.
 pub(in crate::render) struct TimestampProbe {
     pub(in crate::render) query_set: wgpu::QuerySet,
@@ -42,6 +60,113 @@ impl OffscreenRenderer {
     /// Whether the device was created with timestamp-query support.
     pub fn supports_timestamps(&self) -> bool {
         self.timestamp_support
+    }
+
+    /// Diagnostic: draw zero or more lines, wait for the exact submission and
+    /// read GPU timestamps around the render pass. No pixel readback occurs.
+    ///
+    /// CPU stages are measured from the same call that performs the draw, but
+    /// this entry point is deliberately separate from the paired benchmark so
+    /// timestamp writes and the extra resolve submission cannot contaminate
+    /// official timing samples.
+    pub fn draw_completion_stamped(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+    ) -> Result<CompletionTiming, RenderError> {
+        self.draw_completion_stamped_repeat(requests, 1)
+    }
+
+    /// Diagnostic: repeat the prepared draw plan inside one render pass.
+    ///
+    /// The single clear is outside the repeated draws. This amplifies GPU
+    /// render-pass work for microbenchmarks; it is not an official endpoint.
+    pub fn draw_completion_stamped_repeat(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+        repeat: u32,
+    ) -> Result<CompletionTiming, RenderError> {
+        if repeat == 0 {
+            return Err(RenderError::Poll("repeat must be at least one".into()));
+        }
+        self.ensure_timestamp_probe()?;
+        let query_set = self
+            .timestamp_probe
+            .as_ref()
+            .ok_or_else(|| RenderError::Poll("timestamp probe was not created".into()))?
+            .query_set
+            .clone();
+        let target = LineTargetInfo {
+            width: self.width,
+            height: self.height,
+            sample_count: self.info.sample_count,
+        };
+        let prepare_started = Instant::now();
+        let plan = self
+            .line
+            .prepare_frame(&self.device, &self.queue, target, requests)?;
+        let prepare = prepare_started.elapsed();
+        self.last_line_stats = Some(plan.stats());
+
+        let mut encoder = self
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("GX completion stamped encoder"),
+            });
+        encoder.write_timestamp(&query_set, 0);
+        let encode_started = Instant::now();
+        {
+            let (view, resolve) = match self.multisampled.as_ref() {
+                Some(multisampled) => (multisampled, Some(&self.resolved_view)),
+                None => (&self.resolved_view, None),
+            };
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("GX completion stamped render pass"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view,
+                    depth_slice: None,
+                    resolve_target: resolve,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(self.background),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+                multiview_mask: None,
+            });
+            for _ in 0..repeat {
+                self.line.encode(&mut pass, &plan)?;
+            }
+        }
+        encoder.write_timestamp(&query_set, 1);
+        let encode = encode_started.elapsed();
+
+        let submit_started = Instant::now();
+        let submission = self.queue.submit([encoder.finish()]);
+        let submit = submit_started.elapsed();
+        self.last_draw_submission = Some(submission);
+        self.last_draw_cpu = Some(DrawCpuStages {
+            pack: prepare,
+            write: Duration::ZERO,
+            submit,
+        });
+
+        let wait_started = Instant::now();
+        self.wait_for_last_draw(Duration::from_secs(10))?;
+        let wait = wait_started.elapsed();
+
+        let stamp_started = Instant::now();
+        let gpu = self.read_gpu_timestamps()?;
+        let timestamp_read = stamp_started.elapsed();
+        Ok(CompletionTiming {
+            prepare,
+            encode,
+            submit,
+            wait,
+            gpu,
+            timestamp_read,
+        })
     }
 
     /// Diagnostic: draw, wait for draw completion, read back, then resolve GPU

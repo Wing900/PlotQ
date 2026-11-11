@@ -1,6 +1,6 @@
 # 统一验收入口：标准、执行与证据
 
-**整合补充：`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。旧 v1 结果不迁移；整合后测试/渲染/测速 NOT_RUN。**
+**整合补充：`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
@@ -250,6 +250,26 @@ small p95 与 dense-update p95 仍退化，slow-frame 问题存在。CPU 完成�
 | `max_memory_bytes` | 每个场景取所有轮次的 GX 进程峰值驻留内存最大值 |
 
 p50 取中位数，p95 取排序后第 `ceil(0.95 × 样本数)` 个值。所有场景满足各自耗时及内存预算时，性能闸门为 `PASS`。现有标准先输出实测比值与峰值，等首轮数据形成可审查的预算后再冻结通过线。其他必需闸门独立汇总。
+
+### 5.5 2026-11-11 Round 整合复验与扇区优化
+
+最终基础 v2 运行 `output/2026-11-11/165452-final-gpu-line-v2/`，源码 `570be9e7…`，标准 `452093a5…`，exit 2。最终 Round v2 运行 `output/2026-11-11/164521-optimized-round-v2/`，同一源码，标准 `7d4b11c5…`，exit 2。两次只读 evaluate 分别为 `165559-evaluate-final-v2` 与 `165559-evaluate-final-round-v2`，`same_source_runner_receipt=true`。
+
+| 闸门 | 基础 v2 | Round v2 | 说明 |
+|---|---|---|---|
+| Engineering | PASS | PASS | fmt、构建、严格 lint、日志/源码身份一致 |
+| Semantics | PASS | PASS | 核心契约 52 个、验收工具 19 个测试通过 |
+| Image | REVIEW_REQUIRED | REVIEW_REQUIRED | 23/24 帧无硬失败；阈值/Baseline/SSIM 未冻结 |
+| Resources | NOT_RUN | NOT_RUN | runner 未实现；属于未运行，不是产品失败 |
+| Performance | REVIEW_REQUIRED | REVIEW_REQUIRED | 六组五轮完成；预算未冻结 |
+
+Round 复验发现并修复：
+
+- 内部 Round join 缺少 Agg 会绘制的内侧 join 三角；short-butt 反例中候选比参考少 307 个前景像素。现在 join 提交外侧弧扇区加内侧三角，正常长度下内侧三角被段矩形覆盖。
+- short-butt 反例 ROI 原位于 Agg 内侧 join 区域，与“必空”不变量矛盾；现移到完整圆盘才会误画的对面象限。修复后两帧 ROI 均为 0 前景、bbox 边差不超过 1 px。输入/标准哈希已更新，旧失败目录保留。
+- 优化：cap 保留完整圆盘，join 使用 `ceil(N/2)` 个扇区加内侧三角。dense 2 pt Round/Round 顶点 540,672 → 344,082，GPU/pass 微基准 0.2866 → 0.1841 ms；Round/Round 每 run 4 draw。10 轮 GX-vs-GX 交替 A/B 中，dense-pan 配对中位 p50 约 1.17×、dense-update 约 1.11×，95% CI 排除 1×；dense-static 约 1.11× 但 CI 跨 1×；small 组无稳定收益，p95 慢帧仍存在。
+
+最终 Round 对 Agg 的典型 p50：dense-static 0.797 对 2.778 ms、dense-pan 0.760 对 3.087 ms、dense-update 2.346 对 3.016 ms；small-static/pan/update 分别 0.662/0.880/1.105 对 0.641/0.814/0.740 ms。最低单轮 p50 与 p95 仍受慢帧影响，不能据此宣布性能 PASS。Round 相对基础 Butt/Bevel 的额外成本在 dense-static 约 1.31×、dense-pan 约 1.21×、dense-update 约 1.00×；这是不同样式的成本比较。完整表格、诊断、限制与复现命令见 [复验与优化报告](../reports/2026-11-11-round-verification-optimization.md)。
 
 ## 6. 每次统一输出什么
 

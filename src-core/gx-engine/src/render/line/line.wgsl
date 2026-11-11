@@ -8,10 +8,11 @@
 // Butt/Miter/Bevel use two triangle strips per finite run:
 //   1. segment strip: six virtual vertices per node, only cross-node quads live;
 //   2. join strip: six virtual vertices per node, only the join triangles live.
-// Round caps/joins replace the join strip with a triangle-list fan pass. Each
-// selected node gets a full disc of radius half_width. The disc overlaps the
-// inner side already covered by the segment rectangles; opaque output makes
-// that overlap color-neutral, while the outer side supplies the round shape.
+// Round caps/joins replace the join strip with a triangle-list fan pass. End
+// caps use a full disc of radius half_width. Interior joins emit the exterior
+// arc sector plus the interior join triangle; the interior triangle is hidden
+// under normal-length segments and becomes visible when both adjacent screen
+// segments are shorter than half_width, matching Agg's stroke outline.
 // No fragment shape discards or alpha AA are used; the outer MSAA target
 // handles edge antialiasing.
 
@@ -159,30 +160,50 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
     return to_ndc(corners[corner]);
 }
 
-// Round cap/join pass. End caps use a full disc; the adjacent segment covers
-// the inward half. Interior joins emit only the exterior sector. A full disc
-// at an interior node can protrude beyond nearby Butt endpoints on short runs.
+// Round cap pass. End caps use a full disc; the adjacent segment covers the
+// inward half. No interior triangle is emitted here.
 @vertex
-fn vs_disc(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+fn vs_disc_cap(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
     let stride = 3u * u.arc_segments;
     let node = vertex_index / stride;
     let local = vertex_index % stride;
     let tri = local / 3u;
     let corner = local % 3u;
     let p = screen_point(points[node]);
-
     let arc_index = tri + select(0u, 1u, corner == 2u);
-    var start_angle = 0.0;
-    var sweep = 6.283185307179586;
+    let angle = 6.283185307179586 * f32(arc_index) / f32(u.arc_segments);
+    let arc = p + vec2<f32>(cos(angle), sin(angle)) * u.half_width;
+    let position = select(arc, p, corner == 0u);
+    return to_ndc(position);
+}
+
+// Round join pass. Interior joins emit the exterior arc sector and the
+// interior triangle. The join sweep is at most pi, so half the full-disc
+// sectors preserve the same angular step and chord sagitta. A full disc would
+// also fill the two quadrants beside the turn, which Agg does not.
+@vertex
+fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    let arc_vertices = 3u * ((u.arc_segments + 1u) / 2u);
+    let stride = arc_vertices + 3u;
+    let node = vertex_index / stride;
+    let local = vertex_index % stride;
+    let p = screen_point(points[node]);
+
     let has_prev = node > 0u && run_ids[node - 1u] == run_ids[node];
     let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run_ids[node];
-    if (u.join_mode == 2u && has_prev && has_next) {
+
+    var start_angle = 0.0;
+    var sweep = 6.283185307179586;
+    var n_prev = vec2<f32>(0.0, 0.0);
+    var n_next = vec2<f32>(0.0, 0.0);
+    if (has_prev && has_next) {
         let incoming = safe_normalize(p - screen_point(points[node - 1u]));
         let outgoing = safe_normalize(screen_point(points[node + 1u]) - p);
         let turn = cross2(incoming, outgoing);
         let side = select(-1.0, 1.0, turn >= 0.0);
-        let normal = vec2<f32>(incoming.y, -incoming.x) * side;
-        start_angle = atan2(normal.y, normal.x);
+        n_prev = vec2<f32>(incoming.y, -incoming.x) * side;
+        n_next = vec2<f32>(outgoing.y, -outgoing.x) * side;
+        start_angle = atan2(n_prev.y, n_prev.x);
         sweep = atan2(turn, dot(incoming, outgoing));
         // Normalize signed zero for the exact reversal: choose the exterior
         // half-disc beyond the incoming segment endpoint consistently.
@@ -190,7 +211,27 @@ fn vs_disc(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
             sweep = 3.141592653589793;
         }
     }
-    let angle = start_angle + sweep * f32(arc_index) / f32(u.arc_segments);
+
+    if (local >= arc_vertices) {
+        let inner_corner = local - arc_vertices;
+        var inner_position = p;
+        if (has_prev && has_next) {
+            let inner_prev = p - n_prev * u.half_width;
+            let inner_next = p - n_next * u.half_width;
+            inner_position = select(
+                select(inner_prev, inner_next, inner_corner == 2u),
+                p,
+                inner_corner == 0u,
+            );
+        }
+        return to_ndc(inner_position);
+    }
+
+    let tri = local / 3u;
+    let corner = local % 3u;
+    let arc_index = tri + select(0u, 1u, corner == 2u);
+    let join_segments = (u.arc_segments + 1u) / 2u;
+    let angle = start_angle + sweep * f32(arc_index) / f32(join_segments);
     let arc = p + vec2<f32>(cos(angle), sin(angle)) * u.half_width;
     let position = select(arc, p, corner == 0u);
     return to_ndc(position);

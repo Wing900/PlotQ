@@ -1,6 +1,6 @@
 # GPU 折线主路线与 lyon 退出计划
 
-**整合补充：Round fan 与无读回等待已合入同一代码树，当前树只做工程/静态检查。内部 Round join 改为外侧圆扇区，端点 cap 保留圆盘；旧完整圆盘论证忽略相邻段长度，不能用于证明短 Butt-ended run。24 帧 Round v2 待实际验证。历史报告保留其原始算法和结果。**
+**整合补充：Round fan 与无读回等待已合入同一代码树并完成 2026-11-11 最终复验。内部 Round join 使用外侧半圆扇区加内侧 join 三角；cap 保留完整圆盘。最终 `185313` 运行工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN；24 帧无硬失败。cap stride 已固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU draw range、WGSL 解码和资源统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定整帧收益，已撤销。历史报告保留其原始算法和结果；最终证据见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
 
 决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Round cap、Miter/Bevel/Round join、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `152403` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，本轮未实现；Round cap/join 已实现并建立 `gpu-line-round-v1` 独立标准与证据。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[Round cap/join](../reports/2026-11-11-gpu-line-round-cap-join.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
@@ -84,10 +84,10 @@ LineRenderer::encode(&existing_pass, &plan)
 1. 数据/精度协议：**首版已实现**。`prepare.rs` 固定 anchor/local 编码、finite run、重复点折叠、Revision 消费和精度 guard；`resources.rs` 已接入 points/run-id/uniform buffer 与容量/Revision 状态。
 2. GPU 子集：**已实现**。2D 线性/反向轴、单色 opaque、屏幕宽度、Butt/Round cap、Miter/Bevel/Round join、miter limit、MSAA 4x；NaN/Inf 断线、重复点与空/单点策略由 prepare 分段。Square cap、dash、透明、曲线仍单列。
 3. 接入：**首版完成**。Surface/离屏/窗口 demo/诊断已改用 `LineRenderRequest`；同帧先 prepare，再在一个已有 render pass 中 clear 一次并编码多线/多 run。
-4. 验证：**已执行**。核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获成功；静态/缩放/更新性能已测量。
-5. 统一验收：**C03 基础版收尾已执行**。最终运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 的 `gpu-line-v1` 五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。最终源码 `77d852…`，23 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 仍未冻结/实现。详见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
-6. 主性能端点：**已改为 render-target completion**。`gpu-line-v2` 从更新前计到官方 Agg `canvas.draw()` 返回或 GX 本次 submission 的 `Device::poll(Wait)` 完成，双方无 CPU 像素读回；`gpu-line-v1` 保留为历史读回/导出 profile，仍可显式执行历史复验但不承担主性能判定。干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为 REVIEW_REQUIRED，small p95 与 dense-update p95 仍退化，预算未冻结。详见 [主端点交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
-7. 后续：C04 矩形绘图区裁剪尚未实现；Round cap/join 由后续能力扩展负责，当前接口仍显式拒绝。
+4. 验证：**已执行**。核心契约 52/52、验收工具 19/19；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧基础图像与 24 帧 Round 图像对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获为历史证据；静态/缩放/更新性能已测量。
+5. 统一验收：**C03 基础版收尾与 Round 复验已执行**。C03 历史运行 `152403` 的 `gpu-line-v1` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。最终 `gpu-line-v2` 运行 `output/2026-11-11/165452-final-gpu-line-v2/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN；最终 `gpu-line-round-v2` 运行 `output/2026-11-11/164521-optimized-round-v2/` 同状态。源码 `570be9e7…`，23+24 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 仍未冻结/实现。详见 [复验与优化报告](../reports/2026-11-11-round-verification-optimization.md)。
+6. 主性能端点：**已改为 render-target completion**。`gpu-line-v2` 从更新前计到官方 Agg `canvas.draw()` 返回或 GX 本次 submission 的 `Device::poll(Wait)` 完成，双方无 CPU 像素读回；`gpu-line-v1` 保留为历史读回/导出 profile。最终 `165452` 与 `164521` 均为 REVIEW_REQUIRED，small p95 与 dense-update p95 仍退化，预算未冻结。详见 [主端点交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md) 与 [复验与优化报告](../reports/2026-11-11-round-verification-optimization.md)。
+7. 后续：C04 矩形绘图区裁剪尚未实现；Round cap/join 已实现并完成 24 帧复验，仍保持 experimental。join 采用外侧半圆扇区加内侧三角，cap 保留完整圆盘；Round/Round 每 run 4 draw。
 
 ## 6. 精度和验收
 
@@ -97,4 +97,4 @@ anchor/local 是候选编码，不是精度保证。f64 anchor 与 view_origin �
 
 正确性：关键坐标对 f64 oracle；图像对锁定 Matplotlib/Agg；覆盖断线、尖角、反向轴、宽度、DPI、巨大偏移和支持边界。沿用语义与图像双闸门，未冻结图像阈值时保留 REVIEW_REQUIRED。
 
-性能：主端点分别测静态重绘、缩放平移、全量替换；配对、相同画质/分辨率。`gpu-line-v2` 不含像素读回，`gpu-line-v1` 的读回结果只作历史/导出参考，不能与新端点拼接成加速结论。当前首版每次 run 提交两条 strip、合计 12N 顶点与 2 draw，旧 6N 假设不能沿用；收益必须实测。记录 CPU 活跃时间、Render Pass GPU timestamp、上传字节、分配/资源创建、draw/submit 次数和帧延迟。普通 timestamp 不直接拆分 Vertex/Fragment 时间；submit 返回不等于 GPU 完成。无阈值或正式对照时只报告测量。
+性能：主端点分别测静态重绘、缩放平移、全量替换；配对、相同画质/分辨率。`gpu-line-v2` 不含像素读回，`gpu-line-v1` 的读回结果只作历史/导出参考，不能与新端点拼接成加速结论。基础 Butt/Miter/Bevel 每次 run 提交两条 strip、合计 12N 顶点与 2 draw；Round/Round 优化后为 segment `6N`、cap `2*3*N_arc`、join `3*ceil(N_arc/2)+3` 顶点/内部节点，合计 dense 2 pt 344,082 顶点与 4 draw/run。旧 6N 假设不能沿用；收益必须实测。记录 CPU 活跃时间、Render Pass GPU timestamp、上传字节、分配/资源创建、draw/submit 次数和帧延迟。普通 timestamp 不直接拆分 Vertex/Fragment 时间；submit 返回不等于 GPU 完成。无阈值或正式对照时只报告测量。

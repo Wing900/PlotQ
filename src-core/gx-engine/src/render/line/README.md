@@ -1,8 +1,8 @@
 # GPU 折线模块（render/line）
 
-**当前整合树状态：构建/静态检查阶段；合并前 Round 的测试与图像不能代替本树验证。内部 join 使用外侧圆扇区，完整圆盘仅用于 cap，防止短 Butt-ended run 外溢。顶点容量仍按完整 fan 预算，未声称减少顶点或提速。Round v2 专项性能与新边界图像待运行。**
+**当前整合树状态：2026-11-11 完成 cap stride 修正与最终复验。cap stride 明确为 `3*N`，join stride 为 `3*ceil(N/2)+3`；CPU draw range、WGSL 解码和资源统计使用同一来源。最终 Round 运行 `output/2026-11-11/185313-final-round-correctness/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，24 帧无硬失败。半圆 cap 与合并 cap draw 经过配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 `reports/2026-11-11-round-cap-stride-verification.md`。**
 
-状态：**2D GPU 折线已实现 Butt/Round cap、Miter/Bevel/Round join；真实 DX12 离屏/窗口、官方 Agg 对照、typed rejection 与性能已执行；Round 证据待审核，图像 REVIEW_REQUIRED。**
+状态：**2D GPU 折线已实现 Butt/Round cap、Miter/Bevel/Round join；真实 DX12 离屏、官方 Agg 对照、typed rejection 与性能已执行；Round 证据仍待阈值/Baseline 审核。**
 
 设计：`reports/2026-11-11-gpu-line-implementation-design.md`。
 交接：`reports/2026-11-11-gpu-line-implementation.md`；验证：`reports/2026-11-11-gpu-line-validation.md`。
@@ -22,6 +22,7 @@
 | `mod.rs` | `LineRenderer`、能力矩阵、Cap/Join、view/style/request、typed error、prepare/encode 边界 |
 | `prepare.rs` | finite-run、重复点折叠、f64 anchor、f32 local、data/view 失效分离、精度 guard、宽度换算 |
 | `resources.rs` | 点/run-id/uniform buffer、容量、bind group、resident data revision、64-byte uniform |
+| `round_geometry.rs` | cap/join stride、draw range、弦高上限；CPU 统计与测试的单一来源 |
 | `pipeline.rs` | 外 target 元信息、frame plan、两条 triangle-strip pipeline、WGSL 创建与验证 |
 | `line.wgsl` | segment strip + join strip + Round disc fan 的静态 2D 展开 |
 
@@ -44,11 +45,12 @@ join strip:    6 vertices/node，只保留 node 内 join 三角形
 ```
 
 Round：
-- 端点画 radius=half_width 的圆盘，内部节点仅画外侧圆扇区，使用 triangle-list fan，`3*N_arc` 顶点/圆盘。
-- `join=Round` 时跳过 join strip；`cap=Round` 时在 run 两端加圆盘。
-- Round join 只补外侧圆弧；旧完整圆盘并集论证不覆盖短 Butt-ended run。
+- cap 端点画 radius=half_width 的完整圆盘，stride 为 `3*N_arc`，每个端点一次 draw。
+- 内部 join 画外侧弧扇区加内侧 join 三角；外侧弧使用 `ceil(N_arc/2)` 个扇区，stride 为 `3*ceil(N_arc/2)+3`。join 的 sweep 最多 π，角步长与完整圆盘相同。
+- cap 与 join 的 stride 分开定义；`round_geometry.rs` 是 CPU draw range、资源统计与测试的单一来源。`shader_uses_the_same_stride_formulas` 与多点/多 run range 回归防止再次混用。
+- `join=Round` 时跳过 join strip；`cap=Round` 时在 run 两端加 cap 圆盘。cap 与 join 各用一条 triangle-list pipeline。
 - 自适应 `N_arc=clamp(ceil(pi/acos(1-0.2/half_width_px)),8,32)`，目标弦高 <=0.2 px。
-- 典型 2 pt @100 DPI（h≈1.39 px）N=8，24 顶点/圆盘；10 pt（h≈6.94 px）N≈14，42 顶点/圆盘。
+- 典型 2 pt @100 DPI（h≈1.39 px）N=8：cap 24 顶点/端点，join 15 顶点/内部节点；dense 单 run 总顶点 344,082、4 draw/run。
 
 多 run 顺序 draw；多线共享同一 render pass 和一次 clear。
 MSAA 只由外层 target 提供；fragment 只输出 opaque 颜色，不做 alpha AA 或形状 discard。
@@ -58,6 +60,7 @@ MSAA 只由外层 target 提供；fragment 只输出 opaque 颜色，不做 alph
 - fan 上限 32 时，0.2px 弦高目标仅在半宽约 41.53px 内可满足；更粗线条的误差策略待处理，不宣称质量已达标。
 - miter 超限退化为 bevel；Round join 对折返/近 180° 使用外侧半圆扇区，产生端部半圆，不再退化为两段 butt 端。
 - 单 anchor 精度超预算显式失败；未实现 chunk/LOD。
-- 未实现设备丢失恢复、多线 arena、自动缓存淘汰、GPU timestamp 分阶段统计；外层提供显式 `remove_line`/`clear_line_resources`。
-- Round 的 N_arc 上限 32 对极粗线宽有弦高近似误差；需按实际线宽审核。
+- 未实现设备丢失恢复、多线 arena、自动缓存淘汰；外层提供显式 `remove_line`/`clear_line_resources`。GPU timestamp 仅存在于诊断入口，不进入正式 paired 样本。
+- Round 的 N_arc 上限 32 对应半宽约 41.53 px（全宽约 83.07 px）后不再满足 0.2 px 弦高；更粗线宽需单独审核。
+- Round/Round 每 run 4 draw；多 run/多线固定 draw 成本尚未专项测量。
 - 半透明、Square cap、dash、clip 仍不在范围内。

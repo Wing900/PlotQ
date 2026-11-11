@@ -1618,9 +1618,9 @@
             {
               "name": "butt-exterior-must-stay-empty",
               "bounds": [
-                300,
+                326,
                 218,
-                310,
+                336,
                 228
               ],
               "invariant": "empty"
@@ -1684,10 +1684,10 @@
             {
               "name": "butt-exterior-must-stay-empty",
               "bounds": [
-                300,
-                252,
-                310,
-                262
+                306,
+                218,
+                316,
+                228
               ],
               "invariant": "empty"
             }

@@ -26,7 +26,7 @@ mod offscreen;
 mod readback;
 mod surface;
 
-pub use diagnostics::{DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 pub use line::{
     LineAppearance, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, LineView,
 };

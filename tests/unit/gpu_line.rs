@@ -246,10 +246,10 @@ fn round_plan_counts_caps_joins_and_runs() -> Result<(), Box<dyn std::error::Err
     )?;
     assert_eq!(both.segment_vertex_count, 18);
     assert_eq!(both.join_vertex_count, 0);
-    assert_eq!(both.disc_vertex_count, 72);
-    assert_eq!(both.disc_draw_calls, 1);
-    assert_eq!(both.total_vertex_count, 90);
-    assert_eq!(both.draw_calls, 2);
+    assert_eq!(both.disc_vertex_count, 63);
+    assert_eq!(both.disc_draw_calls, 3);
+    assert_eq!(both.total_vertex_count, 81);
+    assert_eq!(both.draw_calls, 4);
 
     let join_only = LineResourcePlan::from_prepared_with(
         prepared,
@@ -261,7 +261,7 @@ fn round_plan_counts_caps_joins_and_runs() -> Result<(), Box<dyn std::error::Err
         8,
     )?;
     assert_eq!(join_only.join_vertex_count, 0);
-    assert_eq!(join_only.disc_vertex_count, 24);
+    assert_eq!(join_only.disc_vertex_count, 15);
     assert_eq!(join_only.disc_draw_calls, 1);
     assert_eq!(join_only.draw_calls, 2);
 
@@ -323,8 +323,8 @@ fn round_plan_counts_multiple_runs_without_crossing_breaks()
     assert_eq!(both.segment_vertex_count, 24);
     assert_eq!(both.join_vertex_count, 0);
     assert_eq!(both.disc_vertex_count, 96);
-    assert_eq!(both.disc_draw_calls, 2);
-    assert_eq!(both.draw_calls, 4);
+    assert_eq!(both.disc_draw_calls, 4);
+    assert_eq!(both.draw_calls, 6);
 
     let cap_only = LineResourcePlan::from_prepared_with(
         prepared,

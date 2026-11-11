@@ -36,7 +36,7 @@ pub struct DrawCpuStages {
 
 mod timestamps;
 pub(super) use timestamps::TimestampProbe;
-pub use timestamps::{GpuTiming, SplitTiming};
+pub use timestamps::{CompletionTiming, GpuTiming, SplitTiming};
 
 impl OffscreenRenderer {
     /// Diagnostic: wait for the most recent [`Self::draw`] submission.

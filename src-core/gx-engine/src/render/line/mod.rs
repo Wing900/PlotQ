@@ -14,9 +14,11 @@
 mod pipeline;
 mod prepare;
 mod resources;
+mod round_geometry;
 
 use std::collections::{HashMap, HashSet};
 use std::fmt;
+use std::ops::Range;
 
 use crate::model::{Line2D, LineId};
 use crate::solve::TransformError;
@@ -29,6 +31,7 @@ pub use resources::LineResourcePlan;
 
 use pipeline::LinePipelines;
 use resources::{LineResources, LineUpdateInput};
+use round_geometry::{cap_vertex_range, join_vertex_range};
 
 /// Support state for one GPU line capability.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -458,40 +461,26 @@ impl LineRenderer {
             pass.set_bind_group(0, bind_group, &[]);
             pass.set_pipeline(&self.pipelines.segment);
             for run in &item.runs {
-                let (start, end) = vertex_range(run.start, run.end)?;
-                pass.draw(start..end, 0..1);
+                pass.draw(vertex_range(run.start, run.end)?, 0..1);
             }
             if item.join != LineJoin::Round {
                 pass.set_pipeline(&self.pipelines.join);
                 for run in &item.runs {
-                    let (start, end) = vertex_range(run.start, run.end)?;
-                    pass.draw(start..end, 0..1);
+                    pass.draw(vertex_range(run.start, run.end)?, 0..1);
                 }
             }
             if item.cap == LineCap::Round || item.join == LineJoin::Round {
-                pass.set_pipeline(&self.pipelines.disc);
-                for run in &item.runs {
-                    let length = run.end - run.start;
-                    if length < 2 {
-                        continue;
+                let ranges = round_pass_ranges(&item.runs, item.cap, item.join, item.arc_segments)?;
+                if item.cap == LineCap::Round && !ranges.caps.is_empty() {
+                    pass.set_pipeline(&self.pipelines.disc_cap);
+                    for range in ranges.caps {
+                        pass.draw(range, 0..1);
                     }
-                    if item.cap == LineCap::Round && item.join == LineJoin::Round {
-                        let (start, end) =
-                            disc_vertex_range(run.start, run.end, item.arc_segments)?;
-                        pass.draw(start..end, 0..1);
-                    } else if item.join == LineJoin::Round {
-                        if length >= 3 {
-                            let (start, end) =
-                                disc_vertex_range(run.start + 1, run.end - 1, item.arc_segments)?;
-                            pass.draw(start..end, 0..1);
-                        }
-                    } else {
-                        let (start, end) =
-                            disc_vertex_range(run.start, run.start + 1, item.arc_segments)?;
-                        pass.draw(start..end, 0..1);
-                        let (start, end) =
-                            disc_vertex_range(run.end - 1, run.end, item.arc_segments)?;
-                        pass.draw(start..end, 0..1);
+                }
+                if item.join == LineJoin::Round && !ranges.joins.is_empty() {
+                    pass.set_pipeline(&self.pipelines.disc_join);
+                    for range in ranges.joins {
+                        pass.draw(range, 0..1);
                     }
                 }
             }
@@ -528,19 +517,50 @@ fn check_frame_id(prepared: u64, current: u64) -> Result<(), LineError> {
     }
 }
 
-fn vertex_range(start: u32, end: u32) -> Result<(u32, u32), LineError> {
-    scaled_vertex_range(start, end, 6, "vertices")
+#[derive(Debug, Default, PartialEq, Eq)]
+struct RoundPassRanges {
+    caps: Vec<Range<u32>>,
+    joins: Vec<Range<u32>>,
 }
 
-fn disc_vertex_range(start: u32, end: u32, arc_segments: u32) -> Result<(u32, u32), LineError> {
-    let stride = arc_segments
-        .checked_mul(3)
-        .ok_or(LineError::LimitExceeded {
-            resource: "disc vertices",
-            required: u64::MAX,
-            limit: u64::from(u32::MAX),
-        })?;
-    scaled_vertex_range(start, end, stride, "disc vertices")
+/// Build the exact virtual vertex ranges submitted by the Round passes.
+///
+/// Cap and join use different strides. This function is shared by `encode`
+/// and the regression tests so the submitted range and the resource statistics
+/// cannot drift apart again.
+fn round_pass_ranges(
+    runs: &[Range<u32>],
+    cap: LineCap,
+    join: LineJoin,
+    arc_segments: u32,
+) -> Result<RoundPassRanges, LineError> {
+    let mut ranges = RoundPassRanges::default();
+    if cap == LineCap::Round {
+        for run in runs {
+            if run.end - run.start < 2 {
+                continue;
+            }
+            ranges.caps.push(cap_vertex_range(run.start, arc_segments)?);
+            ranges
+                .caps
+                .push(cap_vertex_range(run.end - 1, arc_segments)?);
+        }
+    }
+    if join == LineJoin::Round {
+        for run in runs {
+            if run.end - run.start < 3 {
+                continue;
+            }
+            ranges
+                .joins
+                .push(join_vertex_range(run.start + 1, run.end - 1, arc_segments)?);
+        }
+    }
+    Ok(ranges)
+}
+
+fn vertex_range(start: u32, end: u32) -> Result<Range<u32>, LineError> {
+    scaled_vertex_range(start, end, 6, "vertices")
 }
 
 fn scaled_vertex_range(
@@ -548,7 +568,7 @@ fn scaled_vertex_range(
     end: u32,
     stride: u32,
     resource: &'static str,
-) -> Result<(u32, u32), LineError> {
+) -> Result<Range<u32>, LineError> {
     if end <= start || stride == 0 {
         return Err(LineError::InvalidConfiguration { name: "run range" });
     }
@@ -562,12 +582,59 @@ fn scaled_vertex_range(
         required: u64::from(end) * u64::from(stride),
         limit: u64::from(u32::MAX),
     })?;
-    Ok((start, end))
+    Ok(start..end)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{LineError, check_frame_id};
+    use super::{
+        LineAppearance, LineCap, LineError, LineJoin, LinePreparer, LineResourcePlan, LineView,
+        check_frame_id, round_pass_ranges,
+    };
+    use crate::model::{Line2D, LineData, LineId, LineStyle};
+    use std::ops::Range;
+
+    type RangeFixture = (Vec<Range<u32>>, super::RoundPassRanges, LineResourcePlan);
+
+    fn line(points: Vec<[f64; 2]>) -> Result<Line2D, Box<dyn std::error::Error>> {
+        Ok(Line2D::new(
+            LineId::new(1),
+            LineData::from_points(points),
+            LineStyle::default(),
+        )?)
+    }
+
+    fn view() -> Result<LineView, Box<dyn std::error::Error>> {
+        Ok(LineView::from_ranges(
+            [0.0, 10.0],
+            [0.0, 10.0],
+            [800.0, 600.0],
+            100.0,
+        )?)
+    }
+
+    fn ranges_for(
+        points: Vec<[f64; 2]>,
+        cap: LineCap,
+        join: LineJoin,
+        arc_segments: u32,
+    ) -> Result<RangeFixture, Box<dyn std::error::Error>> {
+        let line = line(points)?;
+        let mut preparer = LinePreparer::default();
+        let outcome = preparer.prepare(&line, &view()?)?;
+        let runs = outcome.prepared.runs().to_vec();
+        let plan = LineResourcePlan::from_prepared_with(
+            outcome.prepared,
+            LineAppearance {
+                cap,
+                join,
+                miter_limit: 4.0,
+            },
+            arc_segments,
+        )?;
+        let ranges = round_pass_ranges(&runs, cap, join, arc_segments)?;
+        Ok((runs, ranges, plan))
+    }
 
     #[test]
     fn stale_frame_plan_is_rejected() {
@@ -579,5 +646,129 @@ mod tests {
             })
         ));
         assert!(check_frame_id(2, 2).is_ok());
+    }
+
+    #[test]
+    fn two_point_cap_ranges_use_cap_stride_and_do_not_leak()
+    -> Result<(), Box<dyn std::error::Error>> {
+        // The endpoints are deliberately different so a wrong node decode
+        // cannot be hidden by symmetric coordinates.
+        let (_, ranges, plan) = ranges_for(
+            vec![[0.0, 0.0], [10.0, 5.0]],
+            LineCap::Round,
+            LineJoin::Round,
+            8,
+        )?;
+        assert_eq!(ranges.caps, vec![0..24, 24..48]);
+        assert!(ranges.joins.is_empty());
+        assert_eq!(ranges.caps[0].end - ranges.caps[0].start, 24);
+        assert_eq!(ranges.caps[1].end - ranges.caps[1].start, 24);
+        assert_eq!(plan.disc_vertex_count, 48);
+        assert_eq!(plan.disc_draw_calls, 2);
+        assert_eq!(plan.draw_calls, 3);
+        Ok(())
+    }
+
+    #[test]
+    fn two_point_cap_ranges_scale_with_arc_segments() -> Result<(), Box<dyn std::error::Error>> {
+        let (_, ranges, plan) = ranges_for(
+            vec![[0.0, 0.0], [10.0, 5.0]],
+            LineCap::Round,
+            LineJoin::Miter,
+            24,
+        )?;
+        assert_eq!(ranges.caps, vec![0..72, 72..144]);
+        assert!(ranges.joins.is_empty());
+        assert_eq!(plan.disc_vertex_count, 144);
+        assert_eq!(plan.disc_draw_calls, 2);
+        assert_eq!(plan.draw_calls, 4); // segment + join strip + two caps
+        Ok(())
+    }
+
+    #[test]
+    fn multi_run_cap_and_join_ranges_match_resource_stats() -> Result<(), Box<dyn std::error::Error>>
+    {
+        let points = vec![
+            [0.0, 0.0],
+            [1.0, 1.0],
+            [f64::NAN, 0.0],
+            [3.0, 3.0],
+            [4.0, 4.0],
+            [5.0, 3.0],
+        ];
+        let (runs, ranges, plan) = ranges_for(points, LineCap::Round, LineJoin::Round, 8)?;
+        assert_eq!(runs, vec![0..2, 2..5]);
+        // Caps are virtual spaces at node indices, so the second run starts
+        // at node 2 and ends at node 4. The gap at node 3 is intentional.
+        assert_eq!(ranges.caps, vec![0..24, 24..48, 48..72, 96..120]);
+        // Only the three-point run has one interior join node (node 3).
+        assert_eq!(ranges.joins, vec![45..60]);
+        assert_eq!(plan.disc_vertex_count, 111);
+        assert_eq!(plan.disc_draw_calls, 5);
+        assert_eq!(plan.draw_calls, 7);
+
+        let cap_vertices: u64 = ranges
+            .caps
+            .iter()
+            .map(|range| u64::from(range.end - range.start))
+            .sum();
+        let join_vertices: u64 = ranges
+            .joins
+            .iter()
+            .map(|range| u64::from(range.end - range.start))
+            .sum();
+        assert_eq!(cap_vertices + join_vertices, plan.disc_vertex_count);
+        assert_eq!(
+            ranges.caps.len() + ranges.joins.len(),
+            plan.disc_draw_calls as usize
+        );
+        Ok(())
+    }
+
+    #[test]
+    fn round_cap_with_butt_miter_bevel_and_round_join_keeps_ranges_consistent()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let points = vec![[0.0, 0.0], [5.0, 5.0], [10.0, 0.0]];
+        for join in [LineJoin::Miter, LineJoin::Bevel, LineJoin::Round] {
+            let (_, ranges, plan) = ranges_for(points.clone(), LineCap::Round, join, 8)?;
+            assert_eq!(ranges.caps, vec![0..24, 48..72]);
+            if join == LineJoin::Round {
+                assert_eq!(ranges.joins, vec![15..30]);
+                assert_eq!(plan.disc_draw_calls, 3);
+                assert_eq!(plan.draw_calls, 4);
+            } else {
+                assert!(ranges.joins.is_empty());
+                assert_eq!(plan.disc_draw_calls, 2);
+                assert_eq!(plan.draw_calls, 4);
+            }
+            let cap_vertices: u64 = ranges
+                .caps
+                .iter()
+                .map(|range| u64::from(range.end - range.start))
+                .sum();
+            let join_vertices: u64 = ranges
+                .joins
+                .iter()
+                .map(|range| u64::from(range.end - range.start))
+                .sum();
+            assert_eq!(cap_vertices + join_vertices, plan.disc_vertex_count);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn butt_round_has_only_join_ranges() -> Result<(), Box<dyn std::error::Error>> {
+        let (_, ranges, plan) = ranges_for(
+            vec![[0.0, 0.0], [5.0, 5.0], [10.0, 0.0]],
+            LineCap::Butt,
+            LineJoin::Round,
+            8,
+        )?;
+        assert!(ranges.caps.is_empty());
+        assert_eq!(ranges.joins, vec![15..30]);
+        assert_eq!(plan.disc_vertex_count, 15);
+        assert_eq!(plan.disc_draw_calls, 1);
+        assert_eq!(plan.draw_calls, 2);
+        Ok(())
     }
 }

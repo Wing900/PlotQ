@@ -32,7 +32,7 @@ pub struct LineDrawStats {
     pub join_vertex_count: u64,
     /// Vertices submitted by the Round cap/join disc pass.
     pub disc_vertex_count: u64,
-    /// Draw calls submitted by the Round cap/join disc pass.
+    /// Draw calls submitted by the Round cap and join passes.
     pub disc_draw_calls: u32,
     /// Total non-indexed draw calls across segment, join and disc passes.
     pub draw_calls: u32,
@@ -129,7 +129,8 @@ pub(crate) struct LinePipelines {
     pub(crate) bind_group_layout: wgpu::BindGroupLayout,
     pub(crate) segment: wgpu::RenderPipeline,
     pub(crate) join: wgpu::RenderPipeline,
-    pub(crate) disc: wgpu::RenderPipeline,
+    pub(crate) disc_cap: wgpu::RenderPipeline,
+    pub(crate) disc_join: wgpu::RenderPipeline,
 }
 
 pub(crate) fn create_pipelines(
@@ -206,7 +207,7 @@ pub(crate) fn create_pipelines(
             label: "GX line join pipeline",
         },
     );
-    let disc = create_pipeline(
+    let disc_cap = create_pipeline(
         device,
         &shader,
         &pipeline_layout,
@@ -214,8 +215,20 @@ pub(crate) fn create_pipelines(
             format,
             sample_count,
             topology: wgpu::PrimitiveTopology::TriangleList,
-            vertex_entry: "vs_disc",
-            label: "GX line round cap/join pipeline",
+            vertex_entry: "vs_disc_cap",
+            label: "GX line round cap pipeline",
+        },
+    );
+    let disc_join = create_pipeline(
+        device,
+        &shader,
+        &pipeline_layout,
+        PipelineSpec {
+            format,
+            sample_count,
+            topology: wgpu::PrimitiveTopology::TriangleList,
+            vertex_entry: "vs_disc_join",
+            label: "GX line round join pipeline",
         },
     );
     if let Some(error) = pollster::block_on(error_scope.pop()) {
@@ -225,7 +238,8 @@ pub(crate) fn create_pipelines(
         bind_group_layout,
         segment,
         join,
-        disc,
+        disc_cap,
+        disc_join,
     })
 }
 

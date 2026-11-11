@@ -573,7 +573,7 @@
     },
     {
       "id": "round-short-butt-left-frame-0",
-      "input_sha256": "74c9d85732458e7b8acd3ca5ee80b8f5c103561c59efc60cc735dc72da23de41",
+      "input_sha256": "f87aeca2b3b5e59afe461bfbcee2fd24851fc059eaec196deb6e478d384bac92",
       "width": 640,
       "height": 480,
       "dpi": 100.0,
@@ -581,9 +581,9 @@
         {
           "name": "butt-exterior-must-stay-empty",
           "bounds": [
-            300,
+            326,
             218,
-            310,
+            336,
             228
           ],
           "invariant": "empty"
@@ -592,7 +592,7 @@
     },
     {
       "id": "round-short-butt-right-frame-0",
-      "input_sha256": "58cedf74739c40c3ce32791856663cb10056bcf953cf03e4640e0a359e790b03",
+      "input_sha256": "5e86a0a5dcf7acae0992321c1d8848661c0ee2b4cb654ba771e3fe42b3ee36e8",
       "width": 640,
       "height": 480,
       "dpi": 100.0,
@@ -600,10 +600,10 @@
         {
           "name": "butt-exterior-must-stay-empty",
           "bounds": [
-            300,
-            252,
-            310,
-            262
+            306,
+            218,
+            316,
+            228
           ],
           "invariant": "empty"
         }

@@ -5,6 +5,10 @@ use crate::model::{Line2D, LineStyle, Revision};
 use super::LineError;
 use super::pipeline::LineTargetInfo;
 use super::prepare::{LinePreparer, LineView, PreparedLine};
+use super::round_geometry::{
+    MAX_ARC_SEGMENTS, MIN_ARC_SEGMENTS, arc_segments_for_half_width, cap_vertex_stride,
+    join_vertex_stride,
+};
 use super::{LineAppearance, LineCap, LineJoin};
 
 /// Byte stride of one anchor-local `vec2<f32>` point.
@@ -18,15 +22,6 @@ pub const VERTICES_PER_NODE: u64 = 6;
 
 /// Uniform buffer size including explicit padding.
 pub const UNIFORM_BYTES: u64 = 64;
-
-/// Smallest number of fan sectors used for one Round cap/join disc.
-pub(crate) const MIN_ARC_SEGMENTS: u32 = 8;
-
-/// Largest number of fan sectors used for one Round cap/join disc.
-pub(crate) const MAX_ARC_SEGMENTS: u32 = 32;
-
-/// Target maximum chord sagitta for a Round disc, in physical pixels.
-pub(crate) const ARC_SAGITTA_PX: f64 = 0.2;
 
 const MIN_BUFFER_BYTES: u64 = 256;
 
@@ -43,7 +38,8 @@ pub struct LineResourcePlan {
     pub segment_vertex_count: u64,
     /// Vertices submitted by the join strip. Zero for Round joins.
     pub join_vertex_count: u64,
-    /// Vertices submitted by the Round cap/join disc pass.
+    /// Vertices submitted by the Round cap/join pass, including the exterior
+    /// arc fan and the interior join triangle.
     pub disc_vertex_count: u64,
     /// Draw calls submitted by the Round cap/join disc pass.
     pub disc_draw_calls: u32,
@@ -119,37 +115,18 @@ impl LineResourcePlan {
                 limit: u64::from(u32::MAX),
             })?;
 
-        let mut disc_nodes = 0_u64;
+        let cap_stride = cap_vertex_stride(arc_segments);
+        let join_stride = join_vertex_stride(arc_segments);
+        let mut cap_nodes = 0_u64;
+        let mut join_nodes = 0_u64;
         let mut disc_draw_calls = 0_u32;
         for run in prepared.runs() {
             let length = run.end - run.start;
             if length < 2 {
                 continue;
             }
-            if round_cap && round_join {
-                disc_nodes += u64::from(length);
-                disc_draw_calls =
-                    disc_draw_calls
-                        .checked_add(1)
-                        .ok_or(LineError::LimitExceeded {
-                            resource: "disc draw calls",
-                            required: u64::MAX,
-                            limit: u64::from(u32::MAX),
-                        })?;
-            } else if round_join {
-                if length >= 3 {
-                    disc_nodes += u64::from(length - 2);
-                    disc_draw_calls =
-                        disc_draw_calls
-                            .checked_add(1)
-                            .ok_or(LineError::LimitExceeded {
-                                resource: "disc draw calls",
-                                required: u64::MAX,
-                                limit: u64::from(u32::MAX),
-                            })?;
-                }
-            } else if round_cap {
-                disc_nodes += 2;
+            if round_cap {
+                cap_nodes += 2;
                 disc_draw_calls =
                     disc_draw_calls
                         .checked_add(2)
@@ -159,15 +136,41 @@ impl LineResourcePlan {
                             limit: u64::from(u32::MAX),
                         })?;
             }
+            if round_join && length >= 3 {
+                join_nodes += u64::from(length - 2);
+                disc_draw_calls =
+                    disc_draw_calls
+                        .checked_add(1)
+                        .ok_or(LineError::LimitExceeded {
+                            resource: "disc draw calls",
+                            required: u64::MAX,
+                            limit: u64::from(u32::MAX),
+                        })?;
+            }
         }
-        let disc_vertex_count = disc_nodes
-            .checked_mul(u64::from(arc_segments))
-            .and_then(|value| value.checked_mul(3))
-            .ok_or(LineError::LimitExceeded {
+        let cap_vertex_count =
+            cap_nodes
+                .checked_mul(cap_stride)
+                .ok_or(LineError::LimitExceeded {
+                    resource: "disc vertices",
+                    required: u64::MAX,
+                    limit: u64::MAX,
+                })?;
+        let join_disc_vertex_count =
+            join_nodes
+                .checked_mul(join_stride)
+                .ok_or(LineError::LimitExceeded {
+                    resource: "disc vertices",
+                    required: u64::MAX,
+                    limit: u64::MAX,
+                })?;
+        let disc_vertex_count = cap_vertex_count.checked_add(join_disc_vertex_count).ok_or(
+            LineError::LimitExceeded {
                 resource: "disc vertices",
                 required: u64::MAX,
                 limit: u64::MAX,
-            })?;
+            },
+        )?;
         let total_vertex_count = segment_vertex_count
             .checked_add(join_vertex_count)
             .and_then(|value| value.checked_add(disc_vertex_count))
@@ -213,28 +216,6 @@ impl LineResourcePlan {
             run_count,
         })
     }
-}
-
-/// Choose the Round fan sector count for a physical half-width.
-///
-/// The chord sagitta of a regular `N`-sector polygon is
-/// `h * (1 - cos(pi / N))`. The target keeps that error at or below
-/// [`ARC_SAGITTA_PX`] while bounding the per-disc vertex cost.
-fn arc_segments_for_half_width(half_width_px: f64) -> Result<u32, LineError> {
-    if !half_width_px.is_finite() || half_width_px <= 0.0 {
-        return Err(LineError::InvalidConfiguration { name: "half_width" });
-    }
-    if half_width_px <= ARC_SAGITTA_PX {
-        return Ok(MIN_ARC_SEGMENTS);
-    }
-    let ratio = 1.0 - ARC_SAGITTA_PX / half_width_px;
-    let sectors = (std::f64::consts::PI / ratio.acos()).ceil();
-    let sectors = if sectors.is_finite() {
-        sectors.clamp(f64::from(MIN_ARC_SEGMENTS), f64::from(MAX_ARC_SEGMENTS)) as u32
-    } else {
-        MAX_ARC_SEGMENTS
-    };
-    Ok(sectors)
 }
 
 /// Inputs for one resident-line update.

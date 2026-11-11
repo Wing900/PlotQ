@@ -50,9 +50,9 @@
     {
       "name": "butt-exterior-must-stay-empty",
       "bounds": [
-        300,
+        326,
         218,
-        310,
+        336,
         228
       ],
       "invariant": "empty"

@@ -333,3 +333,15 @@ pygfx 参考与许可证保留：
 - `src-core/gx-engine/src/render/line/NOTICE.md`
 - 参考 commit `ef3907c3c7e8767b9028318b0be8cde63358ea9e`
 - Round 实现为 GX 独立静态 WGSL；未复制 pygfx Python 模板、运行时或 broken-join 代码。
+
+---
+
+## 2026-11-11 复验补正
+
+本节保留原报告的历史事实，并记录后续复验对结论的修正：
+
+- 弦高上限数值修正：`N=32` 的 0.2 px 上限为半宽 `0.2/(1-cos(pi/32)) ≈ 41.53 px`，全宽约 83.07 px；原报告中的 51.8/103.6 px 数值错误，以专项审查和复验报告为准。
+- 外侧圆扇区不足以覆盖短 Butt-ended run 的全部 Agg join 形状。Agg 还会绘制内侧 join 三角；只画外侧弧会让候选在 short-butt 反例中比参考少 307 个前景像素。复验实现为“外侧弧扇区 + 内侧三角”。
+- 原 short-butt ROI 位于 Agg 内侧 join 区域，参考本身非空，“必空”不变量与官方输出矛盾。ROI 已移到完整圆盘才会误画的对面象限；修复后左右转两帧 ROI 均为 0 前景。
+- 复验优化：join 使用 `ceil(N/2)` 个扇区加内侧三角，cap 保留完整圆盘；dense 2 pt 顶点 540,672 → 344,082，GPU/pass 微基准 0.2866 → 0.1841 ms。整帧收益仅限 dense-pan/update，small 与 p95 慢帧无稳定改善。
+- Round 图像/性能仍为 REVIEW_REQUIRED，资源 NOT_RUN。详见 [复验与优化报告](2026-11-11-round-verification-optimization.md)。
