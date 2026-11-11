@@ -40,6 +40,13 @@ def main():
     if warmup < 1 or count < 20 or len(workload["views"]) != warmup + count:
         raise ValueError("invalid frame inventory")
     data = [np.asarray(points, dtype=np.float64) for points in workload["data"]]
+    cap = workload.get("cap", "butt")
+    join = workload.get("join", "bevel")
+    width_points = float(workload.get("width_points", 2.0))
+    if cap not in {"butt", "round"} or join not in {"miter", "bevel", "round"}:
+        raise ValueError("unsupported cap/join")
+    if not np.isfinite(width_points) or width_points <= 0:
+        raise ValueError("invalid width_points")
     samples = []
     with matplotlib.rc_context({"path.simplify": False, "path.snap": False, "agg.path.chunksize": 0}):
         figure = Figure(figsize=(6.4, 4.8), dpi=100, facecolor="white", layout="none")
@@ -47,8 +54,8 @@ def main():
         axes = figure.add_axes([0, 0, 1, 1])
         axes.set_axis_off()
         axes.set(xlim=(0, 1), ylim=(0, 1), autoscale_on=False)
-        line, = axes.plot(data[0][:, 0], data[0][:, 1], color="black", linewidth=2,
-                          solid_capstyle="butt", solid_joinstyle="bevel",
+        line, = axes.plot(data[0][:, 0], data[0][:, 1], color="black", linewidth=width_points,
+                          solid_capstyle=cap, solid_joinstyle=join,
                           antialiased=True, snap=False)
         for index, view in enumerate(workload["views"]):
             started = perf_counter_ns()

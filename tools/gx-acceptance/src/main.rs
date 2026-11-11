@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use gx_acceptance::{ExecutionFlags, Standard, evaluate, fresh_output, run, write_report};
 
 fn usage() -> &'static str {
-    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks]\n\nImage/paired benchmark execution supports gpu-line-v1 and gpu-line-v2. Default run executes engineering checks only; retired CPU mesh targets are never used."
+    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks]\n\nGPU line profiles: gpu-line-v2 and gpu-line-round-v2 use render completion without readback; v1 profiles retain historical readback semantics. Default run executes engineering checks only."
 }
 
 fn main() {

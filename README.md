@@ -1,8 +1,10 @@
 # Matplotlib-GX
 
+**2026-11-11 整合：无读回完成等待与 Round 分支已整合。下文分支测试/图像结果均为历史证据，当前整合树尚未运行测试、渲染或测速。Round 保持 experimental，几何成本待专项优化。新专项标准 `gpu-line-round-v2` 固定 24 帧并采用无读回主端点。见 [整合交接](reports/2026-11-11-round-integration.md)。**
+
 从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API 与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
 
-**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。首版支持 opaque、Butt cap、Miter/Bevel join、MSAA 4x。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04，Round 本轮不实现。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
+**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。当前实现支持 opaque、Butt/Round cap、Miter/Bevel/Round join、MSAA 4x。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04，Round 已整合但当前树待复验。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
 
 ## 开发前必读
 
@@ -93,7 +95,7 @@ matplotlib-GX-dev/
 
 先实现核心 crate，Python 接入时再增加绑定 crate：
 
-- `src-core/gx-engine/`：crate `matplotlib-gx-core`，已实现 model、solve 的 LinearTransform 与线性轴刻度、geometry 的 finite-run 分段，以及 `gpu` feature 下的 `render/line` 首版 2D GPU 折线。旧 `geometry::StrokeGenerator`、旧 `render::stroke`、`StrokeMesh` 和 lyon 直接依赖已删除。首版覆盖 anchor/local prepare、静态 WGSL、MSAA target 接入、多 run/多线同帧编码；每条 run 两条 strip，合计 12N 顶点、2 draw/run，性能收益需重测。dash、透明、Round 与 CPU fallback 明确不支持。compile、其余 scale/layout/text 求解、draw、runtime 按后续任务建设。
+- `src-core/gx-engine/`：crate `matplotlib-gx-core`，已实现 model、solve 的 LinearTransform 与线性轴刻度、geometry 的 finite-run 分段，以及 `gpu` feature 下的 `render/line` 首版 2D GPU 折线。旧 `geometry::StrokeGenerator`、旧 `render::stroke`、`StrokeMesh` 和 lyon 直接依赖已删除。首版覆盖 anchor/local prepare、静态 WGSL、MSAA target 接入、多 run/多线同帧编码；Butt/Miter/Bevel 每条 run 两条 strip，合计 12N 顶点、2 draw/run；Round 另加 triangle-list 圆盘 fan。dash、透明、Square cap 与 CPU fallback 明确不支持。compile、其余 scale/layout/text 求解、draw、runtime 按后续任务建设。
 - `src-core/gx-python/`：尚未创建；未来用 PyO3 处理数组和生命周期边界，导出 `matplotlib_gx._native`，届时接入 maturin。
 
 `solve` 负责 Scale、Transform、Axis、Layout、Text；当前已有 experimental 的 LinearTransform 与 `solve::axis` 刻度/格式化子集，`render` 负责 GPU 目标与绘制边界。Python 薄层不新增几何、刻度、布局算法热循环。Cargo workspace 已建立，包含核心与独立实验 crate，默认成员仅核心。wgpu 30.0.1 通过核心可选 `gpu` feature 接入（默认构建不含设备依赖）。Surface/离屏目标、MSAA 4x resolve 与显式读回保留；新 GPU line 绘制、透明、clip、轴绘制与文字仍不在已实现范围内；`solve::axis` 仅提供独立的刻度数值与标签结果。pyproject.toml 和 Python 绑定按需建设。

@@ -15,7 +15,7 @@ use std::process::Command;
 use std::time::Instant;
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::line::{LineAppearance, LineView};
+use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
 };
@@ -79,12 +79,33 @@ fn main() -> Result<()> {
         .ok_or("invalid measured count")?
         .parse()?;
     let output = PathBuf::from(arguments.next().ok_or("missing output path")?);
+    let cap = match arguments.next() {
+        Some(value) => parse_cap(&value.to_string_lossy())?,
+        None => LineCap::Butt,
+    };
+    let join = match arguments.next() {
+        Some(value) => parse_join(&value.to_string_lossy())?,
+        None => LineJoin::Miter,
+    };
+    let width_points = match arguments.next() {
+        Some(value) => value.to_str().ok_or("invalid width")?.parse::<f64>()?,
+        None => 2.0,
+    };
     if arguments.next().is_some() {
         return Err("unexpected extra arguments".into());
     }
     if points < 2 || warmup == 0 || measured < 20 {
         return Err("require points>=2, warmup>=1, measured>=20".into());
     }
+    if !width_points.is_finite() || width_points <= 0.0 {
+        return Err("require finite positive width_points".into());
+    }
+    let appearance = LineAppearance {
+        cap,
+        join,
+        miter_limit: 4.0,
+    };
+    appearance.validate()?;
     if output.exists() {
         return Err(format!("output already exists: {}", output.display()).into());
     }
@@ -100,11 +121,10 @@ fn main() -> Result<()> {
         LineData::from_points(polyline(points, 0.0)),
         LineStyle {
             color: [0.0, 0.0, 0.0, 1.0],
-            width_points: 2.0,
+            width_points,
             visible: true,
         },
     )?;
-    let appearance = LineAppearance::default();
     let mut samples = Vec::with_capacity(measured);
     let mut stages = Vec::with_capacity(measured);
     let mut gate_failures = Vec::new();
@@ -132,19 +152,38 @@ fn main() -> Result<()> {
         let total_ns = started.elapsed().as_nanos();
         if frame >= warmup {
             let expected_points = u32::try_from(points)?;
-            let expected_vertices = u64::try_from(points)?.saturating_mul(6);
+            let expected_segment = u64::try_from(points)?.saturating_mul(6);
+            let round = cap == LineCap::Round || join == LineJoin::Round;
+            let expected_join = if join == LineJoin::Round {
+                0
+            } else {
+                expected_segment
+            };
+            let expected_draws = if join == LineJoin::Round {
+                if points == 2 { 1 } else { 2 }
+            } else if cap == LineCap::Round {
+                4
+            } else {
+                2
+            };
+            let disc_expected = round && (cap == LineCap::Round || points >= 3);
             if stats.point_count != expected_points
-                || stats.segment_vertex_count != expected_vertices
-                || stats.join_vertex_count != expected_vertices
-                || stats.draw_calls != 2
+                || stats.segment_vertex_count != expected_segment
+                || stats.join_vertex_count != expected_join
+                || stats.draw_calls != expected_draws
+                || (disc_expected && stats.disc_vertex_count == 0)
+                || (disc_expected && stats.disc_draw_calls == 0)
+                || (!disc_expected && stats.disc_vertex_count != 0)
                 || stats.buffer_creations != 0
                 || stats.data_point_scans != 0 && workload != Workload::Update
             {
                 gate_failures.push(format!(
-                    "frame {frame}: stats mismatch point_count={} segment={} join={} draws={} scans={}",
+                    "frame {frame}: stats mismatch point_count={} segment={} join={} disc={} disc_draws={} draws={} scans={}",
                     stats.point_count,
                     stats.segment_vertex_count,
                     stats.join_vertex_count,
+                    stats.disc_vertex_count,
+                    stats.disc_draw_calls,
                     stats.draw_calls,
                     stats.data_point_scans
                 ));
@@ -196,10 +235,15 @@ fn main() -> Result<()> {
     }
 
     let info = renderer.info();
+    let draw_calls_per_frame = stages
+        .last()
+        .and_then(|stage| stage["stats"]["draw_calls"].as_u64())
+        .unwrap_or(0);
     let report = serde_json::json!({
         "schema_version": 1,
         "status": if gate_failures.is_empty() { "MEASURED_NOT_EVALUATED" } else { "FAIL" },
         "workload": workload.name(),
+        "appearance": {"cap": cap_name(cap), "join": join_name(join), "width_points": width_points},
         "points": points,
         "warmup_frames": warmup,
         "measured_frames": measured,
@@ -211,7 +255,7 @@ fn main() -> Result<()> {
             "total_submits_per_frame": 3,
             "note": "offscreen stamped readback path; window display path uses one draw submit plus present and no readback"
         },
-        "draw_calls_per_frame": 2,
+        "draw_calls_per_frame": draw_calls_per_frame,
         "timed_operations": [
             "data update (update workload only)",
             "line prepare/encode/submit",
@@ -301,6 +345,8 @@ fn stats_json(stats: matplotlib_gx_core::render::line::LineDrawStats) -> serde_j
         "point_count": stats.point_count,
         "segment_vertex_count": stats.segment_vertex_count,
         "join_vertex_count": stats.join_vertex_count,
+        "disc_vertex_count": stats.disc_vertex_count,
+        "disc_draw_calls": stats.disc_draw_calls,
         "draw_calls": stats.draw_calls,
         "point_upload_bytes": stats.point_upload_bytes,
         "run_id_upload_bytes": stats.run_id_upload_bytes,
@@ -308,6 +354,40 @@ fn stats_json(stats: matplotlib_gx_core::render::line::LineDrawStats) -> serde_j
         "buffer_creations": stats.buffer_creations,
         "data_point_scans": stats.data_point_scans,
     })
+}
+
+fn parse_cap(value: &str) -> Result<LineCap> {
+    match value {
+        "butt" => Ok(LineCap::Butt),
+        "round" => Ok(LineCap::Round),
+        "square" => Err("square cap is not supported by the GPU line route".into()),
+        other => Err(format!("unknown cap: {other}").into()),
+    }
+}
+
+fn parse_join(value: &str) -> Result<LineJoin> {
+    match value {
+        "miter" => Ok(LineJoin::Miter),
+        "bevel" => Ok(LineJoin::Bevel),
+        "round" => Ok(LineJoin::Round),
+        other => Err(format!("unknown join: {other}").into()),
+    }
+}
+
+fn cap_name(cap: LineCap) -> &'static str {
+    match cap {
+        LineCap::Butt => "butt",
+        LineCap::Square => "square",
+        LineCap::Round => "round",
+    }
+}
+
+fn join_name(join: LineJoin) -> &'static str {
+    match join {
+        LineJoin::Miter => "miter",
+        LineJoin::Bevel => "bevel",
+        LineJoin::Round => "round",
+    }
 }
 
 fn peak_rss() -> Option<u64> {

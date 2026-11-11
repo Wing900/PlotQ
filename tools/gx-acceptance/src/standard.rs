@@ -254,8 +254,13 @@ impl Standard {
         if self.id == "gpu-line-v1" && self.performance.endpoint != ENDPOINT_READBACK {
             return Err("gpu-line-v1 requires the CPU-readable-RGBA endpoint".into());
         }
-        if self.id == "gpu-line-v2" && self.performance.endpoint != ENDPOINT_RENDER_COMPLETION {
+        if matches!(self.id.as_str(), "gpu-line-v2" | "gpu-line-round-v2")
+            && self.performance.endpoint != ENDPOINT_RENDER_COMPLETION
+        {
             return Err("gpu-line-v2 requires the render-target completion endpoint".into());
+        }
+        if self.id == "gpu-line-round-v1" && self.performance.endpoint != ENDPOINT_READBACK {
+            return Err("historical Round v1 requires the readback endpoint".into());
         }
         if self.performance.max_memory_bytes == Some(0)
             || self

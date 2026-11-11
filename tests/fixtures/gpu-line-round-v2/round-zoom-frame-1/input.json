@@ -1,0 +1,61 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    3.0,
+    7.0
+  ],
+  "y_range": [
+    1.0,
+    6.0
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 6.0,
+      "cap": "round",
+      "join": "round",
+      "miter_limit": 4.0,
+      "visible": true,
+      "points": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          5.0,
+          5.0
+        ],
+        [
+          8.0,
+          2.0
+        ]
+      ]
+    }
+  ],
+  "rois": [
+    {
+      "name": "join-zoomed",
+      "bounds": [
+        280,
+        56,
+        360,
+        136
+      ],
+      "invariant": "compare"
+    }
+  ]
+}

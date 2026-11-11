@@ -1,5 +1,7 @@
 # 统一验收入口：标准、执行与证据
 
+**整合补充：`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。旧 v1 结果不迁移；整合后测试/渲染/测速 NOT_RUN。**
+
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
 Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
@@ -212,7 +214,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 最终六组五轮配对：small-static / small-pan / small-update 的最低 p50 提速为 1.0831× / 1.1182× / 0.7442×，最差 p95 变化为 +272.37% / +192.11% / +250.16%；dense-static / dense-pan / dense-update 的最低 p50 提速为 3.4339× / 3.0035× / 2.1084×，最差 p95 变化为 -2.90% / -3.01% / +14.15%；峰值 RSS 约 115–119 MB。静态/视图更新的扫描、点上传、run-id 上传和 buffer 创建为 0；全量更新按设计扫描/上传全部点。端点包含离屏读回，不能当作窗口显示性能。
 
-同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪和 Round 不在本轮范围。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
+同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪不在本轮范围；Round cap/join 已另立 `gpu-line-round-v1` 标准与证据。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
 
 ### 5.4 2026-11-11 主性能端点：更新到绘制完成
 

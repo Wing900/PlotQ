@@ -1,6 +1,8 @@
 # GPU 折线主路线与 lyon 退出计划
 
-决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Miter/Bevel、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `152403` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，Round 未实现。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+**整合补充：Round fan 与无读回等待已合入同一代码树，当前树只做工程/静态检查。内部 Round join 改为外侧圆扇区，端点 cap 保留圆盘；旧完整圆盘论证忽略相邻段长度，不能用于证明短 Butt-ended run。24 帧 Round v2 待实际验证。历史报告保留其原始算法和结果。**
+
+决定日期：2026-11-11。来源：用户明确选择 GPU 计算折线，停止 CPU/lyon 三角化路线。状态：旧 CPU/lyon 产品链路已实际删除；`render/line/` 的首版 2D GPU 折线已实现：CPU prepare、静态 WGSL、Surface/离屏同帧接入、Butt/Round cap、Miter/Bevel/Round join、MSAA target。真实 DX12 shader/pipeline 创建、23 帧 Agg 图像对照、窗口显示、typed rejection 与三组性能已执行；2026-11-11 C03 基础版收尾最终运行 `152403` 的五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。矩形绘图区裁剪归 C04，本轮未实现；Round cap/join 已实现并建立 `gpu-line-round-v1` 独立标准与证据。验证交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)、[Round cap/join](../reports/2026-11-11-gpu-line-round-cap-join.md)、[GPU 折线首版验证](../reports/2026-11-11-gpu-line-validation.md) 与 [统一验收首轮](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
 
 ## 1. 来源与工作区
 
@@ -60,7 +62,7 @@ LineRenderer::encode(&existing_pass, &plan)
   -> segment/join triangle-strip draw；外层 pass 已 clear
 ```
 
-外层 target 提供共享 device/queue、render pass、MSAA target/resolve view 和单次 clear；line 模块不 clear、不 present、不读回。GPU 编码入口为 `LineRenderer::prepare_frame` + `LineRenderer::encode`，shader 文件为 `render/line/line.wgsl`。能力矩阵 `LineCapabilities::CURRENT` 标记首版 2D/opaque/Butt/Miter/Bevel/MSAA4 已实现，dash/透明/Round/CPU fallback 不支持。
+外层 target 提供共享 device/queue、render pass、MSAA target/resolve view 和单次 clear；line 模块不 clear、不 present、不读回。GPU 编码入口为 `LineRenderer::prepare_frame` + `LineRenderer::encode`，shader 文件为 `render/line/line.wgsl`。能力矩阵 `LineCapabilities::CURRENT` 标记 2D/opaque/Butt/Round/Miter/Bevel/MSAA4 已实现，Square cap、dash、透明与 CPU fallback 不支持。Round 使用 triangle-list 圆盘 fan；密集折线的实测成本单独报告。
 
 缓存不变量：`LinePreparer` 绑定单个 `LineId`，身份变化时清空并重建；`LineFramePlan` 携带准备时的单调 `frame_id`，`encode` 拒绝已被新 prepare 取代的旧计划，`remove_line`/`clear` 也使旧计划失效。每条 run 两条 strip，合计 12N 顶点、2 draw/run。
 
@@ -80,7 +82,7 @@ LineRenderer::encode(&existing_pass, &plan)
 ## 5. 分阶段交付状态
 
 1. 数据/精度协议：**首版已实现**。`prepare.rs` 固定 anchor/local 编码、finite run、重复点折叠、Revision 消费和精度 guard；`resources.rs` 已接入 points/run-id/uniform buffer 与容量/Revision 状态。
-2. GPU 子集：**首版已实现**。2D 线性/反向轴、单色 opaque、屏幕宽度、Butt cap、Miter/Bevel join、miter limit、MSAA 4x；NaN/Inf 断线、重复点与空/单点策略由 prepare 分段。dash、透明、Round、曲线后续单列。
+2. GPU 子集：**已实现**。2D 线性/反向轴、单色 opaque、屏幕宽度、Butt/Round cap、Miter/Bevel/Round join、miter limit、MSAA 4x；NaN/Inf 断线、重复点与空/单点策略由 prepare 分段。Square cap、dash、透明、曲线仍单列。
 3. 接入：**首版完成**。Surface/离屏/窗口 demo/诊断已改用 `LineRenderRequest`；同帧先 prepare，再在一个已有 render pass 中 clear 一次并编码多线/多 run。
 4. 验证：**已执行**。核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获成功；静态/缩放/更新性能已测量。
 5. 统一验收：**C03 基础版收尾已执行**。最终运行 `output/2026-11-11/152403-accept-gpu-line-c03-canonical/` 的 `gpu-line-v1` 五闸门为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。最终源码 `77d852…`，23 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 仍未冻结/实现。详见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md) 与 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。

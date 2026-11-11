@@ -1,15 +1,19 @@
-// GX GPU line shader: 2D static expansion, first version.
+// GX GPU line shader: 2D static expansion.
 //
 // Algorithmic reference: pygfx line.wgsl, commit
 // ef3907c3c7e8767b9028318b0be8cde63358ea9e, BSD-2-Clause.
 // See LICENSE-pygfx.txt and NOTICE.md next to this file. This is an independent
 // static 2D subset; it does not use pygfx's Python shader templates or runtime.
 //
-// Two triangle strips are drawn per finite run:
+// Butt/Miter/Bevel use two triangle strips per finite run:
 //   1. segment strip: six virtual vertices per node, only cross-node quads live;
 //   2. join strip: six virtual vertices per node, only the join triangles live.
-// Butt caps come from the segment strip's end faces. No fragment shape discards
-// or alpha AA are used; the outer MSAA target handles edge antialiasing.
+// Round caps/joins replace the join strip with a triangle-list fan pass. Each
+// selected node gets a full disc of radius half_width. The disc overlaps the
+// inner side already covered by the segment rectangles; opaque output makes
+// that overlap color-neutral, while the outer side supplies the round shape.
+// No fragment shape discards or alpha AA are used; the outer MSAA target
+// handles edge antialiasing.
 
 struct Uniforms {
     anchor_offset: vec2<f32>,
@@ -19,9 +23,9 @@ struct Uniforms {
     miter_limit: f32,
     color: vec4<f32>,
     point_count: u32,
-    join_mode: u32,
-    cap_mode: u32,
-    _pad: u32,
+    join_mode: u32,      // 0 miter, 1 bevel, 2 round
+    cap_mode: u32,       // 0 butt, 1 round
+    arc_segments: u32,   // triangle-list fan sectors per disc
 };
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
@@ -153,6 +157,43 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
         }
     }
     return to_ndc(corners[corner]);
+}
+
+// Round cap/join pass. End caps use a full disc; the adjacent segment covers
+// the inward half. Interior joins emit only the exterior sector. A full disc
+// at an interior node can protrude beyond nearby Butt endpoints on short runs.
+@vertex
+fn vs_disc(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    let stride = 3u * u.arc_segments;
+    let node = vertex_index / stride;
+    let local = vertex_index % stride;
+    let tri = local / 3u;
+    let corner = local % 3u;
+    let p = screen_point(points[node]);
+
+    let arc_index = tri + select(0u, 1u, corner == 2u);
+    var start_angle = 0.0;
+    var sweep = 6.283185307179586;
+    let has_prev = node > 0u && run_ids[node - 1u] == run_ids[node];
+    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run_ids[node];
+    if (u.join_mode == 2u && has_prev && has_next) {
+        let incoming = safe_normalize(p - screen_point(points[node - 1u]));
+        let outgoing = safe_normalize(screen_point(points[node + 1u]) - p);
+        let turn = cross2(incoming, outgoing);
+        let side = select(-1.0, 1.0, turn >= 0.0);
+        let normal = vec2<f32>(incoming.y, -incoming.x) * side;
+        start_angle = atan2(normal.y, normal.x);
+        sweep = atan2(turn, dot(incoming, outgoing));
+        // Normalize signed zero for the exact reversal: choose the exterior
+        // half-disc beyond the incoming segment endpoint consistently.
+        if (turn == 0.0 && dot(incoming, outgoing) < 0.0) {
+            sweep = 3.141592653589793;
+        }
+    }
+    let angle = start_angle + sweep * f32(arc_index) / f32(u.arc_segments);
+    let arc = p + vec2<f32>(cos(angle), sin(angle)) * u.half_width;
+    let position = select(arc, p, corner == 0u);
+    return to_ndc(position);
 }
 
 @fragment

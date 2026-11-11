@@ -1,0 +1,61 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 40.0,
+      "cap": "butt",
+      "join": "round",
+      "miter_limit": 4.0,
+      "visible": true,
+      "points": [
+        [
+          5.0,
+          5.0
+        ],
+        [
+          5.02,
+          5.0
+        ],
+        [
+          5.02,
+          5.02
+        ]
+      ]
+    }
+  ],
+  "rois": [
+    {
+      "name": "butt-exterior-must-stay-empty",
+      "bounds": [
+        300,
+        218,
+        310,
+        228
+      ],
+      "invariant": "empty"
+    }
+  ]
+}

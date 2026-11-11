@@ -1,8 +1,9 @@
-//! Typed rejection checks for the GPU line first-version boundary.
+//! Typed rejection checks for the current GPU line boundary.
 //!
 //! This creates a real DX12 device and pipelines, then exercises unsupported
 //! style, precision, target, duplicate-ID and stale-frame-plan paths. It does
-//! not draw or read back pixels.
+//! not draw or read back pixels. Round cap/join are supported; Square cap is
+//! the remaining typed cap rejection.
 
 use std::error::Error;
 use std::fs::{self, OpenOptions};
@@ -95,39 +96,19 @@ fn main() -> Result<()> {
             .map(|_| ()),
     ));
 
-    let round_cap_line = line([0.0, 0.0, 0.0, 1.0])?;
+    let square_cap_line = line([0.0, 0.0, 0.0, 1.0])?;
     results.push(record(
-        "round_cap",
+        "square_cap",
         renderer
             .prepare_frame(
                 &device,
                 &queue,
                 target,
                 &[LineRenderRequest {
-                    line: &round_cap_line,
+                    line: &square_cap_line,
                     view,
                     appearance: LineAppearance {
-                        cap: LineCap::Round,
-                        ..base_appearance
-                    },
-                }],
-            )
-            .map(|_| ()),
-    ));
-
-    let round_join_line = line([0.0, 0.0, 0.0, 1.0])?;
-    results.push(record(
-        "round_join",
-        renderer
-            .prepare_frame(
-                &device,
-                &queue,
-                target,
-                &[LineRenderRequest {
-                    line: &round_join_line,
-                    view,
-                    appearance: LineAppearance {
-                        join: LineJoin::Round,
+                        cap: LineCap::Square,
                         ..base_appearance
                     },
                 }],

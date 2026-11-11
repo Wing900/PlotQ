@@ -6,7 +6,8 @@
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use matplotlib_gx_core::render::line::{
-    LineAppearance, LineCap, LineError, LineJoin, LinePreparer, LineResourcePlan, LineView,
+    LineAppearance, LineCap, LineCapabilities, LineError, LineJoin, LinePreparer, LineResourcePlan,
+    LineSupport, LineView,
 };
 
 fn make_line(points: Vec<[f64; 2]>) -> Result<Line2D, Box<dyn std::error::Error>> {
@@ -184,7 +185,7 @@ fn appearance_scope_and_width_quantization_are_explicit() -> Result<(), Box<dyn 
             miter_limit: 4.0,
         }
         .validate()
-        .is_err()
+        .is_ok()
     );
     assert!(
         LineAppearance {
@@ -193,12 +194,173 @@ fn appearance_scope_and_width_quantization_are_explicit() -> Result<(), Box<dyn 
             miter_limit: 4.0,
         }
         .validate()
+        .is_ok()
+    );
+    assert!(
+        LineAppearance {
+            cap: LineCap::Square,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        }
+        .validate()
         .is_err()
+    );
+    assert_eq!(
+        LineCapabilities::CURRENT.round_cap,
+        LineSupport::Implemented
+    );
+    assert_eq!(
+        LineCapabilities::CURRENT.round_join,
+        LineSupport::Implemented
     );
     let view = view()?;
     assert_eq!(view.width_px(72.0)?, 100.0);
     assert_eq!(view.width_px(0.0)?, 0.0);
     assert!(view.width_px(-1.0).is_err());
+    Ok(())
+}
+
+#[test]
+fn round_plan_counts_caps_joins_and_runs() -> Result<(), Box<dyn std::error::Error>> {
+    let line = make_line(vec![[0.0, 0.0], [5.0, 5.0], [10.0, 0.0]])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    let prepared = outcome.prepared;
+
+    let baseline = LineResourcePlan::from_prepared_with(prepared, LineAppearance::default(), 8)?;
+    assert_eq!(baseline.segment_vertex_count, 18);
+    assert_eq!(baseline.join_vertex_count, 18);
+    assert_eq!(baseline.disc_vertex_count, 0);
+    assert_eq!(baseline.disc_draw_calls, 0);
+    assert_eq!(baseline.total_vertex_count, 36);
+    assert_eq!(baseline.draw_calls, 2);
+
+    let both = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Round,
+            join: LineJoin::Round,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(both.segment_vertex_count, 18);
+    assert_eq!(both.join_vertex_count, 0);
+    assert_eq!(both.disc_vertex_count, 72);
+    assert_eq!(both.disc_draw_calls, 1);
+    assert_eq!(both.total_vertex_count, 90);
+    assert_eq!(both.draw_calls, 2);
+
+    let join_only = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Butt,
+            join: LineJoin::Round,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(join_only.join_vertex_count, 0);
+    assert_eq!(join_only.disc_vertex_count, 24);
+    assert_eq!(join_only.disc_draw_calls, 1);
+    assert_eq!(join_only.draw_calls, 2);
+
+    let cap_only = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Round,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(cap_only.join_vertex_count, 18);
+    assert_eq!(cap_only.disc_vertex_count, 48);
+    assert_eq!(cap_only.disc_draw_calls, 2);
+    assert_eq!(cap_only.draw_calls, 4);
+
+    assert!(matches!(
+        LineResourcePlan::from_prepared_with(
+            prepared,
+            LineAppearance {
+                cap: LineCap::Round,
+                join: LineJoin::Miter,
+                miter_limit: 4.0,
+            },
+            0,
+        ),
+        Err(LineError::InvalidConfiguration {
+            name: "arc_segments"
+        })
+    ));
+    Ok(())
+}
+
+#[test]
+fn round_plan_counts_multiple_runs_without_crossing_breaks()
+-> Result<(), Box<dyn std::error::Error>> {
+    let line = make_line(vec![
+        [0.0, 0.0],
+        [1.0, 1.0],
+        [f64::NAN, 0.0],
+        [3.0, 3.0],
+        [4.0, 4.0],
+    ])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    let prepared = outcome.prepared;
+    assert_eq!(prepared.runs().len(), 2);
+
+    let both = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Round,
+            join: LineJoin::Round,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(both.segment_vertex_count, 24);
+    assert_eq!(both.join_vertex_count, 0);
+    assert_eq!(both.disc_vertex_count, 96);
+    assert_eq!(both.disc_draw_calls, 2);
+    assert_eq!(both.draw_calls, 4);
+
+    let cap_only = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Round,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(cap_only.disc_vertex_count, 96);
+    assert_eq!(cap_only.disc_draw_calls, 4);
+    assert_eq!(cap_only.draw_calls, 8);
+    Ok(())
+}
+
+#[test]
+fn round_join_on_two_point_run_has_no_disc_or_join_pass() -> Result<(), Box<dyn std::error::Error>>
+{
+    let line = make_line(vec![[0.0, 0.0], [10.0, 0.0]])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    let plan = LineResourcePlan::from_prepared_with(
+        outcome.prepared,
+        LineAppearance {
+            cap: LineCap::Butt,
+            join: LineJoin::Round,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(plan.segment_vertex_count, 12);
+    assert_eq!(plan.join_vertex_count, 0);
+    assert_eq!(plan.disc_vertex_count, 0);
+    assert_eq!(plan.disc_draw_calls, 0);
+    assert_eq!(plan.draw_calls, 1);
     Ok(())
 }
 

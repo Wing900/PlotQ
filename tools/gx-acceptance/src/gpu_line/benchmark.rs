@@ -15,6 +15,24 @@ struct Specification {
     points: usize,
     warmup_frames: usize,
     measured_frames: usize,
+    #[serde(default = "default_cap")]
+    cap: String,
+    #[serde(default = "default_join")]
+    join: String,
+    #[serde(default = "default_width_points")]
+    width_points: f64,
+}
+
+fn default_cap() -> String {
+    "butt".into()
+}
+
+fn default_join() -> String {
+    "bevel".into()
+}
+
+fn default_width_points() -> f64 {
+    2.0
 }
 
 fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
@@ -34,6 +52,10 @@ fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
         || !(2..=100_000).contains(&spec.points)
         || !(1..=1000).contains(&spec.warmup_frames)
         || !(20..=1000).contains(&spec.measured_frames)
+        || !matches!(spec.cap.as_str(), "butt" | "round")
+        || !matches!(spec.join.as_str(), "miter" | "bevel" | "round")
+        || !spec.width_points.is_finite()
+        || spec.width_points <= 0.0
     {
         return Err("unsupported paired specification".into());
     }
@@ -66,7 +88,8 @@ fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
         .collect();
     Ok(
         json!({"schema_version":1,"mode":spec.mode,"warmup_frames":spec.warmup_frames,
-        "measured_frames":spec.measured_frames,"data":data,"views":views}),
+        "measured_frames":spec.measured_frames,"data":data,"views":views,
+        "cap":spec.cap,"join":spec.join,"width_points":spec.width_points}),
     )
 }
 
@@ -159,8 +182,16 @@ pub(super) fn collect(
     let mut baseline_identity = None;
     let mut environment = None;
     let mut files = serde_json::Map::new();
+    let mut first_appearance = None;
     for spec in &standard.performance.workloads {
         let input_value = input(root, spec)?;
+        if first_appearance.is_none() {
+            first_appearance = Some(json!({
+                "cap": input_value["cap"].as_str().unwrap_or("butt"),
+                "join": input_value["join"].as_str().unwrap_or("bevel"),
+                "width_points": input_value["width_points"].as_f64().unwrap_or(2.0),
+            }));
+        }
         let input_path = output
             .join("benchmark-inputs")
             .join(format!("{}.json", spec.id));
@@ -237,8 +268,10 @@ pub(super) fn collect(
             } else {
                 "CPU-readable RGBA; GX normal draw + readback; Agg draw + RGBA copy; no timestamps or display"
             },
-            "dimensions":[640,480],"dpi":100,"width_points":2,"msaa":4,
-        "cap":"butt","join":"bevel",
+            "dimensions":[640,480],"dpi":100,"msaa":4,
+            "cap":first_appearance.as_ref().and_then(|value| value["cap"].as_str()).unwrap_or("butt"),
+            "join":first_appearance.as_ref().and_then(|value| value["join"].as_str()).unwrap_or("bevel"),
+            "width_points":first_appearance.as_ref().and_then(|value| value["width_points"].as_f64()).unwrap_or(2.0),
         }),
     )?;
     write(
@@ -309,14 +342,36 @@ fn validate_raw(
         .as_array()
         .ok_or("missing work counters")?;
     let points = input["data"][0].as_array().ok_or("points missing")?.len() as u64;
+    let cap = input["cap"].as_str().unwrap_or("butt");
+    let join = input["join"].as_str().unwrap_or("bevel");
+    let round = cap == "round" || join == "round";
     if work.len() != frames {
         return Err("work counter inventory mismatch".into());
     }
     for frame in work {
-        if frame["buffer_creations"] != 0
-            || frame["vertices"] != points * 12
-            || frame["draw_calls"] != 2
-        {
+        if frame["buffer_creations"] != 0 {
+            return Err("resident resource/draw count invariant violated".into());
+        }
+        if round {
+            if frame["vertices"].as_u64().is_none_or(|value| value == 0)
+                || frame["draw_calls"].as_u64().is_none_or(|value| value == 0)
+                || frame["segment_vertex_count"].as_u64() != Some(points * 6)
+                || (join == "round" && frame["join_vertex_count"] != 0)
+            {
+                return Err("Round geometry/draw count invariant violated".into());
+            }
+            let disc_expected = cap == "round" || (join == "round" && points >= 3);
+            if disc_expected
+                && frame["disc_vertex_count"]
+                    .as_u64()
+                    .is_none_or(|value| value == 0)
+            {
+                return Err("Round disc geometry missing".into());
+            }
+            if !disc_expected && frame["disc_vertex_count"] != 0 {
+                return Err("unexpected Round disc geometry".into());
+            }
+        } else if frame["vertices"] != points * 12 || frame["draw_calls"] != 2 {
             return Err("resident resource/draw count invariant violated".into());
         }
         if endpoint == ENDPOINT_RENDER_COMPLETION

@@ -1,14 +1,15 @@
 //! GPU polyline route: CPU preparation, resident buffers and static WGSL draw.
 //!
-//! The first version covers 2D linear or reversed axes, opaque colors, Butt
-//! caps, Miter/Bevel joins, explicit miter-limit fallback and the outer target's
+//! The route covers 2D linear or reversed axes, opaque colors, Butt/Round caps,
+//! Miter/Bevel/Round joins, explicit miter-limit fallback and the outer target's
 //! MSAA. It never owns a window, device or queue. The outer renderer creates the
 //! render pass, performs the single frame clear and owns the MSAA resolve; this
 //! module only encodes into that existing pass.
 //!
 //! Data revisions re-scan finite runs, fold adjacent duplicates, encode f64
 //! anchors and f32 local points, and upload only then. View/style/target changes
-//! write the 64-byte uniform without walking or re-uploading points.
+//! write the 64-byte uniform without walking or re-uploading points. Round caps
+//! and joins add a triangle-list disc pass; points and run ids remain resident.
 
 mod pipeline;
 mod prepare;
@@ -40,7 +41,7 @@ pub enum LineSupport {
     Unsupported,
 }
 
-/// End-cap choices. The first version accepts only [`LineCap::Butt`].
+/// End-cap choices. Butt and Round are implemented; Square is rejected.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LineCap {
     /// Stop at the endpoint.
@@ -51,7 +52,7 @@ pub enum LineCap {
     Round,
 }
 
-/// Corner-join choices. The first version accepts Miter and Bevel.
+/// Corner-join choices. Miter, Bevel and Round are implemented.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LineJoin {
     /// Intersect outer edges, limited by the miter limit.
@@ -109,8 +110,8 @@ impl LineCapabilities {
         msaa_4x: LineSupport::Implemented,
         dash: LineSupport::Unsupported,
         transparency: LineSupport::Unsupported,
-        round_cap: LineSupport::Unsupported,
-        round_join: LineSupport::Unsupported,
+        round_cap: LineSupport::Implemented,
+        round_join: LineSupport::Implemented,
         cpu_geometry_fallback: LineSupport::Unsupported,
     };
 }
@@ -137,21 +138,20 @@ impl Default for LineAppearance {
 }
 
 impl LineAppearance {
-    /// Reject choices outside the first-version scope with a typed error.
+    /// Reject choices outside the current scope with a typed error.
+    ///
+    /// Butt and Round caps are accepted; Square remains unsupported. Miter,
+    /// Bevel and Round joins are accepted. The miter limit stays validated even
+    /// when the selected join does not consume it.
     pub fn validate(self) -> Result<(), LineError> {
         if !self.miter_limit.is_finite() || self.miter_limit < 1.0 {
             return Err(LineError::InvalidConfiguration {
                 name: "miter_limit",
             });
         }
-        if self.cap != LineCap::Butt {
+        if self.cap == LineCap::Square {
             return Err(LineError::Unsupported {
-                feature: "line cap other than butt",
-            });
-        }
-        if self.join == LineJoin::Round {
-            return Err(LineError::Unsupported {
-                feature: "round join",
+                feature: "square cap",
             });
         }
         Ok(())
@@ -165,7 +165,7 @@ pub struct LineRenderRequest<'a> {
     pub line: &'a Line2D,
     /// f64 view parameters; independent of the data revision.
     pub view: LineView,
-    /// First-version cap/join choices.
+    /// Cap/join choices for this line.
     pub appearance: LineAppearance,
 }
 
@@ -461,10 +461,39 @@ impl LineRenderer {
                 let (start, end) = vertex_range(run.start, run.end)?;
                 pass.draw(start..end, 0..1);
             }
-            pass.set_pipeline(&self.pipelines.join);
-            for run in &item.runs {
-                let (start, end) = vertex_range(run.start, run.end)?;
-                pass.draw(start..end, 0..1);
+            if item.join != LineJoin::Round {
+                pass.set_pipeline(&self.pipelines.join);
+                for run in &item.runs {
+                    let (start, end) = vertex_range(run.start, run.end)?;
+                    pass.draw(start..end, 0..1);
+                }
+            }
+            if item.cap == LineCap::Round || item.join == LineJoin::Round {
+                pass.set_pipeline(&self.pipelines.disc);
+                for run in &item.runs {
+                    let length = run.end - run.start;
+                    if length < 2 {
+                        continue;
+                    }
+                    if item.cap == LineCap::Round && item.join == LineJoin::Round {
+                        let (start, end) =
+                            disc_vertex_range(run.start, run.end, item.arc_segments)?;
+                        pass.draw(start..end, 0..1);
+                    } else if item.join == LineJoin::Round {
+                        if length >= 3 {
+                            let (start, end) =
+                                disc_vertex_range(run.start + 1, run.end - 1, item.arc_segments)?;
+                            pass.draw(start..end, 0..1);
+                        }
+                    } else {
+                        let (start, end) =
+                            disc_vertex_range(run.start, run.start + 1, item.arc_segments)?;
+                        pass.draw(start..end, 0..1);
+                        let (start, end) =
+                            disc_vertex_range(run.end - 1, run.end, item.arc_segments)?;
+                        pass.draw(start..end, 0..1);
+                    }
+                }
             }
         }
         Ok(())
@@ -500,17 +529,37 @@ fn check_frame_id(prepared: u64, current: u64) -> Result<(), LineError> {
 }
 
 fn vertex_range(start: u32, end: u32) -> Result<(u32, u32), LineError> {
-    if end <= start {
+    scaled_vertex_range(start, end, 6, "vertices")
+}
+
+fn disc_vertex_range(start: u32, end: u32, arc_segments: u32) -> Result<(u32, u32), LineError> {
+    let stride = arc_segments
+        .checked_mul(3)
+        .ok_or(LineError::LimitExceeded {
+            resource: "disc vertices",
+            required: u64::MAX,
+            limit: u64::from(u32::MAX),
+        })?;
+    scaled_vertex_range(start, end, stride, "disc vertices")
+}
+
+fn scaled_vertex_range(
+    start: u32,
+    end: u32,
+    stride: u32,
+    resource: &'static str,
+) -> Result<(u32, u32), LineError> {
+    if end <= start || stride == 0 {
         return Err(LineError::InvalidConfiguration { name: "run range" });
     }
-    let start = start.checked_mul(6).ok_or(LineError::LimitExceeded {
-        resource: "vertices",
-        required: u64::from(start) * 6,
+    let start = start.checked_mul(stride).ok_or(LineError::LimitExceeded {
+        resource,
+        required: u64::from(start) * u64::from(stride),
         limit: u64::from(u32::MAX),
     })?;
-    let end = end.checked_mul(6).ok_or(LineError::LimitExceeded {
-        resource: "vertices",
-        required: u64::from(end) * 6,
+    let end = end.checked_mul(stride).ok_or(LineError::LimitExceeded {
+        resource,
+        required: u64::from(end) * u64::from(stride),
         limit: u64::from(u32::MAX),
     })?;
     Ok((start, end))
