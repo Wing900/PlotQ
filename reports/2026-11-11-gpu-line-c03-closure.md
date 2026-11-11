@@ -3,7 +3,8 @@
 日期：2026-11-11
 基础版提交：`a6990b4`（元数据/报告）+ `fd691dd`（canonical hash 工具修复）；交接文档提交见最终交付消息
 最终完整运行：`output/2026-11-11/152403-accept-gpu-line-c03-canonical/`
-最终只读 evaluate：`output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate/`
+最终只读 evaluate（最终 HEAD / producer 根）：`output/2026-11-11/153552-accept-gpu-line-c03-final-head-producer-evaluate/`
+canonical 同源复验：`output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate/`
 
 ## 0. 状态分开记录
 
@@ -86,7 +87,7 @@ source_sha256    77d852edc8fcf694c18f78897d629d72972c0bde61eeec26f2dbd4c3b7006aa
 ```powershell
 cargo accept evaluate --standard acceptance/standards/gpu-line-v1.json `
   --evidence output/2026-11-11/152403-accept-gpu-line-c03-canonical `
-  --output output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate
+  --output output/2026-11-11/153552-accept-gpu-line-c03-final-head-producer-evaluate
 ```
 
 结果：`REVIEW_REQUIRED`（exit 2），工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。
@@ -105,8 +106,12 @@ image_source_relation   same_source_content
 |---|---:|---|
 | `output/2026-11-11/150044-accept-gpu-line-c03` | 64 | 输出目录被预建，工具按设计拒绝覆盖；未执行检查 |
 | `output/2026-11-11/150050-accept-gpu-line-c03` | 2 | 修复根身份元数据前的完整运行；保留，不作为最终证据 |
-| `output/2026-11-11/152403-accept-gpu-line-c03-canonical` | 2 | 最终完整运行；`REVIEW_REQUIRED` |
-| `output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate` | 2 | 最终只读复验；`REVIEW_REQUIRED` |
+| `output/2026-11-11/150452-accept-gpu-line-c03-final` | 2 | canonical hash 修复前的完整运行；保留，不作为最终证据 |
+| `output/2026-11-11/151230-accept-gpu-line-c03-evaluate-postcommit` | 1 | 与另一助手未提交 v2 改动并发，源码身份变化导致性能闸门 FAIL；不是产品结果 |
+| `output/2026-11-11/152403-accept-gpu-line-c03-canonical` | 2 | canonical hash 修复后的最终完整运行；`REVIEW_REQUIRED` |
+| `output/2026-11-11/152837-accept-gpu-line-c03-canonical-evaluate` | 2 | canonical 源码的干净 checkout 复验；`REVIEW_REQUIRED` |
+| `output/2026-11-11/153500-accept-gpu-line-c03-final-head-evaluate` | 1 | 从不同 checkout 根 evaluate；receipt 绝对路径不匹配，`FAIL`，不是源码/标准失败 |
+| `output/2026-11-11/153552-accept-gpu-line-c03-final-head-producer-evaluate` | 2 | 最终 HEAD、producer 根复验；`REVIEW_REQUIRED` |
 
 `150050`、`150452`、`152403` 的候选/参考/差异 PNG 逐文件哈希一致；最终运行只修正了根 `baseline-identity.json` 的 `case` 元数据和 source/standard 哈希口径。两轮修复都改变源码身份，所以最终使用新目录重跑并绑定 `77d852...`。
 
@@ -291,7 +296,8 @@ Agg: draw + RGBA copy
 - 修复 acceptance 工具的源码/标准身份哈希：源码和标准文本在哈希前做 Git 风格 CRLF→LF 规范化；输入 fixture、图像、日志仍按原始字节哈希。这样 Windows CRLF 工作区与 LF checkout 得到同一 `source_sha256` / `standard_sha256`。
 - 最终运行 `152403` 的参考/候选/差异 PNG 与 `150452`、`150050` 逐文件哈希一致；两轮修复分别只改证据身份元数据和哈希口径，不改产品渲染。
 - 预建输出目录 `150044` 被工具以 exit 64 拒绝，未执行检查；这是防覆盖保护，不属于验收失败。
-- `151230` 的 post-commit evaluate 与另一助手未提交的 v2/render-completion 改动并发，`receipt()` 重算源码时看到变化，性能闸门报 FAIL；该目录保留为并发失败证据，不作为最终结论。干净 checkout 的 `152837` 是最终复验。
+- `151230` 的 post-commit evaluate 与另一助手未提交的 v2/render-completion 改动并发，`receipt()` 重算源码时看到变化，性能闸门报 FAIL；该目录保留为并发失败证据，不作为最终结论。
+- `153500` 从另一个 checkout 根 evaluate 时，receipt 里的 `generate-images` / benchmark 命令仍带 producer 绝对路径，路径一致性检查报 `missing`；源码/标准哈希实际相同。最终在 producer 根、最终 HEAD 的 `153552` 复验为 `REVIEW_REQUIRED`。跨 checkout 根的命令路径可移植性仍是工具限制。
 - 未发现声明范围内的产品渲染缺陷；未通过改官方图、删场景或放宽阈值求通过。
 
 ## 8. 待批准与后续
