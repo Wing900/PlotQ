@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "stroke-v1",
+  "kind": "neutral-input-fixtures",
+  "cases": [
+    "horizontal",
+    "right-angle",
+    "nan-break",
+    "large-offset"
+  ],
+  "inputs": [
+    {
+      "id": "horizontal",
+      "path": "horizontal/input.json",
+      "input_sha256": "aeffa8239e3edc0711d4f525d7441433dd00dee398897919e7253e81fec091f5",
+      "bytes": 567
+    },
+    {
+      "id": "right-angle",
+      "path": "right-angle/input.json",
+      "input_sha256": "61a278a8f487c81d486574f9f0c8a6889afeb0fd2512700af12865db4857e280",
+      "bytes": 489
+    },
+    {
+      "id": "nan-break",
+      "path": "nan-break/input.json",
+      "input_sha256": "430fe67ecb4e7807c004bcb12b5315bb65dbd5f247f8f524a086a775ea13367b",
+      "bytes": 784
+    },
+    {
+      "id": "large-offset",
+      "path": "large-offset/input.json",
+      "input_sha256": "0dcf0f114d2333260d86b8b6b1beab18c26ef5374ce2c8934bcd900765f99377",
+      "bytes": 568
+    }
+  ],
+  "provenance": {
+    "source_run": "output/2026-11-10/210214-ds1017-gpu",
+    "source_files": "<case>/input.json",
+    "transfer": "byte-for-byte copies, source and destination SHA-256 compared",
+    "runtime_dependency_on_source_run": false
+  },
+  "scope": "Four opaque solid-stroke input scenes only; no baseline images or acceptance thresholds",
+  "baseline_images": "NOT_INCLUDED"
+}

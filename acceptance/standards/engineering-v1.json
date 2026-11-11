@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "engineering-v1",
+  "scope": "Engineering checks only; a local PASS does not constitute GPU line, image, resource, performance or project acceptance",
+  "required_gates": [
+    "engineering"
+  ],
+  "fixture_root": null,
+  "expected_renderer": null,
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null
+  },
+  "cases": []
+}

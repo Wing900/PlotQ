@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "stroke-gpu-v1",
+  "scope": "RETIRED 2026-11-11: validates the deleted CPU/lyon stroke mesh pipeline; not applicable to the GPU line route. Historical evidence only; no current image, semantic, resource or performance gate can PASS.",
+  "required_gates": [
+    "engineering",
+    "semantics",
+    "image",
+    "resources",
+    "performance"
+  ],
+  "fixture_root": "tests/fixtures/stroke-v1",
+  "expected_renderer": "wgpu",
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null,
+    "baseline_sha256": null,
+    "workloads": [
+      {
+        "id": "stroke-small",
+        "input_path": "tests/fixtures/stroke-timing-v1/small.json",
+        "input_sha256": "5285dd95a5c094b641db6d088f1bf569e4a1f98d48cbbed9efb0c3d814df6f65",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "stroke-dense",
+        "input_path": "tests/fixtures/stroke-timing-v1/dense.json",
+        "input_sha256": "8152fb12d8d4509fc69d98dbb4eb5f58fea3c3865961453398b35af267606fb7",
+        "frames_per_round": 40,
+        "small": false
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "horizontal",
+      "input_sha256": "aeffa8239e3edc0711d4f525d7441433dd00dee398897919e7253e81fec091f5",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "left-cap",
+          "bounds": [
+            52,
+            224,
+            84,
+            256
+          ],
+          "invariant": "compare"
+        },
+        {
+          "name": "right-cap",
+          "bounds": [
+            556,
+            224,
+            588,
+            256
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "right-angle",
+      "input_sha256": "61a278a8f487c81d486574f9f0c8a6889afeb0fd2512700af12865db4857e280",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "miter-join",
+          "bounds": [
+            300,
+            364,
+            340,
+            404
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "nan-break",
+      "input_sha256": "430fe67ecb4e7807c004bcb12b5315bb65dbd5f247f8f524a086a775ea13367b",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "gap-must-stay-empty",
+          "bounds": [
+            272,
+            112,
+            368,
+            368
+          ],
+          "invariant": "empty"
+        },
+        {
+          "name": "first-run-end",
+          "bounds": [
+            240,
+            368,
+            272,
+            400
+          ],
+          "invariant": "compare"
+        },
+        {
+          "name": "second-run-start",
+          "bounds": [
+            368,
+            80,
+            400,
+            112
+          ],
+          "invariant": "compare"
+        }
+      ]
+    },
+    {
+      "id": "large-offset",
+      "input_sha256": "0dcf0f114d2333260d86b8b6b1beab18c26ef5374ce2c8934bcd900765f99377",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": [
+        {
+          "name": "precision-sensitive-path",
+          "bounds": [
+            64,
+            104,
+            576,
+            316
+          ],
+          "invariant": "compare"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Official wheel environment; separate from the read-only source checkout.
+matplotlib==3.11.2

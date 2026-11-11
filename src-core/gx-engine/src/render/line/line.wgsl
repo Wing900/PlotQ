@@ -1,0 +1,161 @@
+// GX GPU line shader: 2D static expansion, first version.
+//
+// Algorithmic reference: pygfx line.wgsl, commit
+// ef3907c3c7e8767b9028318b0be8cde63358ea9e, BSD-2-Clause.
+// See LICENSE-pygfx.txt and NOTICE.md next to this file. This is an independent
+// static 2D subset; it does not use pygfx's Python shader templates or runtime.
+//
+// Two triangle strips are drawn per finite run:
+//   1. segment strip: six virtual vertices per node, only cross-node quads live;
+//   2. join strip: six virtual vertices per node, only the join triangles live.
+// Butt caps come from the segment strip's end faces. No fragment shape discards
+// or alpha AA are used; the outer MSAA target handles edge antialiasing.
+
+struct Uniforms {
+    anchor_offset: vec2<f32>,
+    scale: vec2<f32>,
+    viewport: vec2<f32>,
+    half_width: f32,
+    miter_limit: f32,
+    color: vec4<f32>,
+    point_count: u32,
+    join_mode: u32,
+    cap_mode: u32,
+    _pad: u32,
+};
+
+@group(0) @binding(0) var<uniform> u: Uniforms;
+@group(0) @binding(1) var<storage, read> points: array<vec2<f32>>;
+@group(0) @binding(2) var<storage, read> run_ids: array<u32>;
+
+fn screen_point(local: vec2<f32>) -> vec2<f32> {
+    return (local + u.anchor_offset) * u.scale;
+}
+
+fn to_ndc(screen: vec2<f32>) -> vec4<f32> {
+    return vec4<f32>(
+        2.0 * screen.x / u.viewport.x - 1.0,
+        2.0 * screen.y / u.viewport.y - 1.0,
+        0.0,
+        1.0,
+    );
+}
+
+fn perp(v: vec2<f32>) -> vec2<f32> {
+    return vec2<f32>(-v.y, v.x);
+}
+
+fn cross2(a: vec2<f32>, b: vec2<f32>) -> f32 {
+    return a.x * b.y - a.y * b.x;
+}
+
+fn safe_normalize(v: vec2<f32>) -> vec2<f32> {
+    let len = length(v);
+    if (len <= 1e-6) {
+        return vec2<f32>(0.0, 0.0);
+    }
+    return v / len;
+}
+
+// Segment pass:
+// V0=end_left, V1=end_right, V2=end_right,
+// V3=start_left, V4=start_left, V5=start_right.
+@vertex
+fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    let node = vertex_index / 6u;
+    let corner = vertex_index % 6u;
+    let run = run_ids[node];
+    let p = screen_point(points[node]);
+
+    let has_prev = node > 0u && run_ids[node - 1u] == run;
+    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run;
+
+    var end_left = p;
+    var end_right = p;
+    var start_left = p;
+    var start_right = p;
+
+    if (has_prev) {
+        let prev = screen_point(points[node - 1u]);
+        let n = safe_normalize(perp(p - prev));
+        end_left = p + n * u.half_width;
+        end_right = p - n * u.half_width;
+    }
+    if (has_next) {
+        let next = screen_point(points[node + 1u]);
+        let n = safe_normalize(perp(next - p));
+        start_left = p + n * u.half_width;
+        start_right = p - n * u.half_width;
+    }
+
+    var corners = array<vec2<f32>, 6>(
+        end_left,
+        end_right,
+        end_right,
+        start_left,
+        start_left,
+        start_right,
+    );
+    return to_ndc(corners[corner]);
+}
+
+// Join pass:
+// V0=V1=A (outer end of previous segment), V2/V3=join points,
+// V4=V5=C (outer start of next segment).
+@vertex
+fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    let node = vertex_index / 6u;
+    let corner = vertex_index % 6u;
+    let run = run_ids[node];
+    let p = screen_point(points[node]);
+
+    let has_prev = node > 0u && run_ids[node - 1u] == run;
+    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run;
+
+    var a = p;
+    var c = p;
+    var m = p;
+    var valid = false;
+    var use_miter = false;
+
+    if (has_prev && has_next) {
+        let prev = screen_point(points[node - 1u]);
+        let next = screen_point(points[node + 1u]);
+        let u_dir = safe_normalize(p - prev);
+        let v_dir = safe_normalize(next - p);
+        let turn = cross2(u_dir, v_dir);
+        let dotv = dot(u_dir, v_dir);
+
+        if (abs(turn) > 1e-6) {
+            let sign = select(-1.0, 1.0, turn > 0.0);
+            let n_prev = safe_normalize(vec2<f32>(u_dir.y, -u_dir.x) * sign);
+            let n_next = safe_normalize(vec2<f32>(v_dir.y, -v_dir.x) * sign);
+            a = p + n_prev * u.half_width;
+            c = p + n_next * u.half_width;
+
+            let t = cross2(c - a, v_dir) / turn;
+            m = a + t * u_dir;
+            let miter_ratio = length(m - p) / u.half_width;
+
+            valid = dotv > -0.999999;
+            if (valid) {
+                use_miter = u.join_mode == 0u && miter_ratio <= u.miter_limit;
+            }
+        }
+    }
+
+    var corners = array<vec2<f32>, 6>(p, p, p, p, p, p);
+    if (valid) {
+        if (use_miter) {
+            corners = array<vec2<f32>, 6>(a, a, m, p, c, c);
+        } else {
+            corners = array<vec2<f32>, 6>(a, a, p, c, c, c);
+        }
+    }
+    return to_ndc(corners[corner]);
+}
+
+@fragment
+fn fs_main() -> @location(0) vec4<f32> {
+    return u.color;
+}

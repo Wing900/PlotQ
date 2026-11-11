@@ -1,0 +1,496 @@
+use super::{EXPERIMENT, binary, checked_command, execute, python, read, write};
+use crate::evidence::Receipt;
+use crate::{Result, Standard, sha256, workspace_path};
+use serde::Deserialize;
+use serde_json::{Value, json};
+use std::{fs, path::Path};
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Specification {
+    schema_version: u32,
+    generator: String,
+    mode: String,
+    points: usize,
+    warmup_frames: usize,
+    measured_frames: usize,
+}
+
+fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
+    let path = workspace_path(
+        root,
+        spec.input_path
+            .as_deref()
+            .ok_or("paired input_path required")?,
+    )?;
+    if sha256(&path)? != spec.input_sha256 {
+        return Err("frozen workload hash mismatch".into());
+    }
+    let spec: Specification = serde_json::from_slice(&fs::read(path)?)?;
+    if spec.schema_version != 1
+        || spec.generator != "triangle-wave-v1"
+        || !matches!(spec.mode.as_str(), "static" | "pan" | "update")
+        || !(2..=100_000).contains(&spec.points)
+        || !(1..=1000).contains(&spec.warmup_frames)
+        || !(20..=1000).contains(&spec.measured_frames)
+    {
+        return Err("unsupported paired specification".into());
+    }
+    let span = spec.points - 1;
+    let data: Vec<Vec<[f64; 2]>> = [0, spec.points / 3]
+        .iter()
+        .map(|phase| {
+            (0..spec.points)
+                .map(|i| {
+                    let t = (8 * i + phase) % (2 * span);
+                    [
+                        0.125 + 0.75 * i as f64 / span as f64,
+                        0.25 + 0.5 * t.min(2 * span - t) as f64 / span as f64,
+                    ]
+                })
+                .collect()
+        })
+        .collect();
+    let views: Vec<[f64; 4]> = (0..spec.warmup_frames + spec.measured_frames)
+        .map(|frame| {
+            if spec.mode == "pan" {
+                let phase = frame as f64 * 0.04;
+                let width = 1.0 / (1.0 + 0.15 * phase.sin().abs());
+                let center = 0.5 + 0.02 * phase.sin();
+                [center - width * 0.5, center + width * 0.5, 0.0, 1.0]
+            } else {
+                [0.0, 1.0, 0.0, 1.0]
+            }
+        })
+        .collect();
+    Ok(
+        json!({"schema_version":1,"mode":spec.mode,"warmup_frames":spec.warmup_frames,
+        "measured_frames":spec.measured_frames,"data":data,"views":views}),
+    )
+}
+
+pub(super) fn validate_inputs(root: &Path, standard: &Standard) -> Result<()> {
+    let mut modes = std::collections::HashSet::new();
+    for spec in &standard.performance.workloads {
+        let value = input(root, spec)?;
+        if value["measured_frames"].as_u64() != Some(spec.frames_per_round as u64) {
+            return Err("profile measured frames differ from workload".into());
+        }
+        modes.insert((
+            spec.small,
+            value["mode"]
+                .as_str()
+                .ok_or("workload mode missing")?
+                .to_string(),
+        ));
+    }
+    if modes.len() != 6 || standard.performance.workloads.len() != 6 {
+        return Err(
+            "GPU line profile requires small and target sizes for static/pan/update".into(),
+        );
+    }
+    Ok(())
+}
+
+fn command(
+    root: &Path,
+    output: &Path,
+    id: &str,
+    round: usize,
+    side: &str,
+) -> (String, std::path::PathBuf, Vec<String>) {
+    let input = output.join("benchmark-inputs").join(format!("{id}.json"));
+    let result = output
+        .join("paired")
+        .join(format!("{id}-{round}-{side}.json"));
+    let mut args = Vec::new();
+    let program = if side == "baseline" {
+        args.push("-I".into());
+        args.push(
+            root.join(format!("{EXPERIMENT}/validation/paired_agg.py"))
+                .display()
+                .to_string(),
+        );
+        python(root)
+    } else {
+        binary(root, "paired")
+    };
+    args.push(input.display().to_string());
+    args.push(result.display().to_string());
+    (format!("benchmark-{id}-{round}-{side}"), program, args)
+}
+
+pub(super) fn collect(
+    root: &Path,
+    standard: &Standard,
+    output: &Path,
+    receipt: &mut Receipt,
+) -> Result<()> {
+    let args = [
+        "build",
+        "--release",
+        "--locked",
+        "-p",
+        "gx-gpu-line",
+        "--bin",
+        "paired",
+    ]
+    .map(str::to_string)
+    .to_vec();
+    if !execute(
+        root,
+        output,
+        receipt,
+        "benchmark-build",
+        Path::new("cargo"),
+        args,
+    )? {
+        return Ok(());
+    }
+    fs::create_dir(output.join("benchmark-inputs"))?;
+    fs::create_dir(output.join("paired"))?;
+    let mut workloads = Vec::new();
+    let mut baseline_identity = None;
+    let mut environment = None;
+    let mut files = serde_json::Map::new();
+    for spec in &standard.performance.workloads {
+        let input_value = input(root, spec)?;
+        let input_path = output
+            .join("benchmark-inputs")
+            .join(format!("{}.json", spec.id));
+        write(&input_path, &input_value)?;
+        let input_hash = sha256(&input_path)?;
+        files.insert(
+            format!("benchmark-inputs/{}.json", spec.id),
+            json!(input_hash),
+        );
+        let mut rounds = Vec::new();
+        for round in 0..standard.performance.min_paired_rounds {
+            let sides = if round % 2 == 0 {
+                ["baseline", "candidate"]
+            } else {
+                ["candidate", "baseline"]
+            };
+            for side in sides {
+                let (id, program, args) = command(root, output, &spec.id, round, side);
+                if !execute(root, output, receipt, &id, &program, args)? {
+                    return Ok(());
+                }
+            }
+            let baseline_path = format!("paired/{}-{round}-baseline.json", spec.id);
+            let candidate_path = format!("paired/{}-{round}-candidate.json", spec.id);
+            let baseline = read(&output.join(&baseline_path))?;
+            let candidate = read(&output.join(&candidate_path))?;
+            validate_raw(
+                &baseline,
+                &candidate,
+                &input_value,
+                &input_hash,
+                spec.frames_per_round,
+            )?;
+            for (previous, current) in [
+                (&mut baseline_identity, &baseline["identity"]),
+                (&mut environment, &candidate["identity"]),
+            ] {
+                if previous.as_ref().is_some_and(|value| value != current) {
+                    return Err("paired process environment changed".into());
+                }
+                *previous = Some(current.clone());
+            }
+            files.insert(
+                baseline_path,
+                json!(sha256(
+                    &output.join(format!("paired/{}-{round}-baseline.json", spec.id))
+                )?),
+            );
+            files.insert(
+                candidate_path,
+                json!(sha256(
+                    &output.join(format!("paired/{}-{round}-candidate.json", spec.id))
+                )?),
+            );
+            rounds.push(json!({"id":format!("round-{round}"),
+                "order":if round % 2 == 0 {"baseline_first"} else {"candidate_first"},
+                "baseline_ns":baseline["samples_ns"],"candidate_ns":candidate["samples_ns"],
+                "candidate_peak_rss_bytes":candidate["peak_rss_bytes"]}));
+        }
+        workloads.push(json!({"id":spec.id,"input_sha256":spec.input_sha256,"rounds":rounds}));
+    }
+    write(
+        &output.join("performance-baseline.json"),
+        &baseline_identity.ok_or("no paired baseline")?,
+    )?;
+    write(
+        &output.join("performance-environment.json"),
+        &json!({
+            "gpu":environment.ok_or("no paired candidate")?, "os":std::env::consts::OS,
+            "arch":std::env::consts::ARCH, "cpu":std::env::var("PROCESSOR_IDENTIFIER").ok(),
+            "endpoint":"CPU-readable RGBA; GX normal draw + readback; Agg draw + RGBA copy; no timestamps or display",
+            "dimensions":[640,480],"dpi":100,"width_points":2,"msaa":4,
+        "cap":"butt","join":"bevel",
+        }),
+    )?;
+    write(
+        &output.join("paired-evidence.json"),
+        &json!({"schema_version":1,"files":files}),
+    )?;
+    write(
+        &output.join("performance.json"),
+        &json!({
+            "schema_version":1,"standard_sha256":receipt.standard_sha256,"source_sha256":receipt.source_sha256,
+            "baseline_sha256":sha256(&output.join("performance-baseline.json"))?,
+            "environment_sha256":sha256(&output.join("performance-environment.json"))?,
+            "endpoint":"update_and_draw_to_completion","workloads":workloads
+        }),
+    )?;
+    Ok(())
+}
+
+fn validate_raw(
+    baseline: &Value,
+    candidate: &Value,
+    input: &Value,
+    hash: &str,
+    frames: usize,
+) -> Result<()> {
+    for raw in [baseline, candidate] {
+        let samples = raw["samples_ns"]
+            .as_array()
+            .ok_or("missing paired samples")?;
+        if raw["schema_version"] != 1
+            || raw["input_sha256"] != hash
+            || raw["endpoint"] != "update_and_draw_to_completion"
+            || samples.len() != frames
+            || samples
+                .iter()
+                .any(|sample| sample.as_u64().is_none_or(|n| n == 0))
+        {
+            return Err("invalid paired input identity, endpoint or samples".into());
+        }
+    }
+    if baseline["identity"]["matplotlib"] != "3.11.2"
+        || baseline["identity"]["backend"] != "Agg"
+        || baseline["identity"]["agg_sha256"]
+            .as_str()
+            .is_none_or(|hash| !crate::standard::valid_sha256(hash))
+        || candidate["identity"]["release"] != true
+        || candidate["identity"]["sample_count"] != 4
+        || candidate["identity"]["format"] != "Rgba8UnormSrgb"
+        || !matches!(
+            candidate["identity"]["device_type"].as_str(),
+            Some("IntegratedGpu" | "DiscreteGpu")
+        )
+        || candidate["peak_rss_bytes"]
+            .as_u64()
+            .is_none_or(|rss| rss == 0)
+    {
+        return Err("invalid official or hardware candidate identity".into());
+    }
+    let work = candidate["work"]
+        .as_array()
+        .ok_or("missing work counters")?;
+    let points = input["data"][0].as_array().ok_or("points missing")?.len() as u64;
+    if work.len() != frames {
+        return Err("work counter inventory mismatch".into());
+    }
+    for frame in work {
+        if frame["buffer_creations"] != 0
+            || frame["vertices"] != points * 12
+            || frame["draw_calls"] != 2
+        {
+            return Err("resident resource/draw count invariant violated".into());
+        }
+        if input["mode"] != "update" {
+            if frame["point_upload_bytes"] != 0
+                || frame["run_id_upload_bytes"] != 0
+                || frame["data_point_scans"] != 0
+            {
+                return Err("view/static path performed per-point CPU work or upload".into());
+            }
+        } else if frame["point_upload_bytes"] != points * 8
+            || frame["run_id_upload_bytes"] != points * 4
+            || frame["data_point_scans"] != points
+        {
+            return Err("full update work counters mismatch".into());
+        }
+    }
+    Ok(())
+}
+
+pub(crate) fn verify(root: &Path, output: &Path, standard: &Standard) -> Result<()> {
+    let receipt = super::receipt(root, output, standard)?;
+    if !receipt.execute_benchmarks {
+        return Err("paired execution not enabled".into());
+    }
+    let builds: Vec<_> = receipt
+        .commands
+        .iter()
+        .filter(|c| c.id == "benchmark-build")
+        .collect();
+    if builds.len() != 1 {
+        return Err("missing/duplicate paired build command".into());
+    }
+    checked_command(
+        builds[0],
+        Path::new("cargo"),
+        &[
+            "build",
+            "--release",
+            "--locked",
+            "-p",
+            "gx-gpu-line",
+            "--bin",
+            "paired",
+        ]
+        .map(str::to_string),
+        output,
+    )?;
+    let record = read(&output.join("paired-evidence.json"))?;
+    if record["schema_version"] != 1 {
+        return Err("invalid paired evidence schema".into());
+    }
+    let files = record["files"].as_object().ok_or("paired hashes missing")?;
+    let mut expected_paths = std::collections::HashSet::new();
+    let mut expected_commands = vec!["benchmark-build".to_string()];
+    for spec in &standard.performance.workloads {
+        expected_paths.insert(format!("benchmark-inputs/{}.json", spec.id));
+        for round in 0..standard.performance.min_paired_rounds {
+            let sides = if round % 2 == 0 {
+                ["baseline", "candidate"]
+            } else {
+                ["candidate", "baseline"]
+            };
+            for side in sides {
+                expected_paths.insert(format!("paired/{}-{round}-{side}.json", spec.id));
+                expected_commands.push(format!("benchmark-{}-{round}-{side}", spec.id));
+            }
+        }
+    }
+    if files
+        .keys()
+        .cloned()
+        .collect::<std::collections::HashSet<_>>()
+        != expected_paths
+        || receipt
+            .commands
+            .iter()
+            .filter(|c| c.id.starts_with("benchmark-"))
+            .map(|c| c.id.clone())
+            .collect::<Vec<_>>()
+            != expected_commands
+    {
+        return Err("paired file inventory or serial execution order mismatch".into());
+    }
+    let expected_files =
+        standard.performance.workloads.len() * (1 + standard.performance.min_paired_rounds * 2);
+    if files.len() != expected_files {
+        return Err("paired evidence inventory mismatch".into());
+    }
+    for (relative, hash) in files {
+        if hash.as_str() != Some(sha256(&workspace_path(output, relative)?)?.as_str()) {
+            return Err("paired raw/input hash mismatch".into());
+        }
+    }
+    let performance = read(&output.join("performance.json"))?;
+    let baseline_identity = read(&output.join("performance-baseline.json"))?;
+    let environment = read(&output.join("performance-environment.json"))?;
+    for spec in &standard.performance.workloads {
+        let generated = input(root, spec)?;
+        let input_path = output
+            .join("benchmark-inputs")
+            .join(format!("{}.json", spec.id));
+        if read(&input_path)? != generated {
+            return Err("shared points/views differ from workload generator".into());
+        }
+        let workloads = performance["workloads"]
+            .as_array()
+            .ok_or("performance workloads missing")?;
+        let workload = workloads
+            .iter()
+            .find(|w| w["id"] == spec.id)
+            .ok_or("paired workload missing")?;
+        let rounds = workload["rounds"]
+            .as_array()
+            .ok_or("paired rounds missing")?;
+        if rounds.len() != standard.performance.min_paired_rounds {
+            return Err("paired round inventory mismatch".into());
+        }
+        for (round, item) in rounds.iter().enumerate() {
+            for side in ["baseline", "candidate"] {
+                let (id, program, args) = command(root, output, &spec.id, round, side);
+                let matches: Vec<_> = receipt.commands.iter().filter(|c| c.id == id).collect();
+                if matches.len() != 1 {
+                    return Err("missing/duplicate paired command".into());
+                }
+                checked_command(matches[0], &program, &args, output)?;
+            }
+            let baseline = read(&output.join(format!("paired/{}-{round}-baseline.json", spec.id)))?;
+            let candidate =
+                read(&output.join(format!("paired/{}-{round}-candidate.json", spec.id)))?;
+            validate_raw(
+                &baseline,
+                &candidate,
+                &generated,
+                &sha256(&input_path)?,
+                spec.frames_per_round,
+            )?;
+            if baseline["identity"] != baseline_identity
+                || candidate["identity"] != environment["gpu"]
+            {
+                return Err("raw identity differs from performance environment".into());
+            }
+            if item["id"] != format!("round-{round}")
+                || item["baseline_ns"] != baseline["samples_ns"]
+                || item["candidate_ns"] != candidate["samples_ns"]
+                || item["candidate_peak_rss_bytes"] != candidate["peak_rss_bytes"]
+                || item["order"]
+                    != if round % 2 == 0 {
+                        "baseline_first"
+                    } else {
+                        "candidate_first"
+                    }
+            {
+                return Err("aggregate measurements differ from raw paired records".into());
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn records() -> (Value, Value, Value) {
+        let input = json!({"mode":"static","data":[[[0.0,0.0],[1.0,1.0]]]});
+        let baseline = json!({"schema_version":1,"input_sha256":"input",
+            "endpoint":"update_and_draw_to_completion","samples_ns":vec![100_u64;20],
+            "identity":{"matplotlib":"3.11.2","backend":"Agg","agg_sha256":"a".repeat(64)}});
+        let candidate = json!({"schema_version":1,"input_sha256":"input",
+            "endpoint":"update_and_draw_to_completion","samples_ns":vec![80_u64;20],
+            "identity":{"release":true,"sample_count":4,"format":"Rgba8UnormSrgb","device_type":"IntegratedGpu"},
+            "peak_rss_bytes":1000,"work":vec![json!({"buffer_creations":0,"vertices":24,"draw_calls":2,
+                "point_upload_bytes":0,"run_id_upload_bytes":0,"data_point_scans":0});20]});
+        (baseline, candidate, input)
+    }
+
+    #[test]
+    fn rejects_hidden_point_upload_and_mismatched_shared_input() {
+        let (baseline, mut candidate, input) = records();
+        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_ok());
+        candidate["work"][3]["point_upload_bytes"] = json!(8);
+        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+        let (_, candidate, _) = records();
+        assert!(validate_raw(&baseline, &candidate, &input, "different-input", 20).is_err());
+    }
+
+    #[test]
+    fn rejects_software_adapter_and_missing_samples() {
+        let (baseline, mut candidate, input) = records();
+        candidate["identity"]["device_type"] = json!("Cpu");
+        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+        let (_, mut candidate, _) = records();
+        candidate["samples_ns"] = json!([]);
+        assert!(validate_raw(&baseline, &candidate, &input, "input", 20).is_err());
+    }
+}

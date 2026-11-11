@@ -1,0 +1,31 @@
+[package]
+name = "matplotlib-gx-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# GPU line preparation and outer target integration. Off by default so model/solve/
+# finite-run consumers stay device-independent.
+gpu = ["dep:wgpu", "dep:pollster"]
+
+[dependencies]
+pollster = { version = "=0.4.0", optional = true }
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
+
+[lints]
+workspace = true
+
+[[test]]
+name = "line2d_contract"
+path = "../../tests/unit/line2d.rs"
+
+[[test]]
+name = "axis_ticks_contract"
+path = "../../tests/unit/axis_ticks.rs"
+
+[[test]]
+name = "gpu_line_contract"
+path = "../../tests/unit/gpu_line.rs"
+required-features = ["gpu"]

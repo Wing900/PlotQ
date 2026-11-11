@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "large-offset",
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "x_range": [
+    1000000000000.0,
+    1000000000001.0
+  ],
+  "y_range": [
+    -0.5,
+    1.5
+  ],
+  "width_points": 3.0,
+  "cap": "butt",
+  "join": "miter",
+  "points": [
+    [
+      1000000000000.125,
+      0.25
+    ],
+    [
+      1000000000000.5,
+      1.0
+    ],
+    [
+      1000000000000.875,
+      0.75
+    ]
+  ],
+  "regions": [
+    {
+      "name": "precision-sensitive-path",
+      "bounds": [
+        64,
+        104,
+        576,
+        316
+      ]
+    }
+  ]
+}

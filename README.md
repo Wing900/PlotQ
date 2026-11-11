@@ -1,0 +1,158 @@
+# Matplotlib-GX
+
+从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API 与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
+
+**当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。首版支持 opaque、Butt cap、Miter/Bevel join、MSAA 4x。2026-11-11 验证轮已完成：核心测试 45/45、验收工具 15/15；统一五闸门首轮为 REVIEW_REQUIRED；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像状态仍 REVIEW_REQUIRED；窗口动画/resize/最小化恢复观察成功；静态/缩放/全量更新性能已测量。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
+
+## 开发前必读
+
+**2026-11-11 主路线决定与执行：折线采用 GPU 坐标变换与几何展开，参考同级只读源码 `../pygfx/`。旧 lyon/CPU 三角化实现、旧 mesh render/stroke 管线、lyon 直接依赖及旧 mesh 专用测试/可执行实验已实际删除；不建设 CPU fallback，不保留兼容 mesh。新 `render/line/` 已实现 CPU finite-run、重复点折叠、f64 anchor/f32 local 编码、静态 WGSL segment/join 两条 triangle strip、Surface/离屏同帧接入与 typed precision 拒绝。** 迁移与验收见 [GPU 折线主路线](docx/12-gpu-line-primary-route.md) 和 [本次验证交接](reports/2026-11-11-gpu-line-validation.md)。
+
+窗口交互采用 GPU 直显。目标路线中 CPU 处理输入、状态、数据变更时的分段和精度编码，GPU 完成逐点变换、线条展开和绘制。普通刷新不读回像素。截图、PNG 导出和图像对照按需显式读回。官方 Matplotlib/Agg CPU 出图继续作为独立正确性参考。 [窗口与导出路径](docx/02-architecture-and-modules.md)
+
+按以下顺序阅读；接手开发还需阅读最近的交接报告。
+
+最近模块审查：[几何核心审查](reports/2026-11-10-geometry-core-review.md)（历史，含已删除的 CPU 几何）。最近对照：[首轮描边几何对照实验](reports/2026-11-10-stroke-comparison.md)（历史，不得用于新 GPU 管线）。最新交接：[GPU 折线首版验证](reports/2026-11-11-gpu-line-validation.md)；实现记录：[GPU 折线首版实现](reports/2026-11-11-gpu-line-implementation.md)；前序骨架：[GPU 折线模块骨架](reports/2026-11-11-gpu-line-skeleton.md)。旧 GPU 离屏实线交接：[真实 GPU 离屏实线](reports/2026-11-10-handoff-ds1017-offscreen-gpu.md)，仅记录已删除 mesh 管线；风险探针：[Python 更新边界 ADR](reports/2026-11-10-adr-002-python-update-boundary.md)、[文字度量 ADR](reports/2026-11-10-adr-003-text-metrics.md)。基础环境交接：[Rust workspace 与 Line2D 开工记录](reports/2026-11-10-handoff-rust-line2d-bootstrap.md)。
+
+1. [项目目标与假设](docx/01-project-and-hypotheses.md)：为什么做、哪些已确定、哪些待验证。
+2. [目录与模块边界](docx/02-architecture-and-modules.md)：Rust 模块职责、薄层边界、数据与状态协议。
+3. [每日开发流程](docx/03-development-workflow.md)：每天做什么，实验、正式测试、验收和提交如何衔接。
+4. [性能代码规范](docx/04-performance-code-standard.md)：拒绝性能异味，审查分配、复制、边界与同步。
+5. [质量与 Baseline 验收](docx/05-validation-and-baselines.md)：如何说明这幅图正确、加速真实。
+6. [工作模板](docx/06-work-templates.md)：任务卡、模块说明、报告、提交与收工交接。
+7. [首个 Line2D 模块](docx/07-line2d-first-module.md)：已实现接口、所有权、更新协议、限制与开发命令。
+8. [一个月实施计划](docx/08-one-month-delivery-plan.md)：每周交付、助手时间盒、70% 提议分母及验收条件；分母尚待用户确认。
+9. [已退役：显示空间几何生成器](docx/09-stroke-generator.md)：保留旧 CPU/lyon Mesh 契约作为历史说明；当前实现已删除，替代入口为 `render/line/`。
+10. [统一验收入口](docx/10-unified-acceptance.md)：版本化标准、plan/run/evaluate、五闸门状态、执行授权和统一证据输出。
+11. [线性坐标轴刻度](docx/11-linear-axis-ticks.md)：AutoLocator/MaxNLocator、ScalarFormatter 子集、显式 Axis 依赖与待验证边界。
+12. [GPU 折线主路线](docx/12-gpu-line-primary-route.md)：GPU-resident line、lyon 退出、精度边界与统一验收状态。
+
+完整入口：[docx/README.md](docx/README.md)。本目录存放 Markdown，名称按项目约定保留。
+
+## 每天怎么开发
+
+```text
+选能力与验收 profile，plan 查看所需检查
+          ↓
+tmp/<task-id>/ 写任务草稿和执行指令
+          ↓
+直接写 Rust 模块 ─── 或 ─── 先做 Rust 独立原型
+          ↓                         ↓
+Rust 实验调用模块 ←────── 提取清晰的模块接口
+          ↓
+按授权 run，或 evaluate 既有证据
+          ↓
+补充回归源码，读取 acceptance.json / summary.md
+          ↓
+评审 → 验收 → 按授权提交 → 收工交接
+```
+
+模块可以直接进入产品目录，标为 experimental；无需全部先写到实验目录再搬运。实验负责调用、观察与证明假设；正式测试锁定稳定行为。确定性修复可直接开发与回归，无需人为增加实验。
+
+依赖方向始终为 `experiments/ → 产品模块`、`tests/ → 产品模块`。产品禁止依赖实验、测试或产物目录。未经用户要求不启动测试；编写用例与执行验证分开。Draft 可以保存未验收进度，正式能力需要完整证据。当前文档工作不包含 Git 提交、push 或部署。
+
+本轮由助手 AI 承担主要代码实现与已授权对照实验，主代理负责接口拆分、时间盒、代码/证据审核和集成。每位助手独占指定文件，任务写明绝对截止时间，到期交接实际产物和未完成项。单机性能计时串行；不以多个助手同时跑基准代替有效测量。完整安排见一个月实施计划。
+
+统一入口提供 `cargo accept plan/run/evaluate`。[gpu-line-v1 标准](acceptance/standards/gpu-line-v1.json) 固定 23 帧图像及六组 Agg/GX 配对工作量，接入 `--execute-images` / `--execute-benchmarks`；默认仍只做工程检查。2026-11-11 首轮完整执行已跑通：engineering/semantics PASS，image/performance REVIEW_REQUIRED，resources NOT_RUN，总状态 REVIEW_REQUIRED。Baseline、图像/性能阈值、SSIM、资源生命周期仍待完成，不能宣称统一 PASS。 [执行协议](docx/10-unified-acceptance.md) / [首轮交接](reports/2026-11-11-gpu-line-unified-acceptance-run.md)
+
+## 目录：开发只进 GX 项目
+
+```text
+matplotlib-GX-dev/
+├── matplotlib/                 # 官方只读源码镜像
+├── pygfx/                      # GPU 折线算法只读参考，独立 Git 仓库
+└── matplotlib-GX/              # GX 项目根
+    ├── README.md               # 入口
+    ├── docx/                   # 当前设计、假设、规范、流程
+    ├── Cargo.toml / Cargo.lock # Rust workspace 与依赖版本
+    ├── rust-toolchain.toml     # Rust 1.99.1、rustfmt、clippy
+    ├── .cargo/config.toml      # 构建缓存写入 output/build/cargo
+    ├── environments/baseline/ # 官方 Python 环境声明与哈希锁
+    ├── acceptance/standards/  # 版本化验收 profile 与阈值/证据要求
+    ├── tools/gx-acceptance/   # Rust 统一验收 CLI
+    ├── tmp/<task-id>/         # 临时任务指令、脚本、方案草稿
+    ├── python/                 # Python 兼容薄层，包名 matplotlib_gx
+    ├── src-core/               # Rust 核心、PyO3 绑定
+    ├── tests/                  # 正式验证与审核冻结的 Baseline
+    │   ├── unit/               # 状态、数值、纯逻辑
+    │   ├── api/                # Matplotlib 接口兼容
+    │   ├── image/              # 图像、动态更新、关键区域
+    │   ├── resources/          # 所有权、释放与内存预算
+    │   ├── perf/               # 独立性能基准
+    │   ├── upstream/           # 选定官方回归的映射与入口
+    │   ├── fixtures/           # 确定性输入与场景
+    │   └── baseline/           # 经审核的图片与 manifest
+    ├── experiments/            # Rust 实验 crate、调用程序与探针
+    ├── reports/                # 任务、实验结论、ADR、验收与交接
+    └── output/                 # 自动产物，不入库
+```
+
+模块与目录职责见 [模块文档](docx/02-architecture-and-modules.md)。代码模块与构建配置按任务逐步落地，目录图不代表已实现。只有需要修改上游核心时才另建 `../matplotlib-fork/`，保留官方镜像只读；本轮未创建 Fork。
+
+## Rust 模块划分
+
+先实现核心 crate，Python 接入时再增加绑定 crate：
+
+- `src-core/gx-engine/`：crate `matplotlib-gx-core`，已实现 model、solve 的 LinearTransform 与线性轴刻度、geometry 的 finite-run 分段，以及 `gpu` feature 下的 `render/line` 首版 2D GPU 折线。旧 `geometry::StrokeGenerator`、旧 `render::stroke`、`StrokeMesh` 和 lyon 直接依赖已删除。首版覆盖 anchor/local prepare、静态 WGSL、MSAA target 接入、多 run/多线同帧编码；每条 run 两条 strip，合计 12N 顶点、2 draw/run，性能收益需重测。dash、透明、Round 与 CPU fallback 明确不支持。compile、其余 scale/layout/text 求解、draw、runtime 按后续任务建设。
+- `src-core/gx-python/`：尚未创建；未来用 PyO3 处理数组和生命周期边界，导出 `matplotlib_gx._native`，届时接入 maturin。
+
+`solve` 负责 Scale、Transform、Axis、Layout、Text；当前已有 experimental 的 LinearTransform 与 `solve::axis` 刻度/格式化子集，`render` 负责 GPU 目标与绘制边界。Python 薄层不新增几何、刻度、布局算法热循环。Cargo workspace 已建立，包含核心与独立实验 crate，默认成员仅核心。wgpu 30.0.1 通过核心可选 `gpu` feature 接入（默认构建不含设备依赖）。Surface/离屏目标、MSAA 4x resolve 与显式读回保留；新 GPU line 绘制、透明、clip、轴绘制与文字仍不在已实现范围内；`solve::axis` 仅提供独立的刻度数值与标签结果。pyproject.toml 和 Python 绑定按需建设。
+
+Chart IR / FrameProgram 是架构候选。先允许直接 Rust 批量执行，再根据证据决定编译层深度。完整重算应能工作；增量计算和结果缓存独立评估。禁止把语言替换视为自动提速证明。
+
+## 质量与提交规则
+
+采用双闸门：语义、数值、状态和资源检查；官方图像对照、关键区域指标与必要人工审核。
+
+- 官方参考固定版本、字体、输入、实际画布/DPI 和颜色/Alpha 协议。
+- SSIM 配合像素差、关键区域、几何与文字度量。全图高分无法覆盖缺线、错字、错误裁剪等失败。
+- 初始 SSIM 0.98、文字边界 0.5 像素属于待校准候选门槛；case 冻结时确定阈值与负例，单项分数无法自动完成验收。
+- 首次 Baseline 和阈值变更需要显式审核；禁止用候选输出覆盖官方参考来修复失败。
+- 正确性与性能独立运行，使用相同输入序列；kernel、整帧、吞吐与端到端延迟分别报告。
+- 性能任务需要同条件、配对轮次、原始数据与限制；持平或失败如实记录。60/120 FPS 等早期愿望不构成已达成指标。
+- experimental 代码可保存，正式支持只在对应范围验证和评审后标 accepted。未执行项写 NOT_RUN，禁止虚构通过。
+
+具体每天的交付和提交前检查见 [开发流程](docx/03-development-workflow.md)，完整判定见 [验收文档](docx/05-validation-and-baselines.md)。
+
+## 输出与报告
+
+运行产物统一写入 `output/YYYY-MM-DD/HHMMSS-<slug>/`，包含自动生成的 run.json、raw/ 和 traces/。记录真实源码身份、dirty 状态、环境、输入哈希、命令、画布、结果和退出状态；不覆盖历史运行。环境变量采用相关白名单，避免记录密钥。
+
+统一验收每次在新的 output 目录生成 `acceptance.json` 与 `summary.md`，交接引用结果与待决问题，无需再手写重复验收报告。工具运行的源码/配置/日志与图像身份仍属于 output 证据。中间任务提示词、`task.md`、`commands.ps1`、`dispatch.json` 和方案草稿集中在 `tmp/<task-id>/`；已采纳规范进入 docx，重要决策/结论进入 reports。清理 tmp 前确认活动引用、独有信息与证据归档，禁止按年龄自动删或处理仍在用的 ds 任务；当前未执行历史清理。
+
+报告使用 `reports/YYYY-MM-DD-<类型>-<slug>.md`，历史实验事实追加修订。原始数据由报告引用；output 默认不入库。首次生成 Baseline 在 output，经审核后选定图像及 manifest 冻结到 tests/baseline。实验目录禁止留下截图、二进制和日志。
+
+实验建议使用 `experiments/YYYY-MM-DD-<slug>/` Rust crate 或多文件目录。已有单文件工具链 smoke 只是环境材料。禁止产品导入旧项目或 experiments。
+
+## 官方基线与环境
+
+- 官方源码：`../matplotlib/`，v3.11.2。
+- 记录提交：`d3ca9172e392048ec242b90e8423e88d1a3000b2`。
+- [历史拉取记录](reports/2026-11-10-matplotlib-baseline-pull.md)。该报告早期允许直接改 clone 的建议已被只读基线规则取代。
+- 当前开发环境：Python 3.12.1、Rust 1.99.1、MSVC/Windows SDK、Intel Iris Xe；已实际构建 Rust 并执行 DX12 队列探针。
+- 独立 `.venv-baseline/` 已安装并核验官方 wheel Matplotlib 3.11.2 / Agg；[环境锁与恢复说明](environments/baseline/README.md)。系统 Python 的 Matplotlib 3.10.8 不作为官方对照入口。此 wheel 环境与只读源码 checkout 分别记录身份；已有诊断对照原始输出，尚无经审核冻结的图像 Baseline。
+- GX 在 `matplotlib-GX/` 内使用独立 Git 仓库。官方 Matplotlib 源码在相邻的 `matplotlib/`，有自己的版本历史。构建产物、运行证据、临时材料和本地 Python 环境按 `.gitignore` 管理。
+
+## 当前状态与第一步
+
+已有：开发手册、架构研究、Cargo workspace、experimental Line2D 状态与原子更新、LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线、Rust 模块调用程序、DX12 硬件队列探针、独立官方 Python 环境。新增 `tests/unit/gpu_line.rs` 边界回归源码（prepare 失效/重复点/精度/join 参考数学）与 `gx-gpu-line` 离屏验证/拒绝/性能入口。验证轮实际执行：核心 45/45、验收工具 15/15、workspace 全 feature 测试 60/60、20 cases/23 帧 GPU/Agg 图像对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、9 项 typed rejection、统一五闸门与六组五轮配对测速。历史 stroke 专用用例随旧实现删除，不能用历史 43/43 证明当前树。尚无冻结图像阈值或已确认的性能收益。
+
+本次已执行构建、严格 Clippy、Naga WGSL 验证、核心/验收测试、真实 GPU 离屏与窗口实验、官方 Agg 图像对照和性能测量。统一验收首轮状态为 **REVIEW_REQUIRED**（exit 2）：工程/语义 PASS，图像/性能待审，资源 NOT_RUN；图像阈值与性能预算未冻结，不能写成通过。 [首轮统一验收交接](reports/2026-11-11-gpu-line-unified-acceptance-run.md)。旧 `gx-stroke-comparison` 的 CPU 网格诊断与 `gx-gpu-offscreen` 的真实 GPU 候选均为历史结果，全部 REVIEW_REQUIRED，且对应实现已删除；CPU/GPU 历史图片都不能证明新管线正确或更快。需要 Python API 时才增加 gx-python/maturin。第一个完整验收切片包含线、轴、刻度文字、范围/数据更新和 Resize；设备探针、CPU 网格和旧 GPU 候选均不能代替新 GPU line 的完整图表结果。
+
+一个月目标按 [本月功能清单提议版](docx/08-one-month-delivery-plan.md) 排期：核心切片合计 70 权重，扩展项合计 30。该分母仍待用户确认；当前既不声明整个 Matplotlib 的覆盖率，也不预记 accepted 得分。
+
+当前权威规则以本 README 和 docx 手册为准；历史报告保留当时事实与建议，不能覆盖后续规则。[架构研究](reports/2026-11-10-architecture-literature-directions.md) 仅作研究依据，不作为必须实现的架构清单。
+
+## 目录调整记录
+
+本轮只整理本工作区已有文件，未从旧项目迁入实验或实现：
+
+| 旧位置（工作区根） | 新位置（GX 项目根） |
+|---|---|
+| exp/ | experiments/ |
+| test-GX/ | tests/ |
+| test/ | tests/upstream/ |
+| report/ | reports/ |
+| output/ | output/ |
+
+历史报告中的绝对路径及当时的目录描述保持原文；查找旧文件时按本表映射。迁移时 experiments 只有工具链 smoke 源文件；后续新增模块调用、设备探针和几何对照 Rust 实验。迁移记录不代表已完成渲染实验。工作区根仅保留两个主要目录及忽略配置。

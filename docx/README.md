@@ -1,0 +1,33 @@
+# GX 开发手册
+
+本目录使用 Markdown，名称 `docx/` 按项目约定保留。面向第一次接手项目的开发者，也作为每日开发入口。
+
+## 必读顺序
+
+**当前路线优先阅读：[GPU 折线主路线与 lyon 退出计划](12-gpu-line-primary-route.md)。** 2026-11-11 已实际删除旧 CPU/lyon mesh 链路；新 `render/line/` 的首版 2D GPU 折线已落地：prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU mesh 文档（09）仅作历史说明。
+
+1. [项目目标与假设](01-project-and-hypotheses.md)：为什么开发、哪些已经确定、哪些仍待证明。
+2. [目录与模块边界](02-architecture-and-modules.md)：代码放哪里、模块如何依赖、何时需要修改 Matplotlib。
+3. [每日开发流程](03-development-workflow.md)：开工、实现、实验、正式测试、验收、提交、交接。
+4. [性能代码规范](04-performance-code-standard.md)：性能异味、资源与跨语言边界、代码审查规则。
+5. [质量与 Baseline 验收](05-validation-and-baselines.md)：如何证明图表正确，如何证明加速真实。
+6. [工作模板](06-work-templates.md)：任务卡、模块说明、实验报告、验收与每日交接模板。
+7. [首个 Line2D 模块](07-line2d-first-module.md)：当前代码契约、更新失效、错误、实验和后续边界。
+8. [一个月实施计划](08-one-month-delivery-plan.md)：70% 提议分母、四周里程碑、助手分工/时间盒、风险调整与月底交付。
+9. [已退役：显示空间几何生成器](09-stroke-generator.md)：旧 CPU/lyon Mesh 契约的历史记录；当前实现已删除，替代入口为 `render/line/`。
+10. [统一验收入口](10-unified-acceptance.md)：标准 profile、命令、授权、五闸门、状态与机器证据输出。
+11. [线性坐标轴刻度](11-linear-axis-ticks.md)：Locator/Formatter 分离、显式 Axis 输入、支持范围与待验证项。
+12. [GPU 折线主路线与 lyon 退出计划](12-gpu-line-primary-route.md)：当前主路线、已删除旧链路、render/line 骨架、精度/删除/验收边界。
+
+## 文档职责
+
+- `docx/`：当前有效的设计、规则、流程；随项目演进更新。
+- `reports/`：带日期的实验事实、失败结论、验收、ADR 和交接；历史结论追加修订。
+- `tests/`：机器可执行的验证规格与经审核的 Baseline。
+- `output/`：脚本生成的原始证据，通过运行 ID 与报告关联。
+- `experiments/`：实验驱动程序、场景、原型与诊断探针。
+- `acceptance/standards/`：版本化验收标准；变更阈值和 required 范围需要审核。
+- `tools/gx-acceptance/`：统一计划、执行与证据评估入口。
+- `tmp/<task-id>/`：临时提示词、指令、脚本与草稿；正式结论和唯一证据需归位后再按授权清理。
+
+规则冲突时以用户最新指令为准。未经用户要求不启动测试；本文描述的验证流程本身不构成运行授权。文档中的目标、示例字段与建议模块均不得当作已实现能力。

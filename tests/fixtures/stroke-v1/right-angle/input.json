@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "right-angle",
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "width_points": 6.0,
+  "cap": "butt",
+  "join": "miter",
+  "points": [
+    [
+      2.0,
+      2.0
+    ],
+    [
+      5.0,
+      2.0
+    ],
+    [
+      5.0,
+      8.0
+    ]
+  ],
+  "regions": [
+    {
+      "name": "miter-join",
+      "bounds": [
+        300,
+        364,
+        340,
+        404
+      ]
+    }
+  ]
+}

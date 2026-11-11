@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "generator": "triangle-wave-v1",
+  "mode": "update",
+  "points": 16384,
+  "warmup_frames": 10,
+  "measured_frames": 40
+}
