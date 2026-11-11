@@ -1,15 +1,19 @@
-// GX GPU line shader: 2D static expansion, first version.
+// GX GPU line shader: 2D static expansion.
 //
 // Algorithmic reference: pygfx line.wgsl, commit
 // ef3907c3c7e8767b9028318b0be8cde63358ea9e, BSD-2-Clause.
 // See LICENSE-pygfx.txt and NOTICE.md next to this file. This is an independent
 // static 2D subset; it does not use pygfx's Python shader templates or runtime.
 //
-// Two triangle strips are drawn per finite run:
+// Butt/Miter/Bevel use two triangle strips per finite run:
 //   1. segment strip: six virtual vertices per node, only cross-node quads live;
 //   2. join strip: six virtual vertices per node, only the join triangles live.
-// Butt caps come from the segment strip's end faces. No fragment shape discards
-// or alpha AA are used; the outer MSAA target handles edge antialiasing.
+// Round caps/joins replace the join strip with a triangle-list fan pass. Each
+// selected node gets a full disc of radius half_width. The disc overlaps the
+// inner side already covered by the segment rectangles; opaque output makes
+// that overlap color-neutral, while the outer side supplies the round shape.
+// No fragment shape discards or alpha AA are used; the outer MSAA target
+// handles edge antialiasing.
 
 struct Uniforms {
     anchor_offset: vec2<f32>,
@@ -19,9 +23,9 @@ struct Uniforms {
     miter_limit: f32,
     color: vec4<f32>,
     point_count: u32,
-    join_mode: u32,
-    cap_mode: u32,
-    arc_segments: u32,
+    join_mode: u32,      // 0 miter, 1 bevel, 2 round
+    cap_mode: u32,       // 0 butt, 1 round
+    arc_segments: u32,   // triangle-list fan sectors per disc
 };
 
 @group(0) @binding(0) var<uniform> u: Uniforms;

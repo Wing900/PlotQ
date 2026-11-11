@@ -3,7 +3,7 @@ use matplotlib_gx_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::{
         Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
-        line::{LineAppearance, LineJoin, LineView},
+        line::{LineAppearance, LineCap, LineJoin, LineView},
     },
 };
 use serde::Deserialize;
@@ -22,6 +22,42 @@ struct Input {
     measured_frames: usize,
     data: Vec<Vec<[f64; 2]>>,
     views: Vec<[f64; 4]>,
+    #[serde(default = "default_cap")]
+    cap: String,
+    #[serde(default = "default_join")]
+    join: String,
+    #[serde(default = "default_width_points")]
+    width_points: f64,
+}
+
+fn default_cap() -> String {
+    "butt".into()
+}
+
+fn default_join() -> String {
+    "bevel".into()
+}
+
+fn default_width_points() -> f64 {
+    2.0
+}
+
+fn parse_cap(value: &str) -> Result<LineCap, Box<dyn Error>> {
+    match value {
+        "butt" => Ok(LineCap::Butt),
+        "round" => Ok(LineCap::Round),
+        "square" => Err("square cap is not supported".into()),
+        other => Err(format!("unknown cap: {other}").into()),
+    }
+}
+
+fn parse_join(value: &str) -> Result<LineJoin, Box<dyn Error>> {
+    match value {
+        "miter" => Ok(LineJoin::Miter),
+        "bevel" => Ok(LineJoin::Bevel),
+        "round" => Ok(LineJoin::Round),
+        other => Err(format!("unknown join: {other}").into()),
+    }
 }
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -49,12 +85,23 @@ fn main() -> Result<(), Box<dyn Error>> {
         background_srgb8: [255; 4],
         antialiasing: Antialiasing::Msaa4,
     })?;
+    let cap = parse_cap(&input.cap)?;
+    let join = parse_join(&input.join)?;
+    if !input.width_points.is_finite() || input.width_points <= 0.0 {
+        return Err("invalid width_points".into());
+    }
+    let appearance = LineAppearance {
+        cap,
+        join,
+        miter_limit: 4.0,
+    };
+    appearance.validate()?;
     let mut line = Line2D::new(
         LineId::new(1),
         LineData::from_points(input.data[0].clone()),
         LineStyle {
             color: [0.0, 0.0, 0.0, 1.0],
-            width_points: 2.0,
+            width_points: input.width_points,
             visible: true,
         },
     )?;
@@ -77,10 +124,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         renderer.draw_line(LineRenderRequest {
             line: &line,
             view,
-            appearance: LineAppearance {
-                join: LineJoin::Bevel,
-                ..LineAppearance::default()
-            },
+            appearance,
         })?;
         let image = renderer.readback()?;
         black_box(&image.rgba);
@@ -104,7 +148,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             work.push(json!({"point_upload_bytes":stats.point_upload_bytes,
                 "run_id_upload_bytes":stats.run_id_upload_bytes, "data_point_scans":stats.data_point_scans,
                 "buffer_creations":stats.buffer_creations, "draw_calls":stats.draw_calls,
-                "vertices":stats.segment_vertex_count + stats.join_vertex_count}));
+                "segment_vertex_count":stats.segment_vertex_count,
+                "join_vertex_count":stats.join_vertex_count,
+                "disc_vertex_count":stats.disc_vertex_count,
+                "disc_draw_calls":stats.disc_draw_calls,
+                "vertices":stats.segment_vertex_count + stats.join_vertex_count + stats.disc_vertex_count}));
         }
     }
     let info = renderer.info();
@@ -117,7 +165,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     let peak_rss_bytes: u64 = String::from_utf8(rss.stdout)?.trim().parse()?;
     let output = json!({"schema_version":1, "input_sha256":format!("{:x}", Sha256::digest(&bytes)),
-        "endpoint":"update_and_draw_to_completion", "samples_ns":samples, "work":work,
+        "endpoint":"update_and_draw_to_completion", "appearance":{"cap":input.cap,"join":input.join,"width_points":input.width_points},
+        "samples_ns":samples, "work":work,
         "peak_rss_bytes":peak_rss_bytes,
         "identity":{"adapter":info.adapter,"backend":info.backend,"device_type":info.device_type,
             "driver":info.driver,"format":info.format,"sample_count":info.sample_count,"release":true}});

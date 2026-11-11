@@ -707,6 +707,8 @@ fn put_u32(bytes: &mut [u8], offset: usize, value: u32) {
 #[cfg(test)]
 mod tests {
     use super::{LineUniforms, UNIFORM_BYTES};
+    use crate::render::line::pipeline::LineTargetInfo;
+    use crate::render::line::{LineAppearance, LineCap, LineJoin};
 
     #[test]
     fn uniform_byte_layout_matches_wgsl_offsets() {
@@ -761,5 +763,38 @@ mod tests {
         assert_eq!(super::arc_segments_for_half_width(1000.0).unwrap(), 32);
         assert!(super::arc_segments_for_half_width(0.0).is_err());
         assert!(super::arc_segments_for_half_width(f64::NAN).is_err());
+    }
+
+    #[test]
+    fn uniform_round_modes_and_arc_segments_are_encoded() {
+        let uniforms = LineUniforms::new(
+            [0.0, 0.0],
+            [64.0, 48.0],
+            LineTargetInfo {
+                width: 640,
+                height: 480,
+                sample_count: 4,
+            },
+            3.0,
+            LineAppearance {
+                cap: LineCap::Round,
+                join: LineJoin::Round,
+                miter_limit: 4.0,
+            },
+            24,
+            [0.0, 0.0, 0.0, 1.0],
+            9,
+        )
+        .expect("round uniform must be valid");
+        let bytes = uniforms.to_bytes();
+        let u32_at = |offset: usize| {
+            let mut slot = [0_u8; 4];
+            slot.copy_from_slice(&bytes[offset..offset + 4]);
+            u32::from_le_bytes(slot)
+        };
+        assert_eq!(u32_at(48), 9);
+        assert_eq!(u32_at(52), 2);
+        assert_eq!(u32_at(56), 1);
+        assert_eq!(u32_at(60), 24);
     }
 }

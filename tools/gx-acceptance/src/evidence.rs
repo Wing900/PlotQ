@@ -579,7 +579,7 @@ fn inspect_case(
 }
 
 fn inspect_images(root: &Path, evidence: &Path, standard: &Standard) -> (Status, String) {
-    if standard.id == "gpu-line-v1" {
+    if crate::is_gpu_line_profile(&standard.id) {
         return crate::gpu_line::inspect_images(root, evidence, standard);
     }
     if !evidence.join("manifest.json").exists() || !evidence.join("gpu-render.json").exists() {
@@ -671,7 +671,7 @@ pub fn evaluate(
         Gate::Performance,
     ] {
         let required = standard.required_gates.contains(&gate);
-        if standard.id == "gpu-line-v1"
+        if crate::is_gpu_line_profile(&standard.id)
             && matches!(gate, Gate::Image | Gate::Performance)
             && !receipt.as_ref().is_some_and(|r| {
                 r.complete
@@ -706,7 +706,7 @@ pub fn evaluate(
                 ));
                 continue;
             }
-            if standard.id == "gpu-line-v1"
+            if crate::is_gpu_line_profile(&standard.id)
                 && let Err(error) = crate::gpu_line::verify_performance(root, evidence, standard)
             {
                 let status = if evidence.join("performance.json").exists() {
@@ -745,7 +745,7 @@ pub fn evaluate(
         gates.push(outcome(gate, required, status, detail));
     }
     let status = aggregate(&gates)?;
-    let producer = read_json(&image_root.join(if standard.id == "gpu-line-v1" {
+    let producer = read_json(&image_root.join(if crate::is_gpu_line_profile(&standard.id) {
         "gpu-line-evidence.json"
     } else {
         "run.json"

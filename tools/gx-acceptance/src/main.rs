@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use gx_acceptance::{ExecutionFlags, Standard, evaluate, fresh_output, run, write_report};
 
 fn usage() -> &'static str {
-    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks]\n\nImage/paired benchmark execution supports gpu-line-v1 only. Default run executes engineering checks only; retired CPU mesh targets are never used."
+    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks]\n\nImage/paired benchmark execution supports GPU line profiles (gpu-line-v1, gpu-line-round-v1). Default run executes engineering checks only; retired CPU mesh targets are never used."
 }
 
 fn main() {
@@ -65,7 +65,7 @@ fn execute() -> std::result::Result<i32, (i32, String)> {
         if !values.is_empty() {
             return Err((64, "plan accepts only --standard".into()));
         }
-        if standard.id == "gpu-line-v1" {
+        if gx_acceptance::is_gpu_line_profile(&standard.id) {
             gx_acceptance::validate_gpu_line_inputs(root, &standard)
                 .map_err(|error| (64, error.to_string()))?;
         }

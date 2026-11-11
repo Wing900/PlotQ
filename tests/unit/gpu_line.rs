@@ -341,6 +341,29 @@ fn round_plan_counts_multiple_runs_without_crossing_breaks()
     Ok(())
 }
 
+#[test]
+fn round_join_on_two_point_run_has_no_disc_or_join_pass(
+) -> Result<(), Box<dyn std::error::Error>> {
+    let line = make_line(vec![[0.0, 0.0], [10.0, 0.0]])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    let plan = LineResourcePlan::from_prepared_with(
+        outcome.prepared,
+        LineAppearance {
+            cap: LineCap::Butt,
+            join: LineJoin::Round,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(plan.segment_vertex_count, 12);
+    assert_eq!(plan.join_vertex_count, 0);
+    assert_eq!(plan.disc_vertex_count, 0);
+    assert_eq!(plan.disc_draw_calls, 0);
+    assert_eq!(plan.draw_calls, 1);
+    Ok(())
+}
+
 #[derive(Debug, Clone, Copy)]
 struct JoinReference {
     a: [f64; 2],

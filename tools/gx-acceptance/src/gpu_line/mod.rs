@@ -91,7 +91,7 @@ pub(super) fn receipt(root: &Path, evidence: &Path, standard: &Standard) -> Resu
     let receipt: Receipt =
         serde_json::from_slice(&fs::read(evidence.join("gx-run-receipt.json"))?)?;
     let profile = read(&evidence.join("gpu-line-standard.json"))?;
-    if standard.id != "gpu-line-v1"
+    if !crate::is_gpu_line_profile(&standard.id)
         || !receipt.complete
         || receipt.schema_version != 1
         || receipt.source_sha256 != inventory_hash(&source_identity(root)?)?
@@ -131,8 +131,8 @@ pub(crate) fn collect(
 /// Read-only input/profile integrity check; launches no worker, GPU or test.
 pub fn validate_inputs(root: &Path, standard: &Standard) -> Result<()> {
     standard.validate()?;
-    if standard.id != "gpu-line-v1" {
-        return Err("expected gpu-line-v1 profile".into());
+    if !crate::is_gpu_line_profile(&standard.id) {
+        return Err("expected a GPU line profile".into());
     }
     image::validate_fixtures(root, standard)?;
     benchmark::validate_inputs(root, standard)?;

@@ -343,6 +343,8 @@ fn stats_json(stats: LineDrawStats) -> serde_json::Value {
         "point_count": stats.point_count,
         "segment_vertex_count": stats.segment_vertex_count,
         "join_vertex_count": stats.join_vertex_count,
+        "disc_vertex_count": stats.disc_vertex_count,
+        "disc_draw_calls": stats.disc_draw_calls,
         "draw_calls": stats.draw_calls,
         "point_upload_bytes": stats.point_upload_bytes,
         "run_id_upload_bytes": stats.run_id_upload_bytes,

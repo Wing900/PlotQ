@@ -20,6 +20,11 @@ use sha2::{Digest, Sha256};
 /// Fallible acceptance operations; CLI maps configuration and internal errors.
 pub type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
+/// GPU line profiles share the fixed image/paired producers and evidence adapter.
+pub fn is_gpu_line_profile(id: &str) -> bool {
+    matches!(id, "gpu-line-v1" | "gpu-line-round-v1")
+}
+
 /// Gate states; absence of evidence can never be silently promoted to success.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
