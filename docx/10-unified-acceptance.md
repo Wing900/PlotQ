@@ -312,3 +312,11 @@ output/YYYY-MM-DD/HHMMSS-accept-<profile>/
 正式规范留在 docx，已采纳决策和有价值结论留在 reports；实际源码/配置/命令日志、输入、图像、指标与验收结果留在 output，不能仅保存在 tmp。现有任务卡与历史文档无须为新约定批量搬迁或删除。
 
 清理 tmp 前检查活动写入和引用，确认独有信息已进入正式文档或运行证据；保留仍在执行的任务和未交接材料。不得按年龄自动删除，不触碰仍在使用的 ds 任务。本次文档整合不执行历史清理、迁移或删除。
+
+## 9. 2026-11-12：资源证据 adapter 已接入，自动执行仍待建设
+
+`Standard.resources` 是可选配置，包含工作区相对的 `spec`、证据目录相对的 `result`/`envelope`、`probe { spec_sha256, path_count, rounds }` 与 `budget { max_peak_rss_bytes, max_churn_growth_bytes }`。未配置或缺结果时为 NOT_RUN；预算缺项时为 REVIEW_REQUIRED；身份/不变量/预算失败按实际规则返回 FAIL 或旧证据 NOT_RUN。现有正式 profile 尚未配置资源证据，不能把 adapter 入库当作资源通过。
+
+独立 probe 位于 `experiments/2026-11-12-c03-resources/`，当前仅覆盖 closed/mixed Path2D。`probe` 会实际使用 GPU，只能在用户明确要求后运行；统一 CLI 尚不会自动执行它。`gate` 的 expected standard/source 必须来自调用方的独立当前身份，不能从待核对的 envelope 反取；退出码为 PASS=0、FAIL=1、REVIEW_REQUIRED=2、NOT_RUN=3。具体命令形状、范围与局限见该实验 README 和 [四人交付审查](../reports/2026-11-12-c04-integration-review.md)。
+
+本轮只做编译/静态检查，没有资源实测或预算冻结。RSS 是进程内存，资源条目/逻辑容量也不能等同于物理 VRAM 释放；完整 C03 资源验收仍需补齐其他图元、容量增长和多会话序列。

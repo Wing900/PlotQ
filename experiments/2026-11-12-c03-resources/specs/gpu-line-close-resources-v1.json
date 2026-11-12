@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "rounds": 6,
+  "view": [0.0, 10.0, 0.0, 10.0],
+  "cap": "round",
+  "join": "round",
+  "width_points": 4.0,
+  "paths": [
+    {
+      "id": 1,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[1.0, 1.0]]},
+        {"code": "line", "points": [[5.0, 1.0]]},
+        {"code": "line", "points": [[3.0, 5.0]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 2,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[6.0, 1.0]]},
+        {"code": "curve", "points": [[8.0, 3.0], [7.0, 6.0], [5.0, 6.0]]},
+        {"code": "line", "points": [[4.0, 3.0]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 3,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[4.0, 7.0]]},
+        {"code": "line", "points": [[7.0, 8.0]]},
+        {"code": "curve", "points": [[6.0, 4.0], [4.0, 5.0], [4.0, 7.0]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 4,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[1.0, 8.0]]},
+        {"code": "line", "points": [[2.0, 9.0]]},
+        {"code": "line", "points": [[1.0, 8.0]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 5,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[7.0, 2.0]]},
+        {"code": "line", "points": [[9.0, 2.0]]},
+        {"code": "line", "points": [[8.0, 4.0]]},
+        {"code": "close", "points": []},
+        {"code": "move", "points": [[6.0, 8.0]]},
+        {"code": "line", "points": [[9.0, 9.0]]}
+      ]
+    }
+  ],
+  "paths_alt": [
+    {
+      "id": 1,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[1.2, 1.2]]},
+        {"code": "line", "points": [[5.2, 1.2]]},
+        {"code": "line", "points": [[3.2, 5.2]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 2,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[6.2, 1.2]]},
+        {"code": "curve", "points": [[8.2, 3.2], [7.2, 6.2], [5.2, 6.2]]},
+        {"code": "line", "points": [[4.2, 3.2]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 3,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[4.2, 7.2]]},
+        {"code": "line", "points": [[7.2, 8.2]]},
+        {"code": "curve", "points": [[6.2, 4.2], [4.2, 5.2], [4.2, 7.2]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 4,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[1.2, 8.2]]},
+        {"code": "line", "points": [[2.2, 9.2]]},
+        {"code": "line", "points": [[1.2, 8.2]]},
+        {"code": "close", "points": []}
+      ]
+    },
+    {
+      "id": 5,
+      "tolerance_px": 0.25,
+      "commands": [
+        {"code": "move", "points": [[7.2, 2.2]]},
+        {"code": "line", "points": [[9.2, 2.2]]},
+        {"code": "line", "points": [[8.2, 4.2]]},
+        {"code": "close", "points": []},
+        {"code": "move", "points": [[6.2, 8.2]]},
+        {"code": "line", "points": [[9.2, 9.2]]}
+      ]
+    }
+  ]
+}

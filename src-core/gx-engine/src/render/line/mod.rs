@@ -16,6 +16,7 @@ mod curve;
 mod dash;
 mod draw_ranges;
 mod error;
+mod frame;
 mod pipeline;
 mod prepare;
 mod renderer;
@@ -31,7 +32,8 @@ pub use curve::{
     PrepareCurveOutcome, PreparedCurve,
 };
 pub use dash::{LineDash, MAX_DASH_INTERVALS};
-pub use pipeline::{LineDrawStats, LineFramePlan, LineTargetInfo};
+pub use frame::{LineDrawStats, LineFramePlan};
+pub use pipeline::LineTargetInfo;
 pub use prepare::{
     LinePrecision, LinePreparer, LineView, PrepareLimits, PrepareOutcome, PreparedLine,
 };

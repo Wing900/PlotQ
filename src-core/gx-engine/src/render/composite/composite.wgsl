@@ -3,28 +3,32 @@
 // One invocation per artist. The vertex stage emits a single supersized
 // triangle; the fragment stage reads the artist's resolved coverage with
 // `textureLoad` (1:1 texel fetch, no sampler, no filtering), multiplies it by
-// the artist alpha once, and returns a premultiplied linear colour. The pipeline
-// uses `PREMULTIPLIED_ALPHA_BLENDING` (`One`, `OneMinusSrcAlpha`, `Add`), which
-// is Source-over:
+// the source alpha once, and returns premultiplied **encoded** colour. The
+// pipeline uses `PREMULTIPLIED_ALPHA_BLENDING` (`One`, `OneMinusSrcAlpha`, `Add`)
+// on an `Rgba8Unorm` target, so the blend arithmetic runs on stored bytes:
 //
 //   A_out = A_src + A_dst * (1 - A_src)
 //   C_out = C_src + C_dst * (1 - A_src)
 //
-// Applying the artist alpha here, once, is what prevents overlapping body, join
-// and cap primitives from compounding it. The clip test uses the pixel centre in
-// framebuffer coordinates; the pass scissor carries the same rectangle and only
-// removes work.
+// With an opaque background the destination is straight and the storage stays
+// straight. With a transparent background the clear and every accumulated value
+// are premultiplied encoded bytes, and readback divides by alpha in the encoded
+// domain. That divide is only valid for this storage; a linear premultiplied
+// value must be divided in linear light before encoding.
 //
-// The target is `Rgba8UnormSrgb`, so the stored bytes are sRGB-encoded and the
-// blend happens on linear-light values (backend rule, not stated by WebGPU).
-// The Agg reference blends the encoded bytes instead; see composite/blend.rs.
+// Applying the source alpha here, once, is what prevents overlapping body, join
+// and cap primitives from compounding it.
+//
+// Clip is the integer scissor resolved by draw::clip for the same slot, passed
+// as half-open pixel indices: x in [clip.x, clip.z), y in [clip.y, clip.w). The
+// pass scissor carries the identical rectangle; this test exists so the shader
+// cannot paint outside it even if a caller sets a wider scissor.
 
 struct CompositeUniform {
-    // Linear-light straight colour; `a` is the effective artist alpha.
+    // Encoded straight colour; `a` is the resolved source alpha.
     color: vec4<f32>,
-    // Framebuffer-space clip bounds (top-left origin), inclusive at pixel centres.
-    clip_min: vec2<f32>,
-    clip_max: vec2<f32>,
+    // Framebuffer-space clip: (left, top, right, bottom), half-open.
+    clip: vec4<u32>,
 };
 
 @group(0) @binding(0) var<uniform> u: CompositeUniform;
@@ -40,13 +44,9 @@ fn vs_composite(@builtin(vertex_index) index: u32) -> @builtin(position) vec4<f3
 
 @fragment
 fn fs_composite(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
-    let pixel = vec2<i32>(position.xy);
-    let cover = textureLoad(coverage, pixel, 0).x;
-    let inside = position.x >= u.clip_min.x
-        && position.x <= u.clip_max.x
-        && position.y >= u.clip_min.y
-        && position.y <= u.clip_max.y;
-    var alpha = select(0.0, clamp(u.color.a, 0.0, 1.0), inside);
-    alpha = alpha * clamp(cover, 0.0, 1.0);
+    let pixel = vec2<u32>(position.xy);
+    let inside = all(pixel >= u.clip.xy) && all(pixel < u.clip.zw);
+    let cover = textureLoad(coverage, vec2<i32>(pixel), 0).x;
+    let alpha = select(0.0, clamp(u.color.a, 0.0, 1.0), inside) * clamp(cover, 0.0, 1.0);
     return vec4<f32>(u.color.rgb * alpha, alpha);
 }

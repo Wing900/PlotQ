@@ -4,8 +4,10 @@ use std::path::Path;
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use sha2::{Digest, Sha256};
 use tiny_skia::Pixmap;
 
+use crate::resources::{Envelope, ProbeResult, ProbeSpec};
 use crate::{
     AcceptanceReport, CaseStandard, FileIdentity, Gate, GateOutcome, Result, Standard, Status,
     aggregate, canonical_sha256, inventory_hash, sha256, source_identity, workspace_path,
@@ -704,6 +706,100 @@ fn inspect_images(root: &Path, evidence: &Path, standard: &Standard) -> (Status,
     )
 }
 
+fn optional_json<T: serde::de::DeserializeOwned>(
+    path: &Path,
+    label: &str,
+) -> std::result::Result<(Option<T>, String), String> {
+    match fs::read(path) {
+        Ok(bytes) => {
+            let hash = format!("{:x}", Sha256::digest(&bytes));
+            let value = serde_json::from_slice(&bytes)
+                .map_err(|error| format!("Malformed {label}: {error}"))?;
+            Ok((Some(value), hash))
+        }
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok((None, String::new())),
+        Err(error) => Err(format!("Cannot read {label}: {error}")),
+    }
+}
+
+/// Read the frozen probe specification and evidence; never execute a probe.
+fn resource_gate(
+    root: &Path,
+    evidence: &Path,
+    standard: &Standard,
+    standard_hash: &str,
+    source_hash: &str,
+) -> (Status, Vec<String>) {
+    let Some(config) = standard.resources.as_ref() else {
+        return (
+            Status::NotRun,
+            vec!["No frozen resource probe is configured for this standard".into()],
+        );
+    };
+    let spec_path = match workspace_path(root, &config.spec) {
+        Ok(path) => path,
+        Err(error) => {
+            return (
+                Status::Fail,
+                vec![format!("Invalid resource spec path: {error}")],
+            );
+        }
+    };
+    let spec_bytes = match fs::read(&spec_path) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            return (
+                Status::Fail,
+                vec![format!("Cannot read resource spec: {error}")],
+            );
+        }
+    };
+    let spec_sha256 = format!("{:x}", Sha256::digest(&spec_bytes));
+    let spec: ProbeSpec = match serde_json::from_slice(&spec_bytes) {
+        Ok(spec) => spec,
+        Err(error) => {
+            return (
+                Status::Fail,
+                vec![format!("Malformed resource spec: {error}")],
+            );
+        }
+    };
+    let (result, result_sha256): (Option<ProbeResult>, String) =
+        match workspace_path(evidence, &config.result)
+            .map_err(|error| error.to_string())
+            .and_then(|path| optional_json(&path, "resource result"))
+        {
+            Ok(result) => result,
+            Err(error) => return (Status::Fail, vec![error]),
+        };
+    let (envelope, _): (Option<Envelope>, String) = match workspace_path(evidence, &config.envelope)
+        .map_err(|error| error.to_string())
+        .and_then(|path| optional_json(&path, "resource envelope"))
+    {
+        Ok(envelope) => envelope,
+        Err(error) => return (Status::Fail, vec![error]),
+    };
+    let (verdict, mut details) = crate::resources::assess(
+        &config.probe,
+        config.budget,
+        envelope.as_ref(),
+        &spec,
+        &spec_sha256,
+        &result_sha256,
+        result.as_ref(),
+        standard_hash,
+        source_hash,
+    );
+    details.insert(0, format!("Resource probe verdict {}", verdict.id()));
+    let status = match verdict {
+        crate::resources::Verdict::Pass => Status::Pass,
+        crate::resources::Verdict::Fail => Status::Fail,
+        crate::resources::Verdict::ReviewRequired => Status::ReviewRequired,
+        crate::resources::Verdict::NotRun => Status::NotRun,
+    };
+    (status, details)
+}
+
 /// Evaluate existing files without generating images or running tools.
 pub fn evaluate(
     root: &Path,
@@ -797,16 +893,53 @@ pub fn evaluate(
             });
             continue;
         }
-        let (status,detail)=match gate {
-            Gate::Engineering|Gate::Semantics=>command_gate(receipt.as_ref(),gate,evidence,&standard_hash,&source_hash),
-            Gate::Image if standard.cases.is_empty()=>(Status::NotRun,"No image scope configured".into()),
-            Gate::Image=>{
-                if receipt.as_ref().is_some_and(|r|r.execute_images&&r.commands.iter().any(|c|matches!(c.id.as_str(),"build-images"|"generate-images"|"official-baseline"|"compare-images")&&(c.exit_code!=Some(0)||c.timed_out))) {
-                    (Status::Fail,"Requested image tool failed or timed out; see hashed logs".into())
-                } else { inspect_images(root,&image_root,standard) }
-            },
-            Gate::Resources=>(Status::NotRun,"Resource lifecycle/budget runner is not implemented; historical self-reported status is not evidence".into()),
-            Gate::Performance=>(Status::NotRun,"Performance is outside this profile's required scope".into()),
+        let (status, detail) = match gate {
+            Gate::Engineering | Gate::Semantics => command_gate(
+                receipt.as_ref(),
+                gate,
+                evidence,
+                &standard_hash,
+                &source_hash,
+            ),
+            Gate::Image if standard.cases.is_empty() => {
+                (Status::NotRun, "No image scope configured".into())
+            }
+            Gate::Image => {
+                if receipt.as_ref().is_some_and(|r| {
+                    r.execute_images
+                        && r.commands.iter().any(|c| {
+                            matches!(
+                                c.id.as_str(),
+                                "build-images"
+                                    | "generate-images"
+                                    | "official-baseline"
+                                    | "compare-images"
+                            ) && (c.exit_code != Some(0) || c.timed_out)
+                        })
+                }) {
+                    (
+                        Status::Fail,
+                        "Requested image tool failed or timed out; see hashed logs".into(),
+                    )
+                } else {
+                    inspect_images(root, &image_root, standard)
+                }
+            }
+            Gate::Resources => {
+                let (status, details) =
+                    resource_gate(root, evidence, standard, &standard_hash, &source_hash);
+                gates.push(GateOutcome {
+                    id: gate.id().into(),
+                    required,
+                    status,
+                    details,
+                });
+                continue;
+            }
+            Gate::Performance => (
+                Status::NotRun,
+                "Performance is outside this profile's required scope".into(),
+            ),
         };
         gates.push(outcome(gate, required, status, detail));
     }
@@ -835,7 +968,7 @@ pub fn evaluate(
             .as_ref()
             .is_some_and(|r| r["source_sha256"].as_str() == Some(source_hash.as_str()));
     let association = serde_json::json!({"current_source_sha256":source_hash,"producer_source_sha256":producer_hash,"same_source_runner_receipt":current_receipt,"image_source_relation":if same_image_source {"same_source_content"}else{"not_current_source_validation"},"note":"Historical pixels concern their recorded producer; current inventory is not a claim that old images validate new code."});
-    Ok(AcceptanceReport { schema_version:1,standard_id:standard.id.clone(),scope:standard.scope.clone(),standard_sha256:standard_hash.clone(),revision:format!("schema-1/{standard_hash}"),status,gates,evidence_files:files_read(evidence)?,source_files,evidence_source:association,limitations:vec!["Local receipts are content-linked records, not cryptographic execution authentication.".into(),"GPU-line image PASS requires frozen baseline hashes and complete calibrated pixel/SSIM limits. It covers the declared fixtures; resource lifecycle/budget execution remains unavailable.".into()] })
+    Ok(AcceptanceReport { schema_version:1,standard_id:standard.id.clone(),scope:standard.scope.clone(),standard_sha256:standard_hash.clone(),revision:format!("schema-1/{standard_hash}"),status,gates,evidence_files:files_read(evidence)?,source_files,evidence_source:association,limitations:vec!["Local receipts are content-linked records, not cryptographic execution authentication.".into(),"GPU-line image PASS requires frozen baseline hashes and complete calibrated pixel/SSIM limits. It covers the declared fixtures; resource evidence can be inspected when configured; automatic probe execution is not implemented.".into()] })
 }
 
 #[cfg(test)]

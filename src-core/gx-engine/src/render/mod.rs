@@ -21,6 +21,11 @@ use std::fmt;
 
 pub mod line;
 
+#[cfg(feature = "experimental-composite")]
+pub mod composite;
+#[cfg(feature = "experimental-composite")]
+pub mod coverage;
+
 mod diagnostics;
 mod offscreen;
 mod readback;

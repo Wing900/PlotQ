@@ -1,18 +1,27 @@
 //! Coverage texture format, sample policy and byte accounting.
+//!
+//! The accounting names the textures that actually exist. With `sample_count ==
+//! 1` there is one single-sample texture; with 4x MSAA there are two, the
+//! multisampled attachment and the single-sample resolve. A budget that counted
+//! a phantom MSAA texture for the single-sample case would misreport every
+//! non-antialiased frame.
 
 use super::CoverageError;
 
 /// Storage format of the coverage target.
 ///
-/// `R8Unorm` stores one linear coverage value per sample in 8 bits. That
-/// matches the 0..255 `cover_type` resolution of the Agg reference
-/// (`agg_basics.h:238 cover_scale_e`, `cover_mask = 255`), and the resolved
-/// value is only consumed as a multiplier for the artist alpha. Wider formats
-/// would cost bandwidth without adding information: with 4x MSAA the resolved
-/// coverage can only take the values `k / 4`.
+/// `R8Unorm` stores one normalized coverage value per sample in 8 bits. The
+/// resolved value is only consumed as a multiplier for the source alpha. Wider
+/// formats would cost bandwidth without adding information: with 4x MSAA the
+/// resolved coverage can only take the values `k / 4`.
+///
+/// This is not the Agg coverage space. Agg carries an 8-bit *area* estimate per
+/// pixel (`agg_basics.h:238 cover_scale_e`, `cover_mask = cover_full = 255`);
+/// `k / 4` sample coverage only approximates it, and boundary pixels can
+/// disagree. See `report` §Divergences in `tmp/c04-alpha-fix/handoff.md`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum CoverageFormat {
-    /// One unsigned normalized 8-bit channel, linear.
+    /// One unsigned normalized 8-bit channel.
     R8Unorm,
 }
 
@@ -43,7 +52,7 @@ pub struct CoverageTargetKey {
     pub width: u32,
     /// Target height in physical pixels.
     pub height: u32,
-    /// Samples per pixel; must equal the scene target's count.
+    /// Samples per pixel of the coverage attachment.
     pub sample_count: u32,
     /// Coverage storage format.
     pub format: CoverageFormat,
@@ -58,7 +67,8 @@ pub struct CoverageTargetSpec {
 impl CoverageTargetSpec {
     /// Validate a coverage target request.
     ///
-    /// The sample count must match the scene target, and the existing stroke
+    /// The sample count is the coverage attachment's count, which also selects
+    /// the anti-aliasing quality of the coverage edge. The existing stroke
     /// pipelines accept 1 or 4 samples only, so those are the accepted values.
     pub fn new(
         width: u32,
@@ -104,6 +114,11 @@ impl CoverageTargetSpec {
         self.key.sample_count
     }
 
+    /// Whether the coverage attachment is multisampled.
+    pub const fn is_multisampled(self) -> bool {
+        self.key.sample_count > 1
+    }
+
     /// Coverage storage format.
     pub const fn format(self) -> CoverageFormat {
         self.key.format
@@ -115,21 +130,42 @@ impl CoverageTargetSpec {
     }
 
     /// Bytes of the multisampled attachment.
-    pub const fn msaa_bytes(self) -> u64 {
+    ///
+    /// Zero when `sample_count == 1`: that configuration allocates only the
+    /// single-sample texture, which [`Self::resolve_bytes`] already counts.
+    pub const fn attachment_bytes(self) -> u64 {
+        if !self.is_multisampled() {
+            return 0;
+        }
         self.texels()
             .saturating_mul(self.key.sample_count as u64)
             .saturating_mul(self.key.format.bytes_per_sample())
     }
 
-    /// Bytes of the single-sample resolve texture.
+    /// Bytes of the single-sample texture.
+    ///
+    /// With `sample_count == 1` this is the attachment itself; with MSAA it is
+    /// the resolve target the composite pass samples.
     pub const fn resolve_bytes(self) -> u64 {
         self.texels()
             .saturating_mul(self.key.format.bytes_per_sample())
     }
 
-    /// Bytes of both textures together.
+    /// Bytes of every texture this configuration allocates.
     pub const fn total_bytes(self) -> u64 {
-        self.msaa_bytes().saturating_add(self.resolve_bytes())
+        self.attachment_bytes().saturating_add(self.resolve_bytes())
+    }
+
+    /// Bytes the per-artist clear writes.
+    ///
+    /// The clear targets the multisampled attachment when one exists and the
+    /// single-sample texture otherwise.
+    pub const fn clear_bytes(self) -> u64 {
+        if self.is_multisampled() {
+            self.attachment_bytes()
+        } else {
+            self.resolve_bytes()
+        }
     }
 }
 
@@ -145,20 +181,24 @@ mod tests {
     }
 
     #[test]
-    fn byte_accounting_counts_msaa_and_resolve() {
+    fn four_sample_accounting_names_both_textures() {
         let spec = CoverageTargetSpec::new(640, 480, 4, CoverageFormat::R8Unorm)
             .unwrap_or_else(|error| panic!("{error}"));
         assert_eq!(spec.texels(), 307_200);
-        assert_eq!(spec.msaa_bytes(), 1_228_800);
+        assert_eq!(spec.attachment_bytes(), 1_228_800);
         assert_eq!(spec.resolve_bytes(), 307_200);
         assert_eq!(spec.total_bytes(), 1_536_000);
+        assert_eq!(spec.clear_bytes(), 1_228_800);
     }
 
     #[test]
-    fn sample_count_one_has_no_msaa_traffic() {
-        let spec = CoverageTargetSpec::new(16, 16, 1, CoverageFormat::R8Unorm)
+    fn single_sample_allocates_only_one_texture() {
+        let spec = CoverageTargetSpec::new(640, 480, 1, CoverageFormat::R8Unorm)
             .unwrap_or_else(|error| panic!("{error}"));
-        assert_eq!(spec.msaa_bytes(), 256);
-        assert_eq!(spec.total_bytes(), 512);
+        assert!(!spec.is_multisampled());
+        assert_eq!(spec.attachment_bytes(), 0);
+        assert_eq!(spec.resolve_bytes(), 307_200);
+        assert_eq!(spec.total_bytes(), 307_200);
+        assert_eq!(spec.clear_bytes(), 307_200);
     }
 }

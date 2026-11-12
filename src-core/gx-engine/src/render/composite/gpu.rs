@@ -1,14 +1,30 @@
 //! wgpu pipeline, dynamic uniform ring and bind group for the composite pass.
 //!
-//! One `CompositeBinding` per scene target. The coverage texture is the same
-//! scratch for every artist, so the bind group is created once per coverage
-//! allocation and reused; only the dynamic uniform offset changes per layer.
-//! `queue.write_buffer` calls before one submit would otherwise overwrite each
-//! other, which is why the uniforms live in a strided ring instead of one
-//! buffer slot.
+//! # Storage contract
+//!
+//! The scene target is `Rgba8Unorm` and holds **encoded** values. The shader
+//! writes premultiplied encoded colour and the pipeline blends with
+//! `One`/`OneMinusSrcAlpha`, so the arithmetic runs on the stored bytes, the
+//! compatible Agg behaviour. An sRGB target is rejected: it would silently
+//! decode and re-encode around the blend, changing the colour contract without
+//! changing a line of this module.
+//!
+//! The scene target is also required to be single-sample. Anti-aliasing comes
+//! from the coverage attachment, which resolves to one sample per pixel before
+//! the composite reads it; a multisampled scene target would add a second,
+//! unrelated resolve and make the accumulation lifetime ambiguous.
+//!
+//! # Uniform slots
+//!
+//! `queue.write_buffer` calls recorded before one submit are not ordered against
+//! each other, so every layer needs its own slot. Slots are **never** reused
+//! within a submit and capacity is checked, not clamped: a plan larger than the
+//! ring is a typed error. A slot may be reused only after the submission that
+//! used it completes.
 
 use super::CompositeError;
-use super::blend::LinearRgba;
+use super::blend::Srgba8;
+use crate::draw::clip::ScissorRect;
 
 /// Bytes of one composite uniform, matching `CompositeUniform` in
 /// `composite.wgsl`.
@@ -16,49 +32,54 @@ pub const COMPOSITE_UNIFORM_BYTES: u64 = 32;
 
 /// Stride between two uniform slots.
 ///
-/// 256 bytes is the largest supported `minUniformBufferOffsetAlignment` across
-/// the current backends, so a fixed stride avoids a device-limit query.
+/// The constructor checks this fixed stride against the device's actual
+/// dynamic uniform offset alignment before creating the allocation.
 pub const COMPOSITE_UNIFORM_STRIDE: u64 = 256;
 
 /// Largest composite ring the module will allocate.
 pub const MAX_COMPOSITE_LAYERS: u32 = 4096;
 
+/// Scene colour format this module is written for.
+pub const SCENE_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
+
+const _: () = assert!(COMPOSITE_UNIFORM_STRIDE >= COMPOSITE_UNIFORM_BYTES);
+const _: () = assert!(COMPOSITE_UNIFORM_STRIDE.is_multiple_of(16));
+
 /// One artist's composite uniform values.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct CompositeUniforms {
-    /// Linear-light straight colour; alpha is the effective artist alpha.
+    /// Encoded straight colour as `0..=1` floats; `a` is the resolved source
+    /// alpha.
     pub color: [f32; 4],
-    /// Framebuffer-space clip minimum (top-left origin, y down).
-    pub clip_min: [f32; 2],
-    /// Framebuffer-space clip maximum.
-    pub clip_max: [f32; 2],
+    /// Framebuffer-space clip as `(x, y, right, bottom)`, half-open, pixel
+    /// indices. Exactly the resolved scissor.
+    pub clip: [u32; 4],
 }
 
 impl CompositeUniforms {
     /// Build the uniform for one layer.
     ///
-    /// `clip_framebuffer` is
-    /// `ClipRect::framebuffer_bounds` in `render/coverage/clip.rs` for the same
-    /// clip the coverage pass uses.
-    pub fn new(source: LinearRgba, clip_framebuffer: ([f32; 2], [f32; 2])) -> Self {
+    /// `clip` must be the same [`ScissorRect`] the coverage pass used, which is
+    /// the clip module's resolved rect for this slot. No second rounding rule
+    /// exists here.
+    pub fn new(color: Srgba8, alpha: f32, clip: ScissorRect) -> Self {
+        let mut encoded = color.to_encoded_f32();
+        encoded[3] = alpha.clamp(0.0, 1.0);
         Self {
-            color: [source.r, source.g, source.b, source.a],
-            clip_min: clip_framebuffer.0,
-            clip_max: clip_framebuffer.1,
+            color: encoded,
+            clip: [clip.x(), clip.y(), clip.right(), clip.bottom()],
         }
     }
 
-    /// Packed 32-byte uniform body.
+    /// Packed 32-byte uniform body: two 16-byte rows.
     pub fn to_bytes(&self) -> [u8; COMPOSITE_UNIFORM_BYTES as usize] {
         let mut bytes = [0_u8; COMPOSITE_UNIFORM_BYTES as usize];
-        for (index, value) in self
-            .color
-            .iter()
-            .chain(self.clip_min.iter())
-            .chain(self.clip_max.iter())
-            .enumerate()
-        {
+        for (index, value) in self.color.iter().enumerate() {
             let offset = index * 4;
+            bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
+        }
+        for (index, value) in self.clip.iter().enumerate() {
+            let offset = 16 + index * 4;
             bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
         }
         bytes
@@ -74,16 +95,29 @@ pub struct CompositePipelines {
 }
 
 impl CompositePipelines {
-    /// Create the composite pipeline for one scene target format.
+    /// Create the composite pipeline for the single-sample encoded scene target.
     ///
-    /// `format` is the scene colour format (`Rgba8UnormSrgb` in the current
-    /// renderer) and `sample_count` matches the scene attachment, so the
-    /// composite blends at the same sample count as the geometry.
+    /// # Errors
+    ///
+    /// [`CompositeError::UnsupportedSceneSamples`] when `sample_count != 1`, and
+    /// [`CompositeError::UnsupportedSceneFormat`] for any format other than
+    /// [`SCENE_FORMAT`]. Both would change the colour or accumulation contract
+    /// silently, so they are rejected instead of adapted.
     pub fn new(
         device: &wgpu::Device,
         format: wgpu::TextureFormat,
         sample_count: u32,
     ) -> Result<Self, CompositeError> {
+        if sample_count != 1 {
+            return Err(CompositeError::UnsupportedSceneSamples {
+                requested: sample_count,
+            });
+        }
+        if format != SCENE_FORMAT {
+            return Err(CompositeError::UnsupportedSceneFormat {
+                format: format_name(format),
+            });
+        }
         let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("GX composite WGSL"),
@@ -139,7 +173,7 @@ impl CompositePipelines {
             },
             depth_stencil: None,
             multisample: wgpu::MultisampleState {
-                count: sample_count,
+                count: 1,
                 mask: !0,
                 alpha_to_coverage_enabled: false,
             },
@@ -149,6 +183,9 @@ impl CompositePipelines {
                 compilation_options: Default::default(),
                 targets: &[Some(wgpu::ColorTargetState {
                     format,
+                    // Premultiplied encoded source over premultiplied encoded
+                    // destination. With an opaque background the destination is
+                    // straight and the two forms coincide.
                     blend: Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
                     write_mask: wgpu::ColorWrites::ALL,
                 })],
@@ -163,6 +200,25 @@ impl CompositePipelines {
     }
 }
 
+/// Validate and return a ring capacity. Never clamps.
+pub fn validate_capacity(requested: u32) -> Result<u32, CompositeError> {
+    if requested == 0 || requested > MAX_COMPOSITE_LAYERS {
+        return Err(CompositeError::UniformCapacity {
+            requested,
+            limit: MAX_COMPOSITE_LAYERS,
+        });
+    }
+    Ok(requested)
+}
+
+/// Validate one slot against a ring capacity.
+pub fn check_slot(slot: u32, capacity: u32) -> Result<u64, CompositeError> {
+    if slot >= capacity {
+        return Err(CompositeError::UniformSlot { slot, capacity });
+    }
+    Ok(u64::from(slot) * COMPOSITE_UNIFORM_STRIDE)
+}
+
 /// Uniform ring plus the bind group that pairs it with one coverage texture.
 pub struct CompositeBinding {
     buffer: wgpu::Buffer,
@@ -173,15 +229,22 @@ pub struct CompositeBinding {
 impl CompositeBinding {
     /// Create the ring and bind group for one coverage texture.
     ///
-    /// `capacity_layers` is the number of artists the ring can describe without
-    /// being rebuilt; it is capped by [`MAX_COMPOSITE_LAYERS`].
+    /// `capacity_layers` is the number of artists the ring can describe. Zero
+    /// and values above [`MAX_COMPOSITE_LAYERS`] are rejected, not clamped.
     pub fn new(
         device: &wgpu::Device,
         pipelines: &CompositePipelines,
         coverage: &wgpu::TextureView,
         capacity_layers: u32,
-    ) -> Self {
-        let capacity = capacity_layers.clamp(1, MAX_COMPOSITE_LAYERS);
+    ) -> Result<Self, CompositeError> {
+        let capacity = validate_capacity(capacity_layers)?;
+        let alignment = device.limits().min_uniform_buffer_offset_alignment;
+        if alignment == 0 || !COMPOSITE_UNIFORM_STRIDE.is_multiple_of(u64::from(alignment)) {
+            return Err(CompositeError::UniformAlignment {
+                required: alignment,
+                stride: COMPOSITE_UNIFORM_STRIDE,
+            });
+        }
         let buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("GX composite uniform ring"),
             size: u64::from(capacity) * COMPOSITE_UNIFORM_STRIDE,
@@ -206,11 +269,11 @@ impl CompositeBinding {
                 },
             ],
         });
-        Self {
+        Ok(Self {
             buffer,
             bind_group,
             capacity,
-        }
+        })
     }
 
     /// Layers the ring can describe without a rebuild.
@@ -224,19 +287,16 @@ impl CompositeBinding {
     }
 
     /// Upload one artist's uniform into slot `slot`.
+    ///
+    /// The caller assigns a distinct slot per layer in the submit; this call
+    /// does not wrap, reuse or overwrite.
     pub fn write(
         &self,
         queue: &wgpu::Queue,
         slot: u32,
         uniforms: &CompositeUniforms,
     ) -> Result<(), CompositeError> {
-        if slot >= self.capacity {
-            return Err(CompositeError::UniformSlot {
-                slot,
-                capacity: self.capacity,
-            });
-        }
-        let offset = u64::from(slot) * COMPOSITE_UNIFORM_STRIDE;
+        let offset = check_slot(slot, self.capacity)?;
         queue.write_buffer(&self.buffer, offset, &uniforms.to_bytes());
         Ok(())
     }
@@ -246,45 +306,96 @@ impl CompositeBinding {
     /// The caller sets [`CompositePipelines::pipeline`] and begins the pass with
     /// the scene attachment; this call only selects the dynamic offset and the
     /// draw.
-    pub fn draw<'a>(&'a self, pass: &mut wgpu::RenderPass<'a>, slot: u32) {
-        let offset = slot * COMPOSITE_UNIFORM_STRIDE as u32;
-        pass.set_bind_group(0, &self.bind_group, &[offset]);
+    pub fn draw<'a>(
+        &'a self,
+        pass: &mut wgpu::RenderPass<'a>,
+        slot: u32,
+    ) -> Result<(), CompositeError> {
+        let offset = check_slot(slot, self.capacity)?;
+        pass.set_bind_group(0, &self.bind_group, &[offset as u32]);
         pass.draw(0..3, 0..1);
+        Ok(())
+    }
+}
+
+fn format_name(format: wgpu::TextureFormat) -> &'static str {
+    match format {
+        wgpu::TextureFormat::Rgba8Unorm => "rgba8unorm",
+        wgpu::TextureFormat::Rgba8UnormSrgb => "rgba8unorm-srgb",
+        wgpu::TextureFormat::Bgra8Unorm => "bgra8unorm",
+        wgpu::TextureFormat::Bgra8UnormSrgb => "bgra8unorm-srgb",
+        _ => "other",
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::blend::LinearRgba;
-    use super::{COMPOSITE_UNIFORM_BYTES, COMPOSITE_UNIFORM_STRIDE, CompositeUniforms};
+    use super::super::CompositeError;
+    use super::super::blend::Srgba8;
+    use super::{
+        COMPOSITE_UNIFORM_BYTES, COMPOSITE_UNIFORM_STRIDE, CompositeUniforms, MAX_COMPOSITE_LAYERS,
+        check_slot, validate_capacity,
+    };
+    use crate::draw::clip::ScissorRect;
 
     #[test]
     fn uniform_body_is_thirty_two_bytes_with_wgsl_offsets() {
-        let uniforms = CompositeUniforms::new(
-            LinearRgba {
-                r: 0.25,
-                g: 0.5,
-                b: 0.75,
-                a: 0.5,
-            },
-            ([1.0, 2.0], [30.0, 40.0]),
-        );
+        let clip = match ScissorRect::new(3, 5, 10, 20) {
+            Ok(rect) => rect,
+            Err(error) => panic!("{error}"),
+        };
+        let color = Srgba8 {
+            r: 255,
+            g: 128,
+            b: 0,
+            a: 200,
+        };
+        let uniforms = CompositeUniforms::new(color, 0.5, clip);
+        assert_eq!(uniforms.color[0], 1.0);
+        assert_eq!(uniforms.color[1], 128.0 / 255.0);
+        assert_eq!(uniforms.color[3], 0.5);
+        assert_eq!(uniforms.clip, [3, 5, 13, 25]);
         let bytes = uniforms.to_bytes();
         assert_eq!(bytes.len(), COMPOSITE_UNIFORM_BYTES as usize);
         let read = |offset: usize| {
             let mut raw = [0_u8; 4];
             raw.copy_from_slice(&bytes[offset..offset + 4]);
-            f32::from_le_bytes(raw)
+            u32::from_le_bytes(raw)
         };
-        assert!((read(0) - 0.25).abs() < 1e-6);
-        assert!((read(12) - 0.5).abs() < 1e-6);
-        assert!((read(16) - 1.0).abs() < 1e-6);
-        assert!((read(24) - 30.0).abs() < 1e-6);
+        assert_eq!(read(16), 3);
+        assert_eq!(read(20), 5);
+        assert_eq!(read(24), 13);
+        assert_eq!(read(28), 25);
     }
 
     #[test]
-    fn dynamic_offset_stride_is_large_enough() {
-        const { assert!(COMPOSITE_UNIFORM_STRIDE >= COMPOSITE_UNIFORM_BYTES) };
-        assert_eq!(COMPOSITE_UNIFORM_STRIDE % 16, 0);
+    fn slots_are_checked_not_wrapped() {
+        assert_eq!(check_slot(0, 4).ok(), Some(0));
+        assert_eq!(check_slot(3, 4).ok(), Some(3 * COMPOSITE_UNIFORM_STRIDE));
+        assert!(matches!(
+            check_slot(4, 4),
+            Err(CompositeError::UniformSlot {
+                slot: 4,
+                capacity: 4
+            })
+        ));
+    }
+
+    #[test]
+    fn capacity_is_rejected_outside_the_supported_range() {
+        assert!(validate_capacity(0).is_err());
+        assert_eq!(
+            validate_capacity(MAX_COMPOSITE_LAYERS).ok(),
+            Some(MAX_COMPOSITE_LAYERS)
+        );
+        assert!(validate_capacity(MAX_COMPOSITE_LAYERS + 1).is_err());
+    }
+
+    #[test]
+    fn stride_satisfies_alignment_and_body_size() {
+        const {
+            assert!(COMPOSITE_UNIFORM_STRIDE >= COMPOSITE_UNIFORM_BYTES);
+            assert!(COMPOSITE_UNIFORM_STRIDE.is_multiple_of(16));
+        }
     }
 }

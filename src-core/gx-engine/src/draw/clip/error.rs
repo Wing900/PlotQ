@@ -84,6 +84,18 @@ pub enum ClipError {
         /// Number of resolved slots.
         len: usize,
     },
+    /// The plan holds another slot at this draw position than the caller's
+    /// current ordered list, so the plan predates a reorder and must be
+    /// rebuilt. A same-size frame with a new order hits this; only a generation
+    /// check can detect new clip data for an unchanged order.
+    StaleSlot {
+        /// Position in the ordered slot list.
+        index: usize,
+        /// Slot stored in the plan.
+        planned: u32,
+        /// Slot the caller is about to encode.
+        current: u32,
+    },
     /// The plan was resolved for a different physical target size.
     TargetMismatch {
         /// Target stored in the plan.
@@ -131,6 +143,14 @@ impl fmt::Display for ClipError {
             Self::UnknownSlotIndex { index, len } => {
                 write!(f, "clip draw index {index} is outside {len} resolved slots")
             }
+            Self::StaleSlot {
+                index,
+                planned,
+                current,
+            } => write!(
+                f,
+                "clip plan slot {planned} at draw index {index} used as slot {current}; rebuild the plan"
+            ),
             Self::TargetMismatch {
                 resolved,
                 requested,

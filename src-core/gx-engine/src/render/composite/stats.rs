@@ -1,11 +1,15 @@
 //! Cost accounting for the C04 route.
 //!
-//! Every figure here is an upper bound taken from the target size and the clip
-//! scissor. The point is to make the price of per-artist intermediate targets
-//! explicit, not to claim the route is free: each artist adds one coverage pass,
-//! one resolve and one full-target colour read-modify-write over its clip.
+//! Every figure is arithmetic from the target size and the clip scissor. The
+//! point is to make the price of per-artist intermediate targets explicit: each
+//! drawn artist adds one coverage pass, one coverage clear, one resolve when
+//! multisampled, and one full-target colour read-modify-write over its scissor.
+//!
+//! The scene target is single-sample in this contract, so there is no scene
+//! resolve to count. A 1080p frame with 10 artists moves roughly 270 MB of
+//! coverage and colour traffic; that figure is a budget, not a measurement.
 
-use super::coverage::{CoveragePassCounters, CoverageTargetSpec};
+use super::coverage::CoverageTargetSpec;
 use super::layer::GeometryKind;
 
 /// Work and bytes attributed to one frame's composite stage.
@@ -24,7 +28,7 @@ pub struct CompositeStats {
     /// Drawn curve layers.
     pub curves_drawn: u32,
     /// Coverage pass work and bytes.
-    pub coverage: CoveragePassCounters,
+    pub coverage: super::coverage::CoveragePassCounters,
     /// Composite render passes encoded.
     pub composite_passes: u32,
     /// Fullscreen composite draws encoded (one per drawn layer).
@@ -83,60 +87,70 @@ impl CompositeStats {
     }
 
     /// Bytes attributable to one artist, the figure to quote in budgets.
+    ///
+    /// Coverage clear plus coverage resolve (none at one sample) plus one
+    /// full-target colour read and write plus one uniform slot.
     pub fn bytes_per_layer(self, spec: CoverageTargetSpec) -> u64 {
-        let coverage = spec.msaa_bytes() + spec.resolve_bytes();
-        let color = spec.texels() * 8;
-        coverage.saturating_add(color).saturating_add(32)
+        let resolve = if spec.is_multisampled() {
+            spec.resolve_bytes()
+        } else {
+            0
+        };
+        spec.clear_bytes()
+            .saturating_add(resolve)
+            .saturating_add(spec.texels() * 8)
+            .saturating_add(32)
     }
 }
 
 #[cfg(test)]
 mod tests {
+    use super::super::GeometryKind;
     use super::super::coverage::{CoverageFormat, CoverageTargetSpec};
-    use super::super::layer::GeometryKind;
     use super::CompositeStats;
-
-    fn target() -> CoverageTargetSpec {
-        match CoverageTargetSpec::new(640, 480, 4, CoverageFormat::R8Unorm) {
+    fn spec(sample_count: u32) -> CoverageTargetSpec {
+        match CoverageTargetSpec::new(640, 480, sample_count, CoverageFormat::R8Unorm) {
             Ok(spec) => spec,
             Err(error) => panic!("{error}"),
         }
     }
 
     #[test]
-    fn one_drawn_layer_costs_two_passes_and_one_resolve() {
-        let spec = target();
-        let mut stats = CompositeStats {
-            layers_total: 1,
-            ..CompositeStats::default()
-        };
-        stats.record_drawn(spec, GeometryKind::Line, 2, spec.texels());
-        assert_eq!(stats.composite_passes, 1);
-        assert_eq!(stats.composite_draws, 1);
+    fn drawn_layer_records_one_coverage_and_one_composite_pass() {
+        let mut stats = CompositeStats::default();
+        let spec = spec(4);
+        stats.record_drawn(spec, GeometryKind::Line, 5, 1_000);
+        assert_eq!(stats.layers_drawn, 1);
+        assert_eq!(stats.lines_drawn, 1);
         assert_eq!(stats.coverage.passes, 1);
-        assert_eq!(stats.coverage.draws, 2);
+        assert_eq!(stats.coverage.draws, 5);
         assert_eq!(stats.coverage.resolves, 1);
-        assert_eq!(stats.color_read_bytes, spec.texels() * 4);
+        assert_eq!(stats.composite_passes, 1);
+        assert_eq!(stats.color_read_bytes, 4_000);
+        assert_eq!(stats.color_write_bytes, 4_000);
     }
 
     #[test]
-    fn skipped_layers_add_no_bytes() {
-        let mut stats = CompositeStats {
-            layers_total: 2,
-            ..CompositeStats::default()
-        };
-        stats.record_drawn(target(), GeometryKind::Dash, 1, 1024);
-        let after_first = stats.total_bytes();
-        stats.record_skipped();
-        assert_eq!(stats.total_bytes(), after_first);
-        assert_eq!(stats.layers_skipped, 1);
-        assert_eq!(stats.dash_drawn, 1);
+    fn single_sample_layer_counts_one_clear_and_no_resolve() {
+        let mut stats = CompositeStats::default();
+        stats.record_drawn(spec(1), GeometryKind::Dash, 1, 10);
+        assert_eq!(stats.coverage.resolves, 0);
+        assert_eq!(stats.coverage.resolve_write_bytes, 0);
+        assert_eq!(stats.coverage.clear_bytes, 307_200);
     }
 
     #[test]
-    fn per_layer_bytes_match_the_documented_budget() {
-        let spec = target();
+    fn four_sample_bytes_per_layer_includes_both_coverage_textures() {
         let stats = CompositeStats::default();
-        assert_eq!(stats.bytes_per_layer(spec), 1_536_000 + 2_457_600 + 32);
+        assert_eq!(
+            stats.bytes_per_layer(spec(4)),
+            1_228_800 + 307_200 + 2_457_600 + 32
+        );
+    }
+
+    #[test]
+    fn single_sample_bytes_per_layer_omits_the_phantom_resolve() {
+        let stats = CompositeStats::default();
+        assert_eq!(stats.bytes_per_layer(spec(1)), 307_200 + 2_457_600 + 32);
     }
 }

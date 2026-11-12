@@ -1,7 +1,10 @@
 //! Typed failures shared by preparation and rendering.
+use crate::draw::frame::FrameError;
 use crate::model::PathError;
 use crate::solve::TransformError;
 use std::fmt;
+
+use super::pipeline::LineTargetInfo;
 
 /// Typed failures from the GPU line route.
 #[derive(Debug)]
@@ -50,6 +53,15 @@ pub enum LineError {
         /// Current renderer frame id.
         current: u64,
     },
+    /// The plan was prepared for a different physical target size.
+    PlanTargetMismatch {
+        /// Target stored in the plan.
+        prepared: LineTargetInfo,
+        /// Current renderer target.
+        current: LineTargetInfo,
+    },
+    /// Frame slot metadata validation failed.
+    Frame(FrameError),
     /// Shader or render-pipeline validation failed.
     Pipeline(String),
     /// The f64 data-to-display transform rejected the view or a point.
@@ -98,6 +110,12 @@ impl fmt::Display for LineError {
                 f,
                 "GPU line frame plan is stale: prepared frame {prepared}, current frame {current}"
             ),
+            Self::PlanTargetMismatch { prepared, current } => write!(
+                f,
+                "GPU line plan target {}x{} does not match current {}x{}",
+                prepared.width, prepared.height, current.width, current.height
+            ),
+            Self::Frame(error) => write!(f, "GPU line frame metadata: {error}"),
             Self::Pipeline(message) => write!(f, "GPU line pipeline validation failed: {message}"),
             Self::Transform(error) => write!(f, "GPU line view transform: {error}"),
             Self::Path(error) => write!(f, "GPU curve path: {error}"),
@@ -110,6 +128,7 @@ impl std::error::Error for LineError {
         match self {
             Self::Transform(error) => Some(error),
             Self::Path(error) => Some(error),
+            Self::Frame(error) => Some(error),
             _ => None,
         }
     }
@@ -124,5 +143,11 @@ impl From<TransformError> for LineError {
 impl From<PathError> for LineError {
     fn from(error: PathError) -> Self {
         Self::Path(error)
+    }
+}
+
+impl From<FrameError> for LineError {
+    fn from(error: FrameError) -> Self {
+        Self::Frame(error)
     }
 }

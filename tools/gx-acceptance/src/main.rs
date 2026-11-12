@@ -70,7 +70,7 @@ fn execute() -> std::result::Result<i32, (i32, String)> {
                 .map_err(|error| (64, error.to_string()))?;
         }
         println!(
-            "CONFIG_VALID; NOT_AN_ACCEPTANCE_RESULT\nstandard={}\nscope={}\nrequired_gates={:?}\nexecution=NONE\nDefault run: engineering checks only. Tests, images and benchmarks require explicit flags. Resource runner remains NOT_RUN.",
+            "CONFIG_VALID; NOT_AN_ACCEPTANCE_RESULT\nstandard={}\nscope={}\nrequired_gates={:?}\nexecution=NONE\nDefault run: engineering checks only. Tests, images and benchmarks require explicit flags. Resources inspect configured external evidence; probe execution is not automatic.",
             standard.id, standard.scope, standard.required_gates
         );
         return Ok(0);

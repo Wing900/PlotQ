@@ -1,9 +1,8 @@
 //! C04 rectangle clip contracts.
 //!
-//! Source only; every case is unrun. The frozen `src/draw/mod.rs` does not
-//! declare `clip` yet, so the workspace build never compiles this file. The
-//! standalone driver under `tmp/c04-clip/driver/` includes the product module
-//! by path and compiles this test file with `cargo check --tests`.
+//! Source only; every case is unrun. The workspace registers this file as the
+//! `c04_clip_contract` target and the standalone driver under
+//! `tmp/c04-clip/driver/` compiles it without the rest of the crate.
 //!
 //! Contract under test:
 //! - [`ClipRect`] is GX display space: bottom-left origin, `+y` up, physical
@@ -14,6 +13,9 @@
 //!   rectangle is `Empty`, never a zero-sized scissor.
 //! - `Unclipped` restores the full-target scissor, `Empty` skips the draw, and
 //!   one outcome covers every sub-pass of its slot.
+//! - `action_for_slot` rejects a plan built for another target size or another
+//!   slot order; `action` covers the case where the plan and the ordered slot
+//!   list live in one structure.
 
 use matplotlib_gx_core::draw::clip::{
     ClipEdge, ClipError, ClipOutcome, ClipPlan, ClipRect, ClipRequest, ClipTarget, ScissorAction,
@@ -171,7 +173,7 @@ fn degenerate_rect_never_becomes_a_zero_sized_scissor() -> TestResult {
     for case in cases {
         let plan = one_slot(target, clipped(0, case))?;
         assert_eq!(plan.outcome(0), Some(ClipOutcome::Empty), "{case:?}");
-        assert_eq!(plan.action(0, target)?, ScissorAction::SkipDraw);
+        assert_eq!(plan.action_for_slot(0, 0, target)?, ScissorAction::SkipDraw);
     }
     Ok(())
 }
@@ -324,11 +326,42 @@ fn stale_plan_rejects_a_resized_target() -> TestResult {
     let plan = one_slot(resolved, clipped(0, rect(10.0, 10.0, 110.0, 110.0)?))?;
     let resized = target(1280, 960)?;
     assert_eq!(
-        plan.action(0, resized),
+        plan.action_for_slot(0, 0, resized),
         Err(ClipError::TargetMismatch {
             resolved,
             requested: resized
         })
+    );
+    Ok(())
+}
+
+#[test]
+fn reordered_frame_at_the_same_size_rejects_the_old_plan() -> TestResult {
+    let target = target(640, 480)?;
+    let requests = [clipped(0, rect(10.0, 10.0, 60.0, 60.0)?), unclipped(1)];
+    let old = resolve_clip(target, &[0, 1], &requests)?;
+    assert_eq!(
+        old.action_for_slot(0, 0, target)?,
+        ScissorAction::Set(scissor(10, 420, 50, 50)?)
+    );
+    let reordered = [1, 0];
+    let fresh = resolve_clip(
+        target,
+        &reordered,
+        &[unclipped(1), clipped(0, rect(10.0, 10.0, 60.0, 60.0)?)],
+    )?;
+    assert_eq!(fresh.slot(0), Some(1));
+    assert_eq!(
+        old.action_for_slot(0, reordered[0], target),
+        Err(ClipError::StaleSlot {
+            index: 0,
+            planned: 0,
+            current: 1
+        })
+    );
+    assert_eq!(
+        fresh.action_for_slot(0, reordered[0], target)?,
+        ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
     Ok(())
 }
@@ -369,20 +402,20 @@ fn alternating_clip_unclipped_and_empty_never_leaks_state() -> TestResult {
     let slots = [0, 1, 2, 3, 4];
     let plan = resolve_clip(target, &slots, &requests)?;
     assert_eq!(
-        plan.action(0, target)?,
+        plan.action_for_slot(0, 0, target)?,
         ScissorAction::Set(scissor(10, 360, 100, 100)?)
     );
     assert_eq!(
-        plan.action(1, target)?,
+        plan.action_for_slot(1, 1, target)?,
         ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
-    assert_eq!(plan.action(2, target)?, ScissorAction::SkipDraw);
+    assert_eq!(plan.action_for_slot(2, 2, target)?, ScissorAction::SkipDraw);
     assert_eq!(
-        plan.action(3, target)?,
+        plan.action_for_slot(3, 3, target)?,
         ScissorAction::Set(scissor(200, 160, 100, 100)?)
     );
     assert_eq!(
-        plan.action(4, target)?,
+        plan.action_for_slot(4, 4, target)?,
         ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
     Ok(())
@@ -394,7 +427,7 @@ fn unclipped_slot_restores_the_full_target_scissor() -> TestResult {
     let plan = one_slot(target, unclipped(7))?;
     assert_eq!(plan.outcome(0), Some(ClipOutcome::Unclipped));
     assert_eq!(
-        plan.action(0, target)?,
+        plan.action_for_slot(0, 7, target)?,
         ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
     Ok(())
@@ -405,9 +438,9 @@ fn empty_slot_skips_the_draw_instead_of_unclipping() -> TestResult {
     let target = target(640, 480)?;
     let plan = one_slot(target, clipped(0, rect(700.0, 0.0, 800.0, 10.0)?))?;
     assert_eq!(plan.outcome(0), Some(ClipOutcome::Empty));
-    assert_eq!(plan.action(0, target)?, ScissorAction::SkipDraw);
+    assert_eq!(plan.action_for_slot(0, 0, target)?, ScissorAction::SkipDraw);
     assert_ne!(
-        plan.action(0, target)?,
+        plan.action_for_slot(0, 0, target)?,
         ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
     Ok(())
@@ -422,11 +455,14 @@ fn full_canvas_rect_is_a_scissor_with_the_same_effect_as_unclipped() -> TestResu
         Some(ClipOutcome::Scissor(scissor(0, 0, 640, 480)?))
     );
     assert_eq!(
-        plan.action(0, target)?,
+        plan.action_for_slot(0, 0, target)?,
         ScissorAction::Set(scissor(0, 0, 640, 480)?)
     );
     let unclipped_plan = one_slot(target, unclipped(0))?;
-    assert_eq!(unclipped_plan.action(0, target)?, plan.action(0, target)?);
+    assert_eq!(
+        unclipped_plan.action_for_slot(0, 0, target)?,
+        plan.action_for_slot(0, 0, target)?
+    );
     Ok(())
 }
 
@@ -437,8 +473,8 @@ fn one_outcome_covers_every_draw_of_a_slot() -> TestResult {
     let plan = resolve_clip(target, &[3], &[request])?;
     assert_eq!(plan.len(), 1);
     assert_eq!(plan.slot(0), Some(3));
-    let first = plan.action(0, target)?;
-    let second = plan.action(0, target)?;
+    let first = plan.action_for_slot(0, 3, target)?;
+    let second = plan.action_for_slot(0, 3, target)?;
     assert_eq!(first, second);
     assert_eq!(first, ScissorAction::Set(scissor(10, 430, 40, 40)?));
     Ok(())
@@ -474,7 +510,7 @@ fn unknown_draw_index_is_rejected() -> TestResult {
     let target = target(640, 480)?;
     let plan = one_slot(target, unclipped(0))?;
     assert_eq!(
-        plan.action(1, target),
+        plan.action_for_slot(1, 0, target),
         Err(ClipError::UnknownSlotIndex { index: 1, len: 1 })
     );
     assert_eq!(plan.slot(1), None);

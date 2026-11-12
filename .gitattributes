@@ -2,3 +2,5 @@
 
 # Frozen fixtures are hashed byte-for-byte by the acceptance tools.
 tests/fixtures/**/*.json -text
+experiments/2026-11-12-c03-resources/specs/*.json -text
+experiments/2026-11-12-c04-order-clip/scenes/*.json -text

@@ -1,32 +1,48 @@
 //! Per-artist coverage targets and the coverage pass (C04, experimental).
 //!
-//! Review status: prototype only, not declared by the product renderer. Clip,
-//! allocation accounting and the composite integration require corrections;
-//! see reports/2026-11-12-c04-parallel-review.md before applying wiring advice.
+//! Review status: opt-in building blocks under `experimental-composite`.
+//! Shared clip, single-sample allocation and transactional texture replacement
+//! are statically checked; GPU execution and frame-level integration remain
+//! unvalidated. See reports/2026-11-12-c04-integration-review.md.
 //!
 //! Alpha compositing needs two different operations that the opaque route does
 //! not distinguish:
 //!
 //! 1. inside one artist, overlapping primitives (segment strip, join strip,
-//!    Round cap disc, Round join sector) form the *union* of their coverage and
-//!    the artist alpha is applied once;
+//!    Round cap disc, Round join sector, dash run) form the *union* of their
+//!    coverage and the artist alpha is applied once;
 //! 2. between artists, layers are blended in submission order with Source-over.
 //!
 //! This module owns step 1 only. It rasterizes the existing stroke geometry
 //! into a single-channel coverage target whose fragment stage returns the
-//! constant `1.0`, so repeated writes to the same sample are idempotent: the
-//! stored value is the rasterized sample mask, never a sum of layers. MSAA
-//! resolve turns that mask into a 0..1 coverage estimate, which
-//! `render::composite` consumes exactly once per artist.
+//! constant `1.0`, so every rasterized sample stores the same value: the
+//! attachment is a sample mask, never a sum of layers. MSAA resolve turns that
+//! mask into a `k / sample_count` coverage estimate, which `render::composite`
+//! consumes exactly once per artist.
 //!
-//! The target is `R8Unorm` with the scene's sample count. 8 bits match the
-//! 0..255 cover precision of the Agg reference, and one channel keeps the
-//! extra bandwidth of the intermediate target small. See `coverage/target.rs`
-//! for the byte accounting and `coverage/pool.rs` for the reuse rules.
+//! That estimate approximates, and does not reproduce, Agg's 8-bit area
+//! coverage. A 4x sample mask only has five distinct values, so a boundary pixel
+//! whose true area coverage is 3/8 resolves to 0.5 and can differ from Agg.
+//! Interior and exterior pixels agree; boundary pixels need image evidence.
+//!
+//! # Clip
+//!
+//! This module resolves no rectangle. It consumes the
+//! [`crate::draw::clip::ClipOutcome`] produced for the same ordered slot as the
+//! composite pass, so an artist has exactly one clip rule for its coverage, its
+//! composite and the opaque stroke route. The scissor is already an integer
+//! rect in wgpu framebuffer space and is applied verbatim; no rounding, no
+//! pixel-centre comparison.
+//!
+//! # Allocation
+//!
+//! The target is `R8Unorm`. One scratch is reused across artists and frames;
+//! `sample_count == 1` allocates one texture, 4x MSAA allocates an attachment
+//! plus a resolve. See `coverage/target.rs` for the byte accounting and
+//! `coverage/pool.rs` for what the counters do not measure.
 //!
 //! Nothing here reads pixels back, clears the scene target or presents.
 
-mod clip;
 mod pass;
 mod pool;
 mod target;
@@ -34,13 +50,14 @@ mod target;
 #[cfg(feature = "gpu")]
 mod gpu;
 
-pub use clip::{ClipRect, ScissorRect};
 pub use pass::{CoveragePassCounters, CoveragePassDesc};
 pub use pool::{AcquireOutcome, CoverageLease, CoveragePool, CoveragePoolStats};
 pub use target::{CoverageFormat, CoverageTargetKey, CoverageTargetSpec};
 
 #[cfg(feature = "gpu")]
-pub use gpu::{CoveragePipelines, CoverageTargets, CoverageViews, begin_coverage_pass};
+pub use gpu::{
+    CoveragePipelines, CoverageTargets, CoverageViews, begin_coverage_pass, wgpu_format,
+};
 
 /// Coverage target and coverage pass errors.
 ///
@@ -62,8 +79,8 @@ pub enum CoverageError {
         /// Configured budget in bytes.
         budget: u64,
     },
-    /// A clip rectangle contained a non-finite bound.
-    InvalidClip,
+    /// Texture creation failed; the previous allocation remains resident.
+    Allocation(String),
     /// Shader or pipeline creation failed validation.
     Pipeline(String),
 }
@@ -79,8 +96,8 @@ impl std::fmt::Display for CoverageError {
                 f,
                 "coverage target needs {required} bytes, budget is {budget} bytes"
             ),
-            Self::InvalidClip => write!(f, "clip rectangle bounds must be finite"),
             Self::Pipeline(message) => write!(f, "coverage pipeline failed: {message}"),
+            Self::Allocation(message) => write!(f, "coverage allocation failed: {message}"),
         }
     }
 }

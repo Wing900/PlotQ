@@ -59,6 +59,12 @@ pub struct CoveragePoolStats {
 /// The GPU half ([`super::CoverageTargets`]) owns the textures and drives this
 /// pool, so the reuse decision and the allocation it describes live in one
 /// place. The pool holds no device handle and can be exercised without a GPU.
+///
+/// [`CoveragePoolStats::resident_bytes`] and [`CoveragePoolStats::peak_bytes`]
+/// are budget accounting, not a measurement of GPU memory. wgpu reference-counts
+/// textures: a bind group or an in-flight command buffer created before a
+/// recreate can keep the previous pair alive, so the process may hold more than
+/// this counter reports, briefly two pairs. The pool never claims otherwise.
 #[derive(Debug)]
 pub struct CoveragePool {
     key: Option<CoverageTargetKey>,

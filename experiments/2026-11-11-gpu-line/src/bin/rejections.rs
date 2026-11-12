@@ -277,6 +277,8 @@ fn typed(error: &LineError) -> &'static str {
         LineError::LimitExceeded { .. } => "LimitExceeded",
         LineError::AllocationFailed => "AllocationFailed",
         LineError::StaleFramePlan { .. } => "StaleFramePlan",
+        LineError::PlanTargetMismatch { .. } => "PlanTargetMismatch",
+        LineError::Frame(_) => "Frame",
         LineError::Pipeline(_) => "Pipeline",
         LineError::Transform(_) => "Transform",
         LineError::Path(_) => "Path",

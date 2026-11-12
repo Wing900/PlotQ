@@ -17,3 +17,7 @@ workspace = true
 [[test]]
 name = "acceptance_contract"
 path = "../../tests/unit/acceptance.rs"
+
+[[test]]
+name = "c03_resources"
+path = "../../tests/unit/c03_resources.rs"

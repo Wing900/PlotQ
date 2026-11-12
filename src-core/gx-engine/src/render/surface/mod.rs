@@ -1,10 +1,11 @@
 use std::time::{Duration, Instant};
 
+use crate::draw::frame::FrameSlot;
 use crate::model::LineId;
 
 use super::{
     DrawCpuStages, RenderError, RenderOptions, TARGET_FORMAT,
-    line::{LineDrawStats, LineRenderRequest, LineRenderer, LineTargetInfo},
+    line::{CurveRenderRequest, LineDrawStats, LineRenderRequest, LineRenderer, LineTargetInfo},
     multisample_view, srgb8_to_linear,
 };
 
@@ -170,6 +171,11 @@ impl<'window> SurfaceRenderer<'window> {
         }
         self.surface.configure(&self.device, &self.config);
         self.reconfigure = false;
+        self.line.set_target(LineTargetInfo {
+            width: self.config.width,
+            height: self.config.height,
+            sample_count: self.samples,
+        })?;
         Ok(())
     }
 
@@ -204,7 +210,21 @@ impl<'window> SurfaceRenderer<'window> {
         &mut self,
         requests: &[LineRenderRequest<'_>],
     ) -> Result<PresentOutcome, RenderError> {
-        self.draw_frame_inner(requests, false)
+        self.draw_frame_inner(requests, &[], None, false)
+            .map(|(outcome, _)| outcome)
+    }
+
+    /// Draw lines and paths in an explicit unified slot order with per-slot clip.
+    ///
+    /// One pass, one clear and one resolve are used. `slots` follows the
+    /// `draw::frame::FrameSlot` rules; an empty clip skips only that slot.
+    pub fn draw_frame_ordered(
+        &mut self,
+        lines: &[LineRenderRequest<'_>],
+        paths: &[super::line::CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<PresentOutcome, RenderError> {
+        self.draw_frame_inner(lines, paths, Some(slots), false)
             .map(|(outcome, _)| outcome)
     }
 
@@ -221,12 +241,14 @@ impl<'window> SurfaceRenderer<'window> {
         &mut self,
         requests: &[LineRenderRequest<'_>],
     ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
-        self.draw_frame_inner(requests, true)
+        self.draw_frame_inner(requests, &[], None, true)
     }
 
     fn draw_frame_inner(
         &mut self,
         requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: Option<&[FrameSlot]>,
         timed: bool,
     ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
         let started = timed.then(Instant::now);
@@ -280,9 +302,23 @@ impl<'window> SurfaceRenderer<'window> {
             sample_count: self.samples,
         };
         let prepare_started = Instant::now();
-        let plan = self
-            .line
-            .prepare_frame(&self.device, &self.queue, target, requests)?;
+        let plan = match slots {
+            Some(slots) => self.line.prepare_frame_unified(
+                &self.device,
+                &self.queue,
+                target,
+                requests,
+                paths,
+                slots,
+            )?,
+            None => self.line.prepare_frame_with_paths(
+                &self.device,
+                &self.queue,
+                target,
+                requests,
+                paths,
+            )?,
+        };
         let pack = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
 

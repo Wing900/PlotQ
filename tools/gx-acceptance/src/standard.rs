@@ -6,6 +6,8 @@ use serde::{Deserialize, Serialize};
 
 use crate::Result;
 
+use crate::resources::{FrozenProbe, ResourceBudget};
+
 /// Supported gate families. Unknown names are configuration errors.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -136,6 +138,22 @@ pub struct CaseStandard {
     pub rois: Vec<Roi>,
 }
 
+/// Frozen resource-probe identity and budgets.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResourceStandard {
+    /// Workspace-relative probe specification.
+    pub spec: String,
+    /// Evidence-directory-relative probe result.
+    pub result: String,
+    /// Evidence-directory-relative harness envelope.
+    pub envelope: String,
+    /// Frozen probe identity.
+    pub probe: FrozenProbe,
+    /// Pending or approved budgets.
+    pub budget: ResourceBudget,
+}
+
 /// Version-one acceptance configuration; unknown keys are rejected recursively.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -160,6 +178,8 @@ pub struct Standard {
     pub image_thresholds: ImageThresholds,
     /// Pending or approved performance objectives.
     pub performance: PerformanceStandard,
+    /// Optional frozen resource probe; absent means the gate stays NOT_RUN.
+    pub resources: Option<ResourceStandard>,
     /// Exact image case inventory.
     pub cases: Vec<CaseStandard>,
 }
@@ -216,6 +236,18 @@ impl Standard {
             .flatten()
         {
             workspace_path(Path::new("."), path)?;
+        }
+        if let Some(resource) = &self.resources {
+            workspace_path(Path::new("."), &resource.spec)?;
+            workspace_path(Path::new("."), &resource.result)?;
+            workspace_path(Path::new("."), &resource.envelope)?;
+            if !valid_sha256(&resource.probe.spec_sha256)
+                || !(1..=32).contains(&resource.probe.path_count)
+                || !(2..=32).contains(&resource.probe.rounds)
+                || resource.budget.max_peak_rss_bytes == Some(0)
+            {
+                return Err("invalid resource probe identity, inventory or peak RSS budget".into());
+            }
         }
         if self.required_gates.contains(&Gate::Image)
             && self.thresholds_calibrated

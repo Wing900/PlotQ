@@ -1,23 +1,27 @@
 //! C04 coverage/composite contracts. Compilation requires `--features gpu`.
 //!
 //! These cases exercise the device-free protocol and the CPU reference models
-//! only: coverage targets, layer order, alpha rules, clip agreement, reuse and
-//! cost accounting. Shader execution, MSAA resolve on a real device and image
-//! correctness require a separate explicit GPU run authorization; nothing here
-//! proves that a rendered frame matches Agg.
+//! only: coverage targets, sample-mask union, alpha resolution, clip agreement,
+//! reuse and cost accounting. Shader execution, MSAA resolve on a real device
+//! and image correctness require a separate explicit GPU run authorization;
+//! nothing here proves that a rendered frame matches Agg.
 //!
-//! The scenes these cases describe are listed in `tmp/c04-alpha/` and are not
-//! wired into the renderer yet: `LineRenderer` still rejects transparency with
-//! `LineError::UnsupportedTransparency`.
+//! The scenes these cases describe are listed in `tmp/c04-alpha-fix/` and are
+//! not wired into the renderer yet: `LineRenderer` still rejects transparency
+//! with `LineError::UnsupportedTransparency`.
 
+use matplotlib_gx_core::draw::clip::{
+    ClipOutcome, ClipRect, ClipRequest, ClipTarget, ScissorAction, resolve_clip,
+};
 use matplotlib_gx_core::render::composite::{
-    ArtistId, ArtistLayer, Background, BlendSpace, CompositePlan, CompositeStats,
-    CompositeUniforms, GeometryKind, PremultipliedRgba, SkipReason, Srgba8, composite_parts_once,
-    composite_parts_repeated, composite_sample, effective_alpha, source_over, union_coverage,
+    ArtistLayer, Background, BlendSpace, CompositePlan, CompositeStats, CompositeUniforms,
+    GeometryKind, Paint, SkipReason, Srgba8, composite_parts_once, composite_parts_repeated,
+    composite_sample, demultiply_encoded_row, linear_premultiplied_trap, union_coverage_masks,
+    union_masks,
 };
 use matplotlib_gx_core::render::coverage::{
-    ClipRect, CoverageFormat, CoveragePassCounters, CoveragePassDesc, CoveragePool,
-    CoverageTargetSpec, ScissorRect,
+    AcquireOutcome, CoverageFormat, CoveragePassCounters, CoveragePassDesc, CoveragePool,
+    CoverageTargetSpec,
 };
 
 const RED: Srgba8 = Srgba8 {
@@ -32,18 +36,6 @@ const BLUE: Srgba8 = Srgba8 {
     b: 180,
     a: 255,
 };
-const WHITE: Srgba8 = Srgba8 {
-    r: 255,
-    g: 255,
-    b: 255,
-    a: 255,
-};
-const BLACK: Srgba8 = Srgba8 {
-    r: 0,
-    g: 0,
-    b: 0,
-    a: 255,
-};
 
 fn target(width: u32, height: u32) -> Result<CoverageTargetSpec, Box<dyn std::error::Error>> {
     Ok(CoverageTargetSpec::new(
@@ -54,22 +46,88 @@ fn target(width: u32, height: u32) -> Result<CoverageTargetSpec, Box<dyn std::er
     )?)
 }
 
-fn layer(id: u64, color: Srgba8, alpha: f32, geometry: GeometryKind) -> ArtistLayer {
+fn layer(slot: u32, color: Srgba8, alpha: Option<f32>) -> ArtistLayer {
     ArtistLayer {
-        id: ArtistId(id),
-        color,
+        slot,
+        paint: Paint::Color(color),
         alpha,
-        clip: ClipRect::UNBOUNDED,
-        geometry,
+        geometry: GeometryKind::Line,
     }
+}
+
+fn clip_target(width: u32, height: u32) -> Result<ClipTarget, Box<dyn std::error::Error>> {
+    Ok(ClipTarget::new(width, height)?)
+}
+
+fn src_over_sequence(
+    colors: &[(Srgba8, f32)],
+    alpha: f32,
+) -> Result<Srgba8, Box<dyn std::error::Error>> {
+    let mut pixel = Srgba8::WHITE;
+    for (color, coverage) in colors {
+        pixel = composite_sample(BlendSpace::DEFAULT, pixel, *color, alpha, *coverage);
+    }
+    Ok(pixel)
+}
+
+#[test]
+fn explicit_alpha_overrides_color_alpha_and_none_inherits() -> Result<(), Box<dyn std::error::Error>>
+{
+    let translucent = Srgba8 {
+        r: 214,
+        g: 39,
+        b: 40,
+        a: 128,
+    };
+    // Matplotlib to_rgba(color, alpha) forces alpha when it is not None.
+    assert!((layer(1, translucent, Some(0.5)).resolved_source_alpha() - 0.5).abs() < 1e-6);
+    // None inherits the color alpha (128 / 255).
+    assert!((layer(1, translucent, None).resolved_source_alpha() - 128.0 / 255.0).abs() < 1e-6);
+    // "none" ignores the artist alpha entirely.
+    let none = ArtistLayer {
+        slot: 2,
+        paint: Paint::None,
+        alpha: Some(1.0),
+        geometry: GeometryKind::Curve,
+    };
+    assert_eq!(none.resolved_source_alpha(), 0.0);
+    assert!(!none.is_visible());
+    Ok(())
+}
+
+#[test]
+fn source_alpha_is_resolved_before_coverage_is_applied() -> Result<(), Box<dyn std::error::Error>> {
+    // Explicit 0.5 on a color whose alpha is 0.5 must resolve to 0.5, not 0.25.
+    let translucent = Srgba8 {
+        r: 214,
+        g: 39,
+        b: 40,
+        a: 128,
+    };
+    let resolved = layer(1, translucent, Some(0.5));
+    let once = composite_sample(
+        BlendSpace::DEFAULT,
+        Srgba8::WHITE,
+        resolved.source_color().unwrap_or(Srgba8::BLACK),
+        resolved.resolved_source_alpha(),
+        1.0,
+    );
+    let expected = composite_sample(BlendSpace::DEFAULT, Srgba8::WHITE, translucent, 0.5, 1.0);
+    assert_eq!(once, expected);
+    // A double multiply would have used 0.25 and kept the pixel much lighter.
+    let double_multiplied =
+        composite_sample(BlendSpace::DEFAULT, Srgba8::WHITE, translucent, 0.25, 1.0);
+    assert!(double_multiplied.g > once.g);
+    Ok(())
 }
 
 #[test]
 fn body_join_and_cap_overlap_apply_alpha_once() -> Result<(), Box<dyn std::error::Error>> {
-    // A body quad, a Round join sector and a Round cap disc over one pixel.
-    let parts = [1.0_f32, 1.0, 1.0];
-    let once = composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, RED, 0.5, &parts);
-    let single = composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, RED, 0.5, &[1.0]);
+    // Three primitives fully cover one pixel: the union is full coverage, so
+    // the result equals a single full-coverage blend.
+    let masks = [0b1111_u8, 0b1111, 0b1111];
+    let once = composite_parts_once(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, &masks, 4);
+    let single = composite_sample(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, 1.0);
     assert_eq!(once, single);
     // Exact Agg-path bytes for 50 percent red over white.
     assert_eq!(
@@ -86,10 +144,10 @@ fn body_join_and_cap_overlap_apply_alpha_once() -> Result<(), Box<dyn std::error
 
 #[test]
 fn repeated_blending_is_detectably_darker() -> Result<(), Box<dyn std::error::Error>> {
-    // Negative case: this is the image a per-primitive blend would produce.
-    let parts = [1.0_f32, 1.0, 1.0];
-    let once = composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, RED, 0.5, &parts);
-    let repeated = composite_parts_repeated(BlendSpace::SrgbEncodedByte, WHITE, RED, 0.5, &parts);
+    let masks = [0b1111_u8, 0b1111, 0b1111];
+    let once = composite_parts_once(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, &masks, 4);
+    let repeated =
+        composite_parts_repeated(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, &masks, 4);
     assert!(
         once.g > repeated.g + 40,
         "once={once:?} repeated={repeated:?}"
@@ -103,266 +161,273 @@ fn repeated_blending_is_detectably_darker() -> Result<(), Box<dyn std::error::Er
 }
 
 #[test]
-fn crossing_lines_follow_submission_order() -> Result<(), Box<dyn std::error::Error>> {
-    let ab = src_over_sequence(&[RED, BLUE], 0.6)?;
-    let ba = src_over_sequence(&[BLUE, RED], 0.6)?;
-    assert_ne!(ab, ba);
-    // Swapping the order must reproduce the other sequence exactly.
-    assert_eq!(ab, src_over_sequence(&[RED, BLUE], 0.6)?);
-    Ok(())
-}
-
-fn src_over_sequence(colors: &[Srgba8], alpha: f32) -> Result<Srgba8, Box<dyn std::error::Error>> {
-    let mut pixel = WHITE;
-    for color in colors {
-        pixel = composite_sample(BlendSpace::SrgbEncodedByte, pixel, *color, alpha, 1.0);
-    }
-    Ok(pixel)
+fn complementary_masks_union_to_one() {
+    let masks = [0b0011_u8, 0b1100];
+    assert_eq!(union_masks(&masks), 0b1111);
+    assert_eq!(union_coverage_masks(&masks, 4), 1.0);
+    // The scalar maximum the first draft used reports 0.5 for the same input.
+    let scalar_max = masks
+        .iter()
+        .map(|mask| mask.count_ones() as f32 / 4.0)
+        .fold(0.0_f32, f32::max);
+    assert_eq!(scalar_max, 0.5);
 }
 
 #[test]
-fn round_dash_and_curve_layers_share_one_composite_path() -> Result<(), Box<dyn std::error::Error>>
+fn identical_masks_do_not_double_coverage_and_partial_overlap_ors() {
+    assert_eq!(union_coverage_masks(&[0b0101_u8, 0b0101], 4), 0.5);
+    assert_eq!(union_coverage_masks(&[0b0011_u8, 0b0110], 4), 0.75);
+    assert_eq!(union_masks(&[0b0011_u8, 0b0110]), 0b0111);
+}
+
+#[test]
+fn crossing_lines_follow_submission_order() -> Result<(), Box<dyn std::error::Error>> {
+    let ab = src_over_sequence(&[(RED, 1.0), (BLUE, 1.0)], 0.6)?;
+    let ba = src_over_sequence(&[(BLUE, 1.0), (RED, 1.0)], 0.6)?;
+    assert_ne!(ab, ba, "order must change the crossing pixel");
+    // Blue last means blue dominates: its red channel is lower.
+    assert!(ab.r < ba.r);
+    Ok(())
+}
+
+#[test]
+fn round_dash_and_curve_entries_share_one_composite_path() -> Result<(), Box<dyn std::error::Error>>
 {
-    let spec = target(320, 240)?;
     let mut plan = CompositePlan::new(Background::WHITE);
-    plan.push(layer(1, RED, 0.5, GeometryKind::Line))?;
-    plan.push(layer(2, BLUE, 0.5, GeometryKind::Dash))?;
-    plan.push(layer(3, RED, 0.5, GeometryKind::Curve))?;
-    let mut stats = CompositeStats {
-        layers_total: 3,
-        ..CompositeStats::default()
-    };
-    for layer in plan.layers() {
-        assert_eq!(plan.drawable(layer, spec), Ok(()));
-        stats.record_drawn(spec, layer.geometry, 4, spec.texels());
+    for (slot, geometry) in [
+        (1, GeometryKind::Line),
+        (2, GeometryKind::Dash),
+        (3, GeometryKind::Curve),
+    ] {
+        plan.push(
+            ArtistLayer {
+                slot,
+                paint: Paint::Color(RED),
+                alpha: Some(0.5),
+                geometry,
+            },
+            ClipOutcome::Unclipped,
+        )?;
     }
+    let spec = target(64, 64)?;
+    let clip = clip_target(64, 64)?;
+    let mut stats = CompositeStats::default();
+    for entry in plan.entries() {
+        CompositePlan::drawable(entry, clip).map_err(|reason| format!("{reason:?}"))?;
+        stats.record_drawn(spec, entry.layer.geometry, 1, 64 * 64);
+    }
+    assert_eq!(stats.layers_drawn, 3);
     assert_eq!(stats.lines_drawn, 1);
     assert_eq!(stats.dash_drawn, 1);
     assert_eq!(stats.curves_drawn, 1);
     assert_eq!(stats.composite_passes, 3);
-    assert_eq!(stats.coverage.passes, 3);
-    assert_eq!(stats.coverage.draws, 12);
     Ok(())
 }
 
 #[test]
-fn clip_constrains_coverage_and_composite_identically() -> Result<(), Box<dyn std::error::Error>> {
-    let spec = target(160, 120)?;
-    let clip = ClipRect::from_bounds([20.5, 20.5], [100.5, 90.5])?;
-    let desc = CoveragePassDesc::for_clip(clip);
-    let scissor = desc
-        .scissor(spec.width(), spec.height())
-        .ok_or("clip should cover pixels")?;
-    assert_eq!(
-        scissor,
-        ScissorRect {
-            x: 20,
-            y: 29,
-            width: 81,
-            height: 71
-        }
-    );
-    // The composite uniform carries the same rectangle in framebuffer space, so
-    // the shader test and the CPU test agree pixel for pixel.
-    let (min, max) = clip.framebuffer_bounds(spec.height());
-    assert_eq!(min, [20.5, 120.0 - 90.5]);
-    assert_eq!(max, [100.5, 120.0 - 20.5]);
-    for y in 0..spec.height() {
-        for x in 0..spec.width() {
-            let cpu = clip.contains_pixel_center(x as f32, y as f32);
-            let shader = {
-                let fx = x as f32 + 0.5;
-                let fy = y as f32 + 0.5;
-                fx >= min[0] && fx <= max[0] && fy >= min[1] && fy <= max[1]
-            };
-            assert_eq!(cpu, shader, "pixel {x},{y} disagrees");
-        }
-    }
-    // Scissor is conservative: it never drops a pixel the exact test keeps.
-    for y in 0..spec.height() {
-        for x in 0..spec.width() {
-            if clip.contains_pixel_center(x as f32, y as f32) {
-                assert!(x >= scissor.x && x < scissor.x + scissor.width);
-                assert!(y >= scissor.y && y < scissor.y + scissor.height);
-            }
-        }
-    }
-    let uniforms = CompositeUniforms::new(
-        layer(1, RED, 0.5, GeometryKind::Line).linear_source(),
-        clip.framebuffer_bounds(spec.height()),
-    );
-    assert_eq!(uniforms.clip_min, min);
-    assert_eq!(uniforms.clip_max, max);
+fn clip_is_resolved_once_and_shared_by_coverage_and_composite()
+-> Result<(), Box<dyn std::error::Error>> {
+    let target = clip_target(160, 120)?;
+    let rect = ClipRect::from_display_pixels(20.5, 20.5, 100.5, 90.5)?;
+    let plan = resolve_clip(
+        target,
+        &[7],
+        &[ClipRequest {
+            slot: 7,
+            rect: Some(rect),
+        }],
+    )?;
+    let outcome = plan.outcome(0).ok_or("missing outcome")?;
+    let scissor = CoveragePassDesc::for_clip(outcome)
+        .scissor(target)
+        .ok_or("missing scissor")?;
+    // Agg-style nearest rounding after the y flip: left 21, top 30, right 101,
+    // bottom 100.
+    assert_eq!(scissor.as_wgpu_tuple(), (21, 30, 80, 70));
+
+    let uniforms = CompositeUniforms::new(RED, 0.5, scissor);
+    assert_eq!(uniforms.clip, [21, 30, 101, 100]);
+    // The shader tests the same half-open indices the scissor covers.
+    let inside = |x: u32| x >= uniforms.clip[0] && x < uniforms.clip[2];
+    assert!(!inside(20));
+    assert!(inside(21));
+    assert!(inside(100));
+    assert!(!inside(101));
     Ok(())
 }
 
 #[test]
 fn clip_outside_the_target_skips_the_layer() -> Result<(), Box<dyn std::error::Error>> {
-    let spec = target(64, 64)?;
-    let mut plan = CompositePlan::new(Background::WHITE);
-    let mut clipped = layer(1, RED, 1.0, GeometryKind::Line);
-    clipped.clip = ClipRect::from_bounds([100.0, 100.0], [140.0, 140.0])?;
-    plan.push(clipped)?;
-    assert_eq!(plan.drawable(&clipped, spec), Err(SkipReason::EmptyClip));
+    let target = clip_target(64, 64)?;
+    let rect = ClipRect::from_display_pixels(100.0, 100.0, 120.0, 120.0)?;
+    let plan = resolve_clip(
+        target,
+        &[4],
+        &[ClipRequest {
+            slot: 4,
+            rect: Some(rect),
+        }],
+    )?;
+    assert_eq!(plan.outcome(0), Some(ClipOutcome::Empty));
+    assert_eq!(
+        plan.action(0, target)?,
+        ScissorAction::SkipDraw,
+        "empty clip must not become a zero-sized scissor"
+    );
+    let mut composite = CompositePlan::new(Background::WHITE);
+    composite.push(layer(4, RED, Some(0.5)), ClipOutcome::Empty)?;
+    assert_eq!(
+        CompositePlan::drawable(&composite.entries()[0], target),
+        Err(SkipReason::EmptyClip)
+    );
     Ok(())
 }
 
 #[test]
 fn alpha_zero_is_free_and_alpha_one_still_blends() -> Result<(), Box<dyn std::error::Error>> {
-    let spec = target(128, 128)?;
+    let target = clip_target(128, 128)?;
     let mut plan = CompositePlan::new(Background::BLACK);
-    let invisible = layer(1, RED, 0.0, GeometryKind::Line);
-    let opaque = layer(2, WHITE, 1.0, GeometryKind::Line);
-    plan.push(invisible)?;
-    plan.push(opaque)?;
-    assert_eq!(plan.drawable(&invisible, spec), Err(SkipReason::ZeroAlpha));
-    assert_eq!(plan.drawable(&opaque, spec), Ok(()));
-
-    let mut stats = CompositeStats {
-        layers_total: 2,
-        ..CompositeStats::default()
-    };
+    plan.push(layer(1, RED, Some(0.0)), ClipOutcome::Unclipped)?;
+    assert_eq!(
+        CompositePlan::drawable(&plan.entries()[0], target),
+        Err(SkipReason::ZeroAlpha)
+    );
+    let mut stats = CompositeStats::default();
     stats.record_skipped();
-    assert_eq!(stats.coverage.passes, 0);
+    assert_eq!(stats.layers_skipped, 1);
     assert_eq!(stats.total_bytes(), 0);
 
-    // alpha = 1 must not switch to REPLACE: a 25 percent covered edge pixel
-    // still has to blend.
-    let edge = composite_sample(BlendSpace::SrgbEncodedByte, BLACK, WHITE, 1.0, 0.25);
-    let full = composite_sample(BlendSpace::SrgbEncodedByte, BLACK, WHITE, 1.0, 1.0);
-    assert_eq!(full, WHITE);
-    assert!(edge.r > 50 && edge.r < 70, "edge={edge:?}");
+    // Alpha one still goes through Source-over: a 25 percent covered edge is
+    // not an opaque copy.
+    let edge = composite_sample(BlendSpace::DEFAULT, Srgba8::BLACK, Srgba8::WHITE, 1.0, 0.25);
+    assert_eq!(edge.r, 63);
+    assert_ne!(edge.r, 255);
+    let interior = composite_sample(BlendSpace::DEFAULT, Srgba8::BLACK, Srgba8::WHITE, 1.0, 1.0);
+    assert_eq!(interior.r, 255);
     Ok(())
 }
 
 #[test]
-fn transparent_background_requires_demultiply_on_readback() -> Result<(), Box<dyn std::error::Error>>
-{
-    let background = Background::TRANSPARENT;
-    assert_eq!(background.clear_linear(), [0.0, 0.0, 0.0, 0.0]);
-    let src = layer(1, BLUE, 0.5, GeometryKind::Line).linear_source();
-    let covered = src.premultiplied();
-    // What the GPU stores for a transparent target: premultiplied light.
-    let stored = source_over(PremultipliedRgba::TRANSPARENT, covered);
-    assert!((stored.a - 0.5).abs() < 1e-6);
-    // The image contract is straight sRGB8, so the readback path must divide.
-    let straight = stored.to_srgb8();
-    let authored = BLUE;
-    assert!(straight.r.abs_diff(authored.r) <= 1);
-    assert!(straight.g.abs_diff(authored.g) <= 1);
-    assert!(straight.b.abs_diff(authored.b) <= 1);
-    assert_eq!(straight.a, 128);
+fn transparent_background_stores_premultiplied_and_demultiplies_on_readback()
+-> Result<(), Box<dyn std::error::Error>> {
+    let background = Background {
+        color: Srgba8 {
+            r: 0,
+            g: 0,
+            b: 255,
+            a: 128,
+        },
+    };
+    assert!(background.is_transparent());
+    let clear = background.clear_value();
+    assert!((clear[2] - 128.0 / 255.0).abs() < 1e-6);
+    assert!((clear[3] - 128.0 / 255.0).abs() < 1e-6);
+    assert_eq!(clear[0], 0.0);
+
+    let stored = background.color.premultiplied(background.color.alpha());
+    let mut row = [stored.r, stored.g, stored.b, stored.a];
+    demultiply_encoded_row(&mut row);
+    assert_eq!(row[3], 128);
+    assert_eq!(
+        row[2], 255,
+        "encoded divide is the inverse of encoded premultiply"
+    );
     Ok(())
 }
 
 #[test]
 fn resize_reuses_then_recreates_the_pair_once() -> Result<(), Box<dyn std::error::Error>> {
     let mut pool = CoveragePool::with_default_budget();
-    let lease = pool.acquire(target(640, 480)?)?;
-    assert_eq!(lease.bytes, 1_536_000);
-    let reused = pool.acquire(target(640, 480)?)?;
-    assert!(reused.generation == lease.generation);
-    let resized = pool.acquire(target(800, 600)?)?;
-    assert!(resized.generation > lease.generation);
-    let stats = pool.stats();
-    assert_eq!(stats.hits, 1);
-    assert_eq!(stats.misses, 1);
-    assert_eq!(stats.recreations, 1);
-    assert_eq!(stats.peak_bytes, resized.bytes);
-    assert!(pool.release());
-    assert_eq!(pool.resident_bytes(), 0);
+    let first = pool.acquire(target(64, 64)?)?;
+    let second = pool.acquire(target(64, 64)?)?;
+    let third = pool.acquire(target(128, 64)?)?;
+    assert_eq!(
+        (first.outcome, second.outcome, third.outcome),
+        (
+            AcquireOutcome::Created,
+            AcquireOutcome::Reused,
+            AcquireOutcome::Recreated,
+        )
+    );
+    assert_eq!(second.generation, first.generation);
+    assert!(third.generation > second.generation);
+    assert_eq!(pool.stats().hits, 1);
+    assert_eq!(pool.stats().recreations, 1);
     Ok(())
 }
 
 #[test]
 fn oversized_target_is_rejected_instead_of_growing() -> Result<(), Box<dyn std::error::Error>> {
-    let mut pool = CoveragePool::new(4096);
+    let mut pool = CoveragePool::new(1024);
     assert!(pool.acquire(target(640, 480)?).is_err());
+    assert_eq!(pool.stats().resident_bytes, 0);
     assert_eq!(pool.stats().peak_bytes, 0);
     Ok(())
 }
 
 #[test]
-fn single_artist_self_overlap_and_multi_run_share_one_coverage()
--> Result<(), Box<dyn std::error::Error>> {
-    // Self-intersection and several runs both reduce to "the union of the
+fn self_overlap_and_multiple_runs_reduce_to_one_union() -> Result<(), Box<dyn std::error::Error>> {
+    // A self-intersection and several runs both reduce to "the union of the
     // primitives this artist rasterized".
-    let crossing = [1.0_f32, 1.0, 1.0, 1.0];
-    let runs = [1.0_f32, 1.0];
-    assert!((union_coverage(&crossing) - 1.0).abs() < f32::EPSILON);
-    let a = composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, BLUE, 0.4, &crossing);
-    let b = composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, BLUE, 0.4, &runs);
-    assert_eq!(a, b);
-    // Reversing the primitive order cannot change a union.
-    let reversed = [1.0_f32, 0.5, 1.0];
-    let forward = [1.0_f32, 1.0, 0.5];
-    assert_eq!(
-        composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, BLUE, 0.4, &reversed),
-        composite_parts_once(BlendSpace::SrgbEncodedByte, WHITE, BLUE, 0.4, &forward)
-    );
+    let crossing = [0b1111_u8, 0b1111, 0b1111, 0b1111];
+    let runs = [0b1000_u8, 0b0100, 0b0010, 0b0001];
+    let once_crossing =
+        composite_parts_once(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, &crossing, 4);
+    let once_runs = composite_parts_once(BlendSpace::DEFAULT, Srgba8::WHITE, RED, 0.5, &runs, 4);
+    assert_eq!(union_coverage_masks(&crossing, 4), 1.0);
+    assert_eq!(union_coverage_masks(&runs, 4), 1.0);
+    assert_eq!(once_crossing, once_runs);
     Ok(())
 }
 
 #[test]
 fn cost_is_two_passes_and_one_resolve_per_artist() -> Result<(), Box<dyn std::error::Error>> {
-    let spec = target(640, 480)?;
-    let mut stats = CompositeStats {
-        layers_total: 2,
-        ..CompositeStats::default()
-    };
-    stats.record_drawn(spec, GeometryKind::Line, 4, spec.texels());
-    stats.record_drawn(spec, GeometryKind::Line, 4, spec.texels());
+    let spec = target(320, 240)?;
+    let mut stats = CompositeStats::default();
+    stats.record_drawn(spec, GeometryKind::Line, 4, 1_000);
+    stats.record_drawn(spec, GeometryKind::Curve, 2, 2_000);
     assert_eq!(stats.coverage.passes, 2);
+    assert_eq!(stats.coverage.draws, 6);
     assert_eq!(stats.coverage.resolves, 2);
     assert_eq!(stats.composite_passes, 2);
     assert_eq!(stats.composite_draws, 2);
-    assert_eq!(stats.coverage.msaa_store_bytes, 0);
-    assert_eq!(stats.bytes_per_layer(spec), 1_536_000 + 2_457_600 + 32);
-    assert_eq!(stats.total_bytes(), 2 * stats.bytes_per_layer(spec));
+    assert_eq!(stats.uniform_bytes, 64);
+    assert_eq!(stats.color_read_bytes, 12_000);
     Ok(())
 }
 
 #[test]
-fn srgb_byte_space_and_linear_space_disagree_below_alpha_one()
--> Result<(), Box<dyn std::error::Error>> {
+fn coverage_counters_match_the_documented_budget() {
+    let spec = CoverageTargetSpec::new(1920, 1080, 4, CoverageFormat::R8Unorm)
+        .unwrap_or_else(|error| panic!("{error}"));
+    let mut counters = CoveragePassCounters::default();
+    counters.record(spec, 1, false);
+    assert_eq!(counters.clear_bytes, 8_294_400);
+    assert_eq!(counters.resolve_write_bytes, 2_073_600);
+    assert_eq!(counters.total_bytes(), 10_368_000);
+    assert_eq!(counters.msaa_store_bytes, 0);
+}
+
+#[test]
+fn encoded_and_linear_spaces_disagree_below_alpha_one() {
     let grey = Srgba8 {
         r: 128,
         g: 128,
         b: 128,
         a: 255,
     };
-    let srgb = composite_sample(BlendSpace::SrgbEncodedByte, WHITE, grey, 0.5, 1.0);
-    let linear = composite_sample(BlendSpace::Linear, WHITE, grey, 0.5, 1.0);
-    assert_eq!(srgb.r, 191);
+    let encoded = composite_sample(BlendSpace::SrgbEncodedByte, Srgba8::WHITE, grey, 0.5, 1.0);
+    let linear = composite_sample(BlendSpace::Linear, Srgba8::WHITE, grey, 0.5, 1.0);
+    assert_eq!(encoded.r, 191);
     assert_eq!(linear.r, 205);
-    // At alpha = 1 both spaces agree, which is why the opaque route was safe.
-    assert_eq!(
-        composite_sample(BlendSpace::SrgbEncodedByte, WHITE, grey, 1.0, 1.0),
-        composite_sample(BlendSpace::Linear, WHITE, grey, 1.0, 1.0)
-    );
-    Ok(())
+    assert!(linear.r > encoded.r);
+    assert_eq!(BlendSpace::DEFAULT, BlendSpace::SrgbEncodedByte);
 }
 
 #[test]
-fn effective_alpha_stays_a_single_multiply() -> Result<(), Box<dyn std::error::Error>> {
-    assert!((effective_alpha(0.5, 0.5) - 0.25).abs() < 1e-6);
-    let mut clipped = layer(1, RED, 0.5, GeometryKind::Line);
-    clipped.color.a = 128;
-    assert!((clipped.effective_alpha() - 0.5 * 128.0 / 255.0).abs() < 1e-6);
-    let mut plan = CompositePlan::new(Background::WHITE);
-    plan.push(clipped)?;
-    assert_eq!(plan.layers().len(), 1);
-    Ok(())
-}
-
-#[test]
-fn coverage_counters_match_the_documented_budget() -> Result<(), Box<dyn std::error::Error>> {
-    let spec = target(1920, 1080)?;
-    let mut counters = CoveragePassCounters::default();
-    counters.record(spec, 4, false);
-    assert_eq!(counters.passes, 1);
-    assert_eq!(counters.clear_bytes, 8_294_400);
-    assert_eq!(counters.resolve_write_bytes, 2_073_600);
-    assert_eq!(counters.total_bytes(), 10_368_000);
-    Ok(())
+fn linear_premultiplied_readback_must_not_divide_encoded_bytes() {
+    let (stored, naive, correct) = linear_premultiplied_trap();
+    assert_eq!(stored, 137);
+    assert_eq!(naive, 255);
+    assert_eq!(correct, 188);
 }

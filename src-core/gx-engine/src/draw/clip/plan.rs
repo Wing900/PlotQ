@@ -73,12 +73,17 @@ impl ClipPlan {
         &self.outcomes
     }
 
-    /// Pass action for one draw position on the plan's target.
+    /// Pass action for one draw position.
+    ///
+    /// `index` is the position in the ordered slot list. This form fits a
+    /// caller that keeps one structure owning both the ordered slot list and
+    /// this plan, such as `draw::frame::FramePlan`; the pairing is then
+    /// structural and cannot drift.
     ///
     /// # Errors
     ///
     /// Returns [`ClipError::TargetMismatch`] when `target` differs from the
-    /// resolved size (a resize or DPI change that was not re-solved), and
+    /// resolved size (a resize or DPI change that was not re-solved) and
     /// [`ClipError::UnknownSlotIndex`] when `index` is outside the plan.
     pub fn action(&self, index: usize, target: ClipTarget) -> Result<ScissorAction, ClipError> {
         if target != self.target {
@@ -95,5 +100,44 @@ impl ClipPlan {
                 len: self.outcomes.len(),
             })?;
         Ok(outcome.action(target))
+    }
+
+    /// Pass action checked against the slot the encoder is about to draw.
+    ///
+    /// `slot` comes from the caller's current order plan. Use this form when
+    /// the ordered slot list and the plan travel separately: the check makes a
+    /// plan built for an older order fail instead of returning another
+    /// Artist's clip at the same position.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ClipError::TargetMismatch`] for a size change,
+    /// [`ClipError::UnknownSlotIndex`] when `index` is outside the plan, and
+    /// [`ClipError::StaleSlot`] when this plan holds a different slot at
+    /// `index`.
+    pub fn action_for_slot(
+        &self,
+        index: usize,
+        slot: u32,
+        target: ClipTarget,
+    ) -> Result<ScissorAction, ClipError> {
+        if target != self.target {
+            return Err(ClipError::TargetMismatch {
+                resolved: self.target,
+                requested: target,
+            });
+        }
+        let planned = *self.slots.get(index).ok_or(ClipError::UnknownSlotIndex {
+            index,
+            len: self.slots.len(),
+        })?;
+        if planned != slot {
+            return Err(ClipError::StaleSlot {
+                index,
+                planned,
+                current: slot,
+            });
+        }
+        Ok(self.outcomes[index].action(target))
     }
 }

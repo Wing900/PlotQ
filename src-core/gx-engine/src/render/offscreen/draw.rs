@@ -4,6 +4,7 @@ use super::super::{
     DrawCpuStages, OffscreenRenderer, RenderError,
     line::{CurveRenderRequest, CurveStatus, LineRenderRequest, LineTargetInfo},
 };
+use crate::draw::frame::FrameSlot;
 use crate::model::{LineId, PathId};
 
 impl OffscreenRenderer {
@@ -58,7 +59,7 @@ impl OffscreenRenderer {
     /// The pass is cleared once before any line draw, so previously encoded
     /// lines in this frame remain visible.
     pub fn draw_frame(&mut self, requests: &[LineRenderRequest<'_>]) -> Result<(), RenderError> {
-        self.draw_with_requests(requests, &[])
+        self.draw_with_requests(requests, &[], None)
     }
 
     /// Draw one GPU curve path into the retained offscreen target.
@@ -67,12 +68,12 @@ impl OffscreenRenderer {
     /// flattening passes and reuses the line render pipelines. No readback or
     /// completion wait occurs on this path.
     pub fn draw_path(&mut self, request: CurveRenderRequest<'_>) -> Result<(), RenderError> {
-        self.draw_with_requests(&[], std::slice::from_ref(&request))
+        self.draw_with_requests(&[], std::slice::from_ref(&request), None)
     }
 
     /// Draw zero or more GPU curve paths into the retained offscreen target.
     pub fn draw_paths(&mut self, requests: &[CurveRenderRequest<'_>]) -> Result<(), RenderError> {
-        self.draw_with_requests(&[], requests)
+        self.draw_with_requests(&[], requests, None)
     }
 
     /// Draw lines and curve paths into one frame with a single clear.
@@ -81,7 +82,22 @@ impl OffscreenRenderer {
         lines: &[LineRenderRequest<'_>],
         paths: &[CurveRenderRequest<'_>],
     ) -> Result<(), RenderError> {
-        self.draw_with_requests(lines, paths)
+        self.draw_with_requests(lines, paths, None)
+    }
+
+    /// Draw lines and paths in an explicit unified slot order with per-slot clip.
+    ///
+    /// `slots` must follow `draw::frame::FrameSlot` rules: one element per
+    /// request, dense unique slot ids, explicit targets and finite zorders. The
+    /// frame uses one pass, one clear and one resolve; an empty clip skips only
+    /// that slot's draws.
+    pub fn draw_frame_ordered(
+        &mut self,
+        lines: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<(), RenderError> {
+        self.draw_with_requests(lines, paths, Some(slots))
     }
 
     /// Copy the last curve expansion status out of GPU memory.
@@ -106,6 +122,7 @@ impl OffscreenRenderer {
         &mut self,
         requests: &[LineRenderRequest<'_>],
         paths: &[CurveRenderRequest<'_>],
+        slots: Option<&[FrameSlot]>,
     ) -> Result<(), RenderError> {
         let target = LineTargetInfo {
             width: self.width,
@@ -113,13 +130,23 @@ impl OffscreenRenderer {
             sample_count: self.info.sample_count,
         };
         let prepare_started = Instant::now();
-        let plan = self.line.prepare_frame_with_paths(
-            &self.device,
-            &self.queue,
-            target,
-            requests,
-            paths,
-        )?;
+        let plan = match slots {
+            Some(slots) => self.line.prepare_frame_unified(
+                &self.device,
+                &self.queue,
+                target,
+                requests,
+                paths,
+                slots,
+            )?,
+            None => self.line.prepare_frame_with_paths(
+                &self.device,
+                &self.queue,
+                target,
+                requests,
+                paths,
+            )?,
+        };
         let pack = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
 

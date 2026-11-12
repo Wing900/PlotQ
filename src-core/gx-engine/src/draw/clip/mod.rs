@@ -83,6 +83,13 @@
 //! join, cap, dash and curve sub-passes share the single outcome: the scissor
 //! is set once before the slot's first draw and is not changed inside it.
 //!
+//! [`ClipPlan::action_for_slot`] also takes the slot id the encoder is about to
+//! draw and rejects a plan whose slot at that position differs
+//! ([`ClipError::StaleSlot`]). Use it when the ordered slot list and the plan
+//! travel separately: reordering a same-size frame then cannot silently pair
+//! one Artist's draws with another Artist's clip. A structure that owns both,
+//! such as `draw::frame::FramePlan`, uses [`ClipPlan::action`].
+//!
 //! # Degenerate input
 //!
 //! - Reversed edges (`x0 > x1` or `y0 > y1`) are normalised by swapping, the
@@ -112,8 +119,12 @@
 //! change; the result is stable across frames that reuse the same inputs. A
 //! plan stores the target it was solved for, so applying it to a resized
 //! target returns [`ClipError::TargetMismatch`] rather than silently using
-//! stale pixel bounds. After a resize or DPI change the layout must recompute
-//! the physical rect exactly once and the plan must be rebuilt.
+//! stale pixel bounds. It also stores the ordered slot list, so
+//! [`ClipPlan::action_for_slot`] reports a reordered frame at the same size as
+//! [`ClipError::StaleSlot`]. New clip data for an unchanged order is not
+//! detectable here; the frame owner's generation check covers it. After a
+//! resize or DPI change the layout must recompute the physical rect exactly
+//! once and the plan must be rebuilt.
 //!
 //! # Out of scope
 //!

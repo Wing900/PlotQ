@@ -10,7 +10,7 @@
 
 ## 开发前必读
 
-2026-11-12 C04 审查：order/clip 已进入核心库静态编译，renderer 接线与行为验证待完成；Alpha 原型存在阻塞项，尚未导出或启用。下一轮 B 负责公共顺序/裁剪接线，C 准备跨模块场景，D 修 Alpha；A 继续独立收尾 C03。见 [三工兵审查与新任务](reports/2026-11-12-c04-parallel-review.md)。
+2026-11-12 C04 第二轮集成：统一顺序/矩形裁剪已接入 LineRenderer、Surface 与 Offscreen；Alpha 的覆盖率/encoded Source-over 模块由 `experimental-composite` 显式编译，但透明帧尚未接线，默认入口继续拒绝透明输入。C03 资源证据读取 adapter 已接到统一工具，现有标准未配置资源证据、未运行 probe，仍为 NOT_RUN。当前仅完成构建与静态检查，C04 未完成。见 [四人交付审查与集成记录](reports/2026-11-12-c04-integration-review.md)；[第一轮审查](reports/2026-11-12-c04-parallel-review.md) 保留历史。
 
 **2026-11-11 主路线决定与执行：折线采用 GPU 坐标变换与几何展开，参考同级只读源码 `../pygfx/`。旧 lyon/CPU 三角化实现、旧 mesh render/stroke 管线、lyon 直接依赖及旧 mesh 专用测试/可执行实验已实际删除；不建设 CPU fallback，不保留兼容 mesh。新 `render/line/` 已实现 CPU finite-run、重复点折叠、f64 anchor/f32 local 编码、静态 WGSL segment/join 两条 triangle strip、Surface/离屏同帧接入与 typed precision 拒绝。** 迁移与验收见 [GPU 折线主路线](docx/12-gpu-line-primary-route.md) 和 [本次验证交接](reports/2026-11-11-gpu-line-validation.md)。
 

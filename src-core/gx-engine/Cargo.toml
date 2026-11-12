@@ -9,6 +9,9 @@ publish.workspace = true
 # GPU line preparation and outer target integration. Off by default so model/solve/
 # finite-run consumers stay device-independent.
 gpu = ["dep:wgpu", "dep:pollster"]
+# Compile-only opt-in for the C04 coverage/composite building blocks. The line
+# renderer still rejects transparency until frame-level integration is verified.
+experimental-composite = ["gpu"]
 
 [dependencies]
 pollster = { version = "=0.4.0", optional = true }
@@ -37,6 +40,19 @@ path = "../../tests/unit/c04_order.rs"
 [[test]]
 name = "c04_clip_contract"
 path = "../../tests/unit/c04_clip.rs"
+
+[[test]]
+name = "c04_frame_contract"
+path = "../../tests/unit/c04_frame.rs"
+
+[[test]]
+name = "c04_order_clip_contract"
+path = "../../tests/unit/c04_order_clip.rs"
+
+[[test]]
+name = "c04_composite_contract"
+path = "../../tests/unit/c04_composite.rs"
+required-features = ["experimental-composite"]
 
 [[test]]
 name = "gpu_curve_contract"
