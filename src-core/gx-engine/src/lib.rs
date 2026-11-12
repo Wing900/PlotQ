@@ -5,9 +5,9 @@
 //! linear-axis tick locator/formatter subset.
 //!
 //! The deleted CPU/lyon stroke tessellator has no product entry. The optional
-//! `gpu` feature compiles the new [`render::line`] route: CPU preparation is
-//! implemented, while GPU drawing and WGSL expansion are explicitly pending and
-//! return a typed "not implemented" error. Without the feature the crate stays
+//! `gpu` feature compiles [`render::line`]: GPU stroke expansion, dash generation,
+//! curve flattening and direct render-target drawing, with CPU validation,
+//! topology preparation and resident-resource management. Without it the crate stays
 //! device-independent for model, solve and finite-run consumers. This crate
 //! provides no Matplotlib API compatibility yet.
 

@@ -113,6 +113,7 @@ impl OffscreenRenderer {
                 label: Some("GX completion stamped encoder"),
             });
         encoder.write_timestamp(&query_set, 0);
+        self.line.encode_compute(&mut encoder, &plan)?;
         let encode_started = Instant::now();
         {
             let (view, resolve) = match self.multisampled.as_ref() {

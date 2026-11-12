@@ -21,6 +21,24 @@ struct Specification {
     join: String,
     #[serde(default = "default_width_points")]
     width_points: f64,
+    #[serde(default)]
+    dash: Option<DashSpec>,
+    #[serde(default = "default_pan_zoom")]
+    pan_zoom: bool,
+    #[serde(default)]
+    curves: usize,
+    #[serde(default = "default_curvature")]
+    curvature: f64,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct DashSpec {
+    pattern: Vec<f64>,
+    offset: f64,
+    cap: String,
+    join: String,
+    miter_limit: f32,
 }
 
 fn default_cap() -> String {
@@ -35,6 +53,14 @@ fn default_width_points() -> f64 {
     2.0
 }
 
+fn default_pan_zoom() -> bool {
+    true
+}
+
+fn default_curvature() -> f64 {
+    0.3
+}
+
 fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
     let path = workspace_path(
         root,
@@ -46,51 +72,131 @@ fn input(root: &Path, spec: &crate::PerformanceWorkload) -> Result<Value> {
         return Err("frozen workload hash mismatch".into());
     }
     let spec: Specification = serde_json::from_slice(&fs::read(path)?)?;
+    // Both curve generators expand on the GPU. The closed variant appends one
+    // CLOSEPOLY to the same chain, so the two profiles share one workload
+    // shape and differ only in the seam work.
+    let closed = spec.generator == "curve-closed-v1";
+    let curve = closed || spec.generator == "curve-chain-v1";
     if spec.schema_version != 1
-        || spec.generator != "triangle-wave-v1"
-        || !matches!(spec.mode.as_str(), "static" | "pan" | "update")
+        || (!curve && spec.generator != "triangle-wave-v1")
+        || !matches!(spec.mode.as_str(), "static" | "pan" | "scale" | "update")
         || !(2..=100_000).contains(&spec.points)
         || !(1..=1000).contains(&spec.warmup_frames)
         || !(20..=1000).contains(&spec.measured_frames)
-        || !matches!(spec.cap.as_str(), "butt" | "round")
+        || !matches!(spec.cap.as_str(), "butt" | "square" | "round")
         || !matches!(spec.join.as_str(), "miter" | "bevel" | "round")
         || !spec.width_points.is_finite()
         || spec.width_points <= 0.0
+        || (curve && (spec.curves == 0 || spec.curves > 4096 || spec.dash.is_some()))
+        || !spec.curvature.is_finite()
+        || spec.curvature <= 0.0
+        || spec.curvature >= 0.5
+        || spec.dash.as_ref().is_some_and(|dash| {
+            dash.pattern.is_empty()
+                || !dash.offset.is_finite()
+                || !dash.miter_limit.is_finite()
+                || dash.miter_limit <= 0.0
+                || !matches!(dash.cap.as_str(), "butt" | "square" | "round")
+                || !matches!(dash.join.as_str(), "miter" | "bevel" | "round")
+                || dash
+                    .pattern
+                    .iter()
+                    .any(|value| !value.is_finite() || *value < 0.0)
+                || dash.pattern.iter().sum::<f64>() <= 0.0
+        })
     {
         return Err("unsupported paired specification".into());
     }
-    let span = spec.points - 1;
-    let data: Vec<Vec<[f64; 2]>> = [0, spec.points / 3]
-        .iter()
-        .map(|phase| {
-            (0..spec.points)
-                .map(|i| {
-                    let t = (8 * i + phase) % (2 * span);
-                    [
-                        0.125 + 0.75 * i as f64 / span as f64,
-                        0.25 + 0.5 * t.min(2 * span - t) as f64 / span as f64,
-                    ]
-                })
-                .collect()
-        })
-        .collect();
-    let views: Vec<[f64; 4]> = (0..spec.warmup_frames + spec.measured_frames)
-        .map(|frame| {
-            if spec.mode == "pan" {
+    let frames = spec.warmup_frames + spec.measured_frames;
+    let views: Vec<[f64; 4]> = (0..frames)
+        .map(|frame| match spec.mode.as_str() {
+            "pan" => {
                 let phase = frame as f64 * 0.04;
-                let width = 1.0 / (1.0 + 0.15 * phase.sin().abs());
+                let width = if spec.pan_zoom {
+                    1.0 / (1.0 + 0.15 * phase.sin().abs())
+                } else {
+                    0.8
+                };
                 let center = 0.5 + 0.02 * phase.sin();
                 [center - width * 0.5, center + width * 0.5, 0.0, 1.0]
-            } else {
-                [0.0, 1.0, 0.0, 1.0]
             }
+            "scale" => {
+                let width = 1.0 / (1.0 + 0.02 * frame as f64);
+                let center = 0.5;
+                [center - width * 0.5, center + width * 0.5, 0.0, 1.0]
+            }
+            _ => [0.0, 1.0, 0.0, 1.0],
         })
         .collect();
-    Ok(
-        json!({"schema_version":1,"mode":spec.mode,"warmup_frames":spec.warmup_frames,
-        "measured_frames":spec.measured_frames,"data":data,"views":views,
-        "cap":spec.cap,"join":spec.join,"width_points":spec.width_points}),
-    )
+    let mut value = json!({"schema_version":1,"mode":spec.mode,"warmup_frames":spec.warmup_frames,
+        "measured_frames":spec.measured_frames,"views":views,
+        "cap":spec.cap,"join":spec.join,"width_points":spec.width_points});
+    if curve {
+        value["paths"] = json!(curve_paths(spec.curves, spec.curvature, 0.0, closed));
+        if spec.mode == "update" {
+            value["paths_alt"] = json!(curve_paths(spec.curves, spec.curvature, 0.35, closed));
+        }
+    } else {
+        let span = spec.points - 1;
+        let data: Vec<Vec<[f64; 2]>> = [0, spec.points / 3]
+            .iter()
+            .map(|phase| {
+                (0..spec.points)
+                    .map(|i| {
+                        let t = (8 * i + phase) % (2 * span);
+                        [
+                            0.125 + 0.75 * i as f64 / span as f64,
+                            0.25 + 0.5 * t.min(2 * span - t) as f64 / span as f64,
+                        ]
+                    })
+                    .collect()
+            })
+            .collect();
+        value["data"] = json!(data);
+    }
+    if let Some(dash) = &spec.dash {
+        value["dash"] = json!({
+            "pattern": dash.pattern,
+            "offset": dash.offset,
+            "cap": dash.cap,
+            "join": dash.join,
+            "miter_limit": dash.miter_limit,
+        });
+    }
+    Ok(value)
+}
+
+/// One open cubic chain. The control points are the cubic Hermite form of
+/// `y(t) = 0.5 + curvature * sin(2*pi*3*t + phase)`, so the chain is C1 and the
+/// per-command curvature is uniform; `curves` counts the draw commands.
+fn curve_paths(curves: usize, curvature: f64, phase: f64, closed: bool) -> Value {
+    let y = |t: f64| 0.5 + curvature * (std::f64::consts::TAU * 3.0 * t + phase).sin();
+    let slope = |t: f64| {
+        curvature * std::f64::consts::TAU * 3.0 * (std::f64::consts::TAU * 3.0 * t + phase).cos()
+    };
+    let x = |t: f64| 0.05 + 0.9 * t;
+    let mut commands = vec![json!({"code":"move","points":[[x(0.0), y(0.0)]]})];
+    for index in 0..curves {
+        let t0 = index as f64 / curves as f64;
+        let t1 = (index + 1) as f64 / curves as f64;
+        let dx = (x(t1) - x(t0)) / 3.0;
+        commands.push(json!({"code":"cubic","points":[
+            [x(t0) + dx, y(t0) + slope(t0) * dx],
+            [x(t1) - dx, y(t1) - slope(t1) * dx],
+            [x(t1), y(t1)]
+        ]}));
+    }
+    if closed {
+        commands.push(json!({"code":"close","points":[]}));
+    }
+    json!([{
+        "id": 1,
+        "color": [0.0, 0.0, 0.0, 1.0],
+        "width_points": 2.0,
+        "visible": true,
+        "tolerance_px": 0.25,
+        "commands": commands
+    }])
 }
 
 pub(super) fn validate_inputs(root: &Path, standard: &Standard) -> Result<()> {
@@ -107,13 +213,26 @@ pub(super) fn validate_inputs(root: &Path, standard: &Standard) -> Result<()> {
                 .ok_or("workload mode missing")?
                 .to_string(),
         ));
+        let curve = value.get("paths").is_some();
+        if curve != close_profile(&standard.id) {
+            return Err("workload generator does not match the profile kind".into());
+        }
     }
-    if modes.len() != 6 || standard.performance.workloads.len() != 6 {
-        return Err(
-            "GPU line profile requires small and target sizes for static/pan/update".into(),
-        );
+    let expected = if close_profile(&standard.id) { 8 } else { 6 };
+    if modes.len() != expected || standard.performance.workloads.len() != expected {
+        return Err(if expected == 8 {
+            "GPU curve profile requires small and target sizes for static/pan/scale/update"
+        } else {
+            "GPU line profile requires small and target sizes for static/pan/update"
+        }
+        .into());
     }
     Ok(())
+}
+
+/// Profiles whose workloads are GPU-expanded curve paths.
+fn close_profile(id: &str) -> bool {
+    id.starts_with("gpu-line-curve") || id.starts_with("gpu-line-close")
 }
 
 fn command(
@@ -341,18 +460,89 @@ fn validate_raw(
     let work = candidate["work"]
         .as_array()
         .ok_or("missing work counters")?;
+    if work.len() != frames {
+        return Err("work counter inventory mismatch".into());
+    }
+    if input.get("paths").is_some_and(Value::is_array) {
+        let paths = input["paths"].as_array().ok_or("curve paths missing")?;
+        let mode = input["mode"].as_str().unwrap_or("");
+        for frame in work {
+            if frame["buffer_creations"] != 0
+                || frame["curve_count"].as_u64() != Some(paths.len() as u64)
+            {
+                return Err("curve resident resource invariant violated".into());
+            }
+            match mode {
+                "static" | "pan" => {
+                    if frame["curve_expansions"] != 0
+                        || frame["curve_command_upload_bytes"] != 0
+                        || frame["curve_bound_upload_bytes"] != 0
+                        || frame["curve_cap_upload_bytes"] != 0
+                        || frame["curve_scanned_commands"] != 0
+                    {
+                        return Err("curve static/pan path performed GPU or CPU work".into());
+                    }
+                }
+                "scale" => {
+                    if frame["curve_expansions"] != 1
+                        || frame["curve_command_upload_bytes"] != 0
+                        || frame["curve_bound_upload_bytes"]
+                            .as_u64()
+                            .is_none_or(|value| value == 0)
+                        || frame["curve_cap_upload_bytes"] != 0
+                        || frame["curve_scanned_commands"] != 0
+                    {
+                        return Err("curve scale path did not recompute only the expansion".into());
+                    }
+                }
+                "update" => {
+                    if frame["curve_expansions"] != 1
+                        || frame["curve_command_upload_bytes"]
+                            .as_u64()
+                            .is_none_or(|value| value == 0)
+                        || frame["curve_scanned_commands"]
+                            .as_u64()
+                            .is_none_or(|value| value == 0)
+                    {
+                        return Err("curve update work counters mismatch".into());
+                    }
+                }
+                other => return Err(format!("unknown curve workload mode: {other}").into()),
+            }
+            if endpoint == ENDPOINT_RENDER_COMPLETION
+                && (frame["pixel_readback_bytes"] != 0 || frame["readback_calls"] != 0)
+            {
+                return Err("render-completion frame performed pixel readback".into());
+            }
+        }
+        return Ok(());
+    }
     let points = input["data"][0].as_array().ok_or("points missing")?.len() as u64;
     let cap = input["cap"].as_str().unwrap_or("butt");
     let join = input["join"].as_str().unwrap_or("bevel");
     let round = cap == "round" || join == "round";
-    if work.len() != frames {
-        return Err("work counter inventory mismatch".into());
-    }
+    let dashed = input.get("dash").is_some_and(|value| !value.is_null());
     for frame in work {
         if frame["buffer_creations"] != 0 {
             return Err("resident resource/draw count invariant violated".into());
         }
-        if round {
+        if dashed {
+            if frame["dash_line_count"] != 1
+                || frame["draw_calls"].as_u64().is_none_or(|value| value == 0)
+                || frame["dash_vertex_bound"]
+                    .as_u64()
+                    .is_none_or(|value| value == 0)
+            {
+                return Err("dash draw/resource invariant violated".into());
+            }
+            if input["mode"] == "update" {
+                if frame["dash_scan_points"] != points || frame["dash_tessellations"] != 1 {
+                    return Err("dash update work counters mismatch".into());
+                }
+            } else if frame["dash_scan_points"] != 0 || frame["dash_tessellations"] != 0 {
+                return Err("dash static/pan path recomputed the phase or geometry".into());
+            }
+        } else if round {
             if frame["vertices"].as_u64().is_none_or(|value| value == 0)
                 || frame["draw_calls"].as_u64().is_none_or(|value| value == 0)
                 || frame["segment_vertex_count"].as_u64() != Some(points * 6)

@@ -50,6 +50,7 @@ fn default_width_points() -> f64 {
 fn parse_cap(value: &str) -> Result<LineCap, Box<dyn Error>> {
     match value {
         "butt" => Ok(LineCap::Butt),
+        "square" => Ok(LineCap::Square),
         "round" => Ok(LineCap::Round),
         other => Err(format!("unsupported cap: {other}").into()),
     }
@@ -136,6 +137,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 line: &line,
                 view,
                 appearance,
+                dash: None,
             }],
             repeat,
         )?;

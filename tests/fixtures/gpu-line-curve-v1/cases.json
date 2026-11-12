@@ -1,0 +1,1195 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "curve-quad-basic",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      5.0,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-cubic-inflection",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      4.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      3.0,
+                      10.0
+                    ],
+                    [
+                      7.0,
+                      -2.0
+                    ],
+                    [
+                      9.0,
+                      4.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-mixed-line",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      3.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      5.0,
+                      9.0
+                    ],
+                    [
+                      7.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      7.6,
+                      1.0
+                    ],
+                    [
+                      8.6,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      5.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-multi-subpath",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      3.0,
+                      8.0
+                    ],
+                    [
+                      5.0,
+                      8.0
+                    ],
+                    [
+                      6.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      6.5,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      7.5,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      5.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-degenerate",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      3.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      1.0,
+                      3.0
+                    ],
+                    [
+                      5.0,
+                      3.0
+                    ],
+                    [
+                      9.0,
+                      3.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      2.0,
+                      7.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      2.0,
+                      7.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      3.0,
+                      6.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      3.0,
+                      6.0
+                    ],
+                    [
+                      6.0,
+                      6.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      7.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      8.0,
+                      8.0
+                    ],
+                    [
+                      8.0,
+                      8.0
+                    ],
+                    [
+                      9.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-foldback-collinear",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      9.0,
+                      5.0
+                    ],
+                    [
+                      -1.0,
+                      5.0
+                    ],
+                    [
+                      5.0,
+                      5.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-cusp",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      6.0,
+                      7.0
+                    ],
+                    [
+                      1.0,
+                      7.0
+                    ],
+                    [
+                      6.0,
+                      2.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-reversed-axes",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            10.0,
+            0.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      4.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      3.0,
+                      10.0
+                    ],
+                    [
+                      7.0,
+                      -2.0
+                    ],
+                    [
+                      9.0,
+                      4.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-nonuniform-scale",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            1000.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      100.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      3.0,
+                      900.0
+                    ],
+                    [
+                      7.0,
+                      50.0
+                    ],
+                    [
+                      9.0,
+                      600.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-large-coordinates",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            1000000.0,
+            1000010.0
+          ],
+          "y_range": [
+            2000000.0,
+            2000010.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1000001.0,
+                      2000001.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      1000003.0,
+                      2000009.0
+                    ],
+                    [
+                      1000007.0,
+                      1999994.0
+                    ],
+                    [
+                      1000009.0,
+                      2000001.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-round-cap-join",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 8.0,
+              "cap": "round",
+              "join": "round",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      3.0,
+                      8.0
+                    ],
+                    [
+                      5.0,
+                      8.0
+                    ],
+                    [
+                      6.0,
+                      2.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      6.5,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      7.5,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      5.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-wide-thick",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 20.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      5.0,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-tolerance-agg",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.5,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      5.0,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-neg-coarse-80px",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 80.0,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      1.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      5.0,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      1.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "curve-neg-missing-segment",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [],
+          "paths": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "tolerance_px": 0.25,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      1.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      3.0,
+                      5.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      7.6,
+                      1.0
+                    ],
+                    [
+                      8.6,
+                      9.0
+                    ],
+                    [
+                      9.0,
+                      5.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "rois": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 6.0,
+      "cap": "square",
+      "join": "miter",
+      "miter_limit": 4.0,
+      "visible": true,
+      "points": [
+        [
+          2.0,
+          5.0
+        ],
+        [
+          8.0,
+          5.0
+        ],
+        [
+          2.0,
+          5.0
+        ]
+      ]
+    }
+  ],
+  "rois": [
+    {
+      "name": "shared-endpoint-cap",
+      "bounds": [
+        108,
+        220,
+        148,
+        260
+      ],
+      "invariant": "compare"
+    },
+    {
+      "name": "foldback-join",
+      "bounds": [
+        492,
+        220,
+        532,
+        260
+      ],
+      "invariant": "compare"
+    }
+  ]
+}

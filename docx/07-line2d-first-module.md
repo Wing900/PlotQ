@@ -17,7 +17,7 @@
 
 宽度单位为 typographic point，1 point = 1/72 inch；允许有限非负值，零宽度表示无 stroke。RGBA 为未预乘 sRGB，四通道分别限制在有限 [0, 1]。这些是 GX 初始输入契约，尚未对 Matplotlib 行为做完整对照。
 
-LineStyle 当前未直接表达 dash、marker、cap/join、clip、zorder、scale、transform、自动范围、axis 或 text；新增几何请求通过独立类型提供初期变换/描边选项。`finite_runs` 本身仍不处理 log scale 非法域、显示空间溢出或裁剪。后续适配器需要逐项报告实际支持状态，不能把初始类型当作完整 Matplotlib Line2D。
+LineStyle 当前未直接表达 dash、marker、cap/join、clip、zorder、scale、transform、自动范围、axis 或 text；Dash 通过 `LineDash` 独立请求提供 pattern/offset 与 dash cap/join，新增几何请求通过独立类型提供初期变换/描边选项。`finite_runs` 本身仍不处理 log scale 非法域、显示空间溢出或裁剪。后续适配器需要逐项报告实际支持状态，不能把初始类型当作完整 Matplotlib Line2D。
 
 ## 2. 身份与更新协议
 

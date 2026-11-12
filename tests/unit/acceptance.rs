@@ -178,3 +178,27 @@ fn gpu_line_v2_declares_render_completion_without_readback() -> gx_acceptance::R
     assert!(invalid.validate().is_err());
     Ok(())
 }
+
+#[test]
+fn calibrated_image_profile_requires_every_numeric_limit() -> gx_acceptance::Result<()> {
+    let value: serde_json::Value = serde_json::from_str(include_str!(
+        "../../acceptance/standards/gpu-line-close-v1.json"
+    ))?;
+    serde_json::from_value::<Standard>(value.clone())?.validate()?;
+    for field in [
+        "max_rgb_mae",
+        "max_rgb_rmse",
+        "max_changed_pixel_fraction",
+        "max_bbox_edge_difference_px",
+        "min_ssim",
+    ] {
+        let mut incomplete = value.clone();
+        incomplete["image_thresholds"][field] = serde_json::Value::Null;
+        let standard: Standard = serde_json::from_value(incomplete.clone())?;
+        assert!(standard.validate().is_err(), "accepted absent {field}");
+        // Pending calibration remains a valid configuration, never an image PASS.
+        incomplete["thresholds_calibrated"] = serde_json::json!(false);
+        serde_json::from_value::<Standard>(incomplete)?.validate()?;
+    }
+    Ok(())
+}

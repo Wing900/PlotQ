@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "generator": "triangle-wave-v1",
+  "mode": "static",
+  "points": 128,
+  "warmup_frames": 10,
+  "measured_frames": 40,
+  "cap": "square",
+  "join": "bevel",
+  "width_points": 2.0
+}

@@ -1,0 +1,80 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    2.5
+  ],
+  "lines": [],
+  "paths": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 3.0,
+      "cap": "butt",
+      "join": "miter",
+      "miter_limit": 4.0,
+      "visible": true,
+      "tolerance_px": 0.25,
+      "commands": [
+        {
+          "code": "move",
+          "points": [
+            [
+              2.0,
+              0.4
+            ]
+          ]
+        },
+        {
+          "code": "line",
+          "points": [
+            [
+              8.0,
+              0.5
+            ]
+          ]
+        },
+        {
+          "code": "line",
+          "points": [
+            [
+              7.6,
+              2.1
+            ]
+          ]
+        },
+        {
+          "code": "line",
+          "points": [
+            [
+              2.4,
+              1.9
+            ]
+          ]
+        },
+        {
+          "code": "close",
+          "points": []
+        }
+      ]
+    }
+  ],
+  "rois": []
+}

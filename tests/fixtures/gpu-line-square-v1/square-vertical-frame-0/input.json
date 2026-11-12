@@ -1,0 +1,67 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "lines": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 6.0,
+      "cap": "square",
+      "join": "miter",
+      "miter_limit": 4.0,
+      "visible": true,
+      "points": [
+        [
+          5.0,
+          1.0
+        ],
+        [
+          5.0,
+          9.0
+        ]
+      ]
+    }
+  ],
+  "rois": [
+    {
+      "name": "top-cap",
+      "bounds": [
+        300,
+        32,
+        340,
+        72
+      ],
+      "invariant": "compare"
+    },
+    {
+      "name": "bottom-cap",
+      "bounds": [
+        300,
+        408,
+        340,
+        448
+      ],
+      "invariant": "compare"
+    }
+  ]
+}

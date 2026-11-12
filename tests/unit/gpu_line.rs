@@ -203,7 +203,12 @@ fn appearance_scope_and_width_quantization_are_explicit() -> Result<(), Box<dyn 
             miter_limit: 4.0,
         }
         .validate()
-        .is_err()
+        .is_ok()
+    );
+    assert_eq!(LineCapabilities::CURRENT.butt_cap, LineSupport::Implemented);
+    assert_eq!(
+        LineCapabilities::CURRENT.square_cap,
+        LineSupport::Implemented
     );
     assert_eq!(
         LineCapabilities::CURRENT.round_cap,
@@ -217,6 +222,169 @@ fn appearance_scope_and_width_quantization_are_explicit() -> Result<(), Box<dyn 
     assert_eq!(view.width_px(72.0)?, 100.0);
     assert_eq!(view.width_px(0.0)?, 0.0);
     assert!(view.width_px(-1.0).is_err());
+    Ok(())
+}
+
+#[test]
+fn square_cap_keeps_segment_geometry_and_draw_count() -> Result<(), Box<dyn std::error::Error>> {
+    let line = make_line(vec![[0.0, 0.0], [5.0, 5.0], [10.0, 0.0]])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    let prepared = outcome.prepared;
+    let butt = LineResourcePlan::from_prepared_with(prepared, LineAppearance::default(), 8)?;
+    let square = LineResourcePlan::from_prepared_with(
+        prepared,
+        LineAppearance {
+            cap: LineCap::Square,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(square.segment_vertex_count, butt.segment_vertex_count);
+    assert_eq!(square.join_vertex_count, butt.join_vertex_count);
+    assert_eq!(square.disc_vertex_count, 0);
+    assert_eq!(square.disc_draw_calls, 0);
+    assert_eq!(square.draw_calls, butt.draw_calls);
+    assert_eq!(square.total_vertex_count, butt.total_vertex_count);
+    Ok(())
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct SquareEnds {
+    start_left: [f64; 2],
+    start_right: [f64; 2],
+    end_left: [f64; 2],
+    end_right: [f64; 2],
+}
+
+/// Test-only reference for the WGSL square-cap terminal cross-sections.
+///
+/// `first` and `last` are screen-space endpoints. The start edge is moved
+/// backward along the outgoing direction, and the last edge forward along the
+/// incoming direction, by half_width. Both edges keep the same left/right
+/// normal ordering as the Butt segment strip.
+fn square_ends(
+    first: [f64; 2],
+    start_next: [f64; 2],
+    end_prev: [f64; 2],
+    last: [f64; 2],
+    half_width: f64,
+) -> SquareEnds {
+    let normalize = |v: [f64; 2]| {
+        let len = (v[0] * v[0] + v[1] * v[1]).sqrt();
+        if len <= 1e-6 {
+            return [0.0, 0.0];
+        }
+        [v[0] / len, v[1] / len]
+    };
+    let perp = |v: [f64; 2]| [-v[1], v[0]];
+    let start_dir = normalize([start_next[0] - first[0], start_next[1] - first[1]]);
+    let start_n = perp(start_dir);
+    let end_dir = normalize([last[0] - end_prev[0], last[1] - end_prev[1]]);
+    let end_n = perp(end_dir);
+    SquareEnds {
+        start_left: [
+            first[0] - start_dir[0] * half_width + start_n[0] * half_width,
+            first[1] - start_dir[1] * half_width + start_n[1] * half_width,
+        ],
+        start_right: [
+            first[0] - start_dir[0] * half_width - start_n[0] * half_width,
+            first[1] - start_dir[1] * half_width - start_n[1] * half_width,
+        ],
+        end_left: [
+            last[0] + end_dir[0] * half_width + end_n[0] * half_width,
+            last[1] + end_dir[1] * half_width + end_n[1] * half_width,
+        ],
+        end_right: [
+            last[0] + end_dir[0] * half_width - end_n[0] * half_width,
+            last[1] + end_dir[1] * half_width - end_n[1] * half_width,
+        ],
+    }
+}
+
+#[test]
+fn square_cap_extends_both_ends_half_width_in_screen_space() {
+    let horizontal = square_ends(
+        [100.0, 200.0],
+        [300.0, 200.0],
+        [100.0, 200.0],
+        [300.0, 200.0],
+        5.0,
+    );
+    assert_close(horizontal.start_left, [95.0, 205.0], 1e-12);
+    assert_close(horizontal.start_right, [95.0, 195.0], 1e-12);
+    assert_close(horizontal.end_left, [305.0, 205.0], 1e-12);
+    assert_close(horizontal.end_right, [305.0, 195.0], 1e-12);
+
+    let vertical = square_ends(
+        [100.0, 100.0],
+        [100.0, 300.0],
+        [100.0, 100.0],
+        [100.0, 300.0],
+        5.0,
+    );
+    assert_close(vertical.start_left, [95.0, 95.0], 1e-12);
+    assert_close(vertical.start_right, [105.0, 95.0], 1e-12);
+    assert_close(vertical.end_left, [95.0, 305.0], 1e-12);
+    assert_close(vertical.end_right, [105.0, 305.0], 1e-12);
+
+    let diagonal = square_ends([0.0, 0.0], [100.0, 100.0], [0.0, 0.0], [100.0, 100.0], 5.0);
+    assert_close(diagonal.start_left, [-7.071_067_811_865_475, 0.0], 1e-12);
+    assert_close(diagonal.start_right, [0.0, -7.071_067_811_865_475], 1e-12);
+    assert_close(diagonal.end_left, [100.0, 107.071_067_811_865_48], 1e-12);
+    assert_close(diagonal.end_right, [107.071_067_811_865_48, 100.0], 1e-12);
+}
+
+#[test]
+fn square_cap_uses_transformed_direction_for_reversed_axis()
+-> Result<(), Box<dyn std::error::Error>> {
+    let reversed = LineView::from_ranges([10.0, 0.0], [0.0, 10.0], [800.0, 600.0], 100.0)?;
+    let first = reversed.transform().map([2.0, 5.0])?;
+    let last = reversed.transform().map([8.0, 5.0])?;
+    assert!(first[0] > last[0]);
+    let ends = square_ends(first, last, first, last, 5.0);
+    // Screen direction is right-to-left; both extensions still move outward.
+    assert_close(ends.start_left, [first[0] + 5.0, first[1] - 5.0], 1e-12);
+    assert_close(ends.start_right, [first[0] + 5.0, first[1] + 5.0], 1e-12);
+    assert_close(ends.end_left, [last[0] - 5.0, last[1] - 5.0], 1e-12);
+    assert_close(ends.end_right, [last[0] - 5.0, last[1] + 5.0], 1e-12);
+    Ok(())
+}
+
+#[test]
+fn square_cap_does_not_extend_a_zero_screen_direction() {
+    let ends = square_ends([50.0, 50.0], [50.0, 50.0], [50.0, 50.0], [50.0, 50.0], 5.0);
+    assert_eq!(ends.start_left, [50.0, 50.0]);
+    assert_eq!(ends.start_right, [50.0, 50.0]);
+    assert_eq!(ends.end_left, [50.0, 50.0]);
+    assert_eq!(ends.end_right, [50.0, 50.0]);
+}
+
+#[test]
+fn square_cap_keeps_nan_runs_separate() -> Result<(), Box<dyn std::error::Error>> {
+    let line = make_line(vec![
+        [1.0, 5.0],
+        [4.0, 5.0],
+        [f64::NAN, 0.0],
+        [6.0, 5.0],
+        [9.0, 5.0],
+    ])?;
+    let mut preparer = LinePreparer::default();
+    let outcome = preparer.prepare(&line, &view()?)?;
+    assert_eq!(outcome.prepared.runs(), &[0..2, 2..4]);
+    let plan = LineResourcePlan::from_prepared_with(
+        outcome.prepared,
+        LineAppearance {
+            cap: LineCap::Square,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        },
+        8,
+    )?;
+    assert_eq!(plan.run_count, 2);
+    assert_eq!(plan.draw_calls, 4);
+    assert_eq!(plan.disc_vertex_count, 0);
     Ok(())
 }
 

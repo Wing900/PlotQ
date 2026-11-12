@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "generator": "triangle-wave-v1",
+  "mode": "pan",
+  "points": 128,
+  "warmup_frames": 10,
+  "measured_frames": 40,
+  "cap": "round",
+  "join": "round",
+  "width_points": 2.0,
+  "dash": {
+    "pattern": [
+      6,
+      3
+    ],
+    "offset": 0.0,
+    "cap": "round",
+    "join": "round",
+    "miter_limit": 4.0
+  },
+  "pan_zoom": false
+}

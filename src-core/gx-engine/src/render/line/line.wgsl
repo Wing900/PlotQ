@@ -5,16 +5,28 @@
 // See LICENSE-pygfx.txt and NOTICE.md next to this file. This is an independent
 // static 2D subset; it does not use pygfx's Python shader templates or runtime.
 //
-// Butt/Miter/Bevel use two triangle strips per finite run:
+// Butt/Miter/Bevel/Square use two triangle strips per finite run:
 //   1. segment strip: six virtual vertices per node, only cross-node quads live;
 //   2. join strip: six virtual vertices per node, only the join triangles live.
-// Round caps/joins replace the join strip with a triangle-list fan pass. End
-// caps use a full disc of radius half_width. Interior joins emit the exterior
-// arc sector plus the interior join triangle; the interior triangle is hidden
-// under normal-length segments and becomes visible when both adjacent screen
+// Square caps move the first node's start cross-section backward and the last
+// node's end cross-section forward by half_width along the screen-space
+// segment direction; the existing segment strip covers the extension without
+// extra vertices or draws. The formula follows Agg math_stroke::calc_cap's
+// square_cap branch (Matplotlib solid_capstyle="projecting"). Round caps/joins
+// replace the join strip with a triangle-list fan pass. End caps use a full
+// disc of radius half_width. Interior joins emit the exterior arc sector plus
+// the interior join triangle; the interior triangle is hidden under
+// normal-length segments and becomes visible when both adjacent screen
 // segments are shorter than half_width, matching Agg's stroke outline.
 // No fragment shape discards or alpha AA are used; the outer MSAA target
 // handles edge antialiasing.
+//
+// Closed subpaths carry `RUN_CLOSED` in their generated run id. Their point
+// sequence repeats the last distinct vertex and the subpath start, so the seam
+// is an ordinary interior join and the closing chord is an ordinary segment.
+// The only closed-specific rule is that a closed run never grows an end cap.
+
+const RUN_CLOSED: u32 = 0x80000000u;
 
 struct Uniforms {
     anchor_offset: vec2<f32>,
@@ -25,7 +37,7 @@ struct Uniforms {
     color: vec4<f32>,
     point_count: u32,
     join_mode: u32,      // 0 miter, 1 bevel, 2 round
-    cap_mode: u32,       // 0 butt, 1 round
+    cap_mode: u32,       // 0 butt, 1 round, 2 square
     arc_segments: u32,   // triangle-list fan sectors per disc
 };
 
@@ -62,6 +74,12 @@ fn safe_normalize(v: vec2<f32>) -> vec2<f32> {
     return v / len;
 }
 
+// A closed run repeats its first and last vertex, so its first node already
+// has a live predecessor and its last node must not grow a terminal cap.
+fn run_is_closed(run: u32) -> bool {
+    return (run & RUN_CLOSED) != 0u;
+}
+
 // Segment pass:
 // V0=end_left, V1=end_right, V2=end_right,
 // V3=start_left, V4=start_left, V5=start_right.
@@ -82,15 +100,32 @@ fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) ve
 
     if (has_prev) {
         let prev = screen_point(points[node - 1u]);
-        let n = safe_normalize(perp(p - prev));
+        let dir = safe_normalize(p - prev);
+        let n = perp(dir);
         end_left = p + n * u.half_width;
         end_right = p - n * u.half_width;
+        // Square end cap: move the run's terminal cross-section forward by
+        // half_width along the incoming screen direction. The extension keeps
+        // the same side order, so the existing segment strip fills the square.
+        if (!has_next && u.cap_mode == 2u && !run_is_closed(run)) {
+            end_left = p + dir * u.half_width + n * u.half_width;
+            end_right = p + dir * u.half_width - n * u.half_width;
+        }
     }
     if (has_next) {
         let next = screen_point(points[node + 1u]);
-        let n = safe_normalize(perp(next - p));
+        let dir = safe_normalize(next - p);
+        let n = perp(dir);
         start_left = p + n * u.half_width;
         start_right = p - n * u.half_width;
+        // Square start cap: move the run's initial cross-section backward by
+        // half_width along the outgoing screen direction. This is the start
+        // edge consumed by the first live segment-strip quad; the node's
+        // end_* pair is unused at a run start.
+        if (!has_prev && u.cap_mode == 2u && !run_is_closed(run)) {
+            start_left = p - dir * u.half_width + n * u.half_width;
+            start_right = p - dir * u.half_width - n * u.half_width;
+        }
     }
 
     var corners = array<vec2<f32>, 6>(
@@ -191,6 +226,14 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
 
     let has_prev = node > 0u && run_ids[node - 1u] == run_ids[node];
     let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run_ids[node];
+
+    // Interior-only guard. The curve route submits every generated node in one
+    // range, so a run boundary must stay degenerate instead of emitting a full
+    // disc. The solid route only ever submits interior nodes, for which this is
+    // a no-op.
+    if (!has_prev || !has_next) {
+        return to_ndc(p);
+    }
 
     var start_angle = 0.0;
     var sweep = 6.283185307179586;

@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "profile": "gpu-line-close-v1",
+  "producer": "matplotlib 3.11.2 / Agg (official_agg_validation.py)",
+  "frames": [
+    {
+      "id": "close-triangle-frame-0",
+      "path": "cases/close-triangle/frame-0/reference.png",
+      "reference_sha256": "4b995d943450be14311653437ecc0c77d87d716e55388a6e05a71ec9c6042cf0"
+    },
+    {
+      "id": "close-rect-frame-0",
+      "path": "cases/close-rect/frame-0/reference.png",
+      "reference_sha256": "2e08d7e3d8536ad9e107aa68f160f8dac7eaef9b1f8fab3b6b7acd983d8c1c63"
+    },
+    {
+      "id": "close-concave-frame-0",
+      "path": "cases/close-concave/frame-0/reference.png",
+      "reference_sha256": "7b9c4ba99d68ca75b28a0d78ccff34c11e2facc155559cad2723ed376b937b77"
+    },
+    {
+      "id": "close-quad-frame-0",
+      "path": "cases/close-quad/frame-0/reference.png",
+      "reference_sha256": "d7ab117a96eaef36576f9e1e9b9c0387526e8900ba36c2f7d8d0c20713b0c3c4"
+    },
+    {
+      "id": "close-mixed-frame-0",
+      "path": "cases/close-mixed/frame-0/reference.png",
+      "reference_sha256": "b8eb88e999eb00a6373d534023af4e28ecb0d78363f0bfcb175ef46a519e04ca"
+    },
+    {
+      "id": "close-sharp-seam-frame-0",
+      "path": "cases/close-sharp-seam/frame-0/reference.png",
+      "reference_sha256": "cea6635718814c46f3f327c750c22b48c43f4408e2c1f354ad86fb1e2b4e44a5"
+    },
+    {
+      "id": "close-fold-back-frame-0",
+      "path": "cases/close-fold-back/frame-0/reference.png",
+      "reference_sha256": "bdeae56406731bb832450a4325bf0f79e6b93f70058e558ce20ed3e85914c61b"
+    },
+    {
+      "id": "close-duplicate-endpoint-frame-0",
+      "path": "cases/close-duplicate-endpoint/frame-0/reference.png",
+      "reference_sha256": "4b995d943450be14311653437ecc0c77d87d716e55388a6e05a71ec9c6042cf0"
+    },
+    {
+      "id": "close-degenerate-single-frame-0",
+      "path": "cases/close-degenerate-single/frame-0/reference.png",
+      "reference_sha256": "df036f4ca0e42eb0f271fa13acb30ead597adbef67a3dff0323901dce7297812"
+    },
+    {
+      "id": "close-degenerate-all-duplicate-frame-0",
+      "path": "cases/close-degenerate-all-duplicate/frame-0/reference.png",
+      "reference_sha256": "df036f4ca0e42eb0f271fa13acb30ead597adbef67a3dff0323901dce7297812"
+    },
+    {
+      "id": "close-degenerate-two-frame-0",
+      "path": "cases/close-degenerate-two/frame-0/reference.png",
+      "reference_sha256": "ec79533838803f686b28636993ed42667228231a841d591bb077249296f402bd"
+    },
+    {
+      "id": "close-degenerate-two-round-frame-0",
+      "path": "cases/close-degenerate-two-round/frame-0/reference.png",
+      "reference_sha256": "70be96fc089370b5cb2c3e3c315ceed15e935f3a1f34dc178d65471cb0567965"
+    },
+    {
+      "id": "close-multi-subpath-frame-0",
+      "path": "cases/close-multi-subpath/frame-0/reference.png",
+      "reference_sha256": "cc2e1efe0d7b1b9893745d5d8ce4823add306edae14b0639c57ab94691f4004e"
+    },
+    {
+      "id": "close-joins-miter-frame-0",
+      "path": "cases/close-joins-miter/frame-0/reference.png",
+      "reference_sha256": "2e08d7e3d8536ad9e107aa68f160f8dac7eaef9b1f8fab3b6b7acd983d8c1c63"
+    },
+    {
+      "id": "close-joins-bevel-frame-0",
+      "path": "cases/close-joins-bevel/frame-0/reference.png",
+      "reference_sha256": "0ffe1b3a172f75579a98a24ce24f6d6e9c0af0916ead7aaef640090a64630d18"
+    },
+    {
+      "id": "close-joins-round-frame-0",
+      "path": "cases/close-joins-round/frame-0/reference.png",
+      "reference_sha256": "6ea7693a42f59f0f53a8b058d79e709e12f4a4551d8ddf688785ac0d1103c4ca"
+    },
+    {
+      "id": "close-caps-butt-frame-0",
+      "path": "cases/close-caps-butt/frame-0/reference.png",
+      "reference_sha256": "2e08d7e3d8536ad9e107aa68f160f8dac7eaef9b1f8fab3b6b7acd983d8c1c63"
+    },
+    {
+      "id": "close-caps-round-frame-0",
+      "path": "cases/close-caps-round/frame-0/reference.png",
+      "reference_sha256": "2e08d7e3d8536ad9e107aa68f160f8dac7eaef9b1f8fab3b6b7acd983d8c1c63"
+    },
+    {
+      "id": "close-caps-square-frame-0",
+      "path": "cases/close-caps-square/frame-0/reference.png",
+      "reference_sha256": "2e08d7e3d8536ad9e107aa68f160f8dac7eaef9b1f8fab3b6b7acd983d8c1c63"
+    },
+    {
+      "id": "close-reversed-axis-frame-0",
+      "path": "cases/close-reversed-axis/frame-0/reference.png",
+      "reference_sha256": "03fd0ed151b8638b68869b4cf0702ca5b690b31838128b4cb13d983c81290c21"
+    },
+    {
+      "id": "close-nonuniform-scale-frame-0",
+      "path": "cases/close-nonuniform-scale/frame-0/reference.png",
+      "reference_sha256": "ed3892e9ceb1678f479bffa38dd9372ae1e924716fefbba2708709808f81e04b"
+    },
+    {
+      "id": "close-large-coords-frame-0",
+      "path": "cases/close-large-coords/frame-0/reference.png",
+      "reference_sha256": "4b995d943450be14311653437ecc0c77d87d716e55388a6e05a71ec9c6042cf0"
+    },
+    {
+      "id": "close-wide-line-frame-0",
+      "path": "cases/close-wide-line/frame-0/reference.png",
+      "reference_sha256": "57e2f8485eb0c4df2191ae512f34c87528827aba293711d34549ec30b768df4f"
+    },
+    {
+      "id": "close-command-boundary-frame-0",
+      "path": "cases/close-command-boundary/frame-0/reference.png",
+      "reference_sha256": "8049276c5c71bb383f8c08cd3fab604b1978747244a8c870445afe1906221037"
+    },
+    {
+      "id": "close-command-boundary-frame-1",
+      "path": "cases/close-command-boundary/frame-1/reference.png",
+      "reference_sha256": "dcbb670e217e0d1aca0e08ab381318bbe6c143ae1a183fb904895d76c376a31f"
+    },
+    {
+      "id": "close-command-boundary-frame-2",
+      "path": "cases/close-command-boundary/frame-2/reference.png",
+      "reference_sha256": "83a645900395e29a7e6f9b0049dc6fb67442c76c7f95608165eddc21b32ac9db"
+    },
+    {
+      "id": "close-command-boundary-frame-3",
+      "path": "cases/close-command-boundary/frame-3/reference.png",
+      "reference_sha256": "b16396ecafd924e779ed9a05799e68b76e6653f90d79941932d00243b8fb16e3"
+    },
+    {
+      "id": "close-open-toggle-frame-0",
+      "path": "cases/close-open-toggle/frame-0/reference.png",
+      "reference_sha256": "e21e309884ada820aac431d969d3ec9b28605cd07b84331d3d489adc26279622"
+    },
+    {
+      "id": "close-open-toggle-frame-1",
+      "path": "cases/close-open-toggle/frame-1/reference.png",
+      "reference_sha256": "db7f6a52fcc58073df1ded342eafdf37bf8edac5a1a9fbdc1465605eea72d5ed"
+    },
+    {
+      "id": "close-after-close-frame-0",
+      "path": "cases/close-after-close/frame-0/reference.png",
+      "reference_sha256": "dcccc190a877bb077b416c72452a981faae897d40b59e1d4aab8b8dcb51facde"
+    },
+    {
+      "id": "close-neg-missing-edge-frame-0",
+      "path": "cases/close-neg-missing-edge/frame-0/reference.png",
+      "reference_sha256": "d2559bda1e7f54f6fe4dfa4b05b580d303d70bf403a4a1c17aba0a1157611ab3"
+    },
+    {
+      "id": "close-neg-round-cap-frame-0",
+      "path": "cases/close-neg-round-cap/frame-0/reference.png",
+      "reference_sha256": "6d97946e16b1bf89347fa3708bfbbe909600167faeeabe9ebd4603d1f5ebb802"
+    },
+    {
+      "id": "close-neg-joined-frame-0",
+      "path": "cases/close-neg-joined/frame-0/reference.png",
+      "reference_sha256": "67a90a801a72a8841e12ffc47d3c8561c9786bc7960ebdc0233176b8f76934b2"
+    }
+  ]
+}

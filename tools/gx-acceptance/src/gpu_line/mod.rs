@@ -16,7 +16,14 @@ const EXPERIMENT: &str = "experiments/2026-11-11-gpu-line";
 pub(crate) fn supports_profile(id: &str) -> bool {
     matches!(
         id,
-        "gpu-line-v1" | "gpu-line-v2" | "gpu-line-round-v1" | "gpu-line-round-v2"
+        "gpu-line-v1"
+            | "gpu-line-v2"
+            | "gpu-line-round-v1"
+            | "gpu-line-round-v2"
+            | "gpu-line-square-v1"
+            | "gpu-line-dash-v1"
+            | "gpu-line-curve-v1"
+            | "gpu-line-close-v1"
     )
 }
 

@@ -30,6 +30,14 @@ impl Revision {
     pub const fn value(self) -> u64 {
         self.0
     }
+
+    /// Wrap an already validated commit stamp.
+    ///
+    /// This is crate-internal so sibling model types can advance their own
+    /// revision sequences without exposing unchecked construction publicly.
+    pub(crate) const fn from_committed(value: u64) -> Self {
+        Self(value)
+    }
 }
 
 /// Owned, contiguous f64 input; the committed model exposes read-only slices.

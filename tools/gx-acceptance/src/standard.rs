@@ -47,7 +47,7 @@ pub struct ImageThresholds {
     pub max_changed_pixel_fraction: Option<f64>,
     /// Maximum foreground bounding-box edge displacement in pixels.
     pub max_bbox_edge_difference_px: Option<f64>,
-    /// Minimum SSIM; current runner does not implement SSIM.
+    /// Minimum block SSIM, independently recomputed from decoded image pixels.
     pub min_ssim: Option<f64>,
 }
 
@@ -217,6 +217,20 @@ impl Standard {
         {
             workspace_path(Path::new("."), path)?;
         }
+        if self.required_gates.contains(&Gate::Image)
+            && self.thresholds_calibrated
+            && [
+                self.image_thresholds.max_rgb_mae,
+                self.image_thresholds.max_rgb_rmse,
+                self.image_thresholds.max_changed_pixel_fraction,
+                self.image_thresholds.max_bbox_edge_difference_px,
+                self.image_thresholds.min_ssim,
+            ]
+            .iter()
+            .any(Option::is_none)
+        {
+            return Err("calibrated image thresholds require MAE, RMSE, changed-pixel fraction, bbox and SSIM limits".into());
+        }
         for value in [
             self.image_thresholds.max_rgb_mae,
             self.image_thresholds.max_rgb_rmse,
@@ -254,10 +268,18 @@ impl Standard {
         if self.id == "gpu-line-v1" && self.performance.endpoint != ENDPOINT_READBACK {
             return Err("gpu-line-v1 requires the CPU-readable-RGBA endpoint".into());
         }
-        if matches!(self.id.as_str(), "gpu-line-v2" | "gpu-line-round-v2")
-            && self.performance.endpoint != ENDPOINT_RENDER_COMPLETION
+        if matches!(
+            self.id.as_str(),
+            "gpu-line-v2"
+                | "gpu-line-round-v2"
+                | "gpu-line-square-v1"
+                | "gpu-line-curve-v1"
+                | "gpu-line-close-v1"
+        ) && self.performance.endpoint != ENDPOINT_RENDER_COMPLETION
         {
-            return Err("gpu-line-v2 requires the render-target completion endpoint".into());
+            return Err(
+                "this GPU line profile requires the render-target completion endpoint".into(),
+            );
         }
         if self.id == "gpu-line-round-v1" && self.performance.endpoint != ENDPOINT_READBACK {
             return Err("historical Round v1 requires the readback endpoint".into());

@@ -1,0 +1,1946 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "square-horizontal",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                220,
+                88,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                220,
+                592,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-vertical",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  5.0,
+                  1.0
+                ],
+                [
+                  5.0,
+                  9.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "top-cap",
+              "bounds": [
+                300,
+                32,
+                340,
+                72
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "bottom-cap",
+              "bounds": [
+                300,
+                408,
+                340,
+                448
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-diagonal",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  1.0
+                ],
+                [
+                  9.0,
+                  9.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "bottom-left-cap",
+              "bounds": [
+                44,
+                412,
+                92,
+                460
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "top-right-cap",
+              "bounds": [
+                548,
+                20,
+                596,
+                68
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-reverse-x",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            10.0,
+            0.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "right-end-cap",
+              "bounds": [
+                488,
+                220,
+                528,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "left-end-cap",
+              "bounds": [
+                112,
+                220,
+                152,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-reverse-y",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            10.0,
+            0.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  5.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  8.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "bottom-end-cap",
+              "bounds": [
+                300,
+                360,
+                340,
+                400
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "top-end-cap",
+              "bounds": [
+                300,
+                80,
+                340,
+                120
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-two-point-short",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 20.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  4.9,
+                  5.0
+                ],
+                [
+                  5.1,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "short-both-caps",
+              "bounds": [
+                288,
+                212,
+                352,
+                268
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-duplicate-points",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  5.0
+                ],
+                [
+                  5.0,
+                  5.0
+                ],
+                [
+                  5.0,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                220,
+                88,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                220,
+                592,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-nan-multi-run",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  5.0
+                ],
+                [
+                  4.0,
+                  5.0
+                ],
+                null,
+                [
+                  6.0,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-outer-cap",
+              "bounds": [
+                48,
+                220,
+                88,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "left-run-end-cap",
+              "bounds": [
+                240,
+                220,
+                272,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-run-start-cap",
+              "bounds": [
+                376,
+                220,
+                408,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-outer-cap",
+              "bounds": [
+                552,
+                220,
+                592,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "gap-must-stay-empty",
+              "bounds": [
+                280,
+                220,
+                360,
+                260
+              ],
+              "invariant": "empty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-inf-break",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  3.0
+                ],
+                [
+                  4.0,
+                  3.0
+                ],
+                [
+                  3.0,
+                  "inf"
+                ],
+                [
+                  6.0,
+                  7.0
+                ],
+                [
+                  9.0,
+                  7.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "inf-gap-must-stay-empty",
+              "bounds": [
+                280,
+                124,
+                360,
+                360
+              ],
+              "invariant": "empty"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-join-miter",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 8.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  8.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "start-cap",
+              "bounds": [
+                112,
+                368,
+                144,
+                400
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "end-cap",
+              "bounds": [
+                304,
+                80,
+                336,
+                112
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "miter-join",
+              "bounds": [
+                296,
+                356,
+                344,
+                404
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-join-bevel",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 8.0,
+              "cap": "square",
+              "join": "bevel",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  8.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "start-cap",
+              "bounds": [
+                112,
+                368,
+                144,
+                400
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "end-cap",
+              "bounds": [
+                304,
+                80,
+                336,
+                112
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "bevel-join",
+              "bounds": [
+                296,
+                356,
+                344,
+                404
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-join-round",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 8.0,
+              "cap": "square",
+              "join": "round",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  2.0
+                ],
+                [
+                  5.0,
+                  8.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "start-cap",
+              "bounds": [
+                112,
+                368,
+                144,
+                400
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "end-cap",
+              "bounds": [
+                304,
+                80,
+                336,
+                112
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "round-join",
+              "bounds": [
+                296,
+                356,
+                344,
+                404
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-foldback",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ],
+                [
+                  2.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "shared-endpoint-cap",
+              "bounds": [
+                108,
+                220,
+                148,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "foldback-join",
+              "bounds": [
+                492,
+                220,
+                532,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-multi-line",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  3.0
+                ],
+                [
+                  9.0,
+                  3.0
+                ]
+              ]
+            },
+            {
+              "id": 2,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 4.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  5.0,
+                  1.0
+                ],
+                [
+                  5.0,
+                  9.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "square-left-cap",
+              "bounds": [
+                48,
+                316,
+                88,
+                356
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "square-right-cap",
+              "bounds": [
+                552,
+                316,
+                592,
+                356
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "butt-top-cap",
+              "bounds": [
+                304,
+                32,
+                336,
+                64
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "butt-bottom-cap",
+              "bounds": [
+                304,
+                416,
+                336,
+                448
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-cap-switch",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "butt",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                220,
+                88,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                220,
+                592,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                220,
+                88,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                220,
+                592,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-data-update",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  3.0
+                ],
+                [
+                  9.0,
+                  3.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                316,
+                88,
+                356
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                316,
+                592,
+                356
+              ],
+              "invariant": "compare"
+            }
+          ]
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1.0,
+                  7.0
+                ],
+                [
+                  9.0,
+                  7.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                48,
+                124,
+                88,
+                164
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                552,
+                124,
+                592,
+                164
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-view-update",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  3.0,
+                  3.0
+                ],
+                [
+                  7.0,
+                  7.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "lower-left-cap",
+              "bounds": [
+                172,
+                316,
+                212,
+                356
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "upper-right-cap",
+              "bounds": [
+                428,
+                124,
+                468,
+                164
+              ],
+              "invariant": "compare"
+            }
+          ]
+        },
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            2.0,
+            8.0
+          ],
+          "y_range": [
+            2.0,
+            8.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  3.0,
+                  3.0
+                ],
+                [
+                  7.0,
+                  7.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "lower-left-cap",
+              "bounds": [
+                88,
+                380,
+                128,
+                420
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "upper-right-cap",
+              "bounds": [
+                512,
+                60,
+                552,
+                100
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-resize",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                112,
+                220,
+                144,
+                260
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                496,
+                220,
+                528,
+                260
+              ],
+              "invariant": "compare"
+            }
+          ]
+        },
+        {
+          "width": 400,
+          "height": 300,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                64,
+                132,
+                96,
+                168
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                304,
+                132,
+                336,
+                168
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-dpi-200",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 200.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  2.0,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "left-cap",
+              "bounds": [
+                112,
+                216,
+                144,
+                264
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "right-cap",
+              "bounds": [
+                496,
+                216,
+                528,
+                264
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "square-large-offset",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            1000000000000.0,
+            1000000000001.0
+          ],
+          "y_range": [
+            -1.0,
+            1.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 3.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  1000000000000.125,
+                  0.25
+                ],
+                [
+                  1000000000000.5,
+                  0.8
+                ],
+                [
+                  1000000000000.875,
+                  0.6
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "start-cap",
+              "bounds": [
+                64,
+                160,
+                96,
+                200
+              ],
+              "invariant": "compare"
+            },
+            {
+              "name": "end-cap",
+              "bounds": [
+                544,
+                76,
+                576,
+                116
+              ],
+              "invariant": "compare"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": []
+            }
+          ],
+          "rois": []
+        }
+      ]
+    },
+    {
+      "id": "single",
+      "frames": [
+        {
+          "width": 640,
+          "height": 480,
+          "dpi": 100.0,
+          "background": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "x_range": [
+            0.0,
+            10.0
+          ],
+          "y_range": [
+            0.0,
+            10.0
+          ],
+          "lines": [
+            {
+              "id": 1,
+              "color": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ],
+              "width_points": 6.0,
+              "cap": "square",
+              "join": "miter",
+              "miter_limit": 4.0,
+              "visible": true,
+              "points": [
+                [
+                  5.0,
+                  5.0
+                ]
+              ]
+            }
+          ],
+          "rois": [
+            {
+              "name": "single-point-must-stay-empty",
+              "bounds": [
+                312,
+                232,
+                328,
+                248
+              ],
+              "invariant": "empty"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

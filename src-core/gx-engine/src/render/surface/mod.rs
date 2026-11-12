@@ -291,6 +291,7 @@ impl<'window> SurfaceRenderer<'window> {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX window line encoder"),
             });
+        self.line.encode_compute(&mut encoder, &plan)?;
         {
             let (attachment, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&view)),

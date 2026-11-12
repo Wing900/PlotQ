@@ -16,6 +16,7 @@
 4. 写清输入、输出、模块边界、假设 ID、支持和排除的语义、对照场景、成功标准、失败与停止条件。
 5. 判断走模块优先还是探索优先。没有实验价值的确定性修复可直接开发和回归，无须人为制造实验。
 6. 选择版本化验收 profile，用 `cargo accept plan --standard <path>` 查看 required、当前执行能力和证据需求。plan 退出 0 只表示配置有效；运行能力与用户授权分别检查。命令接口及当前限制见 [统一验收入口](10-unified-acceptance.md)。
+7. 在任务卡写文件职责表、依赖方向、状态 owner 和 CPU/GPU 成本位置；按 [04 第 3.1 节](04-performance-code-standard.md#31-解耦实现开工与交付的必需条件) 预判拆分。单文件约 500 行触发职责审查，约 800 行以上须拆分或给出明确保留理由。不得先把功能全部堆入大文件，再留给下一位清理。
 
 开工交付：集中在 tmp 的任务指令、所选 profile/计划以及明确的第一个实现动作。性能预算以待验证目标标注。
 
@@ -89,7 +90,7 @@ experiments/ 的小型独立 Rust 原型
 
 图表验收采用语义 + 图像双闸门；细则见 [05](05-validation-and-baselines.md)。缺图、空白图、旧帧、隐藏标签、降采样、静默 CPU 回退均不能获得正常通过状态。
 
-统一工具逐项报告工程、语义、图像、资源、性能状态；FAIL 优先，其后为 REVIEW_REQUIRED，再反映 NOT_RUN/UNSUPPORTED。required 任一缺项时整体不得 PASS；optional 不能补偿。engineering profile 的 PASS 仅代表该范围，无法代替 stroke 五闸完整验收。当前阈值全 null、SSIM 未实现、首次 Baseline 未获批准/校准，图像有效证据保持 REVIEW_REQUIRED，硬错误为 FAIL。
+统一工具逐项报告工程、语义、图像、资源、性能状态；FAIL 优先，其后为 REVIEW_REQUIRED，再反映 NOT_RUN/UNSUPPORTED。required 任一缺项时整体不得 PASS；optional 不能补偿。engineering profile 的 PASS 仅代表该范围，无法代替 stroke 五闸完整验收。`gpu-line-close-v1` 已冻结 Baseline 与图像阈值并启用 SSIM 重算，其图像可判 PASS；其他 profile 的阈值仍为 null、首次 Baseline 未批准，图像有效证据保持 REVIEW_REQUIRED。硬错误一律 FAIL。
 
 新增模块、FFI、资源管理、并发或标准变更仍需要代码/设计审查。CLI 与指标无法替代所有权、架构和性能异味审查，也不会自动授予 accepted 状态。
 
@@ -101,6 +102,7 @@ experiments/ 的小型独立 Rust 原型
 
 - 改动只处理一个可说明的能力或修复；接口、模块说明与能力状态同步。
 - 通过 [04](04-performance-code-standard.md) 的性能异味审查。
+- 完成 04 第 3.1 节结构审查：文件职责、依赖、状态 owner、增长文件与热路径成本有记录；新增功能自行完成必要解耦。Clippy/plan 通过不代替此项，结构问题未解决时保持 Draft/待审。
 - 正式能力具备相关测试结果、图像审核和必要性能证据；每份结果可回溯到确切源码内容。
 - Baseline 和阈值变更独立展示，有报告与显式审核；禁止通过改阈值掩盖回归。
 - 生成物留在 output；基准图只通过审核后的冻结流程进入 tests/baseline。

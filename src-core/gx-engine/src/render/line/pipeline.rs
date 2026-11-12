@@ -1,7 +1,8 @@
 use std::ops::Range;
 
-use crate::model::LineId;
+use crate::model::{LineId, PathId};
 
+use super::curve::CurveUpdate;
 use super::resources::LineUpdate;
 use super::{LineCap, LineError, LineJoin};
 
@@ -46,6 +47,43 @@ pub struct LineDrawStats {
     pub buffer_creations: u32,
     /// Source points scanned on this prepare call. View-only calls report 0.
     pub data_point_scans: u64,
+    /// Number of dash lines drawn this frame.
+    pub dash_line_count: u32,
+    /// Conservative generated dash-vertex capacity for drawn dash lines.
+    pub dash_vertex_bound: u64,
+    /// Dash run-range/pattern/uniform/args bytes written this prepare call.
+    pub dash_upload_bytes: u64,
+    /// Points scanned by the GPU dash phase pass this prepare call.
+    pub dash_scan_points: u64,
+    /// GPU dash tessellation passes encoded this prepare call.
+    pub dash_tessellations: u32,
+    /// Number of curve paths that produced a draw.
+    pub curve_count: u32,
+    /// Curve command records resident across drawn paths.
+    pub curve_command_count: u32,
+    /// Planned generated point capacity across drawn paths.
+    pub curve_point_capacity: u32,
+    /// Curve runs across drawn paths.
+    pub curve_run_count: u32,
+    /// Curve command bytes uploaded this prepare call.
+    pub curve_command_upload_bytes: u64,
+    /// Curve bound bytes uploaded this prepare call.
+    pub curve_bound_upload_bytes: u64,
+    /// Curve round-cap point bytes uploaded this prepare call.
+    pub curve_cap_upload_bytes: u64,
+    /// Curve flatten expansions encoded this prepare call.
+    pub curve_expansions: u32,
+    /// Curve source commands scanned this prepare call.
+    pub curve_scanned_commands: u64,
+}
+
+/// One prepared curve path in a frame plan.
+#[derive(Debug)]
+pub(crate) struct PlannedCurve {
+    pub(crate) id: PathId,
+    pub(crate) cap: LineCap,
+    pub(crate) join: LineJoin,
+    pub(crate) cap_count: u32,
 }
 
 #[derive(Debug)]
@@ -55,6 +93,7 @@ pub(crate) struct PlannedLine {
     pub(crate) cap: LineCap,
     pub(crate) join: LineJoin,
     pub(crate) arc_segments: u32,
+    pub(crate) dash: bool,
 }
 
 /// Prepared frame draw list. Resource uploads have already been queued before
@@ -64,6 +103,7 @@ pub(crate) struct PlannedLine {
 #[derive(Debug, Default)]
 pub struct LineFramePlan {
     items: Vec<PlannedLine>,
+    curves: Vec<PlannedCurve>,
     stats: LineDrawStats,
     frame_id: u64,
 }
@@ -95,8 +135,44 @@ impl LineFramePlan {
         self.items.len()
     }
 
+    /// Number of curve paths with at least one finite run.
+    pub fn curve_count(&self) -> usize {
+        self.curves.len()
+    }
+
     pub(crate) fn items(&self) -> &[PlannedLine] {
         &self.items
+    }
+
+    pub(crate) fn curve_items(&self) -> &[PlannedCurve] {
+        &self.curves
+    }
+
+    pub(crate) fn push_curve(&mut self, update: CurveUpdate) {
+        if update.command_count == 0 || update.point_capacity == 0 {
+            return;
+        }
+        self.stats.curve_count += 1;
+        self.stats.curve_command_count += update.command_count;
+        self.stats.curve_point_capacity += update.point_capacity;
+        self.stats.curve_run_count += update.run_count;
+        self.stats.curve_command_upload_bytes += update.command_upload_bytes;
+        self.stats.curve_bound_upload_bytes += update.bound_upload_bytes;
+        self.stats.curve_cap_upload_bytes += update.cap_upload_bytes;
+        self.stats.curve_scanned_commands += update.scanned_commands;
+        self.stats.uniform_upload_bytes += update.uniform_upload_bytes;
+        self.stats.buffer_creations += update.buffer_creations;
+        if update.expansion_encoded {
+            self.stats.curve_expansions += 1;
+        }
+        self.stats.draw_calls +=
+            2 + u32::from(update.appearance.cap == LineCap::Round && update.cap_count > 0);
+        self.curves.push(PlannedCurve {
+            id: update.id,
+            cap: update.appearance.cap,
+            join: update.appearance.join,
+            cap_count: update.cap_count,
+        });
     }
 
     pub(crate) fn push(&mut self, id: LineId, update: LineUpdate) {
@@ -115,12 +191,21 @@ impl LineFramePlan {
         self.stats.uniform_upload_bytes += update.uniform_upload_bytes;
         self.stats.buffer_creations += update.buffer_creations;
         self.stats.data_point_scans += update.scanned_points as u64;
+        let dash = update.dash;
+        if let Some(dash) = dash {
+            self.stats.dash_line_count += 1;
+            self.stats.dash_vertex_bound += dash.vertex_bound;
+            self.stats.dash_upload_bytes += dash.upload_bytes;
+            self.stats.dash_scan_points += dash.scan_points;
+            self.stats.dash_tessellations += dash.tessellations;
+        }
         self.items.push(PlannedLine {
             id,
             runs: update.runs,
             cap: update.appearance.cap,
             join: update.appearance.join,
             arc_segments: update.arc_segments,
+            dash: dash.is_some(),
         });
     }
 }

@@ -1,6 +1,6 @@
 # 机器可读验收标准
 
-**当前：`gpu-line-v2` 为基础线无读回主测速；`gpu-line-round-v2` 为 Round 专项无读回测速与 24 帧图像入口。Round v1 保留 22 帧/读回历史身份。新 Round v2 未执行，不复用旧数据宣称通过。**
+**当前：`gpu-line-v2` 为基础线无读回主测速；`gpu-line-round-v2` 为 Round 专项无读回测速与 24 帧图像入口；`gpu-line-square-v1` 为 Square（Matplotlib `projecting`）专项 26 帧图像与六组配对测速入口；`gpu-line-dash-v1` 为 Dash 专项 52 帧图像与六组配对测速入口；`gpu-line-curve-v1` 为曲线专项 15 帧图像与八组配对测速入口；`gpu-line-close-v1` 为闭合路径专项 33 帧图像与八组配对测速入口。Round v1 保留 22 帧/读回历史身份。新 profile 未执行时不得复用旧数据宣称通过。**
 
 本目录存放可版本管理的验收 profile。标准定义范围、必需闸门、固定输入身份和待校准指标；执行证据留在 output。标准自身不代表检查已执行，也不自动授权测试、绘图或 benchmark。
 
@@ -8,16 +8,22 @@
 |---|---|---|---|
 | `engineering-v1.json` | engineering | 无场景 | 仅工程检查范围；局部 PASS 不代表图像、语义、资源、性能或项目验收 |
 | `gpu-line-v2.json` | engineering / semantics / image / resources / performance | 20 场景、23 帧；128/16384 点 × static/pan/update 六测速规格 | **当前主性能 profile**；端点 `update_and_draw_to_render_target_completion`，无像素读回；Baseline/阈值待审核，资源 runner 尚未实现 |
+| `gpu-line-square-v1.json` | engineering / semantics / image / resources / performance | `tests/fixtures/gpu-line-square-v1` 22 场景/26 帧；`tests/fixtures/gpu-line-square-timing-v1` 六测速规格 | Square（官方 `solid_capstyle="projecting"`）专项；端点同 v2，无像素读回；Baseline/阈值待审核 |
+| `gpu-line-dash-v1.json` | engineering / semantics / image / resources / performance | `tests/fixtures/gpu-line-dash-v1` 52 帧；`tests/fixtures/gpu-line-dash-timing-v1` 六测速规格 | Dash（pattern/offset/cap/join、NaN/Inf、缩放/DPI）专项；端点同 v2，无像素读回；Baseline/阈值待审核 |
+| `gpu-line-curve-v1.json` | engineering / semantics / image / resources / performance | `tests/fixtures/gpu-line-curve-v1` 15 帧；`tests/fixtures/gpu-line-curve-timing-v1` 八测速规格（24/192 曲线 × static/pan/scale/update） | 曲线（`Path2D` QuadTo/CubicTo、GPU count→scan→emit 展开、0.25 px 屏幕空间容差）专项；端点同 v2，无像素读回；Baseline/阈值待审核 |
+| `gpu-line-close-v1.json` | engineering / semantics / image / resources / performance | `tests/fixtures/gpu-line-close-v1` 33 帧；`tests/fixtures/gpu-line-close-timing-v1` 八测速规格（24/192 条闭合曲线 × static/pan/scale/update） | 闭合路径（`Path2D` CLOSEPOLY、接缝 join 无 cap、多开放/闭合子路径、退化与重复端点）专项；端点同 v2，无像素读回；Baseline/阈值已冻结（33 帧哈希 + SSIM 重算），图像可判 PASS |
 | `gpu-line-v1.json` | engineering / semantics / image / resources / performance | 同上（共享 fixtures） | 历史 CPU-readable-RGBA/导出 profile；端点 `update_and_draw_to_completion`；不得用于新主性能判定 |
 | `stroke-gpu-v1.json` | 已退役（历史 profile） | `tests/fixtures/stroke-v1` 四场景（历史输入） | 曾针对已删除的 CPU/lyon stroke mesh 与 wgpu 离屏绘制；**不适用于当前 GPU line 路线** |
 
 `stroke-gpu-v1` 于 2026-11-11 退役，旧 CPU/lyon producer 已删除；历史证据保留。当前主性能使用 `gpu-line-v2`：图像输入位于 `tests/fixtures/gpu-line-v1/`，测速规格位于 `tests/fixtures/gpu-line-timing-v1/`。`gpu-line-v1` 保留并可显式执行，用于历史读回/导出复验；它不承担主性能判定。独立实验结果不会自动转成统一回执。
 
-image/benchmark 执行支持 `gpu-line-v1/v2`，其他 profile 明确拒绝。2026-11-11 主端点干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。新端点无 CPU 像素读回；small p95 仍退化。详细证据见 [主端点交接](../../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
+image/benchmark 执行支持 `gpu-line-v1/v2`、`gpu-line-round-v1/v2`、`gpu-line-square-v1`、`gpu-line-dash-v1`、`gpu-line-curve-v1` 与 `gpu-line-close-v1`，其他 profile 明确拒绝。曲线与闭合路径 profile 的 workloads 由 `curve-chain-v1`/`curve-closed-v1` 生成器产出（单条 C1 三次曲线链，闭合变体在末尾追加一条 CLOSEPOLY，`curves`/`curvature`/`scale` 字段），`validate_inputs` 要求 8 组规格并交叉核对生成器与 profile 类型。2026-11-11 主端点干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）。新端点无 CPU 像素读回；small p95 仍退化。详细证据见 [主端点交接](../../reports/2026-11-11-gpu-line-render-completion-baseline.md)。Square 专项证据见 [Square cap](../../reports/2026-11-11-gpu-line-square-cap.md)；Dash 专项证据见 [Dash](../../reports/2026-11-11-gpu-line-dash.md)；曲线专项最新运行 `output/2026-11-12/000600-accept-gpu-line-curve-p1-fix/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN；其 `semantic-tests` 显式带 `GX_GPU_TESTS=1`，日志含 `gx-gpu-tests=on ... msaa=4`，缺该标记时 semantics 按 NOT_RUN 处理。闭合路径专项冻结后运行 `output/2026-11-12/084902-accept-gpu-line-close-approved/` 为工程/语义/**图像 PASS**、性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED（exit 2）；它把 `close-degenerate-single` 与 `close-degenerate-all-duplicate` 明确列为冻结空帧，其余帧要求参考与候选两侧均有前景，并逐帧比对 `tests/baseline/gpu-line-close-v1/manifest.json` 的参考哈希、从像素重算 SSIM。证据见 [曲线](../../reports/2026-11-11-gpu-line-curve.md) 与 [闭合路径](../../reports/2026-11-12-gpu-line-close.md)。
 
 ## 当前未完成的判定条件
 
-各 profile 共用 schema_version 1。当前 `baseline_manifest` 为 null、`thresholds_calibrated` 为 false，图像阈值和性能目标为 null，内存预算未冻结。图像审批 promotion 与 SSIM 尚未实现；资源 runner NOT_RUN。缺失证据、空阈值、缺参考图集均不能解释为默认通过。
+各 profile 共用 schema_version 1。`gpu-line-close-v1` 已冻结 `baseline_manifest`、`thresholds_calibrated: true` 与五项图像阈值（含 `min_ssim`）；其余 profile 的 `baseline_manifest` 仍为 null、`thresholds_calibrated` 为 false，图像阈值和性能目标为 null，内存预算未冻结。图像 Baseline 比对与 SSIM 重算已实现（仅闭合路径 profile 启用）；资源 runner NOT_RUN。缺失证据、空阈值、缺参考图集均不能解释为默认通过。
+
+闭合路径的图像阈值取自本机 33 帧的实测分布并留余量（最大 MAE 4.8752 → 6.0，最大 RMSE 18.798 → 22.0，最大变化像素比 0.114749 → 0.14，bbox 边差 1 → 3.0，最低 SSIM 0.981347 → 0.98）。这是观测导出的预算，独立评审仍未进行；改动这些数值会改变 `standard_sha256`，必须重跑并重新冻结证据。
 
 `engineering-v1` 没有图像/性能场景。它仅在自己的 engineering 范围内判定；其中保留的空图像/性能字段不为该 profile 增加闸门，也不把其他闸门标为通过。
 

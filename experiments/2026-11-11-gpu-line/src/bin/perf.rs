@@ -143,6 +143,7 @@ fn main() -> Result<()> {
             line: &line,
             view,
             appearance,
+            dash: None,
         };
         let (image, timing) = renderer.draw_readback_split_stamped(request)?;
         black_box(&image.rgba);
@@ -361,8 +362,8 @@ fn stats_json(stats: matplotlib_gx_core::render::line::LineDrawStats) -> serde_j
 fn parse_cap(value: &str) -> Result<LineCap> {
     match value {
         "butt" => Ok(LineCap::Butt),
+        "square" => Ok(LineCap::Square),
         "round" => Ok(LineCap::Round),
-        "square" => Err("square cap is not supported by the GPU line route".into()),
         other => Err(format!("unknown cap: {other}").into()),
     }
 }

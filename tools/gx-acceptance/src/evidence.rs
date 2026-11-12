@@ -208,18 +208,25 @@ fn command_gate(
 
 /// Cargo writes `Running ...tests/unit/<target>.rs` to stderr, while the
 /// passing test summaries go to stdout. Normalize separators and require the
-/// three frozen contract targets plus four nonempty passing summaries.
+/// four frozen contract targets plus five nonempty passing summaries.
+///
+/// The curve target also has to prove it reached the GPU: `cargo test` output is
+/// identical whether the device suite ran or returned early, so the runner sets
+/// `GX_GPU_TESTS=1` and the target prints a `gx-gpu-tests=on` receipt. A log
+/// without that marker is reported NOT_RUN instead of inheriting the exit code.
 fn semantic_logs_establish_contracts(text: &str) -> bool {
     let normalized = text.replace('\\', "/");
     [
         "tests/unit/line2d.rs",
         "tests/unit/axis_ticks.rs",
         "tests/unit/gpu_line.rs",
+        "tests/unit/gpu_curve.rs",
     ]
     .iter()
     .all(|target| normalized.contains(target))
+        && normalized.contains("gx-gpu-tests=on")
         && !normalized.contains("FAILED")
-        && normalized.matches("test result: ok.").count() >= 4
+        && normalized.matches("test result: ok.").count() >= 5
         && !normalized.contains("test result: ok. 0 passed;")
 }
 
@@ -325,6 +332,60 @@ fn measure(reference: &Pixmap, candidate: &Pixmap, bounds: [u32; 4]) -> Metrics 
     metric
 }
 
+/// Structural similarity of two opaque RGBA images on luma, averaged over
+/// non-overlapping 8x8 blocks. `C1`/`C2` are the 0.01/0.03 fraction of the
+/// 8-bit dynamic range. Partial edge blocks are ignored; a region narrower than
+/// one block is scored as a single window so every region yields a finite value.
+fn ssim(reference: &Pixmap, candidate: &Pixmap, bounds: [u32; 4]) -> f64 {
+    const BLOCK: u32 = 8;
+    let c1 = (0.01 * 255.0) * (0.01 * 255.0);
+    let c2 = (0.03 * 255.0) * (0.03 * 255.0);
+    let width = bounds[2] - bounds[0];
+    let height = bounds[3] - bounds[1];
+    let block_x = BLOCK.min(width).max(1);
+    let block_y = BLOCK.min(height).max(1);
+    fn luma(pixel: &[u8]) -> f64 {
+        (299.0 * f64::from(pixel[0]) + 587.0 * f64::from(pixel[1]) + 114.0 * f64::from(pixel[2]))
+            / 1000.0
+    }
+    let mut total = 0.0;
+    let mut blocks = 0u64;
+    let mut top = bounds[1];
+    while top + block_y <= bounds[3] {
+        let mut left = bounds[0];
+        while left + block_x <= bounds[2] {
+            let (mut sx, mut sy, mut sxx, mut syy, mut sxy) = (0.0, 0.0, 0.0, 0.0, 0.0);
+            for y in top..top + block_y {
+                for x in left..left + block_x {
+                    let offset = ((y * reference.width() + x) * 4) as usize;
+                    let px = luma(&reference.data()[offset..offset + 4]);
+                    let py = luma(&candidate.data()[offset..offset + 4]);
+                    sx += px;
+                    sy += py;
+                    sxx += px * px;
+                    syy += py * py;
+                    sxy += px * py;
+                }
+            }
+            let n = f64::from(block_x) * f64::from(block_y);
+            let mx = sx / n;
+            let my = sy / n;
+            let vx = (sxx / n - mx * mx).max(0.0);
+            let vy = (syy / n - my * my).max(0.0);
+            let cov = sxy / n - mx * my;
+            total += ((2.0 * mx * my + c1) * (2.0 * cov + c2))
+                / ((mx * mx + my * my + c1) * (vx + vy + c2));
+            blocks += 1;
+            left += block_x;
+        }
+        top += block_y;
+    }
+    if blocks == 0 {
+        return 0.0;
+    }
+    total / blocks as f64
+}
+
 fn verify_measured(recorded: &Metrics, actual: &Metrics) -> Result<()> {
     valid_metric(recorded, actual.bounds)?;
     if (recorded.rgb_mae - actual.rgb_mae).abs() > 1e-8
@@ -403,6 +464,17 @@ pub(crate) fn inspect_line_pixels(
         return Err("foreground/empty-frame or alpha invariant violated".into());
     }
     thresholds(standard, &whole)?;
+    let whole_ssim = ssim(&reference, &candidate, [0, 0, case.width, case.height]);
+    if !whole_ssim.is_finite() || !(-1.0..=1.0).contains(&whole_ssim) {
+        return Err("invalid recomputed SSIM".into());
+    }
+    if standard
+        .image_thresholds
+        .min_ssim
+        .is_some_and(|limit| whole_ssim < limit)
+    {
+        return Err("whole-image SSIM below frozen threshold".into());
+    }
     for roi in &case.rois {
         let actual = measure(&reference, &candidate, roi.bounds);
         if roi.invariant == "empty" {
@@ -520,6 +592,12 @@ fn inspect_case(
     }
     let actual = measure(&reference, &candidate, [0, 0, case.width, case.height]);
     verify_measured(&metrics.whole_image, &actual)?;
+    if let Some(recorded) = metrics.ssim {
+        let recomputed = ssim(&reference, &candidate, [0, 0, case.width, case.height]);
+        if !recorded.is_finite() || (recorded - recomputed).abs() > 0.05 {
+            return Err("recorded SSIM disagrees with recomputed pixels".into());
+        }
+    }
     if actual.reference_foreground_pixels == 0 || actual.candidate_foreground_pixels == 0 {
         return Err("missing stroke/empty foreground".into());
     }
@@ -561,18 +639,6 @@ fn inspect_case(
                 return Err(format!("missing critical-region foreground: {}", roi.name).into());
             }
             thresholds(standard, &actual)?;
-        }
-    }
-    if let Some(ssim) = metrics.ssim {
-        if !ssim.is_finite() || !(-1.0..=1.0).contains(&ssim) {
-            return Err("invalid SSIM".into());
-        }
-        if standard
-            .image_thresholds
-            .min_ssim
-            .is_some_and(|limit| ssim < limit)
-        {
-            return Err("recorded SSIM below frozen threshold".into());
         }
     }
     Ok(())
@@ -769,7 +835,7 @@ pub fn evaluate(
             .as_ref()
             .is_some_and(|r| r["source_sha256"].as_str() == Some(source_hash.as_str()));
     let association = serde_json::json!({"current_source_sha256":source_hash,"producer_source_sha256":producer_hash,"same_source_runner_receipt":current_receipt,"image_source_relation":if same_image_source {"same_source_content"}else{"not_current_source_validation"},"note":"Historical pixels concern their recorded producer; current inventory is not a claim that old images validate new code."});
-    Ok(AcceptanceReport { schema_version:1,standard_id:standard.id.clone(),scope:standard.scope.clone(),standard_sha256:standard_hash.clone(),revision:format!("schema-1/{standard_hash}"),status,gates,evidence_files:files_read(evidence)?,source_files,evidence_source:association,limitations:vec!["Local receipts are content-linked records, not cryptographic execution authentication.".into(),"Image PASS promotion, baseline approval, SSIM and the resource runner remain unavailable.".into()] })
+    Ok(AcceptanceReport { schema_version:1,standard_id:standard.id.clone(),scope:standard.scope.clone(),standard_sha256:standard_hash.clone(),revision:format!("schema-1/{standard_hash}"),status,gates,evidence_files:files_read(evidence)?,source_files,evidence_source:association,limitations:vec!["Local receipts are content-linked records, not cryptographic execution authentication.".into(),"GPU-line image PASS requires frozen baseline hashes and complete calibrated pixel/SSIM limits. It covers the declared fixtures; resource lifecycle/budget execution remains unavailable.".into()] })
 }
 
 #[cfg(test)]
@@ -781,6 +847,10 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
      Running ..\..\tests\unit\axis_ticks.rs (target\axis_ticks_contract.exe)
 running 24 tests
 test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
+     Running ..\..\tests\unit\gpu_curve.rs (target\gpu_curve_contract.exe)
+gx-gpu-tests=on target=gpu_curve_contract adapter=Intel(R) Iris(R) Xe Graphics backend=Dx12 device_type=IntegratedGpu msaa=4
+running 17 tests
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
      Running ..\..\tests\unit\gpu_line.rs (target\gpu_line_contract.exe)
 running 10 tests
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
@@ -790,7 +860,7 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 "#;
 
     #[test]
-    fn semantic_logs_accept_cargo_target_headers_and_four_summaries() {
+    fn semantic_logs_accept_cargo_target_headers_and_five_summaries() {
         assert!(semantic_logs_establish_contracts(LOG));
     }
 
@@ -803,5 +873,17 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
             "test result: ok. 8 passed",
             "test result: ok. 0 passed"
         )));
+    }
+
+    /// A skipped device suite looks identical to an executed one unless the
+    /// target prints its receipt, so the absence of that marker must not pass.
+    #[test]
+    fn semantic_logs_reject_a_skipped_device_suite() {
+        assert!(!semantic_logs_establish_contracts(
+            &LOG.replace("gx-gpu-tests=on", "gx-gpu-tests=off")
+        ));
+        assert!(!semantic_logs_establish_contracts(
+            &LOG.replace("gx-gpu-tests=on target=gpu_curve_contract adapter=Intel(R) Iris(R) Xe Graphics backend=Dx12 device_type=IntegratedGpu msaa=4\n", "")
+        ));
     }
 }

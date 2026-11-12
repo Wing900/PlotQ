@@ -273,6 +273,7 @@ impl Demo {
             line: &self.line,
             view: self.view,
             appearance: self.appearance,
+            dash: None,
         };
         if self.bench_frames > 0 {
             let (outcome, timing) = self.renderer.draw_frame_timed(&[request])?;

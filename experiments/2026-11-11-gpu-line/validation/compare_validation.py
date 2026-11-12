@@ -59,6 +59,42 @@ def metrics(reference: np.ndarray, candidate: np.ndarray, bounds: list[int]) -> 
     }
 
 
+SSIM_BLOCK = 8
+SSIM_C1 = (0.01 * 255.0) ** 2
+SSIM_C2 = (0.03 * 255.0) ** 2
+
+
+def luma(image: np.ndarray) -> np.ndarray:
+    rgb = image[:, :, :3].astype(np.float64)
+    return (299.0 * rgb[:, :, 0] + 587.0 * rgb[:, :, 1] + 114.0 * rgb[:, :, 2]) / 1000.0
+
+
+def ssim(reference: np.ndarray, candidate: np.ndarray) -> float:
+    """Luma SSIM over non-overlapping 8x8 blocks; partial edge blocks are ignored."""
+    ref = luma(reference)
+    cand = luma(candidate)
+    height, width = ref.shape
+    block_y = min(SSIM_BLOCK, height)
+    block_x = min(SSIM_BLOCK, width)
+    scores = []
+    for top in range(0, height - block_y + 1, block_y):
+        for left in range(0, width - block_x + 1, block_x):
+            bx = ref[top : top + block_y, left : left + block_x]
+            by = cand[top : top + block_y, left : left + block_x]
+            n = float(block_y * block_x)
+            mx = float(bx.sum()) / n
+            my = float(by.sum()) / n
+            vx = max(float((bx * bx).sum()) / n - mx * mx, 0.0)
+            vy = max(float((by * by).sum()) / n - my * my, 0.0)
+            covariance = float((bx * by).sum()) / n - mx * my
+            numerator = (2.0 * mx * my + SSIM_C1) * (2.0 * covariance + SSIM_C2)
+            denominator = (mx * mx + my * my + SSIM_C1) * (vx + vy + SSIM_C2)
+            scores.append(numerator / denominator)
+    if not scores:
+        return 0.0
+    return float(np.mean(scores))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_directory", type=Path)
@@ -126,6 +162,7 @@ def main() -> None:
                 "status": "REVIEW_REQUIRED",
                 "whole_image": full,
                 "critical_regions": rois,
+                "ssim": ssim(reference, candidate),
                 "diff": str(diff_path.relative_to(run)),
             }
         )

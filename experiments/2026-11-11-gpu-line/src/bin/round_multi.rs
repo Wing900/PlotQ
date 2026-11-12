@@ -66,8 +66,8 @@ fn coordinate(value: &Coord) -> Result<f64, Box<dyn Error>> {
 fn parse_cap(value: &str) -> Result<LineCap, Box<dyn Error>> {
     match value {
         "butt" => Ok(LineCap::Butt),
+        "square" => Ok(LineCap::Square),
         "round" => Ok(LineCap::Round),
-        "square" => Err("square cap is not supported".into()),
         other => Err(format!("unknown cap: {other}").into()),
     }
 }
@@ -165,6 +165,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 line,
                 view,
                 appearance,
+                dash: None,
             })
             .collect();
         renderer.draw_frame(&requests)?;

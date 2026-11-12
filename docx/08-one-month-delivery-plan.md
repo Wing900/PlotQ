@@ -1,6 +1,6 @@
 # 一个月实施计划与 70% 完成度口径
 
-**用户范围决定（2026-11-11）：完整 C03 完成后再推进 C04/C05。C03 必含 Butt/Square/Round cap、Miter/Bevel/Round join、虚线 pattern/offset/相位、二次/三次 Bezier、闭合路径、退化与精度边界及专项验证。当前仅基础实线与 Round 实现，Square/dash/Bezier/closed path 尚未实现；Round 整合与性能优化尚待完成。原权重不自动增加，月度日期需据扩大的实际工程量重新预测。**
+**用户范围决定（2026-11-11）：完整 C03 完成后再推进 C04/C05。C03 必含 Butt/Square/Round cap、Miter/Bevel/Round join、虚线 pattern/offset/相位、二次/三次 Bezier、闭合路径、退化与精度边界及专项验证。当前基础实线、Round、Square 与 Dash pattern/offset/相位已实现并完成专项验证（图像/性能仍 REVIEW_REQUIRED）；Bezier、closed path 尚未实现。原权重不自动增加，月度日期需据扩大的实际工程量重新预测。**
 
 版本：提议版 v0.1，2026-11-10。用户目标：一个月开发到 70%，允许助手 AI 协作并执行本次任务范围内的对照实验。本文把交付范围、依赖、日程和计分方式写成可讨论的清单；**70% 的功能分母尚待用户确认，本文没有承诺覆盖整个 Matplotlib 的 70%。**
 
@@ -67,9 +67,11 @@ Line2D f64 数据 + 显式 f64 view + cap/join 样式
 
 模块需要明确：显示坐标原点/轴向/单位、point/DPI 换算、f64→f32 策略、退化输入、cap/join、裁剪所属阶段、容量限制、错误与缓冲区所有权。当前 `geometry::finite_runs` 保留复用；CPU prepare、静态 WGSL 与首版 GPU 绘制已实现。2026-11-11 首轮统一运行已完成 23 帧官方 Agg 图像对照与六组五轮配对测速；图像/性能预算未冻结，结论保持 REVIEW_REQUIRED。
 
-旧 lyon 三角化已删除，不再作为第三方候选或 fallback。首版目标为 2D 线性轴、opaque、Butt/Round cap、Miter/Bevel/Round join、MSAA 4x；dash、透明、Square cap 和 CPU 几何 fallback 明确拒绝。
+旧 lyon 三角化已删除，不再作为第三方候选或 fallback。首版目标为 2D 线性轴、opaque、Butt/Square/Round cap、Miter/Bevel/Round join、dash pattern/offset、MSAA 4x；透明和 CPU 几何 fallback 明确拒绝。
 
 首次对照使用同一份中立输入：直线、折线拐角、NaN 断点、重复点、宽度变化、反向轴与大偏移坐标。逐项核对输入/编码，再用冻结官方 Agg 输出检查描边轮廓及端点/连接区域。新 GPU 绘制首轮已执行；历史 mesh 图片仍不能当成本次 GPU line 验收。
+
+曲线描边落在同一套架构上：`Path2D` 提供 `MoveTo`/`LineTo`/`QuadTo`/`CubicTo`，GPU compute pass 按 Agg `curve4_div` 的屏幕空间 flatness 判据展开成常驻折线，再交给既有的 segment/join/cap pipeline，0.25 px 默认容差。折线段不需要改写，展开结果按视图与容差缓存。实测（Iris Xe/DX12/MSAA4，5 轮配对，24/192 条曲线）静态 0.81–1.21×、平移 0.95–1.12×、缩放 1.64–1.84×、更新 1.82–2.64×（GX/Agg 耗时比，小于 1 表示 GX 更快）。同一构建跨会话可漂移 30–40%，dense-static 在两次运行间从 0.68× 翻到 1.21×，因此静态/平移不宣称更快，只有缩放/更新的劣势可重复。图像与性能阈值仍未冻结，结论保持 REVIEW_REQUIRED。
 
 ## 4. 四周安排与门槛
 

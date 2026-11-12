@@ -11,9 +11,13 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use matplotlib_gx_core::model::{
+    Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
+    PathUpdate,
+};
 use matplotlib_gx_core::render::line::{
-    LineAppearance, LineCap, LineDrawStats, LineJoin, LineView,
+    CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash,
+    LineDrawStats, LineJoin, LineView,
 };
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
@@ -44,7 +48,10 @@ struct Frame {
     background: [u8; 4],
     x_range: [f64; 2],
     y_range: [f64; 2],
+    #[serde(default)]
     lines: Vec<LineSpec>,
+    #[serde(default)]
+    paths: Vec<PathSpec>,
     #[serde(default)]
     rois: Vec<Roi>,
 }
@@ -66,6 +73,42 @@ struct LineSpec {
     miter_limit: f32,
     visible: bool,
     points: Vec<Option<[Option<Coord>; 2]>>,
+    #[serde(default)]
+    dash: Option<DashSpec>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+struct DashSpec {
+    pattern: Vec<f64>,
+    offset: f64,
+    cap: String,
+    join: String,
+    miter_limit: f32,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+struct PathSpec {
+    id: u64,
+    color: [f32; 4],
+    width_points: f64,
+    cap: String,
+    join: String,
+    miter_limit: f32,
+    visible: bool,
+    #[serde(default = "default_tolerance_px")]
+    tolerance_px: f64,
+    commands: Vec<PathCommandSpec>,
+}
+
+#[derive(Debug, Clone, PartialEq, Deserialize, Serialize)]
+struct PathCommandSpec {
+    /// One of `move`, `line`, `quad`, `cubic`.
+    code: String,
+    points: Vec<[f64; 2]>,
+}
+
+fn default_tolerance_px() -> f64 {
+    matplotlib_gx_core::render::line::DEFAULT_CURVE_TOLERANCE_PX
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -78,6 +121,12 @@ enum Coord {
 struct LineState {
     line: Line2D,
     data: Vec<[f64; 2]>,
+    style: LineStyle,
+}
+
+struct PathState {
+    path: Path2D,
+    commands: Vec<PathCommand>,
     style: LineStyle,
 }
 
@@ -127,6 +176,7 @@ fn main() -> Result<()> {
             return Err(format!("unsafe case id: {}", case.id).into());
         }
         let mut states: HashMap<u64, LineState> = HashMap::new();
+        let mut path_states: HashMap<u64, PathState> = HashMap::new();
         let mut frame_records = Vec::new();
         for (frame_index, frame) in case.frames.iter().enumerate() {
             let key = RendererKey {
@@ -149,6 +199,7 @@ fn main() -> Result<()> {
                 .as_mut()
                 .ok_or("offscreen renderer was not created")?;
             update_lines(&mut states, frame, case_index)?;
+            update_paths(&mut path_states, frame, case_index)?;
             let view = LineView::from_ranges(
                 frame.x_range,
                 frame.y_range,
@@ -164,13 +215,32 @@ fn main() -> Result<()> {
                     join: parse_join(&spec.join)?,
                     miter_limit: spec.miter_limit,
                 };
+                let dash = spec.dash.as_ref().map(parse_dash).transpose()?;
                 requests.push(LineRenderRequest {
                     line: &state.line,
                     view,
                     appearance,
+                    dash,
                 });
             }
-            renderer.draw_frame(&requests)?;
+            let mut path_requests = Vec::with_capacity(frame.paths.len());
+            for spec in &frame.paths {
+                let path_id = line_id_for_case(case_index, spec.id);
+                let state = path_states.get(&path_id).ok_or("path state missing")?;
+                path_requests.push(CurveRenderRequest {
+                    path: &state.path,
+                    view,
+                    appearance: LineAppearance {
+                        cap: parse_cap(&spec.cap)?,
+                        join: parse_join(&spec.join)?,
+                        miter_limit: spec.miter_limit,
+                    },
+                    tolerance: CurveTolerance::new(spec.tolerance_px)?,
+                    limits: CurveLimits::default(),
+                    dash: None,
+                });
+            }
+            renderer.draw_frame_with_paths(&requests, &path_requests)?;
             let stats = renderer
                 .last_line_stats()
                 .ok_or("line stats missing after draw")?;
@@ -190,6 +260,16 @@ fn main() -> Result<()> {
                 &directory.join("frame.json"),
                 &serde_json::to_vec_pretty(frame)?,
             )?;
+            let mut statuses = Vec::with_capacity(frame.paths.len());
+            for spec in &frame.paths {
+                let path_id = line_id_for_case(case_index, spec.id);
+                let status = renderer.read_path_status(PathId::new(path_id))?;
+                statuses.push(serde_json::json!({
+                    "id": spec.id,
+                    "status_bits": status.map(|value| value.bits),
+                    "generated_points": status.map(|value| value.points),
+                }));
+            }
             let record = serde_json::json!({
                 "schema_version": 1,
                 "case": case.id,
@@ -201,6 +281,7 @@ fn main() -> Result<()> {
                 "stats": stats_json(stats),
                 "candidate_sha256": sha256(&png),
                 "candidate_bytes": png.len(),
+                "curve_status": statuses,
             });
             write_new(
                 &directory.join("gx-render.json"),
@@ -274,6 +355,81 @@ fn update_lines(
     Ok(())
 }
 
+fn update_paths(
+    states: &mut HashMap<u64, PathState>,
+    frame: &Frame,
+    case_index: usize,
+) -> Result<()> {
+    for spec in &frame.paths {
+        let path_id = line_id_for_case(case_index, spec.id);
+        let commands = spec
+            .commands
+            .iter()
+            .map(parse_path_command)
+            .collect::<Result<Vec<_>>>()?;
+        let style = LineStyle {
+            color: spec.color,
+            width_points: spec.width_points,
+            visible: spec.visible,
+        };
+        match states.get_mut(&path_id) {
+            Some(state) => {
+                if state.commands != commands || state.style != style {
+                    let update = PathUpdate::new(state.path.revisions().commit)
+                        .with_data(PathData::new(commands.clone())?)
+                        .with_style(style);
+                    state.path.commit(update)?;
+                    state.commands = commands;
+                    state.style = style;
+                }
+            }
+            None => {
+                let path = Path2D::new(
+                    PathId::new(path_id),
+                    PathData::new(commands.clone())?,
+                    style,
+                )?;
+                states.insert(
+                    path_id,
+                    PathState {
+                        path,
+                        commands,
+                        style,
+                    },
+                );
+            }
+        }
+    }
+    Ok(())
+}
+
+fn parse_path_command(spec: &PathCommandSpec) -> Result<PathCommand> {
+    let point = |index: usize| -> Result<[f64; 2]> {
+        spec.points
+            .get(index)
+            .copied()
+            .ok_or_else(|| format!("path command `{}` is missing point {index}", spec.code).into())
+    };
+    let command = match spec.code.as_str() {
+        "move" => PathCommand::MoveTo(point(0)?),
+        "line" => PathCommand::LineTo(point(0)?),
+        "quad" => PathCommand::QuadTo {
+            control: point(0)?,
+            to: point(1)?,
+        },
+        "cubic" => PathCommand::CubicTo {
+            control1: point(0)?,
+            control2: point(1)?,
+            to: point(2)?,
+        },
+        // `Path.CLOSEPOLY` carries one vertex that the rasterizer ignores; GX
+        // closes back to the subpath start and accepts the field as optional.
+        "close" => PathCommand::ClosePath,
+        other => return Err(format!("unsupported path command code: {other}").into()),
+    };
+    Ok(command)
+}
+
 fn line_id_for_case(case_index: usize, line_id: u64) -> u64 {
     (case_index as u64 + 1) * 1_000_000 + line_id
 }
@@ -305,6 +461,16 @@ fn parse_cap(value: &str) -> Result<LineCap> {
         "round" => Ok(LineCap::Round),
         other => Err(format!("unsupported cap: {other}").into()),
     }
+}
+
+fn parse_dash(spec: &DashSpec) -> Result<LineDash> {
+    Ok(LineDash::new(
+        &spec.pattern,
+        spec.offset,
+        parse_cap(&spec.cap)?,
+        parse_join(&spec.join)?,
+        spec.miter_limit,
+    )?)
 }
 
 fn parse_join(value: &str) -> Result<LineJoin> {
@@ -351,6 +517,20 @@ fn stats_json(stats: LineDrawStats) -> serde_json::Value {
         "uniform_upload_bytes": stats.uniform_upload_bytes,
         "buffer_creations": stats.buffer_creations,
         "data_point_scans": stats.data_point_scans,
+        "dash_line_count": stats.dash_line_count,
+        "dash_vertex_bound": stats.dash_vertex_bound,
+        "dash_upload_bytes": stats.dash_upload_bytes,
+        "dash_scan_points": stats.dash_scan_points,
+        "dash_tessellations": stats.dash_tessellations,
+        "curve_count": stats.curve_count,
+        "curve_command_count": stats.curve_command_count,
+        "curve_point_capacity": stats.curve_point_capacity,
+        "curve_run_count": stats.curve_run_count,
+        "curve_command_upload_bytes": stats.curve_command_upload_bytes,
+        "curve_bound_upload_bytes": stats.curve_bound_upload_bytes,
+        "curve_cap_upload_bytes": stats.curve_cap_upload_bytes,
+        "curve_expansions": stats.curve_expansions,
+        "curve_scanned_commands": stats.curve_scanned_commands,
     })
 }
 

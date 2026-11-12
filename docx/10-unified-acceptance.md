@@ -1,10 +1,10 @@
 # 统一验收入口：标准、执行与证据
 
-**整合补充：`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
+**整合补充：`gpu-line-square-v1` 为 Square（Matplotlib `projecting`）专项，26 帧图像与六组配对测速；专项运行工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
-Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
+Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-square-v1` 与 `gpu-line-round-v2` 是同端点专项 profile；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
 
 此前独立 GPU 折线验证保留其原始结果。新统一入口已于 2026-11-11 完成首轮五闸门执行：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。首轮修复了语义日志误判、三个关键 ROI 漏检与 evaluate 路径规范化；图像 Baseline、阈值、性能目标仍待冻结，资源 runner 尚未实现，不宣称统一验收 PASS。旧证据不会自动变成新 profile 的执行证据。 [首轮完整执行交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)
 
@@ -14,6 +14,7 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 |---|---|---|
 | engineering-v1 | [engineering-v1.json](../acceptance/standards/engineering-v1.json) | 本 profile 的格式、构建和 lint 等工程检查；通过仅代表该工程范围 |
 | `gpu-line-v2` | [gpu-line-v2.json](../acceptance/standards/gpu-line-v2.json) | **当前主性能 profile**；五闸门；端点 `update_and_draw_to_render_target_completion`，无像素读回；20 场景/23 帧、六组配对工作量 |
+| `gpu-line-square-v1` | [gpu-line-square-v1.json](../acceptance/standards/gpu-line-square-v1.json) | Square（官方 `solid_capstyle="projecting"`）专项；26 帧图像、六组配对工作量；同端点无读回；Baseline/阈值待审核 |
 | `gpu-line-v1` | [gpu-line-v1.json](../acceptance/standards/gpu-line-v1.json) | 历史 CPU-readable-RGBA/导出 profile；端点 `update_and_draw_to_completion`；仍可显式执行历史复验，不得用于新主性能判定 |
 | `stroke-gpu-v1` | [stroke-gpu-v1.json](../acceptance/standards/stroke-gpu-v1.json) | **已退役**：曾针对已删除的 CPU/lyon 描边 mesh 与旧 GPU renderer；不适用于当前 GPU line，历史证据不能 PASS |
 
@@ -49,7 +50,7 @@ cargo accept run --standard <path> --output <NEW-dir> [--execute-tests] [--execu
 cargo accept plan --standard acceptance/standards/engineering-v1.json
 ```
 
-实现前先选 profile：纯工程变化用 `engineering-v1`，当前 GPU 折线主性能用 `gpu-line-v2`，历史导出/读回复验用 `gpu-line-v1`（仍可显式执行，不承担主性能判定）。GPU line profile 的 plan 额外检查冻结输入哈希、帧清单与测速规格，不启动 GPU 或测试。
+实现前先选 profile：纯工程变化用 `engineering-v1`，当前 GPU 折线主性能用 `gpu-line-v2`，Square 专项用 `gpu-line-square-v1`，Round 专项用 `gpu-line-round-v2`，历史导出/读回复验用 `gpu-line-v1`（仍可显式执行，不承担主性能判定）。GPU line profile 的 plan 额外检查冻结输入哈希、帧清单与测速规格，不启动 GPU 或测试。
 
 ### evaluate：只评估既有证据
 
@@ -74,8 +75,8 @@ cargo accept run --standard acceptance/standards/engineering-v1.json --output '<
 | 标志 | 执行能力边界 | 授权要求 |
 |---|---|---|
 | `--execute-tests` | 核心带 gpu feature 的 lib、line2d/axis/gpu_line 契约，以及验收工具测试 | 用户须明确要求执行；编译测试 target 与执行测试分别记录 |
-| `--execute-images` | 仅 `gpu-line-v1/v2`：Release 候选、锁定 Agg、图像差异报告与 Rust 像素核查 | 需要用户授权图像实验；其他 profile 仍拒绝执行 |
-| `--execute-benchmarks` | 仅 `gpu-line-v1/v2`：六工作量、每组至少五轮、交替顺序串行配对。v2 在绘制提交后等待该次 submission；v1 含 CPU RGBA 读回 | 需要用户授权测速；不含窗口 present/vsync，不能当成显示帧率 |
+| `--execute-images` | `gpu-line-v1/v2`、`gpu-line-round-v1/v2`、`gpu-line-square-v1`、`gpu-line-dash-v1`：Release 候选、锁定 Agg、图像差异报告与 Rust 像素核查 | 需要用户授权图像实验；其他 profile 仍拒绝执行 |
+| `--execute-benchmarks` | `gpu-line-v1/v2`、`gpu-line-round-v1/v2`、`gpu-line-square-v1`、`gpu-line-dash-v1`：六工作量、每组至少五轮、交替顺序串行配对。v2/Square/Round v2 在绘制提交后等待该次 submission；v1 含 CPU RGBA 读回 | 需要用户授权测速；不含窗口 present/vsync，不能当成显示帧率 |
 
 标志仅控制工具执行能力，不能替代用户授权。脚本包装、助手调用或加入日程均不会扩大授权。资源 runner 保持 NOT_RUN；空阈值无法产生性能 PASS。工程检查、正确性输出、性能计时分阶段；同机计时串行执行。
 
@@ -96,7 +97,7 @@ cargo accept evaluate --standard acceptance/standards/gpu-line-v2.json --evidenc
 
 测速使用 Butt/Bevel、2pt，避免 Agg 不公开 miter limit 带来的尖角语义差异。两端读取同一输入，数据更新成本计时；生成输入、初始化、预热和文件 I/O 排除。GX 为正常 draw + 显式读回，Agg 为 draw + RGBA copy；没有 GPU timestamp 探针。报告仅代表 CPU 可读离屏输出，GPU kernel 与无读回显示另测。128 点组判 p95 回归，16384 点组判 p50 提速，全部组判峰值 RSS。目标与 Baseline identity 为 null 时保持 REVIEW_REQUIRED。
 
-图像分数由 Rust 从 PNG 重算，脚本汇总不作为通过依据；空/单点场景验证空白，其他场景拒绝全白，断线 ROI 必须为空。`miter-limited-bevel` 保留为显式语义差异审核项，不因全图平均分低而自动接受。首次 Baseline 审核、负例校准、SSIM 和资源生命周期尚待实现/冻结，图像 PASS promotion 保持关闭。
+图像分数由 Rust 从 PNG 重算，脚本汇总不作为通过依据；空/单点场景验证空白，其他场景拒绝全白，断线 ROI 必须为空。`miter-limited-bevel` 保留为显式语义差异审核项，不因全图平均分低而自动接受。Baseline 哈希比对、SSIM 重算与图像 PASS promotion 已在 `gpu-line-close-v1` 上实现并执行；其余 profile 的首次 Baseline 审核、负例校准和资源生命周期仍待处理，图像 PASS promotion 对其保持关闭。
 
 ## 3. 统一状态与退出码
 
@@ -133,9 +134,9 @@ required 闸门的聚合顺序为 FAIL → REVIEW_REQUIRED → NOT_RUN → UNSUP
 
 ## 5. 当前 null 阈值与人工校准
 
-当前标准中的图像阈值、性能目标和内存预算均为 null，表示尚未校准；不能自动套用旧文档中的 SSIM 0.98 或 0.5 像素候选值。`min_paired_rounds: 5` 仅为测量协议的起步要求，无法单独判定性能通过。SSIM 仍未实现，不得在输出中补一个示意值或用其他指标冒充。
+当前除 `gpu-line-close-v1` 外的标准中，图像阈值、性能目标和内存预算均为 null，表示尚未校准；不能自动套用旧文档中的候选值。`gpu-line-close-v1` 的阈值来自它自己 33 帧的实测分布（MAE 6.0、RMSE 22.0、变化像素比 0.14、bbox 边差 3.0、SSIM 下限 0.98），并随标准哈希固定。`min_paired_rounds: 5` 仅为测量协议的起步要求，无法单独判定性能通过。SSIM 已实现为闸门内的独立重算（luma、8×8 非重叠块、`C1=(0.01·255)²`、`C2=(0.03·255)²`），生产者上报值只作信息字段；禁止用其他指标冒充 SSIM，也不得在输出中补示意值。
 
-审批 manifest 非空也不表示审批已被机器核验；批准记录、人工审核与 SSIM 的 PASS 晋升验证器尚未完成，当前 MVP 不提供图像 PASS 路径。baseline_manifest 为 null 时保持 REVIEW_REQUIRED；非空批准 manifest 的验证支持情况必须显式报告，不能仅因文件或路径非空就晋升。
+审批 manifest 非空本身不构成审批；`gpu-line-close-v1` 的 `baseline_manifest` 已由逐帧 `reference_sha256` 比对核验：profile id、帧清单长度、帧 id 唯一性与每帧参考哈希都必须一致，任一不符即 FAIL，候选运行无法刷新自己的 oracle。`baseline_manifest` 为 null 时保持 REVIEW_REQUIRED；非空但未被验证的批准 manifest 同样不能晋升。反向对照记录在 [闭合路径报告](../reports/2026-11-12-gpu-line-close.md)：抬高 `min_ssim` 触发 SSIM 失败，篡改清单哈希触发 Baseline 失败。
 
 在批准 Baseline、阈值和校准方法之前，合法图像证据保持 REVIEW_REQUIRED；缺图、预期非空场景全白、输入/图像身份错误、已明确的缺线/错位/错误 NaN 桥接等硬错误直接 FAIL。人工审核无法把机器已确认的实质错误解释为抗锯齿容差。
 

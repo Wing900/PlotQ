@@ -157,6 +157,7 @@ pub struct PreparedLine {
     points: Vec<[f32; 2]>,
     runs: Vec<Range<u32>>,
     max_abs_local: [f64; 2],
+    data_total_length: f64,
 }
 
 impl PreparedLine {
@@ -188,6 +189,16 @@ impl PreparedLine {
     /// Return the largest absolute f64 local component before f32 encoding.
     pub fn max_abs_local(&self) -> [f64; 2] {
         self.max_abs_local
+    }
+
+    /// Return the summed f64 data-space length of all finite runs.
+    ///
+    /// Adjacent duplicate points contribute zero. This cached scalar bounds
+    /// screen-space dash work for a given view without a per-view point scan;
+    /// it is not a rendered length and never substitutes for GPU screen-space
+    /// segment lengths.
+    pub fn data_total_length(&self) -> f64 {
+        self.data_total_length
     }
 
     /// Estimate f32 encoding error for a view without scanning points.
@@ -389,10 +400,16 @@ impl PreparedLine {
             .map_err(|_| LineError::AllocationFailed)?;
         let mut runs = Vec::new();
         let mut max_abs_local = [0.0_f64; 2];
+        let mut data_total_length = 0.0_f64;
         for run in first.into_iter().chain(source_runs) {
             let start = points.len();
             let mut last_encoded: Option<[f32; 2]> = None;
+            let mut previous_source: Option<[f64; 2]> = None;
             for point in run {
+                if let Some(previous) = previous_source {
+                    data_total_length += (point[0] - previous[0]).hypot(point[1] - previous[1]);
+                }
+                previous_source = Some(*point);
                 let local = [point[0] - anchor[0], point[1] - anchor[1]];
                 if !local.iter().all(|value| value.is_finite()) {
                     return Err(LineError::PrecisionBudgetExceeded {
@@ -449,6 +466,7 @@ impl PreparedLine {
             points,
             runs,
             max_abs_local,
+            data_total_length,
         };
         let precision = prepared.precision_for(view, limits.max_error_px)?;
         Ok((prepared, precision))

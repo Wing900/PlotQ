@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "id": "gpu-line-dash-v1",
+  "scope": "GPU-resident 2D opaque dashed lines: dash_pattern, dash_offset, dash cap/join, NaN/Inf breaks, duplicate points, reverse axes, DPI, nonuniform scale, MSAA4, 52 fixed frames. Primary endpoint is update and draw to render-target completion; GX waits for the exact submission, with no CPU pixel readback and no window present/vsync. Baseline/threshold approval pending.",
+  "required_gates": [
+    "engineering",
+    "semantics",
+    "image",
+    "resources",
+    "performance"
+  ],
+  "fixture_root": "tests/fixtures/gpu-line-dash-v1",
+  "expected_renderer": "wgpu",
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null,
+    "baseline_sha256": null,
+    "workloads": [
+      {
+        "id": "small-static",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/small-static.json",
+        "input_sha256": "dd3bdc6f4b808e1729049af14cbf5acd32882d110f6fefb0b79c6ffeb581fc57",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-pan",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/small-pan.json",
+        "input_sha256": "578b47fea6aee040ceb3d201b86f125460ce184b95ed1329930b30b76973095f",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-update",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/small-update.json",
+        "input_sha256": "3c2f9baf9ec190cf17e244cd3942c23f7682cdd88b80e1215f2ea952c53a8322",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "dense-static",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/dense-static.json",
+        "input_sha256": "a5d46cb4b8a2f229d340c40da3da221dd0856adb7c54b9d18c57064ec5c536cf",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-pan",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/dense-pan.json",
+        "input_sha256": "39e0b3bee6017b864202ae6c4b0f2e5b60bdd403953473b4e70bbb426ac93cdb",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-update",
+        "input_path": "tests/fixtures/gpu-line-dash-timing-v1/dense-update.json",
+        "input_sha256": "2934208364d968f48030a5405e00ef8316f9bca03493267e9db5b18e634f70f4",
+        "frames_per_round": 40,
+        "small": false
+      }
+    ],
+    "endpoint": "update_and_draw_to_render_target_completion"
+  },
+  "cases": [
+    {
+      "id": "corner-boundary-frame-0",
+      "input_sha256": "f99b5a71f278ea449133685fb980097bf0aa1765c67df411e8cfb03deb97c22c",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "corner-boundary-round-frame-0",
+      "input_sha256": "6a59150c9cddcbddd7d854790f88f5b6b1d513fd332d3d2604fde5a9e463576d",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "corner-boundary-square-frame-0",
+      "input_sha256": "720483742754daf8dba3063dde046110c6dddb5a9d1a6856d11d5c87711c80b5",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "diagonal-round-frame-0",
+      "input_sha256": "59849dd88778ef7be7b089cf5ecf893e4fb44f21f6df6d053ad28be242e9a924",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "diagonal-square-frame-0",
+      "input_sha256": "596e09637f43ef48939da0c5f3265af5f0bb53329513be8836205f59d86126d9",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "dpi-200-frame-0",
+      "input_sha256": "1d077b4bf9b555fd67b30b9cdf9642ffb0e26d544f4555244c7391526ff0333f",
+      "width": 640,
+      "height": 480,
+      "dpi": 200.0,
+      "rois": []
+    },
+    {
+      "id": "duplicate-points-frame-0",
+      "input_sha256": "85bc9e47f91cbda82a35f70f922f25adfb9e2fa20658fecf57119c2729194cc8",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "empty-frame-0",
+      "input_sha256": "f1822c8aa5e82ecb9f5738ef44611f60ff51039cf8cfecc9480f3e149134f2e3",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "horizontal-butt-frame-0",
+      "input_sha256": "e811c346b26ffd79332c7d8f97972e2cec156813f2baa23d4310a5e7c36000e8",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "horizontal-round-frame-0",
+      "input_sha256": "f70c3e32c31c5d2623818de07b5dd908dbf3e85b5ab585a871c0ddf7d0b3b5cb",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "horizontal-square-frame-0",
+      "input_sha256": "38a419823287080313acd7f10890a10a784b7d2f26756265e5e53b3003318d77",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "inf-multirun-frame-0",
+      "input_sha256": "0132579ca18c4fd3f6c740580dee1f83b3470f21a0351deef47c7cade0191a94",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "multi-line-frame-0",
+      "input_sha256": "e677b71754982e8f96752996b776faf3f810e2af2a7fd4a116f4768c19ee092a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "nan-multirun-frame-0",
+      "input_sha256": "e35db6c2407ecaf72457955b79efc6efd5189c0a7b54a7fc8b4bf4e779382639",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "nonuniform-frame-0",
+      "input_sha256": "ed07df17b5860b02c51d58374a86a26f17cde83327903e23adfecc60f46c3991",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "odd-pattern-frame-0",
+      "input_sha256": "afc8a2845cbe4dffdca24978bba7c244c3d442607e423234ca355d67c318a6a5",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "odd-pattern-offset-9-frame-0",
+      "input_sha256": "0e46f614ae9a3fbfbc488c7932736e79f5790fdaf0c921a0149c1e87ed09d550",
+      "width": 640,
+      "height": 480,
+      "dpi": 72.0,
+      "rois": []
+    },
+    {
+      "id": "offset-13-frame-0",
+      "input_sha256": "c7fd8e1f97d8a1cfaee64e9fe2a38b563e6d628e3cceb0256d3419e3009e3240",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-2-frame-0",
+      "input_sha256": "de68b4a1b3375437e2cd5413c11514d746c56e923a43343789495ac11df92195",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-neg-2-frame-0",
+      "input_sha256": "2c946fd266704baec653e7c93d3fc4d51c1f023a7d8c9576258167908723dd59",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-neg-2-lw05-frame-0",
+      "input_sha256": "507a6d73c47be894b1b60976e2f95a95ce6528548c7240e87536fa7654762a77",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-neg-2-lw2-frame-0",
+      "input_sha256": "863c234b3c96908e64f6d8c8a631935a43d769fb8d2efd1d734724cc8ed4435e",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-on-boundary-round-frame-0",
+      "input_sha256": "fcee81a0057163a37c9a7241d9eba07dd870f37b3e6e458d65e80db80fbb1c0a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-period-frame-0",
+      "input_sha256": "597d3eb41ff32d8ca910ed136086362831368585a2b04c52aacfa2d5b4efaecb",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "offset-period-round-frame-0",
+      "input_sha256": "b4a5c49023b8f4a71997c8da4c4453cc227e5c1ca01cff4622fd7737a204d43b",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "reverse-x-frame-0",
+      "input_sha256": "c405b4795a8101861ab0d0355fefe17f352d2cdb3d7aa0bcc421cafb9499930a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "reverse-y-frame-0",
+      "input_sha256": "e67fa1bccd3fbae260f47be02ba1becdbb562024ee292c53f099067ad289d18f",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "short-path-frame-0",
+      "input_sha256": "11270104bc631a0f23a94529241849663b19a6c76c743bf5ef2f1a9009286509",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "short-runs-butt-frame-0",
+      "input_sha256": "b7316840b080d387cc783f47b33d84c67340e015dc2e64e95f5c3f882e61044b",
+      "width": 640,
+      "height": 480,
+      "dpi": 72.0,
+      "rois": []
+    },
+    {
+      "id": "single-frame-0",
+      "input_sha256": "f38a723abf45582afc3de68bf88f61a57ce6b39f86e74b1e09fcc9f08e3b42a9",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "solid-butt-dash-round-frame-0",
+      "input_sha256": "04003a583dc0a2f3b2efb0f1a3f03b6148b03741e7740265f9dedc0111b8db90",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "solid-round-dash-butt-frame-0",
+      "input_sha256": "c1b1090ee8ceb5ecdde57fcb6333ff39b1fcb6f930a6d6195e785c37e9e9a011",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "tiny-dash-butt-frame-0",
+      "input_sha256": "b73db31c187ab93f5d862cf340bc30deca4364f32be56e6403cddef48a1f5892",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "tiny-dash-round-frame-0",
+      "input_sha256": "c944c5a500a178e9448c8978b6d63baa5a81137135c32c938d9db4f01eac46c9",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "tiny-dash-square-frame-0",
+      "input_sha256": "d7f1e470bfb27435a083bf35d401f0611d1e0265e02e8ed195611a261aced01b",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-bevel-frame-0",
+      "input_sha256": "b6e74ee470957131f3b1081411e39ed0bb4ccee9e307eb27432ca53dce41d565",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-bevel-roundcap-frame-0",
+      "input_sha256": "43793bd1a6cd631d46d736ea32b0649e7da3339dccf5c3ab03faf8ccfd7573e4",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-miter-frame-0",
+      "input_sha256": "b35ed04e1c8f4db3486f24aaa4b03aa1a0c53201827263ceabe9ab7baba0571f",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-miter-roundcap-frame-0",
+      "input_sha256": "a26e1952451b6cb9e7c3a274400a9af9ecf994426048a67cc0e27d731eb0fdbd",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-round-frame-0",
+      "input_sha256": "2db839abf0d43b1efe301429f7c7b27c90ad0b8d06bc1e03be915e4569e6c9e2",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "v-join-round-roundcap-frame-0",
+      "input_sha256": "aad5ac8ae46fcf5759657ff5acd155016a9e7d4d3a8d10608b716e1fa6265c3c",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-butt-frame-0",
+      "input_sha256": "a361a588a0bad9d218d335bc8afaafe102cb80da8899c6d624001fbb839741da",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-round-frame-0",
+      "input_sha256": "8c91b31b95603e66215af585840788b1538b9126de5b473f6f190e334561d2e1",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-square-frame-0",
+      "input_sha256": "0e553a6a511e0fea3e0589eebf75665b47c089c0235d9f01cdc54f6d8bb463a3",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-v-bevel-frame-0",
+      "input_sha256": "1c6e2bbca15f966f197b000d6419198a713acae7bbea38e3a42f12e96bceb1bd",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-v-miter-frame-0",
+      "input_sha256": "24282fb412b816804f9eca538f0b29a5a60fcf597ec27a4ed9c990384530130e",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-v-round-frame-0",
+      "input_sha256": "523da65595e0ad1ed6ba93e63a9b51258b3bec684d0b391884f8a3aec57ee5b5",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "vertical-v-roundcap-frame-0",
+      "input_sha256": "3881cd0c46f24b3416ed6c1557dd87e05f1c2689659e3698cadeab8ea5469e32",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "zero-gap-frame-0",
+      "input_sha256": "3ef9ecef953ad5460c2042434f8d8d27a71a840a4a59b366e913d6487b2fb296",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "zero-gap-v-round-frame-0",
+      "input_sha256": "6fbafe260bfc3cb45756e33f10b70bc05d8a2886b2298a9e7a5b72920d3711b4",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "zero-gap-v-square-frame-0",
+      "input_sha256": "7670b035b39a7595f6c52ffe82717838f1a9da8754874eddda815e88fc8bf31f",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "zero-on-frame-0",
+      "input_sha256": "5832a39942e2fa0e1127dda77a178bb192d61c30cd5adf64524a117803c9f1a6",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 //!
 //! This creates a real DX12 device and pipelines, then exercises unsupported
 //! style, precision, target, duplicate-ID and stale-frame-plan paths. It does
-//! not draw or read back pixels. Round cap/join are supported; Square cap is
-//! the remaining typed cap rejection.
+//! not draw or read back pixels. Butt/Square/Round caps and Miter/Bevel/Round
+//! joins are accepted; the remaining typed rejection is transparency.
 
 use std::error::Error;
 use std::fs::{self, OpenOptions};
@@ -91,26 +91,7 @@ fn main() -> Result<()> {
                     line: &transparent,
                     view,
                     appearance: base_appearance,
-                }],
-            )
-            .map(|_| ()),
-    ));
-
-    let square_cap_line = line([0.0, 0.0, 0.0, 1.0])?;
-    results.push(record(
-        "square_cap",
-        renderer
-            .prepare_frame(
-                &device,
-                &queue,
-                target,
-                &[LineRenderRequest {
-                    line: &square_cap_line,
-                    view,
-                    appearance: LineAppearance {
-                        cap: LineCap::Square,
-                        ..base_appearance
-                    },
+                    dash: None,
                 }],
             )
             .map(|_| ()),
@@ -121,6 +102,7 @@ fn main() -> Result<()> {
         line: &duplicate,
         view,
         appearance: base_appearance,
+        dash: None,
     };
     results.push(record(
         "duplicate_line_id",
@@ -150,6 +132,7 @@ fn main() -> Result<()> {
                     line: &target_line,
                     view,
                     appearance: base_appearance,
+                    dash: None,
                 }],
             )
             .map(|_| ()),
@@ -173,6 +156,7 @@ fn main() -> Result<()> {
                     line: &precision_line,
                     view: far_view,
                     appearance: base_appearance,
+                    dash: None,
                 }],
             )
             .map(|_| ()),
@@ -188,6 +172,7 @@ fn main() -> Result<()> {
             line: &stale_a_line,
             view,
             appearance: base_appearance,
+            dash: None,
         }],
     )?;
     let _stale_b = renderer.prepare_frame(
@@ -198,6 +183,7 @@ fn main() -> Result<()> {
             line: &stale_b_line,
             view,
             appearance: base_appearance,
+            dash: None,
         }],
     )?;
     results.push(record(
@@ -215,6 +201,7 @@ fn main() -> Result<()> {
             line: &remove_line,
             view,
             appearance: base_appearance,
+            dash: None,
         }],
     )?;
     let removed = renderer.remove_line(remove_id);
@@ -233,6 +220,7 @@ fn main() -> Result<()> {
             line: &clear_line,
             view,
             appearance: base_appearance,
+            dash: None,
         }],
     )?;
     renderer.clear();
@@ -291,5 +279,6 @@ fn typed(error: &LineError) -> &'static str {
         LineError::StaleFramePlan { .. } => "StaleFramePlan",
         LineError::Pipeline(_) => "Pipeline",
         LineError::Transform(_) => "Transform",
+        LineError::Path(_) => "Path",
     }
 }

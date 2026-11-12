@@ -28,7 +28,8 @@ mod surface;
 
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 pub use line::{
-    LineAppearance, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, LineView,
+    CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineError,
+    LineFramePlan, LineRenderRequest, LineTargetInfo, LineView,
 };
 pub use readback::ReadbackTiming;
 pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};

@@ -79,6 +79,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             line: &line1,
             view,
             appearance: base,
+            dash: None,
         },
         LineRenderRequest {
             line: &line2,
@@ -87,6 +88,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 join: LineJoin::Bevel,
                 ..base
             },
+            dash: None,
         },
     ])?;
     let stats = renderer

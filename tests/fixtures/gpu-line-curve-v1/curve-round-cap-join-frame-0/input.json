@@ -1,0 +1,88 @@
+{
+  "width": 640,
+  "height": 480,
+  "dpi": 100.0,
+  "background": [
+    255,
+    255,
+    255,
+    255
+  ],
+  "x_range": [
+    0.0,
+    10.0
+  ],
+  "y_range": [
+    0.0,
+    10.0
+  ],
+  "lines": [],
+  "paths": [
+    {
+      "id": 1,
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "width_points": 8.0,
+      "cap": "round",
+      "join": "round",
+      "miter_limit": 4.0,
+      "visible": true,
+      "tolerance_px": 0.25,
+      "commands": [
+        {
+          "code": "move",
+          "points": [
+            [
+              1.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "code": "cubic",
+          "points": [
+            [
+              3.0,
+              8.0
+            ],
+            [
+              5.0,
+              8.0
+            ],
+            [
+              6.0,
+              2.0
+            ]
+          ]
+        },
+        {
+          "code": "move",
+          "points": [
+            [
+              6.5,
+              5.0
+            ]
+          ]
+        },
+        {
+          "code": "quad",
+          "points": [
+            [
+              7.5,
+              9.0
+            ],
+            [
+              9.0,
+              5.0
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "rois": []
+}

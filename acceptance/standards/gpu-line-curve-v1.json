@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "id": "gpu-line-curve-v1",
+  "scope": "GPU-resident quadratic and cubic Bezier stroke paths: MoveTo/LineTo/CURVE3/CURVE4, multiple open subpaths, 0.25 px screen-space flatness, degenerate controls, cusps/inflections, reversed axes, nonuniform scale, large coordinates, MSAA4, 15 fixed frames. Primary endpoint is update and draw to render-target completion; GX waits for the exact submission, with no CPU pixel readback and no window present/vsync. Curve plus Dash is rejected by the product. Baseline/threshold approval pending.",
+  "required_gates": [
+    "engineering",
+    "semantics",
+    "image",
+    "resources",
+    "performance"
+  ],
+  "fixture_root": "tests/fixtures/gpu-line-curve-v1",
+  "expected_renderer": "wgpu",
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null,
+    "baseline_sha256": null,
+    "workloads": [
+      {
+        "id": "small-static",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/small-static.json",
+        "input_sha256": "1b41a9e887ec33babe14315d75de374fd3b5a15e78c50262b866b80dc741a980",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-pan",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/small-pan.json",
+        "input_sha256": "0219f2f2bc8de8c4adacc27bcb110e8f4854cf47b95388059a8e7f50315bc6db",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-scale",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/small-scale.json",
+        "input_sha256": "e0a747e4017d18950b1fff559f29f4b3f62897db89a04788d5f43c24954bad07",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "small-update",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/small-update.json",
+        "input_sha256": "7004215e0f5745d7185b09ee6fc1d1e7f096eb6cdcf945b4e0041b450ce7542c",
+        "frames_per_round": 40,
+        "small": true
+      },
+      {
+        "id": "dense-static",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/dense-static.json",
+        "input_sha256": "c8a83612ea397e376248928a6b5c6b0227421983aabca41d12d0544a3904cbff",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-pan",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/dense-pan.json",
+        "input_sha256": "90d3a94398f6552d25c95b94847bfc62bb80e493c447c6f3147079b8293dfc57",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-scale",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/dense-scale.json",
+        "input_sha256": "42e6796f84696bcf38e9cc554b6242f20eba6e0b0a7a0cb4644da5c2c39bd3f2",
+        "frames_per_round": 40,
+        "small": false
+      },
+      {
+        "id": "dense-update",
+        "input_path": "tests/fixtures/gpu-line-curve-timing-v1/dense-update.json",
+        "input_sha256": "529724467ee22b34d9b2063ae06575b5d74675fe721494047df0416b4d8fe977",
+        "frames_per_round": 40,
+        "small": false
+      }
+    ],
+    "endpoint": "update_and_draw_to_render_target_completion"
+  },
+  "cases": [
+    {
+      "id": "curve-quad-basic-frame-0",
+      "input_sha256": "bdc0de79b69288576c1aea5ed9d44cbd94df66909f2c4c55187635ab5c8dd084",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-cubic-inflection-frame-0",
+      "input_sha256": "1f1f809ee822c31466468f04d53e0719bb869ea5fa3d49e144fa8c3254e3b721",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-mixed-line-frame-0",
+      "input_sha256": "a0b70778d937ff74d0516d2238a5cebeb89c4e2816d9f0deda0e390d8047183d",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-multi-subpath-frame-0",
+      "input_sha256": "956d7ec1a7a331b4a9dbe8f4b3c4ec78c4522f8e9609944744d80a683a5ee99c",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-degenerate-frame-0",
+      "input_sha256": "c088da7e314d14c38ec8925dbf3b27b8f16a534fd488b3e0fc2235e318fd71bc",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-foldback-collinear-frame-0",
+      "input_sha256": "a0408d935ce859e8c9f1875256ad3afd62fb2e66f3c722c4728acdb749f632e9",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-cusp-frame-0",
+      "input_sha256": "0dfe5c5eb81858f33728d626bb32b4f02c69f9615fa977a008ae705b96d68990",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-reversed-axes-frame-0",
+      "input_sha256": "f9bc077e4aba7a255da9d21f2b31c28ab4e2c110eefb400066249cb71a3e7901",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-nonuniform-scale-frame-0",
+      "input_sha256": "f16d7d7ac0362ac842b8906c3755fb81fdeba5bad3f6a27b85f5ff10fe689b7a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-large-coordinates-frame-0",
+      "input_sha256": "3e13e0e0533888012f0c22aec2ad1e36320c9339bc6959576443e79b240ab527",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-round-cap-join-frame-0",
+      "input_sha256": "6dcc87619934d66d02f9c223b6c005dcb57c175c5d36d44b641bbd40c94c1217",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-wide-thick-frame-0",
+      "input_sha256": "c64c977069fad5857bbb7ec00b01918a87c89a5a1c8db3a265fe1e4e12a08680",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-tolerance-agg-frame-0",
+      "input_sha256": "9f690192838b625cf3155732155fdb657e107903ba4324dcb8b653495868fa6a",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-neg-coarse-80px-frame-0",
+      "input_sha256": "ec2f57f3fb7f066785a9e3d7ad2befa8ab6a2e5398340db810463734c2a7616f",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    },
+    {
+      "id": "curve-neg-missing-segment-frame-0",
+      "input_sha256": "a6a6768492523d01412126a2eb9b14f24b2366d5741d2abbbe06a89ab7401992",
+      "width": 640,
+      "height": 480,
+      "dpi": 100.0,
+      "rois": []
+    }
+  ]
+}

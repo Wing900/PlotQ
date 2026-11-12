@@ -81,7 +81,11 @@ fn fixed(id: &str) -> Option<Vec<&'static str>> {
             "axis_ticks_contract",
             "--test",
             "gpu_line_contract",
+            "--test",
+            "gpu_curve_contract",
             "--locked",
+            "--",
+            "--nocapture",
         ],
         "acceptance-tests" => vec!["test", "-p", "gx-acceptance", "--locked"],
         _ => return None,
@@ -121,6 +125,9 @@ pub(crate) fn launch(
         .stdout(Stdio::from(stdout))
         .stderr(Stdio::from(stderr));
     command.env("MPLCONFIGDIR", output.join("mplconfig"));
+    for (key, value) in fixed_env(id) {
+        command.env(key, value);
+    }
     let mut child = command.spawn()?;
     let started = Instant::now();
     let mut timed_out = false;
@@ -170,6 +177,15 @@ pub(crate) fn cargo(root: &Path, output: &Path, id: &str) -> Result<CommandRecei
         &args,
         Duration::from_secs(180),
     )
+}
+
+/// Device tests stay out of a plain developer `cargo test`; the acceptance run
+/// opts in so the recorded log proves the GPU contracts executed.
+fn fixed_env(id: &str) -> &'static [(&'static str, &'static str)] {
+    match id {
+        "semantic-tests" => &[("GX_GPU_TESTS", "1")],
+        _ => &[],
+    }
 }
 
 pub(crate) fn successful(receipt: &CommandReceipt) -> bool {

@@ -195,15 +195,79 @@ pub(crate) fn inspect(root: &Path, images: &Path, standard: &Standard) -> (Statu
         );
     }
     match assess(root, images, standard) {
-        Ok(()) => (
-            Status::ReviewRequired,
-            format!(
-                "Recomputed PNG and ROI invariants for {} frozen frames. Baseline approval, calibrated negative controls, thresholds and SSIM remain pending; no image PASS promotion.",
-                standard.cases.len()
-            ),
-        ),
+        Ok(()) => {
+            if standard.baseline_manifest.is_some() && standard.thresholds_calibrated {
+                (
+                    Status::Pass,
+                    format!(
+                        "Recomputed PNG, SSIM, ROI invariants and frozen baseline identity for {} frames; every frame is inside the calibrated thresholds.",
+                        standard.cases.len()
+                    ),
+                )
+            } else {
+                (
+                    Status::ReviewRequired,
+                    format!(
+                        "Recomputed PNG and ROI invariants for {} frozen frames. Baseline approval, calibrated negative controls, thresholds and SSIM remain pending; no image PASS promotion.",
+                        standard.cases.len()
+                    ),
+                )
+            }
+        }
         Err(error) => (Status::Fail, error.to_string()),
     }
+}
+
+/// Verify the run's official reference images against the frozen baseline set.
+///
+/// The baseline is produced by the official renderer and pinned by hash. This
+/// keeps a candidate run from rewriting its own references: a differing
+/// reference is a failure, never a silent refresh.
+fn verify_baseline(
+    root: &Path,
+    images: &Path,
+    standard: &Standard,
+    records: &[Value],
+) -> Result<()> {
+    let path = standard
+        .baseline_manifest
+        .as_deref()
+        .ok_or("baseline manifest absent")?;
+    let manifest = read(&workspace_path(root, path)?)?;
+    if manifest["schema_version"] != 1
+        || manifest["profile"].as_str() != Some(standard.id.as_str())
+        || manifest["producer"].as_str().is_none_or(str::is_empty)
+    {
+        return Err("baseline manifest identity mismatch".into());
+    }
+    let frames = manifest["frames"]
+        .as_array()
+        .ok_or("baseline frame inventory missing")?;
+    if frames.len() != standard.cases.len() || records.len() != frames.len() {
+        return Err("baseline frame inventory mismatch".into());
+    }
+    for record in records {
+        let id = record
+            .get("id")
+            .and_then(Value::as_str)
+            .ok_or("frame id missing")?;
+        let frozen: Vec<_> = frames
+            .iter()
+            .filter(|frame| frame["id"].as_str() == Some(id))
+            .collect();
+        if frozen.len() != 1 {
+            return Err(format!("baseline frame missing or duplicated: {id}").into());
+        }
+        let directory = record
+            .get("directory")
+            .and_then(Value::as_str)
+            .ok_or("frame directory missing")?;
+        let reference = workspace_path(images, directory)?.join("reference.png");
+        if frozen[0]["reference_sha256"].as_str() != Some(sha256(&reference)?.as_str()) {
+            return Err(format!("reference image differs from the frozen baseline: {id}").into());
+        }
+    }
+    Ok(())
 }
 
 fn assess(root: &Path, images: &Path, standard: &Standard) -> Result<()> {
@@ -314,8 +378,15 @@ fn assess(root: &Path, images: &Path, standard: &Standard) -> Result<()> {
         }
         hardware = Some(renderer.clone());
         // Empty/single are explicit frozen empty-image fixtures, never accepted for arbitrary scenes.
-        let expect_empty = matches!(name, "empty" | "single");
+        // A closed subpath with fewer than three generated points draws nothing, so its
+        // single-point and all-duplicate-vertex fixtures are empty by contract.
+        let expect_empty = matches!(name, "empty" | "single" | "zero-on")
+            || name.starts_with("close-degenerate-single")
+            || name.starts_with("close-degenerate-all-duplicate");
         crate::evidence::inspect_line_pixels(&dir, standard, case, expect_empty)?;
+    }
+    if standard.baseline_manifest.is_some() {
+        verify_baseline(root, images, standard, frames)?;
     }
     // Metrics files are evidence artifacts; producer-reported scores are never used for gate decisions.
     Ok(())
