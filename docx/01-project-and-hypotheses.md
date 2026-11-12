@@ -4,9 +4,9 @@
 
 2026-11-11 执行路线决定与落地：大量折线点的变换与几何展开采用 GPU 主路线，参考同级 `../pygfx/`。CPU 保留状态、刻度/布局和数据变化时编码；旧 lyon 三角化、旧 mesh 管线及其直接依赖已实际删除，不建设 CPU 几何 fallback。新 `render/line/` 已实现 CPU prepare、静态 WGSL、Surface/离屏同帧接入；首版范围见 [12](12-gpu-line-primary-route.md)。详见 [12](12-gpu-line-primary-route.md)。
 
-保留常用 Matplotlib 2D 绘图接口、科研图表语义和可解释的视觉结果，从零建设 Rust 原生执行与 GPU 渲染引擎。核心模块、算法原型与性能实验使用 Rust；Python 仅保留 Matplotlib API 兼容、绑定调用和官方对照入口。接受大范围内部重构；性能收益必须来自同条件测量。停止沿用旧项目的 Python 热路径补丁与优化实现。
+保留常用 Matplotlib 2D 绘图接口及冻结的 mplot3d 三维子集、科研图表语义和可解释的视觉结果，从零建设 Rust 原生执行与 GPU 渲染引擎。核心模块、算法原型与性能实验使用 Rust；Python 仅保留 Matplotlib API 兼容、绑定调用和官方对照入口。接受大范围内部重构；性能收益必须来自同条件测量。停止沿用旧项目的 Python 热路径补丁与优化实现。
 
-阶段范围：Line2D、坐标轴、刻度文字与平移缩放，随后评估 Scatter、Image、Patch、Legend 等。3D 不进入首期承诺。保留 Python 对象接口的深度、自定义扩展支持范围，需要通过能力清单逐项定义。
+阶段范围：二维 Line2D、坐标轴、刻度文字与平移缩放持续推进；2026-11-12 用户指定三维路线②为必做 C09，增加 Rust/GPU 相机投影、mplot3d 兼容排序、空间折线、基础散点/曲面、三维轴/交互与 Python 接入。旧“3D 不进入首期承诺”范围已被取代；完成二维切片只能作为中间里程碑。详情见 [13](13-native-3d-compatibility-plan.md)，进度/分母与工期见 [08](08-one-month-delivery-plan.md)。其他 Image、Patch、Legend 与自定义扩展按能力清单分别定义，不因引入三维而默认全部支持。
 
 成功包含三个独立维度：图正确、真实工作负载有性能收益、模块可以持续维护。目录整齐、Rust 占比、GPU 利用率和某个微内核倍率均无法单独代表成功。
 

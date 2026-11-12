@@ -222,3 +222,24 @@ scan 原来按线程残差类划分命令（线程 0 处理 0、256、…），o
 ### 12.5 性能表述
 
 GX/Agg 明确标注为耗时比（0.81× = 本轮耗时为 Agg 的 81%）。同构建跨会话漂移 30–40% 的证据见 9.1，dense-static 的 p50 比在两次运行间从 0.68× 翻到 1.21×，因此静态/平移不宣称更快。集显时钟/共享带宽只是**待验证假设**，没有采集频率、带宽或系统负载计数器；要确认需要与逐帧耗时对齐的时间序列。
+
+## 13. ClosePath 接缝与退化 cap 修复（2026-11-12）
+
+结构审查报告 `reports/2026-11-12-render-modularity-review.md` 的两项 P1 已修：折线数学、容量上界与 GPU 主路线都没有改动。
+
+### 13.1 末段曲线恰回起点时的接缝 join
+
+`commit_subpath` 只在末个不同顶点与子路径起点不同时插入闭合弦记录。曲线正好回到起点时没有弦可重复，run 的生成点是 `A, …, A`，首节点没有前驱，join pass 因此不生成接缝角，粗线与锐角处可见缺口。
+
+修复在 `line.wgsl`：`join_neighbours` 给出 join 用的前驱/后继，闭合 run 的末节点把后继回绕到“run 首节点之后的第一个生成点”，`vs_join`（Miter/Bevel）与 `vs_disc_join`（Round）都用这一对邻居，接缝在三种 join 下各生成一次，首节点仍无前驱所以不会画第二次。回绕用 `run_first_node` 二分定位 run 首节点，上界是当前节点，不会读到容量缓冲里未写入的尾部（早先把搜索改成在 `[node, point_count)` 内找末节点，读到了容量尾部，接缝仍然缺失）。已显式插入闭合弦的 run 回绕后落在同一顶点，方向为零，接缝角仍由原有内部节点提供，行为不变。段条带无需改动：首节点缺前驱、末节点缺后继，跨节点四边形本来就是退化的。
+
+### 13.2 退化闭合 run 的 cap 端点
+
+`A → B → A → ClosePath` 会先弹出回到起点的尾直线记录，留下开放的 `A → B`，但 cap 仍使用函数入参 `last = A`，两个 Round cap 都落在 A，B 端没有端点圆点。现在 cap 端点直接取去重后的生成点：首端 `pending[0].p0`、末端 `last_local`，与段条带实际画到的顶点一致。
+
+### 13.3 用例
+
+- 准备级：`cap_endpoints_follow_the_topology_left_by_close` 要求 cap 为 `[A, B]`；`cap_endpoints_after_close_keep_the_next_subpath_intact` 要求后续子路径的两个端点不受影响；`closed_curve_and_line_mix_uses_one_seam_join` 增加“末记录 `p3` 等于首记录 `p0`”的断言；`closed_seam_join_wraps_to_the_next_node_of_the_run_start` 固定 shader 文本契约（`run_first_node` 的搜索上界、两个 join pass 都经由 `join_neighbours`，且 `join_predecessor`/`run_last_node` 不再存在）。
+- 设备级（`GX_GPU_TESTS=1`）：`degenerate_closed_run_caps_match_the_open_segment` 要求闭合退化路径与开放 `A → B` 的像素完全一致，并单独探测 B 端圆点；`closed_seam_join_covers_a_returning_curve_corner` 在 40 pt 粗线、135° 接缝上取 0.7 半宽的外侧角点，要求 Round 命中而 Bevel 与开放对照不命中，再在 1.5 半宽处要求 Miter 尖角命中、Round 与 Bevel 不命中，并断言闭合路径的 cap 模式不改变图像。
+
+本节的结果：`cargo test -p matplotlib-gx-core --features gpu --lib --locked` 为 54 passed / 5 ignored；`GX_GPU_TESTS=1` 的 `gpu_curve_contract` 为 23 passed / 0 failed（Intel Iris Xe / DX12，MSAA4），其中新增的两个设备用例与上面的文本契约全部通过。图像与测速按新源码重跑：`output/2026-11-12/100431-accept-close-seam-fix-final/`（闭合路径）为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，33 帧图像闸门重新覆盖本轮改动；`output/2026-11-12/100736-accept-curve-seam-fix-final/`（曲线）为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。两条运行的 `image_source_relation` 都是 `same_source_content`。C03 仍因性能预算未冻结与资源 runner 缺失而尚未闭环。

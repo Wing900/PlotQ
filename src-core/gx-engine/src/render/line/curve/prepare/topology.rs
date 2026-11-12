@@ -69,7 +69,6 @@ impl PreparedCurve {
                         &mut run_count,
                         &mut closed_run_count,
                         subpath_start,
-                        current,
                         false,
                         generated_bound,
                         anchor,
@@ -236,7 +235,6 @@ impl PreparedCurve {
                         &mut run_count,
                         &mut closed_run_count,
                         subpath_start,
-                        current,
                         true,
                         generated_bound,
                         anchor,
@@ -257,7 +255,6 @@ impl PreparedCurve {
             &mut run_count,
             &mut closed_run_count,
             subpath_start,
-            current,
             false,
             generated_bound,
             anchor,
@@ -323,11 +320,18 @@ impl PreparedCurve {
 ///
 /// The closed form repeats the last distinct vertex and the subpath start at
 /// the ends of the run so every join, including the seam, is an ordinary
-/// interior join between neighbouring generated nodes. Matching Agg 2.4
-/// `vertex_sequence::close(true)` the trailing vertex is dropped first when it
-/// coincides with the subpath start, and a subpath that still has fewer than
+/// interior join between neighbouring generated nodes. When the subpath ends
+/// exactly at its start there is no closing chord to repeat, so the run ends on
+/// a duplicate of its own first node and the stroke shader supplies the seam
+/// neighbour by wrapping that last node's successor. Matching Agg
+/// 2.4 `vertex_sequence::close(true)` the trailing vertex is dropped first when
+/// it coincides with the subpath start, and a subpath that still has fewer than
 /// three vertices is stroked as an open run (`vcgen_stroke::rewind` sets
 /// `m_closed = 0` when `size < 3`).
+///
+/// Open caps are taken from the surviving topology, so dropping the trailing
+/// vertex that returns to the start also moves the end cap onto the vertex that
+/// the segment strip actually ends at.
 ///
 /// Coincidence is exact f32 equality of the anchor-local encoding, so the CPU
 /// decision and the flatten pass `accept_point` duplicate drop agree by
@@ -341,7 +345,6 @@ fn commit_subpath(
     run_count: &mut u32,
     closed_run_count: &mut u32,
     start: Option<[f64; 2]>,
-    last: Option<[f64; 2]>,
     close: bool,
     generated_bound: u32,
     anchor: [f64; 2],
@@ -355,9 +358,6 @@ fn commit_subpath(
     }
     let start = start.ok_or(LineError::InvalidConfiguration {
         name: "curve subpath start",
-    })?;
-    let last = last.ok_or(LineError::InvalidConfiguration {
-        name: "curve current point",
     })?;
     let start_local = encode_point(start, anchor, scale, budget_px, max_abs_local)?;
     let mut generated_bound = generated_bound;
@@ -374,6 +374,7 @@ fn commit_subpath(
         }
     }
     let closed = close && generated_bound >= 3;
+    let first_local = pending[0].p0;
     let last_local = pending[pending.len() - 1].p3;
     let seam_repeats = closed && last_local != start_local;
     let run_id = *run_count;
@@ -407,8 +408,8 @@ fn commit_subpath(
         records.push(trailing);
     }
     if !closed {
-        push_cap(cap_points, start, anchor, scale, budget_px, max_abs_local)?;
-        push_cap(cap_points, last, anchor, scale, budget_px, max_abs_local)?;
+        push_cap(cap_points, first_local)?;
+        push_cap(cap_points, last_local)?;
     }
     *run_count = run_id + 1;
     if closed {
@@ -483,19 +484,12 @@ fn anchor_or_zero(commands: &[PathCommand]) -> [f64; 2] {
         .unwrap_or([0.0, 0.0])
 }
 
-fn push_cap(
-    cap_points: &mut Vec<[f32; 2]>,
-    point: [f64; 2],
-    anchor: [f64; 2],
-    scale: [f64; 2],
-    budget_px: f64,
-    max_abs_local: &mut [f64; 2],
-) -> Result<(), LineError> {
-    let encoded = encode_point(point, anchor, scale, budget_px, max_abs_local)?;
+/// Record one end cap at an already encoded anchor-local vertex.
+fn push_cap(cap_points: &mut Vec<[f32; 2]>, local: [f32; 2]) -> Result<(), LineError> {
     cap_points
         .try_reserve(1)
         .map_err(|_| LineError::AllocationFailed)?;
-    cap_points.push(encoded);
+    cap_points.push(local);
     Ok(())
 }
 

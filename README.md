@@ -2,11 +2,15 @@
 
 **2026-11-11 最终 Round 复验：修复 cap stride `3N+3`/`3N` 混用，cap 与 join stride 分离；最终运行 `185313` 完成工程/语义/24 帧图像/六组五轮配对，图像与性能保持 REVIEW_REQUIRED，资源 NOT_RUN。半圆 cap 与合并 cap draw 经配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 [stride 修复与优化结论](reports/2026-11-11-round-cap-stride-verification.md)。**
 
-从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API 与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
+从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API、冻结的 mplot3d 三维子集与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
+
+**2026-11-12 必做范围增加 C09：采用 Rust/GPU 实现三维相机、投影与 mplot3d 兼容排序，交付三维折线、基础散点/曲面、三维轴/交互、Python 接入和验收。当前为 PLANNED；完成二维切片不能代替三维交付。原四周日期和 70% 分母需重估，不以删除 3D 维持旧目标。** 见 [三维实施计划](docx/13-native-3d-compatibility-plan.md) 与 [更新后的开发计划](docx/08-one-month-delivery-plan.md)。
 
 **当前已实现 experimental Line2D 输入/更新、f64 LinearTransform、finite-run 分段、线性轴刻度定位/格式化，以及 `gpu` feature 门控的 `render/line/` 首版 2D GPU 折线：CPU anchor/local prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU/lyon 三角化产品和旧 mesh 管线已于 2026-11-11 删除。当前实现支持 opaque、Butt/Square/Round cap、Miter/Bevel/Round join、MSAA 4x。Square 复用 segment strip 的端点截面，不增加顶点或 draw；专项 `gpu-line-square-v1` 运行 26 帧无硬失败，工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。2026-11-11 主性能端点复验：核心测试 47/47、验收工具 19/19、workspace 全 feature 66/66；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧对照官方 Matplotlib 3.11.2/Agg，硬性失败 0，图像仍 REVIEW_REQUIRED。`gpu-line-v2` 主端点从更新前计到绘制完成，双方无 CPU 像素读回；干净运行 `153036` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，整体 REVIEW_REQUIRED。窗口动画/resize/最小化恢复与 C03 数据保留为历史证据。矩形裁剪归 C04；Round 与 Square 已整合并完成专项复验，仍保持 experimental，性能和图像阈值待审。** 核心模块、算法原型、实验驱动和性能计算使用 Rust；Python 仅保留 Matplotlib API 兼容、薄绑定及官方 Baseline 对照入口。不沿用旧项目的 Python 热路径补丁实现。
 
 ## 开发前必读
+
+2026-11-12 C04 审查：order/clip 已进入核心库静态编译，renderer 接线与行为验证待完成；Alpha 原型存在阻塞项，尚未导出或启用。下一轮 B 负责公共顺序/裁剪接线，C 准备跨模块场景，D 修 Alpha；A 继续独立收尾 C03。见 [三工兵审查与新任务](reports/2026-11-12-c04-parallel-review.md)。
 
 **2026-11-11 主路线决定与执行：折线采用 GPU 坐标变换与几何展开，参考同级只读源码 `../pygfx/`。旧 lyon/CPU 三角化实现、旧 mesh render/stroke 管线、lyon 直接依赖及旧 mesh 专用测试/可执行实验已实际删除；不建设 CPU fallback，不保留兼容 mesh。新 `render/line/` 已实现 CPU finite-run、重复点折叠、f64 anchor/f32 local 编码、静态 WGSL segment/join 两条 triangle strip、Surface/离屏同帧接入与 typed precision 拒绝。** 迁移与验收见 [GPU 折线主路线](docx/12-gpu-line-primary-route.md) 和 [本次验证交接](reports/2026-11-11-gpu-line-validation.md)。
 
@@ -28,6 +32,7 @@
 10. [统一验收入口](docx/10-unified-acceptance.md)：版本化标准、plan/run/evaluate、五闸门状态、执行授权和统一证据输出。
 11. [线性坐标轴刻度](docx/11-linear-axis-ticks.md)：AutoLocator/MaxNLocator、ScalarFormatter 子集、显式 Axis 依赖与待验证边界。
 12. [GPU 折线主路线](docx/12-gpu-line-primary-route.md)：GPU-resident line、lyon 退出、精度边界与统一验收状态。
+13. [必做 C09：三维投影兼容](docx/13-native-3d-compatibility-plan.md)：Rust/GPU 路线、目标模块、阶段任务、相机/排序与完整验收。
 
 完整入口：[docx/README.md](docx/README.md)。本目录存放 Markdown，名称按项目约定保留。
 
@@ -137,7 +142,7 @@ Chart IR / FrameProgram 是架构候选。先允许直接 Rust 批量执行，�
 
 ## 当前状态与第一步
 
-2026-11-12：`render/line` 已按接口、帧调度、拓扑、Buffer、字节编码与缓存职责拆分，GPU 主路线保持，四份 WGSL 与拆分前逐字节一致。ClosePath 审查发现两项 P1，C03 尚未闭环；历史图像 PASS 仅覆盖原有 33 帧。目录、问题与本轮检查见 [结构重构与审查报告](reports/2026-11-12-render-modularity-review.md)。
+2026-11-12：`render/line` 已按接口、帧调度、拓扑、Buffer、字节编码与缓存职责拆分，GPU 主路线保持，四份 WGSL 与拆分前逐字节一致。ClosePath 审查发现的两项 P1 已修复，设备用例与按新源码重跑的 33 帧图像闸门均通过；C03 仍因性能预算未冻结与资源 runner 缺失而尚未闭环。目录、问题与本轮检查见 [结构重构与审查报告](reports/2026-11-12-render-modularity-review.md)。
 
 已有：开发手册、架构研究、Cargo workspace、experimental Line2D 状态与原子更新、LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线、Rust 模块调用程序、DX12 硬件队列探针、独立官方 Python 环境。新增 `tests/unit/gpu_line.rs` 边界回归源码（prepare 失效/重复点/精度/join 参考数学）与 `gx-gpu-line` 离屏验证/拒绝/性能入口。主性能端点复验实际执行：核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66、20 cases/23 帧 GPU/Agg 图像对照（0 硬失败，REVIEW_REQUIRED）、六组五轮配对测速（新端点无像素读回）。C03 的窗口捕获、typed rejection 与历史回执保留。历史 stroke 专用用例随旧实现删除，不能用历史 43/43 证明当前树。尚无冻结图像阈值或已确认的性能收益。
 
@@ -145,7 +150,7 @@ Chart IR / FrameProgram 是架构候选。先允许直接 Rust 批量执行，�
 
 本轮新增 `Path2D` 与 GPU 曲线描边：QuadTo/CubicTo 控制点常驻 GPU，shader 按屏幕空间误差判据展开，scan 按命令连续分块因此任意命令数都保持路径顺序，四条 indirect 记录（含 round cap）统一受失败状态关闭，缩放/非均匀变换/Resize/DPI 变化才重展开，纯平移零上传零重展开；15 个冻结曲线图像帧经 `curve_mask_checks.py` 与逐点 0.25 px 双向偏差检查复核，8 组 `curve-chain-v1` 配对测速，统一运行 `output/2026-11-12/000600-accept-gpu-line-curve-p1-fix/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，曲线+Dash 以 typed error 拒绝。实测帧时跨会话漂移 30–40%，静态/平移不宣称更快。详见 [曲线报告](reports/2026-11-11-gpu-line-curve.md)。
 
-本轮在同一路线上实现 `ClosePath`（闭合路径描边）：末点连回子路径起点，接缝由重复生成点表达，因此使用配置的 join 且不产生首尾 cap；显式重复起点在闭合前被去掉，两点子路径与 Agg 一样退化为带 cap 的开放线段，连续 `ClosePath` 与单点/全重复点子路径不产生任何几何。33 个冻结图像帧对官方 Matplotlib 3.11.2/Agg 无一超出 1 px 定向掩码半径（0 未覆盖像素），三个负例（漏闭合边、接缝上的 cap、跨子路径连桥）全部被检出；该 profile 已冻结 Baseline 哈希、五项图像阈值与 SSIM 重算，运行 `output/2026-11-12/084902-accept-gpu-line-close-approved/` 为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN。8 组 `curve-closed-v1` 配对测速见运行 `output/2026-11-12/083955-accept-gpu-line-close/`；闭合/开放的同构建对比只作几何成本，比值在本机噪声内（0.97–1.12×）。详见 [闭合路径报告](reports/2026-11-12-gpu-line-close.md)。
+本轮在同一路线上实现 `ClosePath`（闭合路径描边）：末点连回子路径起点，接缝由重复生成点表达，因此使用配置的 join 且不产生首尾 cap；显式重复起点在闭合前被去掉，两点子路径与 Agg 一样退化为带 cap 的开放线段，连续 `ClosePath` 与单点/全重复点子路径不产生任何几何。33 个冻结图像帧对官方 Matplotlib 3.11.2/Agg 无一超出 1 px 定向掩码半径（0 未覆盖像素），三个负例（漏闭合边、接缝上的 cap、跨子路径连桥）全部被检出；该 profile 已冻结 Baseline 哈希、五项图像阈值与 SSIM 重算，运行 `output/2026-11-12/084902-accept-gpu-line-close-approved/` 为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN。8 组 `curve-closed-v1` 配对测速见运行 `output/2026-11-12/083955-accept-gpu-line-close/`；闭合/开放的同构建对比只作几何成本，比值在本机噪声内（0.97–1.12×）。2026-11-12 结构审查另发现两处接缝缺陷（末段曲线恰回起点缺 join、退化闭合 run 的 Round cap 取旧末点），源码已修复：准备级单测与文本契约通过（`--lib` 54 passed, 5 ignored），`gpu_curve_contract` 23 passed 含两个新设备用例；按新源码重跑的 `output/2026-11-12/100431-accept-close-seam-fix-final/` 33 帧图像闸门 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为图像/性能 REVIEW_REQUIRED。详见 [闭合路径报告](reports/2026-11-12-gpu-line-close.md) 与 [曲线报告](reports/2026-11-11-gpu-line-curve.md) 第 13 节。
 
 一个月目标按 [本月功能清单提议版](docx/08-one-month-delivery-plan.md) 排期：核心切片合计 70 权重，扩展项合计 30。该分母仍待用户确认；当前既不声明整个 Matplotlib 的覆盖率，也不预记 accepted 得分。
 

@@ -24,7 +24,11 @@
 // Closed subpaths carry `RUN_CLOSED` in their generated run id. Their point
 // sequence repeats the last distinct vertex and the subpath start, so the seam
 // is an ordinary interior join and the closing chord is an ordinary segment.
-// The only closed-specific rule is that a closed run never grows an end cap.
+// A closed subpath that ends exactly on its start has no chord to repeat: its
+// last node duplicates its first node and has no successor, so the join passes
+// wrap that successor to the node after the run's first one and emit the seam
+// join once, at the run's last node. The only other closed-specific rule is
+// that a closed run never grows an end cap.
 
 const RUN_CLOSED: u32 = 0x80000000u;
 
@@ -78,6 +82,63 @@ fn safe_normalize(v: vec2<f32>) -> vec2<f32> {
 // has a live predecessor and its last node must not grow a terminal cap.
 fn run_is_closed(run: u32) -> bool {
     return (run & RUN_CLOSED) != 0u;
+}
+
+fn run_base(run: u32) -> u32 {
+    return run & 0x7fffffffu;
+}
+
+// First node of the run that owns `node`.
+//
+// Runs are contiguous and ordered, so every node of an earlier run carries a
+// smaller base tag. The search stays at or below `node`, which belongs to the
+// current expansion, so it never touches the cleared or stale tail that fills
+// the rest of the capacity-sized point buffer.
+fn run_first_node(node: u32) -> u32 {
+    let base = run_base(run_ids[node]);
+    var first = 0u;
+    var span = node + 1u;
+    loop {
+        if (span <= 1u) {
+            break;
+        }
+        let half = span / 2u;
+        if (run_base(run_ids[first + half - 1u]) >= base) {
+            span = half;
+        } else {
+            first = first + half;
+            span = span - half;
+        }
+    }
+    return first;
+}
+
+// Neighbours of `node` for the join passes; a missing side is reported as the
+// node itself.
+//
+// A closed run whose last curve returns exactly to its start ends on a duplicate
+// of its first node. Its last node has a live predecessor and no successor, so
+// the successor is wrapped to the node after the run's first one and the seam
+// join is generated once, at the run's last node. Runs whose seam chord was
+// inserted explicitly already carry both seam corners at interior nodes: their
+// wrap lands on a vertex with the same position, so the join stays degenerate.
+fn join_neighbours(node: u32) -> vec2<u32> {
+    let run = run_ids[node];
+    var prev_index = node;
+    var next_index = node;
+    if (node > 0u && run_ids[node - 1u] == run) {
+        prev_index = node - 1u;
+    }
+    if (node + 1u < u.point_count && run_ids[node + 1u] == run) {
+        next_index = node + 1u;
+    }
+    if (run_is_closed(run) && next_index == node) {
+        let first = run_first_node(node);
+        if (first + 1u <= node) {
+            next_index = first + 1u;
+        }
+    }
+    return vec2<u32>(prev_index, next_index);
 }
 
 // Segment pass:
@@ -149,8 +210,9 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
     let run = run_ids[node];
     let p = screen_point(points[node]);
 
-    let has_prev = node > 0u && run_ids[node - 1u] == run;
-    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run;
+    let neighbours = join_neighbours(node);
+    let has_prev = neighbours.x != node;
+    let has_next = neighbours.y != node;
 
     var a = p;
     var c = p;
@@ -159,8 +221,8 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
     var use_miter = false;
 
     if (has_prev && has_next) {
-        let prev = screen_point(points[node - 1u]);
-        let next = screen_point(points[node + 1u]);
+        let prev = screen_point(points[neighbours.x]);
+        let next = screen_point(points[neighbours.y]);
         let u_dir = safe_normalize(p - prev);
         let v_dir = safe_normalize(next - p);
         let turn = cross2(u_dir, v_dir);
@@ -224,8 +286,9 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
     let local = vertex_index % stride;
     let p = screen_point(points[node]);
 
-    let has_prev = node > 0u && run_ids[node - 1u] == run_ids[node];
-    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run_ids[node];
+    let neighbours = join_neighbours(node);
+    let has_prev = neighbours.x != node;
+    let has_next = neighbours.y != node;
 
     // Interior-only guard. The curve route submits every generated node in one
     // range, so a run boundary must stay degenerate instead of emitting a full
@@ -240,8 +303,8 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
     var n_prev = vec2<f32>(0.0, 0.0);
     var n_next = vec2<f32>(0.0, 0.0);
     if (has_prev && has_next) {
-        let incoming = safe_normalize(p - screen_point(points[node - 1u]));
-        let outgoing = safe_normalize(screen_point(points[node + 1u]) - p);
+        let incoming = safe_normalize(p - screen_point(points[neighbours.x]));
+        let outgoing = safe_normalize(screen_point(points[neighbours.y]) - p);
         let turn = cross2(incoming, outgoing);
         let side = select(-1.0, 1.0, turn >= 0.0);
         n_prev = vec2<f32>(incoming.y, -incoming.x) * side;

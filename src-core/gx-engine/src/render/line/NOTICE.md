@@ -175,6 +175,17 @@ GX modifications:
   subpath start at the tail, so the seam is an ordinary interior join and the
   closing chord an ordinary segment. A `CLOSED_RUN` flag bit marks the run and
   the run id is uploaded with the high bit set.
+- `line.wgsl::join_neighbours` closes the remaining case: a subpath whose last
+  curve returns exactly to its start has no chord to repeat, so its run ends on
+  a duplicate of its first node. That last node has a live predecessor and no
+  successor, so the join passes wrap its successor to the node after the run's
+  first node and emit the seam join once, there. Runs whose seam chord was
+  inserted explicitly wrap onto a vertex with the same position and stay
+  degenerate, so no seam is joined twice. The wrap locates the run start with a
+  binary search bounded by the current node, which keeps it clear of the
+  unwritten tail of the capacity-sized point buffer. Open caps are taken from the
+  deduplicated topology, so dropping the trailing edge back to the start moves
+  the end cap onto the vertex the strip actually ends at.
 - `curve/flatten.wgsl` writes the tagged run id per generated point and
   `line.wgsl` reads it to suppress the Square-cap end extension; Round caps are
   a separate direct pass that is only recorded when the path has cap points,

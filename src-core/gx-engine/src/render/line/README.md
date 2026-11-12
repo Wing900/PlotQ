@@ -121,9 +121,9 @@ Dash 走独立资源与 pipeline；实线不创建 dash buffer，也不执行 da
 
 `ClosePath` 把末点连回子路径起点，接缝使用 join，不产生首尾 cap。没有新增描边 pass：闭合状态在 prepare 期编码成生成点邻接。
 
-- 拓扑：`curve/prepare/topology.rs::commit_subpath` 为闭合 run 在生成点首部重复“末个不同顶点”、尾部追加“子路径起点”，因此接缝是普通内部节点、闭合弦是普通 segment。
+- 拓扑：`curve/prepare/topology.rs::commit_subpath` 为闭合 run 在生成点首部重复“末个不同顶点”、尾部追加“子路径起点”，因此接缝是普通内部节点、闭合弦是普通 segment。末段正好回到起点时没有闭合弦可重复，run 以首节点的重复点收尾；`line.wgsl::join_neighbours` 把这个末节点的后继回绕到 run 首节点之后的第一个生成点，接缝 join 因此在末节点生成一次（Miter/Bevel/Round 各走既有分支），首节点依旧没有前驱，不会生成第二个。回绕用 `run_first_node` 二分查找，上界是当前节点，不会读到容量缓冲里未写入的尾部。
 - 标记：run 的 id 带 `CLOSED_RUN`（`0x80000000`），由 `curve/flatten.wgsl::run_tag` 写入每个生成点；`line.wgsl::run_is_closed` 读它并关闭 Square cap 的半宽外扩。
-- cap：Round cap 走独立 pass，只在 `cap_count > 0` 时编码；全闭合路径的 `cap_count` 恒为 0，cap 上传字节为 0。
+- cap：Round cap 走独立 pass，端点取自去重后的生成点：弹出“回到起点的尾记录”后，末个 cap 落在实际末点而不是子路径起点；全闭合路径的 `cap_count` 恒为 0，cap 上传字节为 0。
 - 退化：尾点等于子路径起点的直线记录先被弹出（不产生零长度接缝）；生成的设备顶点数 < 3 时按开放 run 描边并保留 cap（与 Agg 的 `< 3` 退化规则一致，曲线弦精确时同样适用）。
 - 之后继续绘制：`current` 重置为子路径起点，新 run 是带 cap 的开放 run；连续 `ClosePath` 被跳过；子路径之间不连接。
 - 证据：33 帧冻结图像（对官方 Agg 全部 ≤1 px 定向掩码半径），三个负例（漏闭合边、接缝上的 cap、跨子路径连桥）被检出；8 组 `curve-closed-v1` 配对测速。详见 `reports/2026-11-12-gpu-line-close.md`。
@@ -146,6 +146,6 @@ Dash 走独立资源与 pipeline；实线不创建 dash buffer，也不执行 da
 
 本轮拆分 Rust 职责，四份 WGSL 字节保持一致；缓存、拓扑和容量计算保持原有行为。数据变更会上传控制点/命令，静态帧复用显存，纯平移通常只更新 uniform；曲线缩放仍会在 CPU 重算容量 bound。普通 Surface 显示没有 CPU 像素读回。
 
-ClosePath 静态审查发现两项 P1：末段曲线恰回起点时缺接缝邻接；退化 `A→B→A→ClosePath` 删除重复末点后，Round cap 仍取旧末点 A。两项保留待独立修复，历史 33 帧图像 PASS 不覆盖它们，C03 尚未闭环。
+ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时，接缝 join 由 `join_neighbours` 把闭合 run 末节点的后继回绕到首节点之后补齐，Miter/Bevel/Round 各走既有分支；退化 `A→B→A→ClosePath` 删除重复末点后，Round cap 端点改取去重后的首末生成点。准备级单测（`cap_endpoints_follow_the_topology_left_by_close`、`cap_endpoints_after_close_keep_the_next_subpath_intact`）与文本契约 `closed_seam_join_wraps_to_the_next_node_of_the_run_start` 已通过（`cargo test -p matplotlib-gx-core --features gpu --lib`：54 passed，5 ignored）；两个设备用例（`degenerate_closed_run_caps_match_the_open_segment`、`closed_seam_join_covers_a_returning_curve_corner`）在 Intel Iris Xe / DX12 上通过（`gpu_curve_contract`：23 passed）。历史 33 帧图像与 8 组配对测速属于修复前源码；修复后按新源码重跑，`output/2026-11-12/100431-accept-close-seam-fix-final/` 的 33 帧图像闸门 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为图像/性能 REVIEW_REQUIRED，两者 `image_source_relation` 都是 `same_source_content`。C03 仍因性能预算未冻结与资源 runner 缺失而尚未闭环。
 
 拆分后未运行测试或 GPU 图像，历史证据不能自动归属当前源码。定位和本轮检查见 [结构重构与审查报告](../../../../../reports/2026-11-12-render-modularity-review.md)。

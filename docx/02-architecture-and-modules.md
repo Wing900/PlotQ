@@ -72,6 +72,22 @@ Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当�
 | `render` | wgpu 目标、Surface/离屏、读回、诊断；`line/` 的 prepare、静态 WGSL 与同帧 draw | 设备限制、目标管理、显式读回；不支持能力类型化报错 |
 | `runtime` | 帧快照、资源预算、任务队列、关闭与设备恢复边界 | 生命周期、背压、多 Figure |
 
+### 必做三维模块（2026-11-12 新增，PLANNED）
+
+用户选择 Rust/GPU 三维投影兼容路线，纳入必做 C09，不能以二维内核完成替代。目标模块如下；仅对应任务开工时创建目录，当前不表示已有实现。
+
+| 层 / 模块 | 职责 | 边界 |
+|---|---|---|
+| `model/line3d`、`scatter3d`、`mesh3d` | f64 三维点/面、逐图元样式、ID/Revision 与原子更新 | 无 wgpu、无 Python 对象 |
+| `solve/camera3d` | f64 相机/世界/投影定义、参数与精度约束、数值参考 | 大批量逐点投影由 GPU 执行 |
+| `solve/axis3d` | 三维轴边/tick/标签锚点，复用 axis/text/layout | 不复制二维文字引擎 |
+| `render/projection3d` | WGSL 投影/齐次裁剪、屏幕点/深度与驻留缓存 | 原始点按数据变化上传；相机变化不经 CPU 投影数组 |
+| `render/sort3d` | 分图元的 depth key/reduction、排序与属性索引 | 匹配 mplot3d 粒度；不读回大数组到 Python 排序 |
+| `render/line3d` | 投影后显存点接入现有描边 | 不重写二维折线算法、不读回投影点来调用 CPU prepare |
+| `render/marker`、`render/mesh` | 共用 marker 与三角填充/边线消费 | 三维散点和曲面的必需依赖，分别按职责实现 |
+
+共享 Surface/离屏目标、单帧 clear/resolve、C04 有序绘制/Alpha、C05/C06 轴/文字和 C07 薄绑定。Painter 兼容排序与未来 Depth Buffer 模式分别建契约；本次不要求另建游戏引擎式 3D，也不宣称任意相交/透明几何都物理正确。目录、来源、子任务和验收见 [13：原生三维计划](13-native-3d-compatibility-plan.md)。
+
 `gx-python` 对输入做 dtype/shape/stride/生命周期处理，完成后传入核心类型。释放 GIL 前明确快照或独占策略；保留数组引用只能保证存活，无法保证内容不被并发修改。
 
 ## 4. 依赖规则

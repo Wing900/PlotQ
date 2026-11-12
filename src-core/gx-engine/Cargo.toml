@@ -31,6 +31,14 @@ path = "../../tests/unit/gpu_line.rs"
 required-features = ["gpu"]
 
 [[test]]
+name = "c04_order_contract"
+path = "../../tests/unit/c04_order.rs"
+
+[[test]]
+name = "c04_clip_contract"
+path = "../../tests/unit/c04_clip.rs"
+
+[[test]]
 name = "gpu_curve_contract"
 path = "../../tests/unit/gpu_curve.rs"
 required-features = ["gpu"]

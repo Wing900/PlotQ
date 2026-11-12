@@ -70,6 +70,11 @@
 
 `generated_bound`：`MoveTo` 计 1，每条直线记录计 1，曲线按其是否 `chord_exact` 计 1 或 2（`chord_exact` 在数据空间做共线与严格内投影判定，对可逆线性轴变换不变）。
 
+2026-11-12 结构审查补了两处接缝缺陷（详见 [曲线报告](2026-11-11-gpu-line-curve.md) 第 13 节）：
+
+- 末段曲线恰好回到起点时，最后一条记录是曲线，尾部去重不适用，生成点是 `A … A`，首节点没有前驱，接缝 join 缺失。`line.wgsl::join_neighbours` 现在把闭合 run 末节点的后继回绕到“run 首节点之后的第一个生成点”，Miter/Bevel 与 Round 两个 join pass 共用这对邻居，接缝在三种 join 下各生成一次；已插入闭合弦的 run 回绕后落到同一顶点，方向为零，原行为不变。回绕用 `run_first_node` 二分定位 run 首节点，搜索上界是当前节点，不会读到容量缓冲的未写入尾部。
+- `A→B→A→ClosePath` 这类退化形状弹出尾记录后按开放 run 描边，cap 端点改用去重后的首末生成点（`pending[0].p0` 与 `last_local`），B 端不再丢端点圆点。
+
 ## 4. 缓存与失败关闭
 
 - 闭合状态是 prepare 期拓扑，随命令 Revision 一起失效；静态帧与纯平移帧复用驻留结果（第 7 节工作计数：static/pan 全为 0）。
@@ -80,11 +85,11 @@
 
 ## 5. 单元与设备契约
 
-`cargo test -p matplotlib-gx-core --features gpu --lib`：51 passed / 5 ignored。新增 prepare 用例：
+`cargo test -p matplotlib-gx-core --features gpu --lib`：当时 51 passed / 5 ignored，接缝修复后为 54 passed / 5 ignored。新增 prepare 用例：
 
 `closed_triangle_repeats_its_ends_and_has_no_caps`、`duplicate_start_is_dropped_before_closing`、`two_point_closed_subpath_matches_the_open_segment`、`single_point_and_collapsed_subpaths_draw_nothing`、`closed_subpath_returning_to_its_start_is_stroked_open`、`closed_curve_and_line_mix_uses_one_seam_join`、`closed_seam_is_added_when_the_last_vertex_differs_from_the_start`、`mixed_open_and_closed_subpaths_cap_only_the_open_runs`、`draw_after_close_restarts_at_the_subpath_start`、`close_with_512_commands_keeps_run_order`。
 
-`GX_GPU_TESTS=1 cargo test --test gpu_curve_contract`：21 passed（5.02 s，真实 DX12）。新增设备用例：
+`GX_GPU_TESTS=1 cargo test --test gpu_curve_contract`：当时 21 passed（5.02 s，真实 DX12），接缝修复后 23 passed（4.31 s）。新增设备用例：
 
 - `closed_path_paints_the_seam_and_ignores_the_cap_style`：闭合三角形在 butt/round/square 下逐字节相同，接缝像素已绘制。
 - `closed_triangle_differs_from_the_open_polyline_only_at_the_seam`。
@@ -92,6 +97,8 @@
 - `mixed_open_and_closed_subpaths_cap_only_the_open_run`：闭合接缝 12 px 裁切区在 butt/round 下完全相同。
 
 `shader_extends_square_cap_only_at_open_run_ends` 与 `closed_runs_are_marked_in_the_generated_run_id` 锁定 shader 文本契约。设备套件的执行标记由 `runner.rs` 强制：启动即打印 `gx-gpu-tests=on target=gpu_curve_contract adapter=... msaa=4`，缺该行时 semantics 只能是 `NOT_RUN`。
+
+以上计数属于本轮运行。2026-11-12 的两项接缝修复另加了两个准备级用例（`cap_endpoints_follow_the_topology_left_by_close`、`cap_endpoints_after_close_keep_the_next_subpath_intact`）、一个文本契约（`closed_seam_join_wraps_to_the_next_node_of_the_run_start`）与两个设备用例（`degenerate_closed_run_caps_match_the_open_segment`、`closed_seam_join_covers_a_returning_curve_corner`）。修复后重跑：`--lib` 为 54 passed / 5 ignored，`GX_GPU_TESTS=1` 的 `gpu_curve_contract` 为 23 passed / 0 failed（Intel Iris Xe / DX12，MSAA4）。随后按新源码跑 `output/2026-11-12/100431-accept-close-seam-fix-final/`：工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，33 帧图像闸门重新计算并落在冻结阈值内，`image_source_relation` 为 `same_source_content`。第 6 节的逐帧表格与第 8 节的测速数字取自修复前那次运行，仍作为历史记录。
 
 ## 6. 图像验证
 

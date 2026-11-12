@@ -4,6 +4,8 @@
 
 结论：Rust 模块拆分完成，构建与严格 Clippy 通过；GPU 路线与四份 WGSL 保持。ClosePath 发现两项 P1，尚待独立修复与设备回归。C03 尚未闭环；本次提交作为可构建的开发检查点。
 
+2026-11-12 后续：两项 P1 已修复，接缝 join 改由 `line.wgsl::join_neighbours` 在闭合 run 末节点回绕后继生成，cap 端点改取去重后的生成点。用户随后授权运行测试：`cargo test -p matplotlib-gx-core --features gpu --lib --locked` 为 54 passed / 5 ignored，`GX_GPU_TESTS=1` 的 `gpu_curve_contract` 为 23 passed / 0 failed（Intel Iris Xe / DX12，MSAA4）。按新源码重跑的 `output/2026-11-12/100431-accept-close-seam-fix-final/` 工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，33 帧图像闸门重新覆盖本轮改动；`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。修复说明见 [曲线报告](2026-11-11-gpu-line-curve.md) 第 13 节与 [闭合路径报告](2026-11-12-gpu-line-close.md) 第 3、5 节；C03 仍因性能预算未冻结与资源 runner 缺失而未闭环。
+
 ## 1. ClosePath 审查发现
 
 ### P1-1：曲线恰回起点的闭合接缝缺少邻接

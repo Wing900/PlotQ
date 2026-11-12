@@ -330,6 +330,52 @@ fn closed_subpath_returning_to_its_start_is_stroked_open() -> Result<(), Box<dyn
 }
 
 #[test]
+fn cap_endpoints_follow_the_topology_left_by_close() -> Result<(), Box<dyn std::error::Error>> {
+    // `MoveTo(A) LineTo(B) LineTo(A) ClosePath` drops the trailing edge back to
+    // A, which leaves the open run A -> B. Both caps must bracket that surviving
+    // run, so the Round cap covers B instead of repeating A.
+    let path = path(vec![
+        PathCommand::MoveTo([1.0, 1.0]),
+        PathCommand::LineTo([5.0, 1.0]),
+        PathCommand::LineTo([1.0, 1.0]),
+        PathCommand::ClosePath,
+    ])?;
+    let mut preparer = CurvePreparer::default();
+    let outcome = preparer.prepare(&path, &view()?, CurveTolerance::default())?;
+    let prepared = outcome.prepared;
+    assert_eq!(prepared.run_count(), 1);
+    assert_eq!(prepared.closed_run_count(), 0);
+    let points = emitted_line_points(prepared.commands(), 0)?;
+    assert_eq!(points, vec![[0.0, 0.0], [4.0, 0.0]]);
+    assert_eq!(prepared.cap_points(), points.as_slice());
+    Ok(())
+}
+
+#[test]
+fn cap_endpoints_after_close_keep_the_next_subpath_intact() -> Result<(), Box<dyn std::error::Error>>
+{
+    // The dropped trailing edge belongs to the closed subpath; the subpath that
+    // follows still caps its own two vertices.
+    let path = path(vec![
+        PathCommand::MoveTo([1.0, 1.0]),
+        PathCommand::LineTo([5.0, 1.0]),
+        PathCommand::LineTo([1.0, 1.0]),
+        PathCommand::ClosePath,
+        PathCommand::MoveTo([3.0, 1.0]),
+        PathCommand::LineTo([5.0, 3.0]),
+    ])?;
+    let mut preparer = CurvePreparer::default();
+    let outcome = preparer.prepare(&path, &view()?, CurveTolerance::default())?;
+    let prepared = outcome.prepared;
+    assert_eq!(prepared.run_count(), 2);
+    assert_eq!(
+        prepared.cap_points(),
+        &[[0.0, 0.0], [4.0, 0.0], [2.0, 0.0], [4.0, 2.0]]
+    );
+    Ok(())
+}
+
+#[test]
 fn closed_curve_and_line_mix_uses_one_seam_join() -> Result<(), Box<dyn std::error::Error>> {
     let path = path(vec![
         PathCommand::MoveTo([1.0, 1.0]),
@@ -363,6 +409,11 @@ fn closed_curve_and_line_mix_uses_one_seam_join() -> Result<(), Box<dyn std::err
         prepared.commands().iter().filter(|c| c.is_first()).count(),
         1
     );
+    // The run's last generated point is a duplicate of its first: the join pass
+    // wraps that node's successor past the duplicate to pick up the outgoing
+    // seam direction, while its live predecessor supplies the incoming one.
+    let commands = prepared.commands();
+    assert_eq!(commands[0].p0, commands[commands.len() - 1].p3);
     Ok(())
 }
 

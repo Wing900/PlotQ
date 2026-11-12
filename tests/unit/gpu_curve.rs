@@ -74,6 +74,20 @@ fn path_from(id: u64, commands: Vec<PathCommand>) -> Result<Path2D> {
     )?)
 }
 
+/// Wide stroke for seam probes: 40 pt at 100 dpi is 55.6 px, so a half width of
+/// 27.8 px leaves room for a probe several pixels inside a join or cap.
+fn thick_path(id: u64, commands: Vec<PathCommand>) -> Result<Path2D> {
+    Ok(Path2D::new(
+        PathId::new(id),
+        PathData::new(commands)?,
+        LineStyle {
+            color: [0.0, 0.0, 0.0, 1.0],
+            width_points: 40.0,
+            visible: true,
+        },
+    )?)
+}
+
 fn curve_request(path: &Path2D) -> Result<CurveRenderRequest<'_>> {
     Ok(CurveRenderRequest {
         path,
@@ -1039,6 +1053,174 @@ fn mixed_open_and_closed_subpaths_cap_only_the_open_run() -> Result<()> {
         crop(&butt),
         crop(&round),
         "the closed seam reacted to the cap style"
+    );
+    Ok(())
+}
+
+#[test]
+fn degenerate_closed_run_caps_match_the_open_segment() -> Result<()> {
+    if !gpu_enabled() {
+        return Ok(());
+    }
+    // `A -> B -> A -> ClosePath` drops the trailing edge back to A, which leaves
+    // the open run A -> B. Both Round caps must bracket that surviving run, so
+    // the closed path has to render exactly like the plain open segment.
+    let closed = thick_path(
+        406,
+        vec![
+            PathCommand::MoveTo([2.0, 2.0]),
+            PathCommand::LineTo([8.0, 5.0]),
+            PathCommand::LineTo([2.0, 2.0]),
+            PathCommand::ClosePath,
+        ],
+    )?;
+    let open = thick_path(
+        407,
+        vec![
+            PathCommand::MoveTo([2.0, 2.0]),
+            PathCommand::LineTo([8.0, 5.0]),
+        ],
+    )?;
+    let view = view()?;
+    let appearance = LineAppearance {
+        cap: LineCap::Round,
+        ..LineAppearance::default()
+    };
+    let mut renderer = renderer()?;
+    let mut render = |path: &Path2D| -> Result<matplotlib_gx_core::render::RenderImage> {
+        renderer.draw_path(CurveRenderRequest {
+            path,
+            view,
+            appearance,
+            tolerance: CurveTolerance::default(),
+            limits: CurveLimits::default(),
+            dash: None,
+        })?;
+        renderer.wait_for_last_draw(Duration::from_secs(30))?;
+        Ok(renderer.readback()?)
+    };
+    let closed_image = render(&closed)?;
+    let open_image = render(&open)?;
+    let end = pixel_of(&view, [8.0, 5.0], closed_image.height as usize);
+    assert!(
+        is_dark(&closed_image, end, 2),
+        "the closed run lost the cap at its far end"
+    );
+    assert_eq!(
+        closed_image.rgba, open_image.rgba,
+        "a dropped closing edge changed the cap pair"
+    );
+    Ok(())
+}
+
+#[test]
+fn closed_seam_join_covers_a_returning_curve_corner() -> Result<()> {
+    if !gpu_enabled() {
+        return Ok(());
+    }
+    // The cubic returns exactly to A with a vertical end tangent, so the seam
+    // turns 135 degrees on screen. Only a join pass that wraps the run's last
+    // node to the first node's successor can fill the corner beside A.
+    let open_commands = vec![
+        PathCommand::MoveTo([4.0, 2.0]),
+        PathCommand::LineTo([8.0, 6.0]),
+        PathCommand::CubicTo {
+            control1: [6.0, 6.0],
+            control2: [4.0, 5.0],
+            to: [4.0, 2.0],
+        },
+    ];
+    let mut closed_commands = open_commands.clone();
+    closed_commands.push(PathCommand::ClosePath);
+    let closed = thick_path(408, closed_commands)?;
+    let open = thick_path(409, open_commands)?;
+    let view = view()?;
+    let mut renderer = renderer()?;
+    let mut render = |path: &Path2D,
+                      appearance: LineAppearance|
+     -> Result<matplotlib_gx_core::render::RenderImage> {
+        renderer.draw_path(CurveRenderRequest {
+            path,
+            view,
+            appearance,
+            tolerance: CurveTolerance::default(),
+            limits: CurveLimits::default(),
+            dash: None,
+        })?;
+        renderer.wait_for_last_draw(Duration::from_secs(30))?;
+        Ok(renderer.readback()?)
+    };
+    let round = render(
+        &closed,
+        LineAppearance {
+            join: LineJoin::Round,
+            ..LineAppearance::default()
+        },
+    )?;
+    let bevel = render(
+        &closed,
+        LineAppearance {
+            join: LineJoin::Bevel,
+            ..LineAppearance::default()
+        },
+    )?;
+    let miter = render(
+        &closed,
+        LineAppearance {
+            join: LineJoin::Miter,
+            ..LineAppearance::default()
+        },
+    )?;
+    let open_round = render(
+        &open,
+        LineAppearance {
+            join: LineJoin::Round,
+            ..LineAppearance::default()
+        },
+    )?;
+    // A closed run owns no end cap, so the cap mode cannot change the image.
+    let capped = render(
+        &closed,
+        LineAppearance {
+            cap: LineCap::Round,
+            join: LineJoin::Bevel,
+            ..LineAppearance::default()
+        },
+    )?;
+    assert_eq!(capped.rgba, bevel.rgba, "a closed run grew an end cap");
+    // 0.7 half widths along the exterior bisector of the seam: inside the round
+    // join, outside both segment rectangles and outside the bevel chord.
+    let probe = pixel_of(&view, [3.864, 1.638], round.height as usize);
+    assert!(
+        is_dark(&round, probe, 2),
+        "the returning-curve seam has no round join at {probe:?}"
+    );
+    assert!(
+        !is_dark(&bevel, probe, 2),
+        "the probe sits inside the bevel chord"
+    );
+    assert!(
+        !is_dark(&open_round, probe, 2),
+        "the open control painted the seam corner"
+    );
+    // A 135 degree seam turns into a 2.6 half width miter spike, so a probe at
+    // 1.5 half widths sits inside the miter and outside both rounded forms.
+    let spike = pixel_of(&view, [3.709, 1.223], round.height as usize);
+    assert!(
+        is_dark(&miter, spike, 2),
+        "the returning-curve seam has no miter spike at {spike:?}"
+    );
+    assert!(
+        !is_dark(&round, spike, 2),
+        "the round join reached 1.5 half widths"
+    );
+    assert!(
+        !is_dark(&bevel, spike, 2),
+        "the bevel chord reached 1.5 half widths"
+    );
+    assert!(
+        dark_pixels(&round) > dark_pixels(&open_round),
+        "the closed seam added no coverage"
     );
     Ok(())
 }
