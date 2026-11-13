@@ -1,5 +1,7 @@
 # Matplotlib-GX
 
+下一轮渲染调度实验按 [实验计划14](docx/14-render-scheduling-experiment-plan.md) 执行：深度去重透明直绘、共享GPU arena、独立oracle与500/2000/5000短线及全跨度长线对照。当前阶段为计划，用户自行派发工兵；保留现有描边算法和代码检查点，未运行新实验。工作区整理与已知问题见 [检查点说明](reports/2026-11-13-workspace-checkpoint.md)。
+
 **2026-11-11 最终 Round 复验：修复 cap stride `3N+3`/`3N` 混用，cap 与 join stride 分离；最终运行 `185313` 完成工程/语义/24 帧图像/六组五轮配对，图像与性能保持 REVIEW_REQUIRED，资源 NOT_RUN。半圆 cap 与合并 cap draw 经配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 [stride 修复与优化结论](reports/2026-11-11-round-cap-stride-verification.md)。**
 
 从零建设 Rust 原生图表引擎，探索在保留常用 Matplotlib 2D API、冻结的 mplot3d 三维子集与科研图表语义的前提下，加速完整更新和完整重绘。允许大范围内部重构；速度、保真度与兼容性分别用证据验收。
