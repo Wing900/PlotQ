@@ -1,6 +1,14 @@
 #[cfg(feature = "experimental-composite")]
 mod composite;
+#[cfg(feature = "experimental-depth")]
+mod depth;
 mod draw;
+#[cfg(all(
+    test,
+    feature = "experimental-depth",
+    feature = "experimental-composite"
+))]
+mod scheduling_tests;
 #[cfg(test)]
 mod upload_tests;
 
@@ -15,6 +23,16 @@ impl OffscreenRenderer {
     /// This performs GPU initialization and therefore must not run at import
     /// time of a Python module or in a library constructor.
     pub fn new(options: RenderOptions) -> Result<Self, RenderError> {
+        Self::new_with_arena(options, false)
+    }
+
+    /// Same as [`Self::new`], optionally routing solid lines through the
+    /// shared storage arena.
+    ///
+    /// The arena is experimental: it keeps the same geometry, draw count and
+    /// order and only changes how point, run-id and uniform storage is
+    /// organized.
+    pub fn new_with_arena(options: RenderOptions, use_arena: bool) -> Result<Self, RenderError> {
         if options.width == 0 || options.height == 0 {
             return Err(RenderError::InvalidSize);
         }
@@ -69,7 +87,11 @@ impl OffscreenRenderer {
         let timestamp_support = device.features().contains(
             wgpu::Features::TIMESTAMP_QUERY | wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS,
         );
-        let line = LineRenderer::new(&device, TARGET_FORMAT, requests)?;
+        let line = if use_arena {
+            LineRenderer::new_with_arena(&device, TARGET_FORMAT, requests)?
+        } else {
+            LineRenderer::new(&device, TARGET_FORMAT, requests)?
+        };
         let extent = wgpu::Extent3d {
             width: options.width,
             height: options.height,
@@ -120,6 +142,8 @@ impl OffscreenRenderer {
             width: options.width,
             height: options.height,
             background: srgb8_to_linear(options.background_srgb8),
+            #[cfg(feature = "experimental-depth")]
+            background_srgb8: options.background_srgb8,
             readback_staging: None,
             last_draw_submission: None,
             last_draw_cpu: None,
@@ -131,6 +155,12 @@ impl OffscreenRenderer {
             composite: None,
             #[cfg(feature = "experimental-composite")]
             last_composite_report: None,
+            #[cfg(feature = "experimental-depth")]
+            depth: None,
+            #[cfg(feature = "experimental-depth")]
+            last_depth_report: None,
+            #[cfg(feature = "experimental-depth")]
+            transparent_strategy: crate::render::depth::TransparentStrategy::default(),
         })
     }
 }

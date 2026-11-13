@@ -84,6 +84,14 @@ pub struct LineDrawStats {
     pub run_id_upload_bytes: u64,
     /// Uniform bytes written during this prepare call.
     pub uniform_upload_bytes: u64,
+    /// Non-empty upload writes recorded during this prepare call, across the
+    /// line, dash and curve paths. This is the real call count: an upload with
+    /// an empty byte slice records no span and is not counted.
+    pub upload_calls: u64,
+    /// `copy_buffer_to_buffer` commands encoded for this prepare call's uploads.
+    /// A staged flush encodes one copy per recorded span; a direct fallback
+    /// encodes none.
+    pub copy_commands: u64,
     /// Buffers/bind groups created during this prepare call.
     pub buffer_creations: u32,
     /// Source points scanned on this prepare call. View-only calls report 0.
@@ -410,6 +418,17 @@ impl LineFramePlan {
     /// Stats for this frame's prepare step.
     pub fn stats(&self) -> LineDrawStats {
         self.stats
+    }
+
+    /// Record the real upload-write and copy counts observed after the request
+    /// loop.
+    ///
+    /// Prepare builds the rest of the stats as it walks the requests; the
+    /// upload collector's counts are only final once every request has run, so
+    /// they are stamped here.
+    pub(crate) fn set_upload_counts(&mut self, calls: u64, copies: u64) {
+        self.stats.upload_calls = calls;
+        self.stats.copy_commands = copies;
     }
 
     /// Whether this frame has any line draw.

@@ -63,7 +63,7 @@ pub(super) fn pack_run_ids(prepared: &PreparedLine) -> Result<Vec<u8>, LineError
     Ok(bytes)
 }
 
-/// Inputs for one 64-byte line uniform write.
+/// Inputs for one 80-byte line uniform write.
 pub(crate) struct LineUniformInput {
     pub(crate) anchor_offset: [f64; 2],
     pub(crate) scale: [f64; 2],
@@ -73,9 +73,12 @@ pub(crate) struct LineUniformInput {
     pub(crate) arc_segments: u32,
     pub(crate) color_srgb: [f32; 4],
     pub(crate) point_count: u32,
+    /// First node index of this line inside the shared arena point buffers.
+    pub(crate) point_base: u32,
 }
 
-/// 64-byte uniform layout. Offsets must match `Uniforms` in `line.wgsl`.
+/// 80-byte uniform layout. Offsets must match `Uniforms` in `line.wgsl` and
+/// `depth_fs.wgsl`.
 pub(crate) struct LineUniforms {
     anchor_offset: [f32; 2],
     scale: [f32; 2],
@@ -87,6 +90,7 @@ pub(crate) struct LineUniforms {
     join_mode: u32,
     cap_mode: u32,
     arc_segments: u32,
+    point_base: u32,
 }
 
 impl LineUniforms {
@@ -133,6 +137,7 @@ impl LineUniforms {
             join_mode,
             cap_mode,
             arc_segments: input.arc_segments,
+            point_base: input.point_base,
         })
     }
 
@@ -154,6 +159,7 @@ impl LineUniforms {
         put_u32(&mut bytes, 52, self.join_mode);
         put_u32(&mut bytes, 56, self.cap_mode);
         put_u32(&mut bytes, 60, self.arc_segments);
+        put_u32(&mut bytes, 64, self.point_base);
         bytes
     }
 }
@@ -201,6 +207,7 @@ mod tests {
             join_mode: 0,
             cap_mode: 0,
             arc_segments: 24,
+            point_base: 0,
         };
         let bytes = uniforms.to_bytes();
         assert_eq!(bytes.len(), UNIFORM_BYTES as usize);
@@ -230,6 +237,9 @@ mod tests {
         assert_eq!(u32_at(52), 0);
         assert_eq!(u32_at(56), 0);
         assert_eq!(u32_at(60), 24);
+        assert_eq!(u32_at(64), 0);
+        assert_eq!(u32_at(68), 0);
+        assert_eq!(u32_at(76), 0);
     }
 
     fn arc_segments(value: f64) -> u32 {
@@ -269,6 +279,7 @@ mod tests {
             arc_segments: 24,
             color_srgb: [0.0, 0.0, 0.0, 1.0],
             point_count: 9,
+            point_base: 0,
         }) {
             Ok(value) => value,
             Err(error) => panic!("round uniform failed: {error}"),
@@ -304,6 +315,7 @@ mod tests {
             arc_segments: 8,
             color_srgb: [0.0, 0.0, 0.0, 1.0],
             point_count: 2,
+            point_base: 0,
         }) {
             Ok(value) => value,
             Err(error) => panic!("square uniform failed: {error}"),

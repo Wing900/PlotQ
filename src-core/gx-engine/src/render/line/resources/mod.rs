@@ -1,6 +1,7 @@
 use std::ops::Range;
 
 use crate::model::{Line2D, LineStyle, Revision};
+use crate::render::buffer_arena::{LineArena, LineLease};
 use crate::render::upload::FrameUploads;
 
 use super::LineError;
@@ -36,9 +37,19 @@ pub const RUN_ID_STRIDE_BYTES: u64 = 4;
 pub const VERTICES_PER_NODE: u64 = 6;
 
 /// Uniform buffer size including explicit padding.
-pub const UNIFORM_BYTES: u64 = 64;
+///
+/// 64 bytes of transform/style fields plus `point_base` at offset 64. The
+/// arena path writes this block into a 256-byte slot of the shared uniform
+/// buffer; the independent path keeps one buffer per line.
+pub const UNIFORM_BYTES: u64 = 80;
 
 const MIN_BUFFER_BYTES: u64 = 256;
+
+/// Point-count granularity of one arena allocation.
+///
+/// The arena rounds every lease up to this many points, so the frame's
+/// pre-reservation must use the same granularity to be an exact upper bound.
+pub(crate) const POINT_ALIGN: u64 = crate::render::buffer_arena::POINT_ALIGN;
 
 /// Inputs for one resident-line update.
 pub(crate) struct LineUpdateInput<'a> {
@@ -66,17 +77,35 @@ pub(crate) struct LineUpdate {
     pub(crate) dash: Option<DashUpdate>,
 }
 
+/// How one line's stroke pass binds its storage.
+///
+/// The independent path keeps one bind group per line. The arena path binds the
+/// shared arena bind group and selects this line's uniform slot with a dynamic
+/// offset.
+pub(crate) enum LineBinding<'a> {
+    Independent(&'a wgpu::BindGroup),
+    Arena { uniform_offset: u32 },
+}
+
 /// Resident GPU state for one line.
 ///
-/// The point buffer and run-id buffer are written only when the committed data
-/// revision changes or capacity grows. View, style and target-size changes only
-/// update the 64-byte uniform.
+/// In independent mode the point buffer and run-id buffer are written only when
+/// the committed data revision changes or capacity grows; view, style and
+/// target-size changes only update the 80-byte uniform.
+///
+/// In arena mode the line holds a [`LineLease`] instead of its own buffers. The
+/// arena generation is recorded after each upload: a generation change means
+/// the arena recreated its buffers and the line must re-upload even when its own
+/// data revision did not change.
 pub(crate) struct LineResources {
     preparer: LinePreparer,
     bind_group_layout: wgpu::BindGroupLayout,
     dash_layouts: Option<DashLayouts>,
     dash: Option<DashState>,
     buffers: Option<LineBuffers>,
+    arena_lease: Option<LineLease>,
+    arena_upload_generation: Option<u64>,
+    use_arena: bool,
     uniform_key: Option<UniformKey>,
     resident_data_revision: Option<Revision>,
     buffer_epoch: u64,
@@ -93,21 +122,48 @@ struct UniformKey {
 }
 
 impl LineResources {
-    pub(crate) fn new(bind_group_layout: &wgpu::BindGroupLayout) -> Self {
+    pub(crate) fn new(bind_group_layout: &wgpu::BindGroupLayout, use_arena: bool) -> Self {
         Self {
             preparer: LinePreparer::default(),
             bind_group_layout: bind_group_layout.clone(),
             dash_layouts: None,
             dash: None,
             buffers: None,
+            arena_lease: None,
+            arena_upload_generation: None,
+            use_arena,
             uniform_key: None,
             resident_data_revision: None,
             buffer_epoch: 0,
         }
     }
 
-    pub(crate) fn bind_group(&self) -> Option<&wgpu::BindGroup> {
-        self.buffers.as_ref().map(|buffers| &buffers.bind_group)
+    /// Binding this line's stroke pass must use.
+    pub(crate) fn binding(&self) -> Option<LineBinding<'_>> {
+        if let Some(lease) = self.arena_lease {
+            return Some(LineBinding::Arena {
+                uniform_offset: LineArena::uniform_offset(lease.uniform_slot),
+            });
+        }
+        self.buffers
+            .as_ref()
+            .map(|buffers| LineBinding::Independent(&buffers.bind_group))
+    }
+
+    /// Point capacity of the current arena range, if the line holds one.
+    ///
+    /// Prepare uses this to reserve exactly the ranges that this frame will
+    /// bump-allocate, instead of reserving for every request.
+    pub(crate) fn arena_lease_capacity(&self) -> Option<u64> {
+        self.arena_lease.map(|lease| lease.point_capacity)
+    }
+
+    /// Give up the arena range, if any. Called when the line is removed.
+    pub(crate) fn release_arena(&mut self, arena: &mut LineArena, frame_id: u64) {
+        if let Some(lease) = self.arena_lease.take() {
+            arena.release(frame_id, lease);
+        }
+        self.arena_upload_generation = None;
     }
 
     pub(crate) fn dash(&self) -> Option<&DashState> {
@@ -123,6 +179,8 @@ impl LineResources {
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         uploads: &mut FrameUploads,
+        arena: Option<&mut LineArena>,
+        frame_id: u64,
         input: LineUpdateInput<'_>,
     ) -> Result<LineUpdate, LineError> {
         let line = input.line;
@@ -130,6 +188,14 @@ impl LineResources {
         let appearance = input.appearance;
         let width_px = input.width_px;
         let target = input.target;
+        // Storage identity is independent of the model revision. A backend
+        // migration starts with no resident data or uniforms in the new buffers.
+        let wants_arena = self.use_arena && input.dash.is_none();
+        if (wants_arena && self.buffers.is_some()) || (!wants_arena && self.arena_lease.is_some()) {
+            self.resident_data_revision = None;
+            self.uniform_key = None;
+            self.arena_upload_generation = None;
+        }
         let resident_revision = self.resident_data_revision;
         let outcome = self.preparer.prepare(line, view)?;
         let prepared = outcome.prepared;
@@ -155,7 +221,15 @@ impl LineResources {
                 limit,
             });
         }
-        let (point_upload, run_upload) = if data_changed && point_count > 0 {
+        // A generation change means the arena recreated its buffers, so the
+        // line must re-upload even when its own data revision did not change.
+        let arena_generation = arena.as_ref().map(|arena| arena.generation());
+        let arena_stale = match (self.use_arena, arena_generation) {
+            (true, Some(generation)) => self.arena_upload_generation != Some(generation),
+            _ => false,
+        };
+        let needs_upload = data_changed || arena_stale;
+        let (point_upload, run_upload) = if needs_upload && point_count > 0 {
             (pack_points(prepared)?, pack_run_ids(prepared)?)
         } else {
             (Vec::new(), Vec::new())
@@ -178,61 +252,157 @@ impl LineResources {
             });
         }
 
-        let mut buffer_creations = 0;
-        if self.buffers.is_none()
-            || self.buffers.as_ref().is_some_and(|buffers| {
-                buffers.point_capacity_bytes < plan.point_bytes
-                    || buffers.run_id_capacity_bytes < plan.run_id_bytes
-            })
-        {
-            buffer_creations += self.ensure_buffers(device, plan.point_bytes, plan.run_id_bytes)?;
-        }
+        let mut buffer_creations = 0_u32;
+        let mut point_upload_bytes = 0_u64;
+        let mut run_id_upload_bytes = 0_u64;
+        let mut uniform_upload_bytes = 0_u64;
+        #[allow(unused_assignments)]
+        let mut point_base = 0_u32;
 
-        let mut point_upload_bytes = 0;
-        let mut run_id_upload_bytes = 0;
-        if data_changed {
-            let buffers = self
-                .buffers
-                .as_ref()
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "line buffers",
+        if self.use_arena && input.dash.is_none() {
+            let arena = arena.ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
+            // The arena owns the storage; drop any independent buffers left
+            // over from a previous frame.
+            self.buffers = None;
+            let need = u64::from(plan.point_count);
+            let lease = match self.arena_lease {
+                Some(lease) if lease.point_capacity >= need => lease,
+                Some(lease) => {
+                    arena.release(frame_id, lease);
+                    let lease = arena.acquire(need)?;
+                    self.arena_lease = Some(lease);
+                    lease
+                }
+                None => {
+                    let lease = arena.acquire(need)?;
+                    self.arena_lease = Some(lease);
+                    lease
+                }
+            };
+            // A growth replaces the buffers without copying, so the generation
+            // changes and every line must re-upload into the new buffers.
+            let arena_generation = arena.generation();
+            let reupload = data_changed || self.arena_upload_generation != Some(arena_generation);
+            if reupload {
+                uploads.write(
+                    queue,
+                    arena.points(),
+                    lease.point_offset * POINT_STRIDE_BYTES,
+                    &point_upload,
+                );
+                uploads.write(
+                    queue,
+                    arena.run_ids(),
+                    lease.point_offset * RUN_ID_STRIDE_BYTES,
+                    &run_upload,
+                );
+                point_upload_bytes = point_upload.len() as u64;
+                run_id_upload_bytes = run_upload.len() as u64;
+                self.resident_data_revision = Some(data_revision);
+                self.arena_upload_generation = Some(arena_generation);
+            }
+            point_base =
+                u32::try_from(lease.point_offset).map_err(|_| LineError::LimitExceeded {
+                    resource: "arena point base",
+                    required: lease.point_offset,
+                    limit: u64::from(u32::MAX),
                 })?;
-            uploads.write(queue, &buffers.points, 0, &point_upload);
-            uploads.write(queue, &buffers.run_ids, 0, &run_upload);
-            point_upload_bytes = point_upload.len() as u64;
-            run_id_upload_bytes = run_upload.len() as u64;
-            self.resident_data_revision = Some(data_revision);
-        }
 
-        let key = UniformKey {
-            data: data_revision,
-            style: line.style(),
-            view: *view,
-            appearance,
-            width: target.width,
-            height: target.height,
-        };
-        let mut uniform_upload_bytes = 0;
-        if self.uniform_key != Some(key) {
-            let buffers = self
-                .buffers
-                .as_ref()
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "line uniform buffer",
-                })?;
-            let uniforms = LineUniforms::new(LineUniformInput {
-                anchor_offset,
-                scale,
-                target,
-                half_width,
+            let key = UniformKey {
+                data: data_revision,
+                style: line.style(),
+                view: *view,
                 appearance,
-                arc_segments,
-                color_srgb: line.style().color,
-                point_count: plan.point_count,
-            })?;
-            uploads.write(queue, &buffers.uniform, 0, &uniforms.to_bytes());
-            self.uniform_key = Some(key);
-            uniform_upload_bytes = UNIFORM_BYTES;
+                width: target.width,
+                height: target.height,
+            };
+            if self.uniform_key != Some(key) || reupload {
+                let uniforms = LineUniforms::new(LineUniformInput {
+                    anchor_offset,
+                    scale,
+                    target,
+                    half_width,
+                    appearance,
+                    arc_segments,
+                    color_srgb: line.style().color,
+                    point_count: plan.point_count,
+                    point_base,
+                })?;
+                uploads.write(
+                    queue,
+                    arena.uniforms(),
+                    u64::from(LineArena::uniform_offset(lease.uniform_slot)),
+                    &uniforms.to_bytes(),
+                );
+                self.uniform_key = Some(key);
+                uniform_upload_bytes = UNIFORM_BYTES;
+            }
+        } else {
+            // Independent path: one point buffer, one run-id buffer and one
+            // uniform buffer per line.
+            if self.arena_lease.is_some() {
+                if let Some(arena) = arena {
+                    if let Some(lease) = self.arena_lease.take() {
+                        arena.release(frame_id, lease);
+                    }
+                } else {
+                    self.arena_lease = None;
+                }
+                self.arena_upload_generation = None;
+            }
+            if self.buffers.is_none()
+                || self.buffers.as_ref().is_some_and(|buffers| {
+                    buffers.point_capacity_bytes < plan.point_bytes
+                        || buffers.run_id_capacity_bytes < plan.run_id_bytes
+                })
+            {
+                buffer_creations +=
+                    self.ensure_buffers(device, plan.point_bytes, plan.run_id_bytes)?;
+            }
+            if data_changed {
+                let buffers = self
+                    .buffers
+                    .as_ref()
+                    .ok_or(LineError::InvalidConfiguration {
+                        name: "line buffers",
+                    })?;
+                uploads.write(queue, &buffers.points, 0, &point_upload);
+                uploads.write(queue, &buffers.run_ids, 0, &run_upload);
+                point_upload_bytes = point_upload.len() as u64;
+                run_id_upload_bytes = run_upload.len() as u64;
+                self.resident_data_revision = Some(data_revision);
+            }
+
+            let key = UniformKey {
+                data: data_revision,
+                style: line.style(),
+                view: *view,
+                appearance,
+                width: target.width,
+                height: target.height,
+            };
+            if self.uniform_key != Some(key) {
+                let buffers = self
+                    .buffers
+                    .as_ref()
+                    .ok_or(LineError::InvalidConfiguration {
+                        name: "line uniform buffer",
+                    })?;
+                let uniforms = LineUniforms::new(LineUniformInput {
+                    anchor_offset,
+                    scale,
+                    target,
+                    half_width,
+                    appearance,
+                    arc_segments,
+                    color_srgb: line.style().color,
+                    point_count: plan.point_count,
+                    point_base: 0,
+                })?;
+                uploads.write(queue, &buffers.uniform, 0, &uniforms.to_bytes());
+                self.uniform_key = Some(key);
+                uniform_upload_bytes = UNIFORM_BYTES;
+            }
         }
 
         let dash_update = if let Some(dash) = input.dash {

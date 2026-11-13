@@ -1,4 +1,5 @@
 use super::LineError;
+use super::resources::UNIFORM_BYTES;
 
 /// Outer-owned target metadata for one line frame.
 ///
@@ -40,8 +41,11 @@ pub(crate) fn create_pipelines(
                 visibility: wgpu::ShaderStages::VERTEX_FRAGMENT,
                 ty: wgpu::BindingType::Buffer {
                     ty: wgpu::BufferBindingType::Uniform,
-                    has_dynamic_offset: false,
-                    min_binding_size: None,
+                    // The arena binds one shared uniform buffer and selects a
+                    // line's 256-byte slot with a dynamic offset. The
+                    // independent path passes offset 0.
+                    has_dynamic_offset: true,
+                    min_binding_size: wgpu::BufferSize::new(UNIFORM_BYTES),
                 },
                 count: None,
             },

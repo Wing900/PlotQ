@@ -36,6 +36,7 @@ pub(super) struct CurveBuffers {
 
 // The generated polyline is copyable for explicit diagnostic readback.
 pub(super) fn create_point_buffer(device: &wgpu::Device, label: &str, size: u64) -> wgpu::Buffer {
+    crate::render::counters::record_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,
@@ -262,6 +263,7 @@ pub(super) fn create_uniform_buffer_sized(
     label: &str,
     size: u64,
 ) -> wgpu::Buffer {
+    crate::render::counters::record_uniform_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,

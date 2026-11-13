@@ -103,6 +103,10 @@ pub(crate) struct FrameUploads {
     device: Option<wgpu::Device>,
     queue: Option<wgpu::Queue>,
     flushed_slot: Option<u64>,
+    /// Non-empty upload writes recorded for the current transaction.
+    writes: u64,
+    /// `copy_buffer_to_buffer` commands encoded for the current transaction.
+    copies: u64,
     #[cfg(test)]
     stats: UploadCounters,
 }
@@ -152,6 +156,8 @@ impl FrameUploads {
             device: None,
             queue: None,
             flushed_slot: None,
+            writes: 0,
+            copies: 0,
             #[cfg(test)]
             stats: UploadCounters::default(),
         }
@@ -208,6 +214,26 @@ impl FrameUploads {
             start,
             len: bytes.len(),
         });
+        self.writes += 1;
+    }
+
+    /// Number of non-empty upload writes recorded for the current transaction.
+    ///
+    /// A write with an empty byte slice is not counted because it records no
+    /// span and issues no copy. This is the real call count, not a byte-derived
+    /// estimate.
+    pub(crate) fn write_count(&self) -> u64 {
+        self.writes
+    }
+
+    /// Number of `copy_buffer_to_buffer` commands encoded for the current
+    /// transaction.
+    ///
+    /// A staged flush encodes one copy per recorded span. A direct fallback
+    /// uses `Queue::write_buffer` and therefore encodes none, which is why the
+    /// count is observed here instead of derived from the write count.
+    pub(crate) fn copy_count(&self) -> u64 {
+        self.copies
     }
 
     /// Encode this transaction's copies into the caller encoder and hand the
@@ -351,6 +377,8 @@ impl FrameUploads {
         self.arena.clear();
         self.spans.clear();
         self.flushed_slot = None;
+        self.writes = 0;
+        self.copies = 0;
     }
 
     #[cfg(test)]
@@ -493,6 +521,7 @@ impl FrameUploads {
                 span.offset,
                 span.len as u64,
             );
+            self.copies += 1;
         }
         let sender = self.returned.clone();
         encoder.map_buffer_on_submit(&buffer, wgpu::MapMode::Write, .., move |result| {

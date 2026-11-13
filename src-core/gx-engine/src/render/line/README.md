@@ -166,3 +166,11 @@ ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时
 - `LineRenderer::encode_compute` 保留旧的“编码即提交”契约，供 opaque 路径继续使用。
 - 场景导出绑定“成功提交过的 scene generation”，纹理存在不等于可导出；重建/失败/resize/release 后导出被拒绝。
 - present 初始化以 adapter 的实际 format 为准；配置失败后下一帧重试，不用“executor 已存在”代替“adapter 已就绪”。
+
+### 2026-11-13 调度产品接入契约
+
+- 外部提交优先调用 `commit_submission(queue, plan)`，统一 owner 检查、compute/upload 确认与 arena 完成通知。`commit_compute` 仍保留 compute-only 语义；单独使用它无法回收 arena 的退役租约。内部所有普通、stamped、composite、depth和Surface帧提交均走统一确认。
+- `after_submit` 返回 `Result`，外来 plan 在注册回调前返回 `PlanInstanceMismatch`。队列必须属于renderer的device，确认只可发生在实际submit之后；同实例旧代号可确认。
+- solid uniform=80 B，offset64为point_base，offset68..80为padding；arena动态slot=256 B，independent动态offset=0。Dash独立layout不变。
+- arena/independent后端切换使数据与uniform驻留key失效；相同revision也需要填充新buffer。Dash和Curve保留独立buffer，solid可用于opaque与depth透明路线。
+- `LineCoverageSource` 显式声明Atlas支持；legacy trait实现默认安全回退。完整状态见根README与调度实验计划14。

@@ -1,5 +1,7 @@
 #[cfg(feature = "experimental-composite")]
 mod composite;
+#[cfg(feature = "experimental-depth")]
+mod depth_route;
 
 use std::time::{Duration, Instant};
 
@@ -55,7 +57,15 @@ pub struct SurfaceRenderer<'window> {
     composite: Option<super::composite::TransparentFrameExecutor>,
     #[cfg(feature = "experimental-composite")]
     last_composite_report: Option<super::composite::FrameReport>,
-    #[cfg(feature = "experimental-composite")]
+    #[cfg(feature = "experimental-depth")]
+    depth: Option<crate::render::depth::DepthRoute>,
+    #[cfg(feature = "experimental-depth")]
+    present_bridge: Option<crate::render::depth::DepthPresent>,
+    #[cfg(feature = "experimental-depth")]
+    last_depth_report: Option<crate::render::depth::DepthFrameReport>,
+    #[cfg(feature = "experimental-depth")]
+    transparent_strategy: crate::render::depth::TransparentStrategy,
+    #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
     background_srgb8: [u8; 4],
 }
 
@@ -66,6 +76,16 @@ impl<'window> SurfaceRenderer<'window> {
     pub fn new(
         target: impl Into<wgpu::SurfaceTarget<'window>>,
         options: RenderOptions,
+    ) -> Result<Self, RenderError> {
+        Self::new_with_arena(target, options, false)
+    }
+
+    /// Same as [`Self::new`], optionally routing solid lines through the
+    /// shared storage arena.
+    pub fn new_with_arena(
+        target: impl Into<wgpu::SurfaceTarget<'window>>,
+        options: RenderOptions,
+        use_arena: bool,
     ) -> Result<Self, RenderError> {
         if options.width == 0 || options.height == 0 {
             return Err(RenderError::InvalidSize);
@@ -118,7 +138,11 @@ impl<'window> SurfaceRenderer<'window> {
         }))
         .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
         check_size(&device, options.width, options.height)?;
-        let line = LineRenderer::new(&device, config.format, samples)?;
+        let line = if use_arena {
+            LineRenderer::new_with_arena(&device, config.format, samples)?
+        } else {
+            LineRenderer::new(&device, config.format, samples)?
+        };
         let multisampled = multisample_view(
             &device,
             config.format,
@@ -144,7 +168,15 @@ impl<'window> SurfaceRenderer<'window> {
             composite: None,
             #[cfg(feature = "experimental-composite")]
             last_composite_report: None,
-            #[cfg(feature = "experimental-composite")]
+            #[cfg(feature = "experimental-depth")]
+            depth: None,
+            #[cfg(feature = "experimental-depth")]
+            present_bridge: None,
+            #[cfg(feature = "experimental-depth")]
+            last_depth_report: None,
+            #[cfg(feature = "experimental-depth")]
+            transparent_strategy: crate::render::depth::TransparentStrategy::default(),
+            #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
             background_srgb8: options.background_srgb8,
         })
     }
@@ -214,6 +246,18 @@ impl<'window> SurfaceRenderer<'window> {
             height: self.config.height,
             sample_count: self.samples,
         })?;
+        #[cfg(feature = "experimental-depth")]
+        {
+            // Attachments and the present bridge follow the window size. The
+            // device, depth pipelines and resident line resources survive.
+            if let Some(route) = self.depth.as_mut() {
+                route.resize(&self.device, self.config.width, self.config.height)?;
+                if let Some(bridge) = self.present_bridge.as_mut() {
+                    bridge.rebind(&self.device, route.resolved_view());
+                }
+            }
+            self.last_depth_report = None;
+        }
         Ok(())
     }
 
@@ -225,6 +269,21 @@ impl<'window> SurfaceRenderer<'window> {
     /// Drop all resident line buffers and bind groups.
     pub fn clear_line_resources(&mut self) {
         self.line.clear();
+    }
+
+    /// Shared-arena counters, or `None` for a renderer built without the arena.
+    pub fn arena_stats(&self) -> Option<crate::render::buffer_arena::ArenaStats> {
+        self.line.arena_stats()
+    }
+
+    /// Whether solid lines use the shared storage arena.
+    pub fn uses_arena(&self) -> bool {
+        self.line.uses_arena()
+    }
+
+    /// Drop every resident line and start the arena from empty buffers.
+    pub fn clear_line_resources_with_arena_reset(&mut self) {
+        self.line.clear_with_arena_reset(&self.device);
     }
 
     /// Number of lines with resident GPU state.
@@ -396,7 +455,7 @@ impl<'window> SurfaceRenderer<'window> {
         });
         let submit_started = Instant::now();
         self.queue.submit([encoder.finish()]);
-        self.line.commit_compute_validated(&plan);
+        self.line.commit_submission_validated(&self.queue, &plan);
         let submit = submit_started.elapsed();
         let present_started = timed.then(Instant::now);
         self.queue.present(frame);

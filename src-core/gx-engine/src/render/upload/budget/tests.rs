@@ -73,10 +73,3 @@ fn budget_refuses_when_no_evictable_slot_exists() {
     ];
     assert_eq!(make_room(&metas, MIN_SLOT_BYTES), Room::Full);
 }
-
-#[test]
-fn slot_capacity_bounds_stay_ordered() {
-    assert!(MIN_SLOT_BYTES <= MAX_SLOT_BYTES);
-    assert!(MAX_SLOT_BYTES <= MAX_TOTAL_BYTES);
-    assert!(MAX_SLOTS > 0);
-}

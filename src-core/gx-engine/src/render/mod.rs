@@ -19,7 +19,12 @@
 
 use std::fmt;
 
+pub mod buffer_arena;
+pub mod counters;
 pub mod line;
+
+#[cfg(feature = "experimental-depth")]
+pub mod depth;
 
 #[cfg(feature = "experimental-composite")]
 pub mod composite;
@@ -32,6 +37,11 @@ mod readback;
 mod surface;
 mod upload;
 
+#[cfg(feature = "experimental-depth")]
+pub use depth::{
+    DepthFrameReport, DepthUnsupported, TransparentFrameResult, TransparentRoute,
+    TransparentStrategy,
+};
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 pub use line::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
@@ -116,6 +126,12 @@ pub enum RenderError {
     /// The opt-in transparent frame route rejected the frame.
     #[cfg(feature = "experimental-composite")]
     Composite(composite::FrameError),
+    /// The ordered MSAA depth route does not support this frame.
+    #[cfg(feature = "experimental-depth")]
+    DepthUnsupported(depth::DepthUnsupported),
+    /// A depth readback was requested before any depth frame was submitted.
+    #[cfg(feature = "experimental-depth")]
+    NoDepthFrame,
     /// Explicit encoded-scene export conversion failed.
     #[cfg(feature = "experimental-composite")]
     Export(composite::ExportError),
@@ -149,6 +165,13 @@ impl fmt::Display for RenderError {
             Self::Poll(message) => write!(f, "GPU wait failed: {message}"),
             #[cfg(feature = "experimental-composite")]
             Self::Composite(error) => write!(f, "transparent frame: {error}"),
+            #[cfg(feature = "experimental-depth")]
+            Self::DepthUnsupported(error) => write!(f, "depth route unsupported: {error}"),
+            #[cfg(feature = "experimental-depth")]
+            Self::NoDepthFrame => write!(
+                f,
+                "no depth frame was submitted for the current attachments"
+            ),
             #[cfg(feature = "experimental-composite")]
             Self::Export(error) => write!(f, "scene export failed: {error}"),
             #[cfg(feature = "experimental-composite")]
@@ -166,6 +189,8 @@ impl std::error::Error for RenderError {
             Self::Line(error) => Some(error),
             #[cfg(feature = "experimental-composite")]
             Self::Composite(error) => Some(error),
+            #[cfg(feature = "experimental-depth")]
+            Self::DepthUnsupported(error) => Some(error),
             #[cfg(feature = "experimental-composite")]
             Self::Export(error) => Some(error),
             _ => None,
@@ -244,6 +269,8 @@ pub struct OffscreenRenderer {
     width: u32,
     height: u32,
     background: wgpu::Color,
+    #[cfg(feature = "experimental-depth")]
+    background_srgb8: [u8; 4],
     readback_staging: Option<wgpu::Buffer>,
     last_draw_submission: Option<wgpu::SubmissionIndex>,
     last_draw_cpu: Option<DrawCpuStages>,
@@ -255,6 +282,12 @@ pub struct OffscreenRenderer {
     composite: Option<composite::TransparentFrameExecutor>,
     #[cfg(feature = "experimental-composite")]
     last_composite_report: Option<composite::FrameReport>,
+    #[cfg(feature = "experimental-depth")]
+    depth: Option<depth::DepthRoute>,
+    #[cfg(feature = "experimental-depth")]
+    last_depth_report: Option<depth::DepthFrameReport>,
+    #[cfg(feature = "experimental-depth")]
+    transparent_strategy: depth::TransparentStrategy,
 }
 
 impl OffscreenRenderer {
@@ -284,6 +317,21 @@ impl OffscreenRenderer {
     /// frame.
     pub fn last_frame_stats(&self) -> Option<line::LineFrameStats> {
         self.last_frame_stats
+    }
+
+    /// Shared-arena counters, or `None` for a renderer built without the arena.
+    pub fn arena_stats(&self) -> Option<buffer_arena::ArenaStats> {
+        self.line.arena_stats()
+    }
+
+    /// Whether solid lines use the shared storage arena.
+    pub fn uses_arena(&self) -> bool {
+        self.line.uses_arena()
+    }
+
+    /// Drop every resident line and start the arena from empty buffers.
+    pub fn clear_line_resources_with_arena_reset(&mut self) {
+        self.line.clear_with_arena_reset(&self.device);
     }
 }
 

@@ -350,6 +350,7 @@ impl CurveResources {
             arc_segments,
             color_srgb: path.style().color,
             point_count: point_capacity,
+            point_base: 0,
         })?;
         let rebuilt = match self.buffers.as_mut() {
             Some(buffers) => ensure_buffers(
@@ -574,7 +575,7 @@ impl CurveResources {
             .ok_or(LineError::InvalidConfiguration {
                 name: "curve buffers",
             })?;
-        pass.set_bind_group(0, &buffers.render_group, &[]);
+        pass.set_bind_group(0, &buffers.render_group, &[0]);
         pass.set_pipeline(&pipelines.segment);
         pass.draw_indirect(&buffers.args, 0);
         match join {
@@ -591,7 +592,7 @@ impl CurveResources {
             // The args pass already zeroed this record when the expansion hit a
             // limit, so caps cannot survive a suppressed stroke.
             pass.set_pipeline(&pipelines.disc_cap);
-            pass.set_bind_group(0, &buffers.cap_group, &[]);
+            pass.set_bind_group(0, &buffers.cap_group, &[0]);
             pass.draw_indirect(&buffers.args, 3 * INDIRECT_RECORD_BYTES);
         }
         Ok(())

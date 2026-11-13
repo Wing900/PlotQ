@@ -172,7 +172,8 @@ impl SurfaceRenderer<'_> {
             return Err(RenderError::Composite(error));
         }
         self.queue.submit([encoder.finish()]);
-        self.line.commit_compute_validated(&prepared);
+        self.line
+            .commit_submission_validated(&self.queue, &prepared);
         executor.mark_submitted();
         self.last_composite_report = Some(report);
         self.last_frame_stats = None;

@@ -47,6 +47,10 @@ impl<'a> LineCoverageSource<'a> {
 }
 
 impl CoverageGeometry for LineCoverageSource<'_> {
+    fn supports_atlas(&self) -> bool {
+        true
+    }
+
     fn encode_coverage(
         &self,
         pass: &mut wgpu::RenderPass<'_>,

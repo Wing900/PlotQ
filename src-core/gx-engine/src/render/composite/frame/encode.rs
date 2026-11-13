@@ -86,7 +86,11 @@ impl TransparentFrameExecutor {
         // stack has exactly `required` cells, so no unused cell is charged and
         // its bytes equal the per-artist set. A device-dimension or budget
         // failure keeps the product paths; this route never pages a frame.
-        let atlas = if self.force_product_path {
+        let atlas_supported = geometry
+            .iter()
+            .flatten()
+            .all(|source| source.encoder.supports_atlas());
+        let atlas = if self.force_product_path || !atlas_supported {
             None
         } else {
             AtlasLayout::plan(

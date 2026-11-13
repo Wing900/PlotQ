@@ -12,6 +12,9 @@ gpu = ["dep:wgpu", "dep:pollster"]
 # Compile-only opt-in for the C04 coverage/composite building blocks. The line
 # renderer still rejects transparency until frame-level integration is verified.
 experimental-composite = ["gpu"]
+# Compile-only opt-in for the ordered MSAA depth route for translucent artists.
+# It shares the line renderer's device, queue and resident resources.
+experimental-depth = ["gpu"]
 
 [dependencies]
 pollster = { version = "=0.4.0", optional = true }
@@ -62,3 +65,17 @@ required-features = ["experimental-composite"]
 name = "gpu_curve_contract"
 path = "../../tests/unit/gpu_curve.rs"
 required-features = ["gpu"]
+
+[[test]]
+name = "depth_route_contract"
+path = "../../tests/unit/depth_route.rs"
+required-features = ["experimental-depth"]
+
+[[test]]
+name = "scheduling_abi_contract"
+path = "../../tests/unit/scheduling/abi_contract.rs"
+
+[[test]]
+name = "scheduling_policy_contract"
+path = "../../tests/unit/scheduling/policy_contract.rs"
+required-features = ["experimental-depth"]

@@ -232,3 +232,17 @@ A/B/C各先做90分钟timebox，记录绝对截止时间，到点交付已完成
 达到条件即可以继续做，无须为正常的已授权接线再次请求许可。正式依赖、公共行为范围或关键画质取舍超出本计划时交主代理；不把自动产品化等同于正式验收PASS。
 
 不自动commit/push或发布。工兵交付最终diff、文件owner、独立/组合结果、原始证据、已知问题，主代理统一审查与版本整理。原90分钟timebox仍是首轮检查点；产品化是后续阶段，继续前给用户记录预计时间与验证范围，不自行无限延长。
+
+## 14. 第三轮产品接入与主审收尾
+
+深度透明路线在 `render/depth/`，共享存储在 `render/buffer_arena/`，主机适配分别在 `offscreen/depth.rs`、`surface/depth_route.rs`。device/queue 和描边算法保持复用。深度策略经 `experimental-depth` 启用；与旧透明策略同构选择需同时启用 `experimental-composite`。默认策略保留 Composite，arena 经显式构造开关选择。
+
+帧提交边界统一为 `LineRenderer::commit_submission(queue, plan)`：先核验 owner，再确认 compute/upload，最后注册 arena 的队列完成通知。内部入口使用对应 validated 方法，避免逐入口遗漏通知。prepare/encode 与 submit/abort 保持独立，禁止把未提交帧计为 GPU 已完成。
+
+共享 solid uniform 为80字节：旧64字节字段后追加 `point_base: u32` 与12字节 padding。arena uniform slot 为256字节，independent offset=0；storage通过 point_base 索引。Dash保持独立layout，Curve保持独立buffer。后端迁移和buffer身份变化必须使驻留数据/参数失效，即使模型 revision 未变化。
+
+Atlas要求 `CoverageGeometry::supports_atlas()` 显式 opt-in；默认false，legacy或混合不支持源安全回退。深度 resolve 同时声明 render attachment、texture binding 和诊断copy用途，窗口显示无需读回。
+
+第三轮C的修复前产品测量：5000透明短线arena约19 ms，长线约47 ms；这些是已有观察值。主审收尾后仅执行构建/静态检查，新GPU回归、窗口resize及同构测速尚未运行，保持experimental。细节、命令和未运行项见 [产品收尾记录](../reports/2026-11-13-scheduling-product-closure.md)。
+
+下一项：短线instancing合批，保持输入、MSAA4和画家顺序，分别记录CPU编码、GPU执行、draw/绑定数及整帧成本。4–8 ms属于挑战目标，正式结论由修复后冻结源码的实验决定。资源回收、显示和画质验证须在用户明确授权后运行；不将本节视作启动测试指令。

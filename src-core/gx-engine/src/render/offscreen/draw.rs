@@ -163,7 +163,17 @@ impl OffscreenRenderer {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX line render encoder"),
             });
+        // `encode_compute_tracked` flushes this frame's uploads into the
+        // buffers that were current when each write was recorded. Growth
+        // copies must follow, so every replaced buffer's contents reach the
+        // live buffer before the draws read it.
         let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        // The upload flush inside `encode_compute_tracked` is what encodes the
+        // `copy_buffer_to_buffer` commands, so the prepare-time count is stale.
+        let copy_commands = self.line.upload_copy_count();
+        if let Some(stats) = self.last_line_stats.as_mut() {
+            stats.copy_commands = copy_commands;
+        }
         let encoded = {
             let (view, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&self.resolved_view)),
@@ -187,14 +197,16 @@ impl OffscreenRenderer {
             });
             self.line.encode_tracked(&mut pass, &plan)?
         };
+        let mut prepared = plan.stats();
+        prepared.copy_commands = copy_commands;
         self.last_frame_stats = Some(LineFrameStats {
-            prepared: plan.stats(),
+            prepared,
             compute,
             encoded,
         });
         let submit_started = Instant::now();
         let submission = self.queue.submit([encoder.finish()]);
-        self.line.commit_compute_validated(&plan);
+        self.line.commit_submission_validated(&self.queue, &plan);
         let submit = submit_started.elapsed();
         self.last_draw_submission = Some(submission);
         self.last_draw_cpu = Some(DrawCpuStages {
@@ -238,6 +250,10 @@ impl OffscreenRenderer {
             });
         encoder.write_timestamp(query_set, 0);
         let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let copy_commands = self.line.upload_copy_count();
+        if let Some(stats) = self.last_line_stats.as_mut() {
+            stats.copy_commands = copy_commands;
+        }
         let mut encoded = LineEncodeStats::default();
         {
             let (view, resolve) = match self.multisampled.as_ref() {
@@ -265,15 +281,17 @@ impl OffscreenRenderer {
                 encoded.add(&pass_stats);
             }
         }
+        let mut prepared = plan.stats();
+        prepared.copy_commands = copy_commands;
         self.last_frame_stats = Some(LineFrameStats {
-            prepared: plan.stats(),
+            prepared,
             compute,
             encoded,
         });
         encoder.write_timestamp(query_set, 1);
         let submit_started = Instant::now();
         let submission = self.queue.submit([encoder.finish()]);
-        self.line.commit_compute_validated(&plan);
+        self.line.commit_submission_validated(&self.queue, &plan);
         let submit = submit_started.elapsed();
         self.last_draw_submission = Some(submission);
         self.last_draw_cpu = Some(DrawCpuStages {

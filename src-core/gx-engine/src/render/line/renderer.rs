@@ -11,13 +11,14 @@ use super::frame::{
     PlannedLine, check_plan_binding,
 };
 use super::pipeline::LinePipelines;
-use super::resources::LineResources;
+use super::resources::{LineBinding, LineResources};
 use super::{
     LineCap, LineCapabilities, LineError, LineJoin, LineTargetInfo, SlotEncode, SlotEncodeOutcome,
     pipeline,
 };
 use crate::draw::clip::{ScissorAction, ScissorRect};
 use crate::model::{LineId, PathId};
+use crate::render::buffer_arena::LineArena;
 use crate::render::upload::FrameUploads;
 use compute::ComputeSubmission;
 use std::cell::RefCell;
@@ -54,6 +55,7 @@ pub struct LineRenderer {
     lines: HashMap<LineId, LineResources>,
     paths: HashMap<PathId, CurveResources>,
     uploads: RefCell<FrameUploads>,
+    arena: Option<LineArena>,
 }
 
 /// Stroke stages selected for one encode call.
@@ -125,7 +127,66 @@ impl LineRenderer {
             lines: HashMap::new(),
             paths: HashMap::new(),
             uploads: RefCell::new(FrameUploads::new()),
+            arena: None,
         })
+    }
+
+    /// Create a renderer whose solid lines share one storage arena.
+    ///
+    /// Dash and curve lines keep their own buffers; the arena covers the solid
+    /// stroke path only.
+    pub fn new_with_arena(
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+        sample_count: u32,
+    ) -> Result<Self, LineError> {
+        let mut renderer = Self::new(device, format, sample_count)?;
+        renderer.arena = Some(LineArena::new(
+            device,
+            &renderer.pipelines.bind_group_layout,
+        ));
+        Ok(renderer)
+    }
+
+    /// Whether this renderer routes solid lines through the shared arena.
+    pub const fn uses_arena(&self) -> bool {
+        self.arena.is_some()
+    }
+
+    /// Arena counters for one experiment sample.
+    pub fn arena_stats(&self) -> Option<crate::render::buffer_arena::ArenaStats> {
+        self.arena.as_ref().map(LineArena::stats)
+    }
+
+    /// `copy_buffer_to_buffer` commands the current frame's upload flush
+    /// encoded.
+    ///
+    /// The count is only final after `encode_compute_tracked` flushed the
+    /// transaction, so callers read it after encoding, never after prepare.
+    pub(crate) fn upload_copy_count(&self) -> u64 {
+        self.uploads.borrow().copy_count()
+    }
+
+    /// Register the arena completion callback for the submission that just
+    /// carried `plan`.
+    ///
+    /// Call this after `Queue::submit` returned for that plan. The callback
+    /// proves that the plan's frame and every earlier frame completed, which
+    /// lets the arena reuse ranges retired by those frames.
+    ///
+    /// # Errors
+    ///
+    /// A foreign renderer's plan is rejected before any completion callback.
+    pub fn after_submit(&self, queue: &wgpu::Queue, plan: &LineFramePlan) -> Result<(), LineError> {
+        super::frame::check_plan_owner(plan.renderer_instance(), self.instance)?;
+        self.after_submit_validated(queue, plan);
+        Ok(())
+    }
+
+    fn after_submit_validated(&self, queue: &wgpu::Queue, plan: &LineFramePlan) {
+        if let Some(arena) = self.arena.as_ref() {
+            arena.after_submit(queue, plan.frame_id());
+        }
     }
 
     /// Return the explicit capability matrix for this revision.
@@ -351,11 +412,9 @@ impl LineRenderer {
             .ok_or(LineError::InvalidConfiguration {
                 name: "line resource",
             })?;
-        let bind_group = resources
-            .bind_group()
-            .ok_or(LineError::InvalidConfiguration {
-                name: "line bind group",
-            })?;
+        let binding = resources.binding().ok_or(LineError::InvalidConfiguration {
+            name: "line bind group",
+        })?;
         if item.dash {
             let pipelines = stages.dash().ok_or(LineError::InvalidConfiguration {
                 name: "dash coverage pipeline",
@@ -368,7 +427,16 @@ impl LineRenderer {
         }
         let line = stages.line();
         let mut draws = 0_u64;
-        pass.set_bind_group(0, bind_group, &[]);
+        match binding {
+            LineBinding::Independent(bind_group) => pass.set_bind_group(0, bind_group, &[0]),
+            LineBinding::Arena { uniform_offset } => {
+                let arena = self
+                    .arena
+                    .as_ref()
+                    .ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
+                pass.set_bind_group(0, arena.bind_group(), &[uniform_offset]);
+            }
+        }
         pass.set_pipeline(&line.segment);
         for run in &item.runs {
             pass.draw(vertex_range(run.start, run.end)?, 0..1);
@@ -526,14 +594,83 @@ impl LineRenderer {
         self.encode_slot_with_stages(pass, plan, draw_index, &Stages::Coverage(stages), tile_y)
     }
 
+    /// Build depth pipelines against this renderer's stroke bind-group layout.
+    ///
+    /// `color_format` is the depth route's `Rgba8Unorm` target, which differs
+    /// from the renderer's own sRGB target. The bind-group layout, resident
+    /// buffers and curve resources are shared with the opaque pipelines.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn create_depth_stages(
+        &self,
+        device: &wgpu::Device,
+        color_format: wgpu::TextureFormat,
+        depth_format: wgpu::TextureFormat,
+        compare: wgpu::CompareFunction,
+        depth_write: bool,
+    ) -> Result<super::DepthStages, LineError> {
+        super::depth::create_depth_stages(
+            device,
+            color_format,
+            depth_format,
+            self.sample_count,
+            &self.pipelines.bind_group_layout,
+            super::DepthPipelineConfig {
+                compare,
+                depth_write,
+            },
+        )
+    }
+
+    /// Encode one prepared slot with the depth pipelines and one constant
+    /// per-artist depth.
+    ///
+    /// The vertex stages keep `z = 0` and `w = 1`; the constant depth comes
+    /// from the render-pass viewport depth range. The caller owns the depth
+    /// attachment, its clear and the pass.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn encode_slot_depth(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        draw_index: usize,
+        stages: &super::DepthStages,
+        depth: f32,
+    ) -> Result<SlotEncode, LineError> {
+        if !depth.is_finite() || !(0.0..=1.0).contains(&depth) {
+            return Err(LineError::InvalidConfiguration { name: "depth" });
+        }
+        self.validate_plan(plan)?;
+        let target = plan.target();
+        pass.set_viewport(
+            0.0,
+            0.0,
+            target.width as f32,
+            target.height as f32,
+            depth,
+            depth,
+        );
+        let stages = Stages::Color {
+            line: &stages.line,
+            dash: None,
+        };
+        self.encode_slot_with_stages(pass, plan, draw_index, &stages, 0)
+    }
+
     /// Drop resident resources for one line. Returns whether an entry existed.
+    ///
+    /// An arena-backed line returns its range to the arena, retired at the
+    /// current frame id so an in-flight frame cannot see it overwritten.
     pub fn remove_line(&mut self, id: LineId) -> bool {
-        let removed = self.lines.remove(&id).is_some();
-        if removed {
+        let removed = self.lines.remove(&id);
+        if let Some(mut resources) = removed {
+            if let Some(arena) = self.arena.as_mut() {
+                resources.release_arena(arena, self.frame_id);
+            }
             self.frame_id = self.frame_id.wrapping_add(1);
             self.submission.clear_computed();
+            return true;
         }
-        removed
+        false
     }
 
     /// Drop resident resources for one path. Returns whether an entry existed.
@@ -547,9 +684,29 @@ impl LineRenderer {
     }
 
     /// Drop all resident line and path resources.
+    ///
+    /// An arena-backed line returns its range before the entry is dropped;
+    /// without that the arena's live count would leak and the range would
+    /// never be recycled.
     pub fn clear(&mut self) {
+        if let Some(arena) = self.arena.as_mut() {
+            for resources in self.lines.values_mut() {
+                resources.release_arena(arena, self.frame_id);
+            }
+        }
         self.lines.clear();
         self.paths.clear();
+        self.frame_id = self.frame_id.wrapping_add(1);
+        self.submission.reset();
+    }
+
+    /// Drop every line and path and start the arena from empty buffers.
+    pub fn clear_with_arena_reset(&mut self, device: &wgpu::Device) {
+        self.lines.clear();
+        self.paths.clear();
+        if let Some(arena) = self.arena.as_mut() {
+            arena.reset(device);
+        }
         self.frame_id = self.frame_id.wrapping_add(1);
         self.submission.reset();
     }

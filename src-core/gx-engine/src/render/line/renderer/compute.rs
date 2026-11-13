@@ -7,8 +7,8 @@
 //! results. The command buffer is still unsubmitted at that point. The caller
 //! must end the frame with exactly one of:
 //!
-//! - [`LineRenderer::commit_compute`] after `Queue::submit`, which keeps the
-//!   caches resident for the next frame;
+//! - [`LineRenderer::commit_submission`] after `Queue::submit`, which keeps the
+//!   caches resident and advances arena retirement on queue completion;
 //! - [`LineRenderer::abort_compute`] when the encoder is dropped without a
 //!   submit, which restores exactly the compute that frame had encoded.
 //!
@@ -231,6 +231,36 @@ impl LineRenderer {
         Ok(())
     }
 
+    /// Confirm an externally submitted frame, including arena retirement.
+    ///
+    /// Call after submitting the encoder containing this plan on `queue`.
+    /// Unlike compute-only confirmation, this also records the queue completion
+    /// boundary needed to recycle shared arena leases. Older owned plans remain
+    /// valid confirmations; the queue must belong to this renderer's device.
+    ///
+    /// # Errors
+    ///
+    /// A foreign plan is rejected without committing state or registering a callback.
+    pub fn commit_submission(
+        &mut self,
+        queue: &wgpu::Queue,
+        plan: &LineFramePlan,
+    ) -> Result<(), LineError> {
+        self.commit_compute(plan)?;
+        self.after_submit_validated(queue, plan);
+        Ok(())
+    }
+
+    /// Confirm an internally validated submission and its resource lifetime.
+    pub(crate) fn commit_submission_validated(
+        &mut self,
+        queue: &wgpu::Queue,
+        plan: &LineFramePlan,
+    ) {
+        self.commit_compute_validated(plan);
+        self.after_submit_validated(queue, plan);
+    }
+
     /// Confirm a plan this renderer already validated.
     ///
     /// Internal frame entries call this after their own [`Self::validate_plan`]
@@ -273,6 +303,7 @@ impl LineRenderer {
     /// Internal frame entries call this on their error paths after
     /// [`Self::encode_compute_tracked`] accepted the same plan, so the owner
     /// check is a decision they already made.
+    #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
     pub(crate) fn abort_compute_validated(&mut self, plan: &LineFramePlan) {
         self.uploads
             .borrow_mut()

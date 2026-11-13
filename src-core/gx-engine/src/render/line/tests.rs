@@ -74,7 +74,7 @@ fn closed_seam_join_wraps_to_the_next_node_of_the_run_start() {
     assert!(shader.contains("fn run_first_node(node: u32) -> u32 {"));
     // The search ends at or below `node`, so a closed run never reads the
     // capacity-sized tail past the written points.
-    assert!(shader.contains("if (run_base(run_ids[first + half - 1u]) >= base) {"));
+    assert!(shader.contains("if (run_base(run_at(first + half - 1u)) >= base) {"));
     assert!(shader.contains("fn join_neighbours(node: u32) -> vec2<u32> {"));
     assert!(shader.contains("if (run_is_closed(run) && next_index == node) {"));
     // Both join passes must take their neighbours from the wrap helper; the
@@ -85,7 +85,7 @@ fn closed_seam_join_wraps_to_the_next_node_of_the_run_start() {
             .count(),
         2
     );
-    assert_eq!(shader.matches("points[neighbours").count(), 4);
+    assert_eq!(shader.matches("point_at(neighbours").count(), 4);
     assert!(!shader.contains("join_predecessor"));
     assert!(!shader.contains("run_last_node"));
 }

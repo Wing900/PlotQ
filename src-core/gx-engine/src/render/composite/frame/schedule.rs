@@ -33,6 +33,14 @@ use super::FrameError;
 /// slot's resolved scissor. It never reissues the artist's geometry into the
 /// scene target, and it never tessellates or reads points back.
 pub trait CoverageGeometry {
+    /// Whether this encoder translates viewport and scissor for Atlas tiles.
+    ///
+    /// Legacy implementations default to separate targets. Opt in only when
+    /// [`Self::encode_coverage_at`] implements the complete tile mapping.
+    fn supports_atlas(&self) -> bool {
+        false
+    }
+
     /// Encode this artist's prepared geometry with the coverage pipelines.
     ///
     /// # Errors

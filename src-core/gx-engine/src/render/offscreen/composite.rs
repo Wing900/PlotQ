@@ -167,7 +167,7 @@ impl OffscreenRenderer {
         drop(sources);
         drop(stages);
         let submission = self.queue.submit([encoder.finish()]);
-        self.line.commit_compute_validated(&frame);
+        self.line.commit_submission_validated(&self.queue, &frame);
         executor.mark_submitted();
         self.last_draw_submission = Some(submission);
         self.last_composite_report = Some(report);

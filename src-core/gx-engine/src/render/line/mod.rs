@@ -16,13 +16,15 @@
 mod coverage;
 mod curve;
 mod dash;
+#[cfg(feature = "experimental-depth")]
+mod depth;
 mod draw_ranges;
 mod error;
 mod frame;
 mod pipeline;
 mod prepare;
 mod renderer;
-mod resources;
+pub(crate) mod resources;
 mod round_geometry;
 mod types;
 
@@ -51,6 +53,8 @@ pub use error::LineError;
 // stages are built once per frame from the executor's pipeline set.
 #[cfg(feature = "experimental-composite")]
 pub(crate) use coverage::LineCoverageSource;
+#[cfg(feature = "experimental-depth")]
+pub(crate) use depth::{DepthPipelineConfig, DepthStages};
 #[cfg(feature = "experimental-composite")]
 pub(crate) use renderer::CoverageStages;
 pub use renderer::LineRenderer;

@@ -43,11 +43,23 @@ struct Uniforms {
     join_mode: u32,      // 0 miter, 1 bevel, 2 round
     cap_mode: u32,       // 0 butt, 1 round, 2 square
     arc_segments: u32,   // triangle-list fan sectors per disc
+    point_base: u32,     // first point/run index in the bound storage buffer
+    padding0: u32,
+    padding1: u32,
+    padding2: u32,
 };
 
 @group(0) @binding(0) var<uniform> u: Uniforms;
 @group(0) @binding(1) var<storage, read> points: array<vec2<f32>>;
 @group(0) @binding(2) var<storage, read> run_ids: array<u32>;
+
+fn point_at(index: u32) -> vec2<f32> {
+    return points[u.point_base + index];
+}
+
+fn run_at(index: u32) -> u32 {
+    return run_ids[u.point_base + index];
+}
 
 fn screen_point(local: vec2<f32>) -> vec2<f32> {
     return (local + u.anchor_offset) * u.scale;
@@ -95,7 +107,7 @@ fn run_base(run: u32) -> u32 {
 // current expansion, so it never touches the cleared or stale tail that fills
 // the rest of the capacity-sized point buffer.
 fn run_first_node(node: u32) -> u32 {
-    let base = run_base(run_ids[node]);
+    let base = run_base(run_at(node));
     var first = 0u;
     var span = node + 1u;
     loop {
@@ -103,7 +115,7 @@ fn run_first_node(node: u32) -> u32 {
             break;
         }
         let half = span / 2u;
-        if (run_base(run_ids[first + half - 1u]) >= base) {
+        if (run_base(run_at(first + half - 1u)) >= base) {
             span = half;
         } else {
             first = first + half;
@@ -123,13 +135,13 @@ fn run_first_node(node: u32) -> u32 {
 // inserted explicitly already carry both seam corners at interior nodes: their
 // wrap lands on a vertex with the same position, so the join stays degenerate.
 fn join_neighbours(node: u32) -> vec2<u32> {
-    let run = run_ids[node];
+    let run = run_at(node);
     var prev_index = node;
     var next_index = node;
-    if (node > 0u && run_ids[node - 1u] == run) {
+    if (node > 0u && run_at(node - 1u) == run) {
         prev_index = node - 1u;
     }
-    if (node + 1u < u.point_count && run_ids[node + 1u] == run) {
+    if (node + 1u < u.point_count && run_at(node + 1u) == run) {
         next_index = node + 1u;
     }
     if (run_is_closed(run) && next_index == node) {
@@ -148,11 +160,11 @@ fn join_neighbours(node: u32) -> vec2<u32> {
 fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
     let node = vertex_index / 6u;
     let corner = vertex_index % 6u;
-    let run = run_ids[node];
-    let p = screen_point(points[node]);
+    let run = run_at(node);
+    let p = screen_point(point_at(node));
 
-    let has_prev = node > 0u && run_ids[node - 1u] == run;
-    let has_next = node + 1u < u.point_count && run_ids[node + 1u] == run;
+    let has_prev = node > 0u && run_at(node - 1u) == run;
+    let has_next = node + 1u < u.point_count && run_at(node + 1u) == run;
 
     var end_left = p;
     var end_right = p;
@@ -160,7 +172,7 @@ fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) ve
     var start_right = p;
 
     if (has_prev) {
-        let prev = screen_point(points[node - 1u]);
+        let prev = screen_point(point_at(node - 1u));
         let dir = safe_normalize(p - prev);
         let n = perp(dir);
         end_left = p + n * u.half_width;
@@ -174,7 +186,7 @@ fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) ve
         }
     }
     if (has_next) {
-        let next = screen_point(points[node + 1u]);
+        let next = screen_point(point_at(node + 1u));
         let dir = safe_normalize(next - p);
         let n = perp(dir);
         start_left = p + n * u.half_width;
@@ -207,8 +219,8 @@ fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) ve
 fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
     let node = vertex_index / 6u;
     let corner = vertex_index % 6u;
-    let run = run_ids[node];
-    let p = screen_point(points[node]);
+    let run = run_at(node);
+    let p = screen_point(point_at(node));
 
     let neighbours = join_neighbours(node);
     let has_prev = neighbours.x != node;
@@ -221,8 +233,8 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
     var use_miter = false;
 
     if (has_prev && has_next) {
-        let prev = screen_point(points[neighbours.x]);
-        let next = screen_point(points[neighbours.y]);
+        let prev = screen_point(point_at(neighbours.x));
+        let next = screen_point(point_at(neighbours.y));
         let u_dir = safe_normalize(p - prev);
         let v_dir = safe_normalize(next - p);
         let turn = cross2(u_dir, v_dir);
@@ -266,7 +278,7 @@ fn vs_disc_cap(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) v
     let local = vertex_index % stride;
     let tri = local / 3u;
     let corner = local % 3u;
-    let p = screen_point(points[node]);
+    let p = screen_point(point_at(node));
     let arc_index = tri + select(0u, 1u, corner == 2u);
     let angle = 6.283185307179586 * f32(arc_index) / f32(u.arc_segments);
     let arc = p + vec2<f32>(cos(angle), sin(angle)) * u.half_width;
@@ -284,7 +296,7 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
     let stride = arc_vertices + 3u;
     let node = vertex_index / stride;
     let local = vertex_index % stride;
-    let p = screen_point(points[node]);
+    let p = screen_point(point_at(node));
 
     let neighbours = join_neighbours(node);
     let has_prev = neighbours.x != node;
@@ -303,8 +315,8 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
     var n_prev = vec2<f32>(0.0, 0.0);
     var n_next = vec2<f32>(0.0, 0.0);
     if (has_prev && has_next) {
-        let incoming = safe_normalize(p - screen_point(points[neighbours.x]));
-        let outgoing = safe_normalize(screen_point(points[neighbours.y]) - p);
+        let incoming = safe_normalize(p - screen_point(point_at(neighbours.x)));
+        let outgoing = safe_normalize(screen_point(point_at(neighbours.y)) - p);
         let turn = cross2(incoming, outgoing);
         let side = select(-1.0, 1.0, turn >= 0.0);
         n_prev = vec2<f32>(incoming.y, -incoming.x) * side;

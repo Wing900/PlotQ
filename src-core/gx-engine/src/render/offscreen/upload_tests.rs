@@ -26,6 +26,54 @@ fn renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
     })?)
 }
 
+fn renderer_with_arena(use_arena: bool) -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
+    Ok(OffscreenRenderer::new_with_arena(
+        RenderOptions {
+            width: WIDTH,
+            height: HEIGHT,
+            background_srgb8: [255, 255, 255, 255],
+            antialiasing: Antialiasing::Msaa4,
+        },
+        use_arena,
+    )?)
+}
+
+/// Assert the arena lease bookkeeping after a completed frame.
+///
+/// `expected_leases` is the number of arena-resident solid lines: dashed lines
+/// and curves keep independent buffers even in arena mode, so only the solid
+/// line owns a lease. A completed frame must leave exactly that many live
+/// leases, no growth beyond the fixed-demand bound, and no growth copy.
+fn arena_stats(renderer: &OffscreenRenderer) -> crate::render::buffer_arena::ArenaStats {
+    renderer
+        .arena_stats()
+        .unwrap_or_else(|| panic!("arena mode must expose arena stats"))
+}
+
+fn assert_arena_lease_state(renderer: &OffscreenRenderer, expected_leases: u32, label: &str) {
+    let stats = arena_stats(renderer);
+    assert_eq!(
+        stats.live_leases, expected_leases,
+        "{label}: live leases must match the arena-resident lines"
+    );
+    assert!(
+        stats.growths <= crate::render::buffer_arena::ArenaStats::FIXED_DEMAND_GROWTH_UPPER_BOUND,
+        "{label}: growths {} exceed the fixed-demand bound",
+        stats.growths
+    );
+    assert_eq!(
+        stats.growth_copy_commands, 0,
+        "{label}: growth must not encode copy commands"
+    );
+    assert!(
+        stats.total_capacity_bytes
+            >= stats.point_capacity_bytes
+                + stats.run_id_capacity_bytes
+                + stats.uniform_capacity_bytes,
+        "{label}: total capacity must cover the three buffers"
+    );
+}
+
 fn target(renderer: &OffscreenRenderer) -> LineTargetInfo {
     LineTargetInfo {
         width: WIDTH,
@@ -187,7 +235,9 @@ fn encode_submit(
     }
     renderer.queue.submit([encoder.finish()]);
     if commit {
-        renderer.line.commit_compute_validated(plan);
+        renderer
+            .line
+            .commit_submission_validated(&renderer.queue, plan);
     }
     Ok(())
 }
@@ -262,6 +312,17 @@ fn assert_upload_bounds(renderer: &OffscreenRenderer, label: &str) {
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn upload_late_commit_of_previous_frame_matches_control() -> Result<(), Box<dyn std::error::Error>>
 {
+    late_commit_body(false)
+}
+
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_late_commit_of_previous_frame_matches_control_arena()
+-> Result<(), Box<dyn std::error::Error>> {
+    late_commit_body(true)
+}
+
+fn late_commit_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let first = Scene::new(
         &[[16.0, 20.0], [144.0, 20.0]],
         &[6.0, 3.0],
@@ -281,7 +342,8 @@ fn upload_late_commit_of_previous_frame_matches_control() -> Result<(), Box<dyn 
     let expected = read(&mut control)?;
     println!("late-commit control: {} inked pixels", inked(&expected));
 
-    let mut subject = renderer()?;
+    let mut subject = renderer_with_arena(use_arena)?;
+    assert_eq!(subject.uses_arena(), use_arena);
     let plan_a = prepare(&mut subject, &first)?;
     let token_a = plan_a.frame_id();
     encode_submit(&mut subject, &plan_a, false)?;
@@ -305,6 +367,9 @@ fn upload_late_commit_of_previous_frame_matches_control() -> Result<(), Box<dyn 
     let actual = read(&mut subject)?;
     println!("late-commit subject: {} inked pixels", inked(&actual));
     assert_same(&actual, &expected, "late commit B");
+    if use_arena {
+        assert_arena_lease_state(&subject, 1, "late commit");
+    }
     Ok(())
 }
 
@@ -313,6 +378,17 @@ fn upload_late_commit_of_previous_frame_matches_control() -> Result<(), Box<dyn 
 #[test]
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn upload_abort_storm_bounds_the_pool_and_recovers() -> Result<(), Box<dyn std::error::Error>> {
+    abort_storm_body(false)
+}
+
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_abort_storm_bounds_the_pool_and_recovers_arena() -> Result<(), Box<dyn std::error::Error>>
+{
+    abort_storm_body(true)
+}
+
+fn abort_storm_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let final_scene = Scene::new(
         &[[8.0, 30.0], [80.0, 90.0], [152.0, 30.0]],
         &[5.0, 3.0],
@@ -323,7 +399,8 @@ fn upload_abort_storm_bounds_the_pool_and_recovers() -> Result<(), Box<dyn std::
     draw(&mut control, &final_scene)?;
     let expected = read(&mut control)?;
 
-    let mut subject = renderer()?;
+    let mut subject = renderer_with_arena(use_arena)?;
+    assert_eq!(subject.uses_arena(), use_arena);
     let mut line = test_line(11, &[[0.0, 60.0], [160.0, 60.0]], 3.0, [0.2, 0.2, 0.8, 1.0])?;
     let mut large_frames = 0_u32;
     for index in 0..64_u32 {
@@ -360,6 +437,13 @@ fn upload_abort_storm_bounds_the_pool_and_recovers() -> Result<(), Box<dyn std::
         let state = subject.line.upload_state();
         assert_eq!(state.token, None, "abort must close the transaction");
         assert_upload_bounds(&subject, "abort storm");
+        if use_arena {
+            let arena = arena_stats(&subject);
+            assert_eq!(
+                arena.live_leases, 1,
+                "abort storm {index}: an aborted frame must keep exactly one lease"
+            );
+        }
         if points == 300_000 && state.budget.total_capacity >= 4 * 1024 * 1024 {
             large_frames += 1;
         }
@@ -404,10 +488,21 @@ fn upload_abort_storm_bounds_the_pool_and_recovers() -> Result<(), Box<dyn std::
         state.budget.reissues,
     );
 
+    // A resident line that stops being drawn keeps its lease until
+    // `remove_line`, which is the documented cache policy. Remove the storm
+    // line explicitly so the final frame owns exactly one lease and the
+    // release path is exercised rather than assumed.
+    assert!(
+        subject.line.remove_line(LineId::new(11)),
+        "the storm line must be resident before removal"
+    );
     draw(&mut subject, &final_scene)?;
     assert_upload_bounds(&subject, "after storm");
     let actual = read(&mut subject)?;
     assert_same(&actual, &expected, "storm recovery");
+    if use_arena {
+        assert_arena_lease_state(&subject, 1, "after storm");
+    }
     Ok(())
 }
 
@@ -428,6 +523,17 @@ fn storm_data(points: usize) -> LineData {
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn upload_over_budget_frame_falls_back_and_matches_control()
 -> Result<(), Box<dyn std::error::Error>> {
+    over_budget_body(false)
+}
+
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_over_budget_frame_falls_back_and_matches_control_arena()
+-> Result<(), Box<dyn std::error::Error>> {
+    over_budget_body(true)
+}
+
+fn over_budget_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let line = Line2D::new(
         LineId::new(21),
         storm_data(999_000),
@@ -454,7 +560,8 @@ fn upload_over_budget_frame_falls_back_and_matches_control()
     control.draw_frame(std::slice::from_ref(&request))?;
     let expected = read(&mut control)?;
 
-    let mut subject = renderer()?;
+    let mut subject = renderer_with_arena(use_arena)?;
+    assert_eq!(subject.uses_arena(), use_arena);
     subject.draw_frame(std::slice::from_ref(&request))?;
     let state = subject.line.upload_state();
     assert!(
@@ -464,6 +571,9 @@ fn upload_over_budget_frame_falls_back_and_matches_control()
     assert_upload_bounds(&subject, "over budget");
     let actual = read(&mut subject)?;
     assert_same(&actual, &expected, "over budget frame");
+    if use_arena {
+        assert_arena_lease_state(&subject, 1, "over budget");
+    }
     Ok(())
 }
 
@@ -473,6 +583,17 @@ fn upload_over_budget_frame_falls_back_and_matches_control()
 #[test]
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn upload_stale_transaction_survives_clear_and_rebuild() -> Result<(), Box<dyn std::error::Error>> {
+    stale_transaction_body(false)
+}
+
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_stale_transaction_survives_clear_and_rebuild_arena()
+-> Result<(), Box<dyn std::error::Error>> {
+    stale_transaction_body(true)
+}
+
+fn stale_transaction_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let first = Scene::new(
         &[[16.0, 20.0], [144.0, 20.0]],
         &[6.0, 3.0],
@@ -492,7 +613,8 @@ fn upload_stale_transaction_survives_clear_and_rebuild() -> Result<(), Box<dyn s
     draw(&mut control, &update)?;
     let expected = read(&mut control)?;
 
-    let mut subject = renderer()?;
+    let mut subject = renderer_with_arena(use_arena)?;
+    assert_eq!(subject.uses_arena(), use_arena);
     let plan = prepare(&mut subject, &first)?;
     let mut encoder = subject
         .device
@@ -504,9 +626,19 @@ fn upload_stale_transaction_survives_clear_and_rebuild() -> Result<(), Box<dyn s
     assert!(subject.line.upload_state().token.is_some());
 
     subject.clear_line_resources();
+    if use_arena {
+        let cleared = arena_stats(&subject);
+        assert_eq!(
+            cleared.live_leases, 0,
+            "clear must release every arena lease"
+        );
+    }
     draw(&mut subject, &update)?;
     let actual = read(&mut subject)?;
     assert_same(&actual, &expected, "clear after abandoned encoder");
+    if use_arena {
+        assert_arena_lease_state(&subject, 1, "after clear and rebuild");
+    }
     Ok(())
 }
 
@@ -527,6 +659,16 @@ fn upload_foreign_plan_is_rejected_before_state_change() -> Result<(), Box<dyn s
     let plan_second = prepare(&mut second, &scene)?;
     assert_eq!(plan_first.frame_id(), plan_second.frame_id());
     let token = plan_first.frame_id();
+    assert_eq!(first.line.upload_state().token, Some(token));
+
+    assert!(matches!(
+        first.line.commit_submission(&first.queue, &plan_second),
+        Err(LineError::PlanInstanceMismatch { .. })
+    ));
+    assert!(matches!(
+        first.line.after_submit(&first.queue, &plan_second),
+        Err(LineError::PlanInstanceMismatch { .. })
+    ));
     assert_eq!(first.line.upload_state().token, Some(token));
 
     assert!(matches!(

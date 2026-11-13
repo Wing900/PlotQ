@@ -1,7 +1,7 @@
 //! Request validation, preparation and resident resource updates.
 use super::super::curve::{CurveResources, CurveUpdateInput};
 use super::super::frame::FrameAlphaMode;
-use super::super::resources::{LineResources, LineUpdateInput};
+use super::super::resources::{LineResources, LineUpdateInput, POINT_ALIGN};
 use super::super::{
     CurveRenderRequest, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, curve, dash,
 };
@@ -115,18 +115,18 @@ impl LineRenderer {
         )
     }
 
-    /// Prepare a frame for the experimental coverage/composite route.
+    /// Prepare a frame for an experimental alpha route.
     ///
     /// This is the only alpha-enabled prepare entry. It accepts finite style
     /// alpha in `0..=1`; the default entry keeps rejecting any alpha other than
     /// `1.0`. The choice is per call and leaves no global state, so a later
     /// normal frame is unaffected. A plan from this entry is rejected by
-    /// [`Self::encode`] and must be encoded per slot through the coverage
-    /// interface.
+    /// [`Self::encode`] and must be encoded per slot through the coverage or
+    /// depth interface.
     ///
     /// Static metadata validation and failure semantics match
     /// [`Self::prepare_frame_unified`].
-    #[cfg(feature = "experimental-composite")]
+    #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
     pub fn prepare_frame_experimental(
         &mut self,
         device: &wgpu::Device,
@@ -171,6 +171,39 @@ impl LineRenderer {
         self.uploads
             .borrow_mut()
             .begin_frame(FrameToken::new(frame_id), device, queue);
+        if let Some(arena) = self.arena.as_mut() {
+            arena.recycle_confirmed();
+        }
+        if self.arena.is_some() {
+            // Reserve the ranges this frame will bump-allocate before any
+            // upload is recorded. A request that already holds a range large
+            // enough for its input point count reuses it, so only the rest are
+            // counted. Prepared point counts never exceed the input counts, so
+            // a successful reserve rules out a growth in the middle of the
+            // request loop.
+            let mut points = 0_u64;
+            let mut slots = 0_u64;
+            for request in requests {
+                let style = request.line.style();
+                if !style.visible || style.width_points == 0.0 || request.dash.is_some() {
+                    continue;
+                }
+                let need =
+                    (request.line.data().points().len() as u64).next_multiple_of(POINT_ALIGN);
+                let reuses = self
+                    .lines
+                    .get(&request.line.id())
+                    .and_then(LineResources::arena_lease_capacity)
+                    .is_some_and(|capacity| capacity >= need);
+                if !reuses {
+                    points = points.saturating_add(need);
+                    slots += 1;
+                }
+            }
+            if let Some(arena) = self.arena.as_mut() {
+                arena.reserve(device, points, slots)?;
+            }
+        }
         let mut plan = LineFramePlan::new(self.instance, frame_id, target, mode, frame);
         for (index, request) in requests.iter().enumerate() {
             let slot = plan.line_slot(index)?;
@@ -180,6 +213,12 @@ impl LineRenderer {
             let slot = plan.path_slot(index)?;
             self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
         }
+        // Every request has run, so the collector's counts are final.
+        let (upload_calls, copy_commands) = {
+            let uploads = self.uploads.borrow();
+            (uploads.write_count(), uploads.copy_count())
+        };
+        plan.set_upload_counts(upload_calls, copy_commands);
         Ok(plan)
     }
 
@@ -277,20 +316,28 @@ impl LineRenderer {
         }
         let id = line.id();
         if !self.lines.contains_key(&id) {
-            self.lines
-                .insert(id, LineResources::new(&self.pipelines.bind_group_layout));
+            self.lines.insert(
+                id,
+                LineResources::new(&self.pipelines.bind_group_layout, self.arena.is_some()),
+            );
         }
-        let resources = self
-            .lines
-            .get_mut(&id)
-            .ok_or(LineError::InvalidConfiguration {
-                name: "line resource",
-            })?;
-        let mut uploads = self.uploads.borrow_mut();
+        let frame_id = self.frame_id;
+        let Self {
+            lines,
+            arena,
+            uploads,
+            ..
+        } = self;
+        let resources = lines.get_mut(&id).ok_or(LineError::InvalidConfiguration {
+            name: "line resource",
+        })?;
+        let mut uploads = uploads.borrow_mut();
         let update = resources.update(
             device,
             queue,
             &mut uploads,
+            arena.as_mut(),
+            frame_id,
             LineUpdateInput {
                 line,
                 view: &request.view,
