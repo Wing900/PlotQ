@@ -1,5 +1,7 @@
 # Matplotlib-GX
 
+**下一项：[单人短线 instancing 合批实验计划](docx/15-short-line-instancing-experiment.md)。** 用户自行分发给一位实验负责人；先做隔离实验和可视化，产品代码冻结，有效后再审查接入。计划不自动启动测试或实验。
+
 2026-11-13 调度产品接入：`experimental-depth` 有序 MSAA4 透明路线与共享 GPU arena 已进入内核，复用现有 device/queue/描边算法；默认仍保留原策略，调用方显式选择 `Auto` / `OrderedMsaa`，arena 经 `new_with_arena(..., true)` 启用。C 的修复前产品实验中，5000 条透明短线约 19 ms、长线约 47 ms，仍约 10000 次 draw。主审已补齐窗口纹理用途、统一提交回收、实线/虚线存储迁移与 legacy Atlas 回退；本次仅构建和静态检查，修复后 GPU/窗口/测速尚未运行，保持 experimental。详见 [产品收尾记录](reports/2026-11-13-scheduling-product-closure.md)、[实验计划14](docx/14-render-scheduling-experiment-plan.md) 和 [主审发现](reports/2026-11-13-scheduling-product-root-review.md)。下一项是短线 instancing 合批；旧轮次性能不能代替修复后源码验收。
 
 **2026-11-11 最终 Round 复验：修复 cap stride `3N+3`/`3N` 混用，cap 与 join stride 分离；最终运行 `185313` 完成工程/语义/24 帧图像/六组五轮配对，图像与性能保持 REVIEW_REQUIRED，资源 NOT_RUN。半圆 cap 与合并 cap draw 经配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 [stride 修复与优化结论](reports/2026-11-11-round-cap-stride-verification.md)。**
