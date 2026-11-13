@@ -8,6 +8,10 @@
 //! `--bench N` records N submitted display frames and prints CPU phase
 //! percentiles. The display path uses one draw submit plus present; readback is
 //! not part of this path.
+//!
+//! `--composite N` (feature `composite`) presents N frames through the
+//! experimental transparent composite entry, then exits. It keeps the same
+//! one-submit, no-readback display contract.
 
 use std::f64::consts::TAU;
 use std::sync::Arc;
@@ -24,6 +28,9 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
 use winit::window::{Window, WindowId};
 
+#[cfg(feature = "composite")]
+mod composite;
+
 const WINDOW_TITLE: &str = "GX Surface Demo - GPU line";
 const INITIAL_WIDTH: u32 = 1000;
 const INITIAL_HEIGHT: u32 = 700;
@@ -37,6 +44,7 @@ const Y_MAX: f64 = 1.18;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut point_count = POINT_COUNT;
     let mut bench_frames = 0_u64;
+    let mut composite_frames = 0_u64;
     let mut arguments = std::env::args().skip(1);
     while let Some(argument) = arguments.next() {
         match argument.as_str() {
@@ -49,8 +57,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .ok_or("missing --bench frame count")?
                     .parse()?;
             }
+            "--composite" => {
+                composite_frames = arguments
+                    .next()
+                    .ok_or("missing --composite frame count")?
+                    .parse()?;
+            }
             other => return Err(format!("unknown argument: {other}").into()),
         }
+    }
+    #[cfg(not(feature = "composite"))]
+    if composite_frames > 0 {
+        return Err("--composite needs the `composite` feature".into());
     }
     if point_count < 2 {
         return Err("point count must be at least 2".into());
@@ -61,6 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         demo: None,
         point_count,
         bench_frames,
+        composite_frames,
     };
     event_loop.run_app(&mut app)?;
     Ok(())
@@ -70,6 +89,7 @@ struct App {
     demo: Option<Demo>,
     point_count: usize,
     bench_frames: u64,
+    composite_frames: u64,
 }
 
 impl ApplicationHandler for App {
@@ -77,7 +97,12 @@ impl ApplicationHandler for App {
         if self.demo.is_some() {
             return;
         }
-        match Demo::new(event_loop, self.point_count, self.bench_frames) {
+        match Demo::new(
+            event_loop,
+            self.point_count,
+            self.bench_frames,
+            self.composite_frames,
+        ) {
             Ok(demo) => {
                 demo.window.request_redraw();
                 self.demo = Some(demo);
@@ -170,6 +195,8 @@ struct Demo {
     bench_samples: Vec<DisplaySample>,
     bench_done: bool,
     last_frame_start: Option<Instant>,
+    #[cfg(feature = "composite")]
+    composite: Option<composite::CompositeDemo>,
 }
 
 impl Demo {
@@ -177,7 +204,10 @@ impl Demo {
         event_loop: &ActiveEventLoop,
         point_count: usize,
         bench_frames: u64,
+        composite_frames: u64,
     ) -> Result<Self, Box<dyn std::error::Error>> {
+        #[cfg(not(feature = "composite"))]
+        let _ = composite_frames;
         let attributes = Window::default_attributes()
             .with_title(WINDOW_TITLE)
             .with_inner_size(PhysicalSize::new(INITIAL_WIDTH, INITIAL_HEIGHT));
@@ -211,6 +241,15 @@ impl Demo {
             size.height,
             window.scale_factor()
         );
+        #[cfg(feature = "composite")]
+        let composite = if composite_frames > 0 {
+            Some(composite::CompositeDemo::new(
+                point_count,
+                composite_frames,
+            )?)
+        } else {
+            None
+        };
         Ok(Self {
             window,
             renderer,
@@ -226,6 +265,8 @@ impl Demo {
             bench_samples: Vec::new(),
             bench_done: false,
             last_frame_start: None,
+            #[cfg(feature = "composite")]
+            composite,
         })
     }
 
@@ -260,6 +301,13 @@ impl Demo {
             self.paused = true;
             self.renderer.resize(0, 0)?;
             println!("minimized: drawing paused");
+            return Ok(());
+        }
+        #[cfg(feature = "composite")]
+        if let Some(composite) = self.composite.as_mut() {
+            if composite.render(&mut self.renderer, self.view)? {
+                self.bench_done = true;
+            }
             return Ok(());
         }
         let frame_started = Instant::now();

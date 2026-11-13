@@ -16,13 +16,35 @@ use std::error::Error;
 const SPEC: &str = include_str!(
     "../../experiments/2026-11-12-c03-resources/specs/gpu-line-close-resources-v1.json"
 );
+const SPEC_V2: &str =
+    include_str!("../../experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json");
 
-fn phase(id: &str, resident: u32, buffers: u32, upload: u64, expansions: u32) -> Value {
+fn spec_sha() -> String {
+    format!("{:x}", Sha256::digest(SPEC.as_bytes()))
+}
+
+fn standard() -> String {
+    "a".repeat(64)
+}
+
+fn source() -> String {
+    "c".repeat(64)
+}
+
+fn lock() -> String {
+    "e".repeat(64)
+}
+
+fn program() -> String {
+    "d".repeat(64)
+}
+
+fn phase(id: &str, resident: u32, buffers: u32, draws: u32, upload: u64, expansions: u32) -> Value {
     json!({
         "id": id,
         "resident_paths": resident,
         "buffer_creations": buffers,
-        "draw_calls": u32::from(buffers > 0),
+        "draw_calls": draws,
         "curve_count": if id == "cold" { 5 } else { 0 },
         "curve_command_count": if id == "cold" { 20 } else { 0 },
         "curve_point_capacity": if id == "cold" { 256 } else { 0 },
@@ -41,7 +63,7 @@ fn phase(id: &str, resident: u32, buffers: u32, upload: u64, expansions: u32) ->
 fn result_value() -> Value {
     json!({
         "schema_version": 1,
-        "spec_sha256": format!("{:x}", Sha256::digest(SPEC.as_bytes())),
+        "spec_sha256": spec_sha(),
         "identity": {
             "adapter": "test",
             "backend": "test",
@@ -54,11 +76,11 @@ fn result_value() -> Value {
         "path_count": 5,
         "rounds": 6,
         "phases": [
-            phase("cold", 5, 1, 400, 1),
-            phase("steady_redraw", 5, 0, 0, 0),
-            phase("update", 5, 0, 800, 5),
-            phase("empty_after_release", 0, 0, 0, 0),
-            phase("rebuild_after_release", 5, 1, 400, 1)
+            phase("cold", 5, 1, 1, 400, 1),
+            phase("steady_redraw", 5, 0, 5, 0, 0),
+            phase("update", 5, 0, 5, 800, 5),
+            phase("empty_after_release", 0, 0, 0, 0, 0),
+            phase("rebuild_after_release", 5, 1, 1, 400, 1)
         ],
         "release": [null, null, null, null, null],
         "churn": {
@@ -68,7 +90,20 @@ fn result_value() -> Value {
             "working_set_after_bytes": 1000,
             "working_set_growth_bytes": 0,
             "peak_rss_bytes": 1000
-        }
+        },
+        "provenance": provenance(),
+        "scenarios": []
+    })
+}
+
+fn provenance() -> Value {
+    json!({
+        "standard_sha256": standard(),
+        "source_sha256": source(),
+        "spec_sha256": spec_sha(),
+        "lock_sha256": lock(),
+        "program_sha256": program(),
+        "produced_unix_seconds": 1
     })
 }
 
@@ -76,33 +111,77 @@ fn result() -> Result<ProbeResult, Box<dyn Error>> {
     Ok(serde_json::from_value(result_value())?)
 }
 
+fn envelope() -> Result<Envelope, Box<dyn Error>> {
+    Ok(serde_json::from_value(json!({
+        "schema_version": 1,
+        "standard_sha256": standard(),
+        "source_sha256": source(),
+        "spec_sha256": spec_sha(),
+        "result_sha256": "b".repeat(64),
+        "program_sha256": program(),
+        "lock_sha256": lock(),
+        "produced_unix_seconds": 1
+    }))?)
+}
+
+fn frozen() -> FrozenProbe {
+    FrozenProbe {
+        spec_sha256: spec_sha(),
+        path_count: 5,
+        rounds: 6,
+    }
+}
+
 fn assess_value(value: Value) -> Result<Verdict, Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
+    assess_with(value, ResourceBudget::default(), &standard(), &source())
+}
+
+fn assess_with(
+    value: Value,
+    budget: ResourceBudget,
+    standard: &str,
+    source: &str,
+) -> Result<Verdict, Box<dyn Error>> {
+    Ok(assess_with_details(value, budget, standard, source)?.0)
+}
+
+fn assess_with_details(
+    value: Value,
+    budget: ResourceBudget,
+    standard: &str,
+    source: &str,
+) -> Result<(Verdict, Vec<String>), Box<dyn Error>> {
+    let envelope = envelope()?;
     let result: ProbeResult = serde_json::from_value(value)?;
     let spec = healthy_spec()?;
     Ok(assess(
         &frozen(),
-        ResourceBudget::default(),
+        budget,
         Some(&envelope),
         &spec,
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &source,
-    )
-    .0)
+        standard,
+        source,
+        &lock(),
+    ))
+}
+
+fn assert_verdict(value: Value, expected: Verdict) -> Result<(), Box<dyn Error>> {
+    let (verdict, details) =
+        assess_with_details(value, ResourceBudget::default(), &standard(), &source())?;
+    assert_eq!(verdict, expected, "details: {details:?}");
+    Ok(())
 }
 
 #[test]
 fn multiple_commands_and_one_expansion_per_updated_path_are_accepted() -> Result<(), Box<dyn Error>>
 {
-    assert_eq!(assess_value(result_value())?, Verdict::ReviewRequired);
+    assert_verdict(result_value(), Verdict::ReviewRequired)?;
     let mut wrong = result_value();
     wrong["phases"][2]["curve_expansions"] = json!(1);
-    assert_eq!(assess_value(wrong)?, Verdict::Fail);
+    assert_verdict(wrong, Verdict::Fail)?;
     Ok(())
 }
 
@@ -123,28 +202,6 @@ fn truncated_churn_and_non_hardware_identity_fail_closed() -> Result<(), Box<dyn
     Ok(())
 }
 
-fn frozen() -> FrozenProbe {
-    FrozenProbe {
-        spec_sha256: format!("{:x}", Sha256::digest(SPEC.as_bytes())),
-        path_count: 5,
-        rounds: 6,
-    }
-}
-
-fn envelope(standard: &str, source: &str) -> Result<Envelope, Box<dyn Error>> {
-    Ok(serde_json::from_value(json!({
-        "schema_version": 1,
-        "standard_sha256": standard,
-        "source_sha256": source,
-        "spec_sha256": format!("{:x}", Sha256::digest(SPEC.as_bytes())),
-        "result_sha256": "b".repeat(64)
-    }))?)
-}
-
-fn healthy_spec() -> Result<ProbeSpec, Box<dyn Error>> {
-    Ok(serde_json::from_str(SPEC)?)
-}
-
 #[test]
 fn verdict_ids_are_stable() {
     assert_eq!(Verdict::Pass.id(), "PASS");
@@ -154,10 +211,62 @@ fn verdict_ids_are_stable() {
 }
 
 #[test]
-fn healthy_evidence_waits_for_both_budgets() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
+fn missing_provenance_is_a_legacy_not_run() -> Result<(), Box<dyn Error>> {
+    let mut value = result_value();
+    value["provenance"] = Value::Null;
+    let envelope = envelope()?;
+    let result: ProbeResult = serde_json::from_value(value)?;
+    let spec = healthy_spec()?;
+    let (verdict, details) = assess(
+        &frozen(),
+        ResourceBudget::default(),
+        Some(&envelope),
+        &spec,
+        &frozen().spec_sha256,
+        &envelope.result_sha256,
+        Some(&result),
+        &standard(),
+        &source(),
+        &lock(),
+    );
+    assert_eq!(verdict, Verdict::NotRun);
+    assert!(details.iter().any(|detail| detail.contains("provenance")));
+    Ok(())
+}
+
+#[test]
+fn an_envelope_that_relabels_a_result_is_a_failure() -> Result<(), Box<dyn Error>> {
+    let mut sealed = envelope()?;
+    sealed.source_sha256 = "f".repeat(64);
+    let result = result()?;
+    let spec = healthy_spec()?;
+    let (verdict, details) = assess(
+        &frozen(),
+        ResourceBudget::default(),
+        Some(&sealed),
+        &spec,
+        &frozen().spec_sha256,
+        &sealed.result_sha256,
+        Some(&result),
+        &standard(),
+        &source(),
+        &lock(),
+    );
+    assert_eq!(verdict, Verdict::Fail);
+    assert!(
+        details
+            .iter()
+            .any(|detail| detail.contains("production provenance"))
+    );
+    Ok(())
+}
+
+#[test]
+fn healthy_schema_one_evidence_stops_at_expanded_coverage() -> Result<(), Box<dyn Error>> {
+    // `SPEC` is schema 1, so the gate returns at the coverage rule before it can
+    // reach the budget-pending branch. The verdict still cannot become PASS, and
+    // the reason must name the missing expanded coverage rather than budgets.
+    let envelope = envelope()?;
     let result = result()?;
     let spec = healthy_spec()?;
     let (verdict, details) = assess(
@@ -168,19 +277,34 @@ fn healthy_evidence_waits_for_both_budgets() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &source,
+        &standard(),
+        &source(),
+        &lock(),
     );
-    assert_eq!(verdict, Verdict::ReviewRequired);
-    assert!(details.iter().any(|detail| detail.contains("pending")));
+    assert_eq!(verdict, Verdict::ReviewRequired, "details: {details:?}");
+    assert!(
+        details
+            .iter()
+            .any(|detail| detail.contains("Schema 1 covers closed paths only")),
+        "details: {details:?}"
+    );
+    Ok(())
+}
+
+#[test]
+fn frozen_budgets_cannot_promote_legacy_coverage() -> Result<(), Box<dyn Error>> {
+    let budget = ResourceBudget {
+        max_peak_rss_bytes: Some(2_000),
+        max_churn_growth_bytes: Some(0),
+    };
+    let (verdict, details) = assess_with_details(result_value(), budget, &standard(), &source())?;
+    assert_eq!(verdict, Verdict::ReviewRequired, "details: {details:?}");
     Ok(())
 }
 
 #[test]
 fn cold_phase_that_allocates_nothing_fails() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
+    let envelope = envelope()?;
     let mut value = result_value();
     value["phases"][0]["buffer_creations"] = json!(0);
     let result: ProbeResult = serde_json::from_value(value)?;
@@ -193,8 +317,9 @@ fn cold_phase_that_allocates_nothing_fails() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &source,
+        &standard(),
+        &source(),
+        &lock(),
     );
     assert_eq!(verdict, Verdict::Fail);
     assert!(
@@ -207,9 +332,7 @@ fn cold_phase_that_allocates_nothing_fails() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn a_readable_status_after_release_fails() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
+    let envelope = envelope()?;
     let mut value = result_value();
     value["release"][0] = json!("resident");
     value["phases"][3]["resident_paths"] = json!(1);
@@ -223,8 +346,9 @@ fn a_readable_status_after_release_fails() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &source,
+        &standard(),
+        &source(),
+        &lock(),
     );
     assert_eq!(verdict, Verdict::Fail);
     assert!(
@@ -237,15 +361,13 @@ fn a_readable_status_after_release_fails() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn an_exceeded_peak_budget_fails() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
-    let result = result()?;
-    let spec = healthy_spec()?;
     let budget = ResourceBudget {
         max_peak_rss_bytes: Some(999),
         max_churn_growth_bytes: Some(0),
     };
+    let envelope = envelope()?;
+    let result = result()?;
+    let spec = healthy_spec()?;
     let (verdict, details) = assess(
         &frozen(),
         budget,
@@ -254,8 +376,9 @@ fn an_exceeded_peak_budget_fails() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &source,
+        &standard(),
+        &source(),
+        &lock(),
     );
     assert_eq!(verdict, Verdict::Fail);
     assert!(
@@ -268,9 +391,7 @@ fn an_exceeded_peak_budget_fails() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn a_swapped_result_hash_fails() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let source = "c".repeat(64);
-    let envelope = envelope(&standard, &source)?;
+    let envelope = envelope()?;
     let result = result()?;
     let spec = healthy_spec()?;
     let (verdict, details) = assess(
@@ -281,8 +402,9 @@ fn a_swapped_result_hash_fails() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &"d".repeat(64),
         Some(&result),
-        &standard,
-        &source,
+        &standard(),
+        &source(),
+        &lock(),
     );
     assert_eq!(verdict, Verdict::Fail);
     assert!(details.iter().any(|detail| detail.contains("hash")));
@@ -291,8 +413,7 @@ fn a_swapped_result_hash_fails() -> Result<(), Box<dyn Error>> {
 
 #[test]
 fn evidence_for_another_source_is_not_run() -> Result<(), Box<dyn Error>> {
-    let standard = "a".repeat(64);
-    let envelope = envelope(&standard, &"b".repeat(64))?;
+    let envelope = envelope()?;
     let result = result()?;
     let spec = healthy_spec()?;
     let (verdict, details) = assess(
@@ -303,8 +424,9 @@ fn evidence_for_another_source_is_not_run() -> Result<(), Box<dyn Error>> {
         &frozen().spec_sha256,
         &envelope.result_sha256,
         Some(&result),
-        &standard,
-        &"c".repeat(64),
+        &standard(),
+        &"b".repeat(64),
+        &lock(),
     );
     assert_eq!(verdict, Verdict::NotRun);
     assert!(details.iter().any(|detail| detail.contains("different")));
@@ -322,4 +444,27 @@ fn a_cubic_with_two_points_is_rejected_before_execution() -> Result<(), Box<dyn 
     let spec: ProbeSpec = serde_json::from_value(value)?;
     assert!(validate_spec(&spec).is_err());
     Ok(())
+}
+
+#[test]
+fn schema_two_spec_covers_lines_dash_closed_paths_and_lifecycle() -> Result<(), Box<dyn Error>> {
+    let spec: ProbeSpec = serde_json::from_str(SPEC_V2)?;
+    assert_eq!(spec.schema_version, 2);
+    assert!(validate_spec(&spec).is_ok());
+    assert_eq!(
+        spec.paths.len() + spec.lines.len(),
+        spec.paths_alt.len() + spec.lines_alt.len()
+    );
+    assert!(spec.lines.iter().any(|line| line.dash.is_some()));
+    assert!(
+        spec.paths
+            .iter()
+            .any(|path| path.commands.iter().any(|command| command.code == "close"))
+    );
+    assert!((2..=8).contains(&spec.create_close_iterations));
+    Ok(())
+}
+
+fn healthy_spec() -> Result<ProbeSpec, Box<dyn Error>> {
+    Ok(serde_json::from_str(SPEC)?)
 }

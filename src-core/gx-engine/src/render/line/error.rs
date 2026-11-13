@@ -4,6 +4,7 @@ use crate::model::PathError;
 use crate::solve::TransformError;
 use std::fmt;
 
+use super::frame::LineRendererInstance;
 use super::pipeline::LineTargetInfo;
 
 /// Typed failures from the GPU line route.
@@ -53,12 +54,39 @@ pub enum LineError {
         /// Current renderer frame id.
         current: u64,
     },
+    /// The plan was prepared by a different renderer instance.
+    ///
+    /// Instances are process-local counter values, so two renderers with the
+    /// same frame id and target size still reject each other's plans.
+    PlanInstanceMismatch {
+        /// Instance stored in the plan.
+        prepared: LineRendererInstance,
+        /// Instance that received the plan.
+        current: LineRendererInstance,
+    },
     /// The plan was prepared for a different physical target size.
     PlanTargetMismatch {
         /// Target stored in the plan.
         prepared: LineTargetInfo,
         /// Current renderer target.
         current: LineTargetInfo,
+    },
+    /// The experimental alpha entry received an alpha outside `0..=1`.
+    InvalidAlpha {
+        /// Rejected alpha.
+        alpha: f32,
+    },
+    /// A plan prepared for experimental alpha reached the opaque encoder.
+    ///
+    /// Such a plan must be encoded per slot through the coverage interface, so
+    /// its alpha is never silently dropped by the single opaque pass.
+    ExperimentalFrameRequiresCoverage,
+    /// A draw position was outside the plan's ordered slot list.
+    SlotIndexOutOfRange {
+        /// Requested draw position.
+        index: usize,
+        /// Number of ordered slots in the plan.
+        len: usize,
     },
     /// Frame slot metadata validation failed.
     Frame(FrameError),
@@ -110,11 +138,25 @@ impl fmt::Display for LineError {
                 f,
                 "GPU line frame plan is stale: prepared frame {prepared}, current frame {current}"
             ),
+            Self::PlanInstanceMismatch { prepared, current } => write!(
+                f,
+                "GPU line plan belongs to {prepared}, current renderer is {current}"
+            ),
             Self::PlanTargetMismatch { prepared, current } => write!(
                 f,
                 "GPU line plan target {}x{} does not match current {}x{}",
                 prepared.width, prepared.height, current.width, current.height
             ),
+            Self::InvalidAlpha { alpha } => {
+                write!(f, "GPU line experimental alpha {alpha} is outside 0..=1")
+            }
+            Self::ExperimentalFrameRequiresCoverage => write!(
+                f,
+                "GPU line plan was prepared for experimental alpha and requires per-slot coverage encoding"
+            ),
+            Self::SlotIndexOutOfRange { index, len } => {
+                write!(f, "GPU line draw position {index} is outside {len} slots")
+            }
             Self::Frame(error) => write!(f, "GPU line frame metadata: {error}"),
             Self::Pipeline(message) => write!(f, "GPU line pipeline validation failed: {message}"),
             Self::Transform(error) => write!(f, "GPU line view transform: {error}"),

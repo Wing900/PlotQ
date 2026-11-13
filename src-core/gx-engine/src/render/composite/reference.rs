@@ -30,6 +30,13 @@
 //! straight sRGB8 bytes and reproduces the 8.8 fixed-point truncation, so
 //! byte-level comparisons are meaningful. The fixed commit is
 //! `d3ca9172e392048ec242b90e8423e88d1a3000b2`.
+//!
+//! `agg_source_over` is only the `blend_pix` half. The pixel format reaches a
+//! blender through `pixfmt_alpha_blend_type::copy_or_blend_pix`
+//! (`extern/agg24-svn/include/agg_pixfmt_rgba.h:1590-1617`), which copies the
+//! source bytes directly when the cover and the source alpha are both full.
+//! [`copy_or_blend`] is that dispatch; a full-alpha sample must use it, because
+//! `blend_pix` alone loses one byte on an opaque copy.
 
 use super::blend::{BlendSpace, Srgba8, composite_sample};
 
@@ -67,6 +74,26 @@ pub fn agg_source_over(dst: Srgba8, src: Srgba8, alpha: u8) -> Srgba8 {
         g: channel(src.g, dg),
         b: channel(src.b, db),
         a: (out_a >> 8) as u8,
+    }
+}
+
+/// Agg's `copy_or_blend_pix` dispatch for one already-covered sample.
+///
+/// At full source alpha the pixel format copies the source bytes and never
+/// calls the blender; every other value goes to `blend_pix`. A full-alpha
+/// source leaves the destination alpha at 255 over any destination, which is
+/// what the copy path stores.
+#[must_use]
+pub fn copy_or_blend(dst: Srgba8, src: Srgba8, alpha: u8) -> Srgba8 {
+    if alpha == 255 {
+        Srgba8 {
+            r: src.r,
+            g: src.g,
+            b: src.b,
+            a: 255,
+        }
+    } else {
+        agg_source_over(dst, src, alpha)
     }
 }
 

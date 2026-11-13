@@ -1,5 +1,7 @@
 # 统一验收入口：标准、执行与证据
 
+2026-11-12 执行更新：C04已完成一次owner实际验收，含正式/GPU回归、新图像与负例、窗口、受控基础资源probe、透明合成资源复用观察及对称更新配对测速。总状态REVIEW_REQUIRED，不能以历史“runner未实现/未运行”描述替代当前状态。受控资源入口已实现为`cargo accept resources --execute`；未冻结预算仍不PASS。C04自身尚无覆盖所有项的统一profile，本次`acceptance-audit.json`是带原始证据的owner审计，不冒充cargo accept全闸门PASS。见 [本次完整报告](../reports/2026-11-12-c04-owner-acceptance.md)。
+
 **整合补充：`gpu-line-square-v1` 为 Square（Matplotlib `projecting`）专项，26 帧图像与六组配对测速；专项运行工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
@@ -25,7 +27,7 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 | 工程 | 格式、指定构建与 lint 的真实命令、退出码、源码/配置身份 | 只认可绑定当前证据的检查；历史报告中的“构建通过”自述无法替代实际工程证据 |
 | 语义 | 变换锚点、断段、退化输入、状态/错误及其他声明契约 | 固定 runner 执行 `line2d_contract` + `axis_ticks_contract` + `gpu_line_contract`（带 gpu feature）；当前执行核心 47 个与验收工具 19 个测试并通过。历史 43 个/8 个结果与已删除 stroke 用例不能计为当前通过 |
 | GPU 图像 | 固定输入、官方 Agg、真实硬件 renderer、图像身份、ROI 与结构 | `gpu-line-v1/v2` 固定调用候选生成、官方 Agg、差异报告；23 帧无硬失败，miter 尖端与 large-offset 全路径 ROI 已修正；Baseline/阈值未批准时保持 REVIEW_REQUIRED |
-| 资源 | 分配/释放、容量预算、持续更新、队列、设备和 session 生命周期 | 当前资源 runner 未实现，固定为 NOT_RUN；执行标志不能产生虚构 PASS |
+| 资源 | 分配/释放、容量预算、持续更新、队列、设备和 session 生命周期 | 已实现受控基础probe与只读gate；本次7类基础资源场景实际执行、不变量满足，预算未冻结为REVIEW_REQUIRED。C04合成资源只有有限实测覆盖；没有证据的profile继续NOT_RUN |
 | 性能 | 采集配对的绘制耗时，判定目标图提速、小图慢帧和峰值内存 | `gpu-line-v2` 完成六组五轮交替配对；static/pan 零扫描零上传，dense p50 为 2.43–4.24×，small-static/pan p50 为 1.22–1.94×，small-update p50 为 0.84×；small p95 仍退化 +128.88% 到 +505.25%。预算未冻结，保持 REVIEW_REQUIRED |
 
 五闸门扩展 [质量与 Baseline](05-validation-and-baselines.md) 的语义/图像双闸门与性能/资源要求。工程 profile 可独立使用；GPU line 的资源、Baseline、阈值缺口仍会阻止五闸完整通过。

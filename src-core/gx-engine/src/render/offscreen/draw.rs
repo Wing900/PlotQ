@@ -2,7 +2,10 @@ use std::time::{Duration, Instant};
 
 use super::super::{
     DrawCpuStages, OffscreenRenderer, RenderError,
-    line::{CurveRenderRequest, CurveStatus, LineRenderRequest, LineTargetInfo},
+    line::{
+        CurveRenderRequest, CurveStatus, LineEncodeStats, LineFrameStats, LineRenderRequest,
+        LineTargetInfo,
+    },
 };
 use crate::draw::frame::FrameSlot;
 use crate::model::{LineId, PathId};
@@ -51,6 +54,11 @@ impl OffscreenRenderer {
     /// Number of lines with resident GPU state.
     pub fn resident_line_count(&self) -> usize {
         self.line.resident_line_count()
+    }
+
+    /// Number of paths with resident GPU state; no readback is performed.
+    pub fn resident_path_count(&self) -> usize {
+        self.line.resident_path_count()
     }
 
     /// Draw zero or more GPU lines into one frame.
@@ -155,8 +163,8 @@ impl OffscreenRenderer {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX line render encoder"),
             });
-        self.line.encode_compute(&mut encoder, &plan)?;
-        {
+        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let encoded = {
             let (view, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&self.resolved_view)),
                 None => (&self.resolved_view, None),
@@ -177,10 +185,16 @@ impl OffscreenRenderer {
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
-            self.line.encode(&mut pass, &plan)?;
-        }
+            self.line.encode_tracked(&mut pass, &plan)?
+        };
+        self.last_frame_stats = Some(LineFrameStats {
+            prepared: plan.stats(),
+            compute,
+            encoded,
+        });
         let submit_started = Instant::now();
         let submission = self.queue.submit([encoder.finish()]);
+        self.line.commit_compute_validated(&plan);
         let submit = submit_started.elapsed();
         self.last_draw_submission = Some(submission);
         self.last_draw_cpu = Some(DrawCpuStages {
@@ -223,7 +237,8 @@ impl OffscreenRenderer {
                 label: Some("GX line stamped encoder"),
             });
         encoder.write_timestamp(query_set, 0);
-        self.line.encode_compute(&mut encoder, &plan)?;
+        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let mut encoded = LineEncodeStats::default();
         {
             let (view, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&self.resolved_view)),
@@ -246,12 +261,19 @@ impl OffscreenRenderer {
                 multiview_mask: None,
             });
             for _ in 0..repeat {
-                self.line.encode(&mut pass, &plan)?;
+                let pass_stats = self.line.encode_tracked(&mut pass, &plan)?;
+                encoded.add(&pass_stats);
             }
         }
+        self.last_frame_stats = Some(LineFrameStats {
+            prepared: plan.stats(),
+            compute,
+            encoded,
+        });
         encoder.write_timestamp(query_set, 1);
         let submit_started = Instant::now();
         let submission = self.queue.submit([encoder.finish()]);
+        self.line.commit_compute_validated(&plan);
         let submit = submit_started.elapsed();
         self.last_draw_submission = Some(submission);
         self.last_draw_cpu = Some(DrawCpuStages {

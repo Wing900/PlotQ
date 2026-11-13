@@ -2,20 +2,22 @@
 //!
 //! Three entry points over one spec:
 //!
-//! * `probe <spec.json> <new-result.json>` drives the GPU renderer through the
-//!   cold / steady / update / release / rebuild / churn phases and records the
-//!   typed work counters of each frame. Release builds only.
-//! * `seal <result.json> <new-envelope.json> <standard-sha256> <source-sha256>`
-//!   binds a result to the exact standard and source the harness evaluated. The
-//!   hashes come from the acceptance harness; the probe cannot know them.
+//! * `probe <spec.json> <new-result.json> <standard-sha256> <source-sha256>
+//!   <lock-sha256>` drives the GPU renderer through the cold / steady / update /
+//!   release / rebuild / churn phases plus the expanded lifecycle scenarios and
+//!   records the typed work counters of each frame. Release builds only. The
+//!   hashes are written into the result at production time; they are never
+//!   supplied by a later seal.
+//! * `seal <result.json> <new-envelope.json>` binds a result to its own
+//!   production provenance and exact bytes. It refuses results without
+//!   production provenance.
 //! * `gate <spec.json> <result.json> <standard-sha256> <source-sha256>
-//!   [envelope.json] [budget.json]` re-derives
-//!   the verdict from recorded evidence and the pending or frozen budget. It
-//!   never touches the GPU.
+//!   [envelope.json] [budget.json]` re-derives the verdict from recorded
+//!   evidence and the pending or frozen budget. It never touches the GPU.
 //!
 //! The gate module is the exact text of `tools/gx-acceptance/src/resources/`,
-//! included by path so the standalone driver and the eventual adapter compile
-//! the same source.
+//! included by path so the standalone driver and the adapter compile the same
+//! source.
 #[path = "../../../tools/gx-acceptance/src/resources/mod.rs"]
 mod resources;
 
@@ -24,7 +26,7 @@ mod probe;
 use sha2::{Digest, Sha256};
 use std::{env, error::Error, fs, io::Write};
 
-const USAGE: &str = "usage: probe <spec.json> <new-result.json> | seal <result.json> <new-envelope.json> <standard-sha256> <source-sha256> | gate <spec.json> <result.json> <standard-sha256> <source-sha256> [envelope.json] [budget.json]";
+const USAGE: &str = "usage: probe <spec.json> <new-result.json> <standard-sha256> <source-sha256> <lock-sha256> | seal <result.json> <new-envelope.json> | gate <spec.json> <result.json> <standard-sha256> <source-sha256> [envelope.json] [budget.json]";
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut arguments = env::args().skip(1);
@@ -33,25 +35,36 @@ fn main() -> Result<(), Box<dyn Error>> {
         "probe" => {
             let spec_path = arguments.next().ok_or(USAGE)?;
             let result_path = arguments.next().ok_or(USAGE)?;
+            let standard_sha256 = arguments.next().ok_or(USAGE)?;
+            let source_sha256 = arguments.next().ok_or(USAGE)?;
+            let lock_sha256 = arguments.next().ok_or(USAGE)?;
             if arguments.next().is_some() {
                 return Err(USAGE.into());
             }
-            probe::run(fs::read(spec_path)?, &result_path)
+            for value in [&standard_sha256, &source_sha256, &lock_sha256] {
+                if !valid_sha256(value) {
+                    return Err(
+                        "standard, source and lock identities must be SHA-256 values".into(),
+                    );
+                }
+            }
+            probe::run(
+                fs::read(spec_path)?,
+                &result_path,
+                probe::Identities {
+                    standard_sha256,
+                    source_sha256,
+                    lock_sha256,
+                },
+            )
         }
         "seal" => {
             let result_path = arguments.next().ok_or(USAGE)?;
             let envelope_path = arguments.next().ok_or(USAGE)?;
-            let standard_sha256 = arguments.next().ok_or(USAGE)?;
-            let source_sha256 = arguments.next().ok_or(USAGE)?;
             if arguments.next().is_some() {
                 return Err(USAGE.into());
             }
-            seal(
-                &result_path,
-                &envelope_path,
-                &standard_sha256,
-                &source_sha256,
-            )
+            seal(&result_path, &envelope_path)
         }
         "gate" => {
             let spec_path = arguments.next().ok_or(USAGE)?;
@@ -107,26 +120,35 @@ fn valid_sha256(value: &str) -> bool {
             .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
 }
 
-fn seal(
-    result_path: &str,
-    envelope_path: &str,
-    standard_sha256: &str,
-    source_sha256: &str,
-) -> Result<(), Box<dyn Error>> {
-    if !valid_sha256(standard_sha256) || !valid_sha256(source_sha256) {
-        return Err("standard and source identities must be lower-case SHA-256".into());
-    }
+fn expected_lock_sha256() -> Result<String, Box<dyn Error>> {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("Cargo.lock");
+    Ok(format!("{:x}", Sha256::digest(fs::read(path)?)))
+}
+
+fn seal(result_path: &str, envelope_path: &str) -> Result<(), Box<dyn Error>> {
     let result_bytes = fs::read(result_path)?;
     let result: resources::ProbeResult = serde_json::from_slice(&result_bytes)?;
-    if !valid_sha256(&result.spec_sha256) {
-        return Err("result carries an invalid probe spec hash".into());
+    let provenance = result
+        .provenance
+        .as_ref()
+        .ok_or("result has no production-time provenance; rerun the probe instead of sealing it")?;
+    if !valid_sha256(&provenance.standard_sha256)
+        || !valid_sha256(&provenance.source_sha256)
+        || !valid_sha256(&provenance.spec_sha256)
+        || !valid_sha256(&provenance.lock_sha256)
+        || !valid_sha256(&provenance.program_sha256)
+    {
+        return Err("result provenance contains an invalid identity".into());
     }
     let envelope = serde_json::json!({
-        "schema_version": 1,
-        "standard_sha256": standard_sha256,
-        "source_sha256": source_sha256,
-        "spec_sha256": result.spec_sha256,
+        "schema_version": result.schema_version,
+        "standard_sha256": provenance.standard_sha256,
+        "source_sha256": provenance.source_sha256,
+        "spec_sha256": provenance.spec_sha256,
         "result_sha256": format!("{:x}", Sha256::digest(&result_bytes)),
+        "program_sha256": provenance.program_sha256,
+        "lock_sha256": provenance.lock_sha256,
+        "produced_unix_seconds": provenance.produced_unix_seconds,
     });
     let mut file = fs::OpenOptions::new()
         .write(true)
@@ -150,9 +172,10 @@ fn gate(
     let result_sha256 = format!("{:x}", Sha256::digest(result_bytes));
     let frozen = resources::FrozenProbe {
         spec_sha256: spec_sha256.clone(),
-        path_count: u32::try_from(spec.paths.len())?,
+        path_count: u32::try_from(spec.paths.len() + spec.lines.len())?,
         rounds: spec.rounds,
     };
+    let expected_lock = expected_lock_sha256()?;
     let (verdict, details) = resources::assess(
         &frozen,
         budget,
@@ -163,6 +186,7 @@ fn gate(
         Some(&result),
         standard,
         source,
+        &expected_lock,
     );
     println!("{}", verdict.id());
     for detail in details {

@@ -1,0 +1,817 @@
+{
+  "schema": "gx.c04.composite_image_scenes/1",
+  "status": "UNRUN",
+  "purpose": "One neutral input file that drives the experimental transparent composite path (OffscreenRenderer::draw_frame_composite) and the official Matplotlib 3.11.2/Agg raster path. Every frame fixes physical pixels and display-space geometry, so neither side derives geometry from the other. The translucent artists exercise the ordered coverage/composite route; the opaque ones stay in the same frame order.",
+  "units": {
+    "frame": "physical pixels, origin top-left, +x right, +y down",
+    "artist_points": "display pixels, origin bottom-left, +y up",
+    "artist_clip": "display pixels, origin bottom-left, +y up; null means the Artist requested no clip",
+    "style.linewidth": "points; physical width = linewidth_pt * dpi / 72",
+    "artist.alpha": "source alpha in [0,1]; null inherits the color alpha, which is 1 for every #rrggbb color",
+    "roi.bounds": "[left, top, right, bottom] in image space, half-open, right/bottom exclusive"
+  },
+  "source": {
+    "matplotlib_commit": "d3ca9172e392048ec242b90e8423e88d1a3000b2",
+    "gx_commit": "d6632875f603fb08002d4449da7655cc1d91ed57",
+    "order": "lib/matplotlib/axes/_base.py::_AxesBase.draw plus lib/matplotlib/figure.py::FigureBase.draw: child-list order, then stable sort by zorder",
+    "blend": "Agg's 8.8 fixed-point source-over on stored sRGB bytes; see src-core/gx-engine/src/render/composite/reference.rs"
+  },
+  "identity": {
+    "reference_entry": "reference/agg_image_reference.py",
+    "candidate_entry": "gx-driver/src/bin/composite.rs",
+    "compare_entry": "compare/compare_c04_images.py"
+  },
+  "scenes": [
+    {
+      "name": "composite-solid-round-dash-curve",
+      "requirement": 1,
+      "purpose": "Solid, round-capped dash, cubic curve and a clipped translucent line in one composite frame. The opaque and translucent artists share one frame order.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "mixed kinds, one translucent",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  260.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "alpha": 0.6,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    6.0,
+                    4.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "round",
+                  "join": "round",
+                  "miter_limit": 4.0
+                }
+              },
+              "clip": null,
+              "points": [
+                [
+                  60.0,
+                  150.0
+                ],
+                [
+                  240.0,
+                  180.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "path",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 5.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      80.0,
+                      200.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      120.0,
+                      120.0
+                    ],
+                    [
+                      200.0,
+                      200.0
+                    ],
+                    [
+                      260.0,
+                      90.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 4.0,
+              "insertion_index": 3,
+              "alpha": 0.45,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 90.0,
+                "y0": 40.0,
+                "x1": 150.0,
+                "y1": 200.0
+              },
+              "points": [
+                [
+                  100.0,
+                  30.0
+                ],
+                [
+                  100.0,
+                  210.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ]
+          },
+          "rois": [
+            {
+              "name": "solid_band",
+              "bounds": [
+                80,
+                172,
+                220,
+                188
+              ],
+              "expect": "contains_color",
+              "color": "#d62728",
+              "tolerance_rgb": 12,
+              "min_pixels": 200,
+              "note": "8 pt round solid at display y=60, fully opaque"
+            },
+            {
+              "name": "dash_band",
+              "bounds": [
+                130,
+                65,
+                170,
+                85
+              ],
+              "expect": "foreground",
+              "min_pixels": 40,
+              "note": "60 percent blue dash over white is visibly darker than the clear color"
+            },
+            {
+              "name": "curve_midpoint",
+              "bounds": [
+                150,
+                70,
+                175,
+                95
+              ],
+              "expect": "foreground",
+              "min_pixels": 40,
+              "note": "cubic midpoint at display (162.5, 156.25) maps to image (162.5, 83.75)"
+            },
+            {
+              "name": "right_of_clip",
+              "bounds": [
+                155,
+                155,
+                300,
+                174
+              ],
+              "expect": "background",
+              "note": "the purple line is clipped to x < 150; this band sits below the curve end and above the solid band"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "composite-translucent-interleave",
+      "requirement": 2,
+      "purpose": "Four overlapping lines with alpha 0.5, 1.0, 0.35 and 0.8 in interleaved zorder. A duplicate-blend reference control proves the crossing ROI reacts to painting one layer twice.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "four crossing layers",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": 0.5,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  200.0
+                ],
+                [
+                  290.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  200.0
+                ],
+                [
+                  290.0,
+                  40.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "alpha": 0.35,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  40.0
+                ],
+                [
+                  290.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 0.5,
+              "insertion_index": 3,
+              "alpha": 0.8,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  160.0,
+                  20.0
+                ],
+                [
+                  160.0,
+                  220.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              3,
+              0,
+              1,
+              2
+            ]
+          },
+          "rois": [
+            {
+              "name": "crossing",
+              "bounds": [
+                120,
+                100,
+                200,
+                140
+              ],
+              "expect": "foreground",
+              "min_pixels": 500,
+              "note": "all four lines cross within this band"
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "duplicate_blend",
+              "kind": "duplicate_blend",
+              "frame": 0,
+              "duplicate_slot": 3,
+              "must_differ_in": "crossing",
+              "min_changed_pixels": 40,
+              "why": "painting the translucent vertical layer twice changes the crossing colour"
+            },
+            {
+              "name": "insertion_order_painted",
+              "kind": "order_insertion_only",
+              "frame": 0,
+              "must_differ_in": "crossing",
+              "min_changed_pixels": 40,
+              "why": "painting in insertion order instead of zorder puts the orange 0.8-alpha layer on top of red, blue and green at the crossing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "composite-alpha-zero-and-empty",
+      "requirement": 3,
+      "purpose": "Frame 0 carries one alpha-0 artist beside one opaque artist; frame 1 is empty on the same renderer. A zero-alpha layer must cost no pixel, and an empty frame must clear to the background.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "zero alpha plus opaque",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": 0.0,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1
+            ]
+          },
+          "rois": [
+            {
+              "name": "zero_alpha_band",
+              "bounds": [
+                20,
+                112,
+                300,
+                132
+              ],
+              "expect": "background",
+              "note": "the 16 pt alpha-0 stroke at display y=120 must leave the clear color"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "empty frame on the same renderer",
+          "artists": [],
+          "expected": {
+            "order": []
+          },
+          "rois": [
+            {
+              "name": "whole_frame",
+              "bounds": [
+                0,
+                0,
+                320,
+                240
+              ],
+              "expect": "background",
+              "note": "an empty frame still clears; stale pixels from frame 0 must not survive"
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "missing_clear",
+              "kind": "missing_clear",
+              "frame": 1,
+              "carry_from": 0,
+              "must_differ_in": "whole_frame",
+              "min_changed_pixels": 1000,
+              "why": "a frame drawn without clearing still holds frame 0's opaque stroke; the empty-frame ROI must detect it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "composite-clip",
+      "requirement": 4,
+      "purpose": "A translucent diagonal clipped to a rectangle, a second translucent line whose clip lies fully off-canvas, and one unclipped opaque line. The empty clip must encode no pass and leak no scissor.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "clipped, empty clip, unclipped",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": 0.5,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 80.0,
+                "y0": 80.0,
+                "x1": 240.0,
+                "y1": 180.0
+              },
+              "points": [
+                [
+                  20.0,
+                  20.0
+                ],
+                [
+                  300.0,
+                  220.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "alpha": 0.5,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 400.0,
+                "y0": 400.0,
+                "x1": 500.0,
+                "y1": 500.0
+              },
+              "points": [
+                [
+                  0.0,
+                  100.0
+                ],
+                [
+                  320.0,
+                  100.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  200.0
+                ],
+                [
+                  320.0,
+                  200.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2
+            ]
+          },
+          "rois": [
+            {
+              "name": "clipped_region",
+              "bounds": [
+                100,
+                70,
+                220,
+                150
+              ],
+              "expect": "foreground",
+              "min_pixels": 300,
+              "note": "the translucent diagonal is visible inside the clip rectangle"
+            },
+            {
+              "name": "left_of_clip",
+              "bounds": [
+                10,
+                60,
+                70,
+                140
+              ],
+              "expect": "background",
+              "note": "clip min x=90; the diagonal must not appear left of it"
+            },
+            {
+              "name": "empty_clip_band",
+              "bounds": [
+                10,
+                170,
+                310,
+                190
+              ],
+              "expect": "background",
+              "note": "the off-canvas clip must skip the green line entirely"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "composite-dash-appears",
+      "requirement": 5,
+      "purpose": "Frame 0 draws one solid line; frame 1 keeps it and adds a dash on the same renderer. The first dash frame must install the dash coverage stage without disturbing the resident solid.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "solid only",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  60.0
+                ],
+                [
+                  290.0,
+                  60.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0
+            ]
+          },
+          "rois": [
+            {
+              "name": "dash_absent",
+              "bounds": [
+                40,
+                110,
+                280,
+                130
+              ],
+              "expect": "background",
+              "note": "no dash exists yet"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "dash added",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  60.0
+                ],
+                [
+                  290.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "alpha": null,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    8.0,
+                    5.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "clip": null,
+              "points": [
+                [
+                  30.0,
+                  120.0
+                ],
+                [
+                  290.0,
+                  120.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1
+            ]
+          },
+          "rois": [
+            {
+              "name": "dash_band",
+              "bounds": [
+                40,
+                110,
+                280,
+                130
+              ],
+              "expect": "foreground",
+              "min_pixels": 300,
+              "note": "8 pt dashes at display y=120 cover roughly 8/13 of the span"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

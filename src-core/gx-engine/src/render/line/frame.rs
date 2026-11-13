@@ -1,5 +1,8 @@
 //! Prepared frame state: ordered slots, typed targets, clips and draw stats.
-use crate::draw::clip::ScissorAction;
+use std::fmt;
+use std::sync::atomic::{AtomicU64, Ordering};
+
+use crate::draw::clip::{ClipOutcome, ClipTarget, ScissorAction};
 use crate::draw::frame::{FrameError, FramePlan};
 use crate::model::{LineId, PathId};
 
@@ -8,6 +11,51 @@ use super::pipeline::LineTargetInfo;
 use super::renderer::check_frame_id;
 use super::resources::LineUpdate;
 use super::{LineCap, LineError, LineJoin};
+
+/// Process-local identity of one [`super::LineRenderer`].
+///
+/// The value is a monotonic counter assigned when the renderer is created. It
+/// is stored by value and never derived from an object address, so moving the
+/// renderer cannot change its identity. Two renderers in one process therefore
+/// differ even when their frame id and target size are equal.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub struct LineRendererInstance(u64);
+
+static NEXT_LINE_RENDERER_INSTANCE: AtomicU64 = AtomicU64::new(1);
+
+impl LineRendererInstance {
+    pub(super) fn allocate() -> Self {
+        Self(NEXT_LINE_RENDERER_INSTANCE.fetch_add(1, Ordering::Relaxed))
+    }
+
+    #[cfg(test)]
+    pub(super) const fn from_raw(raw: u64) -> Self {
+        Self(raw)
+    }
+}
+
+impl fmt::Debug for LineRendererInstance {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_tuple("LineRendererInstance")
+            .field(&self.0)
+            .finish()
+    }
+}
+
+impl fmt::Display for LineRendererInstance {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "line-renderer#{}", self.0)
+    }
+}
+
+/// Alpha policy a prepared frame was validated under.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FrameAlphaMode {
+    /// Product entry: every visible style alpha must be exactly `1.0`.
+    Opaque,
+    /// Explicit coverage/composite entry: finite alpha in `0..=1`.
+    Experimental,
+}
 
 /// Work reported by one prepared line frame.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
@@ -24,7 +72,11 @@ pub struct LineDrawStats {
     pub disc_vertex_count: u64,
     /// Draw calls submitted by the Round cap and join passes.
     pub disc_draw_calls: u32,
-    /// Total non-indexed draw calls across segment, join and disc passes.
+    /// Draw calls planned by prepare for prepared items, before per-slot clip.
+    ///
+    /// This is the historical benchmark quantity and keeps its value. It
+    /// includes items whose slot is later skipped by an `Empty` clip. Use
+    /// [`LineEncodeStats::draws_emitted`] for draws actually encoded.
     pub draw_calls: u32,
     /// Point bytes uploaded during this prepare call.
     pub point_upload_bytes: u64,
@@ -66,6 +118,174 @@ pub struct LineDrawStats {
     pub curve_scanned_commands: u64,
 }
 
+/// Geometry kind of one prepared frame slot.
+///
+/// This is the line route's own classification. A caller that schedules the
+/// resident geometry through another route maps it there instead of re-deriving
+/// it from the request list, where dash and curve requests are easy to confuse.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LineSlotKind {
+    /// Solid polyline runs and their joins/caps.
+    Line,
+    /// GPU dash tessellation output.
+    Dash,
+    /// Flattened `Path2D` stroke.
+    Curve,
+}
+
+/// Compute work observed by one [`super::LineRenderer::encode_compute_tracked`]
+/// call.
+///
+/// Curve and dash modules own the exact pass and dispatch counts; this revision
+/// exposes call-level counters only. Uploads stay in [`LineDrawStats`] and are
+/// reported regardless of any later clip decision.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct LineComputeStats {
+    /// Prepared curves handed to the compute encoder, including fully cached
+    /// curves whose encoder may issue no pass.
+    pub curve_compute_calls: u32,
+    /// Curves whose flatten expansion was pending at prepare time and therefore
+    /// encoded the expansion pass now.
+    pub curve_expansion_compute_calls: u32,
+    /// Dash resources whose compute encoder reported at least one encoded pass.
+    pub dash_compute_calls: u32,
+}
+
+/// Actual work encoded by one [`super::LineRenderer::encode_tracked`] call.
+///
+/// Counts describe emitted calls, not prepared costs. An `Empty`-clipped slot
+/// adds nothing to any draw count and never sets a scissor. Prepared work that
+/// a later clip skips stays visible in [`LineDrawStats`] and in
+/// [`Self::slots_prepared`] / [`Self::slots_prepared_skipped_empty_clip`].
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct LineEncodeStats {
+    /// Ordered slots visited by the encoder.
+    pub slots_total: u64,
+    /// Slots that hold a prepared line or curve item, regardless of clip.
+    pub slots_prepared: u64,
+    /// Slots that encoded their prepared item (prepared and not `Empty`).
+    pub slots_drawn: u64,
+    /// Prepared slots skipped by an `Empty` clip.
+    pub slots_prepared_skipped_empty_clip: u64,
+    /// Non-`Empty` slots with no prepared item (hidden, zero width or no run).
+    pub slots_unprepared: u64,
+    /// Every slot skipped by an `Empty` clip. Overlaps the prepared-skipped
+    /// count and includes unprepared slots.
+    pub slots_skipped_empty_clip: u64,
+    /// `set_scissor_rect` calls, including full-target restores.
+    pub scissor_sets: u64,
+    /// Non-indexed `draw` calls for solid line strips and discs.
+    pub line_draws: u64,
+    /// `draw_indirect` calls for curve paths.
+    pub curve_draws: u64,
+    /// `draw_indirect` calls for dash lines.
+    pub dash_draws: u64,
+    /// `curve_draws + dash_draws`.
+    pub indirect_draws: u64,
+    /// `line_draws + curve_draws + dash_draws`.
+    pub draws_emitted: u64,
+}
+
+impl LineEncodeStats {
+    /// Accumulate another encode pass over the same plan (diagnostic repeats).
+    pub(crate) fn add(&mut self, other: &Self) {
+        self.slots_total = self.slots_total.saturating_add(other.slots_total);
+        self.slots_prepared = self.slots_prepared.saturating_add(other.slots_prepared);
+        self.slots_drawn = self.slots_drawn.saturating_add(other.slots_drawn);
+        self.slots_prepared_skipped_empty_clip = self
+            .slots_prepared_skipped_empty_clip
+            .saturating_add(other.slots_prepared_skipped_empty_clip);
+        self.slots_unprepared = self.slots_unprepared.saturating_add(other.slots_unprepared);
+        self.slots_skipped_empty_clip = self
+            .slots_skipped_empty_clip
+            .saturating_add(other.slots_skipped_empty_clip);
+        self.scissor_sets = self.scissor_sets.saturating_add(other.scissor_sets);
+        self.line_draws = self.line_draws.saturating_add(other.line_draws);
+        self.curve_draws = self.curve_draws.saturating_add(other.curve_draws);
+        self.dash_draws = self.dash_draws.saturating_add(other.dash_draws);
+        self.indirect_draws = self.indirect_draws.saturating_add(other.indirect_draws);
+        self.draws_emitted = self.draws_emitted.saturating_add(other.draws_emitted);
+    }
+
+    pub(crate) fn record(&mut self, slot: SlotEncode) {
+        if slot.prepared {
+            self.slots_prepared = self.slots_prepared.saturating_add(1);
+        }
+        match slot.outcome {
+            SlotEncodeOutcome::Encoded => {
+                self.slots_drawn = self.slots_drawn.saturating_add(1);
+            }
+            SlotEncodeOutcome::SkippedEmptyClip => {
+                self.slots_skipped_empty_clip = self.slots_skipped_empty_clip.saturating_add(1);
+                if slot.prepared {
+                    self.slots_prepared_skipped_empty_clip =
+                        self.slots_prepared_skipped_empty_clip.saturating_add(1);
+                }
+            }
+            SlotEncodeOutcome::Unprepared => {
+                self.slots_unprepared = self.slots_unprepared.saturating_add(1);
+            }
+        }
+        if slot.scissor_set {
+            self.scissor_sets = self.scissor_sets.saturating_add(1);
+        }
+        self.line_draws = self.line_draws.saturating_add(slot.line_draws);
+        self.curve_draws = self.curve_draws.saturating_add(slot.curve_draws);
+        self.dash_draws = self.dash_draws.saturating_add(slot.dash_draws);
+        self.indirect_draws = self
+            .indirect_draws
+            .saturating_add(slot.curve_draws.saturating_add(slot.dash_draws));
+        self.draws_emitted = self.draws_emitted.saturating_add(slot.draws());
+    }
+}
+
+/// One encoded slot, returned to the coverage frame loop.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct SlotEncode {
+    /// Whether the slot holds a prepared item.
+    pub(crate) prepared: bool,
+    /// What the encoder did with the slot.
+    pub(crate) outcome: SlotEncodeOutcome,
+    /// Whether one `set_scissor_rect` call was encoded.
+    pub(crate) scissor_set: bool,
+    /// Non-indexed solid line draws.
+    pub(crate) line_draws: u64,
+    /// Curve indirect draws.
+    pub(crate) curve_draws: u64,
+    /// Dash indirect draws.
+    pub(crate) dash_draws: u64,
+}
+
+impl SlotEncode {
+    pub(crate) const fn draws(&self) -> u64 {
+        self.line_draws
+            .saturating_add(self.curve_draws)
+            .saturating_add(self.dash_draws)
+    }
+}
+
+/// Per-slot result of one coverage encoding call.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum SlotEncodeOutcome {
+    /// The slot encoded its prepared item.
+    Encoded,
+    /// The resolved clip is `Empty`; no scissor and no draw were encoded.
+    SkippedEmptyClip,
+    /// The slot has no prepared item; the scissor was set but nothing drew.
+    Unprepared,
+}
+
+/// Prepare, compute and encode counters for one frame.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct LineFrameStats {
+    /// Prepare-time planned work. Clip-independent; legacy meaning preserved.
+    pub prepared: LineDrawStats,
+    /// Compute calls observed by the tracked compute encoder.
+    pub compute: LineComputeStats,
+    /// Actual encoded draws, scissor sets and slot outcomes.
+    pub encoded: LineEncodeStats,
+}
+
 /// One prepared curve path in a frame plan.
 #[derive(Debug)]
 pub(crate) struct PlannedCurve {
@@ -73,6 +293,10 @@ pub(crate) struct PlannedCurve {
     pub(crate) cap: LineCap,
     pub(crate) join: LineJoin,
     pub(crate) cap_count: u32,
+    /// Draw calls the render stage issues for this path.
+    pub(crate) planned_draws: u32,
+    /// The flatten expansion was pending when this path was prepared.
+    pub(crate) expansion_pending: bool,
 }
 
 #[derive(Debug)]
@@ -83,6 +307,9 @@ pub(crate) struct PlannedLine {
     pub(crate) join: LineJoin,
     pub(crate) arc_segments: u32,
     pub(crate) dash: bool,
+    /// Draw calls the render stage issues for this line: the solid strip passes
+    /// or the single dash indirect draw.
+    pub(crate) planned_draws: u32,
 }
 
 /// Prepared item addressed by one frame slot.
@@ -95,11 +322,11 @@ pub(crate) enum DrawTarget {
 }
 
 /// Prepared frame draw list. Resource uploads have already been queued before
-/// the outer render pass begins. The plan belongs to the renderer that
-/// prepared it and carries that prepare generation id and target size;
-/// encoding it after a newer prepare, a target change, a resource removal or a
-/// clear returns `LineError::StaleFramePlan` or
-/// `LineError::PlanTargetMismatch`.
+/// the outer render pass begins. The plan belongs to one renderer instance and
+/// carries that prepare generation id and target size; encoding it on another
+/// renderer, after a newer prepare, a target change, a resource removal or a
+/// clear returns `LineError::PlanInstanceMismatch`,
+/// `LineError::StaleFramePlan` or `LineError::PlanTargetMismatch`.
 ///
 /// Draw encoding walks [`Self::ordered_slots`]. Each slot applies one clip
 /// action and then emits its prepared item; an Artist's segment, join, cap,
@@ -111,12 +338,20 @@ pub struct LineFramePlan {
     curves: Vec<PlannedCurve>,
     prepared: Vec<Option<DrawTarget>>,
     stats: LineDrawStats,
+    instance: LineRendererInstance,
     frame_id: u64,
     target: LineTargetInfo,
+    alpha: FrameAlphaMode,
 }
 
 impl LineFramePlan {
-    pub(crate) fn new(frame_id: u64, target: LineTargetInfo, frame: FramePlan) -> Self {
+    pub(crate) fn new(
+        instance: LineRendererInstance,
+        frame_id: u64,
+        target: LineTargetInfo,
+        alpha: FrameAlphaMode,
+        frame: FramePlan,
+    ) -> Self {
         let prepared = vec![None; frame.len()];
         Self {
             frame,
@@ -124,8 +359,10 @@ impl LineFramePlan {
             curves: Vec::new(),
             prepared,
             stats: LineDrawStats::default(),
+            instance,
             frame_id,
             target,
+            alpha,
         }
     }
 
@@ -133,9 +370,36 @@ impl LineFramePlan {
         self.frame_id
     }
 
+    pub(crate) fn alpha_mode(&self) -> FrameAlphaMode {
+        self.alpha
+    }
+
+    /// Renderer instance this plan was prepared by.
+    pub fn renderer_instance(&self) -> LineRendererInstance {
+        self.instance
+    }
+
     /// Physical target size this plan was prepared for.
     pub fn target(&self) -> LineTargetInfo {
         self.target
+    }
+
+    /// Slot id at one position in [`Self::ordered_slots`].
+    pub fn slot_at(&self, draw_index: usize) -> Option<u32> {
+        self.frame.slot_at(draw_index)
+    }
+
+    /// Clip outcome resolved for one position in [`Self::ordered_slots`].
+    ///
+    /// This is the same outcome the opaque encoder applies. The coverage path
+    /// passes it to `CoveragePassDesc::for_clip` so both routes use one clip.
+    pub fn clip_outcome(&self, draw_index: usize) -> Option<ClipOutcome> {
+        self.frame.clip_outcome(draw_index)
+    }
+
+    /// Target size the clip plan was resolved for.
+    pub fn clip_target(&self) -> ClipTarget {
+        self.frame.clip_target()
     }
 
     /// Slot ids in draw order; the first entry draws first.
@@ -178,6 +442,43 @@ impl LineFramePlan {
                     )
             })
             .count()
+    }
+
+    /// Geometry kind of one prepared slot, or `None` when nothing was prepared.
+    ///
+    /// A hidden, zero-width or zero-length request keeps its slot but prepares no
+    /// item; that slot reports `None` here and must not be scheduled as drawable.
+    pub fn slot_kind(&self, slot: u32) -> Option<LineSlotKind> {
+        match self.prepared(slot)? {
+            DrawTarget::Line(index) => self.items.get(index).map(|item| {
+                if item.dash {
+                    LineSlotKind::Dash
+                } else {
+                    LineSlotKind::Line
+                }
+            }),
+            DrawTarget::Curve(index) => self.curves.get(index).map(|_| LineSlotKind::Curve),
+        }
+    }
+
+    /// Draw calls the prepared item in one slot expects to issue.
+    ///
+    /// This is the same figure the opaque encoder emits: solid strip/join/cap
+    /// draws, one dash indirect draw, or the curve indirect draws. `None` means
+    /// the slot prepared nothing.
+    pub fn slot_planned_draws(&self, slot: u32) -> Option<u32> {
+        match self.prepared(slot)? {
+            DrawTarget::Line(index) => self.items.get(index).map(|item| item.planned_draws),
+            DrawTarget::Curve(index) => self.curves.get(index).map(|item| item.planned_draws),
+        }
+    }
+
+    /// Whether any prepared slot is a dash line.
+    ///
+    /// The integration route uses this to install the dash coverage stage before
+    /// encoding the first frame that contains a dash artist.
+    pub fn has_dash(&self) -> bool {
+        self.items.iter().any(|item| item.dash)
     }
 
     /// Number of lines with at least one finite run.
@@ -263,6 +564,10 @@ impl LineFramePlan {
             cap: update.appearance.cap,
             join: update.appearance.join,
             cap_count: update.cap_count,
+            planned_draws: 2 + u32::from(
+                update.appearance.cap == LineCap::Round && update.cap_count > 0,
+            ),
+            expansion_pending: update.expansion_encoded,
         });
     }
 
@@ -294,6 +599,11 @@ impl LineFramePlan {
             self.stats.dash_tessellations += dash.tessellations;
         }
         self.prepared[slot as usize] = Some(DrawTarget::Line(self.items.len()));
+        let planned_draws = if dash.is_some() {
+            1
+        } else {
+            update.plan.draw_calls
+        };
         self.items.push(PlannedLine {
             id,
             runs: update.runs,
@@ -301,17 +611,44 @@ impl LineFramePlan {
             join: update.appearance.join,
             arc_segments: update.arc_segments,
             dash: dash.is_some(),
+            planned_draws,
         });
     }
 }
 
-/// Check that a plan still belongs to the current generation and target.
+/// Check that a plan belongs to this renderer instance.
+///
+/// This is the owner-only check used by submission confirmation: an owned old
+/// generation must remain usable, so this deliberately ignores the frame id and
+/// target that [`check_plan_binding`] also validates.
+pub(crate) fn check_plan_owner(
+    prepared_instance: LineRendererInstance,
+    current_instance: LineRendererInstance,
+) -> Result<(), LineError> {
+    if prepared_instance == current_instance {
+        Ok(())
+    } else {
+        Err(LineError::PlanInstanceMismatch {
+            prepared: prepared_instance,
+            current: current_instance,
+        })
+    }
+}
+
+/// Check that a plan still belongs to this renderer instance, generation and
+/// target.
+///
+/// The instance check runs first: a plan from another renderer is always
+/// reported as foreign, even when its generation id and size happen to match.
 pub(crate) fn check_plan_binding(
+    prepared_instance: LineRendererInstance,
+    current_instance: LineRendererInstance,
     prepared_frame: u64,
     current_frame: u64,
     prepared_target: LineTargetInfo,
     current_target: LineTargetInfo,
 ) -> Result<(), LineError> {
+    check_plan_owner(prepared_instance, current_instance)?;
     check_frame_id(prepared_frame, current_frame)?;
     if prepared_target != current_target {
         return Err(LineError::PlanTargetMismatch {
@@ -323,74 +660,4 @@ pub(crate) fn check_plan_binding(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use crate::draw::clip::ClipTarget;
-    use crate::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-
-    fn target(width: u32, height: u32) -> LineTargetInfo {
-        LineTargetInfo {
-            width,
-            height,
-            sample_count: 4,
-        }
-    }
-
-    #[test]
-    fn stale_generation_is_rejected() {
-        let target = target(640, 480);
-        assert!(matches!(
-            check_plan_binding(3, 4, target, target),
-            Err(LineError::StaleFramePlan {
-                prepared: 3,
-                current: 4
-            })
-        ));
-    }
-
-    #[test]
-    fn target_change_is_rejected() {
-        assert!(matches!(
-            check_plan_binding(4, 4, target(640, 480), target(800, 600)),
-            Err(LineError::PlanTargetMismatch { .. })
-        ));
-    }
-
-    #[test]
-    fn matching_binding_is_accepted() {
-        let target = target(640, 480);
-        assert!(check_plan_binding(4, 4, target, target).is_ok());
-    }
-
-    #[test]
-    fn slot_and_draw_counts_cover_both_kinds() {
-        let clip_target = match ClipTarget::new(640, 480) {
-            Ok(clip_target) => clip_target,
-            Err(error) => panic!("clip target rejected: {error}"),
-        };
-        let slots = [
-            FrameSlot {
-                slot: 0,
-                target: FrameTarget::Line(0),
-                zorder: 1.0,
-                insertion_index: 0,
-                clip: None,
-            },
-            FrameSlot {
-                slot: 1,
-                target: FrameTarget::Path(0),
-                zorder: 2.0,
-                insertion_index: 1,
-                clip: None,
-            },
-        ];
-        let frame = match plan_frame(clip_target, 1, 1, &slots) {
-            Ok(frame) => frame,
-            Err(error) => panic!("frame rejected: {error}"),
-        };
-        let plan = LineFramePlan::new(1, target(640, 480), frame);
-        assert_eq!(plan.slot_count(), 2);
-        assert_eq!(plan.draw_count(), 0);
-        assert!(plan.is_empty());
-    }
-}
+mod tests;

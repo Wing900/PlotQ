@@ -10,23 +10,43 @@
 //! Division of labour:
 //!
 //! * the probe (`experiments/2026-11-12-c03-resources/`) drives the renderer and
-//!   writes a raw result; it asserts nothing the gate cannot re-derive;
+//!   writes a raw result with production-time provenance; it asserts nothing the
+//!   gate cannot re-derive;
 //! * this module re-derives every lifecycle invariant from the recorded
 //!   counters and applies the frozen budget, if any.
 //!
 //! A missing result is `NotRun`. A result whose identity does not match the
-//! current source or standard is `NotRun` (stale). A broken invariant, a
-//! malformed file or a failed budget is `Fail`. A complete, healthy run with a
+//! current source, standard or lockfile is `NotRun` (stale). A broken invariant,
+//! a malformed file, an envelope that disagrees with the result's own
+//! provenance, or a failed budget is `Fail`. A complete, healthy run with a
 //! pending budget is `ReviewRequired`; the measured numbers are always printed
 //! so they can be used to calibrate that budget.
 
 mod assess;
+mod scenarios;
 mod spec;
 pub mod types;
 
 pub use assess::assess;
 pub use spec::validate_spec;
-pub use types::{Envelope, FrozenProbe, PHASES, ProbeResult, ProbeSpec, ResourceBudget, Verdict};
+pub use types::{
+    Envelope, FrozenProbe, PHASES, ProbeResult, ProbeSpec, REQUIRED_SCENARIOS, ResourceBudget,
+    ScenarioRecord, ScenarioStep, SpecDash, SpecLine, SpecPath, Verdict,
+};
+
+/// Workspace-relative standalone probe manifest. The command and its arguments
+/// are fixed in the tool; a standard only selects data and evidence paths.
+#[allow(dead_code)]
+pub const PROBE_MANIFEST: &str = "experiments/2026-11-12-c03-resources/Cargo.toml";
+/// Workspace-relative standalone probe lockfile.
+#[allow(dead_code)]
+pub const PROBE_LOCK: &str = "experiments/2026-11-12-c03-resources/Cargo.lock";
+/// Cargo binary target name of the standalone probe.
+#[allow(dead_code)]
+pub const PROBE_BINARY_NAME: &str = "gx-c03-resources";
+/// Only specs below this workspace-relative prefix may be selected.
+#[allow(dead_code)]
+pub const PROBE_SPEC_PREFIX: &str = "experiments/2026-11-12-c03-resources/specs/";
 
 fn valid_sha256(value: &str) -> bool {
     value.len() == 64

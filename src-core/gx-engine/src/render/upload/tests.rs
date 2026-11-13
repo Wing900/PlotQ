@@ -1,0 +1,147 @@
+//! Device-free regressions for the upload transaction boundary.
+//!
+//! Pool policy lives in `upload::budget::tests`, transaction state in
+//! `upload::transaction::tests`, and the GPU sequences in
+//! `render::offscreen::upload_tests`.
+
+use super::*;
+
+fn token(raw: u64) -> FrameToken {
+    FrameToken::new(raw)
+}
+
+#[test]
+fn old_frame_commit_keeps_current_arena_and_token() {
+    let mut uploads = FrameUploads::new();
+    uploads.transaction.begin(token(7));
+    uploads.transaction.close(token(7));
+
+    uploads.transaction.begin(token(8));
+    // Pending bytes model an unflushed frame without requiring a GPU buffer.
+    // A stale confirmation must be rejected before checking whether this new
+    // transaction is ready to commit, including in debug builds.
+    uploads.arena.extend_from_slice(&[1, 2, 3, 4]);
+
+    uploads.commit(token(7));
+
+    assert_eq!(uploads.arena, vec![1, 2, 3, 4]);
+    assert_eq!(uploads.token(), Some(token(8)));
+    assert!(uploads.transaction.accepts(token(8)));
+    assert!(uploads.transaction.is_open());
+
+    assert!(uploads.transaction.mark_flushed(token(8)));
+    uploads.commit(token(8));
+    assert!(uploads.arena.is_empty());
+    assert_eq!(uploads.token(), None);
+}
+
+#[test]
+fn old_frame_abort_keeps_current_arena() {
+    let mut uploads = FrameUploads::new();
+    uploads.transaction.begin(token(2));
+    uploads.arena.extend_from_slice(&[9; 8]);
+
+    // No spans, so this cannot reach the device even if the guard is wrong.
+    uploads.abort_frame(token(1));
+
+    assert_eq!(uploads.arena, vec![9; 8]);
+    assert_eq!(uploads.token(), Some(token(2)));
+}
+
+#[test]
+fn repeated_commit_and_abort_are_no_ops() {
+    let mut uploads = FrameUploads::new();
+    uploads.transaction.begin(token(3));
+    uploads.arena.extend_from_slice(&[5; 4]);
+
+    assert!(uploads.transaction.mark_flushed(token(3)));
+    uploads.commit(token(3));
+    assert!(uploads.arena.is_empty());
+    assert_eq!(uploads.token(), None);
+
+    uploads.transaction.begin(token(4));
+    uploads.arena.extend_from_slice(&[6; 4]);
+    uploads.commit(token(3));
+    assert_eq!(uploads.arena, vec![6; 4]);
+
+    uploads.abort_frame(token(3));
+    assert_eq!(uploads.arena, vec![6; 4]);
+    assert_eq!(uploads.token(), Some(token(4)));
+
+    uploads.abort_frame(token(4));
+    assert!(uploads.arena.is_empty());
+    assert_eq!(uploads.token(), None);
+    // A repeated abort of the same token stays a no-op.
+    uploads.abort_frame(token(4));
+    assert_eq!(uploads.token(), None);
+}
+
+fn test_device() -> Result<(wgpu::Device, wgpu::Queue), Box<dyn std::error::Error>> {
+    let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
+    descriptor.backends = wgpu::Backends::DX12;
+    let instance = wgpu::Instance::new(descriptor);
+    let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::DX12));
+    let adapter = adapters
+        .into_iter()
+        .find(|adapter| {
+            matches!(
+                adapter.get_info().device_type,
+                wgpu::DeviceType::IntegratedGpu | wgpu::DeviceType::DiscreteGpu
+            )
+        })
+        .ok_or("no hardware DX12 adapter")?;
+    let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+        label: Some("GX upload transaction regression"),
+        ..Default::default()
+    }))?;
+    Ok((device, queue))
+}
+
+/// A callback carries the slot id and hand-off generation it was registered
+/// for. A stale generation, an evicted id, or a duplicate return for a free
+/// slot must not change the slot that now owns that record.
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn stale_callback_cannot_change_a_reused_slot() -> Result<(), Box<dyn std::error::Error>> {
+    let (device, queue) = test_device()?;
+    let target = device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("GX upload transaction target"),
+        size: 64,
+        usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::COPY_SRC,
+        mapped_at_creation: false,
+    });
+
+    let mut uploads = FrameUploads::new();
+    uploads.begin_frame(token(1), &device, &queue);
+    uploads.write(&queue, &target, 0, &[1, 2, 3, 4]);
+    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
+    uploads.flush(token(1), &mut encoder);
+    assert_eq!(uploads.slots.len(), 1);
+    let id = uploads.slots[0].id;
+    let generation = uploads.slots[0].generation;
+    assert_eq!(uploads.slots[0].state, SlotState::Submitted);
+
+    queue.submit([encoder.finish()]);
+    device.poll(wgpu::PollType::wait_indefinitely())?;
+    uploads.drain();
+    assert_eq!(uploads.slots[0].state, SlotState::Free);
+    assert!(uploads.slots[0].mapped);
+    uploads.commit(token(1));
+
+    // Wrong generation and a removed id are both ignored.
+    uploads
+        .returned
+        .send((id, generation.wrapping_sub(1), false))?;
+    uploads.returned.send((id + 1000, generation, false))?;
+    uploads.drain();
+    assert_eq!(uploads.slots[0].state, SlotState::Free);
+    assert!(uploads.slots[0].mapped);
+
+    // A duplicate return for the current generation cannot unmap a free slot
+    // either.
+    uploads.returned.send((id, generation, true))?;
+    uploads.drain();
+    assert_eq!(uploads.slots[0].state, SlotState::Free);
+    assert!(uploads.slots[0].mapped);
+    Ok(())
+}

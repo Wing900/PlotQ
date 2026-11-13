@@ -12,6 +12,8 @@
 //! added. Round caps and joins add a triangle-list disc pass; points and run
 //! ids remain resident.
 
+#[cfg(feature = "experimental-composite")]
+mod coverage;
 mod curve;
 mod dash;
 mod draw_ranges;
@@ -32,7 +34,11 @@ pub use curve::{
     PrepareCurveOutcome, PreparedCurve,
 };
 pub use dash::{LineDash, MAX_DASH_INTERVALS};
-pub use frame::{LineDrawStats, LineFramePlan};
+pub use frame::{
+    LineComputeStats, LineDrawStats, LineEncodeStats, LineFramePlan, LineFrameStats,
+    LineRendererInstance, LineSlotKind,
+};
+pub(crate) use frame::{SlotEncode, SlotEncodeOutcome};
 pub use pipeline::LineTargetInfo;
 pub use prepare::{
     LinePrecision, LinePreparer, LineView, PrepareLimits, PrepareOutcome, PreparedLine,
@@ -40,6 +46,13 @@ pub use prepare::{
 pub use resources::LineResourcePlan;
 
 pub use error::LineError;
+// Per-slot coverage interface for the opt-in transparent frame executor. The
+// adapter re-issues resident geometry through the coverage pipelines; the
+// stages are built once per frame from the executor's pipeline set.
+#[cfg(feature = "experimental-composite")]
+pub(crate) use coverage::LineCoverageSource;
+#[cfg(feature = "experimental-composite")]
+pub(crate) use renderer::CoverageStages;
 pub use renderer::LineRenderer;
 pub use types::{
     CurveRenderRequest, LineAppearance, LineCap, LineCapabilities, LineJoin, LineRenderRequest,

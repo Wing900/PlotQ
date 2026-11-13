@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "suite_id": "c05-linear-axes",
+  "status": "ENTRY_POINT_ADDED_NOT_EXECUTED",
+  "entry_point": "cargo run --manifest-path experiments/2026-11-12-c05-linear-axes/Cargo.toml --locked --offline -- negative --scenes <scenes.json> --oracle <oracle.json> --candidate <candidate.json> [--out <report.json>]",
+  "positive_control": {
+    "required_status": "MATCH",
+    "on_failure": "NOT_RUN_EXIT_4"
+  },
+  "mutations": [
+    {
+      "id": "missing-dpi-conversion",
+      "target": "candidate",
+      "operation": "scale_tick_segments_about_anchor",
+      "parameters": {
+        "factor": "72/dpi"
+      },
+      "expected_detection": [
+        "tick_segment"
+      ],
+      "expected_status": "DIFF",
+      "state": "runnable"
+    },
+    {
+      "id": "y-flip",
+      "target": "candidate",
+      "operation": "mirror_y",
+      "parameters": {
+        "axis": "canvas_height - y"
+      },
+      "expected_detection": [
+        "spine_geometry",
+        "tick_anchor",
+        "label_anchor"
+      ],
+      "expected_status": "DIFF",
+      "state": "runnable"
+    },
+    {
+      "id": "draw-out-of-range-ticks",
+      "target": "candidate",
+      "operation": "set_undrawn_to_drawn_with_neighbour_geometry",
+      "parameters": {
+        "fixture_scene": "out-of-range-ticks"
+      },
+      "expected_detection": [
+        "drawn_flag"
+      ],
+      "expected_status": "DIFF",
+      "state": "runnable"
+    },
+    {
+      "id": "tampered-identity",
+      "target": "candidate",
+      "operation": "flip_scenes_sha256_digit",
+      "parameters": {},
+      "expected_detection": [
+        "candidate_provenance_input",
+        "oracle_candidate_hash"
+      ],
+      "expected_status": "FAIL_STRUCTURE",
+      "state": "runnable"
+    },
+    {
+      "id": "missing-candidate",
+      "target": "comparator",
+      "operation": "compare_without_candidate",
+      "parameters": {},
+      "expected_detection": [
+        "not_run_status"
+      ],
+      "expected_status": "NOT_RUN",
+      "state": "runnable"
+    },
+    {
+      "id": "missing-input",
+      "target": "comparator",
+      "operation": "load_absent_scenes_path",
+      "parameters": {},
+      "expected_detection": [
+        "io_error_before_status"
+      ],
+      "expected_status": "IO_ERROR",
+      "state": "runnable"
+    },
+    {
+      "id": "reversed-axis-sort",
+      "target": "candidate",
+      "operation": "sort_ticks_ascending",
+      "parameters": {
+        "scene": "reversed-x"
+      },
+      "expected_detection": [
+        "tick_loc_order",
+        "label_text_pairing"
+      ],
+      "expected_status": "DIFF",
+      "state": "design_only"
+    },
+    {
+      "id": "omit-outward-tick-padding",
+      "target": "candidate",
+      "operation": "label_pad_without_tick_length",
+      "parameters": {
+        "directions": [
+          "out",
+          "inout"
+        ]
+      },
+      "expected_detection": [
+        "label_anchor"
+      ],
+      "expected_status": "DIFF",
+      "state": "design_only"
+    },
+    {
+      "id": "inout-full-length",
+      "target": "candidate",
+      "operation": "inout_full_outward_length",
+      "parameters": {},
+      "expected_detection": [
+        "tick_segment"
+      ],
+      "expected_status": "DIFF",
+      "state": "design_only"
+    },
+    {
+      "id": "inline-offset-text",
+      "target": "candidate",
+      "operation": "append_offset_to_labels",
+      "parameters": {},
+      "expected_detection": [
+        "label_text",
+        "formatter_offset"
+      ],
+      "expected_status": "DIFF",
+      "state": "design_only"
+    },
+    {
+      "id": "spine-inward-by-tick-length",
+      "target": "candidate",
+      "operation": "offset_spine_inward",
+      "parameters": {
+        "amount_pt": "tick_length_pt"
+      },
+      "expected_detection": [
+        "spine_geometry",
+        "tick_anchor",
+        "label_anchor"
+      ],
+      "expected_status": "DIFF",
+      "state": "design_only"
+    }
+  ]
+}

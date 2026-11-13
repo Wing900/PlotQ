@@ -1,9 +1,11 @@
 //! Acceptance boundary specifications; execution requires explicit authorization.
 
+use gx_acceptance::resource_exec::ExecutionStatus;
 use gx_acceptance::{
     ENDPOINT_READBACK, ENDPOINT_RENDER_COMPLETION, ExecutionFlags, Gate, GateOutcome, Standard,
     Status, aggregate, workspace_path,
 };
+use std::collections::HashSet;
 
 fn gate(status: Status, required: bool) -> GateOutcome {
     GateOutcome {
@@ -200,5 +202,78 @@ fn calibrated_image_profile_requires_every_numeric_limit() -> gx_acceptance::Res
         incomplete["thresholds_calibrated"] = serde_json::json!(false);
         serde_json::from_value::<Standard>(incomplete)?.validate()?;
     }
+    Ok(())
+}
+
+fn resource_value() -> gx_acceptance::Result<serde_json::Value> {
+    let mut value: serde_json::Value = serde_json::from_str(include_str!(
+        "../../acceptance/standards/engineering-v1.json"
+    ))?;
+    value["resources"] = serde_json::json!({
+        "spec": "experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json",
+        "result": "resource-result.json",
+        "envelope": "resource-envelope.json",
+        "probe": {
+            "spec_sha256": "a".repeat(64),
+            "path_count": 4,
+            "rounds": 6
+        },
+        "budget": {
+            "max_peak_rss_bytes": null,
+            "max_churn_growth_bytes": null
+        },
+        "timeout_seconds": 300
+    });
+    Ok(value)
+}
+
+#[test]
+fn resource_execution_is_opt_in_with_distinct_failure_codes() {
+    assert_eq!(
+        ExecutionStatus::NotAuthorized.acceptance_status(),
+        Some(Status::NotRun)
+    );
+    assert_eq!(ExecutionStatus::NotAuthorized.exit_code(), 3);
+    let mut codes = HashSet::new();
+    for status in [
+        ExecutionStatus::TimedOut,
+        ExecutionStatus::Failed,
+        ExecutionStatus::MissingResult,
+        ExecutionStatus::Stale,
+        ExecutionStatus::Tampered,
+    ] {
+        assert!(codes.insert(status.exit_code()), "duplicate exit code");
+    }
+    assert_eq!(ExecutionStatus::TimedOut.exit_code(), 5);
+    assert_eq!(ExecutionStatus::Failed.exit_code(), 1);
+    assert_eq!(ExecutionStatus::MissingResult.exit_code(), 6);
+    assert_eq!(ExecutionStatus::Stale.exit_code(), 7);
+    assert_eq!(ExecutionStatus::Tampered.exit_code(), 8);
+    assert_eq!(
+        ExecutionStatus::MissingResult.acceptance_status(),
+        Some(Status::NotRun)
+    );
+    assert_eq!(
+        ExecutionStatus::Tampered.acceptance_status(),
+        Some(Status::Fail)
+    );
+    assert_eq!(ExecutionStatus::Executed.acceptance_status(), None);
+}
+
+#[test]
+fn resource_standard_rejects_shell_commands_and_outside_specs() -> gx_acceptance::Result<()> {
+    let mut value = resource_value()?;
+    value["resources"]["command"] = serde_json::json!("run anything");
+    assert!(serde_json::from_value::<Standard>(value.clone()).is_err());
+    let mut value = resource_value()?;
+    value["resources"]["spec"] = serde_json::json!("tests/fixtures/arbitrary.json");
+    let standard: Standard = serde_json::from_value(value)?;
+    assert!(standard.validate().is_err());
+    let mut value = resource_value()?;
+    value["resources"]["timeout_seconds"] = serde_json::json!(0);
+    let standard: Standard = serde_json::from_value(value)?;
+    assert!(standard.validate().is_err());
+    let standard: Standard = serde_json::from_value(resource_value()?)?;
+    standard.validate()?;
     Ok(())
 }

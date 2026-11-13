@@ -3,6 +3,7 @@
 mod evidence;
 mod gpu_line;
 mod performance;
+pub mod resource_exec;
 mod resources;
 mod runner;
 mod standard;

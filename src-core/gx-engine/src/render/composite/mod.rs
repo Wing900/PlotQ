@@ -1,21 +1,33 @@
 //! Ordered Source-over compositing of artist coverage (C04, experimental).
 //!
-//! Review status: opt-in building blocks under `experimental-composite`.
-//! Artist alpha, shared clip, uniform slots and the colour/export protocol are
-//! statically checked. Frame-level transparency is not wired or GPU-validated;
-//! the existing line renderer still rejects transparent requests.
+//! Review status: opt-in building blocks and an opt-in frame executor under
+//! `experimental-composite`. Artist alpha, shared clip, uniform slots, the
+//! colour/export protocol and the pass sequence are statically checked. The
+//! executor is reachable only through the explicit experimental entries
+//! `crate::render::OffscreenRenderer::draw_frame_composite`,
+//! `crate::render::OffscreenRenderer::export_composite_scene` and
+//! `crate::render::SurfaceRenderer::draw_frame_composite`; the ordinary opaque
+//! entries keep
+//! their single-pass fast path and still reject transparent requests. The
+//! recorded C04 workloads were compared frame by frame on a real GPU; formal
+//! acceptance remains separate.
 //!
-//! The route consumes the single-channel coverage target produced by
-//! `render::coverage` and turns it into colour, exactly once per artist:
+//! The route consumes one single-channel coverage target per drawable artist
+//! and turns each into colour exactly once:
 //!
 //! ```text
 //! for each entry in frame order:
-//!     clear coverage, rasterize the artist's existing geometry, resolve
-//!     composite: src = (encoded color, source_alpha * coverage), Source-over
+//!     clear its coverage target, rasterize the existing geometry, resolve
+//! clear the encoded scene, then composite every entry in frame order:
+//!     src = (encoded color, source_alpha * coverage), Source-over
 //! ```
 //!
-//! Two invariants make this different from switching the stroke pipelines to
-//! alpha blending:
+//! The composite draws share one pass; the coverage passes stay per artist so
+//! each entry keeps its own union. When the coverage byte budget cannot hold
+//! one target per artist, the executor falls back to one reusable target and
+//! one composite pass per entry.
+//!
+//! Two invariants preserve the contract:
 //!
 //! 1. the source alpha is applied once, in the composite shader, to a coverage
 //!    value that is already a per-sample union, so overlapping body, join and
@@ -43,7 +55,12 @@
 //! Nothing here reads pixels back, presents or creates per-frame resources.
 
 mod blend;
+mod export;
+#[cfg(feature = "gpu")]
+mod frame;
 mod layer;
+#[cfg(feature = "gpu")]
+mod present;
 mod reference;
 mod stats;
 
@@ -59,20 +76,34 @@ pub use blend::{
     demultiply_encoded_row, effective_alpha, linear_premultiplied_trap, linear_to_srgb_byte,
     linear_to_srgb_f32, source_over, srgb_to_linear_byte, srgb_to_linear_f32,
 };
-pub use layer::{
-    ArtistLayer, Background, CompositePlan, GeometryKind, MAX_ARTISTS_PER_FRAME, Paint, PlanEntry,
-    SkipReason,
+pub use export::{ExportError, SceneExportMode, export_straight_rgba, straight_pixel};
+#[cfg(feature = "gpu")]
+pub use frame::{
+    CoverageGeometry, ExecutorConfig, FrameError, FrameReport, FrameSchedule, ResizeAction,
+    ScheduledLayer, SlotGeometry, TargetGeometry, TransparentFrameExecutor, resize_action,
+    ring_capacity_for,
 };
+#[cfg(feature = "gpu")]
+pub(crate) use frame::{
+    ExecutorTarget, build_plan, coverage_sources, ensure_executor, schedule_geometry,
+};
+pub use layer::{
+    ArtistLayer, Background, CompositePlan, GeometryKind, LayerPaint, MAX_ARTISTS_PER_FRAME, Paint,
+    PlanEntry, SkipReason,
+};
+#[cfg(feature = "gpu")]
+pub use present::{PresentError, PresentReport, present_supported};
 pub use reference::{
-    agg_mult_cover, agg_source_over, composite_parts_once, composite_parts_repeated, coverage_of,
-    union_coverage_masks, union_masks,
+    agg_mult_cover, agg_source_over, composite_parts_once, composite_parts_repeated, copy_or_blend,
+    coverage_of, union_coverage_masks, union_masks,
 };
 pub use stats::CompositeStats;
 
 #[cfg(feature = "gpu")]
 pub use gpu::{
-    COMPOSITE_UNIFORM_BYTES, COMPOSITE_UNIFORM_STRIDE, CompositeBinding, CompositePipelines,
-    CompositeUniforms, MAX_COMPOSITE_LAYERS, SCENE_FORMAT, check_slot, validate_capacity,
+    COMPOSITE_UNIFORM_BYTES, COMPOSITE_UNIFORM_STRIDE, CompositeBinding, CompositeBindings,
+    CompositePipelines, CompositeUniformRing, CompositeUniforms, MAX_COMPOSITE_LAYERS,
+    SCENE_FORMAT, check_slot, validate_capacity,
 };
 
 /// Composite plan, colour protocol and GPU resource errors.

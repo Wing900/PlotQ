@@ -329,6 +329,18 @@ pub fn effective_alpha(artist_alpha: f32, coverage: f32) -> f32 {
 /// Default [`BlendSpace::SrgbEncodedByte`] delegates to the Agg integer oracle,
 /// so the CPU model and the reference share one implementation. The linear
 /// branch exists only to keep the difference measurable.
+///
+/// A full-alpha, full-coverage sample is an opaque copy. Agg reaches that case
+/// through `copy_or_blend_pix`, which copies the source bytes instead of calling
+/// the blender, and the GPU's fixed-function blend reproduces it exactly. Both
+/// branches take the same shortcut, so a fully opaque layer never depends on a
+/// float round-trip.
+///
+/// The output alpha is the **resolved** source alpha, never the source color's
+/// own alpha byte. `artist_alpha` is the already-resolved Artist alpha and the
+/// shader overwrites the uniform's alpha with it; a color such as
+/// `(200, 40, 90, 128)` under an explicit `alpha=1` therefore composites to
+/// `(200, 40, 90, 255)`, which is what `copy_or_blend` stores at full cover.
 pub fn composite_sample(
     space: BlendSpace,
     dst: Srgba8,
@@ -337,10 +349,18 @@ pub fn composite_sample(
     coverage: f32,
 ) -> Srgba8 {
     let alpha = effective_alpha(artist_alpha, coverage);
+    if alpha >= 1.0 {
+        return Srgba8 {
+            r: color.r,
+            g: color.g,
+            b: color.b,
+            a: 255,
+        };
+    }
     match space {
         BlendSpace::SrgbEncodedByte => {
             let alpha_byte = (alpha * 255.0 + 0.5).floor().clamp(0.0, 255.0) as u8;
-            super::reference::agg_source_over(dst, color, alpha_byte)
+            super::reference::copy_or_blend(dst, color, alpha_byte)
         }
         BlendSpace::Linear => {
             let src = LinearRgba {
@@ -410,6 +430,65 @@ mod tests {
         };
         for space in [BlendSpace::Linear, BlendSpace::SrgbEncodedByte] {
             assert_eq!(composite_sample(space, dst, color, 1.0, 1.0), color);
+        }
+    }
+
+    #[test]
+    fn full_resolved_alpha_overrides_the_color_alpha_byte() {
+        let dst = Srgba8 {
+            r: 10,
+            g: 200,
+            b: 30,
+            a: 64,
+        };
+        // The resolved Artist alpha is the only source alpha. `color.a` is not
+        // part of the composite uniform: the shader replaces it.
+        for color_alpha in [0_u8, 128, 255] {
+            let color = Srgba8 {
+                r: 200,
+                g: 40,
+                b: 90,
+                a: color_alpha,
+            };
+            for space in [BlendSpace::Linear, BlendSpace::SrgbEncodedByte] {
+                assert_eq!(
+                    composite_sample(space, dst, color, 1.0, 1.0),
+                    Srgba8 {
+                        r: 200,
+                        g: 40,
+                        b: 90,
+                        a: 255,
+                    },
+                    "space={space:?} color_alpha={color_alpha}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn inherited_translucent_color_alpha_still_runs_the_blender() {
+        let dst = Srgba8 {
+            r: 10,
+            g: 200,
+            b: 30,
+            a: 255,
+        };
+        let color = Srgba8 {
+            r: 200,
+            g: 40,
+            b: 90,
+            a: 128,
+        };
+        let inherited = f32::from(128_u8) / 255.0;
+        for space in [BlendSpace::Linear, BlendSpace::SrgbEncodedByte] {
+            let out = composite_sample(space, dst, color, inherited, 1.0);
+            assert_eq!(out.a, 255);
+            assert_ne!(out, dst, "space={space:?} blended nothing");
+            assert_ne!(out, color, "space={space:?} copied instead of blending");
+        }
+        // Alpha zero still keeps the destination byte for byte.
+        for space in [BlendSpace::Linear, BlendSpace::SrgbEncodedByte] {
+            assert_eq!(composite_sample(space, dst, color, 0.0, 1.0), dst);
         }
     }
 

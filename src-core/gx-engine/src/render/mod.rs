@@ -30,11 +30,13 @@ mod diagnostics;
 mod offscreen;
 mod readback;
 mod surface;
+mod upload;
 
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 pub use line::{
-    CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineError,
-    LineFramePlan, LineRenderRequest, LineTargetInfo, LineView,
+    CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
+    LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineRenderRequest,
+    LineRendererInstance, LineTargetInfo, LineView,
 };
 pub use readback::ReadbackTiming;
 pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
@@ -111,6 +113,15 @@ pub enum RenderError {
     Readback(String),
     /// GPU wait for the readback submission failed or timed out.
     Poll(String),
+    /// The opt-in transparent frame route rejected the frame.
+    #[cfg(feature = "experimental-composite")]
+    Composite(composite::FrameError),
+    /// Explicit encoded-scene export conversion failed.
+    #[cfg(feature = "experimental-composite")]
+    Export(composite::ExportError),
+    /// Scene export was requested before a composite frame was submitted.
+    #[cfg(feature = "experimental-composite")]
+    NoCompositeFrame,
 }
 
 impl fmt::Display for RenderError {
@@ -136,6 +147,15 @@ impl fmt::Display for RenderError {
             Self::Surface(message) => write!(f, "window surface failed: {message}"),
             Self::Readback(message) => write!(f, "readback failed: {message}"),
             Self::Poll(message) => write!(f, "GPU wait failed: {message}"),
+            #[cfg(feature = "experimental-composite")]
+            Self::Composite(error) => write!(f, "transparent frame: {error}"),
+            #[cfg(feature = "experimental-composite")]
+            Self::Export(error) => write!(f, "scene export failed: {error}"),
+            #[cfg(feature = "experimental-composite")]
+            Self::NoCompositeFrame => write!(
+                f,
+                "no experimental composite frame was submitted for the current scene"
+            ),
         }
     }
 }
@@ -144,6 +164,10 @@ impl std::error::Error for RenderError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Line(error) => Some(error),
+            #[cfg(feature = "experimental-composite")]
+            Self::Composite(error) => Some(error),
+            #[cfg(feature = "experimental-composite")]
+            Self::Export(error) => Some(error),
             _ => None,
         }
     }
@@ -152,6 +176,20 @@ impl std::error::Error for RenderError {
 impl From<LineError> for RenderError {
     fn from(error: LineError) -> Self {
         Self::Line(error)
+    }
+}
+
+#[cfg(feature = "experimental-composite")]
+impl From<composite::FrameError> for RenderError {
+    fn from(error: composite::FrameError) -> Self {
+        Self::Composite(error)
+    }
+}
+
+#[cfg(feature = "experimental-composite")]
+impl From<composite::ExportError> for RenderError {
+    fn from(error: composite::ExportError) -> Self {
+        Self::Export(error)
     }
 }
 
@@ -212,6 +250,11 @@ pub struct OffscreenRenderer {
     timestamp_support: bool,
     timestamp_probe: Option<diagnostics::TimestampProbe>,
     last_line_stats: Option<line::LineDrawStats>,
+    last_frame_stats: Option<line::LineFrameStats>,
+    #[cfg(feature = "experimental-composite")]
+    composite: Option<composite::TransparentFrameExecutor>,
+    #[cfg(feature = "experimental-composite")]
+    last_composite_report: Option<composite::FrameReport>,
 }
 
 impl OffscreenRenderer {
@@ -229,8 +272,18 @@ impl OffscreenRenderer {
     }
 
     /// Work reported by the most recent successful line prepare.
+    ///
+    /// This keeps the historical prepare-only meaning. Use
+    /// [`Self::last_frame_stats`] for actual encoded draws, scissor sets and
+    /// compute counters.
     pub fn last_line_stats(&self) -> Option<line::LineDrawStats> {
         self.last_line_stats
+    }
+
+    /// Prepare, compute and encode counters for the most recent successful
+    /// frame.
+    pub fn last_frame_stats(&self) -> Option<line::LineFrameStats> {
+        self.last_frame_stats
     }
 }
 

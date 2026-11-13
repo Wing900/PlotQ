@@ -23,12 +23,19 @@
 // as half-open pixel indices: x in [clip.x, clip.z), y in [clip.y, clip.w). The
 // pass scissor carries the identical rectangle; this test exists so the shader
 // cannot paint outside it even if a caller sets a wider scissor.
+//
+// `tile` is the artist's top-left texel in a shared coverage atlas, in the same
+// top-down framebuffer row space as `clip`. Scene pixel `p` reads atlas texel
+// `p + tile`; the clip test stays in scene space.
 
 struct CompositeUniform {
     // Encoded straight colour; `a` is the resolved source alpha.
     color: vec4<f32>,
     // Framebuffer-space clip: (left, top, right, bottom), half-open.
     clip: vec4<u32>,
+    // Top-left texel of this artist's tile in the coverage atlas.
+    tile: vec2<u32>,
+    _pad: vec2<u32>,
 };
 
 @group(0) @binding(0) var<uniform> u: CompositeUniform;
@@ -46,7 +53,7 @@ fn vs_composite(@builtin(vertex_index) index: u32) -> @builtin(position) vec4<f3
 fn fs_composite(@builtin(position) position: vec4<f32>) -> @location(0) vec4<f32> {
     let pixel = vec2<u32>(position.xy);
     let inside = all(pixel >= u.clip.xy) && all(pixel < u.clip.zw);
-    let cover = textureLoad(coverage, vec2<i32>(pixel), 0).x;
+    let cover = textureLoad(coverage, vec2<i32>(pixel + u.tile), 0).x;
     let alpha = select(0.0, clamp(u.color.a, 0.0, 1.0), inside) * clamp(cover, 0.0, 1.0);
     return vec4<f32>(u.color.rgb * alpha, alpha);
 }

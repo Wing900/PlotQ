@@ -10,6 +10,7 @@
 //! coverage and colour traffic; that figure is a budget, not a measurement.
 
 use super::coverage::CoverageTargetSpec;
+use super::gpu::COMPOSITE_UNIFORM_BYTES;
 use super::layer::GeometryKind;
 
 /// Work and bytes attributed to one frame's composite stage.
@@ -67,7 +68,7 @@ impl CompositeStats {
         self.composite_passes += 1;
         self.composite_draws += 1;
         self.composite_vertices += 3;
-        self.uniform_bytes += 32;
+        self.uniform_bytes += COMPOSITE_UNIFORM_BYTES;
         self.color_read_bytes += composite_pixels * 4;
         self.color_write_bytes += composite_pixels * 4;
     }
@@ -99,7 +100,7 @@ impl CompositeStats {
         spec.clear_bytes()
             .saturating_add(resolve)
             .saturating_add(spec.texels() * 8)
-            .saturating_add(32)
+            .saturating_add(COMPOSITE_UNIFORM_BYTES)
     }
 }
 
@@ -107,6 +108,7 @@ impl CompositeStats {
 mod tests {
     use super::super::GeometryKind;
     use super::super::coverage::{CoverageFormat, CoverageTargetSpec};
+    use super::super::gpu::COMPOSITE_UNIFORM_BYTES;
     use super::CompositeStats;
     fn spec(sample_count: u32) -> CoverageTargetSpec {
         match CoverageTargetSpec::new(640, 480, sample_count, CoverageFormat::R8Unorm) {
@@ -144,13 +146,16 @@ mod tests {
         let stats = CompositeStats::default();
         assert_eq!(
             stats.bytes_per_layer(spec(4)),
-            1_228_800 + 307_200 + 2_457_600 + 32
+            1_228_800 + 307_200 + 2_457_600 + COMPOSITE_UNIFORM_BYTES
         );
     }
 
     #[test]
     fn single_sample_bytes_per_layer_omits_the_phantom_resolve() {
         let stats = CompositeStats::default();
-        assert_eq!(stats.bytes_per_layer(spec(1)), 307_200 + 2_457_600 + 32);
+        assert_eq!(
+            stats.bytes_per_layer(spec(1)),
+            307_200 + 2_457_600 + COMPOSITE_UNIFORM_BYTES
+        );
     }
 }

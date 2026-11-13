@@ -29,6 +29,10 @@ name = "axis_ticks_contract"
 path = "../../tests/unit/axis_ticks.rs"
 
 [[test]]
+name = "c05_axes_contract"
+path = "../../tests/unit/c05_axes.rs"
+
+[[test]]
 name = "gpu_line_contract"
 path = "../../tests/unit/gpu_line.rs"
 required-features = ["gpu"]

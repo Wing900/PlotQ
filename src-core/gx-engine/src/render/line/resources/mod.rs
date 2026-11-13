@@ -1,6 +1,7 @@
 use std::ops::Range;
 
 use crate::model::{Line2D, LineStyle, Revision};
+use crate::render::upload::FrameUploads;
 
 use super::LineError;
 use super::dash::pipeline::DashLayouts;
@@ -121,6 +122,7 @@ impl LineResources {
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
         input: LineUpdateInput<'_>,
     ) -> Result<LineUpdate, LineError> {
         let line = input.line;
@@ -195,8 +197,8 @@ impl LineResources {
                 .ok_or(LineError::InvalidConfiguration {
                     name: "line buffers",
                 })?;
-            queue.write_buffer(&buffers.points, 0, &point_upload);
-            queue.write_buffer(&buffers.run_ids, 0, &run_upload);
+            uploads.write(queue, &buffers.points, 0, &point_upload);
+            uploads.write(queue, &buffers.run_ids, 0, &run_upload);
             point_upload_bytes = point_upload.len() as u64;
             run_id_upload_bytes = run_upload.len() as u64;
             self.resident_data_revision = Some(data_revision);
@@ -228,7 +230,7 @@ impl LineResources {
                 color_srgb: line.style().color,
                 point_count: plan.point_count,
             })?;
-            queue.write_buffer(&buffers.uniform, 0, &uniforms.to_bytes());
+            uploads.write(queue, &buffers.uniform, 0, &uniforms.to_bytes());
             self.uniform_key = Some(key);
             uniform_upload_bytes = UNIFORM_BYTES;
         }
@@ -262,6 +264,7 @@ impl LineResources {
             let update = state.update(
                 device,
                 queue,
+                uploads,
                 DashUpdateInput {
                     dash,
                     view: *view,

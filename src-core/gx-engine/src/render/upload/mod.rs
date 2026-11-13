@@ -1,0 +1,543 @@
+//! Frame-scoped resource uploads.
+//!
+//! One frame of line, dash and curve preparation issues tens of small
+//! `Queue::write_buffer` calls. wgpu turns each of those into a temporary
+//! staging buffer plus a transfer command, so the cost tracks call count far
+//! more than byte count. This module collects the writes of one frame, copies
+//! them once out of a reusable mapped staging slot, and encodes one
+//! `copy_buffer_to_buffer` per write into the command buffer the frame already
+//! submits.
+//!
+//! Ownership is explicit: [`FrameUploads`] belongs to
+//! [`crate::render::line::LineRenderer`], opens and closes with a frame, and
+//! borrows the device and queue only for that frame. Resource modules keep
+//! deciding *whether* a write is needed; this module only decides where the
+//! bytes come from.
+//!
+//! # Transaction identity
+//!
+//! Every frame opens one transaction identified by the plan's
+//! [`FrameToken`]. `begin`, `flush`, `commit` and `abort_frame` take the token
+//! and only act on the transaction it names. A late `commit_compute` for an
+//! older plan therefore leaves the current frame's arena, spans and staging
+//! slot untouched. Repeated confirmations are no-ops. The token is the plan's
+//! generation id, recorded when the transaction opened, so a `remove_line`,
+//! `remove_path`, `clear` or target change that advances the renderer's current
+//! generation cannot mis-address an already opened transaction.
+//!
+//! # Staging pool budget
+//!
+//! Slots are bounded by count (`MAX_SLOTS`) and by capacity
+//! (`MAX_TOTAL_BYTES`), and both budgets count `Lost` slots. A slot that was
+//! handed to an abandoned or failed submission is marked `Lost` and retained
+//! until its completion callback confirms it or it becomes the oldest eviction
+//! candidate. It is never mapped or overwritten while a submission may still
+//! read it. Eviction drops this module's buffer reference; an in-flight command
+//! buffer keeps its own reference until its fence completes, so dropping the
+//! record is not a claim that physical memory is reclaimed immediately.
+//!
+//! Callback identity is the slot id plus its hand-off generation. A stale
+//! callback cannot modify a slot that was evicted or reused, because slot ids
+//! are never reused and every hand-off increments the generation.
+//!
+//! A frame that never reaches a submission re-issues its copies in a dedicated
+//! submit, so a committed data revision never points at bytes the GPU has not
+//! received. Each abandoned transaction re-issues at most once; when no slot
+//! can be acquired the writes fall back to native `Queue::write_buffer` calls
+//! in span order.
+
+use std::sync::mpsc;
+
+mod budget;
+mod transaction;
+
+use budget::{Room, SlotMeta, SlotState, make_room};
+pub(crate) use transaction::FrameToken;
+use transaction::Transaction;
+
+/// Offsets and sizes of `copy_buffer_to_buffer` must be a multiple of this.
+pub(crate) const COPY_ALIGN: u64 = 4;
+/// Smallest staging slot. The measured workloads need under 1 KiB.
+pub(crate) const MIN_SLOT_BYTES: u64 = 64 * 1024;
+/// Largest single staging slot. Bigger frames fall back to native writes
+/// instead of pinning a large mapped buffer.
+pub(crate) const MAX_SLOT_BYTES: u64 = 8 * 1024 * 1024;
+/// Capacity budget for the whole pool, including `Lost` slots.
+pub(crate) const MAX_TOTAL_BYTES: u64 = 16 * 1024 * 1024;
+/// Upper bound on slot records in every state. In steady state one exists.
+pub(crate) const MAX_SLOTS: usize = 8;
+
+/// One staging slot and the identity of its most recent hand-off.
+struct Slot {
+    /// Stable across `Vec` reordering and never reused.
+    id: u64,
+    /// Incremented for every submission that reads this slot. Callbacks from
+    /// an earlier hand-off carry the earlier value and are ignored.
+    generation: u64,
+    buffer: wgpu::Buffer,
+    capacity: u64,
+    state: SlotState,
+    mapped: bool,
+}
+
+/// One resource upload held for the current frame.
+struct Span {
+    target: wgpu::Buffer,
+    offset: u64,
+    start: usize,
+    len: usize,
+}
+
+/// Callback payload: which hand-off finished and whether its remap succeeded.
+type SlotReturn = (u64, u64, bool);
+
+/// Frame-scoped upload collector with a reusable mapped staging pool.
+pub(crate) struct FrameUploads {
+    arena: Vec<u8>,
+    spans: Vec<Span>,
+    slots: Vec<Slot>,
+    next_slot: u64,
+    transaction: Transaction,
+    returned: mpsc::Sender<SlotReturn>,
+    recycled: mpsc::Receiver<SlotReturn>,
+    device: Option<wgpu::Device>,
+    queue: Option<wgpu::Queue>,
+    flushed_slot: Option<u64>,
+    #[cfg(test)]
+    stats: UploadCounters,
+}
+
+/// Test-only pool counters used by the resource-bound regressions.
+#[cfg(test)]
+#[derive(Debug, Default, Clone, Copy)]
+struct UploadCounters {
+    reissues: u64,
+    fallbacks: u64,
+    evictions: u64,
+}
+
+/// Snapshot of the staging pool, for targeted tests.
+#[cfg(test)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct UploadBudget {
+    pub(crate) slots: usize,
+    pub(crate) total_capacity: u64,
+    pub(crate) free: usize,
+    pub(crate) submitted: usize,
+    pub(crate) lost: usize,
+    pub(crate) reissues: u64,
+    pub(crate) fallbacks: u64,
+    pub(crate) evictions: u64,
+}
+
+/// Open transaction token plus pool budget, for targeted tests.
+#[cfg(test)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct UploadState {
+    pub(crate) token: Option<u64>,
+    pub(crate) budget: UploadBudget,
+}
+
+impl FrameUploads {
+    pub(crate) fn new() -> Self {
+        let (returned, recycled) = mpsc::channel();
+        Self {
+            arena: Vec::new(),
+            spans: Vec::new(),
+            slots: Vec::new(),
+            next_slot: 1,
+            transaction: Transaction::default(),
+            returned,
+            recycled,
+            device: None,
+            queue: None,
+            flushed_slot: None,
+            #[cfg(test)]
+            stats: UploadCounters::default(),
+        }
+    }
+
+    /// Open the transaction for `token` and hold its device and queue until it
+    /// is flushed or closed. Unconfirmed uploads from the previous transaction
+    /// are re-issued first.
+    pub(crate) fn begin_frame(
+        &mut self,
+        token: FrameToken,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+    ) {
+        if self.flushed_slot.is_some() || !self.spans.is_empty() {
+            self.reissue();
+        }
+        self.reset();
+        self.transaction.begin(token);
+        self.device = Some(device.clone());
+        self.queue = Some(queue.clone());
+    }
+
+    /// Record one upload. Outside an open transaction this keeps the historical
+    /// `Queue::write_buffer` behaviour so resource updates stay usable on their
+    /// own.
+    pub(crate) fn write(
+        &mut self,
+        queue: &wgpu::Queue,
+        target: &wgpu::Buffer,
+        offset: u64,
+        bytes: &[u8],
+    ) {
+        if !self.transaction.is_open() {
+            queue.write_buffer(target, offset, bytes);
+            return;
+        }
+        if bytes.is_empty() {
+            return;
+        }
+        debug_assert!(offset.is_multiple_of(COPY_ALIGN), "upload offset alignment");
+        debug_assert!(
+            (bytes.len() as u64).is_multiple_of(COPY_ALIGN),
+            "upload size alignment"
+        );
+        let start = align_up(self.arena.len() as u64) as usize;
+        if start > self.arena.len() {
+            self.arena.resize(start, 0);
+        }
+        self.arena.extend_from_slice(bytes);
+        self.spans.push(Span {
+            target: target.clone(),
+            offset,
+            start,
+            len: bytes.len(),
+        });
+    }
+
+    /// Encode this transaction's copies into the caller encoder and hand the
+    /// staging slot to the submission for recycling.
+    ///
+    /// A token that does not own the open transaction is ignored, as is a
+    /// repeated flush of the same token. An empty frame marks the transaction
+    /// flushed without submitting anything.
+    pub(crate) fn flush(&mut self, token: FrameToken, encoder: &mut wgpu::CommandEncoder) {
+        if !self.transaction.accepts_open(token) {
+            return;
+        }
+        if self.spans.is_empty() {
+            let _ = self.transaction.mark_flushed(token);
+            return;
+        }
+        let used = align_up(self.arena.len() as u64);
+        match self.acquire(used) {
+            Some(id) => {
+                if self.encode_slot(id, used, encoder) {
+                    self.flushed_slot = Some(id);
+                } else {
+                    self.fallback_direct();
+                }
+            }
+            None => self.fallback_direct(),
+        }
+        let _ = self.transaction.mark_flushed(token);
+    }
+
+    /// The caller dropped the encoder without submitting it.
+    ///
+    /// A direct `write_buffer` would still have made the bytes visible on the
+    /// next submit, so the copies are re-issued in a dedicated submit instead
+    /// of being discarded. Only the transaction that owns `token` is aborted;
+    /// a late abort of an older frame leaves the current arena and pool alone,
+    /// and repeating the abort is a no-op.
+    pub(crate) fn abort_frame(&mut self, token: FrameToken) {
+        if !self.transaction.accepts(token) {
+            return;
+        }
+        if !self.spans.is_empty() {
+            self.reissue();
+        }
+        self.transaction.close(token);
+        self.reset();
+    }
+
+    /// The caller submitted the encoder carrying this transaction.
+    ///
+    /// A mismatched token, including a repeated confirmation of an already
+    /// closed frame, changes nothing.
+    pub(crate) fn commit(&mut self, token: FrameToken) {
+        if !self.transaction.accepts(token) {
+            return;
+        }
+        debug_assert!(
+            !self.transaction.is_open() || self.arena.is_empty(),
+            "commit_compute without encode_compute_tracked"
+        );
+        if !self.transaction.close(token) {
+            return;
+        }
+        self.reset();
+    }
+
+    #[cfg(test)]
+    pub(crate) fn token(&self) -> Option<FrameToken> {
+        self.transaction.token()
+    }
+
+    #[cfg(test)]
+    pub(crate) fn state(&self) -> UploadState {
+        UploadState {
+            token: self.transaction.token().map(FrameToken::raw),
+            budget: self.budget(),
+        }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn budget(&self) -> UploadBudget {
+        let mut budget = UploadBudget {
+            slots: self.slots.len(),
+            total_capacity: self.total_capacity(),
+            free: 0,
+            submitted: 0,
+            lost: 0,
+            reissues: self.stats.reissues,
+            fallbacks: self.stats.fallbacks,
+            evictions: self.stats.evictions,
+        };
+        for slot in &self.slots {
+            match slot.state {
+                SlotState::Free => budget.free += 1,
+                SlotState::Submitted => budget.submitted += 1,
+                SlotState::Lost => budget.lost += 1,
+            }
+        }
+        budget
+    }
+
+    fn reissue(&mut self) {
+        let (Some(device), Some(queue)) = (self.device.clone(), self.queue.clone()) else {
+            self.reset();
+            return;
+        };
+        if let Some(id) = self.flushed_slot.take()
+            && let Some(slot) = self
+                .slots
+                .iter_mut()
+                .find(|slot| slot.id == id && slot.state == SlotState::Submitted)
+        {
+            slot.state = SlotState::Lost;
+        }
+        if self.spans.is_empty() {
+            self.reset();
+            return;
+        }
+        #[cfg(test)]
+        {
+            self.stats.reissues += 1;
+        }
+        let used = align_up(self.arena.len() as u64);
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+            label: Some("GX upload reissue encoder"),
+        });
+        match self.acquire(used) {
+            Some(id) => {
+                if self.encode_slot(id, used, &mut encoder) {
+                    queue.submit([encoder.finish()]);
+                } else {
+                    self.fallback_direct();
+                }
+            }
+            None => self.fallback_direct(),
+        }
+        self.reset();
+    }
+
+    fn reset(&mut self) {
+        self.arena.clear();
+        self.spans.clear();
+        self.flushed_slot = None;
+    }
+
+    #[cfg(test)]
+    fn total_capacity(&self) -> u64 {
+        self.slots.iter().map(|slot| slot.capacity).sum()
+    }
+
+    fn drain(&mut self) {
+        while let Ok((id, generation, mapped)) = self.recycled.try_recv() {
+            let Some(slot) = self
+                .slots
+                .iter_mut()
+                .find(|slot| slot.id == id && slot.generation == generation)
+            else {
+                continue;
+            };
+            if slot.state == SlotState::Free {
+                // A free slot has no outstanding hand-off. Ignoring a
+                // duplicate return keeps its mapped flag truthful.
+                continue;
+            }
+            slot.mapped = mapped;
+            slot.state = match (slot.state, mapped) {
+                (SlotState::Submitted | SlotState::Lost, true) => SlotState::Free,
+                (SlotState::Submitted, false) => SlotState::Lost,
+                (state, _) => state,
+            };
+        }
+    }
+
+    /// Find or create a slot for `used` bytes.
+    ///
+    /// Slot records stay within `MAX_SLOTS` and the pool stays within
+    /// `MAX_TOTAL_BYTES`. Both budgets count lost slots. When only submitted
+    /// slots remain, the caller falls back to native writes instead of waiting.
+    fn acquire(&mut self, used: u64) -> Option<u64> {
+        self.drain();
+        if used > MAX_SLOT_BYTES {
+            return None;
+        }
+        if let Some(slot) = self
+            .slots
+            .iter()
+            .find(|slot| slot.state == SlotState::Free && slot.capacity >= used)
+        {
+            return Some(slot.id);
+        }
+        let capacity = used
+            .max(COPY_ALIGN)
+            .next_power_of_two()
+            .clamp(MIN_SLOT_BYTES, MAX_SLOT_BYTES);
+        loop {
+            let metas: Vec<SlotMeta> = self
+                .slots
+                .iter()
+                .map(|slot| SlotMeta {
+                    id: slot.id,
+                    capacity: slot.capacity,
+                    state: slot.state,
+                })
+                .collect();
+            match make_room(&metas, capacity) {
+                Room::Ready => break,
+                Room::Evict(index) => self.evict(index),
+                Room::Full => return None,
+            }
+        }
+        let device = self.device.as_ref()?;
+        let id = self.next_slot;
+        self.next_slot = self.next_slot.wrapping_add(1);
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("GX frame upload staging"),
+            size: capacity,
+            usage: wgpu::BufferUsages::MAP_WRITE | wgpu::BufferUsages::COPY_SRC,
+            mapped_at_creation: true,
+        });
+        self.slots.push(Slot {
+            id,
+            generation: 0,
+            buffer,
+            capacity,
+            state: SlotState::Free,
+            mapped: true,
+        });
+        Some(id)
+    }
+
+    fn evict(&mut self, index: usize) {
+        let slot = self.slots.swap_remove(index);
+        if slot.mapped {
+            slot.buffer.unmap();
+        }
+        #[cfg(test)]
+        {
+            self.stats.evictions += 1;
+        }
+        // Only this module's reference is released. A submission that already
+        // reads the buffer keeps it alive until its fence completes, and its
+        // late callback is ignored because the id is gone.
+        drop(slot);
+    }
+
+    /// Write the arena into a free slot and encode the copies. Returns false
+    /// when the slot is not in the mapped state we expect, so the caller can
+    /// fall back to native writes instead of dropping the upload.
+    fn encode_slot(&mut self, id: u64, used: u64, encoder: &mut wgpu::CommandEncoder) -> bool {
+        let Some(index) = self.slots.iter().position(|slot| slot.id == id) else {
+            return false;
+        };
+        let (buffer, capacity, generation) = {
+            let slot = &self.slots[index];
+            (
+                slot.buffer.clone(),
+                slot.capacity,
+                slot.generation.wrapping_add(1),
+            )
+        };
+        if capacity < used {
+            return false;
+        }
+        let Ok(mut view) = buffer.slice(..).get_mapped_range_mut() else {
+            let slot = &mut self.slots[index];
+            slot.mapped = false;
+            slot.state = SlotState::Lost;
+            return false;
+        };
+        view.slice(0..self.arena.len()).copy_from_slice(&self.arena);
+        drop(view);
+        buffer.unmap();
+        {
+            let slot = &mut self.slots[index];
+            slot.mapped = false;
+            slot.generation = generation;
+        }
+        for span in &self.spans {
+            encoder.copy_buffer_to_buffer(
+                &buffer,
+                span.start as u64,
+                &span.target,
+                span.offset,
+                span.len as u64,
+            );
+        }
+        let sender = self.returned.clone();
+        encoder.map_buffer_on_submit(&buffer, wgpu::MapMode::Write, .., move |result| {
+            let _ = sender.send((id, generation, result.is_ok()));
+        });
+        self.slots[index].state = SlotState::Submitted;
+        true
+    }
+
+    fn fallback_direct(&mut self) {
+        #[cfg(test)]
+        {
+            self.stats.fallbacks += 1;
+        }
+        let Some(queue) = self.queue.as_ref() else {
+            return;
+        };
+        for span in &self.spans {
+            queue.write_buffer(
+                &span.target,
+                span.offset,
+                &self.arena[span.start..span.start + span.len],
+            );
+        }
+        self.arena.clear();
+        self.spans.clear();
+    }
+}
+
+impl Drop for FrameUploads {
+    fn drop(&mut self) {
+        // A mapped buffer must not outlive the device that owns it. Unmapping
+        // an already unmapped buffer is a validation error, so the state is
+        // tracked with the slot.
+        for slot in &self.slots {
+            if slot.mapped {
+                slot.buffer.unmap();
+            }
+        }
+    }
+}
+
+fn align_up(value: u64) -> u64 {
+    value.div_ceil(COPY_ALIGN) * COPY_ALIGN
+}
+
+#[cfg(test)]
+mod tests;

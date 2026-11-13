@@ -29,77 +29,15 @@ pub struct CoverageViews<'a> {
     pub sample_count: u32,
 }
 
-/// Resident coverage allocation plus its reuse bookkeeping.
-///
-/// One instance per scene target. `ensure` reuses the textures while the key is
-/// unchanged, creates them on first use and replaces them once on resize.
-pub struct CoverageTargets {
-    pool: CoveragePool,
-    attachment: Option<wgpu::Texture>,
+/// One same-key coverage allocation: the multisampled attachment view and its
+/// single-sample resolve view. Each view keeps its texture alive.
+struct CoverageAllocation {
     attachment_view: Option<wgpu::TextureView>,
-    resolved: Option<wgpu::Texture>,
-    resolved_view: Option<wgpu::TextureView>,
-    key: Option<super::CoverageTargetKey>,
+    resolved_view: wgpu::TextureView,
 }
 
-impl std::fmt::Debug for CoverageTargets {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("CoverageTargets")
-            .field("key", &self.key)
-            .field("pool", &self.pool)
-            .finish()
-    }
-}
-
-impl CoverageTargets {
-    /// Empty target set with an explicit byte budget.
-    pub fn new(max_bytes: u64) -> Self {
-        Self {
-            pool: CoveragePool::new(max_bytes),
-            attachment: None,
-            attachment_view: None,
-            resolved: None,
-            resolved_view: None,
-            key: None,
-        }
-    }
-
-    /// Empty target set with the default budget.
-    pub fn with_default_budget() -> Self {
-        Self::new(super::pool::DEFAULT_COVERAGE_BUDGET_BYTES)
-    }
-
-    /// Make the allocation match `spec` and report the reuse outcome.
-    ///
-    /// A reused key creates no texture. A key change validates the replacement
-    /// before publishing it. Dropping the previous handles does not prove the
-    /// GPU memory is free: a bind group or an in-flight submission can still
-    /// reference it, and wgpu releases the texture when the last reference goes
-    /// away. The pool's byte counter is a budget, not a VRAM measurement.
-    ///
-    /// The new key is recorded only after every texture exists, so a failed
-    /// create cannot leave the target advertising a resident allocation it does
-    /// not have.
-    pub fn ensure(
-        &mut self,
-        device: &wgpu::Device,
-        spec: CoverageTargetSpec,
-    ) -> Result<super::CoverageLease, CoverageError> {
-        if self.key == Some(spec.key()) {
-            return self.pool.acquire(spec);
-        }
-        if spec.total_bytes() > self.pool.max_bytes() {
-            return Err(CoverageError::BudgetExceeded {
-                required: spec.total_bytes(),
-                budget: self.pool.max_bytes(),
-            });
-        }
-        // Keep the previous allocation and bookkeeping intact on validation or
-        // allocation failure. Both generations can temporarily coexist; the
-        // pool accounts logical residency, not physical peak VRAM.
-        let validation_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
-        let allocation_scope = device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
-
+impl CoverageAllocation {
+    fn create(device: &wgpu::Device, spec: CoverageTargetSpec) -> Self {
         let format = wgpu_format(spec.format());
         let extent = wgpu::Extent3d {
             width: spec.width(),
@@ -107,8 +45,7 @@ impl CoverageTargets {
             depth_or_array_layers: 1,
         };
         let multisampled = spec.is_multisampled();
-
-        let (attachment, attachment_view) = if multisampled {
+        let attachment_view = if multisampled {
             let attachment = device.create_texture(&wgpu::TextureDescriptor {
                 label: Some("GX coverage MSAA"),
                 size: extent,
@@ -119,12 +56,10 @@ impl CoverageTargets {
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
                 view_formats: &[],
             });
-            let view = attachment.create_view(&wgpu::TextureViewDescriptor::default());
-            (Some(attachment), Some(view))
+            Some(attachment.create_view(&wgpu::TextureViewDescriptor::default()))
         } else {
-            (None, None)
+            None
         };
-
         let resolved = device.create_texture(&wgpu::TextureDescriptor {
             label: Some("GX coverage resolve"),
             size: extent,
@@ -136,41 +71,150 @@ impl CoverageTargets {
             view_formats: &[],
         });
         let resolved_view = resolved.create_view(&wgpu::TextureViewDescriptor::default());
-        let allocation_error = pollster::block_on(allocation_scope.pop());
-        let validation_error = pollster::block_on(validation_scope.pop());
-        if let Some(error) = allocation_error.or(validation_error) {
-            return Err(CoverageError::Allocation(error.to_string()));
+        Self {
+            attachment_view,
+            resolved_view,
         }
-        let lease = self.pool.acquire(spec)?;
-        self.attachment = attachment;
-        self.attachment_view = attachment_view;
-        self.resolved = Some(resolved);
-        self.resolved_view = Some(resolved_view);
-        self.key = Some(spec.key());
-        Ok(lease)
     }
 
-    /// Current views, if an allocation is resident.
-    pub fn views(&self) -> Option<CoverageViews<'_>> {
-        let sample_count = self.key?.sample_count;
-        let resolved = self.resolved_view.as_ref()?;
-        Some(CoverageViews {
+    fn views(&self, sample_count: u32) -> CoverageViews<'_> {
+        let resolved = &self.resolved_view;
+        CoverageViews {
             attachment: if sample_count > 1 {
-                self.attachment_view.as_ref()?
+                self.attachment_view.as_ref().unwrap_or(&self.resolved_view)
             } else {
                 resolved
             },
             resolved,
             sample_count,
-        })
+        }
+    }
+}
+
+/// Resident coverage allocation set plus its reuse bookkeeping.
+///
+/// One instance per scene target. `ensure` reuses the textures while the key is
+/// unchanged, creates them on first use, grows the set when a frame needs more
+/// per-artist targets, and replaces it once on resize. A single-target request
+/// reproduces the original scratch behaviour.
+pub struct CoverageTargets {
+    pool: CoveragePool,
+    allocations: Vec<CoverageAllocation>,
+    key: Option<super::CoverageTargetKey>,
+}
+
+impl std::fmt::Debug for CoverageTargets {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("CoverageTargets")
+            .field("key", &self.key)
+            .field("layers", &self.allocations.len())
+            .field("pool", &self.pool)
+            .finish()
+    }
+}
+
+impl CoverageTargets {
+    /// Empty target set with an explicit byte budget.
+    pub fn new(max_bytes: u64) -> Self {
+        Self {
+            pool: CoveragePool::new(max_bytes),
+            allocations: Vec::new(),
+            key: None,
+        }
+    }
+
+    /// Empty target set with the default budget.
+    pub fn with_default_budget() -> Self {
+        Self::new(super::pool::DEFAULT_COVERAGE_BUDGET_BYTES)
+    }
+
+    /// Whether `layers` same-key targets fit inside the byte budget.
+    pub fn fits(&self, spec: CoverageTargetSpec, layers: u32) -> bool {
+        spec.total_bytes()
+            .checked_mul(u64::from(layers.max(1)))
+            .is_some_and(|bytes| bytes <= self.pool.max_bytes())
+    }
+
+    /// Make the allocation set match `spec` and report the reuse outcome.
+    ///
+    /// A reused key and count creates no texture. New or replacement textures
+    /// are validated before they are published; a failure keeps the previous
+    /// set resident. Dropping the previous handles does not prove the GPU
+    /// memory is free: a bind group or an in-flight submission can still
+    /// reference it, and wgpu releases the texture when the last reference goes
+    /// away. The pool's byte counter is a budget, not a VRAM measurement.
+    pub fn ensure(
+        &mut self,
+        device: &wgpu::Device,
+        spec: CoverageTargetSpec,
+        layers: u32,
+    ) -> Result<super::CoverageLease, CoverageError> {
+        let layers = layers.max(1);
+        if self.key == Some(spec.key()) && self.allocations.len() >= layers as usize {
+            return self.pool.acquire_multi(spec, self.allocations.len() as u32);
+        }
+        let required_bytes = spec.total_bytes().checked_mul(u64::from(layers)).ok_or(
+            CoverageError::BudgetExceeded {
+                required: u64::MAX,
+                budget: self.pool.max_bytes(),
+            },
+        )?;
+        if required_bytes > self.pool.max_bytes() {
+            return Err(CoverageError::BudgetExceeded {
+                required: required_bytes,
+                budget: self.pool.max_bytes(),
+            });
+        }
+        // Keep the previous allocation and bookkeeping intact on validation or
+        // allocation failure. Both generations can temporarily coexist; the
+        // pool accounts logical residency, not physical peak VRAM.
+        let validation_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let allocation_scope = device.push_error_scope(wgpu::ErrorFilter::OutOfMemory);
+        let replace = self.key != Some(spec.key());
+        let mut created = Vec::new();
+        let wanted = if replace {
+            layers as usize
+        } else {
+            layers as usize - self.allocations.len()
+        };
+        for _ in 0..wanted {
+            created.push(CoverageAllocation::create(device, spec));
+        }
+        let allocation_error = pollster::block_on(allocation_scope.pop());
+        let validation_error = pollster::block_on(validation_scope.pop());
+        if let Some(error) = allocation_error.or(validation_error) {
+            return Err(CoverageError::Allocation(error.to_string()));
+        }
+        if replace {
+            self.allocations = created;
+        } else {
+            self.allocations.append(&mut created);
+        }
+        self.key = Some(spec.key());
+        self.pool.acquire_multi(spec, self.allocations.len() as u32)
+    }
+
+    /// Current views of the first target, if an allocation is resident.
+    pub fn views(&self) -> Option<CoverageViews<'_>> {
+        self.views_at(0)
+    }
+
+    /// Current views of target `index`, if it is resident.
+    pub fn views_at(&self, index: usize) -> Option<CoverageViews<'_>> {
+        let sample_count = self.key?.sample_count;
+        self.allocations
+            .get(index)
+            .map(|allocation| allocation.views(sample_count))
+    }
+
+    /// Same-key targets currently resident.
+    pub fn layers(&self) -> usize {
+        self.allocations.len()
     }
 
     /// Drop every texture handle. The next `ensure` creates them again.
     pub fn release(&mut self) {
-        self.attachment = None;
-        self.attachment_view = None;
-        self.resolved = None;
-        self.resolved_view = None;
+        self.allocations.clear();
         self.key = None;
         self.pool.release();
     }
@@ -243,6 +287,52 @@ pub fn begin_coverage_pass<'a>(
     let (x, y, width, height) = scissor.as_wgpu_tuple();
     pass.set_scissor_rect(x, y, width, height);
     Some(pass)
+}
+
+/// Begin the one coverage-atlas pass for a frame.
+///
+/// The whole atlas is cleared once and resolved once; every artist tile is
+/// drawn inside this single pass. The caller sets the per-artist viewport and
+/// translated scissor through its geometry encoder, because those values change
+/// per tile while the attachment and load operation do not.
+pub fn begin_coverage_atlas_pass<'a>(
+    encoder: &'a mut wgpu::CommandEncoder,
+    views: CoverageViews<'a>,
+) -> wgpu::RenderPass<'a> {
+    let multisampled = views.sample_count > 1;
+    let (view, resolve_target) = if multisampled {
+        (views.attachment, Some(views.resolved))
+    } else {
+        (views.resolved, None)
+    };
+    // The resolve target keeps every tile value; the multisampled attachment is
+    // only an intermediate for this pass.
+    let store = if multisampled {
+        wgpu::StoreOp::Discard
+    } else {
+        wgpu::StoreOp::Store
+    };
+    encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+        label: Some("GX coverage atlas pass"),
+        color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+            view,
+            depth_slice: None,
+            resolve_target,
+            ops: wgpu::Operations {
+                load: wgpu::LoadOp::Clear(wgpu::Color {
+                    r: 0.0,
+                    g: 0.0,
+                    b: 0.0,
+                    a: 0.0,
+                }),
+                store,
+            },
+        })],
+        depth_stencil_attachment: None,
+        timestamp_writes: None,
+        occlusion_query_set: None,
+        multiview_mask: None,
+    })
 }
 
 /// Coverage pipelines: the existing stroke vertex stages paired with the

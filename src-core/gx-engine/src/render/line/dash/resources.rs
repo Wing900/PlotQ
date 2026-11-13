@@ -3,6 +3,7 @@
 use std::ops::Range;
 
 use crate::model::Revision;
+use crate::render::upload::FrameUploads;
 
 use super::super::{LineCap, LineError, LineJoin, LineTargetInfo, LineView};
 use super::{GeometryKey, LineDash, MAX_DASH_INTERVALS, PhaseKey, ScaledDash, interval_at_phase};
@@ -70,6 +71,16 @@ struct UniformKey {
     vertex_capacity: u32,
 }
 
+/// Dash compute a frame is about to encode, kept so an abandoned command buffer
+/// can restore the same request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum DashPending {
+    /// The phase scan and every downstream pass must run.
+    Scan,
+    /// The resident phase is still valid; only tessellation must run.
+    Tessellate,
+}
+
 /// Per-line dash state. Solid lines never construct this value.
 pub(crate) struct DashState {
     layouts: DashLayouts,
@@ -96,10 +107,42 @@ impl DashState {
         }
     }
 
+    /// Compute this line would encode if [`Self::encode_compute`] were called.
+    ///
+    /// `None` means either no resident buffers or the resident keys already
+    /// describe the pending request. The integration route records this before
+    /// encoding so an abandoned encoder can restore exactly the same request.
+    pub(crate) fn pending_compute(&self) -> Option<DashPending> {
+        self.buffers.as_ref()?;
+        if self.keys.needs_scan {
+            Some(DashPending::Scan)
+        } else if self.keys.needs_tessellate {
+            Some(DashPending::Tessellate)
+        } else {
+            None
+        }
+    }
+
+    /// Mark the compute recorded by [`Self::pending_compute`] as unencoded.
+    ///
+    /// This is the abort side of the submit protocol: the command buffer was
+    /// dropped, so the next request with the same revision must encode the same
+    /// passes again. A resident phase survives a tessellation-only abort.
+    pub(crate) fn abort_compute(&mut self, pending: DashPending) {
+        if self.buffers.is_none() {
+            return;
+        }
+        match pending {
+            DashPending::Scan => self.keys.invalidate_all(),
+            DashPending::Tessellate => self.keys.invalidate_geometry(),
+        }
+    }
+
     pub(crate) fn update(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
         input: DashUpdateInput<'_>,
     ) -> Result<DashUpdate, LineError> {
         let half_width_px = input.width_px * 0.5;
@@ -200,7 +243,7 @@ impl DashState {
 
         if needs_scan && self.last_run_revision != Some(input.data_revision) {
             let ranges = pack_run_ranges(input.runs)?;
-            queue.write_buffer(&buffers.run_ranges, 0, &ranges);
+            uploads.write(queue, &buffers.run_ranges, 0, &ranges);
             upload_bytes += ranges.len() as u64;
             self.last_run_revision = Some(input.data_revision);
         }
@@ -208,7 +251,7 @@ impl DashState {
         // the requested geometry even when the tessellation itself is cached.
         if self.last_pattern_key != Some(geometry_key) {
             let pattern = pack_pattern(&scaled)?;
-            queue.write_buffer(&buffers.pattern, 0, &pattern);
+            uploads.write(queue, &buffers.pattern, 0, &pattern);
             upload_bytes += pattern.len() as u64;
             self.last_pattern_key = Some(geometry_key);
         }
@@ -243,7 +286,7 @@ impl DashState {
                 run_count,
                 vertex_capacity,
             )?;
-            queue.write_buffer(&buffers.uniform, 0, &uniforms.to_bytes());
+            uploads.write(queue, &buffers.uniform, 0, &uniforms.to_bytes());
             self.last_uniform_key = Some(key);
             upload_bytes += DASH_UNIFORM_BYTES;
         }
@@ -553,6 +596,55 @@ mod tests {
         assert!(!keys.needs_scan);
         assert!(keys.needs_tessellate);
         assert_eq!(keys.request(false, false, phase, changed), (false, true));
+    }
+
+    #[test]
+    fn aborted_compute_is_encoded_again_on_the_same_revision() {
+        let phase = PhaseKey {
+            data_revision: Revision::default(),
+            scale_bits: [64.0_f64.to_bits(), 48.0_f64.to_bits()],
+            period_bits: 25.0_f32.to_bits(),
+        };
+        let geometry = GeometryKey {
+            phase,
+            intervals_px: [0.0; crate::render::line::dash::MAX_DASH_INTERVALS],
+            interval_count: 0,
+            offset_phase_px: 0.0,
+            half_width_bits: 3.0_f32.to_bits(),
+            arc_segments: 16,
+            cap: LineCap::Butt,
+            join: LineJoin::Miter,
+            miter_limit_bits: 4.0_f32.to_bits(),
+        };
+        let mut keys = DashKeyState::default();
+
+        // First frame: both passes are pending, then encoded into a command
+        // buffer that is never submitted.
+        assert_eq!(keys.request(true, false, phase, geometry), (true, true));
+        assert!(keys.commit().is_ok());
+        keys.invalidate_all();
+        assert_eq!(
+            keys.request(false, false, phase, geometry),
+            (true, true),
+            "the retry with the same revision must encode both passes again"
+        );
+        assert!(keys.commit().is_ok());
+        assert_eq!(keys.request(false, false, phase, geometry), (false, false));
+
+        // Update frame: the resident phase stays valid, only tessellation is
+        // pending. Aborting keeps the phase and restores tessellation.
+        let changed = GeometryKey {
+            offset_phase_px: 1.0,
+            ..geometry
+        };
+        assert_eq!(keys.request(false, false, phase, changed), (false, true));
+        assert!(keys.commit().is_ok());
+        keys.invalidate_geometry();
+        let (scan, tessellate) = keys.request(false, false, phase, changed);
+        assert!(!scan, "a resident phase must survive a tessellation abort");
+        assert!(tessellate, "the retry must re-encode tessellation");
+        assert!(keys.commit().is_ok());
+        assert_eq!(keys.request(false, false, phase, changed), (false, false));
     }
 
     #[test]

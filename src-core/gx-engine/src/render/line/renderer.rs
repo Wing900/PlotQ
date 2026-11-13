@@ -1,19 +1,40 @@
 //! Resident line/path ownership and frame command orchestration.
+mod compute;
 mod diagnostics;
-use super::curve::{CurvePipelines, CurveResources, CurveUpdateInput};
+mod prepare;
+use super::curve::{CurvePending, CurvePipelines, CurveResources};
+use super::dash::DashPending;
 use super::dash::pipeline::DashPipelines;
 use super::draw_ranges::{round_pass_ranges, vertex_range};
-use super::frame::{DrawTarget, LineFramePlan, PlannedCurve, PlannedLine, check_plan_binding};
-use super::pipeline::LinePipelines;
-use super::resources::{LineResources, LineUpdateInput};
-use super::{
-    CurveRenderRequest, LineCap, LineCapabilities, LineError, LineJoin, LineRenderRequest,
-    LineTargetInfo, curve, dash, pipeline,
+use super::frame::{
+    DrawTarget, FrameAlphaMode, LineEncodeStats, LineFramePlan, LineRendererInstance, PlannedCurve,
+    PlannedLine, check_plan_binding,
 };
-use crate::draw::clip::{ClipTarget, ScissorAction};
-use crate::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
+use super::pipeline::LinePipelines;
+use super::resources::LineResources;
+use super::{
+    LineCap, LineCapabilities, LineError, LineJoin, LineTargetInfo, SlotEncode, SlotEncodeOutcome,
+    pipeline,
+};
+use crate::draw::clip::{ScissorAction, ScissorRect};
 use crate::model::{LineId, PathId};
-use std::collections::{HashMap, HashSet};
+use crate::render::upload::FrameUploads;
+use compute::ComputeSubmission;
+use std::cell::RefCell;
+use std::collections::HashMap;
+
+/// Compute one frame encoded into a command buffer that has not been submitted
+/// yet.
+///
+/// The record is the abort side of the submit protocol: dropping the encoder
+/// without a submit must restore exactly the passes this frame encoded, while
+/// caches from earlier submitted frames stay resident.
+#[derive(Debug, Default)]
+struct PendingCompute {
+    frame_id: u64,
+    dash: Vec<(LineId, DashPending)>,
+    curves: Vec<(PathId, CurvePending)>,
+}
 
 /// Stateful line entry point. It owns pipelines and per-line resident resources,
 /// never a window, device or queue.
@@ -28,8 +49,52 @@ pub struct LineRenderer {
     sample_count: u32,
     target: Option<LineTargetInfo>,
     frame_id: u64,
+    instance: LineRendererInstance,
+    submission: ComputeSubmission,
     lines: HashMap<LineId, LineResources>,
     paths: HashMap<PathId, CurveResources>,
+    uploads: RefCell<FrameUploads>,
+}
+
+/// Stroke stages selected for one encode call.
+enum Stages<'a> {
+    Color {
+        line: &'a LinePipelines,
+        dash: Option<&'a DashPipelines>,
+    },
+    // The coverage frame loop is the only caller.
+    #[cfg(feature = "experimental-composite")]
+    Coverage(&'a CoverageStages),
+}
+
+impl Stages<'_> {
+    fn line(&self) -> &LinePipelines {
+        match self {
+            Self::Color { line, .. } => line,
+            #[cfg(feature = "experimental-composite")]
+            Self::Coverage(stages) => &stages.line,
+        }
+    }
+
+    fn dash(&self) -> Option<&DashPipelines> {
+        match self {
+            Self::Color { dash, .. } => *dash,
+            #[cfg(feature = "experimental-composite")]
+            Self::Coverage(stages) => stages.dash.as_ref(),
+        }
+    }
+}
+
+/// Coverage-space stroke stages built from D's coverage pipelines.
+///
+/// The four solid stages reuse `LineRenderer`'s stroke bind-group layout, and
+/// the dash stage reuses its dash render layout, so the artist's existing bind
+/// groups and resident buffers bind unchanged. Build once per frame after
+/// prepare and reuse for every slot; the struct holds cheap wgpu handle clones.
+#[cfg(feature = "experimental-composite")]
+pub(crate) struct CoverageStages {
+    line: LinePipelines,
+    dash: Option<DashPipelines>,
 }
 
 impl LineRenderer {
@@ -55,240 +120,17 @@ impl LineRenderer {
             sample_count,
             target: None,
             frame_id: 0,
+            instance: LineRendererInstance::allocate(),
+            submission: ComputeSubmission::default(),
             lines: HashMap::new(),
             paths: HashMap::new(),
+            uploads: RefCell::new(FrameUploads::new()),
         })
-    }
-
-    fn ensure_curve_pipelines(&mut self, device: &wgpu::Device) -> Result<(), LineError> {
-        if self.curve_pipelines.is_none() {
-            self.curve_pipelines = Some(curve::create_pipelines(device)?);
-        }
-        Ok(())
-    }
-
-    fn ensure_dash_pipelines(&mut self, device: &wgpu::Device) -> Result<(), LineError> {
-        if self.dash_pipelines.is_none() {
-            self.dash_pipelines = Some(dash::pipeline::create_pipelines(
-                device,
-                self.format,
-                self.sample_count,
-            )?);
-        }
-        Ok(())
     }
 
     /// Return the explicit capability matrix for this revision.
     pub const fn capabilities() -> LineCapabilities {
         LineCapabilities::CURRENT
-    }
-
-    /// Prepare all line requests and queue their point/uniform writes.
-    ///
-    /// This must run before the outer render pass begins. It does not clear,
-    /// begin a pass, submit or present. Data revisions upload points; view,
-    /// style and target-size changes upload only the uniform. Duplicate
-    /// `LineId` values in one frame are rejected because the uniform is
-    /// per-line, not per-draw. Each successful call advances the plan
-    /// generation; older plans become stale.
-    pub fn prepare_frame(
-        &mut self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-        target: LineTargetInfo,
-        requests: &[LineRenderRequest<'_>],
-    ) -> Result<LineFramePlan, LineError> {
-        self.prepare_frame_with_paths(device, queue, target, requests, &[])
-    }
-
-    /// Prepare line and curve requests into one frame plan.
-    ///
-    /// Both kinds share one generation id and one render pass. Curve control
-    /// points and generated polylines stay resident; the flatten compute passes
-    /// are encoded by [`Self::encode_compute`] only when the expansion is stale.
-    /// A dash pattern on a curve is rejected here instead of falling back to a
-    /// solid stroke.
-    ///
-    /// This entry keeps the historical order (lines, then curves) and requests
-    /// no clip. Use [`Self::prepare_frame_unified`] for explicit slot metadata.
-    pub fn prepare_frame_with_paths(
-        &mut self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-        target: LineTargetInfo,
-        requests: &[LineRenderRequest<'_>],
-        paths: &[CurveRenderRequest<'_>],
-    ) -> Result<LineFramePlan, LineError> {
-        let slots = legacy_slots(requests.len(), paths.len())?;
-        self.prepare_frame_unified(device, queue, target, requests, paths, &slots)
-    }
-
-    /// Prepare lines and paths with explicit per-slot order and clip metadata.
-    ///
-    /// `slots` must contain one [`FrameSlot`] per request, with unique dense
-    /// slot ids, explicit request targets and finite zorders. Frame metadata,
-    /// request ids and static request styles are validated before any resident
-    /// buffer, upload or the frame generation changes. Compute encoding stays in
-    /// [`Self::encode_compute`] and still runs before the render pass.
-    pub fn prepare_frame_unified(
-        &mut self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-        target: LineTargetInfo,
-        requests: &[LineRenderRequest<'_>],
-        paths: &[CurveRenderRequest<'_>],
-        slots: &[FrameSlot],
-    ) -> Result<LineFramePlan, LineError> {
-        self.check_target(target)?;
-        validate_request_set(requests, paths)?;
-        let clip_target = ClipTarget::new(target.width, target.height).map_err(FrameError::Clip)?;
-        let frame = plan_frame(clip_target, requests.len(), paths.len(), slots)?;
-        preflight_requests(requests, paths)?;
-        self.sync_target(target)?;
-        let frame_id = self
-            .frame_id
-            .checked_add(1)
-            .ok_or(LineError::LimitExceeded {
-                resource: "frame id",
-                required: u64::MAX,
-                limit: u64::MAX,
-            })?;
-        self.frame_id = frame_id;
-        let mut plan = LineFramePlan::new(frame_id, target, frame);
-        for (index, request) in requests.iter().enumerate() {
-            let slot = plan.line_slot(index)?;
-            self.prepare_request(device, queue, target, request, slot, &mut plan)?;
-        }
-        for (index, request) in paths.iter().enumerate() {
-            let slot = plan.path_slot(index)?;
-            self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
-        }
-        Ok(plan)
-    }
-
-    fn prepare_curve_request(
-        &mut self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-        target: LineTargetInfo,
-        request: &CurveRenderRequest<'_>,
-        slot: u32,
-        plan: &mut LineFramePlan,
-    ) -> Result<(), LineError> {
-        request.appearance.validate()?;
-        let path = request.path;
-        let style = path.style();
-        if !style.visible || style.width_points == 0.0 {
-            return Ok(());
-        }
-        if style.color[3] != 1.0 {
-            return Err(LineError::UnsupportedTransparency);
-        }
-        let width_px = request.view.width_px(style.width_points)?;
-        if width_px == 0.0 {
-            return Ok(());
-        }
-        let id = path.id();
-        if !self.paths.contains_key(&id) {
-            self.ensure_curve_pipelines(device)?;
-            let compute_layout = self
-                .curve_pipelines
-                .as_ref()
-                .map(|pipelines| pipelines.compute_layout.clone())
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "curve pipelines",
-                })?;
-            let resources = CurveResources::new(
-                request.limits,
-                &self.pipelines.bind_group_layout,
-                &compute_layout,
-            )?;
-            self.paths.insert(id, resources);
-        }
-        let resources = self
-            .paths
-            .get_mut(&id)
-            .ok_or(LineError::InvalidConfiguration {
-                name: "curve resource",
-            })?;
-        let update = resources.update(
-            device,
-            queue,
-            CurveUpdateInput {
-                path,
-                view: &request.view,
-                appearance: request.appearance,
-                tolerance: request.tolerance,
-                limits: request.limits,
-                width_px,
-                target,
-            },
-        )?;
-        if update.is_empty() {
-            return Ok(());
-        }
-        plan.push_curve(slot, update);
-        Ok(())
-    }
-
-    fn prepare_request(
-        &mut self,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-        target: LineTargetInfo,
-        request: &LineRenderRequest<'_>,
-        slot: u32,
-        plan: &mut LineFramePlan,
-    ) -> Result<(), LineError> {
-        let line = request.line;
-        request.appearance.validate()?;
-        let style = line.style();
-        if !style.visible || style.width_points == 0.0 {
-            return Ok(());
-        }
-        if style.color[3] != 1.0 {
-            return Err(LineError::UnsupportedTransparency);
-        }
-        if request.dash.is_some() {
-            self.ensure_dash_pipelines(device)?;
-        }
-        let dash_layouts = self
-            .dash_pipelines
-            .as_ref()
-            .map(|pipelines| pipelines.layouts.clone());
-        let width_px = request.view.width_px(style.width_points)?;
-        if width_px == 0.0 {
-            return Ok(());
-        }
-        let id = line.id();
-        if !self.lines.contains_key(&id) {
-            self.lines
-                .insert(id, LineResources::new(&self.pipelines.bind_group_layout));
-        }
-        let resources = self
-            .lines
-            .get_mut(&id)
-            .ok_or(LineError::InvalidConfiguration {
-                name: "line resource",
-            })?;
-        let update = resources.update(
-            device,
-            queue,
-            LineUpdateInput {
-                line,
-                view: &request.view,
-                appearance: request.appearance,
-                dash: request.dash,
-                dash_layouts: dash_layouts.as_ref(),
-                width_px,
-                target,
-            },
-        )?;
-        if update.runs.is_empty() || update.plan.point_count == 0 {
-            return Ok(());
-        }
-        plan.push(slot, id, update);
-        Ok(())
     }
 
     /// Tell the renderer that the outer target size changed.
@@ -319,12 +161,32 @@ impl LineRenderer {
         if self.target != Some(target) {
             self.target = Some(target);
             self.frame_id = self.frame_id.wrapping_add(1);
+            self.submission.clear_computed();
         }
         Ok(())
     }
 
-    /// Validate that a frame plan still belongs to the current generation and
-    /// target size.
+    /// Next generation id without mutating renderer state.
+    ///
+    /// A target change advances the id once before the prepare increment, so a
+    /// plan prepared for the old size cannot pass the generation check even if
+    /// its stored target were ignored.
+    fn next_frame_id(&self, target: LineTargetInfo) -> Result<u64, LineError> {
+        let mut next = if self.target == Some(target) {
+            self.frame_id
+        } else {
+            self.frame_id.wrapping_add(1)
+        };
+        next = next.checked_add(1).ok_or(LineError::LimitExceeded {
+            resource: "frame id",
+            required: u64::MAX,
+            limit: u64::MAX,
+        })?;
+        Ok(next)
+    }
+
+    /// Validate that a frame plan still belongs to this renderer instance, the
+    /// current generation and the target size.
     ///
     /// This is the same check used by [`Self::encode`] and is exposed for
     /// diagnostics and regression callers.
@@ -332,71 +194,14 @@ impl LineRenderer {
         let current = self.target.ok_or(LineError::InvalidConfiguration {
             name: "renderer target",
         })?;
-        check_plan_binding(plan.frame_id(), self.frame_id, plan.target(), current)
-    }
-
-    /// Encode dash phase scans and tessellation before the render pass.
-    ///
-    /// Solid-only plans encode nothing. Dash plans must call this once after
-    /// [`Self::prepare_frame`] and before [`Self::encode`]; the render entry
-    /// point rejects a plan whose dash compute has not been encoded. The
-    /// compute passes are part of the caller's command encoder and submission.
-    pub fn encode_compute(
-        &mut self,
-        encoder: &mut wgpu::CommandEncoder,
-        plan: &LineFramePlan,
-    ) -> Result<(), LineError> {
-        self.validate_plan(plan)?;
-        if !plan.curve_items().is_empty() {
-            let Self {
-                curve_pipelines,
-                paths,
-                ..
-            } = self;
-            let pipelines = curve_pipelines
-                .as_ref()
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "curve pipelines",
-                })?;
-            for item in plan.curve_items() {
-                let resources = paths
-                    .get_mut(&item.id)
-                    .ok_or(LineError::InvalidConfiguration {
-                        name: "curve resource",
-                    })?;
-                resources.encode_compute(encoder, pipelines)?;
-            }
-        }
-        if !plan.items().iter().any(|item| item.dash) {
-            return Ok(());
-        }
-        let Self {
-            dash_pipelines,
-            lines,
-            ..
-        } = self;
-        let pipelines = dash_pipelines
-            .as_ref()
-            .ok_or(LineError::InvalidConfiguration {
-                name: "dash pipelines",
-            })?;
-        for item in plan.items() {
-            if !item.dash {
-                continue;
-            }
-            let resources = lines
-                .get_mut(&item.id)
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "line resource",
-                })?;
-            let dash = resources
-                .dash_mut()
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "dash resource",
-                })?;
-            dash.encode_compute(encoder, pipelines)?;
-        }
-        Ok(())
+        check_plan_binding(
+            plan.renderer_instance(),
+            self.instance,
+            plan.frame_id(),
+            self.frame_id,
+            plan.target(),
+            current,
+        )
     }
 
     /// Encode all prepared draws into an existing render pass.
@@ -408,50 +213,138 @@ impl LineRenderer {
     /// `Empty` skips the slot without touching the scissor. One Artist's
     /// segment, join, cap, dash and curve sub-passes stay contiguous.
     ///
-    /// A plan prepared before a newer prepare call, a target change, a resource
-    /// removal or a clear returns [`LineError::StaleFramePlan`] or
-    /// [`LineError::PlanTargetMismatch`]. Dash lines require a prior
-    /// [`Self::encode_compute`] call.
+    /// A plan from another renderer returns
+    /// [`LineError::PlanInstanceMismatch`]. A plan prepared before a newer
+    /// prepare call, a target change, a resource removal or a clear returns
+    /// [`LineError::StaleFramePlan`] or [`LineError::PlanTargetMismatch`]. A
+    /// plan from the experimental alpha entry returns
+    /// [`LineError::ExperimentalFrameRequiresCoverage`]. Dash lines require a
+    /// prior [`Self::encode_compute`] call.
     pub fn encode(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
         plan: &LineFramePlan,
     ) -> Result<(), LineError> {
+        self.encode_tracked(pass, plan).map(|_| ())
+    }
+
+    /// Encode all prepared draws and report actual slot and draw counts.
+    ///
+    /// This is the same encoding as [`Self::encode`] with observability added.
+    /// `Empty`-clipped slots contribute no draw and no scissor; a prepared slot
+    /// that is clipped is still reported as prepared.
+    pub fn encode_tracked(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+    ) -> Result<LineEncodeStats, LineError> {
         self.validate_plan(plan)?;
-        for (draw_index, slot) in plan.ordered_slots().iter().enumerate() {
-            match plan.clip_action(draw_index, *slot)? {
-                ScissorAction::SkipDraw => continue,
-                ScissorAction::Set(rect) => {
-                    let (x, y, width, height) = rect.as_wgpu_tuple();
-                    pass.set_scissor_rect(x, y, width, height);
-                }
-            }
-            match plan.prepared(*slot) {
-                Some(DrawTarget::Line(index)) => {
-                    let item = plan
-                        .items()
-                        .get(index)
-                        .ok_or(LineError::InvalidConfiguration { name: "line item" })?;
-                    self.encode_line(pass, item)?;
-                }
-                Some(DrawTarget::Curve(index)) => {
-                    let item = plan
-                        .curve_items()
-                        .get(index)
-                        .ok_or(LineError::InvalidConfiguration { name: "curve item" })?;
-                    self.encode_curve(pass, item)?;
-                }
-                None => {}
-            }
+        if plan.alpha_mode() == FrameAlphaMode::Experimental {
+            return Err(LineError::ExperimentalFrameRequiresCoverage);
         }
-        Ok(())
+        let stages = Stages::Color {
+            line: &self.pipelines,
+            dash: self.dash_pipelines.as_ref(),
+        };
+        self.encode_with_stages(pass, plan, &stages)
+    }
+
+    fn encode_with_stages(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        stages: &Stages<'_>,
+    ) -> Result<LineEncodeStats, LineError> {
+        let mut stats = LineEncodeStats {
+            slots_total: plan.slot_count() as u64,
+            ..LineEncodeStats::default()
+        };
+        for draw_index in 0..plan.ordered_slots().len() {
+            let slot = self.encode_slot_with_stages(pass, plan, draw_index, stages, 0)?;
+            stats.record(slot);
+        }
+        Ok(stats)
+    }
+
+    fn encode_slot_with_stages(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        draw_index: usize,
+        stages: &Stages<'_>,
+        tile_y: u32,
+    ) -> Result<SlotEncode, LineError> {
+        let len = plan.ordered_slots().len();
+        let slot = plan.ordered_slots().get(draw_index).copied().ok_or(
+            LineError::SlotIndexOutOfRange {
+                index: draw_index,
+                len,
+            },
+        )?;
+        let action = plan.clip_action(draw_index, slot)?;
+        let prepared = plan.prepared(slot);
+        let mut result = SlotEncode {
+            prepared: prepared.is_some(),
+            outcome: SlotEncodeOutcome::Unprepared,
+            scissor_set: false,
+            line_draws: 0,
+            curve_draws: 0,
+            dash_draws: 0,
+        };
+        let ScissorAction::Set(rect) = action else {
+            result.outcome = SlotEncodeOutcome::SkippedEmptyClip;
+            return Ok(result);
+        };
+        // An atlas pass translates the whole slot by one integer tile origin:
+        // the same origin is added to the viewport before this call.
+        let tile_rect = if tile_y == 0 {
+            rect
+        } else {
+            let y = rect
+                .y()
+                .checked_add(tile_y)
+                .ok_or(LineError::InvalidConfiguration {
+                    name: "coverage atlas tile origin",
+                })?;
+            ScissorRect::new(rect.x(), y, rect.width(), rect.height()).map_err(|_| {
+                LineError::InvalidConfiguration {
+                    name: "coverage atlas scissor",
+                }
+            })?
+        };
+        let (x, y, width, height) = tile_rect.as_wgpu_tuple();
+        pass.set_scissor_rect(x, y, width, height);
+        result.scissor_set = true;
+        match prepared {
+            Some(DrawTarget::Line(index)) => {
+                let item = plan
+                    .items()
+                    .get(index)
+                    .ok_or(LineError::InvalidConfiguration { name: "line item" })?;
+                let (line_draws, dash_draws) = self.encode_line(pass, item, stages)?;
+                result.line_draws = line_draws;
+                result.dash_draws = dash_draws;
+                result.outcome = SlotEncodeOutcome::Encoded;
+            }
+            Some(DrawTarget::Curve(index)) => {
+                let item = plan
+                    .curve_items()
+                    .get(index)
+                    .ok_or(LineError::InvalidConfiguration { name: "curve item" })?;
+                result.curve_draws = self.encode_curve(pass, item, stages)?;
+                result.outcome = SlotEncodeOutcome::Encoded;
+            }
+            None => {}
+        }
+        Ok(result)
     }
 
     fn encode_line(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
         item: &PlannedLine,
-    ) -> Result<(), LineError> {
+        stages: &Stages<'_>,
+    ) -> Result<(u64, u64), LineError> {
         let resources = self
             .lines
             .get(&item.id)
@@ -464,59 +357,173 @@ impl LineRenderer {
                 name: "line bind group",
             })?;
         if item.dash {
-            let pipelines =
-                self.dash_pipelines
-                    .as_ref()
-                    .ok_or(LineError::InvalidConfiguration {
-                        name: "dash pipelines",
-                    })?;
+            let pipelines = stages.dash().ok_or(LineError::InvalidConfiguration {
+                name: "dash coverage pipeline",
+            })?;
             let dash = resources.dash().ok_or(LineError::InvalidConfiguration {
                 name: "dash resource",
             })?;
             dash.encode_render(pass, pipelines)?;
-            return Ok(());
+            return Ok((0, 1));
         }
+        let line = stages.line();
+        let mut draws = 0_u64;
         pass.set_bind_group(0, bind_group, &[]);
-        pass.set_pipeline(&self.pipelines.segment);
+        pass.set_pipeline(&line.segment);
         for run in &item.runs {
             pass.draw(vertex_range(run.start, run.end)?, 0..1);
+            draws = draws.saturating_add(1);
         }
         if item.join != LineJoin::Round {
-            pass.set_pipeline(&self.pipelines.join);
+            pass.set_pipeline(&line.join);
             for run in &item.runs {
                 pass.draw(vertex_range(run.start, run.end)?, 0..1);
+                draws = draws.saturating_add(1);
             }
         }
         if item.cap == LineCap::Round || item.join == LineJoin::Round {
             let ranges = round_pass_ranges(&item.runs, item.cap, item.join, item.arc_segments)?;
             if item.cap == LineCap::Round && !ranges.caps.is_empty() {
-                pass.set_pipeline(&self.pipelines.disc_cap);
+                pass.set_pipeline(&line.disc_cap);
                 for range in ranges.caps {
                     pass.draw(range, 0..1);
+                    draws = draws.saturating_add(1);
                 }
             }
             if item.join == LineJoin::Round && !ranges.joins.is_empty() {
-                pass.set_pipeline(&self.pipelines.disc_join);
+                pass.set_pipeline(&line.disc_join);
                 for range in ranges.joins {
                     pass.draw(range, 0..1);
+                    draws = draws.saturating_add(1);
                 }
             }
         }
-        Ok(())
+        Ok((draws, 0))
     }
 
     fn encode_curve(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
         item: &PlannedCurve,
-    ) -> Result<(), LineError> {
+        stages: &Stages<'_>,
+    ) -> Result<u64, LineError> {
         let resources = self
             .paths
             .get(&item.id)
             .ok_or(LineError::InvalidConfiguration {
                 name: "curve resource",
             })?;
-        resources.encode_render(pass, &self.pipelines, item.cap, item.join, item.cap_count)
+        resources.encode_render(pass, stages.line(), item.cap, item.join, item.cap_count)?;
+        let mut draws = 2_u64;
+        if item.cap == LineCap::Round && item.cap_count > 0 {
+            draws = draws.saturating_add(1);
+        }
+        Ok(draws)
+    }
+
+    /// Bind-group layout the solid stroke pipelines use.
+    ///
+    /// Coverage pipelines must be created against this layout, so every
+    /// resident line/curve bind group binds to them unchanged.
+    #[cfg(feature = "experimental-composite")]
+    pub(crate) fn stroke_bind_group_layout(&self) -> &wgpu::BindGroupLayout {
+        &self.pipelines.bind_group_layout
+    }
+
+    /// Bind-group layout the dash render stage uses, once dash pipelines exist.
+    ///
+    /// Coverage with dash artists must create its dash stage against this
+    /// layout. `None` means no dash request has been prepared on this renderer.
+    #[cfg(feature = "experimental-composite")]
+    pub(crate) fn dash_render_layout(&self) -> Option<&wgpu::BindGroupLayout> {
+        self.dash_pipelines
+            .as_ref()
+            .map(|pipelines| &pipelines.layouts.render)
+    }
+
+    /// Build the coverage-space stroke stages for one frame.
+    ///
+    /// This does not create pipelines; D owns their creation and passes them
+    /// in. The returned stages borrow no resident point/run/command data and
+    /// can be reused for every slot of the frame.
+    #[cfg(feature = "experimental-composite")]
+    pub(crate) fn coverage_stages(
+        &self,
+        coverage: &super::super::coverage::CoveragePipelines,
+    ) -> Result<CoverageStages, LineError> {
+        let line = LinePipelines {
+            bind_group_layout: self.pipelines.bind_group_layout.clone(),
+            segment: coverage.segment.clone(),
+            join: coverage.join.clone(),
+            disc_cap: coverage.disc_cap.clone(),
+            disc_join: coverage.disc_join.clone(),
+        };
+        let dash = match (&coverage.dash, &self.dash_pipelines) {
+            (Some(render), Some(base)) => Some(DashPipelines {
+                layouts: base.layouts.clone(),
+                scan: base.scan.clone(),
+                tessellate: base.tessellate.clone(),
+                finalize: base.finalize.clone(),
+                render: render.clone(),
+            }),
+            _ => None,
+        };
+        Ok(CoverageStages { line, dash })
+    }
+
+    /// Encode exactly one prepared slot with coverage-space stroke stages.
+    ///
+    /// This reuses the plan's resident points, runs, dash results and curve
+    /// results; it re-runs no prepare and no compute. The plan's resolved clip
+    /// action is applied first, so the coverage pass uses the same
+    /// [`crate::draw::clip::ClipOutcome`] as the composite pass. A slot with an
+    /// `Empty` clip returns [`SlotEncodeOutcome::SkippedEmptyClip`] without
+    /// touching the pass. The caller owns the coverage pass, its clear, its
+    /// resolve and the later composite pass.
+    ///
+    /// The plan must belong to this renderer and current generation/target.
+    #[cfg(feature = "experimental-composite")]
+    pub(crate) fn encode_slot_covered(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        draw_index: usize,
+        stages: &CoverageStages,
+    ) -> Result<SlotEncode, LineError> {
+        self.encode_slot_covered_at(pass, plan, draw_index, stages, 0)
+    }
+
+    /// Encode one prepared slot into tile `tile_y` of a shared coverage atlas.
+    ///
+    /// The plan's uniform viewport stays the scene size, so the vertex stages
+    /// compute the same clip-space geometry as the scene pass. The pass
+    /// viewport is translated to `(0, tile_y)` with the same width and height;
+    /// wgpu maps the unchanged NDC rect into that framebuffer rect, which is an
+    /// exact integer translation. `encode_slot_with_stages` applies the same
+    /// origin to the slot's scissor, so geometry and clip stay aligned.
+    ///
+    /// The caller must have begun a pass whose attachment is at least
+    /// `tile_y + target.height` pixels tall.
+    #[cfg(feature = "experimental-composite")]
+    pub(crate) fn encode_slot_covered_at(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        draw_index: usize,
+        stages: &CoverageStages,
+        tile_y: u32,
+    ) -> Result<SlotEncode, LineError> {
+        self.validate_plan(plan)?;
+        let target = plan.target();
+        pass.set_viewport(
+            0.0,
+            tile_y as f32,
+            target.width as f32,
+            target.height as f32,
+            0.0,
+            1.0,
+        );
+        self.encode_slot_with_stages(pass, plan, draw_index, &Stages::Coverage(stages), tile_y)
     }
 
     /// Drop resident resources for one line. Returns whether an entry existed.
@@ -524,6 +531,7 @@ impl LineRenderer {
         let removed = self.lines.remove(&id).is_some();
         if removed {
             self.frame_id = self.frame_id.wrapping_add(1);
+            self.submission.clear_computed();
         }
         removed
     }
@@ -533,6 +541,7 @@ impl LineRenderer {
         let removed = self.paths.remove(&id).is_some();
         if removed {
             self.frame_id = self.frame_id.wrapping_add(1);
+            self.submission.clear_computed();
         }
         removed
     }
@@ -542,6 +551,7 @@ impl LineRenderer {
         self.lines.clear();
         self.paths.clear();
         self.frame_id = self.frame_id.wrapping_add(1);
+        self.submission.reset();
     }
 
     /// Number of lines with resident CPU/GPU state.
@@ -553,6 +563,12 @@ impl LineRenderer {
     pub fn resident_path_count(&self) -> usize {
         self.paths.len()
     }
+
+    /// Test-only snapshot of the open upload transaction and staging pool.
+    #[cfg(test)]
+    pub(crate) fn upload_state(&self) -> crate::render::upload::UploadState {
+        self.uploads.borrow().state()
+    }
 }
 
 pub(super) fn check_frame_id(prepared: u64, current: u64) -> Result<(), LineError> {
@@ -561,100 +577,4 @@ pub(super) fn check_frame_id(prepared: u64, current: u64) -> Result<(), LineErro
     } else {
         Err(LineError::StaleFramePlan { prepared, current })
     }
-}
-
-/// Historical frame metadata: lines first, then paths, no clip.
-fn legacy_slots(line_count: usize, path_count: usize) -> Result<Vec<FrameSlot>, LineError> {
-    let total = line_count
-        .checked_add(path_count)
-        .ok_or(LineError::InvalidConfiguration {
-            name: "frame slot count",
-        })?;
-    if total > u32::MAX as usize {
-        return Err(LineError::LimitExceeded {
-            resource: "frame slots",
-            required: total as u64,
-            limit: u64::from(u32::MAX),
-        });
-    }
-    let mut slots = Vec::with_capacity(total);
-    for index in 0..line_count {
-        let slot = index as u32;
-        slots.push(FrameSlot {
-            slot,
-            target: FrameTarget::Line(slot),
-            zorder: 0.0,
-            insertion_index: u64::from(slot),
-            clip: None,
-        });
-    }
-    for index in 0..path_count {
-        let slot = (line_count + index) as u32;
-        slots.push(FrameSlot {
-            slot,
-            target: FrameTarget::Path(index as u32),
-            zorder: 0.0,
-            insertion_index: u64::from(slot),
-            clip: None,
-        });
-    }
-    Ok(slots)
-}
-
-fn validate_request_set(
-    requests: &[LineRenderRequest<'_>],
-    paths: &[CurveRenderRequest<'_>],
-) -> Result<(), LineError> {
-    let mut seen = HashSet::new();
-    for request in requests {
-        if !seen.insert(request.line.id()) {
-            return Err(LineError::InvalidConfiguration {
-                name: "duplicate line id",
-            });
-        }
-    }
-    let mut seen_paths = HashSet::new();
-    for request in paths {
-        if request.dash.is_some() {
-            return Err(LineError::Unsupported {
-                feature: "dash curve path",
-            });
-        }
-        if !seen_paths.insert(request.path.id()) {
-            return Err(LineError::InvalidConfiguration {
-                name: "duplicate path id",
-            });
-        }
-    }
-    Ok(())
-}
-
-/// Static request checks that must fail before any resident state changes.
-fn preflight_requests(
-    requests: &[LineRenderRequest<'_>],
-    paths: &[CurveRenderRequest<'_>],
-) -> Result<(), LineError> {
-    for request in requests {
-        request.appearance.validate()?;
-        let style = request.line.style();
-        if !style.visible || style.width_points == 0.0 {
-            continue;
-        }
-        if style.color[3] != 1.0 {
-            return Err(LineError::UnsupportedTransparency);
-        }
-        request.view.width_px(style.width_points)?;
-    }
-    for request in paths {
-        request.appearance.validate()?;
-        let style = request.path.style();
-        if !style.visible || style.width_points == 0.0 {
-            continue;
-        }
-        if style.color[3] != 1.0 {
-            return Err(LineError::UnsupportedTransparency);
-        }
-        request.view.width_px(style.width_points)?;
-    }
-    Ok(())
 }

@@ -1,4 +1,5 @@
 //! Re-derive lifecycle invariants from already collected records.
+use super::scenarios::check_scenarios;
 use super::{
     Envelope, FrozenProbe, PHASES, ProbeResult, ProbeSpec, ResourceBudget, Verdict, valid_sha256,
     validate_spec,
@@ -9,7 +10,8 @@ use super::{
 /// `envelope` is `None` when the harness never wrote one, which means the probe
 /// was not executed for this source and standard. `spec_sha256` is the hash of
 /// the spec bytes the caller actually read; it must match both the frozen probe
-/// identity and the result's own claim.
+/// identity and the result's own claim. `expected_lock_sha256` is hashed from
+/// the current lockfile by the caller, never taken from the result or envelope.
 #[allow(clippy::too_many_arguments)]
 pub fn assess(
     frozen: &FrozenProbe,
@@ -21,6 +23,7 @@ pub fn assess(
     result: Option<&ProbeResult>,
     standard_sha256: &str,
     source_sha256: &str,
+    expected_lock_sha256: &str,
 ) -> (Verdict, Vec<String>) {
     if let Err(error) = validate_spec(spec) {
         return (Verdict::Fail, vec![format!("invalid probe spec: {error}")]);
@@ -34,15 +37,13 @@ pub fn assess(
             )],
         );
     }
-    if spec.paths.len() != frozen.path_count as usize || spec.rounds != frozen.rounds {
+    let object_count = spec.paths.len() + spec.lines.len();
+    if object_count != frozen.path_count as usize || spec.rounds != frozen.rounds {
         return (
             Verdict::Fail,
             vec![format!(
-                "probe spec declares {} paths and {} rounds, frozen identity requires {} and {}",
-                spec.paths.len(),
-                spec.rounds,
-                frozen.path_count,
-                frozen.rounds
+                "probe spec declares {object_count} objects and {} rounds, frozen identity requires {} and {}",
+                spec.rounds, frozen.path_count, frozen.rounds
             )],
         );
     }
@@ -58,8 +59,19 @@ pub fn assess(
             vec!["Resource probe envelope exists without a read result".into()],
         );
     };
-    if envelope.schema_version != 1
-        || !valid_sha256(&envelope.standard_sha256)
+    if !valid_sha256(expected_lock_sha256) {
+        return (
+            Verdict::Fail,
+            vec!["The caller did not supply a valid current lockfile hash".into()],
+        );
+    }
+    if envelope.schema_version != 1 && envelope.schema_version != 2 {
+        return (
+            Verdict::Fail,
+            vec!["Malformed resource evidence identity".into()],
+        );
+    }
+    if !valid_sha256(&envelope.standard_sha256)
         || !valid_sha256(&envelope.source_sha256)
         || !valid_sha256(&envelope.spec_sha256)
         || !valid_sha256(&envelope.result_sha256)
@@ -75,10 +87,12 @@ pub fn assess(
             vec!["Resource result hash does not match the sealed envelope".into()],
         );
     }
-    if envelope.standard_sha256 != standard_sha256 || envelope.source_sha256 != source_sha256 {
+    if result.schema_version != spec.schema_version
+        || envelope.schema_version != result.schema_version
+    {
         return (
-            Verdict::NotRun,
-            vec!["Resource evidence belongs to a different standard or source version".into()],
+            Verdict::Fail,
+            vec!["Resource result, envelope and spec schema versions disagree".into()],
         );
     }
     if envelope.spec_sha256 != frozen.spec_sha256 || result.spec_sha256 != frozen.spec_sha256 {
@@ -87,7 +101,101 @@ pub fn assess(
             vec!["Resource result was produced from a different probe spec".into()],
         );
     }
-    if result.schema_version != 1 || !result.identity.release {
+    let Some(provenance) = result.provenance.as_ref() else {
+        return (
+            Verdict::NotRun,
+            vec![
+                "Resource result has no production-time provenance; a later seal cannot bind it to current source"
+                    .into(),
+            ],
+        );
+    };
+    if !valid_sha256(&provenance.standard_sha256)
+        || !valid_sha256(&provenance.source_sha256)
+        || !valid_sha256(&provenance.spec_sha256)
+        || !valid_sha256(&provenance.lock_sha256)
+        || !valid_sha256(&provenance.program_sha256)
+        || provenance.produced_unix_seconds == 0
+    {
+        return (
+            Verdict::Fail,
+            vec!["Resource result carries a malformed provenance block".into()],
+        );
+    }
+    if provenance.spec_sha256 != frozen.spec_sha256 {
+        return (
+            Verdict::Fail,
+            vec!["Resource provenance names a different probe spec".into()],
+        );
+    }
+    if envelope.standard_sha256 != provenance.standard_sha256
+        || envelope.source_sha256 != provenance.source_sha256
+        || envelope.spec_sha256 != provenance.spec_sha256
+    {
+        return (
+            Verdict::Fail,
+            vec![
+                "Resource envelope identities disagree with the result's production provenance"
+                    .into(),
+            ],
+        );
+    }
+    if let Some(program) = &envelope.program_sha256
+        && program != &provenance.program_sha256
+    {
+        return (
+            Verdict::Fail,
+            vec!["Resource envelope program hash disagrees with production provenance".into()],
+        );
+    }
+    if let Some(lock) = &envelope.lock_sha256
+        && lock != &provenance.lock_sha256
+    {
+        return (
+            Verdict::Fail,
+            vec!["Resource envelope lockfile hash disagrees with production provenance".into()],
+        );
+    }
+    if let Some(produced) = envelope.produced_unix_seconds
+        && produced != provenance.produced_unix_seconds
+    {
+        return (
+            Verdict::Fail,
+            vec!["Resource envelope creation time disagrees with production provenance".into()],
+        );
+    }
+    if spec.schema_version == 2
+        && (envelope.program_sha256.is_none()
+            || envelope.lock_sha256.is_none()
+            || envelope.produced_unix_seconds.is_none())
+    {
+        return (
+            Verdict::Fail,
+            vec![
+                "Schema 2 resource evidence requires program, lock and creation-time identities"
+                    .into(),
+            ],
+        );
+    }
+    if provenance.standard_sha256 != standard_sha256 || provenance.source_sha256 != source_sha256 {
+        return (
+            Verdict::NotRun,
+            vec!["Resource result was produced for a different standard or source version".into()],
+        );
+    }
+    if provenance.lock_sha256 != expected_lock_sha256 {
+        return (
+            Verdict::NotRun,
+            vec!["Resource result was produced against a different dependency lockfile".into()],
+        );
+    }
+    if result.schema_version != 1 && result.schema_version != 2 {
+        return (
+            Verdict::Fail,
+            vec!["Resource result schema_version is unsupported".into()],
+        );
+    }
+    if !result.identity.release {
         return (
             Verdict::Fail,
             vec!["Resource result is not a release-build probe".into()],
@@ -122,7 +230,7 @@ pub fn assess(
     }
     if result.path_count != frozen.path_count
         || result.rounds != frozen.rounds
-        || result.release.len() != frozen.path_count as usize
+        || result.release.len() != object_count
         || result.churn.creations_per_round.len() != frozen.rounds as usize
         || result.churn.resident_after_clear.len() != frozen.rounds as usize
     {
@@ -131,6 +239,10 @@ pub fn assess(
             vec!["Resource result inventory does not match the frozen probe identity".into()],
         );
     }
+
+    let path_count = spec.paths.len() as u32;
+    let line_count = spec.lines.len() as u32;
+    let dash_count = spec.lines.iter().filter(|line| line.dash.is_some()).count() as u32;
     let mut details = Vec::new();
     let mut failed = Vec::new();
     fn check(failed: &mut Vec<String>, name: &str, ok: bool, message: String) {
@@ -142,25 +254,32 @@ pub fn assess(
     let steady = &result.phases[1];
     let update = &result.phases[2];
     let released = &result.phases[3];
+    let empty = &result.phases[3];
     let rebuild = &result.phases[4];
 
     check(
         &mut failed,
         "cold_allocates",
         cold.buffer_creations > 0
-            && cold.curve_command_upload_bytes > 0
-            && cold.curve_count as usize == spec.paths.len()
-            && cold.curve_command_count as usize >= spec.paths.len()
-            && cold.curve_point_capacity > 0
-            && cold.curve_run_count > 0
-            && cold.draw_calls > 0,
+            && cold.draw_calls > 0
+            && cold.curve_count == path_count
+            && cold.line_count == line_count
+            && cold.dash_line_count == dash_count
+            && (path_count == 0
+                || (cold.curve_command_count as usize >= spec.paths.len()
+                    && cold.curve_point_capacity > 0
+                    && cold.curve_run_count > 0))
+            && (line_count == 0 || cold.point_upload_bytes > 0)
+            && (dash_count == 0 || (cold.dash_tessellations > 0 && cold.dash_upload_bytes > 0)),
         format!(
-            "first draw created {} buffers in {} calls, uploaded {} command bytes and reserved {} points for {} paths",
+            "first draw created {} buffers in {} calls, drew {} lines/{} dashes/{} paths, uploaded {} point bytes and {} command bytes",
             cold.buffer_creations,
             cold.draw_calls,
-            cold.curve_command_upload_bytes,
-            cold.curve_point_capacity,
-            cold.curve_count
+            cold.line_count,
+            cold.dash_line_count,
+            cold.curve_count,
+            cold.point_upload_bytes,
+            cold.curve_command_upload_bytes
         ),
     );
     check(
@@ -169,48 +288,77 @@ pub fn assess(
         steady.buffer_creations == 0
             && steady.uploads() == 0
             && steady.curve_expansions == 0
-            && steady.curve_scanned_commands == 0,
+            && steady.curve_scanned_commands == 0
+            && steady.data_point_scans == 0
+            && steady.dash_tessellations == 0
+            && steady.dash_scan_points == 0
+            && steady.draw_calls > 0,
         format!(
-            "identical redraw created {} buffers, uploaded {} bytes, expanded {} times and scanned {} commands",
+            "identical redraw created {} buffers, uploaded {} bytes, scanned {} points and {} commands, expanded {} times, tessellated dashes {} times",
             steady.buffer_creations,
             steady.uploads(),
+            steady.data_point_scans,
+            steady.curve_scanned_commands,
             steady.curve_expansions,
-            steady.curve_scanned_commands
+            steady.dash_tessellations
         ),
     );
     check(
         &mut failed,
         "update_reencodes_once",
         update.buffer_creations == 0
-            && update.curve_command_upload_bytes > 0
-            && update.curve_expansions == frozen.path_count,
+            && update.curve_expansions == path_count
+            && (path_count == 0 || update.curve_command_upload_bytes > 0)
+            && (line_count == 0 || (update.point_upload_bytes > 0 && update.data_point_scans > 0))
+            && update.dash_tessellations == dash_count
+            && (dash_count == 0 || update.dash_upload_bytes > 0),
         format!(
-            "data update created {} buffers, uploaded {} command bytes and expanded {} times",
-            update.buffer_creations, update.curve_command_upload_bytes, update.curve_expansions
+            "data update created {} buffers, uploaded {} point/{} command bytes, scanned {} points, expanded {} of {} paths and tessellated {} of {} dash lines",
+            update.buffer_creations,
+            update.point_upload_bytes,
+            update.curve_command_upload_bytes,
+            update.data_point_scans,
+            update.curve_expansions,
+            path_count,
+            update.dash_tessellations,
+            dash_count
         ),
     );
     check(
         &mut failed,
         "release_returns_to_zero",
-        result.release.iter().all(Option::is_none) && released.resident_paths == 0,
+        result.release.iter().all(Option::is_none)
+            && released.resident_paths == 0
+            && released.resident_lines == 0
+            && empty.resident_paths == 0
+            && empty.resident_lines == 0
+            && empty.draw_calls == 0
+            && empty.curve_count == 0
+            && empty.line_count == 0,
         format!(
-            "after clear, {} of {} paths still report resident state and the empty frame reports {}",
+            "after clear, {} of {} objects still report resident state; the empty frame drew {} lines/{} paths",
             result
                 .release
                 .iter()
                 .filter(|status| status.is_some())
                 .count(),
             result.release.len(),
-            released.resident_paths
+            empty.line_count,
+            empty.curve_count
         ),
     );
     check(
         &mut failed,
         "rebuild_reallocates",
-        rebuild.buffer_creations > 0 && rebuild.curve_command_upload_bytes > 0,
+        rebuild.buffer_creations > 0
+            && rebuild.draw_calls > 0
+            && (path_count == 0 || rebuild.curve_command_upload_bytes > 0)
+            && (line_count == 0 || rebuild.point_upload_bytes > 0),
         format!(
-            "redraw after release created {} buffers and uploaded {} command bytes",
-            rebuild.buffer_creations, rebuild.curve_command_upload_bytes
+            "redraw after release created {} buffers and uploaded {} point/{} command bytes",
+            rebuild.buffer_creations,
+            rebuild.point_upload_bytes,
+            rebuild.curve_command_upload_bytes
         ),
     );
     let first = result
@@ -257,8 +405,10 @@ pub fn assess(
         ));
     }
     details.push(format!(
-        "probe: {} paths, {} rounds, adapter {} / {} / {} driver {} (format {}, {}x MSAA)",
-        result.path_count,
+        "probe: {} paths + {} lines ({} dashed), {} rounds, adapter {} / {} / {} driver {} (format {}, {}x MSAA)",
+        path_count,
+        line_count,
+        dash_count,
         result.rounds,
         result.identity.adapter,
         result.identity.backend,
@@ -267,13 +417,17 @@ pub fn assess(
         result.identity.format,
         result.identity.sample_count
     ));
-    details.push(
-        format!("steady redraw: 0 buffers, 0 upload bytes; update: 0 buffers, {} path expansions; release: 0 resident paths", frozen.path_count),
-    );
+    details.push(format!(
+        "steady redraw: 0 buffers, 0 uploads; update: 0 buffers, {} path expansions and {} dash tessellations; release: 0 resident objects",
+        path_count, dash_count
+    ));
     details.push(format!(
         "measured peak RSS {} bytes, churn working-set growth {} bytes",
         result.churn.peak_rss_bytes, measured_growth
     ));
+    if spec.schema_version == 2 {
+        check_scenarios(&mut failed, &mut details, result, spec);
+    }
     if let Some(limit) = budget.max_peak_rss_bytes {
         check(
             &mut failed,
@@ -297,8 +451,16 @@ pub fn assess(
         details.extend(failed);
         return (Verdict::Fail, details);
     }
+    if spec.schema_version == 1 {
+        details.push(
+            "Schema 1 covers closed paths only; expanded Line2D, dash, capacity, multi-renderer and create/close coverage is required before resource PASS"
+                .into(),
+        );
+        return (Verdict::ReviewRequired, details);
+    }
     if budget.ready() {
         details.push("Frozen resource budgets met".into());
+        details.push("Expanded resource scenario coverage complete".into());
         (Verdict::Pass, details)
     } else {
         details.push("Resource budgets are pending approval; measured values above are the calibration basis".into());

@@ -1,0 +1,461 @@
+//! Request validation, preparation and resident resource updates.
+use super::super::curve::{CurveResources, CurveUpdateInput};
+use super::super::frame::FrameAlphaMode;
+use super::super::resources::{LineResources, LineUpdateInput};
+use super::super::{
+    CurveRenderRequest, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, curve, dash,
+};
+use super::LineRenderer;
+use crate::draw::clip::ClipTarget;
+use crate::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
+use crate::render::upload::FrameToken;
+use std::collections::HashSet;
+
+/// Target and alpha policy for one prepare call.
+#[derive(Clone, Copy)]
+struct PrepareTarget {
+    target: LineTargetInfo,
+    mode: FrameAlphaMode,
+}
+
+impl LineRenderer {
+    fn ensure_curve_pipelines(&mut self, device: &wgpu::Device) -> Result<(), LineError> {
+        if self.curve_pipelines.is_none() {
+            self.curve_pipelines = Some(curve::create_pipelines(device)?);
+        }
+        Ok(())
+    }
+
+    fn ensure_dash_pipelines(&mut self, device: &wgpu::Device) -> Result<(), LineError> {
+        if self.dash_pipelines.is_none() {
+            self.dash_pipelines = Some(dash::pipeline::create_pipelines(
+                device,
+                self.format,
+                self.sample_count,
+            )?);
+        }
+        Ok(())
+    }
+
+    /// Prepare all line requests and queue their point/uniform writes.
+    ///
+    /// This must run before the outer render pass begins. It does not clear,
+    /// begin a pass, submit or present. Data revisions upload points; view,
+    /// style and target-size changes upload only the uniform. Duplicate
+    /// `LineId` values in one frame are rejected because the uniform is
+    /// per-line, not per-draw. Each successful call advances the plan
+    /// generation; older plans become stale.
+    pub fn prepare_frame(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+    ) -> Result<LineFramePlan, LineError> {
+        self.prepare_frame_with_paths(device, queue, target, requests, &[])
+    }
+
+    /// Prepare line and curve requests into one frame plan.
+    ///
+    /// Both kinds share one generation id and one render pass. Curve control
+    /// points and generated polylines stay resident; the flatten compute passes
+    /// are encoded by [`Self::encode_compute`] only when the expansion is stale.
+    /// A dash pattern on a curve is rejected here instead of falling back to a
+    /// solid stroke.
+    ///
+    /// This entry keeps the historical order (lines, then curves) and requests
+    /// no clip. Use [`Self::prepare_frame_unified`] for explicit slot metadata.
+    pub fn prepare_frame_with_paths(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+    ) -> Result<LineFramePlan, LineError> {
+        let slots = legacy_slots(requests.len(), paths.len())?;
+        self.prepare_frame_unified(device, queue, target, requests, paths, &slots)
+    }
+
+    /// Prepare lines and paths with explicit per-slot order and clip metadata.
+    ///
+    /// `slots` must contain one [`FrameSlot`] per request, with unique dense
+    /// slot ids, explicit request targets and finite zorders. Frame metadata,
+    /// request ids and static request styles are validated before any resident
+    /// buffer, upload or the frame generation changes. Compute encoding stays in
+    /// [`Self::encode_compute`] and still runs before the render pass.
+    ///
+    /// # Failure semantics
+    ///
+    /// Target, request-set, frame-metadata and static style checks run before
+    /// the generation/target commit. A failure there leaves the renderer and its
+    /// resident resources unchanged. After the commit, the per-request resource
+    /// updates run in order; a later device, allocation or parameter failure
+    /// keeps the updates already made, keeps the advanced generation, and does
+    /// not make older plans valid again. No automatic rollback is claimed.
+    pub fn prepare_frame_unified(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<LineFramePlan, LineError> {
+        self.prepare_frame_with_mode(
+            device,
+            queue,
+            PrepareTarget {
+                target,
+                mode: FrameAlphaMode::Opaque,
+            },
+            requests,
+            paths,
+            slots,
+        )
+    }
+
+    /// Prepare a frame for the experimental coverage/composite route.
+    ///
+    /// This is the only alpha-enabled prepare entry. It accepts finite style
+    /// alpha in `0..=1`; the default entry keeps rejecting any alpha other than
+    /// `1.0`. The choice is per call and leaves no global state, so a later
+    /// normal frame is unaffected. A plan from this entry is rejected by
+    /// [`Self::encode`] and must be encoded per slot through the coverage
+    /// interface.
+    ///
+    /// Static metadata validation and failure semantics match
+    /// [`Self::prepare_frame_unified`].
+    #[cfg(feature = "experimental-composite")]
+    pub fn prepare_frame_experimental(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<LineFramePlan, LineError> {
+        self.prepare_frame_with_mode(
+            device,
+            queue,
+            PrepareTarget {
+                target,
+                mode: FrameAlphaMode::Experimental,
+            },
+            requests,
+            paths,
+            slots,
+        )
+    }
+
+    fn prepare_frame_with_mode(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        prepare: PrepareTarget,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<LineFramePlan, LineError> {
+        let PrepareTarget { target, mode } = prepare;
+        self.check_target(target)?;
+        validate_request_set(requests, paths)?;
+        let clip_target = ClipTarget::new(target.width, target.height).map_err(FrameError::Clip)?;
+        let frame = plan_frame(clip_target, requests.len(), paths.len(), slots)?;
+        preflight_requests(requests, paths, mode)?;
+        let frame_id = self.next_frame_id(target)?;
+        self.target = Some(target);
+        self.frame_id = frame_id;
+        self.submission.clear_computed();
+        self.uploads
+            .borrow_mut()
+            .begin_frame(FrameToken::new(frame_id), device, queue);
+        let mut plan = LineFramePlan::new(self.instance, frame_id, target, mode, frame);
+        for (index, request) in requests.iter().enumerate() {
+            let slot = plan.line_slot(index)?;
+            self.prepare_request(device, queue, target, request, slot, &mut plan)?;
+        }
+        for (index, request) in paths.iter().enumerate() {
+            let slot = plan.path_slot(index)?;
+            self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
+        }
+        Ok(plan)
+    }
+
+    fn prepare_curve_request(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        request: &CurveRenderRequest<'_>,
+        slot: u32,
+        plan: &mut LineFramePlan,
+    ) -> Result<(), LineError> {
+        request.appearance.validate()?;
+        let path = request.path;
+        let style = path.style();
+        if !style.visible || style.width_points == 0.0 {
+            return Ok(());
+        }
+        check_style_alpha(style.color[3], plan.alpha_mode())?;
+        let width_px = request.view.width_px(style.width_points)?;
+        if width_px == 0.0 {
+            return Ok(());
+        }
+        let id = path.id();
+        if !self.paths.contains_key(&id) {
+            self.ensure_curve_pipelines(device)?;
+            let compute_layout = self
+                .curve_pipelines
+                .as_ref()
+                .map(|pipelines| pipelines.compute_layout.clone())
+                .ok_or(LineError::InvalidConfiguration {
+                    name: "curve pipelines",
+                })?;
+            let resources = CurveResources::new(
+                request.limits,
+                &self.pipelines.bind_group_layout,
+                &compute_layout,
+            )?;
+            self.paths.insert(id, resources);
+        }
+        let resources = self
+            .paths
+            .get_mut(&id)
+            .ok_or(LineError::InvalidConfiguration {
+                name: "curve resource",
+            })?;
+        let mut uploads = self.uploads.borrow_mut();
+        let update = resources.update(
+            device,
+            queue,
+            &mut uploads,
+            CurveUpdateInput {
+                path,
+                view: &request.view,
+                appearance: request.appearance,
+                tolerance: request.tolerance,
+                limits: request.limits,
+                width_px,
+                target,
+            },
+        )?;
+        if update.is_empty() {
+            return Ok(());
+        }
+        plan.push_curve(slot, update);
+        Ok(())
+    }
+
+    fn prepare_request(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        request: &LineRenderRequest<'_>,
+        slot: u32,
+        plan: &mut LineFramePlan,
+    ) -> Result<(), LineError> {
+        let line = request.line;
+        request.appearance.validate()?;
+        let style = line.style();
+        if !style.visible || style.width_points == 0.0 {
+            return Ok(());
+        }
+        check_style_alpha(style.color[3], plan.alpha_mode())?;
+        if request.dash.is_some() {
+            self.ensure_dash_pipelines(device)?;
+        }
+        let dash_layouts = self
+            .dash_pipelines
+            .as_ref()
+            .map(|pipelines| pipelines.layouts.clone());
+        let width_px = request.view.width_px(style.width_points)?;
+        if width_px == 0.0 {
+            return Ok(());
+        }
+        let id = line.id();
+        if !self.lines.contains_key(&id) {
+            self.lines
+                .insert(id, LineResources::new(&self.pipelines.bind_group_layout));
+        }
+        let resources = self
+            .lines
+            .get_mut(&id)
+            .ok_or(LineError::InvalidConfiguration {
+                name: "line resource",
+            })?;
+        let mut uploads = self.uploads.borrow_mut();
+        let update = resources.update(
+            device,
+            queue,
+            &mut uploads,
+            LineUpdateInput {
+                line,
+                view: &request.view,
+                appearance: request.appearance,
+                dash: request.dash,
+                dash_layouts: dash_layouts.as_ref(),
+                width_px,
+                target,
+            },
+        )?;
+        if update.runs.is_empty() || update.plan.point_count == 0 {
+            return Ok(());
+        }
+        plan.push(slot, id, update);
+        Ok(())
+    }
+}
+
+/// Historical frame metadata: lines first, then paths, no clip.
+fn legacy_slots(line_count: usize, path_count: usize) -> Result<Vec<FrameSlot>, LineError> {
+    let total = line_count
+        .checked_add(path_count)
+        .ok_or(LineError::InvalidConfiguration {
+            name: "frame slot count",
+        })?;
+    if total > u32::MAX as usize {
+        return Err(LineError::LimitExceeded {
+            resource: "frame slots",
+            required: total as u64,
+            limit: u64::from(u32::MAX),
+        });
+    }
+    let mut slots = Vec::with_capacity(total);
+    for index in 0..line_count {
+        let slot = index as u32;
+        slots.push(FrameSlot {
+            slot,
+            target: FrameTarget::Line(slot),
+            zorder: 0.0,
+            insertion_index: u64::from(slot),
+            clip: None,
+        });
+    }
+    for index in 0..path_count {
+        let slot = (line_count + index) as u32;
+        slots.push(FrameSlot {
+            slot,
+            target: FrameTarget::Path(index as u32),
+            zorder: 0.0,
+            insertion_index: u64::from(slot),
+            clip: None,
+        });
+    }
+    Ok(slots)
+}
+
+fn validate_request_set(
+    requests: &[LineRenderRequest<'_>],
+    paths: &[CurveRenderRequest<'_>],
+) -> Result<(), LineError> {
+    let mut seen = HashSet::new();
+    for request in requests {
+        if !seen.insert(request.line.id()) {
+            return Err(LineError::InvalidConfiguration {
+                name: "duplicate line id",
+            });
+        }
+    }
+    let mut seen_paths = HashSet::new();
+    for request in paths {
+        if request.dash.is_some() {
+            return Err(LineError::Unsupported {
+                feature: "dash curve path",
+            });
+        }
+        if !seen_paths.insert(request.path.id()) {
+            return Err(LineError::InvalidConfiguration {
+                name: "duplicate path id",
+            });
+        }
+    }
+    Ok(())
+}
+
+/// Apply the frame's alpha policy to one visible request.
+fn check_style_alpha(alpha: f32, mode: FrameAlphaMode) -> Result<(), LineError> {
+    match mode {
+        FrameAlphaMode::Opaque => {
+            if alpha == 1.0 {
+                Ok(())
+            } else {
+                Err(LineError::UnsupportedTransparency)
+            }
+        }
+        FrameAlphaMode::Experimental => {
+            if alpha.is_finite() && (0.0..=1.0).contains(&alpha) {
+                Ok(())
+            } else {
+                Err(LineError::InvalidAlpha { alpha })
+            }
+        }
+    }
+}
+
+/// Static request checks that must fail before any resident state changes.
+fn preflight_requests(
+    requests: &[LineRenderRequest<'_>],
+    paths: &[CurveRenderRequest<'_>],
+    mode: FrameAlphaMode,
+) -> Result<(), LineError> {
+    for request in requests {
+        request.appearance.validate()?;
+        let style = request.line.style();
+        if !style.visible || style.width_points == 0.0 {
+            continue;
+        }
+        check_style_alpha(style.color[3], mode)?;
+        request.view.width_px(style.width_points)?;
+    }
+    for request in paths {
+        request.appearance.validate()?;
+        let style = request.path.style();
+        if !style.visible || style.width_points == 0.0 {
+            continue;
+        }
+        check_style_alpha(style.color[3], mode)?;
+        request.view.width_px(style.width_points)?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{FrameAlphaMode, check_style_alpha};
+    use crate::render::line::LineError;
+
+    #[test]
+    fn opaque_policy_rejects_non_unit_alpha() {
+        assert!(check_style_alpha(1.0, FrameAlphaMode::Opaque).is_ok());
+        assert!(matches!(
+            check_style_alpha(0.5, FrameAlphaMode::Opaque),
+            Err(LineError::UnsupportedTransparency)
+        ));
+    }
+
+    #[test]
+    fn experimental_policy_accepts_finite_unit_interval_alpha() {
+        assert!(check_style_alpha(0.0, FrameAlphaMode::Experimental).is_ok());
+        assert!(check_style_alpha(0.25, FrameAlphaMode::Experimental).is_ok());
+        assert!(check_style_alpha(1.0, FrameAlphaMode::Experimental).is_ok());
+    }
+
+    #[test]
+    fn experimental_policy_rejects_non_finite_or_out_of_range_alpha() {
+        assert!(matches!(
+            check_style_alpha(f32::NAN, FrameAlphaMode::Experimental),
+            Err(LineError::InvalidAlpha { .. })
+        ));
+        assert!(matches!(
+            check_style_alpha(1.5, FrameAlphaMode::Experimental),
+            Err(LineError::InvalidAlpha { .. })
+        ));
+        assert!(matches!(
+            check_style_alpha(-0.1, FrameAlphaMode::Experimental),
+            Err(LineError::InvalidAlpha { .. })
+        ));
+    }
+}

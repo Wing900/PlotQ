@@ -779,6 +779,18 @@ fn resource_gate(
         Ok(envelope) => envelope,
         Err(error) => return (Status::Fail, vec![error]),
     };
+    let expected_lock_sha256 = match workspace_path(root, crate::resources::PROBE_LOCK)
+        .map_err(|error| error.to_string())
+        .and_then(|path| sha256(&path).map_err(|error| error.to_string()))
+    {
+        Ok(hash) => hash,
+        Err(error) => {
+            return (
+                Status::Fail,
+                vec![format!("Cannot hash the frozen probe lockfile: {error}")],
+            );
+        }
+    };
     let (verdict, mut details) = crate::resources::assess(
         &config.probe,
         config.budget,
@@ -789,6 +801,7 @@ fn resource_gate(
         result.as_ref(),
         standard_hash,
         source_hash,
+        &expected_lock_sha256,
     );
     details.insert(0, format!("Resource probe verdict {}", verdict.id()));
     let status = match verdict {

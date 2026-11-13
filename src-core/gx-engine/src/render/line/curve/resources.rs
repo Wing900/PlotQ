@@ -8,6 +8,7 @@
 //! subdivision limits are unchanged, so pure panning re-uploads nothing.
 
 use crate::model::{LineStyle, Path2D, PathId, Revision};
+use crate::render::upload::FrameUploads;
 
 use super::super::pipeline::LinePipelines;
 use super::super::prepare::LineView;
@@ -144,6 +145,62 @@ struct RenderKey {
     arc_segments: u32,
 }
 
+/// Curve compute a frame is about to encode, kept so an abandoned command
+/// buffer can restore the same request.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum CurvePending {
+    /// Only the indirect-args pass must run.
+    Args,
+    /// Flatten, scan, emit and args must all run.
+    Expansion,
+}
+
+/// Pending compute flags for one path.
+#[derive(Debug, Clone, Copy, Default)]
+pub(crate) struct CurveComputeState {
+    expansion_pending: bool,
+    args_pending: bool,
+}
+
+impl CurveComputeState {
+    /// Compute that [`CurveResources::encode_compute`] would encode.
+    pub(crate) const fn pending(self) -> Option<CurvePending> {
+        if self.expansion_pending {
+            Some(CurvePending::Expansion)
+        } else if self.args_pending {
+            Some(CurvePending::Args)
+        } else {
+            None
+        }
+    }
+
+    pub(crate) const fn expansion_pending(self) -> bool {
+        self.expansion_pending
+    }
+
+    pub(crate) fn request_args(&mut self) {
+        self.args_pending = true;
+    }
+
+    pub(crate) fn request_expansion(&mut self) {
+        self.expansion_pending = true;
+        self.args_pending = true;
+    }
+
+    pub(crate) fn encoded(&mut self) {
+        self.expansion_pending = false;
+        self.args_pending = false;
+    }
+
+    /// Restore the request an abandoned encoder had marked encoded.
+    pub(crate) fn abort(&mut self, pending: CurvePending) {
+        match pending {
+            CurvePending::Args => self.request_args(),
+            CurvePending::Expansion => self.request_expansion(),
+        }
+    }
+}
+
 /// Resident GPU state for one path id.
 pub(crate) struct CurveResources {
     preparer: CurvePreparer,
@@ -155,8 +212,7 @@ pub(crate) struct CurveResources {
     written_params: Option<CurveParams>,
     resident_command_count: u32,
     written_render_key: Option<RenderKey>,
-    expansion_pending: bool,
-    args_pending: bool,
+    compute: CurveComputeState,
     resident_data_revision: Option<Revision>,
 }
 
@@ -176,8 +232,7 @@ impl CurveResources {
             written_params: None,
             resident_command_count: 0,
             written_render_key: None,
-            expansion_pending: false,
-            args_pending: false,
+            compute: CurveComputeState::default(),
             resident_data_revision: None,
         })
     }
@@ -201,6 +256,7 @@ impl CurveResources {
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
         input: CurveUpdateInput<'_>,
     ) -> Result<CurveUpdate, LineError> {
         let path = input.path;
@@ -252,8 +308,7 @@ impl CurveResources {
             self.resident_expansion = None;
             self.written_params = None;
             self.written_render_key = None;
-            self.expansion_pending = false;
-            self.args_pending = false;
+            self.compute = CurveComputeState::default();
             self.resident_data_revision = None;
             self.resident_command_count = 0;
             return Ok(update);
@@ -342,16 +397,16 @@ impl CurveResources {
         let data_changed =
             outcome.data_changed || self.resident_data_revision != Some(prepared.data_revision());
         if data_changed || rebuilt.commands {
-            write_commands(queue, &buffers.commands, prepared)?;
+            write_commands(queue, uploads, &buffers.commands, prepared)?;
             update.command_upload_bytes = required_commands;
             self.resident_data_revision = Some(prepared.data_revision());
         }
         if (data_changed || rebuilt.caps) && cap_count > 0 {
-            write_local_points(queue, &buffers.caps, prepared.cap_points())?;
+            write_local_points(queue, uploads, &buffers.caps, prepared.cap_points())?;
             update.cap_upload_bytes = required_caps;
         }
         if data_changed || rebuilt.counts || outcome.capacity_changed {
-            write_u32s(queue, &buffers.counts, prepared.bounds())?;
+            write_u32s(queue, uploads, &buffers.counts, prepared.bounds())?;
             update.bound_upload_bytes = required_counts;
         }
         self.resident_command_count = command_count;
@@ -387,12 +442,12 @@ impl CurveResources {
                     name: "curve compute parameters",
                 });
             }
-            queue.write_buffer(&buffers.params, 0, &params.to_bytes());
+            uploads.write(queue, &buffers.params, 0, &params.to_bytes());
             self.written_params = Some(params);
-            self.args_pending = true;
+            self.compute.request_args();
             if expansion_changed {
                 self.resident_expansion = Some(expansion_key);
-                self.expansion_pending = true;
+                self.compute.request_expansion();
             }
         }
 
@@ -407,11 +462,11 @@ impl CurveResources {
             arc_segments,
         };
         if self.written_render_key != Some(render_key) {
-            queue.write_buffer(&buffers.uniform, 0, &uniforms.to_bytes());
+            uploads.write(queue, &buffers.uniform, 0, &uniforms.to_bytes());
             self.written_render_key = Some(render_key);
             update.uniform_upload_bytes = UNIFORM_BYTES;
         }
-        update.expansion_encoded = self.expansion_pending;
+        update.expansion_encoded = self.compute.expansion_pending();
         Ok(update)
     }
 }
@@ -437,14 +492,33 @@ fn cap_vertex_count(arc_segments: u32, cap_count: u32) -> Result<u32, LineError>
 }
 
 impl CurveResources {
+    /// Compute this path would encode if [`Self::encode_compute`] were called.
+    ///
+    /// `None` means no resident buffers or nothing pending. The integration
+    /// route records this before encoding so an abandoned encoder can restore
+    /// exactly the same request.
+    pub(crate) fn pending_compute(&self) -> Option<CurvePending> {
+        self.buffers.as_ref()?;
+        self.compute.pending()
+    }
+
+    /// Mark the compute recorded by [`Self::pending_compute`] as unencoded.
+    ///
+    /// A tessellation-only request keeps the resident expansion flags clear.
+    pub(crate) fn abort_compute(&mut self, pending: CurvePending) {
+        if self.buffers.is_some() {
+            self.compute.abort(pending);
+        }
+    }
+
     pub(crate) fn encode_compute(
         &mut self,
         encoder: &mut wgpu::CommandEncoder,
         pipelines: &CurvePipelines,
     ) -> Result<(), LineError> {
-        if !self.expansion_pending && !self.args_pending {
+        let Some(pending) = self.compute.pending() else {
             return Ok(());
-        }
+        };
         let buffers = self
             .buffers
             .as_ref()
@@ -455,7 +529,7 @@ impl CurveResources {
             .resident_command_count
             .div_ceil(COMMAND_WORKGROUP)
             .max(1);
-        if self.expansion_pending {
+        if pending == CurvePending::Expansion {
             encoder.clear_buffer(&buffers.stats, 0, Some(CURVE_STATS_BYTES));
             // Zero is not a valid generated run id, so the cleared tail never
             // looks like a continuation of the last run.
@@ -482,8 +556,7 @@ impl CurveResources {
             pass.set_pipeline(&pipelines.args);
             pass.dispatch_workgroups(1, 1, 1);
         }
-        self.expansion_pending = false;
-        self.args_pending = false;
+        self.compute.encoded();
         Ok(())
     }
 
@@ -526,7 +599,10 @@ impl CurveResources {
 }
 #[cfg(test)]
 mod tests {
-    use super::{COMMAND_STRIDE_BYTES, CURVE_PARAMS_BYTES, CurveParams, CurveStatus};
+    use super::{
+        COMMAND_STRIDE_BYTES, CURVE_PARAMS_BYTES, CurveComputeState, CurveParams, CurvePending,
+        CurveStatus,
+    };
 
     #[test]
     fn command_stride_matches_wgsl_layout() {
@@ -596,5 +672,46 @@ mod tests {
         };
         assert!(!status.is_clean());
         assert_eq!(status.bits & CurveStatus::LEAVES, 0);
+    }
+
+    #[test]
+    fn aborted_expansion_is_encoded_again_on_the_same_revision() {
+        let mut compute = CurveComputeState::default();
+        assert_eq!(compute.pending(), None);
+
+        // First frame: the whole chain is pending, then encoded into a command
+        // buffer that is never submitted.
+        compute.request_expansion();
+        assert_eq!(compute.pending(), Some(CurvePending::Expansion));
+        compute.encoded();
+        assert_eq!(compute.pending(), None);
+        compute.abort(CurvePending::Expansion);
+        assert_eq!(
+            compute.pending(),
+            Some(CurvePending::Expansion),
+            "the retry with the same revision must run the whole chain again"
+        );
+        compute.encoded();
+        assert_eq!(compute.pending(), None);
+    }
+
+    #[test]
+    fn aborted_args_pass_keeps_the_resident_expansion() {
+        let mut compute = CurveComputeState::default();
+        compute.request_args();
+        assert_eq!(compute.pending(), Some(CurvePending::Args));
+        compute.encoded();
+        compute.abort(CurvePending::Args);
+        assert_eq!(
+            compute.pending(),
+            Some(CurvePending::Args),
+            "only the args pass must be re-encoded"
+        );
+        assert!(!compute.expansion_pending());
+        compute.encoded();
+
+        // A path whose compute was already resident is not part of the abort
+        // record and stays clean.
+        assert_eq!(compute.pending(), None);
     }
 }

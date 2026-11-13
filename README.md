@@ -10,7 +10,11 @@
 
 ## 开发前必读
 
-2026-11-12 C04 第二轮集成：统一顺序/矩形裁剪已接入 LineRenderer、Surface 与 Offscreen；Alpha 的覆盖率/encoded Source-over 模块由 `experimental-composite` 显式编译，但透明帧尚未接线，默认入口继续拒绝透明输入。C03 资源证据读取 adapter 已接到统一工具，现有标准未配置资源证据、未运行 probe，仍为 NOT_RUN。当前仅完成构建与静态检查，C04 未完成。见 [四人交付审查与集成记录](reports/2026-11-12-c04-integration-review.md)；[第一轮审查](reports/2026-11-12-c04-parallel-review.md) 保留历史。
+2026-11-12 主代理已实际执行 C04 验收：399项正式回归和6项额外GPU用例通过，17帧图像/14个负例无硬失败，窗口8帧及资源复用检查已跑。修正更新协议后的5轮配对中，当前5-Artist透明合成场景GX约为Agg的2.1倍（alpha更新）/4.0倍（几何更新）耗时；双方均无像素读回。整体保持REVIEW_REQUIRED，功能可继续集成，提速目标尚未达到。详见 [本次验收结论与证据](reports/2026-11-12-c04-owner-acceptance.md)。
+
+2026-11-13 主代理性能调查：C04 每帧 alpha/geometry 分别执行 5/25 次小上传，共 160/920 B；隔离 batch staging spike 保持绘制数学与 MSAA4，三轮 geometry 耗时降低 44.8%–48.6%，六组末帧 A/B PNG 哈希一致。产品尚未接入该优化。归因、GPU timestamps、复现证据与模块化实施建议见 [C04 性能调查](reports/2026-11-13-c04-performance-diagnosis.md)。
+
+2026-11-12 C04 第四轮集成：透明帧执行器已通过逐 slot `LineCoverageSource` 连接真实 resident geometry（实线、Round、Dash、Curve），并在 `experimental-composite` 下增加显式实验入口 `OffscreenRenderer::draw_frame_composite` / `export_composite_scene` 与 `SurfaceRenderer::draw_frame_composite`。普通 opaque 入口与单 pass 快路径未变，窗口显示不读回像素，首次 Dash 的 coverage pipeline 更新已定义。状态为**已实现、已编译、未运行**：透明帧仍未 GPU 验证，C03/C04 尚未验收。本轮只做 check/clippy/fmt 与 Python 静态语法检查。见 [本轮集成交接](reports/2026-11-12-c04-integration-ds.md)；[第三轮审查](reports/2026-11-12-c04-finish-review.md)、[第二轮集成](reports/2026-11-12-c04-integration-review.md) 与 [第一轮审查](reports/2026-11-12-c04-parallel-review.md) 保留历史。
 
 **2026-11-11 主路线决定与执行：折线采用 GPU 坐标变换与几何展开，参考同级只读源码 `../pygfx/`。旧 lyon/CPU 三角化实现、旧 mesh render/stroke 管线、lyon 直接依赖及旧 mesh 专用测试/可执行实验已实际删除；不建设 CPU fallback，不保留兼容 mesh。新 `render/line/` 已实现 CPU finite-run、重复点折叠、f64 anchor/f32 local 编码、静态 WGSL segment/join 两条 triangle strip、Surface/离屏同帧接入与 typed precision 拒绝。** 迁移与验收见 [GPU 折线主路线](docx/12-gpu-line-primary-route.md) 和 [本次验证交接](reports/2026-11-11-gpu-line-validation.md)。
 
@@ -103,7 +107,7 @@ matplotlib-GX-dev/
 - `src-core/gx-engine/`：crate `matplotlib-gx-core`，已实现 model、solve 的 LinearTransform 与线性轴刻度、geometry 的 finite-run 分段，以及 `gpu` feature 下的 `render/line` 首版 2D GPU 折线。旧 `geometry::StrokeGenerator`、旧 `render::stroke`、`StrokeMesh` 和 lyon 直接依赖已删除。首版覆盖 anchor/local prepare、静态 WGSL、MSAA target 接入、多 run/多线同帧编码；Butt/Square/Miter/Bevel 每条 run 两条 strip，合计 12N 顶点、2 draw/run；Round 另加 triangle-list 圆盘 fan；Dash 通过独立 `LineDash` 请求、GPU 相位扫描与三角化实现 pattern/offset 及 dash cap/join。`render/line/curve/` 承载 `Path2D` 的 LineTo/QuadTo/CubicTo/CLOSEPOLY：GPU count→scan→emit 展开复用 Agg `curve4_div` 的屏幕空间 flatness 判据，默认 0.25 px 容差，帧缓存按视图失效；闭合子路径把首尾在生成点层面重复，接缝因此是普通内部 join，`RUN_CLOSED` 位关闭 Square cap 外扩，全闭合路径不产生 cap 点；曲线或闭合路径与 Dash 组合明确拒绝。透明与 CPU fallback 明确不支持。compile、其余 scale/layout/text 求解、draw、runtime 按后续任务建设。
 - `src-core/gx-python/`：尚未创建；未来用 PyO3 处理数组和生命周期边界，导出 `matplotlib_gx._native`，届时接入 maturin。
 
-`solve` 负责 Scale、Transform、Axis、Layout、Text；当前已有 experimental 的 LinearTransform 与 `solve::axis` 刻度/格式化子集，`render` 负责 GPU 目标与绘制边界。Python 薄层不新增几何、刻度、布局算法热循环。Cargo workspace 已建立，包含核心与独立实验 crate，默认成员仅核心。wgpu 30.0.1 通过核心可选 `gpu` feature 接入（默认构建不含设备依赖）。Surface/离屏目标、MSAA 4x resolve 与显式读回保留；新 GPU line 绘制、透明、clip、轴绘制与文字仍不在已实现范围内；`solve::axis` 仅提供独立的刻度数值与标签结果。pyproject.toml 和 Python 绑定按需建设。
+`solve` 负责 Scale、Transform、Axis、Layout、Text；当前已有 experimental 的 LinearTransform 与 `solve::axis` 刻度/格式化子集，`render` 负责 GPU 目标与绘制边界。Python 薄层不新增几何、刻度、布局算法热循环。Cargo workspace 已建立，包含核心与独立实验 crate，默认成员仅核心。wgpu 30.0.1 通过核心可选 `gpu` feature 接入（默认构建不含设备依赖）。Surface/离屏目标、MSAA 4x resolve 与显式读回保留；默认 opaque 路线仍拒绝透明，透明仅由 `experimental-composite` 的显式 Offscreen/Surface 入口提供且未 GPU 验证；轴绘制与文字仍不在已实现范围内；`solve::axis` 仅提供独立的刻度数值与标签结果。pyproject.toml 和 Python 绑定按需建设。
 
 Chart IR / FrameProgram 是架构候选。先允许直接 Rust 批量执行，再根据证据决定编译层深度。完整重算应能工作；增量计算和结果缓存独立评估。禁止把语言替换视为自动提速证明。
 

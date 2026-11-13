@@ -20,7 +20,8 @@ pub use types::{
 };
 
 pub(crate) use resources::{
-    CURVE_STATS_BYTES, CurveResources, CurveUpdate, CurveUpdateInput, GENERATED_POINT_STRIDE_BYTES,
+    CURVE_STATS_BYTES, CurvePending, CurveResources, CurveUpdate, CurveUpdateInput,
+    GENERATED_POINT_STRIDE_BYTES,
 };
 
 pub use prepare::{CurvePreparer, PrepareCurveOutcome, PreparedCurve};

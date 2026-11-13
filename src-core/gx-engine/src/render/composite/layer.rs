@@ -53,6 +53,23 @@ pub enum Paint {
     Color(Srgba8),
 }
 
+/// Paint and alpha supplied for one experimental frame slot.
+///
+/// The integration entry derives the geometry kind, the clip and the prepared
+/// draw count from the prepared line plan, so a caller cannot disagree with the
+/// resident geometry. A slot with no prepared resident geometry is planned as
+/// [`Paint::None`] and performs no pass, even when this value says otherwise.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LayerPaint {
+    /// Artist frame slot, matching one `draw::frame::FrameSlot`.
+    pub slot: u32,
+    /// Paint or Matplotlib `"none"`.
+    pub paint: Paint,
+    /// Matplotlib artist alpha. `None` inherits the color alpha; `Some(a)`
+    /// overrides it, including `Some(0.0)`.
+    pub alpha: Option<f32>,
+}
+
 /// Which prepared geometry an artist draws.
 ///
 /// Reporting only: the coverage stage re-issues whatever draws the color stage
@@ -243,6 +260,20 @@ impl CompositePlan {
         self.entries.is_empty()
     }
 
+    /// Whether this frame needs the coverage/composite route.
+    ///
+    /// The default opaque path stays in place while every visible entry has a
+    /// resolved source alpha of exactly one. One translucent entry selects the
+    /// ordered coverage route for the whole frame, so opaque and transparent
+    /// artists keep their interleaved order and one colour protocol. A fully
+    /// clipped or zero-alpha translucent entry still selects the route; the
+    /// cost is one unused coverage path, never a wrong order.
+    pub fn needs_composite_route(&self) -> bool {
+        self.entries
+            .iter()
+            .any(|entry| entry.layer.is_visible() && entry.layer.resolved_source_alpha() < 1.0)
+    }
+
     /// Decide whether one entry produces work.
     ///
     /// `Ok(())` means "encode a coverage pass and a composite pass". `Err`
@@ -282,12 +313,27 @@ mod tests {
     }
 
     fn layer(alpha: Option<f32>) -> ArtistLayer {
+        layer_at(1, 128, alpha)
+    }
+
+    /// One artist at an explicit slot with an explicit paint colour alpha.
+    fn layer_at(slot: u32, color_alpha: u8, alpha: Option<f32>) -> ArtistLayer {
         ArtistLayer {
-            slot: 1,
-            paint: Paint::Color(color(128)),
+            slot,
+            paint: Paint::Color(color(color_alpha)),
             alpha,
             geometry: GeometryKind::Line,
         }
+    }
+
+    /// An artist whose paint and resolved alpha are both fully opaque.
+    fn opaque_layer(slot: u32) -> ArtistLayer {
+        layer_at(slot, 255, None)
+    }
+
+    /// An artist whose paint is opaque and whose artist alpha is one half.
+    fn translucent_layer(slot: u32) -> ArtistLayer {
+        layer_at(slot, 255, Some(0.5))
     }
 
     #[test]
@@ -341,6 +387,40 @@ mod tests {
             plan.push(not_finite, ClipOutcome::Unclipped),
             Err(super::super::CompositeError::InvalidAlpha)
         ));
+    }
+
+    #[test]
+    fn one_translucent_layer_selects_the_ordered_route() {
+        let mut opaque = CompositePlan::new(Background::WHITE);
+        assert!(opaque.push(opaque_layer(0), ClipOutcome::Unclipped).is_ok());
+        assert!(!opaque.needs_composite_route());
+
+        let mut mixed = CompositePlan::new(Background::WHITE);
+        assert!(mixed.push(opaque_layer(0), ClipOutcome::Unclipped).is_ok());
+        assert!(
+            mixed
+                .push(translucent_layer(1), ClipOutcome::Unclipped)
+                .is_ok()
+        );
+        assert!(mixed.needs_composite_route());
+
+        // An absent artist alpha inherits the paint alpha, so this layer is
+        // translucent even though no artist alpha was supplied.
+        let mut inherited = CompositePlan::new(Background::WHITE);
+        assert!(
+            inherited
+                .push(layer_at(0, 128, None), ClipOutcome::Unclipped)
+                .is_ok()
+        );
+        assert!(inherited.needs_composite_route());
+
+        let mut hidden = CompositePlan::new(Background::WHITE);
+        assert!(
+            hidden
+                .push(layer_at(0, 255, Some(0.0)), ClipOutcome::Unclipped)
+                .is_ok()
+        );
+        assert!(!hidden.needs_composite_route());
     }
 
     #[test]

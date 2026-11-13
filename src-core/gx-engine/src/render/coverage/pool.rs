@@ -1,16 +1,24 @@
-//! Coverage target reuse: one scratch allocation, resize on key change only.
+//! Coverage target reuse: a same-key target set, resized only when the requested
+//! layer count grows.
 //!
-//! Artists are composited in order, so a single coverage scratch is enough:
-//! every artist clears it, rasterizes its geometry into it, resolves it and
-//! composites the result. Nothing here allocates per frame. A key change
-//! (resize, sample-count change) recreates the pair once and reports it.
+//! The merged composite layout needs one target per drawable layer, so the pool
+//! charges the whole set against its byte budget. The sequential fallback needs
+//! one target. Nothing here allocates per frame while the key and layer count
+//! stay stable. A key change (resize, sample-count change) recreates the set
+//! once and reports it.
+//!
+//! A target may be retained after a frame with fewer layers; the next frame can
+//! reuse it. Growth appends to the set. The budget check happens before any
+//! texture is created.
 
 use super::{CoverageError, CoverageTargetKey, CoverageTargetSpec};
 
-/// Default byte budget for the coverage scratch pair.
+/// Default byte budget for the coverage target set.
 ///
-/// 64 MiB covers a 3840x2160 4x target (33 MiB) with room to spare and keeps a
-/// misconfigured size from allocating without bound.
+/// 64 MiB covers one 3840x2160 4x target (about 39 MiB including the resolve
+/// target) or five 640x480 4x targets (about 7.3 MiB total). A frame whose
+/// per-layer set does not fit falls back to one reusable target, so the budget
+/// bounds residency without disabling the route.
 pub const DEFAULT_COVERAGE_BUDGET_BYTES: u64 = 64 << 20;
 
 /// What an acquire call did to the resident allocation.
@@ -33,8 +41,10 @@ pub struct CoverageLease {
     pub outcome: AcquireOutcome,
     /// Monotonic allocation generation; changes on create, recreate and release.
     pub generation: u64,
-    /// Bytes held by the pair.
+    /// Bytes held by the set.
     pub bytes: u64,
+    /// Number of same-key targets resident in the set.
+    pub layers: u32,
 }
 
 /// Lifetime counters for one pool.
@@ -69,6 +79,7 @@ pub struct CoveragePoolStats {
 pub struct CoveragePool {
     key: Option<CoverageTargetKey>,
     resident_bytes: u64,
+    resident_layers: u32,
     max_bytes: u64,
     generation: u64,
     stats: CoveragePoolStats,
@@ -80,6 +91,7 @@ impl CoveragePool {
         Self {
             key: None,
             resident_bytes: 0,
+            resident_layers: 0,
             max_bytes,
             generation: 0,
             stats: CoveragePoolStats {
@@ -113,6 +125,11 @@ impl CoveragePool {
         self.resident_bytes
     }
 
+    /// Same-key targets currently resident.
+    pub const fn resident_layers(&self) -> u32 {
+        self.resident_layers
+    }
+
     /// Lifetime counters including current residency.
     pub const fn stats(&self) -> CoveragePoolStats {
         self.stats
@@ -124,7 +141,25 @@ impl CoveragePool {
     /// fails with [`CoverageError::BudgetExceeded`] instead of growing the
     /// process.
     pub fn acquire(&mut self, spec: CoverageTargetSpec) -> Result<CoverageLease, CoverageError> {
-        let bytes = spec.total_bytes();
+        self.acquire_multi(spec, 1)
+    }
+
+    /// Acquire a set of `layers` same-key targets.
+    ///
+    /// The whole set is charged against the byte budget. A changed layer count
+    /// is a new generation because the caller created or replaced textures.
+    pub fn acquire_multi(
+        &mut self,
+        spec: CoverageTargetSpec,
+        layers: u32,
+    ) -> Result<CoverageLease, CoverageError> {
+        let layers = layers.max(1);
+        let bytes = spec.total_bytes().checked_mul(u64::from(layers)).ok_or(
+            CoverageError::BudgetExceeded {
+                required: u64::MAX,
+                budget: self.max_bytes,
+            },
+        )?;
         if bytes > self.max_bytes {
             return Err(CoverageError::BudgetExceeded {
                 required: bytes,
@@ -133,18 +168,26 @@ impl CoveragePool {
         }
         let key = spec.key();
         let outcome = match self.key {
-            Some(resident) if resident == key => {
+            Some(resident) if resident == key && self.resident_layers == layers => {
                 self.stats.hits += 1;
                 AcquireOutcome::Reused
+            }
+            Some(resident) if resident == key => {
+                self.stats.recreations += 1;
+                self.generation += 1;
+                self.resident_layers = layers;
+                AcquireOutcome::Recreated
             }
             Some(_) => {
                 self.stats.recreations += 1;
                 self.generation += 1;
+                self.resident_layers = layers;
                 AcquireOutcome::Recreated
             }
             None => {
                 self.stats.misses += 1;
                 self.generation += 1;
+                self.resident_layers = layers;
                 AcquireOutcome::Created
             }
         };
@@ -157,6 +200,7 @@ impl CoveragePool {
             outcome,
             generation: self.generation,
             bytes,
+            layers: self.resident_layers,
         })
     }
 
@@ -166,6 +210,7 @@ impl CoveragePool {
             return false;
         }
         self.resident_bytes = 0;
+        self.resident_layers = 0;
         self.generation += 1;
         self.stats.releases += 1;
         self.stats.resident_bytes = 0;
@@ -239,5 +284,44 @@ mod tests {
             Err(error) => panic!("{error}"),
         };
         assert!(next.generation > lease.generation);
+    }
+
+    #[test]
+    fn multi_layer_lease_charges_the_whole_set() {
+        let spec = spec(64, 64);
+        let mut pool = CoveragePool::with_default_budget();
+        let first = match pool.acquire_multi(spec, 5) {
+            Ok(lease) => lease,
+            Err(error) => panic!("{error}"),
+        };
+        let second = match pool.acquire_multi(spec, 5) {
+            Ok(lease) => lease,
+            Err(error) => panic!("{error}"),
+        };
+        assert_eq!(first.outcome, AcquireOutcome::Created);
+        assert_eq!(first.layers, 5);
+        assert_eq!(first.bytes, spec.total_bytes() * 5);
+        assert_eq!(pool.resident_layers(), 5);
+        assert_eq!(second.outcome, AcquireOutcome::Reused);
+        assert_eq!(first.generation, second.generation);
+    }
+
+    #[test]
+    fn changing_layer_count_recreates_and_reports_new_bytes() {
+        let spec = spec(64, 64);
+        let mut pool = CoveragePool::with_default_budget();
+        let first = match pool.acquire_multi(spec, 2) {
+            Ok(lease) => lease,
+            Err(error) => panic!("{error}"),
+        };
+        let grown = match pool.acquire_multi(spec, 3) {
+            Ok(lease) => lease,
+            Err(error) => panic!("{error}"),
+        };
+        assert_eq!(grown.outcome, AcquireOutcome::Recreated);
+        assert_eq!(grown.layers, 3);
+        assert_eq!(grown.bytes, spec.total_bytes() * 3);
+        assert!(grown.generation > first.generation);
+        assert_eq!(pool.stats().recreations, 1);
     }
 }

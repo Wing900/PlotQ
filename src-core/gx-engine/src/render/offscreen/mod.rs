@@ -1,4 +1,8 @@
+#[cfg(feature = "experimental-composite")]
+mod composite;
 mod draw;
+#[cfg(test)]
+mod upload_tests;
 
 use super::{
     Antialiasing, OffscreenRenderer, RenderError, RenderOptions, RendererInfo, TARGET_FORMAT,
@@ -122,6 +126,11 @@ impl OffscreenRenderer {
             timestamp_support,
             timestamp_probe: None,
             last_line_stats: None,
+            last_frame_stats: None,
+            #[cfg(feature = "experimental-composite")]
+            composite: None,
+            #[cfg(feature = "experimental-composite")]
+            last_composite_report: None,
         })
     }
 }

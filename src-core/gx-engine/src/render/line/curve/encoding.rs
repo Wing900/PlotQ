@@ -2,6 +2,7 @@
 use super::super::LineError;
 use super::prepare::PreparedCurve;
 use super::resources::{COMMAND_STRIDE_BYTES, CURVE_PARAMS_BYTES, GENERATED_POINT_STRIDE_BYTES};
+use crate::render::upload::FrameUploads;
 
 /// 48-byte compute parameter block. Offsets must match `CurveParams` in
 /// `flatten.wgsl`.
@@ -35,6 +36,7 @@ impl CurveParams {
 
 pub(super) fn write_commands(
     queue: &wgpu::Queue,
+    uploads: &mut FrameUploads,
     buffer: &wgpu::Buffer,
     prepared: &PreparedCurve,
 ) -> Result<(), LineError> {
@@ -52,12 +54,13 @@ pub(super) fn write_commands(
         bytes.extend_from_slice(&command.flags.to_le_bytes());
     }
     debug_assert_eq!(bytes.len(), prepared.commands().len() * stride);
-    queue.write_buffer(buffer, 0, &bytes);
+    uploads.write(queue, buffer, 0, &bytes);
     Ok(())
 }
 
 pub(super) fn write_local_points(
     queue: &wgpu::Queue,
+    uploads: &mut FrameUploads,
     buffer: &wgpu::Buffer,
     points: &[[f32; 2]],
 ) -> Result<(), LineError> {
@@ -68,12 +71,13 @@ pub(super) fn write_local_points(
     for point in points {
         push_point(&mut bytes, *point);
     }
-    queue.write_buffer(buffer, 0, &bytes);
+    uploads.write(queue, buffer, 0, &bytes);
     Ok(())
 }
 
 pub(super) fn write_u32s(
     queue: &wgpu::Queue,
+    uploads: &mut FrameUploads,
     buffer: &wgpu::Buffer,
     values: &[u32],
 ) -> Result<(), LineError> {
@@ -84,7 +88,7 @@ pub(super) fn write_u32s(
     for value in values {
         bytes.extend_from_slice(&value.to_le_bytes());
     }
-    queue.write_buffer(buffer, 0, &bytes);
+    uploads.write(queue, buffer, 0, &bytes);
     Ok(())
 }
 

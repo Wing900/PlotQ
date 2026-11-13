@@ -25,6 +25,8 @@ mod encoding;
 pub(crate) mod pipeline;
 pub(crate) mod resources;
 
+pub(crate) use resources::DashPending;
+
 /// Maximum number of on/off intervals accepted after odd-pattern expansion.
 ///
 /// Matplotlib accepts arbitrary pattern lengths. The first GPU revision keeps

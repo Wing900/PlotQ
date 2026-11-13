@@ -1,6 +1,6 @@
 //! Frame metadata validation, ordering and clip resolution.
 use crate::draw::clip::{
-    ClipError, ClipPlan, ClipRequest, ClipTarget, ScissorAction, resolve_clip,
+    ClipError, ClipOutcome, ClipPlan, ClipRequest, ClipTarget, ScissorAction, resolve_clip,
 };
 use crate::draw::order::{OrderEntry, plan_order};
 
@@ -175,9 +175,26 @@ impl FramePlan {
         self.path_slots.get(index).copied().flatten()
     }
 
+    /// Slot id at one position in [`Self::ordered_slots`].
+    pub fn slot_at(&self, draw_index: usize) -> Option<u32> {
+        self.order.slots().get(draw_index).copied()
+    }
+
     /// Resolved clip plan for this frame.
     pub fn clips(&self) -> &ClipPlan {
         &self.clips
+    }
+
+    /// Clip outcome resolved for one position in [`Self::ordered_slots`].
+    ///
+    /// Returns `None` for a position outside the plan.
+    pub fn clip_outcome(&self, draw_index: usize) -> Option<ClipOutcome> {
+        self.clips.outcome(draw_index)
+    }
+
+    /// Target size the clip plan was resolved for.
+    pub fn clip_target(&self) -> ClipTarget {
+        self.clips.target()
     }
 
     /// Pass action for one draw position in [`Self::ordered_slots`].

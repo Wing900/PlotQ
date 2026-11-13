@@ -1,3 +1,6 @@
+#[cfg(feature = "experimental-composite")]
+mod composite;
+
 use std::time::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
@@ -5,7 +8,10 @@ use crate::model::LineId;
 
 use super::{
     DrawCpuStages, RenderError, RenderOptions, TARGET_FORMAT,
-    line::{CurveRenderRequest, LineDrawStats, LineRenderRequest, LineRenderer, LineTargetInfo},
+    line::{
+        CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
+        LineTargetInfo,
+    },
     multisample_view, srgb8_to_linear,
 };
 
@@ -44,6 +50,13 @@ pub struct SurfaceRenderer<'window> {
     suspended: bool,
     reconfigure: bool,
     last_line_stats: Option<LineDrawStats>,
+    last_frame_stats: Option<LineFrameStats>,
+    #[cfg(feature = "experimental-composite")]
+    composite: Option<super::composite::TransparentFrameExecutor>,
+    #[cfg(feature = "experimental-composite")]
+    last_composite_report: Option<super::composite::FrameReport>,
+    #[cfg(feature = "experimental-composite")]
+    background_srgb8: [u8; 4],
 }
 
 impl<'window> SurfaceRenderer<'window> {
@@ -126,6 +139,13 @@ impl<'window> SurfaceRenderer<'window> {
             suspended: false,
             reconfigure: false,
             last_line_stats: None,
+            last_frame_stats: None,
+            #[cfg(feature = "experimental-composite")]
+            composite: None,
+            #[cfg(feature = "experimental-composite")]
+            last_composite_report: None,
+            #[cfg(feature = "experimental-composite")]
+            background_srgb8: options.background_srgb8,
         })
     }
 
@@ -138,8 +158,18 @@ impl<'window> SurfaceRenderer<'window> {
     }
 
     /// Work reported by the most recent successful line prepare.
+    ///
+    /// This keeps the historical prepare-only meaning. Use
+    /// [`Self::last_frame_stats`] for actual encoded draws, scissor sets and
+    /// compute counters.
     pub fn last_line_stats(&self) -> Option<LineDrawStats> {
         self.last_line_stats
+    }
+
+    /// Prepare, compute and encode counters for the most recent successful
+    /// frame.
+    pub fn last_frame_stats(&self) -> Option<LineFrameStats> {
+        self.last_frame_stats
     }
 
     /// Update the physical pixel size. A zero size suspends frame acquisition.
@@ -171,6 +201,14 @@ impl<'window> SurfaceRenderer<'window> {
         }
         self.surface.configure(&self.device, &self.config);
         self.reconfigure = false;
+        #[cfg(feature = "experimental-composite")]
+        {
+            // The executor owns scene and coverage textures at the old size.
+            // Dropping it here makes the next composite frame recreate at the
+            // new size instead of composing into a stale scene.
+            self.composite = None;
+            self.last_composite_report = None;
+        }
         self.line.set_target(LineTargetInfo {
             width: self.config.width,
             height: self.config.height,
@@ -327,8 +365,8 @@ impl<'window> SurfaceRenderer<'window> {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX window line encoder"),
             });
-        self.line.encode_compute(&mut encoder, &plan)?;
-        {
+        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let encoded = {
             let (attachment, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&view)),
                 None => (&view, None),
@@ -349,10 +387,16 @@ impl<'window> SurfaceRenderer<'window> {
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
-            self.line.encode(&mut pass, &plan)?;
-        }
+            self.line.encode_tracked(&mut pass, &plan)?
+        };
+        self.last_frame_stats = Some(LineFrameStats {
+            prepared: plan.stats(),
+            compute,
+            encoded,
+        });
         let submit_started = Instant::now();
         self.queue.submit([encoder.finish()]);
+        self.line.commit_compute_validated(&plan);
         let submit = submit_started.elapsed();
         let present_started = timed.then(Instant::now);
         self.queue.present(frame);

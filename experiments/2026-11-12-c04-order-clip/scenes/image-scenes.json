@@ -1,0 +1,2521 @@
+{
+  "schema": "gx.c04.order_clip.image_scenes/1",
+  "status": "UNRUN",
+  "purpose": "One neutral input file that drives the real GX ordered draw path (OffscreenRenderer::draw_frame_ordered) and the official Matplotlib 3.11.2/Agg raster path. Every frame fixes physical pixels, so neither side derives geometry from the other.",
+  "units": {
+    "frame": "physical pixels, origin top-left, +x right, +y down",
+    "artist_points": "display pixels, origin bottom-left, +y up; identical to Matplotlib display space and to GX render display space",
+    "artist_clip": "display pixels, origin bottom-left, +y up; null means the Artist requested no clip",
+    "style.linewidth": "points, exactly like Matplotlib Line2D.set_linewidth; physical width = linewidth_pt * dpi / 72",
+    "expected_scissor": "[x, y, width, height] in image space, origin top-left, half-open [x, x+width) x [y, y+height)",
+    "roi.bounds": "[left, top, right, bottom] in image space, half-open, right/bottom exclusive"
+  },
+  "source": {
+    "matplotlib_commit": "d3ca9172e392048ec242b90e8423e88d1a3000b2",
+    "gx_commit": "d6632875f603fb08002d4449da7655cc1d91ed57",
+    "order": "lib/matplotlib/axes/_base.py:3325-3346 (_AxesBase.draw: child-list order, then stable sort by zorder) and lib/matplotlib/figure.py::FigureBase.draw for a Figure-owned Artist",
+    "clip": "src/_backend_agg.h:1205-1217 (RendererAgg::set_clipbox: floor(v+0.5), y flip, clamp, all-zero sentinel)",
+    "rasterizer": "extern/agg24-svn/include/agg_rasterizer_sl_clip.h:129 (clip_box, normalize, exclusive upper edge)",
+    "gx_spec": "tests/unit/c04_order_clip.rs (logical composition); this file is the image contract"
+  },
+  "identity": {
+    "reference_entry": "reference/agg_image_reference.py",
+    "candidate_entry": "gx-driver/src/main.rs",
+    "compare_entry": "compare/compare_c04_images.py",
+    "scene_checker": "reference/check_scenes.py"
+  },
+  "expect_vocabulary": {
+    "background": "every pixel in bounds equals the frame clear color exactly",
+    "foreground": "at least min_pixels pixels have min(rgb) < 250",
+    "contains_color": "at least min_pixels pixels are within tolerance_rgb of color on every channel",
+    "absent_color": "zero pixels are within tolerance_rgb of color",
+    "expected_divergence": "gx_expect and reference_expect must hold on their own side; the divergence is the evidence and must not be thresholded away"
+  },
+  "negative_control_vocabulary": {
+    "order_grouped_by_kind": "draw every path first, then every line; keep (zorder, insertion_index) inside each group",
+    "order_reverse_ties": "equal zorder broken by descending insertion_index",
+    "order_insertion_only": "sort by insertion_index alone, ignoring zorder",
+    "order_slot_only": "sort by (zorder, slot), ignoring insertion_index",
+    "clip_override": "draw the listed slots with another slot's display rectangle (scissor state leak)",
+    "unclip_slots": "draw the listed slots with no clip even though the request has an empty rectangle",
+    "zip_clip_table_unfiltered": "zip the filtered ordered slots with the unfiltered per-array-position clip table, so every clip row shifts",
+    "expand_clips": "expand the listed clip rectangles by expand_px on every side (centreline clip: the stroke is allowed to bleed half a width outside the box)",
+    "frame_replacement": "render the target frame from another frame's reference image (a frame that skipped its clear)"
+  },
+  "rendering_contract": {
+    "sample_count": 4,
+    "sample_count_note": "GX uses MSAA 4x and a GPU resolve; Agg uses analytic area coverage. Boundary pixels may differ, interior and exterior pixels may not.",
+    "clear": "one clear per frame before any slot draw; an all-empty frame still clears",
+    "antialiased": true,
+    "path_simplify": false,
+    "path_snap": false,
+    "agg_chunksize": 0,
+    "figure_layout": "none; a Figure owns the Artists directly, so the official order is FigureBase.draw's child-list order plus the stable zorder sort",
+    "linewidth_units": "points on both sides, converted with dpi/72 at stroke time",
+    "miter_limit_note": "GX carries miter_limit 4.0; Matplotlib Line2D does not expose a miter limit, so every scene keeps corner angles shallow enough that no miter limit can trigger. A miter-limit comparison needs its own task.",
+    "alpha": "opaque only in this round; transparency waits for the C04/D interface"
+  },
+  "scenes": [
+    {
+      "name": "interleaved-line-path-line",
+      "requirement": 1,
+      "purpose": "Line, Path, Line interleave by zorder with equal and negative zorder. A wrong group-by-kind pass changes visible pixels at the cyan-path/red-line crossing; a wrong tie break changes the blue/green overlap.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "single frame",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 3.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 100.4,
+                "y0": 60.3,
+                "x1": 480.7,
+                "y1": 420.6
+              },
+              "points": [
+                [
+                  120.0,
+                  90.0
+                ],
+                [
+                  460.0,
+                  400.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 24.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 50.0,
+                "y0": 40.0,
+                "x1": 300.0,
+                "y1": 200.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      100.0,
+                      100.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      400.0,
+                      300.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": -1.5,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 2.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 3,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 200.0,
+                "y0": 150.0,
+                "x1": 260.0,
+                "y1": 210.0
+              },
+              "points": [
+                [
+                  210.0,
+                  160.0
+                ],
+                [
+                  250.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 4,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 4,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 2.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": -10.0,
+                "y0": -10.0,
+                "x1": 30.0,
+                "y1": 30.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  30.0,
+                  30.0
+                ]
+              ]
+            },
+            {
+              "slot": 5,
+              "kind": "path",
+              "zorder": 2.5,
+              "insertion_index": 5,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#17becf",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 560.0,
+                "y1": 460.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      320.0,
+                      420.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      540.0,
+                      300.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              2,
+              1,
+              3,
+              0,
+              5,
+              4
+            ],
+            "actions": [
+              {
+                "slot": 2,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 1,
+                "outcome": "scissor",
+                "scissor": [
+                  50,
+                  280,
+                  250,
+                  160
+                ]
+              },
+              {
+                "slot": 3,
+                "outcome": "scissor",
+                "scissor": [
+                  200,
+                  270,
+                  60,
+                  60
+                ]
+              },
+              {
+                "slot": 0,
+                "outcome": "scissor",
+                "scissor": [
+                  100,
+                  59,
+                  381,
+                  361
+                ]
+              },
+              {
+                "slot": 5,
+                "outcome": "scissor",
+                "scissor": [
+                  300,
+                  20,
+                  260,
+                  160
+                ]
+              },
+              {
+                "slot": 4,
+                "outcome": "scissor",
+                "scissor": [
+                  0,
+                  450,
+                  30,
+                  30
+                ]
+              }
+            ],
+            "draw_count": 6,
+            "blank_invariants": [
+              "Every pixel outside the union of the five scissor rects equals the clear color.",
+              "Slot 3 draws after slot 1, so the 10pt blue line covers the 24pt green path in their overlap.",
+              "Slot 5 draws after slot 0, so the 14pt cyan path covers the 3pt red line at their crossing.",
+              "Slot 2 is unclipped even though slots 1 and 3 changed the scissor: the full-target scissor is restored, never inherited."
+            ]
+          },
+          "rois": [
+            {
+              "name": "blue_over_green_overlap",
+              "bounds": [
+                215,
+                285,
+                250,
+                320
+              ],
+              "expect": "contains_color",
+              "color": "#1f77b4",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [215,250]x[160,195]. Equal zorder 1.0: slot 3 (insertion 3) draws after slot 1 (insertion 1)."
+            },
+            {
+              "name": "cyan_over_red_crossing",
+              "bounds": [
+                405,
+                100,
+                435,
+                130
+              ],
+              "expect": "contains_color",
+              "color": "#17becf",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [405,435]x[350,380]. The two strokes cross near display (421.3, 364.7); zorder 2.5 paints over 2.0."
+            },
+            {
+              "name": "green_outside_its_clip",
+              "bounds": [
+                320,
+                160,
+                420,
+                240
+              ],
+              "expect": "absent_color",
+              "color": "#2ca02c",
+              "tolerance_rgb": 8,
+              "note": "Display [320,420]x[240,320]. The unclipped green path would reach display (400,300); its box ends at x=300,y=200."
+            },
+            {
+              "name": "red_inside_its_clip",
+              "bounds": [
+                150,
+                290,
+                250,
+                360
+              ],
+              "expect": "contains_color",
+              "color": "#d62728",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [150,250]x[120,190]. Red draws after the green path it crosses there."
+            },
+            {
+              "name": "orange_corner_only",
+              "bounds": [
+                0,
+                450,
+                30,
+                480
+              ],
+              "expect": "contains_color",
+              "color": "#ff7f0e",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Off-canvas clip (-10,-10,30,30) clamps to the bottom-left 30x30 corner."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "paths_first_then_lines",
+              "kind": "order_grouped_by_kind",
+              "frame": 0,
+              "must_differ_in": "cyan_over_red_crossing",
+              "min_changed_pixels": 1,
+              "why": "Grouping by kind puts the cyan path under the red line, so the crossing ROI loses cyan. If this control does not change that ROI, the scene cannot detect group-by-kind drawing."
+            },
+            {
+              "name": "ties_reversed",
+              "kind": "order_reverse_ties",
+              "frame": 0,
+              "must_differ_in": "blue_over_green_overlap",
+              "min_changed_pixels": 1,
+              "why": "Reversing equal-zorder ties puts the green path over the blue line."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "same-zorder-and-negative-zorder",
+      "requirement": 2,
+      "purpose": "Three Artists share zorder 5.0 and differ only by insertion_index, so the last one painted is decided by insertion order, not by array position or slot id. A fourth Artist has zorder -5.0 and must stay underneath.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "overlapping bundle",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 5.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 28.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  80.0,
+                  150.0
+                ],
+                [
+                  560.0,
+                  150.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 5.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 28.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  80.0,
+                  150.0
+                ],
+                [
+                  560.0,
+                  150.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 5.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 28.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  80.0,
+                  150.0
+                ],
+                [
+                  560.0,
+                  150.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": -5.0,
+              "insertion_index": 3,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 60.0,
+                "color": "#7f7f7f",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  80.0,
+                  150.0
+                ],
+                [
+                  560.0,
+                  150.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "actions": [
+              {
+                "slot": 3,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 1,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 2,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 0,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              }
+            ],
+            "draw_count": 4,
+            "blank_invariants": [
+              "Insertion 0, 1, 2 paint green, blue, red in that order; the 28pt core is red.",
+              "The 60pt grey stroke paints first and survives only as a 22px fringe outside the 28pt core.",
+              "Array position and slot id both disagree with insertion order here, so an implementation that ignores insertion_index paints blue."
+            ]
+          },
+          "rois": [
+            {
+              "name": "bundle_core_is_last_inserted",
+              "bounds": [
+                200,
+                320,
+                400,
+                340
+              ],
+              "expect": "contains_color",
+              "color": "#d62728",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [200,400]x[140,160], inside every 28pt core. Red has the largest insertion index among the tie."
+            },
+            {
+              "name": "grey_fringe_survives",
+              "bounds": [
+                200,
+                290,
+                400,
+                305
+              ],
+              "expect": "contains_color",
+              "color": "#7f7f7f",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [200,400]x[175,190]: outside the 19.4px red half-width, inside the 41.7px grey half-width."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "insertion_index_ignored",
+              "kind": "order_slot_only",
+              "frame": 0,
+              "must_differ_in": "bundle_core_is_last_inserted",
+              "min_changed_pixels": 1,
+              "why": "Sorting by (zorder, slot) paints blue last, so the core ROI loses red."
+            },
+            {
+              "name": "zorder_ignored",
+              "kind": "order_insertion_only",
+              "frame": 0,
+              "must_differ_in": "bundle_core_is_last_inserted",
+              "min_changed_pixels": 1,
+              "why": "Sorting by insertion_index alone paints the zorder -5.0 grey stroke last and hides the whole bundle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clip-unclipped-empty-clip",
+      "requirement": 3,
+      "purpose": "Clip, then no clip, then an empty rectangle, then another clip. The unclipped Artist must not inherit the small scissor and the empty Artist must not paint with the full canvas.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "four states in one frame",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": 10.0,
+                "x1": 60.0,
+                "y1": 60.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  100.0,
+                  100.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      400.0,
+                      40.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      600.0,
+                      200.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 700.0,
+                "y0": 0.0,
+                "x1": 800.0,
+                "y1": 10.0
+              },
+              "points": [
+                [
+                  0.0,
+                  240.0
+                ],
+                [
+                  640.0,
+                  240.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 3,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 400.0,
+                "y1": 400.0
+              },
+              "points": [
+                [
+                  200.0,
+                  200.0
+                ],
+                [
+                  500.0,
+                  500.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "scissor",
+                "scissor": [
+                  10,
+                  420,
+                  50,
+                  50
+                ]
+              },
+              {
+                "slot": 1,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 2,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 3,
+                "outcome": "scissor",
+                "scissor": [
+                  300,
+                  80,
+                  100,
+                  100
+                ]
+              }
+            ],
+            "draw_count": 3,
+            "blank_invariants": [
+              "Slot 1 paints across the whole target: a leaked 50x50 scissor erases most of the green path.",
+              "Slot 2 encodes no draw and no scissor call, so the horizontal blue line at display y=240 is absent.",
+              "Slot 3 is clipped to 100x100 even though slots 1 and 2 ran between resolve and this draw.",
+              "No zero-width or zero-height scissor is ever encoded."
+            ]
+          },
+          "rois": [
+            {
+              "name": "red_inside_small_clip",
+              "bounds": [
+                12,
+                422,
+                58,
+                468
+              ],
+              "expect": "contains_color",
+              "color": "#d62728",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Inside the 50x50 box at display (10,10)-(60,60)."
+            },
+            {
+              "name": "unclipped_green_full",
+              "bounds": [
+                420,
+                300,
+                560,
+                420
+              ],
+              "expect": "contains_color",
+              "color": "#2ca02c",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [420,560]x[60,180]. A leaked 50x50 scissor removes this whole band."
+            },
+            {
+              "name": "empty_blue_absent",
+              "bounds": [
+                0,
+                232,
+                640,
+                248
+              ],
+              "expect": "absent_color",
+              "color": "#1f77b4",
+              "tolerance_rgb": 8,
+              "note": "Display y=240 band. Empty must skip the draw, never restore the full canvas."
+            },
+            {
+              "name": "orange_clip_only",
+              "bounds": [
+                300,
+                80,
+                400,
+                180
+              ],
+              "expect": "contains_color",
+              "color": "#ff7f0e",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [300,400]x[300,400]."
+            },
+            {
+              "name": "orange_outside_clip",
+              "bounds": [
+                320,
+                220,
+                380,
+                280
+              ],
+              "expect": "absent_color",
+              "color": "#ff7f0e",
+              "tolerance_rgb": 8,
+              "note": "Display [320,380]x[200,260]. The orange diagonal is at y=320..380 there."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "previous_scissor_leaks",
+              "kind": "clip_override",
+              "frame": 0,
+              "clip_override": [
+                {
+                  "slot": 1,
+                  "rect_from_slot": 0
+                }
+              ],
+              "must_differ_in": "unclipped_green_full",
+              "min_changed_pixels": 1,
+              "why": "Applying slot 0's 50x50 rectangle to slot 1 emulates a renderer that never restores the full scissor."
+            },
+            {
+              "name": "empty_drawn_unclipped",
+              "kind": "unclip_slots",
+              "frame": 0,
+              "unclip_slots": [
+                2
+              ],
+              "must_differ_in": "empty_blue_absent",
+              "min_changed_pixels": 1,
+              "why": "Drawing the empty slot with no clip makes the blue line appear across the target."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "filtered-invisible-and-empty",
+      "requirement": 4,
+      "purpose": "Two Artists are invisible. After filtering, the surviving slots keep their own clip; no clip row shifts onto another Artist.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "five slots, three drawable",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "path",
+              "zorder": 2.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 100.0,
+                "y0": 100.0,
+                "x1": 200.0,
+                "y1": 200.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      120.0,
+                      120.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      180.0,
+                      180.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 1,
+              "visible": false,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  480.0
+                ],
+                [
+                  640.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "path",
+              "zorder": 4.0,
+              "insertion_index": 3,
+              "visible": false,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": 10.0,
+                "x1": 50.0,
+                "y1": 50.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      100.0,
+                      100.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 4,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 4,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": 10.0,
+                "x1": 50.0,
+                "y1": 50.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  80.0,
+                  80.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              2,
+              4,
+              0,
+              1,
+              3
+            ],
+            "actions": [
+              {
+                "slot": 2,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 4,
+                "outcome": "scissor",
+                "scissor": [
+                  10,
+                  430,
+                  40,
+                  40
+                ]
+              },
+              {
+                "slot": 0,
+                "outcome": "scissor",
+                "scissor": [
+                  100,
+                  280,
+                  100,
+                  100
+                ]
+              },
+              {
+                "slot": 1,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ],
+                "drawable": false
+              },
+              {
+                "slot": 3,
+                "outcome": "scissor",
+                "scissor": [
+                  10,
+                  430,
+                  40,
+                  40
+                ],
+                "drawable": false
+              }
+            ],
+            "draw_count": 3,
+            "blank_invariants": [
+              "The clip table keeps five rows, one per slot, and the two invisible slots keep their own rows.",
+              "The surviving blue path keeps the 100x100 clip and the surviving purple line keeps the 40x40 clip.",
+              "Invisible slots 1 and 3 emit no draw and change no scissor."
+            ]
+          },
+          "rois": [
+            {
+              "name": "blue_path_inside_clip",
+              "bounds": [
+                110,
+                290,
+                190,
+                370
+              ],
+              "expect": "contains_color",
+              "color": "#1f77b4",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [110,190]x[110,190]."
+            },
+            {
+              "name": "green_diagonal_right_end",
+              "bounds": [
+                560,
+                390,
+                620,
+                440
+              ],
+              "expect": "contains_color",
+              "color": "#2ca02c",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [560,620]x[40,90]. The green antidiagonal is unclipped and must still reach here."
+            },
+            {
+              "name": "purple_cut_at_50",
+              "bounds": [
+                55,
+                405,
+                75,
+                425
+              ],
+              "expect": "absent_color",
+              "color": "#9467bd",
+              "tolerance_rgb": 8,
+              "note": "Display [55,75]x[55,75]: outside the purple 40x40 clip, inside the unclipped 10pt stroke."
+            },
+            {
+              "name": "invisible_red_absent",
+              "bounds": [
+                300,
+                200,
+                340,
+                260
+              ],
+              "expect": "absent_color",
+              "color": "#d62728",
+              "tolerance_rgb": 8,
+              "note": "Display [300,340]x[220,280]. The invisible diagonal would cross here at full canvas."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "unfiltered_clip_table_zip",
+              "kind": "zip_clip_table_unfiltered",
+              "frame": 0,
+              "must_differ_in": "green_diagonal_right_end",
+              "min_changed_pixels": 1,
+              "why": "Zipping the filtered order [2,4,0] with the unfiltered per-array-position clip table gives slot 2 the blue path's 100x100 rectangle, so the green diagonal disappears from its right end."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "all-empty-after-nonempty",
+      "requirement": 5,
+      "purpose": "A non-empty frame is followed by a frame whose every rectangle is empty. The second frame must clear to the background and must not keep the first frame's stroke.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "non-empty frame",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 4.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              }
+            ],
+            "draw_count": 1,
+            "blank_invariants": [
+              "The diagonal is present, so frame 1 has something to leave behind."
+            ]
+          },
+          "rois": [
+            {
+              "name": "frame0_diagonal_present",
+              "bounds": [
+                300,
+                200,
+                340,
+                260
+              ],
+              "expect": "contains_color",
+              "color": "#d62728",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [300,340]x[220,280] on the main diagonal."
+            }
+          ],
+          "negative_controls": []
+        },
+        {
+          "index": 1,
+          "label": "all empty, same renderer instance",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 4.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 700.0,
+                "y0": 0.0,
+                "x1": 800.0,
+                "y1": 10.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 4.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": -100.0,
+                "x1": 100.0,
+                "y1": -10.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      0.0,
+                      0.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      640.0,
+                      480.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 4.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": 500.0,
+                "x1": 100.0,
+                "y1": 600.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 1,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 2,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              }
+            ],
+            "draw_count": 0,
+            "scissor_calls": 0,
+            "blank_invariants": [
+              "Every pixel equals the clear color after frame 1.",
+              "No set_scissor_rect call is emitted, in particular none restoring [0,0,640,480].",
+              "The pass still runs its single clear; a skipped clear keeps frame 0's diagonal visible."
+            ]
+          },
+          "rois": [
+            {
+              "name": "frame1_clean_background",
+              "bounds": [
+                0,
+                0,
+                640,
+                480
+              ],
+              "expect": "background",
+              "note": "Whole frame. This is the residue check."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "empty_frame_skips_clear",
+              "kind": "frame_replacement",
+              "frame": 1,
+              "use_frame_reference": 0,
+              "must_differ_in": "frame1_clean_background",
+              "min_changed_pixels": 1,
+              "why": "Substituting frame 0's image for frame 1 emulates a renderer that returns before the clear when every action is SkipDraw. The comparison must reject frame 1 in that case."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "half-pixel-reversed-outside-thin",
+      "requirement": 6,
+      "purpose": ".49/.5/.51 edge rounding, reversed bounds, a fully outside rectangle and a sub-pixel thin rectangle, all in one frame.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "edge rounding and degenerate rectangles",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 10.0,
+                "y0": 10.0,
+                "x1": 10.49,
+                "y1": 100.0
+              },
+              "points": [
+                [
+                  10.0,
+                  0.0
+                ],
+                [
+                  10.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 20.0,
+                "y0": 10.0,
+                "x1": 20.5,
+                "y1": 100.0
+              },
+              "points": [
+                [
+                  20.0,
+                  0.0
+                ],
+                [
+                  20.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 30.0,
+                "y0": 10.0,
+                "x1": 30.51,
+                "y1": 100.0
+              },
+              "points": [
+                [
+                  30.0,
+                  0.0
+                ],
+                [
+                  30.0,
+                  200.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 3,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 100.0,
+                "y0": 100.0,
+                "x1": 60.0,
+                "y1": 60.0
+              },
+              "points": [
+                [
+                  60.0,
+                  60.0
+                ],
+                [
+                  100.0,
+                  100.0
+                ]
+              ]
+            },
+            {
+              "slot": 4,
+              "kind": "line",
+              "zorder": 4.0,
+              "insertion_index": 4,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#8c564b",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 700.0,
+                "y0": 0.0,
+                "x1": 800.0,
+                "y1": 10.0
+              },
+              "points": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  640.0,
+                  480.0
+                ]
+              ]
+            },
+            {
+              "slot": 5,
+              "kind": "line",
+              "zorder": 5.0,
+              "insertion_index": 5,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#e377c2",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": null,
+              "points": [
+                [
+                  0.0,
+                  300.0
+                ],
+                [
+                  300.0,
+                  480.0
+                ]
+              ]
+            },
+            {
+              "slot": 6,
+              "kind": "line",
+              "zorder": 6.0,
+              "insertion_index": 6,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#bcbd22",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 400.0,
+                "y0": 100.0,
+                "x1": 400.2,
+                "y1": 300.0
+              },
+              "points": [
+                [
+                  400.0,
+                  100.0
+                ],
+                [
+                  400.0,
+                  300.0
+                ]
+              ]
+            },
+            {
+              "slot": 7,
+              "kind": "line",
+              "zorder": 7.0,
+              "insertion_index": 7,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#17becf",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 420.0,
+                "y0": 100.0,
+                "x1": 420.5,
+                "y1": 300.0
+              },
+              "points": [
+                [
+                  420.0,
+                  100.0
+                ],
+                [
+                  420.0,
+                  300.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 1,
+                "outcome": "scissor",
+                "scissor": [
+                  20,
+                  380,
+                  1,
+                  90
+                ]
+              },
+              {
+                "slot": 2,
+                "outcome": "scissor",
+                "scissor": [
+                  30,
+                  380,
+                  1,
+                  90
+                ]
+              },
+              {
+                "slot": 3,
+                "outcome": "scissor",
+                "scissor": [
+                  60,
+                  380,
+                  40,
+                  40
+                ]
+              },
+              {
+                "slot": 4,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 5,
+                "outcome": "unclipped",
+                "scissor": [
+                  0,
+                  0,
+                  640,
+                  480
+                ]
+              },
+              {
+                "slot": 6,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              },
+              {
+                "slot": 7,
+                "outcome": "scissor",
+                "scissor": [
+                  420,
+                  180,
+                  1,
+                  200
+                ]
+              }
+            ],
+            "draw_count": 5,
+            "blank_invariants": [
+              "Slot 0 rounds both x edges to 10: empty, no 1px sliver.",
+              "Slots 1 and 2 both keep a 1px scissor; .5 rounds up, which is floor(v+0.5).",
+              "Slot 3 accepts reversed bounds by swapping, as agg::rect_base::normalize does.",
+              "Slot 4 is fully right of the target and stays empty.",
+              "Slots 6 and 7 differ only by the right edge: 400.2 is below half and empty, 420.5 is exactly half and keeps 1px."
+            ]
+          },
+          "rois": [
+            {
+              "name": "slot1_single_column",
+              "bounds": [
+                20,
+                380,
+                21,
+                470
+              ],
+              "expect": "foreground",
+              "min_pixels": 1,
+              "note": "Image column 20 is the only visible column of slot 1."
+            },
+            {
+              "name": "slot0_no_column",
+              "bounds": [
+                10,
+                380,
+                11,
+                470
+              ],
+              "expect": "background",
+              "note": "Slot 0 resolves to Empty, so its 6pt stroke leaves nothing in column 10."
+            },
+            {
+              "name": "slot6_no_column",
+              "bounds": [
+                400,
+                180,
+                401,
+                300
+              ],
+              "expect": "background",
+              "note": "0.2px is below half, so slot 6 is Empty."
+            },
+            {
+              "name": "slot7_single_column",
+              "bounds": [
+                420,
+                180,
+                421,
+                380
+              ],
+              "expect": "foreground",
+              "min_pixels": 1,
+              "note": "Exactly .5 rounds up, so slot 7 keeps one column."
+            }
+          ],
+          "negative_controls": []
+        }
+      ]
+    },
+    {
+      "name": "half-pixel-resize-dpi200",
+      "requirement": 6,
+      "purpose": "The same display rectangle on a resized target and a different DPI. The clip layer must not rescale the layout's physical rect; only the y flip follows the new height.",
+      "frame": {
+        "width": 1280,
+        "height": 960,
+        "dpi": 200,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "resized target, same display rect",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 20.0,
+                "y0": 10.0,
+                "x1": 20.5,
+                "y1": 100.0
+              },
+              "points": [
+                [
+                  20.0,
+                  0.0
+                ],
+                [
+                  20.0,
+                  200.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "scissor",
+                "scissor": [
+                  20,
+                  860,
+                  1,
+                  90
+                ]
+              }
+            ],
+            "draw_count": 1,
+            "blank_invariants": [
+              "The 1px column is at image x=20 and image rows 860..950, the y flip of display [10,100] on a 960px target.",
+              "At dpi 200 the 6pt stroke is 16.7px wide, so the 1px scissor is what decides the result; a DPI-scaled rect would move the column."
+            ]
+          },
+          "rois": [
+            {
+              "name": "resize_single_column",
+              "bounds": [
+                20,
+                860,
+                21,
+                950
+              ],
+              "expect": "foreground",
+              "min_pixels": 1,
+              "note": "Same display rect as slot 1 of half-pixel-reversed-outside-thin."
+            },
+            {
+              "name": "resize_no_second_column",
+              "bounds": [
+                21,
+                860,
+                30,
+                950
+              ],
+              "expect": "background",
+              "note": "A DPI-scaled or re-derived rectangle would paint here."
+            }
+          ],
+          "negative_controls": []
+        }
+      ]
+    },
+    {
+      "name": "wide-round-dash-curve-one-clip",
+      "requirement": 7,
+      "purpose": "A wide Round stroke, a dashed stroke and a cubic curve each keep one clip for the whole Artist. The stroke, not only the centreline, is clipped.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "three pipelines, one action each",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 40.0,
+                "y0": 40.0,
+                "x1": 300.0,
+                "y1": 300.0
+              },
+              "points": [
+                [
+                  46.0,
+                  46.0
+                ],
+                [
+                  150.0,
+                  250.0
+                ],
+                [
+                  290.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  280.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 1,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    20.0,
+                    10.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "round",
+                  "join": "round",
+                  "miter_limit": 4.0
+                }
+              },
+              "clip": {
+                "x0": 320.0,
+                "y0": 320.0,
+                "x1": 600.0,
+                "y1": 460.0
+              },
+              "points": [
+                [
+                  300.0,
+                  335.0
+                ],
+                [
+                  590.0,
+                  335.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "path",
+              "zorder": 2.0,
+              "insertion_index": 2,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 320.0,
+                "y0": 60.0,
+                "x1": 600.0,
+                "y1": 240.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      340.0,
+                      100.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      400.0,
+                      460.0
+                    ],
+                    [
+                      520.0,
+                      40.0
+                    ],
+                    [
+                      590.0,
+                      200.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0,
+              1,
+              2
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "scissor",
+                "scissor": [
+                  40,
+                  180,
+                  260,
+                  260
+                ],
+                "sub_passes": [
+                  "segment",
+                  "join",
+                  "cap"
+                ]
+              },
+              {
+                "slot": 1,
+                "outcome": "scissor",
+                "scissor": [
+                  320,
+                  20,
+                  280,
+                  140
+                ],
+                "sub_passes": [
+                  "dash",
+                  "join",
+                  "cap"
+                ]
+              },
+              {
+                "slot": 2,
+                "outcome": "scissor",
+                "scissor": [
+                  320,
+                  240,
+                  280,
+                  180
+                ],
+                "sub_passes": [
+                  "curve",
+                  "join",
+                  "cap"
+                ]
+              }
+            ],
+            "draw_count": 3,
+            "action_reuse": "action_for_slot(draw_index, slot, target) returns one action per slot; the encoder sets the scissor once at the slot start and does not change it inside a slot.",
+            "blank_invariants": [
+              "No cap or join pixel appears outside slot 0's 260x260 clip, including the 12.5px cap disc at display (46,46).",
+              "The 18pt body is clipped at the clip edges, not at its centreline.",
+              "Switching pipeline inside a slot does not reset or change the scissor.",
+              "The dashed stroke stops at the left clip edge even though its first point is outside the box."
+            ]
+          },
+          "rois": [
+            {
+              "name": "cap_disc_cut_corner",
+              "bounds": [
+                34,
+                441,
+                39,
+                446
+              ],
+              "expect": "background",
+              "note": "Display [34,39]x[34,39]: inside the 12.5px round cap disc, outside the clip box."
+            },
+            {
+              "name": "dash_cut_left_of_clip",
+              "bounds": [
+                302,
+                135,
+                318,
+                155
+              ],
+              "expect": "background",
+              "note": "Display [302,318]x[325,345]. The dash starts at x=300; the 6.2px half-width plus the box puts the cut at x=320."
+            },
+            {
+              "name": "dash_inside_clip",
+              "bounds": [
+                330,
+                135,
+                450,
+                155
+              ],
+              "expect": "contains_color",
+              "color": "#2ca02c",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [330,450]x[325,345]."
+            },
+            {
+              "name": "curve_cut_above_clip",
+              "bounds": [
+                360,
+                160,
+                460,
+                235
+              ],
+              "expect": "background",
+              "note": "Display [360,460]x[245,320]. The unclipped cubic reaches display y about 252 here."
+            },
+            {
+              "name": "curve_inside_clip",
+              "bounds": [
+                450,
+                240,
+                540,
+                300
+              ],
+              "expect": "contains_color",
+              "color": "#1f77b4",
+              "tolerance_rgb": 8,
+              "min_pixels": 1,
+              "note": "Display [450,540]x[180,240]."
+            }
+          ],
+          "negative_controls": [
+            {
+              "name": "cap_disc_bleeds_outside_clip",
+              "kind": "expand_clips",
+              "frame": 0,
+              "expand_clips": [
+                {
+                  "slot": 0,
+                  "expand_px": 12.5
+                }
+              ],
+              "must_differ_in": "cap_disc_cut_corner",
+              "min_changed_pixels": 1,
+              "why": "Expanding the box by half the stroke width is exactly what clipping the centreline and stroking afterwards produces."
+            },
+            {
+              "name": "dash_bleeds_left_of_clip",
+              "kind": "expand_clips",
+              "frame": 0,
+              "expand_clips": [
+                {
+                  "slot": 1,
+                  "expand_px": 8.33
+                }
+              ],
+              "must_differ_in": "dash_cut_left_of_clip",
+              "min_changed_pixels": 1,
+              "why": "A 12pt round-capped dash clipped only at the centreline paints up to 8.33px left of the box."
+            },
+            {
+              "name": "curve_bleeds_above_clip",
+              "kind": "expand_clips",
+              "frame": 0,
+              "expand_clips": [
+                {
+                  "slot": 2,
+                  "expand_px": 11.11
+                }
+              ],
+              "must_differ_in": "curve_cut_above_clip",
+              "min_changed_pixels": 1,
+              "why": "A 16pt curve clipped at the centreline paints 11.11px above the box."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "zero-clip-sentinel-divergence",
+      "requirement": 10,
+      "purpose": "Matplotlib encodes 'no clip' as the all-zero rectangle sentinel and Agg treats it as the full canvas. GX treats the same input as a real empty rectangle and skips the draw. The images must show that difference explicitly.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "divergence": {
+        "declared": true,
+        "gx_semantics": "ClipRect::from_display_pixels(0.0, 0.0, 0.0, 0.0) -> ClipOutcome::Empty -> ScissorAction::SkipDraw",
+        "agg_semantics": "RendererAgg::set_clipbox sees x1==y1==x2==y2==0 and keeps clip_box(0, 0, width, height), the full canvas",
+        "gx_sources": [
+          "src-core/gx-engine/src/draw/clip/mod.rs:111-113 (all-zero rect is a real empty rectangle)",
+          "src-core/gx-engine/src/draw/clip/resolve.rs:57-81 (clamp, floor(v+0.5), right<=left -> Empty)"
+        ],
+        "agg_source": "src/_backend_agg.h:1205-1217",
+        "rule": "This divergence is reported, never hidden by a threshold or an exclusion mask. The comparison entry fails the scene if the two images are identical or if the difference leaves the declared ROI."
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "all-zero clip rectangle",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 0,
+              "visible": true,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 0.0,
+                "y0": 0.0,
+                "x1": 0.0,
+                "y1": 0.0
+              },
+              "points": [
+                [
+                  40.0,
+                  40.0
+                ],
+                [
+                  280.0,
+                  200.0
+                ]
+              ]
+            }
+          ],
+          "expected": {
+            "order": [
+              0
+            ],
+            "actions": [
+              {
+                "slot": 0,
+                "outcome": "empty",
+                "action": "SkipDraw"
+              }
+            ],
+            "draw_count": 0,
+            "blank_invariants": [
+              "The GX candidate is the clear color everywhere.",
+              "The Agg reference keeps the line, because the all-zero rectangle is its no-clip sentinel."
+            ]
+          },
+          "rois": [
+            {
+              "name": "sentinel_divergence_band",
+              "bounds": [
+                100,
+                90,
+                200,
+                150
+              ],
+              "expect": "expected_divergence",
+              "gx_expect": "background",
+              "reference_expect": "foreground",
+              "note": "Display [100,200]x[90,150]. The 8pt line runs from display (40,40) to (280,200), so it crosses this band."
+            }
+          ],
+          "negative_controls": []
+        }
+      ]
+    },
+    {
+      "name": "stale-plan-and-foreign-renderer",
+      "requirement": 8,
+      "purpose": "Typed rejection of a reused frame plan and of a plan applied to another renderer's target. No image: the official renderer has no equivalent input, and the GX path rejects the frame before any draw.",
+      "frame": {
+        "width": 640,
+        "height": 480,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "image": false,
+      "logical_cases": [
+        {
+          "name": "resized_target",
+          "probe": "resized_target",
+          "call": "first_plan.clips().action(0, target_1280x960)",
+          "expect_variant": "TargetMismatch",
+          "expect": "ClipError::TargetMismatch { resolved: 640x480, requested: 1280x960 }"
+        },
+        {
+          "name": "same_size_reordered_slots",
+          "probe": "same_size_reordered_slots",
+          "call": "first_plan.clips().action_for_slot(0, 1, target_640x480)",
+          "expect_variant": "StaleSlot",
+          "expect": "ClipError::StaleSlot { index: 0, planned: 0, current: 1 }"
+        },
+        {
+          "name": "foreign_plan_same_size",
+          "probe": "foreign_plan_same_size",
+          "call": "second_plan.clips().action_for_slot(0, 0, target_640x480)",
+          "expect_variant": "StaleSlot",
+          "expect": "ClipError::StaleSlot { index: 0, planned: 1, current: 0 }",
+          "note": "The second plan orders [1, 0]; querying position 0 with the first plan's slot 0 must reject planned=1/current=0. This checks slot association only, not renderer instance identity."
+        },
+        {
+          "name": "duplicate_line_target",
+          "probe": "duplicate_line_target",
+          "call": "plan_frame(target_640x480, 2, 0, [slot 0 -> Line(0), slot 1 -> Line(0)])",
+          "expect_variant": "DuplicateLineTarget",
+          "expect": "FrameError::DuplicateLineTarget { index: 0 }"
+        },
+        {
+          "name": "missing_slot_metadata",
+          "probe": "missing_slot_metadata",
+          "call": "plan_frame(target_640x480, 0, 2, [slot 0 -> Path(0)])",
+          "expect_variant": "SlotCountMismatch",
+          "expect": "FrameError::SlotCountMismatch { expected: 2, actual: 1 }"
+        },
+        {
+          "name": "non_finite_clip_edge",
+          "probe": "non_finite_clip_edge",
+          "call": "ClipRect::from_display_pixels(NaN, 0.0, 10.0, 10.0)",
+          "expect_variant": "NonFiniteEdge",
+          "expect": "ClipError::NonFiniteEdge { edge: MinX, value: NaN }"
+        },
+        {
+          "name": "all_zero_rect_outcome",
+          "probe": "all_zero_rect_outcome",
+          "call": "resolve_clip(target_320x240, [0], [{ slot: 0, rect: (0,0,0,0) }])",
+          "expect_value": "Empty",
+          "expect": "ClipOutcome::Empty. Matplotlib's all-zero sentinel is a real empty rectangle here."
+        },
+        {
+          "name": "null_clip_outcome",
+          "probe": "null_clip_outcome",
+          "call": "resolve_clip(target_320x240, [0], [{ slot: 0, rect: null }])",
+          "expect_value": "Unclipped",
+          "expect": "ClipOutcome::Unclipped"
+        },
+        {
+          "name": "half_edge_rounds_up",
+          "probe": "half_edge_rounds_up",
+          "call": "resolve_clip(target_640x480, [0], [{ slot: 0, rect: (20,10,20.5,100) }])",
+          "expect_value": "Scissor 20,380,1,90",
+          "expect": "floor(20.5)=21 and floor(20.0+0.5)=20 give a 1px column at x=20; the top edge is 480-100+0.5 -> 380."
+        },
+        {
+          "name": "reversed_bounds_normalise",
+          "probe": "reversed_bounds_normalise",
+          "call": "resolve_clip(target_640x480, [0], [{ slot: 0, rect: (100,100,60,60) }])",
+          "expect_value": "Scissor 60,380,40,40",
+          "expect": "agg::rect_base::normalize swaps each axis before the flip."
+        }
+      ],
+      "not_available": [
+        {
+          "name": "line_frame_plan_stale_and_target",
+          "reason": "LineError::StaleFramePlan and LineError::PlanTargetMismatch come from LineRenderer::encode and LineRenderer::validate_plan, both public. OffscreenRenderer keeps its LineRenderer field private, so draw_frame_ordered is the only reachable route and it prepares and encodes in one call. A driver can still reach the split by constructing its own LineRenderer, which needs a device and a target of its own rather than the OffscreenRenderer's.",
+          "public_surface": "OffscreenRenderer::draw_frame_ordered prepares and encodes in one call; render::line::LineRenderer::{prepare_frame, set_target, validate_plan, encode} are public but unreachable from OffscreenRenderer",
+          "internal_check": "src-core/gx-engine/src/render/line/frame.rs:309-323 check_plan_binding, called from src-core/gx-engine/src/render/line/renderer.rs:335 (both line numbers are the pinned base d663287)"
+        },
+        {
+          "name": "renderer_instance_identity",
+          "reason": "AT BASE d663287 this gap is open: LineFramePlan carries frame_id and target but no renderer identity, LineTargetInfo is width/height/sample_count only, and every LineRenderer starts at frame_id 0, so a plan from another instance passes check_plan_binding. IN THE UNCOMMITTED WORKING TREE the gap is already closed: LineFramePlan gained an instance field, check_plan_binding compares the instance first, and LineError::PlanInstanceMismatch exists. C did not run that test and did not verify it.",
+          "locating": "base d663287: render/line/frame.rs:108-116 (LineFramePlan fields), frame.rs:309-323 (check_plan_binding), pipeline.rs:8-15 (LineTargetInfo), renderer.rs:57 (frame_id starts at 0). working tree: frame.rs:15-35 (LineRendererInstance, AtomicU64 counter), frame.rs:321 (instance field), frame.rs:558-580 (instance-first check), frame.rs:634 (foreign_instance_is_rejected_even_with_equal_generation_and_size)",
+          "proposed_owner_action": "Confirm which tree lands. If the in-flight instance identity lands, requirement 8's foreign-renderer case needs no product change; the remaining ask is an OffscreenRenderer accessor for the prepared plan or the LineRenderer, so the regression does not have to build its own device.",
+          "status": "ADDRESSED_IN_WORKING_TREE_UNVERIFIED"
+        }
+      ],
+      "frames": [],
+      "negative_controls": []
+    }
+  ]
+}

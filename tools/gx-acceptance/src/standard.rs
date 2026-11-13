@@ -142,7 +142,7 @@ pub struct CaseStandard {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ResourceStandard {
-    /// Workspace-relative probe specification.
+    /// Workspace-relative probe specification below the fixed probe spec root.
     pub spec: String,
     /// Evidence-directory-relative probe result.
     pub result: String,
@@ -152,6 +152,9 @@ pub struct ResourceStandard {
     pub probe: FrozenProbe,
     /// Pending or approved budgets.
     pub budget: ResourceBudget,
+    /// Bounded probe timeout in seconds; `None` uses the fixed default.
+    #[serde(default)]
+    pub timeout_seconds: Option<u64>,
 }
 
 /// Version-one acceptance configuration; unknown keys are rejected recursively.
@@ -241,12 +244,28 @@ impl Standard {
             workspace_path(Path::new("."), &resource.spec)?;
             workspace_path(Path::new("."), &resource.result)?;
             workspace_path(Path::new("."), &resource.envelope)?;
+            if !resource
+                .spec
+                .starts_with(crate::resources::PROBE_SPEC_PREFIX)
+            {
+                return Err(format!(
+                    "resource spec must live below {}",
+                    crate::resources::PROBE_SPEC_PREFIX
+                )
+                .into());
+            }
             if !valid_sha256(&resource.probe.spec_sha256)
                 || !(1..=32).contains(&resource.probe.path_count)
                 || !(2..=32).contains(&resource.probe.rounds)
                 || resource.budget.max_peak_rss_bytes == Some(0)
             {
                 return Err("invalid resource probe identity, inventory or peak RSS budget".into());
+            }
+            if resource
+                .timeout_seconds
+                .is_some_and(|seconds| !(1..=600).contains(&seconds))
+            {
+                return Err("resource probe timeout must be between 1 and 600 seconds".into());
             }
         }
         if self.required_gates.contains(&Gate::Image)

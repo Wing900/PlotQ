@@ -1,0 +1,342 @@
+{
+  "schema": "gx.c04.composite_timing/1",
+  "id": "composite-alpha",
+  "purpose": "Five ordered composite layers; odd frames change every resolved artist alpha and nothing else, so the measured update is the composite uniform and its one blend per layer.",
+  "mode": "update",
+  "endpoint": "update_and_draw_to_render_target_completion",
+  "warmup_frames": 5,
+  "measured_frames": 40,
+  "frame": {
+    "width": 640,
+    "height": 480,
+    "dpi": 100,
+    "sample_count": 4,
+    "background": "#ffffff"
+  },
+  "units": {
+    "frame": "physical pixels, Agg display pixels at dpi 100",
+    "artist": "display pixels, y measured from the bottom edge",
+    "alpha": "resolved Artist alpha in 0..=1, applied once per artist",
+    "update": "odd frames replace every artist's state with artists_alt"
+  },
+  "artists": [
+    {
+      "slot": 0,
+      "kind": "line",
+      "zorder": 1.0,
+      "insertion_index": 0,
+      "alpha": 0.9,
+      "style": {
+        "linewidth_pt": 16.0,
+        "color": "#d62728",
+        "solid_capstyle": "round",
+        "solid_joinstyle": "round",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "points": [
+        [
+          80.0,
+          120.0
+        ],
+        [
+          520.0,
+          120.0
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "kind": "line",
+      "zorder": 2.0,
+      "insertion_index": 1,
+      "alpha": 0.6,
+      "style": {
+        "linewidth_pt": 12.0,
+        "color": "#1f77b4",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0,
+        "dash": {
+          "pattern": [
+            6.0,
+            4.0
+          ],
+          "offset_points": 0.0,
+          "cap": "round",
+          "join": "round",
+          "miter_limit": 4.0
+        }
+      },
+      "clip": null,
+      "points": [
+        [
+          120.0,
+          300.0
+        ],
+        [
+          480.0,
+          360.0
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "kind": "path",
+      "zorder": 3.0,
+      "insertion_index": 2,
+      "alpha": 1.0,
+      "style": {
+        "linewidth_pt": 10.0,
+        "color": "#2ca02c",
+        "solid_capstyle": "round",
+        "solid_joinstyle": "round",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "commands": [
+        {
+          "code": "move",
+          "points": [
+            [
+              160.0,
+              400.0
+            ]
+          ]
+        },
+        {
+          "code": "cubic",
+          "points": [
+            [
+              240.0,
+              240.0
+            ],
+            [
+              400.0,
+              400.0
+            ],
+            [
+              520.0,
+              180.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "kind": "line",
+      "zorder": 4.0,
+      "insertion_index": 3,
+      "alpha": 0.45,
+      "style": {
+        "linewidth_pt": 28.0,
+        "color": "#9467bd",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0
+      },
+      "clip": {
+        "x0": 180.0,
+        "y0": 80.0,
+        "x1": 300.0,
+        "y1": 400.0
+      },
+      "points": [
+        [
+          200.0,
+          60.0
+        ],
+        [
+          200.0,
+          420.0
+        ]
+      ]
+    },
+    {
+      "slot": 4,
+      "kind": "line",
+      "zorder": 0.5,
+      "insertion_index": 4,
+      "alpha": 0.5,
+      "style": {
+        "linewidth_pt": 40.0,
+        "color": "#ff7f0e",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "points": [
+        [
+          320.0,
+          40.0
+        ],
+        [
+          320.0,
+          440.0
+        ]
+      ]
+    }
+  ],
+  "artists_alt": [
+    {
+      "slot": 0,
+      "kind": "line",
+      "zorder": 1.0,
+      "insertion_index": 0,
+      "alpha": 0.35,
+      "style": {
+        "linewidth_pt": 16.0,
+        "color": "#d62728",
+        "solid_capstyle": "round",
+        "solid_joinstyle": "round",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "points": [
+        [
+          80.0,
+          120.0
+        ],
+        [
+          520.0,
+          120.0
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "kind": "line",
+      "zorder": 2.0,
+      "insertion_index": 1,
+      "alpha": 1.0,
+      "style": {
+        "linewidth_pt": 12.0,
+        "color": "#1f77b4",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0,
+        "dash": {
+          "pattern": [
+            6.0,
+            4.0
+          ],
+          "offset_points": 0.0,
+          "cap": "round",
+          "join": "round",
+          "miter_limit": 4.0
+        }
+      },
+      "clip": null,
+      "points": [
+        [
+          120.0,
+          300.0
+        ],
+        [
+          480.0,
+          360.0
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "kind": "path",
+      "zorder": 3.0,
+      "insertion_index": 2,
+      "alpha": 0.55,
+      "style": {
+        "linewidth_pt": 10.0,
+        "color": "#2ca02c",
+        "solid_capstyle": "round",
+        "solid_joinstyle": "round",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "commands": [
+        {
+          "code": "move",
+          "points": [
+            [
+              160.0,
+              400.0
+            ]
+          ]
+        },
+        {
+          "code": "cubic",
+          "points": [
+            [
+              240.0,
+              240.0
+            ],
+            [
+              400.0,
+              400.0
+            ],
+            [
+              520.0,
+              180.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "kind": "line",
+      "zorder": 4.0,
+      "insertion_index": 3,
+      "alpha": 0.8,
+      "style": {
+        "linewidth_pt": 28.0,
+        "color": "#9467bd",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0
+      },
+      "clip": {
+        "x0": 180.0,
+        "y0": 80.0,
+        "x1": 300.0,
+        "y1": 400.0
+      },
+      "points": [
+        [
+          200.0,
+          60.0
+        ],
+        [
+          200.0,
+          420.0
+        ]
+      ]
+    },
+    {
+      "slot": 4,
+      "kind": "line",
+      "zorder": 0.5,
+      "insertion_index": 4,
+      "alpha": 0.25,
+      "style": {
+        "linewidth_pt": 40.0,
+        "color": "#ff7f0e",
+        "solid_capstyle": "butt",
+        "solid_joinstyle": "miter",
+        "miter_limit": 4.0
+      },
+      "clip": null,
+      "points": [
+        [
+          320.0,
+          40.0
+        ],
+        [
+          320.0,
+          440.0
+        ]
+      ]
+    }
+  ]
+}

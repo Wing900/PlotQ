@@ -2,8 +2,12 @@
 //!
 //! Review status: opt-in building blocks under `experimental-composite`.
 //! Shared clip, single-sample allocation and transactional texture replacement
-//! are statically checked; GPU execution and frame-level integration remain
-//! unvalidated. See reports/2026-11-12-c04-integration-review.md.
+//! are statically checked. The frame executor is
+//! [`crate::render::composite::TransparentFrameExecutor`]; its only callers are
+//! the explicit experimental `draw_frame_composite` entries on
+//! `crate::render::OffscreenRenderer` and `crate::render::SurfaceRenderer`. The
+//! default opaque entries are unchanged. The recorded C04 workloads were
+//! compared frame by frame on a real GPU; formal acceptance remains separate.
 //!
 //! Alpha compositing needs two different operations that the opaque route does
 //! not distinguish:
@@ -36,13 +40,18 @@
 //!
 //! # Allocation
 //!
-//! The target is `R8Unorm`. One scratch is reused across artists and frames;
-//! `sample_count == 1` allocates one texture, 4x MSAA allocates an attachment
-//! plus a resolve. See `coverage/target.rs` for the byte accounting and
-//! `coverage/pool.rs` for what the counters do not measure.
+//! The target is `R8Unorm`. The executor keeps a same-key set: one target per
+//! drawable layer for the merged composite layout, or one reusable target when
+//! the byte budget cannot hold the set. The atlas route instead stacks one
+//! full-frame tile per drawable layer into a single target; [`AtlasLayout`] is
+//! the device-independent plan for that stack. `sample_count == 1` allocates
+//! one texture per target, 4x MSAA allocates an attachment plus a resolve. See
+//! `coverage/target.rs` for the byte accounting and `coverage/pool.rs` for what
+//! the counters do not measure.
 //!
 //! Nothing here reads pixels back, clears the scene target or presents.
 
+mod atlas;
 mod pass;
 mod pool;
 mod target;
@@ -50,13 +59,17 @@ mod target;
 #[cfg(feature = "gpu")]
 mod gpu;
 
+pub use atlas::AtlasLayout;
 pub use pass::{CoveragePassCounters, CoveragePassDesc};
-pub use pool::{AcquireOutcome, CoverageLease, CoveragePool, CoveragePoolStats};
+pub use pool::{
+    AcquireOutcome, CoverageLease, CoveragePool, CoveragePoolStats, DEFAULT_COVERAGE_BUDGET_BYTES,
+};
 pub use target::{CoverageFormat, CoverageTargetKey, CoverageTargetSpec};
 
 #[cfg(feature = "gpu")]
 pub use gpu::{
-    CoveragePipelines, CoverageTargets, CoverageViews, begin_coverage_pass, wgpu_format,
+    CoveragePipelines, CoverageTargets, CoverageViews, begin_coverage_atlas_pass,
+    begin_coverage_pass, wgpu_format,
 };
 
 /// Coverage target and coverage pass errors.
@@ -83,6 +96,13 @@ pub enum CoverageError {
     Allocation(String),
     /// Shader or pipeline creation failed validation.
     Pipeline(String),
+    /// The resident geometry adapter rejected one frame slot.
+    Geometry {
+        /// Artist frame slot.
+        slot: u32,
+        /// Line-route error text.
+        message: String,
+    },
 }
 
 impl std::fmt::Display for CoverageError {
@@ -98,6 +118,9 @@ impl std::fmt::Display for CoverageError {
             ),
             Self::Pipeline(message) => write!(f, "coverage pipeline failed: {message}"),
             Self::Allocation(message) => write!(f, "coverage allocation failed: {message}"),
+            Self::Geometry { slot, message } => {
+                write!(f, "slot {slot} coverage geometry failed: {message}")
+            }
         }
     }
 }

@@ -3,9 +3,10 @@
 //! Source only; every case is unrun. Device creation, GPU rendering and
 //! benchmarks require separate authorization. The cases cover the pure frame
 //! plan: slot/request mapping, Matplotlib-compatible order, per-slot clip
-//! actions and typed rejection. Renderer generation and resize binding are
-//! covered by in-crate unit tests in `render/line/frame.rs`, because an
-//! integration test cannot construct a `wgpu` device without a dev-dependency.
+//! actions and typed rejection. Renderer instance, generation and resize
+//! binding are covered by in-crate unit tests in `render/line/frame.rs`,
+//! because an integration test cannot construct a `wgpu` device without a
+//! dev-dependency.
 
 use matplotlib_gx_core::draw::clip::{
     ClipError, ClipOutcome, ClipRect, ClipTarget, ScissorAction, ScissorRect,
@@ -142,6 +143,28 @@ fn all_empty_slots_keep_the_frame_and_skip_every_draw() -> TestResult {
             .iter()
             .all(|outcome| *outcome == ClipOutcome::Empty)
     );
+    Ok(())
+}
+
+#[test]
+fn ordered_slot_and_clip_queries_share_one_plan() -> TestResult {
+    let left = rect(10.0, 10.0, 100.0, 100.0)?;
+    let slots = [
+        slot(0, FrameTarget::Line(0), 2.0, 0, None),
+        slot(1, FrameTarget::Path(0), 1.0, 1, Some(left)),
+    ];
+    let plan = plan_frame(target()?, 1, 1, &slots)?;
+    assert_eq!(plan.ordered_slots(), &[1, 0]);
+    assert_eq!(plan.slot_at(0), Some(1));
+    assert_eq!(plan.slot_at(1), Some(0));
+    assert_eq!(plan.slot_at(2), None);
+    assert_eq!(plan.clip_target(), target()?);
+    assert_eq!(
+        plan.clip_outcome(0),
+        Some(ClipOutcome::Scissor(ScissorRect::new(10, 380, 90, 90)?))
+    );
+    assert_eq!(plan.clip_outcome(1), Some(ClipOutcome::Unclipped));
+    assert_eq!(plan.clip_outcome(2), None);
     Ok(())
 }
 

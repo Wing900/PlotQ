@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/axis-compare", "crates/gx-candidate-adapter"]
+resolver = "3"

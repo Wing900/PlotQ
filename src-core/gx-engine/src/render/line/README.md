@@ -23,8 +23,11 @@
 render/line/
   mod.rs                   声明与公开 re-export
   types.rs / error.rs      请求、样式、能力矩阵与错误
-  renderer.rs              驻留对象与 prepare/compute/draw 帧调度
+  renderer.rs              驻留 owner、target/plan 防错与 draw 编码
+  renderer/prepare.rs      请求校验与 resident 更新
+  renderer/compute.rs      compute 编码与实际调用统计
   renderer/diagnostics.rs   显式状态/点读回，与普通显示分离
+  frame.rs / frame/tests.rs plan、统计类型与独立回归源码
   draw_ranges.rs           精确 draw range
   prepare.rs               Line2D 分段、anchor/local、精度
   resources/
@@ -149,3 +152,17 @@ Dash 走独立资源与 pipeline；实线不创建 dash buffer，也不执行 da
 ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时，接缝 join 由 `join_neighbours` 把闭合 run 末节点的后继回绕到首节点之后补齐，Miter/Bevel/Round 各走既有分支；退化 `A→B→A→ClosePath` 删除重复末点后，Round cap 端点改取去重后的首末生成点。准备级单测（`cap_endpoints_follow_the_topology_left_by_close`、`cap_endpoints_after_close_keep_the_next_subpath_intact`）与文本契约 `closed_seam_join_wraps_to_the_next_node_of_the_run_start` 已通过（`cargo test -p matplotlib-gx-core --features gpu --lib`：54 passed，5 ignored）；两个设备用例（`degenerate_closed_run_caps_match_the_open_segment`、`closed_seam_join_covers_a_returning_curve_corner`）在 Intel Iris Xe / DX12 上通过（`gpu_curve_contract`：23 passed）。历史 33 帧图像与 8 组配对测速属于修复前源码；修复后按新源码重跑，`output/2026-11-12/100431-accept-close-seam-fix-final/` 的 33 帧图像闸门 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为图像/性能 REVIEW_REQUIRED，两者 `image_source_relation` 都是 `same_source_content`。C03 仍因性能预算未冻结与资源 runner 缺失而尚未闭环。
 
 拆分后未运行测试或 GPU 图像，历史证据不能自动归属当前源码。定位和本轮检查见 [结构重构与审查报告](../../../../../reports/2026-11-12-render-modularity-review.md)。
+
+## 2026-11-12 透明帧接线（experimental-composite）
+
+- `coverage.rs::LineCoverageSource` 把本模块的 `encode_slot_covered` 接到 `composite::CoverageGeometry`：同一个 `LineRenderer`、同一份 `LineFramePlan`、同一批 resident buffers/clip，按原 slot 顺序重发实线/Round/Dash/Curve draw，并返回实际 draw 数。
+- `LineFramePlan::slot_kind` / `slot_planned_draws` / `has_dash` 供执行器建立 composite plan；不复制点、不做 CPU 三角化、不读回。
+- 默认 opaque `draw_frame_ordered` 未改；透明仅经显式实验入口。首帧无 Dash、后续首次加入 Dash 时，执行器用首次出现的 dash render layout 重建 coverage pipeline。
+- 状态：**已实现、已编译、未运行**；无透明帧 GPU/图像证据，不能据此判定 C04 PASS。
+
+### 提交、导出与呈现协议（复审 R1/R2/R3）
+
+- `encode_compute_tracked` 只把本帧编码过的 Dash/Curve compute 记为 pending；`commit_compute` 在 `Queue::submit` 之后确认，`abort_compute` 在 encoder 被丢弃时恢复同一 revision 的请求。两者都先校验 plan 的 renderer instance：外来的 plan 返回 `PlanInstanceMismatch`，不改 pending、computed 或 resident；同实例的旧 generation 仍可确认/中止，按 frame id 只处理自己的记录。只恢复本帧实际编码的资源，之前成功提交的 resident 不被牵连；下一次 tracked encode 还会自动丢弃更早的未确认记录。
+- `LineRenderer::encode_compute` 保留旧的“编码即提交”契约，供 opaque 路径继续使用。
+- 场景导出绑定“成功提交过的 scene generation”，纹理存在不等于可导出；重建/失败/resize/release 后导出被拒绝。
+- present 初始化以 adapter 的实际 format 为准；配置失败后下一帧重试，不用“executor 已存在”代替“adapter 已就绪”。

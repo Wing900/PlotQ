@@ -252,12 +252,14 @@ fn filtered_items_keep_their_slot_ids_and_clips() -> TestResult {
     let (order, plan) = compose(target, &entries, &clips)?;
     assert_eq!(order.slots(), &[2, 4, 0]);
     assert_eq!(plan.len(), 3);
+    // Clip rect (10,10)-(50,50) is display pixels with +y up on a 480 row
+    // target: rows 480-50=430 through 480-10=470, so the scissor is y=430.
     assert_eq!(
         actions_for(&plan, target, order.slots())?,
         vec![
             ScissorAction::Set(scissor(0, 0, 640, 480)?),
             ScissorAction::Set(scissor(100, 280, 100, 100)?),
-            ScissorAction::Set(scissor(10, 420, 40, 40)?),
+            ScissorAction::Set(scissor(10, 430, 40, 40)?),
         ]
     );
     assert_eq!(
@@ -528,9 +530,10 @@ fn frame_plan_after_filtering_keeps_request_slots_and_clips() -> TestResult {
         plan.clip_action(0)?,
         ScissorAction::Set(scissor(100, 280, 100, 100)?)
     );
+    // Same flip as above: display y 10..50 on 480 rows is image y 430.
     assert_eq!(
         plan.clip_action(1)?,
-        ScissorAction::Set(scissor(10, 420, 40, 40)?)
+        ScissorAction::Set(scissor(10, 430, 40, 40)?)
     );
     Ok(())
 }

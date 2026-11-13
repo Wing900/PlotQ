@@ -9,7 +9,7 @@
 1. [项目目标与假设](01-project-and-hypotheses.md)：为什么开发、哪些已经确定、哪些仍待证明。
 2. [目录与模块边界](02-architecture-and-modules.md)：代码放哪里、模块如何依赖、何时需要修改 Matplotlib。
 3. [每日开发流程](03-development-workflow.md)：开工、实现、实验、正式测试、验收、提交、交接。
-4. [性能代码规范](04-performance-code-standard.md)：性能异味、资源与跨语言边界、代码审查规则。
+4. [性能代码规范](04-performance-code-standard.md)：性能异味、解耦与第 3.2 节上传/缓存/帧调度要求；新热路径开工前填写每帧工作表，交付核对整帧成本与资源边界。
 5. [质量与 Baseline 验收](05-validation-and-baselines.md)：如何证明图表正确，如何证明加速真实。
 6. [工作模板](06-work-templates.md)：任务卡、模块说明、实验报告、验收与每日交接模板。
 7. [首个 Line2D 模块](07-line2d-first-module.md)：当前代码契约、更新失效、错误、实验和后续边界。

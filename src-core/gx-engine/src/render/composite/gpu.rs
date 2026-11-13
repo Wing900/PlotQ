@@ -28,7 +28,7 @@ use crate::draw::clip::ScissorRect;
 
 /// Bytes of one composite uniform, matching `CompositeUniform` in
 /// `composite.wgsl`.
-pub const COMPOSITE_UNIFORM_BYTES: u64 = 32;
+pub const COMPOSITE_UNIFORM_BYTES: u64 = 48;
 
 /// Stride between two uniform slots.
 ///
@@ -54,6 +54,10 @@ pub struct CompositeUniforms {
     /// Framebuffer-space clip as `(x, y, right, bottom)`, half-open, pixel
     /// indices. Exactly the resolved scissor.
     pub clip: [u32; 4],
+    /// Top-left texel of this artist's tile in the coverage atlas.
+    pub tile: [u32; 2],
+    /// Padding that keeps the WGSL uniform layout at 48 bytes.
+    pub pad: [u32; 2],
 }
 
 impl CompositeUniforms {
@@ -63,15 +67,26 @@ impl CompositeUniforms {
     /// the clip module's resolved rect for this slot. No second rounding rule
     /// exists here.
     pub fn new(color: Srgba8, alpha: f32, clip: ScissorRect) -> Self {
+        Self::new_with_tile(color, alpha, clip, [0, 0])
+    }
+
+    /// Build the uniform for one atlas tile.
+    ///
+    /// `tile` is the tile's top-left texel in the coverage atlas. The clip
+    /// stays in scene framebuffer coordinates, so the shader applies the tile
+    /// offset only to the texture fetch.
+    pub fn new_with_tile(color: Srgba8, alpha: f32, clip: ScissorRect, tile: [u32; 2]) -> Self {
         let mut encoded = color.to_encoded_f32();
         encoded[3] = alpha.clamp(0.0, 1.0);
         Self {
             color: encoded,
             clip: [clip.x(), clip.y(), clip.right(), clip.bottom()],
+            tile,
+            pad: [0, 0],
         }
     }
 
-    /// Packed 32-byte uniform body: two 16-byte rows.
+    /// Packed 48-byte uniform body: two 16-byte rows plus the tile row.
     pub fn to_bytes(&self) -> [u8; COMPOSITE_UNIFORM_BYTES as usize] {
         let mut bytes = [0_u8; COMPOSITE_UNIFORM_BYTES as usize];
         for (index, value) in self.color.iter().enumerate() {
@@ -80,6 +95,10 @@ impl CompositeUniforms {
         }
         for (index, value) in self.clip.iter().enumerate() {
             let offset = 16 + index * 4;
+            bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
+        }
+        for (index, value) in self.tile.iter().enumerate() {
+            let offset = 32 + index * 4;
             bytes[offset..offset + 4].copy_from_slice(&value.to_le_bytes());
         }
         bytes
@@ -238,37 +257,14 @@ impl CompositeBinding {
         capacity_layers: u32,
     ) -> Result<Self, CompositeError> {
         let capacity = validate_capacity(capacity_layers)?;
-        let alignment = device.limits().min_uniform_buffer_offset_alignment;
-        if alignment == 0 || !COMPOSITE_UNIFORM_STRIDE.is_multiple_of(u64::from(alignment)) {
-            return Err(CompositeError::UniformAlignment {
-                required: alignment,
-                stride: COMPOSITE_UNIFORM_STRIDE,
-            });
-        }
+        check_uniform_alignment(device)?;
         let buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("GX composite uniform ring"),
             size: u64::from(capacity) * COMPOSITE_UNIFORM_STRIDE,
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
         });
-        let bind_group = device.create_bind_group(&wgpu::BindGroupDescriptor {
-            label: Some("GX composite bind group"),
-            layout: &pipelines.layout,
-            entries: &[
-                wgpu::BindGroupEntry {
-                    binding: 0,
-                    resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
-                        buffer: &buffer,
-                        offset: 0,
-                        size: wgpu::BufferSize::new(COMPOSITE_UNIFORM_BYTES),
-                    }),
-                },
-                wgpu::BindGroupEntry {
-                    binding: 1,
-                    resource: wgpu::BindingResource::TextureView(coverage),
-                },
-            ],
-        });
+        let bind_group = create_composite_bind_group(device, pipelines, &buffer, coverage);
         Ok(Self {
             buffer,
             bind_group,
@@ -318,6 +314,190 @@ impl CompositeBinding {
     }
 }
 
+/// Uniform ring shared by every coverage target of one composite pass.
+///
+/// One aligned upload fills every slot; each draw selects its slot with a
+/// dynamic offset. This is the batched counterpart of [`CompositeBinding`],
+/// which uploads one slot per call.
+pub struct CompositeUniformRing {
+    buffer: wgpu::Buffer,
+    capacity: u32,
+}
+
+impl CompositeUniformRing {
+    /// Create the ring for `capacity_layers` artists.
+    ///
+    /// # Errors
+    ///
+    /// [`CompositeError::UniformCapacity`] outside `1..=MAX_COMPOSITE_LAYERS`
+    /// and [`CompositeError::UniformAlignment`] when the device alignment does
+    /// not divide [`COMPOSITE_UNIFORM_STRIDE`].
+    pub fn new(device: &wgpu::Device, capacity_layers: u32) -> Result<Self, CompositeError> {
+        let capacity = validate_capacity(capacity_layers)?;
+        check_uniform_alignment(device)?;
+        let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("GX composite uniform ring (batched)"),
+            size: u64::from(capacity) * COMPOSITE_UNIFORM_STRIDE,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        Ok(Self { buffer, capacity })
+    }
+
+    /// Layers the ring can describe without a rebuild.
+    pub const fn capacity(&self) -> u32 {
+        self.capacity
+    }
+
+    /// Upload every slot in one `Queue::write_buffer` call.
+    ///
+    /// Slots are packed at [`COMPOSITE_UNIFORM_STRIDE`] intervals, which the
+    /// constructor verified against the device's dynamic-offset alignment.
+    /// Returns the number of slots written.
+    pub fn write_all(
+        &self,
+        queue: &wgpu::Queue,
+        uniforms: &[CompositeUniforms],
+    ) -> Result<u32, CompositeError> {
+        if uniforms.is_empty() {
+            return Ok(0);
+        }
+        if uniforms.len() > self.capacity as usize {
+            return Err(CompositeError::UniformSlot {
+                slot: uniforms.len() as u32,
+                capacity: self.capacity,
+            });
+        }
+        let stride = COMPOSITE_UNIFORM_STRIDE as usize;
+        let mut packed = vec![0_u8; uniforms.len() * stride];
+        for (index, uniform) in uniforms.iter().enumerate() {
+            let offset = index * stride;
+            packed[offset..offset + COMPOSITE_UNIFORM_BYTES as usize]
+                .copy_from_slice(&uniform.to_bytes());
+        }
+        queue.write_buffer(&self.buffer, 0, &packed);
+        Ok(uniforms.len() as u32)
+    }
+
+    /// Bind the ring at `slot` and draw the fullscreen triangle.
+    pub fn draw<'a>(
+        &'a self,
+        pass: &mut wgpu::RenderPass<'a>,
+        bind_group: &'a wgpu::BindGroup,
+        slot: u32,
+    ) -> Result<(), CompositeError> {
+        let offset = check_slot(slot, self.capacity)?;
+        pass.set_bind_group(0, bind_group, &[offset as u32]);
+        pass.draw(0..3, 0..1);
+        Ok(())
+    }
+}
+
+/// One uniform ring plus one bind group per coverage target.
+///
+/// Every bind group references the same ring buffer at offset zero; the draw's
+/// dynamic offset selects the layer's slot. Groups are rebuilt when the
+/// coverage target set or the ring capacity changes, never per frame.
+pub struct CompositeBindings {
+    ring: CompositeUniformRing,
+    groups: Vec<wgpu::BindGroup>,
+}
+
+impl CompositeBindings {
+    /// Create the ring and one bind group per coverage view.
+    pub fn new(
+        device: &wgpu::Device,
+        pipelines: &CompositePipelines,
+        coverage: &[&wgpu::TextureView],
+        capacity_layers: u32,
+    ) -> Result<Self, CompositeError> {
+        let ring = CompositeUniformRing::new(device, capacity_layers)?;
+        let groups = coverage
+            .iter()
+            .map(|view| create_composite_bind_group(device, pipelines, &ring.buffer, view))
+            .collect();
+        Ok(Self { ring, groups })
+    }
+
+    /// Bind groups currently owned.
+    pub fn len(&self) -> usize {
+        self.groups.len()
+    }
+
+    /// Whether no coverage target is bound.
+    pub fn is_empty(&self) -> bool {
+        self.groups.is_empty()
+    }
+
+    /// Layers the ring can describe without a rebuild.
+    pub const fn capacity(&self) -> u32 {
+        self.ring.capacity()
+    }
+
+    /// Upload every layer uniform in one call.
+    pub fn write_all(
+        &self,
+        queue: &wgpu::Queue,
+        uniforms: &[CompositeUniforms],
+    ) -> Result<u32, CompositeError> {
+        self.ring.write_all(queue, uniforms)
+    }
+
+    /// Draw layer `layer_index` with its uniform slot.
+    pub fn draw<'a>(
+        &'a self,
+        pass: &mut wgpu::RenderPass<'a>,
+        layer_index: usize,
+        slot: u32,
+    ) -> Result<(), CompositeError> {
+        let group = self
+            .groups
+            .get(layer_index)
+            .ok_or(CompositeError::UniformSlot {
+                slot: layer_index as u32,
+                capacity: self.groups.len() as u32,
+            })?;
+        self.ring.draw(pass, group, slot)
+    }
+}
+
+fn check_uniform_alignment(device: &wgpu::Device) -> Result<(), CompositeError> {
+    let alignment = device.limits().min_uniform_buffer_offset_alignment;
+    if alignment == 0 || !COMPOSITE_UNIFORM_STRIDE.is_multiple_of(u64::from(alignment)) {
+        return Err(CompositeError::UniformAlignment {
+            required: alignment,
+            stride: COMPOSITE_UNIFORM_STRIDE,
+        });
+    }
+    Ok(())
+}
+
+fn create_composite_bind_group(
+    device: &wgpu::Device,
+    pipelines: &CompositePipelines,
+    buffer: &wgpu::Buffer,
+    coverage: &wgpu::TextureView,
+) -> wgpu::BindGroup {
+    device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("GX composite bind group"),
+        layout: &pipelines.layout,
+        entries: &[
+            wgpu::BindGroupEntry {
+                binding: 0,
+                resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                    buffer,
+                    offset: 0,
+                    size: wgpu::BufferSize::new(COMPOSITE_UNIFORM_BYTES),
+                }),
+            },
+            wgpu::BindGroupEntry {
+                binding: 1,
+                resource: wgpu::BindingResource::TextureView(coverage),
+            },
+        ],
+    })
+}
+
 fn format_name(format: wgpu::TextureFormat) -> &'static str {
     match format {
         wgpu::TextureFormat::Rgba8Unorm => "rgba8unorm",
@@ -339,7 +519,7 @@ mod tests {
     use crate::draw::clip::ScissorRect;
 
     #[test]
-    fn uniform_body_is_thirty_two_bytes_with_wgsl_offsets() {
+    fn uniform_body_is_forty_eight_bytes_with_wgsl_offsets() {
         let clip = match ScissorRect::new(3, 5, 10, 20) {
             Ok(rect) => rect,
             Err(error) => panic!("{error}"),
@@ -350,7 +530,7 @@ mod tests {
             b: 0,
             a: 200,
         };
-        let uniforms = CompositeUniforms::new(color, 0.5, clip);
+        let uniforms = CompositeUniforms::new_with_tile(color, 0.5, clip, [0, 480]);
         assert_eq!(uniforms.color[0], 1.0);
         assert_eq!(uniforms.color[1], 128.0 / 255.0);
         assert_eq!(uniforms.color[3], 0.5);
@@ -366,6 +546,8 @@ mod tests {
         assert_eq!(read(20), 5);
         assert_eq!(read(24), 13);
         assert_eq!(read(28), 25);
+        assert_eq!(read(32), 0);
+        assert_eq!(read(36), 480);
     }
 
     #[test]
