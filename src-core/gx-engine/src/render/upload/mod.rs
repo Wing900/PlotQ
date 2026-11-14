@@ -86,6 +86,60 @@ struct Span {
     offset: u64,
     start: usize,
     len: usize,
+    /// Which preparation step produced the bytes.
+    source: UploadSource,
+    /// Bytes as they are staged, kept only while a trace is recording.
+    payload: Option<Vec<u8>>,
+}
+
+/// Preparation step that produced one upload.
+///
+/// The trace records this so a reader can tell a per-line uniform from a shared
+/// arena point run without guessing from the target buffer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UploadSource {
+    /// A per-line uniform.
+    Uniform,
+    /// Points of one line inside the shared arena.
+    ArenaPoints,
+    /// Run ids of one line inside the shared arena.
+    ArenaRunIds,
+    /// Points of one line in its own buffer.
+    LinePoints,
+    /// Run ids of one line in its own buffer.
+    LineRunIds,
+    /// Instance descriptors of the instanced short-line slice.
+    InstanceDescriptors,
+    /// Dash or curve preparation.
+    Compute,
+    /// Anything recorded without a declared source.
+    Other,
+}
+
+/// One recorded upload write, with the identity a replay needs.
+///
+/// The fields describe the write as the frame issued it: which buffer, at which
+/// offset, how many bytes, and where the bytes came from. `target_id` is stable
+/// within one capture, not across captures. IDs own buffer handles only while
+/// recording. Generation zero means no producer generation was provided.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct UploadTraceEntry {
+    /// Write order inside the frame, starting at zero.
+    pub sequence: u64,
+    /// Stable identity of the target buffer.
+    pub target_id: u64,
+    /// Producer generation, or zero when unavailable; use capture-local identity.
+    pub generation: u64,
+    /// Byte offset inside the target buffer.
+    pub offset: u64,
+    /// Bytes written.
+    pub len: u64,
+    /// Allocated capacity of the target buffer.
+    pub capacity: u64,
+    /// Which preparation step produced the bytes.
+    pub source: UploadSource,
+    /// The staged bytes, for a byte-exact replay.
+    pub payload: Vec<u8>,
 }
 
 /// Callback payload: which hand-off finished and whether its remap succeeded.
@@ -105,6 +159,12 @@ pub(crate) struct FrameUploads {
     flushed_slot: Option<u64>,
     /// Non-empty upload writes recorded for the current transaction.
     writes: u64,
+    /// Recorded writes of the current frame, when tracing is on.
+    trace: Option<Vec<UploadTraceEntry>>,
+    /// Stable ids of traced buffers, keyed by buffer identity.
+    trace_ids: Vec<(wgpu::Buffer, u64)>,
+    /// Next stable buffer id.
+    next_trace_id: u64,
     /// `copy_buffer_to_buffer` commands encoded for the current transaction.
     copies: u64,
     #[cfg(test)]
@@ -157,6 +217,9 @@ impl FrameUploads {
             queue: None,
             flushed_slot: None,
             writes: 0,
+            trace: None,
+            trace_ids: Vec::new(),
+            next_trace_id: 1,
             copies: 0,
             #[cfg(test)]
             stats: UploadCounters::default(),
@@ -191,6 +254,21 @@ impl FrameUploads {
         offset: u64,
         bytes: &[u8],
     ) {
+        self.write_sourced(queue, target, offset, bytes, UploadSource::Other);
+    }
+
+    /// Record one upload together with the preparation step that produced it.
+    ///
+    /// The source is only observable through [`Self::take_trace`]; it changes
+    /// nothing about how the bytes are staged or copied.
+    pub(crate) fn write_sourced(
+        &mut self,
+        queue: &wgpu::Queue,
+        target: &wgpu::Buffer,
+        offset: u64,
+        bytes: &[u8],
+        source: UploadSource,
+    ) {
         if !self.transaction.is_open() {
             queue.write_buffer(target, offset, bytes);
             return;
@@ -208,13 +286,115 @@ impl FrameUploads {
             self.arena.resize(start, 0);
         }
         self.arena.extend_from_slice(bytes);
-        self.spans.push(Span {
+        let payload = self.is_tracing().then(|| bytes.to_vec());
+        let span = Span {
             target: target.clone(),
             offset,
             start,
             len: bytes.len(),
-        });
+            source,
+            payload,
+        };
+        self.note_trace(&span);
+        self.spans.push(span);
         self.writes += 1;
+    }
+
+    /// Start recording this frame's upload writes.
+    ///
+    /// Recording copies each write's bytes, so it is meant for a measurement
+    /// frame that is timed separately from the frames used for the p50/p95
+    /// figure. Nothing is read back from the GPU.
+    pub(crate) fn begin_trace(&mut self) {
+        self.trace_ids.clear();
+        self.next_trace_id = 1;
+        self.trace = Some(Vec::new());
+    }
+
+    /// Stop recording and return the writes of the frame just traced.
+    pub(crate) fn take_trace(&mut self) -> Option<Vec<UploadTraceEntry>> {
+        let trace = self.trace.take();
+        self.trace_ids.clear();
+        for span in &mut self.spans {
+            span.payload = None;
+        }
+        trace
+    }
+
+    /// Whether detailed upload diagnostics are enabled for this capture.
+    pub(crate) fn is_tracing(&self) -> bool {
+        self.trace.is_some()
+    }
+
+    /// Stable identity of one buffer, assigned on first sight.
+    ///
+    /// Identity is the buffer's own handle, so a buffer that was dropped and
+    /// reallocated gets a new id even when it reuses the same size.
+    fn trace_id(&mut self, buffer: &wgpu::Buffer) -> u64 {
+        if let Some((_, id)) = self.trace_ids.iter().find(|(known, _)| known == buffer) {
+            return *id;
+        }
+        let id = self.next_trace_id;
+        self.next_trace_id = self.next_trace_id.wrapping_add(1);
+        self.trace_ids.push((buffer.clone(), id));
+        id
+    }
+
+    /// Record one write into the trace, when a trace is running.
+    ///
+    /// Called from the staging path, so the recorded order is the order the
+    /// frame issued its writes.
+    fn note_trace(&mut self, span: &Span) {
+        let Some(payload) = span.payload.clone() else {
+            return;
+        };
+        if self.trace.is_none() {
+            return;
+        }
+        let target_id = self.trace_id(&span.target);
+        let Some(trace) = self.trace.as_mut() else {
+            return;
+        };
+        let sequence = trace.len() as u64;
+        trace.push(UploadTraceEntry {
+            sequence,
+            target_id,
+            generation: 0,
+            offset: span.offset,
+            len: span.len as u64,
+            capacity: span.target.size(),
+            source: span.source,
+            payload,
+        });
+    }
+
+    /// Record one write into the trace without a GPU buffer.
+    ///
+    /// Test-only: the real path derives the buffer identity from the target,
+    /// which a device-free test cannot construct.
+    #[cfg(test)]
+    fn note_trace_parts(
+        &mut self,
+        target_id: u64,
+        offset: u64,
+        len: u64,
+        source: UploadSource,
+        payload: Vec<u8>,
+    ) {
+        let Some(trace) = self.trace.as_mut() else {
+            return;
+        };
+        let sequence = trace.len() as u64;
+        trace.push(UploadTraceEntry {
+            sequence,
+            target_id,
+            generation: 0,
+            offset,
+            len,
+            capacity: 0,
+            source,
+            payload,
+        });
     }
 
     /// Number of non-empty upload writes recorded for the current transaction.

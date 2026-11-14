@@ -150,6 +150,10 @@ pub(crate) struct LineArena {
     run_ids: wgpu::Buffer,
     uniforms: wgpu::Buffer,
     bind_group: wgpu::BindGroup,
+    /// Per-frame uniform write record, kept outside the device-backed fields so
+    /// its rules can be tested without a GPU.
+    uniform_writes: UniformWrites,
+    record_uniform_writes: bool,
     point_capacity: u64,
     uniform_slots: u32,
     next_point: u64,
@@ -164,6 +168,43 @@ pub(crate) struct LineArena {
     live: u32,
     live_points: u64,
     completed_frame: Arc<AtomicU64>,
+}
+
+/// Bytes one frame wrote into each arena uniform slot.
+///
+/// A slot is written at most once per frame, so an entry is the exact payload a
+/// bulk copy would have to reproduce to fill the gap between two written slots.
+/// `None` means this frame wrote nothing into the slot, so its bytes belong to
+/// an earlier frame and must not be re-sent as this frame's data.
+///
+/// Device-free, so the frame-scoping rules are tested without a GPU.
+#[derive(Debug, Default)]
+pub(crate) struct UniformWrites {
+    slots: Vec<Option<Vec<u8>>>,
+}
+
+impl UniformWrites {
+    /// Bytes this frame wrote into one slot, if any.
+    pub(crate) fn get(&self, slot: u32) -> Option<&[u8]> {
+        self.slots.get(slot as usize)?.as_deref()
+    }
+
+    /// Record the bytes this frame wrote into one slot.
+    ///
+    /// A second write to the same slot in one frame replaces the first, which
+    /// matches the last-write-wins behaviour of the upload itself.
+    pub(crate) fn note(&mut self, slot: u32, bytes: &[u8]) {
+        let index = slot as usize;
+        if self.slots.len() <= index {
+            self.slots.resize(index + 1, None);
+        }
+        self.slots[index] = Some(bytes.to_vec());
+    }
+
+    /// Forget the previous frame's writes.
+    pub(crate) fn begin_frame(&mut self) {
+        self.slots.fill(None);
+    }
 }
 
 impl LineArena {
@@ -194,6 +235,8 @@ impl LineArena {
             bind_group_creations: 1,
             live: 0,
             live_points: 0,
+            uniform_writes: UniformWrites::default(),
+            record_uniform_writes: false,
             completed_frame: Arc::new(AtomicU64::new(0)),
         }
     }
@@ -227,6 +270,46 @@ impl LineArena {
     /// Byte offset of one uniform slot.
     pub(crate) fn uniform_offset(slot: u32) -> u32 {
         (u64::from(slot) * UNIFORM_SLOT_BYTES) as u32
+    }
+
+    /// Bytes this frame wrote into one uniform slot, if any.
+    ///
+    /// A caller that wants to merge two uniform writes into one contiguous copy
+    /// reads the gap slots through this accessor. `None` means the frame did
+    /// not write that slot, so its bytes belong to an earlier frame and must
+    /// not be re-sent as this frame's data.
+    pub(crate) fn uniform_write(&self, slot: u32) -> Option<&[u8]> {
+        self.uniform_writes.get(slot)
+    }
+
+    /// Record the bytes this frame wrote into one uniform slot.
+    ///
+    /// Called by the line updater at the same moment it records the upload, so
+    /// the arena's copy and the upload payload are the same bytes. A second
+    /// write to the same slot in one frame replaces the first, which matches
+    /// the last-write-wins behaviour of the upload itself.
+    pub(crate) fn note_uniform_write(&mut self, slot: u32, bytes: &[u8]) {
+        if self.record_uniform_writes {
+            self.uniform_writes.note(slot, bytes);
+        }
+    }
+
+    /// Enable detailed records only for an explicitly requested capture.
+    pub(crate) fn record_uniform_writes(&mut self, enabled: bool) {
+        self.record_uniform_writes = enabled;
+    }
+
+    /// Forget the previous frame's uniform writes.
+    ///
+    /// Prepare calls this once per frame, before the request loop, so a slot
+    /// that this frame does not write reports `None` instead of last frame's
+    /// bytes.
+    pub(crate) fn begin_frame(&mut self) {
+        if self.record_uniform_writes {
+            self.uniform_writes.begin_frame();
+        } else {
+            self.uniform_writes.slots.clear();
+        }
     }
 
     /// Snapshot for one experiment sample.

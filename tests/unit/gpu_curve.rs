@@ -16,7 +16,7 @@ use matplotlib_gx_core::render::line::{
     CurveLimits, CurvePreparer, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance,
     LineCap, LineDrawStats, LineError, LineJoin, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -104,11 +104,12 @@ fn gpu_enabled() -> bool {
 }
 
 fn renderer() -> Result<OffscreenRenderer> {
-    Ok(OffscreenRenderer::new(RenderOptions {
+    Ok(OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?)
 }
 

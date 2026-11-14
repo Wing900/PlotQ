@@ -12,30 +12,35 @@ use crate::render::line::{
     LineFramePlan, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
 };
 use crate::render::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
-use crate::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use crate::render::{Antialiasing, OffscreenRenderer, RendererConfig, StorageStrategy};
 
 const WIDTH: u32 = 160;
 const HEIGHT: u32 = 120;
 
 fn renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-    Ok(OffscreenRenderer::new(RenderOptions {
+    Ok(OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?)
 }
 
 fn renderer_with_arena(use_arena: bool) -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-    Ok(OffscreenRenderer::new_with_arena(
-        RenderOptions {
-            width: WIDTH,
-            height: HEIGHT,
-            background_srgb8: [255, 255, 255, 255],
-            antialiasing: Antialiasing::Msaa4,
-        },
-        use_arena,
-    )?)
+    let storage = if use_arena {
+        StorageStrategy::SharedArena
+    } else {
+        StorageStrategy::PerLine
+    };
+    Ok(OffscreenRenderer::new(RendererConfig {
+        width: WIDTH,
+        height: HEIGHT,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        storage,
+        ..RendererConfig::default()
+    })?)
 }
 
 /// Assert the arena lease bookkeeping after a completed frame.

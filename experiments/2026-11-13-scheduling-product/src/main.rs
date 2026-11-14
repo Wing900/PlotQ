@@ -35,8 +35,10 @@ use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint,
 use matplotlib_gx_core::render::line::{LineCap, LineDash, LineJoin};
 use matplotlib_gx_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RenderImage,
-    RenderOptions, counters,
+    RendererConfig, counters,
 };
+#[cfg(feature = "arena")]
+use matplotlib_gx_core::render::StorageStrategy;
 use serde::Deserialize;
 use serde_json::json;
 
@@ -155,7 +157,7 @@ impl Arm {
             Self::OldTransparentIndependent | Self::OpaqueIndependent => true,
             Self::DepthTransparentIndependent => cfg!(feature = "depth"),
             // Arena selection is the constructor argument of
-            // `OffscreenRenderer::new_with_arena`, which A wires in from B's
+            // `OffscreenRenderer::new`, which A wires in from B's
             // patch. Until that constructor exists these two arms stay blocked.
             Self::OpaqueArena => cfg!(feature = "arena"),
             Self::DepthTransparentArena => cfg!(all(feature = "arena", feature = "depth")),
@@ -375,12 +377,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     let mut renderer = build_renderer(
-        RenderOptions {
+        RendererConfig {
             width: workload.frame.width,
             height: workload.frame.height,
             background_srgb8: workload.frame.background,
             antialiasing: Antialiasing::Msaa4,
-        },
+                ..RendererConfig::default()
+            },
         args.arm,
     )?;
     let info = renderer.info().clone();
@@ -613,34 +616,33 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 
-/// The only place that selects the renderer's resource mode. The arena is a
-/// constructor argument, so this must run before the first frame.
+/// The only place that selects the renderer's resource mode. Storage is a
+/// constructor field, so this must run before the first frame.
 ///
-/// `OffscreenRenderer::new_with_arena` arrives with A's port of B's patch. Until
-/// then `--features arena` fails to compile on purpose: a silent fallback to the
-/// independent path would report arena numbers for a non-arena renderer.
+/// Without `--features arena` an arena arm fails on purpose: a silent fallback
+/// to the independent path would report arena numbers for a non-arena renderer.
 fn build_renderer(
-    options: RenderOptions,
+    config: RendererConfig,
     arm: Arm,
 ) -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-    #[cfg(feature = "arena")]
-    {
-        Ok(OffscreenRenderer::new_with_arena(
-            options,
-            arm.resource_mode() == "arena",
-        )?)
-    }
     #[cfg(not(feature = "arena"))]
-    {
-        if arm.resource_mode() == "arena" {
-            return Err(format!(
-                "arm `{}` needs a build with --features arena",
-                arm.label()
-            )
-            .into());
-        }
-        Ok(OffscreenRenderer::new(options)?)
+    if arm.resource_mode() == "arena" {
+        return Err(format!(
+            "arm `{}` needs a build with --features arena",
+            arm.label()
+        )
+        .into());
     }
+    #[cfg(feature = "arena")]
+    let config = if arm.resource_mode() == "arena" {
+        RendererConfig {
+            storage: StorageStrategy::SharedArena,
+            ..config
+        }
+    } else {
+        config
+    };
+    Ok(OffscreenRenderer::new(config)?)
 }
 
 /// The only place that selects a product strategy. Add the missing arms here

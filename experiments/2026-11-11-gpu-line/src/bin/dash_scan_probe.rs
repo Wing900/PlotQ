@@ -15,7 +15,7 @@ use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate}
 use matplotlib_gx_core::render::line::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde_json::json;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -46,11 +46,12 @@ fn main() -> Result<()> {
     if output.exists() {
         return Err(format!("output already exists: {}", output.display()).into());
     }
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let dash = LineDash::new(&[6.0, 3.0], 0.0, LineCap::Butt, LineJoin::Miter, 4.0)?;
     let appearance = LineAppearance {

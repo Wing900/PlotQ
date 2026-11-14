@@ -173,6 +173,7 @@ impl LineRenderer {
             .begin_frame(FrameToken::new(frame_id), device, queue);
         if let Some(arena) = self.arena.as_mut() {
             arena.recycle_confirmed();
+            arena.begin_frame();
         }
         if self.arena.is_some() {
             // Reserve the ranges this frame will bump-allocate before any
@@ -204,7 +205,14 @@ impl LineRenderer {
                 arena.reserve(device, points, slots)?;
             }
         }
-        let mut plan = LineFramePlan::new(self.instance, frame_id, target, mode, frame);
+        let mut plan = LineFramePlan::new(
+            self.instance,
+            frame_id,
+            target,
+            mode,
+            frame,
+            self.instancing,
+        );
         for (index, request) in requests.iter().enumerate() {
             let slot = plan.line_slot(index)?;
             self.prepare_request(device, queue, target, request, slot, &mut plan)?;
@@ -212,6 +220,13 @@ impl LineRenderer {
         for (index, request) in paths.iter().enumerate() {
             let slot = plan.path_slot(index)?;
             self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
+        }
+        #[cfg(feature = "experimental-depth")]
+        if self.instancing == super::super::LineInstancing::On && self.arena.is_some() {
+            plan.build_instances();
+            if plan.has_instances() {
+                self.upload_instances(device, queue, plan.frame_id(), plan.instances())?;
+            }
         }
         // Every request has run, so the collector's counts are final.
         let (upload_calls, copy_commands) = {

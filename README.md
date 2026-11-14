@@ -1,8 +1,10 @@
 # Matplotlib-GX
 
-**下一项：[单人短线 instancing 合批实验计划](docx/15-short-line-instancing-experiment.md)。** 用户自行分发给一位实验负责人；先做隔离实验和可视化，产品代码冻结，有效后再审查接入。计划不自动启动测试或实验。
+**2026-11-14 当前检查点：[C04 更新调度审查](reports/2026-11-14-c04-update-checkpoint-review.md)。** 两点短线 instancing 已接入内核，默认 Off；统一构造配置为 `RendererConfig`，默认共享 arena。A 的缓存/统计与 B 的上传实验已审查，主审修正深度映射、上传中止后的缓存失效、trace 资源保留及 feature 门控。B 尚无可接入产品的上传合并收益；C04 更新性能继续待验证。本轮仅构建、格式及静态检查，未执行测试、GPU 或测速。
 
-2026-11-13 调度产品接入：`experimental-depth` 有序 MSAA4 透明路线与共享 GPU arena 已进入内核，复用现有 device/queue/描边算法；默认仍保留原策略，调用方显式选择 `Auto` / `OrderedMsaa`，arena 经 `new_with_arena(..., true)` 启用。C 的修复前产品实验中，5000 条透明短线约 19 ms、长线约 47 ms，仍约 10000 次 draw。主审已补齐窗口纹理用途、统一提交回收、实线/虚线存储迁移与 legacy Atlas 回退；本次仅构建和静态检查，修复后 GPU/窗口/测速尚未运行，保持 experimental。详见 [产品收尾记录](reports/2026-11-13-scheduling-product-closure.md)、[实验计划14](docx/14-render-scheduling-experiment-plan.md) 和 [主审发现](reports/2026-11-13-scheduling-product-root-review.md)。下一项是短线 instancing 合批；旧轮次性能不能代替修复后源码验收。
+下一步可由一位负责人进行 GX-E4 多点折线 Vertex Pulling 隔离实验；复用描边公式、保持画家顺序与现有能力，先证明收益再接入。原 [短线实验计划](docx/15-short-line-instancing-experiment.md) 保留为历史任务。
+
+2026-11-13 调度产品接入：`experimental-depth` 有序 MSAA4 透明路线与共享 GPU arena 已进入内核，复用现有 device/queue/描边算法；默认仍保留原策略，调用方显式选择 `Auto` / `OrderedMsaa`，arena 经 `RendererConfig.storage = StorageStrategy::SharedArena` 启用，与旁通道、短线合批同在一个 `RendererConfig` 里。C 的修复前产品实验中，5000 条透明短线约 19 ms、长线约 47 ms，仍约 10000 次 draw。主审已补齐窗口纹理用途、统一提交回收、实线/虚线存储迁移与 legacy Atlas 回退；本次仅构建和静态检查，修复后 GPU/窗口/测速尚未运行，保持 experimental。详见 [产品收尾记录](reports/2026-11-13-scheduling-product-closure.md)、[实验计划14](docx/14-render-scheduling-experiment-plan.md) 和 [主审发现](reports/2026-11-13-scheduling-product-root-review.md)。下一项是短线 instancing 合批；旧轮次性能不能代替修复后源码验收。
 
 **2026-11-11 最终 Round 复验：修复 cap stride `3N+3`/`3N` 混用，cap 与 join stride 分离；最终运行 `185313` 完成工程/语义/24 帧图像/六组五轮配对，图像与性能保持 REVIEW_REQUIRED，资源 NOT_RUN。半圆 cap 与合并 cap draw 经配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 [stride 修复与优化结论](reports/2026-11-11-round-cap-stride-verification.md)。**
 

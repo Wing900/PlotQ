@@ -7,7 +7,7 @@ use crate::render::composite::{
 };
 use crate::render::coverage::{CoverageError, CoveragePipelines};
 use crate::render::depth::{DepthPresent, DepthRoute};
-use crate::render::{OffscreenRenderer, RenderOptions};
+use crate::render::{OffscreenRenderer, RendererConfig};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -26,7 +26,7 @@ impl CoverageGeometry for LegacyGeometry {
 #[test]
 #[ignore = "requires DX12 hardware; run only when explicitly authorized"]
 fn legacy_coverage_sources_use_separate_targets() -> TestResult {
-    let renderer = OffscreenRenderer::new(RenderOptions::default())?;
+    let renderer = OffscreenRenderer::new(RendererConfig::default())?;
     let mut executor = TransparentFrameExecutor::new(
         &renderer.device,
         ExecutorConfig {
@@ -78,8 +78,8 @@ fn legacy_coverage_sources_use_separate_targets() -> TestResult {
 #[test]
 #[ignore = "requires DX12 hardware; run only when explicitly authorized"]
 fn depth_present_bridge_can_bind_resized_resolve_targets() -> TestResult {
-    let renderer = OffscreenRenderer::new(RenderOptions::default())?;
-    let mut route = DepthRoute::new(&renderer.device, &renderer.line, 32, 24)?;
+    let mut renderer = OffscreenRenderer::new(RendererConfig::default())?;
+    let mut route = DepthRoute::new(&renderer.device, &mut renderer.line, 32, 24)?;
     for format in [
         wgpu::TextureFormat::Rgba8Unorm,
         wgpu::TextureFormat::Rgba8UnormSrgb,

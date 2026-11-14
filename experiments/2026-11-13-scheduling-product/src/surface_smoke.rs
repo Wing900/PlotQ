@@ -39,7 +39,7 @@ mod smoke {
     use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
     use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
     use matplotlib_gx_core::render::{
-        Antialiasing, LineRenderRequest, LineView, PresentOutcome, RenderOptions, SurfaceRenderer,
+        Antialiasing, LineRenderRequest, LineView, PresentOutcome, RendererConfig, SurfaceRenderer,
         TransparentStrategy,
     };
     use serde_json::json;
@@ -242,12 +242,13 @@ mod smoke {
             }
             let mut renderer = SurfaceRenderer::new(
                 Arc::clone(&window),
-                RenderOptions {
+                RendererConfig {
                     width: size.width,
                     height: size.height,
                     background_srgb8: [255, 255, 255, 255],
                     antialiasing: Antialiasing::Msaa4,
-                },
+                        ..RendererConfig::default()
+                    },
             )?;
             renderer.set_transparent_strategy(strategy);
             let line = Line2D::new(

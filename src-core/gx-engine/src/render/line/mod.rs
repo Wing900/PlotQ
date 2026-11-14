@@ -21,6 +21,7 @@ mod depth;
 mod draw_ranges;
 mod error;
 mod frame;
+mod instanced;
 mod pipeline;
 mod prepare;
 mod renderer;
@@ -41,6 +42,9 @@ pub use frame::{
     LineRendererInstance, LineSlotKind,
 };
 pub(crate) use frame::{SlotEncode, SlotEncodeOutcome};
+pub use instanced::LineInstancing;
+#[cfg(feature = "experimental-depth")]
+pub(crate) use instanced::slot_draws_instanced;
 pub use pipeline::LineTargetInfo;
 pub use prepare::{
     LinePrecision, LinePreparer, LineView, PrepareLimits, PrepareOutcome, PreparedLine,

@@ -19,7 +19,7 @@ use std::time::{Duration, Instant};
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use matplotlib_gx_core::render::{
-    Antialiasing, LineRenderRequest, PresentOutcome, RenderOptions, SurfaceRenderer,
+    Antialiasing, LineRenderRequest, PresentOutcome, RendererConfig, SurfaceRenderer,
     line::{LineAppearance, LineView},
 };
 use winit::application::ApplicationHandler;
@@ -218,11 +218,12 @@ impl Demo {
         }
         let renderer = SurfaceRenderer::new(
             Arc::clone(&window),
-            RenderOptions {
+            RendererConfig {
                 width: size.width,
                 height: size.height,
                 background_srgb8: [255, 255, 255, 255],
                 antialiasing: Antialiasing::Msaa4,
+                ..RendererConfig::default()
             },
         )?;
         let line = Line2D::new(

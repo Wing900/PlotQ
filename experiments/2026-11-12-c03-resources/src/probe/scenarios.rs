@@ -8,7 +8,7 @@ use crate::resources::types::ScenarioRecord;
 use matplotlib_gx_core::{
     model::{Line2D, LineData, LineId, LineUpdate, Path2D, PathId, PathUpdate},
     render::{
-        RenderOptions,
+        RendererConfig,
         line::{LineAppearance, LineRenderRequest, LineView},
     },
 };
@@ -18,7 +18,7 @@ pub(super) fn run_scenarios(
     spec: &ProbeSpec,
     view: LineView,
     appearance: LineAppearance,
-    options: RenderOptions,
+    options: RendererConfig,
 ) -> Result<(Vec<ScenarioRecord>, Vec<String>), Box<dyn Error>> {
     let width_points = spec.width_points;
     let mut records = Vec::new();

@@ -26,8 +26,8 @@ use crate::render::depth::{
 };
 #[cfg(feature = "experimental-composite")]
 use crate::render::depth::{TransparentFrameResult, TransparentRoute};
-use crate::render::line::{CurveRenderRequest, LineRenderRequest, LineTargetInfo};
-use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage};
+use crate::render::line::{CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo};
+use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage, UploadTraceEntry};
 
 impl OffscreenRenderer {
     /// Select the route used by [`Self::draw_frame_transparent`].
@@ -42,6 +42,19 @@ impl OffscreenRenderer {
     /// Route [`Self::draw_frame_transparent`] currently honors.
     pub fn transparent_strategy(&self) -> TransparentStrategy {
         self.transparent_strategy
+    }
+
+    /// Select the instanced short-line fast path for the depth route.
+    ///
+    /// The default is [`LineInstancing::Off`], so an existing caller keeps the
+    /// per-artist encoder. The switch is snapshotted into each plan.
+    pub fn set_instancing(&mut self, instancing: LineInstancing) {
+        self.line.set_instancing(instancing);
+    }
+
+    /// Instancing switch the depth route currently prepares frames with.
+    pub fn instancing(&self) -> LineInstancing {
+        self.line.instancing()
     }
 
     /// Check one frame against the depth route's support matrix.
@@ -169,7 +182,21 @@ impl OffscreenRenderer {
     /// A failed depth frame clears the report before encoding, so a stale
     /// report never describes the latest call.
     pub fn last_depth_report(&self) -> Option<DepthFrameReport> {
-        self.last_depth_report
+        self.last_depth_report.clone()
+    }
+
+    /// Start recording this frame's upload writes with their sources.
+    ///
+    /// The recorder copies each write's bytes, so a traced frame is timed
+    /// separately from the frames that produce the p50/p95 figure. Nothing is
+    /// read back from the GPU.
+    pub fn begin_upload_trace(&mut self) {
+        self.line.begin_upload_trace();
+    }
+
+    /// Stop recording and return the writes of the frame just traced.
+    pub fn take_upload_trace(&mut self) -> Option<Vec<UploadTraceEntry>> {
+        self.line.take_upload_trace()
     }
 
     /// Copy the depth route's resolved color target and return its encoded
@@ -205,7 +232,7 @@ impl OffscreenRenderer {
     ) -> Result<DepthFrameReport, RenderError> {
         self.last_depth_report = None;
         if self.depth.is_none() {
-            let route = DepthRoute::new(&self.device, &self.line, self.width, self.height)?;
+            let route = DepthRoute::new(&self.device, &mut self.line, self.width, self.height)?;
             self.depth = Some(route);
         }
         let target = LineTargetInfo {
@@ -251,7 +278,7 @@ impl OffscreenRenderer {
             write: Duration::ZERO,
             submit,
         });
-        self.last_depth_report = Some(report);
+        self.last_depth_report = Some(report.clone());
         // The ordinary frame statistics describe the sRGB target this entry
         // never encoded.
         self.last_frame_stats = None;

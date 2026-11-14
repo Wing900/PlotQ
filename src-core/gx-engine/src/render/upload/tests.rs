@@ -145,3 +145,33 @@ fn stale_callback_cannot_change_a_reused_slot() -> Result<(), Box<dyn std::error
     assert!(uploads.slots[0].mapped);
     Ok(())
 }
+
+#[test]
+fn trace_records_write_order_source_and_payload() {
+    let mut uploads = FrameUploads::new();
+    uploads.begin_trace();
+    uploads.note_trace_parts(1, 0, 8, UploadSource::ArenaPoints, vec![1; 8]);
+    uploads.note_trace_parts(1, 64, 4, UploadSource::Uniform, vec![2; 4]);
+    let trace = uploads
+        .take_trace()
+        .unwrap_or_else(|| panic!("a trace was started"));
+    assert_eq!(trace.len(), 2);
+    assert_eq!(trace[0].sequence, 0);
+    assert_eq!(trace[0].source, UploadSource::ArenaPoints);
+    assert_eq!(trace[0].payload, vec![1; 8]);
+    assert_eq!(trace[1].sequence, 1);
+    assert_eq!(trace[1].offset, 64);
+    assert_eq!(trace[1].source, UploadSource::Uniform);
+    assert_eq!(trace[0].target_id, trace[1].target_id);
+}
+
+#[test]
+fn trace_is_off_by_default_and_taking_it_clears_it() {
+    let mut uploads = FrameUploads::new();
+    uploads.note_trace_parts(1, 0, 4, UploadSource::Uniform, vec![0; 4]);
+    assert!(uploads.take_trace().is_none());
+    uploads.begin_trace();
+    uploads.note_trace_parts(2, 0, 4, UploadSource::Uniform, vec![0; 4]);
+    assert_eq!(uploads.take_trace().map(|trace| trace.len()), Some(1));
+    assert!(uploads.take_trace().is_none());
+}

@@ -138,8 +138,14 @@ fn a_depth_report_exposes_the_counters_a_run_must_record() {
         target_bytes: 1,
         rank_cap: 65_536,
         present_passes: 0,
+        instanced_draws: 0,
+        instanced_instances: 0,
+        instanced_upload_bytes: 0,
+        legacy_line_draws: 0,
+        consumed_uniforms: Vec::new(),
     };
     assert_eq!(report.rank_cap, 65_536);
     assert_eq!(report.color_passes + report.resolves, 2);
     assert!(report.z_min <= report.z_max);
+    assert_eq!(report.instanced_draws, 0);
 }

@@ -11,7 +11,9 @@
 
 use crate::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use crate::render::line::{LineAppearance, LineView};
-use crate::render::{Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions};
+use crate::render::{
+    Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig, StorageStrategy,
+};
 
 const WIDTH: u32 = 320;
 const HEIGHT: u32 = 240;
@@ -20,12 +22,14 @@ const ROUNDS: usize = 4;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
-fn options() -> RenderOptions {
-    RenderOptions {
+fn options(storage: StorageStrategy) -> RendererConfig {
+    RendererConfig {
         width: WIDTH,
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        storage,
+        ..RendererConfig::default()
     }
 }
 
@@ -128,12 +132,12 @@ fn inked(bytes: &[u8]) -> usize {
 #[test]
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn churn_5000_artists_converges_and_recovers() -> Result<()> {
-    let mut control = OffscreenRenderer::new_with_arena(options(), false)?;
+    let mut control = OffscreenRenderer::new(options(StorageStrategy::PerLine))?;
     let normal = sparse_lines(40)?;
     let expected = draw(&mut control, &normal)?;
     assert!(inked(&expected) > 0, "control frame is blank");
 
-    let mut arena = OffscreenRenderer::new_with_arena(options(), true)?;
+    let mut arena = OffscreenRenderer::new(options(StorageStrategy::SharedArena))?;
     assert!(arena.uses_arena(), "subject must use the shared arena");
 
     let mut first_capacity: Option<(u64, u32, u32)> = None;
@@ -279,4 +283,30 @@ fn churn_5000_artists_converges_and_recovers() -> Result<()> {
         final_stats.total_capacity_bytes,
     );
     Ok(())
+}
+
+/// The per-frame uniform write record is what a bulk copy needs to fill a gap.
+///
+/// Device-free: a slot reports its bytes only for the frame that wrote it, and
+/// `begin_frame` clears the record so a later frame cannot mistake an older
+/// slot for its own.
+#[test]
+fn uniform_writes_are_frame_scoped() {
+    let mut writes = super::UniformWrites::default();
+    writes.note(0, &[7; 80]);
+    writes.note(2, &[9; 80]);
+    assert_eq!(writes.get(0), Some(&[7_u8; 80][..]));
+    assert_eq!(writes.get(1), None);
+    assert_eq!(writes.get(2), Some(&[9_u8; 80][..]));
+    assert_eq!(writes.get(3), None);
+
+    writes.begin_frame();
+    assert_eq!(writes.get(0), None);
+    assert_eq!(writes.get(2), None);
+
+    // A second write to the same slot in one frame keeps the last bytes, which
+    // matches the last-write-wins behaviour of the upload itself.
+    writes.note(1, &[1; 80]);
+    writes.note(1, &[2; 80]);
+    assert_eq!(writes.get(1), Some(&[2_u8; 80][..]));
 }

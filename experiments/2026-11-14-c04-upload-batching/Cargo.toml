@@ -1,0 +1,20 @@
+[package]
+name = "c04-upload-batching"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Standalone package. The product workspace must not gain this experiment as a
+# member; build it with an explicit --target-dir.
+[workspace]
+
+[[bin]]
+name = "c04-upload-batching"
+path = "src/main.rs"
+
+[dependencies]
+pollster = "=0.4.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"] }

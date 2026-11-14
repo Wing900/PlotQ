@@ -17,7 +17,7 @@ use std::time::Instant;
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
-    Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
+    Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use sha2::{Digest, Sha256};
 
@@ -110,11 +110,12 @@ fn main() -> Result<()> {
         return Err(format!("output already exists: {}", output.display()).into());
     }
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let mut line = Line2D::new(
         LineId::new(1),

@@ -17,7 +17,7 @@ use matplotlib_gx_core::render::line::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineDrawStats,
     LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions, RendererInfo};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, RendererInfo};
 use serde_json::json;
 
 use crate::scene::{
@@ -59,11 +59,12 @@ pub(crate) fn render_scene(
         4 => Antialiasing::Msaa4,
         other => return Err(error(format!("unsupported sample count {other}"))),
     };
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: frame_spec.width,
         height: frame_spec.height,
         background_srgb8: frame_spec.background_srgb8()?,
         antialiasing,
+        ..RendererConfig::default()
     })?;
     let identity = renderer_json(renderer.info());
 

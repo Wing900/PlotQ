@@ -324,7 +324,7 @@ mod tests {
     use crate::render::line::{
         LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
     };
-    use crate::render::{Antialiasing, OffscreenRenderer, RenderError, RenderOptions};
+    use crate::render::{Antialiasing, OffscreenRenderer, RenderError, RendererConfig};
 
     #[test]
     fn completion_accepts_only_finished_wait_statuses() {
@@ -348,11 +348,12 @@ mod tests {
     const DASH_TEST_HEIGHT: u32 = 120;
 
     fn dash_test_renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-        Ok(OffscreenRenderer::new(RenderOptions {
+        Ok(OffscreenRenderer::new(RendererConfig {
             width: DASH_TEST_WIDTH,
             height: DASH_TEST_HEIGHT,
             background_srgb8: [255, 255, 255, 255],
             antialiasing: Antialiasing::Msaa4,
+            ..RendererConfig::default()
         })?)
     }
 

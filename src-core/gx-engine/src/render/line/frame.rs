@@ -7,9 +7,14 @@ use crate::draw::frame::{FrameError, FramePlan};
 use crate::model::{LineId, PathId};
 
 use super::curve::CurveUpdate;
+use super::instanced::LineInstancing;
+#[cfg(feature = "experimental-depth")]
+use super::instanced::{InstanceDescriptor, InstancedLine};
 use super::pipeline::LineTargetInfo;
 use super::renderer::check_frame_id;
 use super::resources::LineUpdate;
+#[cfg(feature = "experimental-depth")]
+use super::resources::UniformSpan;
 use super::{LineCap, LineError, LineJoin};
 
 /// Process-local identity of one [`super::LineRenderer`].
@@ -318,6 +323,10 @@ pub(crate) struct PlannedLine {
     /// Draw calls the render stage issues for this line: the solid strip passes
     /// or the single dash indirect draw.
     pub(crate) planned_draws: u32,
+    /// Per-artist values for the instanced short-line fast path, when the
+    /// prepared line qualifies.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) instanced: Option<InstancedLine>,
 }
 
 /// Prepared item addressed by one frame slot.
@@ -350,6 +359,13 @@ pub struct LineFramePlan {
     frame_id: u64,
     target: LineTargetInfo,
     alpha: FrameAlphaMode,
+    #[cfg(feature = "experimental-depth")]
+    instances: Vec<InstanceDescriptor>,
+    #[cfg(feature = "experimental-depth")]
+    instance_of: Vec<Option<u32>>,
+    #[cfg(feature = "experimental-depth")]
+    uniform_spans: Vec<Option<UniformSpan>>,
+    instancing: LineInstancing,
 }
 
 impl LineFramePlan {
@@ -359,8 +375,13 @@ impl LineFramePlan {
         target: LineTargetInfo,
         alpha: FrameAlphaMode,
         frame: FramePlan,
+        instancing: LineInstancing,
     ) -> Self {
         let prepared = vec![None; frame.len()];
+        #[cfg(feature = "experimental-depth")]
+        let instance_of = vec![None; frame.len()];
+        #[cfg(feature = "experimental-depth")]
+        let uniform_spans = Vec::new();
         Self {
             frame,
             items: Vec::new(),
@@ -371,6 +392,13 @@ impl LineFramePlan {
             frame_id,
             target,
             alpha,
+            #[cfg(feature = "experimental-depth")]
+            instances: Vec::new(),
+            #[cfg(feature = "experimental-depth")]
+            instance_of,
+            #[cfg(feature = "experimental-depth")]
+            uniform_spans,
+            instancing,
         }
     }
 
@@ -514,6 +542,89 @@ impl LineFramePlan {
         &self.items
     }
 
+    /// Instancing switch this plan was prepared with.
+    pub fn instancing(&self) -> LineInstancing {
+        self.instancing
+    }
+
+    /// Whether this plan carries at least one instanced descriptor.
+    #[cfg(feature = "experimental-depth")]
+    pub fn has_instances(&self) -> bool {
+        !self.instances.is_empty()
+    }
+
+    /// Descriptors built for this plan, dense in painter order.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn instances(&self) -> &[InstanceDescriptor] {
+        &self.instances
+    }
+
+    /// Uniform range of one draw position, when the slot is an arena line.
+    ///
+    /// `draw_index` is a position in [`Self::ordered_slots`], matching what the
+    /// encoders walk. A slot that is not a prepared arena line has no range.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn uniform_span(&self, draw_index: usize) -> Option<&UniformSpan> {
+        let slot = self.frame.slot_at(draw_index)?;
+        let Some(DrawTarget::Line(index)) = self.prepared(slot) else {
+            return None;
+        };
+        self.uniform_spans.get(index)?.as_ref()
+    }
+
+    /// Dense instance index of one slot, or `None` when it draws per artist.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn instance_of(&self, slot: u32) -> Option<u32> {
+        self.instance_of.get(slot as usize).copied().flatten()
+    }
+
+    /// Build the descriptor list and the slot-to-instance map for this plan.
+    ///
+    /// Runs as a second pass over the painter order because `push` sees the
+    /// request order, and `painter_rank` must be the draw index. Only slots
+    /// whose prepared line qualified contribute a descriptor, so a contiguous
+    /// run of instanced slots maps to a contiguous instance range.
+    ///
+    /// The descriptor vectors are reused across frames: the capacities stay
+    /// allocated, so a steady-state frame performs no allocation here.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn build_instances(&mut self) {
+        self.instances.clear();
+        self.instance_of.clear();
+        if self.instancing != LineInstancing::On {
+            return;
+        }
+        self.instance_of.resize(self.frame.len(), None);
+        let viewport = [self.target.width as f32, self.target.height as f32];
+        for (draw_index, slot) in self.frame.ordered_slots().iter().copied().enumerate() {
+            let Some(DrawTarget::Line(index)) = self.prepared(slot) else {
+                continue;
+            };
+            let Some(instanced) = self.items.get(index).and_then(|item| item.instanced) else {
+                continue;
+            };
+            let Ok(painter_rank) = u32::try_from(draw_index) else {
+                continue;
+            };
+            self.instance_of[slot as usize] = Some(self.instances.len() as u32);
+            self.instances.push(InstanceDescriptor {
+                anchor_offset: [
+                    instanced.anchor_offset[0] as f32,
+                    instanced.anchor_offset[1] as f32,
+                ],
+                scale: [instanced.scale[0] as f32, instanced.scale[1] as f32],
+                viewport,
+                half_width: instanced.half_width,
+                point_base: instanced.point_base,
+                color: instanced.color_linear,
+                painter_rank,
+                pad0: 0,
+                pad1: 0,
+                pad2: 0,
+            });
+        }
+    }
+
     pub(crate) fn curve_items(&self) -> &[PlannedCurve] {
         &self.curves
     }
@@ -617,6 +728,8 @@ impl LineFramePlan {
             self.stats.dash_scan_points += dash.scan_points;
             self.stats.dash_tessellations += dash.tessellations;
         }
+        #[cfg(feature = "experimental-depth")]
+        self.uniform_spans.push(update.uniform_span);
         self.prepared[slot as usize] = Some(DrawTarget::Line(self.items.len()));
         let planned_draws = if dash.is_some() {
             1
@@ -631,6 +744,8 @@ impl LineFramePlan {
             arc_segments: update.arc_segments,
             dash: dash.is_some(),
             planned_draws,
+            #[cfg(feature = "experimental-depth")]
+            instanced: update.instanced,
         });
     }
 }

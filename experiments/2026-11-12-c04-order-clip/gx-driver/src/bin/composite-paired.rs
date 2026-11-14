@@ -47,7 +47,7 @@ use matplotlib_gx_core::render::line::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde::Deserialize;
 use serde_json::json;
 
@@ -139,11 +139,12 @@ fn run() -> Result<()> {
     let workload: Workload = serde_json::from_slice(&bytes)?;
     validate(&workload)?;
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: workload.frame.width,
         height: workload.frame.height,
         background_srgb8: workload.frame.background_srgb8()?,
         antialiasing: antialiasing(&workload)?,
+        ..RendererConfig::default()
     })?;
     let background = background(&workload)?;
     let mut resident = Scene::new(&workload)?;

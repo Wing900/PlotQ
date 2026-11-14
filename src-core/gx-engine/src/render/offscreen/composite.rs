@@ -310,17 +310,18 @@ mod tests {
         CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash,
         LineJoin, LineRenderRequest, LineView,
     };
-    use crate::render::{Antialiasing, RenderError, RenderOptions};
+    use crate::render::{Antialiasing, RenderError, RendererConfig};
 
     const TEST_WIDTH: u32 = 160;
     const TEST_HEIGHT: u32 = 120;
 
     fn test_renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-        Ok(OffscreenRenderer::new(RenderOptions {
+        Ok(OffscreenRenderer::new(RendererConfig {
             width: TEST_WIDTH,
             height: TEST_HEIGHT,
             background_srgb8: [255, 255, 255, 255],
             antialiasing: Antialiasing::Msaa4,
+            ..RendererConfig::default()
         })?)
     }
 

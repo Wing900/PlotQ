@@ -1,6 +1,8 @@
 //! Resident line/path ownership and frame command orchestration.
 mod compute;
 mod diagnostics;
+#[cfg(feature = "experimental-depth")]
+mod instancing;
 mod prepare;
 use super::curve::{CurvePending, CurvePipelines, CurveResources};
 use super::dash::DashPending;
@@ -10,6 +12,9 @@ use super::frame::{
     DrawTarget, FrameAlphaMode, LineEncodeStats, LineFramePlan, LineRendererInstance, PlannedCurve,
     PlannedLine, check_plan_binding,
 };
+#[cfg(feature = "experimental-depth")]
+use super::instanced::InstancedState;
+use super::instanced::LineInstancing;
 use super::pipeline::LinePipelines;
 use super::resources::{LineBinding, LineResources};
 use super::{
@@ -19,7 +24,7 @@ use super::{
 use crate::draw::clip::{ScissorAction, ScissorRect};
 use crate::model::{LineId, PathId};
 use crate::render::buffer_arena::LineArena;
-use crate::render::upload::FrameUploads;
+use crate::render::upload::{FrameUploads, UploadTraceEntry};
 use compute::ComputeSubmission;
 use std::cell::RefCell;
 use std::collections::HashMap;
@@ -56,6 +61,9 @@ pub struct LineRenderer {
     paths: HashMap<PathId, CurveResources>,
     uploads: RefCell<FrameUploads>,
     arena: Option<LineArena>,
+    instancing: LineInstancing,
+    #[cfg(feature = "experimental-depth")]
+    instanced: Option<InstancedState>,
 }
 
 /// Stroke stages selected for one encode call.
@@ -128,29 +136,41 @@ impl LineRenderer {
             paths: HashMap::new(),
             uploads: RefCell::new(FrameUploads::new()),
             arena: None,
+            instancing: LineInstancing::Off,
+            #[cfg(feature = "experimental-depth")]
+            instanced: None,
         })
     }
 
-    /// Create a renderer whose solid lines share one storage arena.
+    /// Route solid lines through one shared storage arena.
     ///
     /// Dash and curve lines keep their own buffers; the arena covers the solid
-    /// stroke path only.
-    pub fn new_with_arena(
-        device: &wgpu::Device,
-        format: wgpu::TextureFormat,
-        sample_count: u32,
-    ) -> Result<Self, LineError> {
-        let mut renderer = Self::new(device, format, sample_count)?;
-        renderer.arena = Some(LineArena::new(
-            device,
-            &renderer.pipelines.bind_group_layout,
-        ));
-        Ok(renderer)
+    /// stroke path only. [`crate::render::OffscreenRenderer::new`] and
+    /// [`crate::render::SurfaceRenderer::new`] apply this from the
+    /// [`crate::render::StorageStrategy`] in their config.
+    pub fn enable_arena(&mut self, device: &wgpu::Device) {
+        if self.arena.is_none() {
+            self.arena = Some(LineArena::new(device, &self.pipelines.bind_group_layout));
+        }
     }
 
     /// Whether this renderer routes solid lines through the shared arena.
     pub const fn uses_arena(&self) -> bool {
         self.arena.is_some()
+    }
+
+    /// Select the instanced short-line fast path.
+    ///
+    /// The default is [`LineInstancing::Off`], so an existing caller keeps the
+    /// per-artist encoder. The switch is snapshotted into each plan, so toggling
+    /// it mid-frame cannot reinterpret an existing plan.
+    pub fn set_instancing(&mut self, instancing: LineInstancing) {
+        self.instancing = instancing;
+    }
+
+    /// Instancing switch this renderer prepares frames with.
+    pub fn instancing(&self) -> LineInstancing {
+        self.instancing
     }
 
     /// Arena counters for one experiment sample.
@@ -654,6 +674,35 @@ impl LineRenderer {
             dash: None,
         };
         self.encode_slot_with_stages(pass, plan, draw_index, &stages, 0)
+    }
+
+    /// Start recording this frame's upload writes with their sources.
+    ///
+    /// The recorder copies each write's bytes, so a traced frame is timed
+    /// separately from the frames that produce the p50/p95 figure. Nothing is
+    /// read back from the GPU.
+    pub fn begin_upload_trace(&mut self) {
+        self.uploads.borrow_mut().begin_trace();
+        if let Some(arena) = self.arena.as_mut() {
+            arena.record_uniform_writes(true);
+        }
+    }
+
+    /// Stop recording and return the writes of the frame just traced.
+    pub fn take_upload_trace(&mut self) -> Option<Vec<UploadTraceEntry>> {
+        if let Some(arena) = self.arena.as_mut() {
+            arena.record_uniform_writes(false);
+        }
+        self.uploads.borrow_mut().take_trace()
+    }
+
+    /// Bytes this frame wrote into one arena uniform slot.
+    ///
+    /// `None` means this frame wrote nothing into the slot, so its bytes belong
+    /// to an earlier frame. A bulk copy that wants to merge two uniform writes
+    /// reads the gap slots through this accessor and leaves a `None` gap alone.
+    pub fn arena_uniform_write(&self, slot: u32) -> Option<&[u8]> {
+        self.arena.as_ref()?.uniform_write(slot)
     }
 
     /// Drop resident resources for one line. Returns whether an entry existed.

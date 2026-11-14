@@ -9,7 +9,7 @@ use crate::draw::frame::FrameSlot;
 use crate::model::LineId;
 
 use super::{
-    DrawCpuStages, RenderError, RenderOptions, TARGET_FORMAT,
+    DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT,
     line::{
         CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
         LineTargetInfo,
@@ -75,22 +75,13 @@ impl<'window> SurfaceRenderer<'window> {
     /// The surface target can own the window (for example, through an `Arc`).
     pub fn new(
         target: impl Into<wgpu::SurfaceTarget<'window>>,
-        options: RenderOptions,
+        config: RendererConfig,
     ) -> Result<Self, RenderError> {
-        Self::new_with_arena(target, options, false)
-    }
-
-    /// Same as [`Self::new`], optionally routing solid lines through the
-    /// shared storage arena.
-    pub fn new_with_arena(
-        target: impl Into<wgpu::SurfaceTarget<'window>>,
-        options: RenderOptions,
-        use_arena: bool,
-    ) -> Result<Self, RenderError> {
-        if options.width == 0 || options.height == 0 {
+        let use_arena = config.storage.uses_arena();
+        if config.width == 0 || config.height == 0 {
             return Err(RenderError::InvalidSize);
         }
-        if options.background_srgb8[3] != 255 {
+        if config.background_srgb8[3] != 255 {
             return Err(RenderError::UnsupportedTransparency);
         }
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
@@ -109,11 +100,11 @@ impl<'window> SurfaceRenderer<'window> {
                     )
             })
             .ok_or(RenderError::NoHardwareAdapter)?;
-        let mut config = surface
-            .get_default_config(&adapter, options.width, options.height)
+        let mut surface_config = surface
+            .get_default_config(&adapter, config.width, config.height)
             .ok_or_else(|| RenderError::Surface("adapter has no window configuration".into()))?;
         let capabilities = surface.get_capabilities(&adapter);
-        let samples = options.antialiasing.sample_count();
+        let samples = config.antialiasing.sample_count();
         let supports_samples = |format| {
             samples == 1
                 || adapter.get_texture_format_features(format).flags.contains(
@@ -121,7 +112,7 @@ impl<'window> SurfaceRenderer<'window> {
                         | wgpu::TextureFormatFeatureFlags::MULTISAMPLE_RESOLVE,
                 )
         };
-        config.format = [TARGET_FORMAT, wgpu::TextureFormat::Bgra8UnormSrgb]
+        surface_config.format = [TARGET_FORMAT, wgpu::TextureFormat::Bgra8UnormSrgb]
             .into_iter()
             .find(|&format| capabilities.formats.contains(&format) && supports_samples(format))
             .ok_or_else(|| {
@@ -129,37 +120,38 @@ impl<'window> SurfaceRenderer<'window> {
                     "no supported sRGB window format for {samples} samples"
                 ))
             })?;
-        config.usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
-        config.view_formats.clear();
-        config.present_mode = wgpu::PresentMode::Fifo;
+        surface_config.usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
+        surface_config.view_formats.clear();
+        surface_config.present_mode = wgpu::PresentMode::Fifo;
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
             label: Some("GX window renderer"),
             ..Default::default()
         }))
         .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
-        check_size(&device, options.width, options.height)?;
-        let line = if use_arena {
-            LineRenderer::new_with_arena(&device, config.format, samples)?
-        } else {
-            LineRenderer::new(&device, config.format, samples)?
-        };
+        check_size(&device, config.width, config.height)?;
+        let mut line = LineRenderer::new(&device, surface_config.format, samples)?;
+        if use_arena {
+            line.enable_arena(&device);
+        }
+        #[cfg(feature = "experimental-depth")]
+        line.set_instancing(config.instancing);
         let multisampled = multisample_view(
             &device,
-            config.format,
-            options.width,
-            options.height,
+            surface_config.format,
+            config.width,
+            config.height,
             samples,
         );
-        surface.configure(&device, &config);
+        surface.configure(&device, &surface_config);
         Ok(Self {
             surface,
-            config,
+            config: surface_config,
             device,
             queue,
             line,
             multisampled,
             samples,
-            background: srgb8_to_linear(options.background_srgb8),
+            background: srgb8_to_linear(config.background_srgb8),
             suspended: false,
             reconfigure: false,
             last_line_stats: None,
@@ -175,9 +167,9 @@ impl<'window> SurfaceRenderer<'window> {
             #[cfg(feature = "experimental-depth")]
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
-            transparent_strategy: crate::render::depth::TransparentStrategy::default(),
+            transparent_strategy: config.transparent,
             #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
-            background_srgb8: options.background_srgb8,
+            background_srgb8: config.background_srgb8,
         })
     }
 

@@ -39,7 +39,7 @@ use matplotlib_gx_core::render::line::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions, RendererInfo};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, RendererInfo};
 use serde_json::json;
 
 use crate::scene::{
@@ -214,11 +214,12 @@ fn render_scene(
         4 => Antialiasing::Msaa4,
         other => return Err(error(format!("unsupported sample count {other}"))),
     };
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: frame_spec.width,
         height: frame_spec.height,
         background_srgb8: frame_spec.background_srgb8()?,
         antialiasing,
+        ..RendererConfig::default()
     })?;
     let identity = renderer_json(renderer.info());
     let background = background_of(frame_spec)?;
@@ -519,11 +520,12 @@ fn frame_json(spec: &FrameSpec) -> serde_json::Value {
 fn state_checks(run: &Path) -> Result<Vec<serde_json::Value>> {
     let mut checks = Vec::new();
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 96,
         height: 64,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     checks.push(json!({
         "name": "export_before_draw",
@@ -582,11 +584,12 @@ fn state_checks(run: &Path) -> Result<Vec<serde_json::Value>> {
         })),
     }
 
-    let mut resized = OffscreenRenderer::new(RenderOptions {
+    let mut resized = OffscreenRenderer::new(RendererConfig {
         width: 128,
         height: 96,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let resized_draw =
         resized.draw_frame_composite(&lines, &[], &[slot], &[opaque], Background::WHITE);
@@ -604,11 +607,12 @@ fn state_checks(run: &Path) -> Result<Vec<serde_json::Value>> {
         })),
     }
 
-    let mut transparent = OffscreenRenderer::new(RenderOptions {
+    let mut transparent = OffscreenRenderer::new(RendererConfig {
         width: 64,
         height: 48,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let half = LayerPaint {
         slot: 0,

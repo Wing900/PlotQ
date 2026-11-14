@@ -225,9 +225,7 @@ impl LineRenderer {
     pub fn commit_compute(&mut self, plan: &LineFramePlan) -> Result<(), LineError> {
         self.submission
             .commit(plan.renderer_instance(), self.instance, plan.frame_id())?;
-        self.uploads
-            .borrow_mut()
-            .commit(FrameToken::new(plan.frame_id()));
+        self.confirm_frame_resources(plan.frame_id());
         Ok(())
     }
 
@@ -269,9 +267,20 @@ impl LineRenderer {
     /// use [`Self::commit_compute`], which owns the check.
     pub(crate) fn commit_compute_validated(&mut self, plan: &LineFramePlan) {
         self.submission.commit_validated(plan.frame_id());
-        self.uploads
-            .borrow_mut()
-            .commit(FrameToken::new(plan.frame_id()));
+        self.confirm_frame_resources(plan.frame_id());
+    }
+
+    /// Confirm the upload transaction and instance descriptors of one frame.
+    ///
+    /// Both owners compare the token themselves, so a late confirmation of an
+    /// older frame closes only that frame's records and leaves the newer
+    /// frame's pending work alone. The public and internal commit entries share
+    /// this function so neither can drift from the other.
+    fn confirm_frame_resources(&mut self, frame_id: u64) {
+        let token = FrameToken::new(frame_id);
+        self.uploads.borrow_mut().commit(token);
+        #[cfg(feature = "experimental-depth")]
+        self.commit_instances(token);
     }
 
     /// Restore the compute this plan had encoded into an abandoned encoder.
@@ -289,9 +298,7 @@ impl LineRenderer {
         let pending =
             self.submission
                 .abort(plan.renderer_instance(), self.instance, plan.frame_id())?;
-        self.uploads
-            .borrow_mut()
-            .abort_frame(FrameToken::new(plan.frame_id()));
+        self.abort_frame_resources(plan.frame_id());
         if let Some(pending) = pending {
             self.invalidate_marks(&pending.dash, &pending.curves);
         }
@@ -305,12 +312,21 @@ impl LineRenderer {
     /// check is a decision they already made.
     #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
     pub(crate) fn abort_compute_validated(&mut self, plan: &LineFramePlan) {
-        self.uploads
-            .borrow_mut()
-            .abort_frame(FrameToken::new(plan.frame_id()));
+        self.abort_frame_resources(plan.frame_id());
         if let Some(pending) = self.submission.abort_validated(plan.frame_id()) {
             self.invalidate_marks(&pending.dash, &pending.curves);
         }
+    }
+
+    /// Abort the upload transaction and instance descriptors of one frame.
+    ///
+    /// Both owners compare the token themselves, so a late abort of an older
+    /// frame cannot discard a newer frame's staged work.
+    fn abort_frame_resources(&mut self, frame_id: u64) {
+        let token = FrameToken::new(frame_id);
+        self.uploads.borrow_mut().abort_frame(token);
+        #[cfg(feature = "experimental-depth")]
+        self.abort_instances(token);
     }
 
     fn encode_compute_passes(

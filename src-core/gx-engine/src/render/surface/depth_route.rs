@@ -23,7 +23,7 @@ use crate::render::depth::{
 };
 #[cfg(feature = "experimental-composite")]
 use crate::render::depth::{TransparentFrameResult, TransparentRoute};
-use crate::render::line::{CurveRenderRequest, LineRenderRequest, LineTargetInfo};
+use crate::render::line::{CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo};
 use crate::render::{PresentOutcome, RenderError, SurfaceRenderer};
 
 impl SurfaceRenderer<'_> {
@@ -38,6 +38,19 @@ impl SurfaceRenderer<'_> {
     /// Route [`Self::draw_frame_transparent`] currently honors.
     pub fn transparent_strategy(&self) -> TransparentStrategy {
         self.transparent_strategy
+    }
+
+    /// Select the instanced short-line fast path for the depth route.
+    ///
+    /// The default is [`LineInstancing::Off`], so every existing caller keeps
+    /// the per-artist encoder. The switch is snapshotted into each plan.
+    pub fn set_instancing(&mut self, instancing: LineInstancing) {
+        self.line.set_instancing(instancing);
+    }
+
+    /// Instancing switch the depth route currently prepares frames with.
+    pub fn instancing(&self) -> LineInstancing {
+        self.line.instancing()
     }
 
     /// Check one frame against the depth route's support matrix.
@@ -82,7 +95,7 @@ impl SurfaceRenderer<'_> {
 
     /// Report of the most recent submitted depth frame.
     pub fn last_depth_report(&self) -> Option<DepthFrameReport> {
-        self.last_depth_report
+        self.last_depth_report.clone()
     }
 
     /// Draw one translucent frame using the renderer's current strategy.
@@ -202,7 +215,7 @@ impl SurfaceRenderer<'_> {
         if self.depth.is_none() {
             let route = DepthRoute::new(
                 &self.device,
-                &self.line,
+                &mut self.line,
                 self.config.width,
                 self.config.height,
             )?;
@@ -266,7 +279,7 @@ impl SurfaceRenderer<'_> {
         self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
         self.queue.present(frame);
-        self.last_depth_report = Some(report);
+        self.last_depth_report = Some(report.clone());
         // The ordinary frame statistics describe the sRGB target this entry
         // never encoded.
         self.last_frame_stats = None;

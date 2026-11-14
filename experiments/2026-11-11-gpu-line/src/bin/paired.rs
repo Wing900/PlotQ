@@ -5,7 +5,7 @@ use matplotlib_gx_core::{
         PathUpdate,
     },
     render::{
-        Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
+        Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
         line::{
             CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash,
             LineJoin, LineView,
@@ -268,11 +268,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     {
         return Err("invalid paired workload or non-release build".into());
     }
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255; 4],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let cap = parse_cap(&input.cap)?;
     let join = parse_join(&input.join)?;

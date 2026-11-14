@@ -9,7 +9,7 @@
 use matplotlib_gx_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::{
-        Antialiasing, CompletionTiming, LineRenderRequest, OffscreenRenderer, RenderOptions,
+        Antialiasing, CompletionTiming, LineRenderRequest, OffscreenRenderer, RendererConfig,
         line::{LineAppearance, LineCap, LineJoin, LineView},
     },
 };
@@ -94,11 +94,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     {
         return Err("invalid stage workload".into());
     }
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255; 4],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     if !renderer.supports_timestamps() {
         return Err("timestamp queries are unsupported on this device".into());

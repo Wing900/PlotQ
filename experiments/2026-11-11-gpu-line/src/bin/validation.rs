@@ -20,7 +20,7 @@ use matplotlib_gx_core::render::line::{
     LineDrawStats, LineJoin, LineView,
 };
 use matplotlib_gx_core::render::{
-    Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
+    Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -185,11 +185,12 @@ fn main() -> Result<()> {
                 background: frame.background,
             };
             if renderer.is_none() || renderer_key != Some(key) {
-                let created = OffscreenRenderer::new(RenderOptions {
+                let created = OffscreenRenderer::new(RendererConfig {
                     width: frame.width,
                     height: frame.height,
                     background_srgb8: frame.background,
                     antialiasing: Antialiasing::Msaa4,
+                    ..RendererConfig::default()
                 })?;
                 renderer_info = renderer_json(&created)?;
                 renderer = Some(created);

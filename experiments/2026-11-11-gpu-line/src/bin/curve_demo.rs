@@ -15,7 +15,7 @@ use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId
 use matplotlib_gx_core::render::line::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineJoin, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use tiny_skia::{IntSize, Pixmap};
 
 const WIDTH: u32 = 800;
@@ -98,11 +98,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         },
     ];
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let view = LineView::from_ranges(
         [0.0, 10.0],

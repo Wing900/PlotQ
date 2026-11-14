@@ -13,7 +13,7 @@ use std::path::PathBuf;
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
 use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
-    Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
+    Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use tiny_skia::{IntSize, Pixmap};
 
@@ -31,11 +31,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err("unexpected extra arguments".into());
     }
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let view = LineView::from_ranges(
         [0.0, 10.0],

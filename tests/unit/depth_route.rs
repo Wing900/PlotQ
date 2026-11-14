@@ -15,18 +15,19 @@ use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
 use matplotlib_gx_core::render::{
     Antialiasing, DepthUnsupported, LineRenderRequest, LineView, OffscreenRenderer, RenderError,
-    RenderOptions,
+    RendererConfig, StorageStrategy,
 };
 
 const WIDTH: u32 = 160;
 const HEIGHT: u32 = 120;
 
 fn renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-    Ok(OffscreenRenderer::new(RenderOptions {
+    Ok(OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?)
 }
 
@@ -273,15 +274,14 @@ fn auto_keeps_a_dash_frame_on_composite_and_reports_the_reason()
 }
 
 fn arena_renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
-    Ok(OffscreenRenderer::new_with_arena(
-        RenderOptions {
-            width: WIDTH,
-            height: HEIGHT,
-            background_srgb8: [255, 255, 255, 255],
-            antialiasing: Antialiasing::Msaa4,
-        },
-        true,
-    )?)
+    Ok(OffscreenRenderer::new(RendererConfig {
+        width: WIDTH,
+        height: HEIGHT,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        storage: StorageStrategy::SharedArena,
+        ..RendererConfig::default()
+    })?)
 }
 
 #[test]

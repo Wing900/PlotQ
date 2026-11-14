@@ -1,6 +1,7 @@
 use super::*;
 use crate::draw::clip::ClipTarget;
 use crate::draw::frame::{FrameSlot, FrameTarget, plan_frame};
+use crate::render::line::LineInstancing;
 
 fn target(width: u32, height: u32) -> LineTargetInfo {
     LineTargetInfo {
@@ -195,6 +196,7 @@ fn three_slot_plan() -> LineFramePlan {
         target(640, 480),
         FrameAlphaMode::Opaque,
         frame,
+        LineInstancing::Off,
     )
 }
 
@@ -218,6 +220,8 @@ fn prepared_slots_report_the_geometry_the_composite_route_schedules() {
         arc_segments: 0,
         dash: false,
         planned_draws: 4,
+        #[cfg(feature = "experimental-depth")]
+        instanced: None,
     });
     plan.prepared[1] = Some(DrawTarget::Line(1));
     plan.items.push(PlannedLine {
@@ -228,6 +232,8 @@ fn prepared_slots_report_the_geometry_the_composite_route_schedules() {
         arc_segments: 0,
         dash: true,
         planned_draws: 1,
+        #[cfg(feature = "experimental-depth")]
+        instanced: None,
     });
     plan.prepared[2] = Some(DrawTarget::Curve(0));
     plan.curves.push(PlannedCurve {
@@ -280,6 +286,7 @@ fn slot_and_draw_counts_cover_both_kinds() {
         target(640, 480),
         FrameAlphaMode::Opaque,
         frame,
+        LineInstancing::Off,
     );
     assert_eq!(plan.slot_count(), 2);
     assert_eq!(plan.draw_count(), 0);

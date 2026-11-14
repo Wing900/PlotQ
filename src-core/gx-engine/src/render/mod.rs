@@ -23,6 +23,8 @@ pub mod buffer_arena;
 pub mod counters;
 pub mod line;
 
+pub use config::{RendererConfig, StorageStrategy};
+
 #[cfg(feature = "experimental-depth")]
 pub mod depth;
 
@@ -31,11 +33,13 @@ pub mod composite;
 #[cfg(feature = "experimental-composite")]
 pub mod coverage;
 
+mod config;
 mod diagnostics;
 mod offscreen;
 mod readback;
 mod surface;
 mod upload;
+pub use upload::{UploadSource, UploadTraceEntry};
 
 #[cfg(feature = "experimental-depth")]
 pub use depth::{
@@ -45,8 +49,8 @@ pub use depth::{
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 pub use line::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
-    LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineRenderRequest,
-    LineRendererInstance, LineTargetInfo, LineView,
+    LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
+    LineRenderRequest, LineRendererInstance, LineTargetInfo, LineView,
 };
 pub use readback::ReadbackTiming;
 pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
@@ -69,30 +73,6 @@ impl Antialiasing {
         match self {
             Self::None => 1,
             Self::Msaa4 => 4,
-        }
-    }
-}
-
-/// Offscreen render configuration. The background is sRGB8 bytes with alpha 255.
-#[derive(Debug, Clone, Copy)]
-pub struct RenderOptions {
-    /// Target width in physical pixels; must be positive.
-    pub width: u32,
-    /// Target height in physical pixels; must be positive.
-    pub height: u32,
-    /// Opaque background, sRGB8 `[r, g, b, a]`.
-    pub background_srgb8: [u8; 4],
-    /// Requested antialiasing; unsupported requests fail instead of falling back.
-    pub antialiasing: Antialiasing,
-}
-
-impl Default for RenderOptions {
-    fn default() -> Self {
-        Self {
-            width: 640,
-            height: 480,
-            background_srgb8: [255, 255, 255, 255],
-            antialiasing: Antialiasing::Msaa4,
         }
     }
 }

@@ -13,7 +13,7 @@ mod scheduling_tests;
 mod upload_tests;
 
 use super::{
-    Antialiasing, OffscreenRenderer, RenderError, RenderOptions, RendererInfo, TARGET_FORMAT,
+    Antialiasing, OffscreenRenderer, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
     line::LineRenderer, multisample_view, srgb8_to_linear,
 };
 
@@ -22,21 +22,12 @@ impl OffscreenRenderer {
     ///
     /// This performs GPU initialization and therefore must not run at import
     /// time of a Python module or in a library constructor.
-    pub fn new(options: RenderOptions) -> Result<Self, RenderError> {
-        Self::new_with_arena(options, false)
-    }
-
-    /// Same as [`Self::new`], optionally routing solid lines through the
-    /// shared storage arena.
-    ///
-    /// The arena is experimental: it keeps the same geometry, draw count and
-    /// order and only changes how point, run-id and uniform storage is
-    /// organized.
-    pub fn new_with_arena(options: RenderOptions, use_arena: bool) -> Result<Self, RenderError> {
-        if options.width == 0 || options.height == 0 {
+    pub fn new(config: RendererConfig) -> Result<Self, RenderError> {
+        let use_arena = config.storage.uses_arena();
+        if config.width == 0 || config.height == 0 {
             return Err(RenderError::InvalidSize);
         }
-        if options.background_srgb8[3] != 255 {
+        if config.background_srgb8[3] != 255 {
             return Err(RenderError::UnsupportedTransparency);
         }
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
@@ -53,7 +44,7 @@ impl OffscreenRenderer {
             })
             .ok_or(RenderError::NoHardwareAdapter)?;
         let adapter_info = adapter.get_info();
-        let requests = options.antialiasing.sample_count();
+        let requests = config.antialiasing.sample_count();
         if requests != 1 {
             let features = adapter.get_texture_format_features(TARGET_FORMAT);
             let supported = format!(
@@ -87,14 +78,15 @@ impl OffscreenRenderer {
         let timestamp_support = device.features().contains(
             wgpu::Features::TIMESTAMP_QUERY | wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS,
         );
-        let line = if use_arena {
-            LineRenderer::new_with_arena(&device, TARGET_FORMAT, requests)?
-        } else {
-            LineRenderer::new(&device, TARGET_FORMAT, requests)?
-        };
+        let mut line = LineRenderer::new(&device, TARGET_FORMAT, requests)?;
+        if use_arena {
+            line.enable_arena(&device);
+        }
+        #[cfg(feature = "experimental-depth")]
+        line.set_instancing(config.instancing);
         let extent = wgpu::Extent3d {
-            width: options.width,
-            height: options.height,
+            width: config.width,
+            height: config.height,
             depth_or_array_layers: 1,
         };
         let resolved = device.create_texture(&wgpu::TextureDescriptor {
@@ -111,8 +103,8 @@ impl OffscreenRenderer {
         let multisampled = multisample_view(
             &device,
             TARGET_FORMAT,
-            options.width,
-            options.height,
+            config.width,
+            config.height,
             requests,
         );
         let info = RendererInfo {
@@ -123,7 +115,7 @@ impl OffscreenRenderer {
             driver_info: adapter_info.driver_info,
             format: format!("{TARGET_FORMAT:?}"),
             sample_count: requests,
-            antialiasing: match options.antialiasing {
+            antialiasing: match config.antialiasing {
                 Antialiasing::None => "none".into(),
                 Antialiasing::Msaa4 => "msaa4-gpu-resolve".into(),
             },
@@ -139,11 +131,11 @@ impl OffscreenRenderer {
             multisampled,
             resolved,
             resolved_view,
-            width: options.width,
-            height: options.height,
-            background: srgb8_to_linear(options.background_srgb8),
+            width: config.width,
+            height: config.height,
+            background: srgb8_to_linear(config.background_srgb8),
             #[cfg(feature = "experimental-depth")]
-            background_srgb8: options.background_srgb8,
+            background_srgb8: config.background_srgb8,
             readback_staging: None,
             last_draw_submission: None,
             last_draw_cpu: None,
@@ -160,7 +152,7 @@ impl OffscreenRenderer {
             #[cfg(feature = "experimental-depth")]
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
-            transparent_strategy: crate::render::depth::TransparentStrategy::default(),
+            transparent_strategy: config.transparent,
         })
     }
 }

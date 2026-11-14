@@ -18,7 +18,7 @@ use matplotlib_gx_core::{
         PathUpdate,
     },
     render::{
-        Antialiasing, CurveRenderRequest, OffscreenRenderer, RenderOptions,
+        Antialiasing, CurveRenderRequest, OffscreenRenderer, RendererConfig,
         line::{
             CurveLimits, CurveTolerance, LineAppearance, LineCap, LineDash, LineJoin,
             LineRenderRequest, LineView,
@@ -342,7 +342,7 @@ fn zigzag(count: usize, low: f64, high: f64) -> Vec<[f64; 2]> {
         .collect()
 }
 
-fn new_renderer(options: RenderOptions) -> Result<OffscreenRenderer, Box<dyn Error>> {
+fn new_renderer(options: RendererConfig) -> Result<OffscreenRenderer, Box<dyn Error>> {
     Ok(OffscreenRenderer::new(options)?)
 }
 
@@ -400,12 +400,13 @@ pub fn run(bytes: Vec<u8>, output: &str, identities: Identities) -> Result<(), B
         miter_limit: 4.0,
     };
     appearance.validate()?;
-    let options = RenderOptions {
+    let options = RendererConfig {
         width: spec.width,
         height: spec.height,
         background_srgb8: [255; 4],
         antialiasing: Antialiasing::Msaa4,
-    };
+            ..RendererConfig::default()
+        };
     let mut paths = build_paths(&spec.paths, spec.width_points)?;
     let alt_paths = build_paths(&spec.paths_alt, spec.width_points)?;
     let mut lines = build_lines(&spec.lines, spec.width_points)?;

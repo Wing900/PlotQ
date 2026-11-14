@@ -2,11 +2,13 @@ use std::ops::Range;
 
 use crate::model::{Line2D, LineStyle, Revision};
 use crate::render::buffer_arena::{LineArena, LineLease};
-use crate::render::upload::FrameUploads;
+use crate::render::upload::{FrameUploads, UploadSource};
 
 use super::LineError;
 use super::dash::pipeline::DashLayouts;
 use super::dash::resources::{DashState, DashUpdate, DashUpdateInput};
+#[cfg(feature = "experimental-depth")]
+use super::instanced::{InstancedLine, legacy_reason, srgb_to_linear};
 use super::pipeline::LineTargetInfo;
 use super::prepare::{LinePreparer, LineView, PreparedLine};
 use super::round_geometry::{
@@ -75,6 +77,30 @@ pub(crate) struct LineUpdate {
     pub(crate) buffer_creations: u32,
     pub(crate) scanned_points: usize,
     pub(crate) dash: Option<DashUpdate>,
+    /// Per-artist values for the instanced short-line fast path, when the
+    /// prepared line qualifies.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) instanced: Option<InstancedLine>,
+    /// Where this line's per-artist uniform lives, when it holds an arena slot.
+    ///
+    /// Recorded for every arena line, whatever the instanced decision, because
+    /// the range is what a consumer reads if the per-artist encoder draws it.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) uniform_span: Option<UniformSpan>,
+}
+
+/// One line's uniform range inside the shared arena uniform buffer.
+#[cfg(feature = "experimental-depth")]
+#[derive(Debug, Clone)]
+pub(crate) struct UniformSpan {
+    /// Buffer the range belongs to.
+    pub(crate) target: wgpu::Buffer,
+    /// Byte offset of the 80-byte uniform.
+    pub(crate) offset: u64,
+    /// Bytes the range covers.
+    pub(crate) len: u64,
+    /// Whether this frame wrote the range.
+    pub(crate) written: bool,
 }
 
 /// How one line's stroke pass binds its storage.
@@ -235,6 +261,16 @@ impl LineResources {
             (Vec::new(), Vec::new())
         };
         // The prepared borrow ends here; mutable resource updates follow.
+        #[cfg(feature = "experimental-depth")]
+        let instanced_candidate = self.use_arena
+            && legacy_reason(
+                prepared,
+                appearance,
+                input.dash.is_some(),
+                line.style().color[3],
+                width_px,
+            )
+            .is_none();
 
         if point_count == 0 {
             self.dash = None;
@@ -249,6 +285,10 @@ impl LineResources {
                 buffer_creations: 0,
                 scanned_points,
                 dash: None,
+                #[cfg(feature = "experimental-depth")]
+                instanced: None,
+                #[cfg(feature = "experimental-depth")]
+                uniform_span: None,
             });
         }
 
@@ -258,6 +298,8 @@ impl LineResources {
         let mut uniform_upload_bytes = 0_u64;
         #[allow(unused_assignments)]
         let mut point_base = 0_u32;
+        #[cfg(feature = "experimental-depth")]
+        let mut arena_uniform_span: Option<UniformSpan> = None;
 
         if self.use_arena && input.dash.is_none() {
             let arena = arena.ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
@@ -284,17 +326,19 @@ impl LineResources {
             let arena_generation = arena.generation();
             let reupload = data_changed || self.arena_upload_generation != Some(arena_generation);
             if reupload {
-                uploads.write(
+                uploads.write_sourced(
                     queue,
                     arena.points(),
                     lease.point_offset * POINT_STRIDE_BYTES,
                     &point_upload,
+                    UploadSource::ArenaPoints,
                 );
-                uploads.write(
+                uploads.write_sourced(
                     queue,
                     arena.run_ids(),
                     lease.point_offset * RUN_ID_STRIDE_BYTES,
                     &run_upload,
+                    UploadSource::ArenaRunIds,
                 );
                 point_upload_bytes = point_upload.len() as u64;
                 run_id_upload_bytes = run_upload.len() as u64;
@@ -328,14 +372,29 @@ impl LineResources {
                     point_count: plan.point_count,
                     point_base,
                 })?;
-                uploads.write(
+                let bytes = uniforms.to_bytes();
+                arena.note_uniform_write(lease.uniform_slot, &bytes);
+                uploads.write_sourced(
                     queue,
                     arena.uniforms(),
                     u64::from(LineArena::uniform_offset(lease.uniform_slot)),
-                    &uniforms.to_bytes(),
+                    &bytes,
+                    UploadSource::Uniform,
                 );
                 self.uniform_key = Some(key);
                 uniform_upload_bytes = UNIFORM_BYTES;
+            }
+            // The uniform slot this line will read if a per-artist encoder
+            // draws it. Recorded whether or not the write was needed, because
+            // a consumer that resolves the range needs the slot, not the bytes.
+            #[cfg(feature = "experimental-depth")]
+            if uploads.is_tracing() {
+                arena_uniform_span = Some(UniformSpan {
+                    target: arena.uniforms().clone(),
+                    offset: u64::from(LineArena::uniform_offset(lease.uniform_slot)),
+                    len: UNIFORM_BYTES,
+                    written: uniform_upload_bytes == UNIFORM_BYTES,
+                });
             }
         } else {
             // Independent path: one point buffer, one run-id buffer and one
@@ -366,8 +425,20 @@ impl LineResources {
                     .ok_or(LineError::InvalidConfiguration {
                         name: "line buffers",
                     })?;
-                uploads.write(queue, &buffers.points, 0, &point_upload);
-                uploads.write(queue, &buffers.run_ids, 0, &run_upload);
+                uploads.write_sourced(
+                    queue,
+                    &buffers.points,
+                    0,
+                    &point_upload,
+                    UploadSource::LinePoints,
+                );
+                uploads.write_sourced(
+                    queue,
+                    &buffers.run_ids,
+                    0,
+                    &run_upload,
+                    UploadSource::LineRunIds,
+                );
                 point_upload_bytes = point_upload.len() as u64;
                 run_id_upload_bytes = run_upload.len() as u64;
                 self.resident_data_revision = Some(data_revision);
@@ -471,6 +542,20 @@ impl LineResources {
             buffer_creations += dash.buffer_creations;
         }
 
+        #[cfg(feature = "experimental-depth")]
+        let instanced = instanced_candidate.then(|| InstancedLine {
+            point_base,
+            anchor_offset,
+            scale,
+            half_width,
+            color_linear: [
+                srgb_to_linear(line.style().color[0]),
+                srgb_to_linear(line.style().color[1]),
+                srgb_to_linear(line.style().color[2]),
+                line.style().color[3],
+            ],
+        });
+
         Ok(LineUpdate {
             runs,
             plan,
@@ -482,6 +567,10 @@ impl LineResources {
             buffer_creations,
             scanned_points,
             dash: dash_update,
+            #[cfg(feature = "experimental-depth")]
+            instanced,
+            #[cfg(feature = "experimental-depth")]
+            uniform_span: arena_uniform_span,
         })
     }
 

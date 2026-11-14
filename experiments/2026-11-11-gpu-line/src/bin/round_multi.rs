@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
 use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
-    Antialiasing, LineRenderRequest, OffscreenRenderer, RenderOptions,
+    Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use serde::Deserialize;
 use serde_json::json;
@@ -143,11 +143,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         )?);
     }
 
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 640,
         height: 480,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let mut samples = Vec::with_capacity(input.measured_frames);
     let mut work = Vec::with_capacity(input.measured_frames);

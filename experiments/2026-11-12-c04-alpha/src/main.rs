@@ -26,7 +26,7 @@ use matplotlib_gx_core::render::coverage::{CoverageError, CoveragePipelines};
 use matplotlib_gx_core::render::line::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderOptions};
+use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 
 const RED: Srgba8 = Srgba8 {
     r: 214,
@@ -268,11 +268,12 @@ fn describe_image<E: std::fmt::Display>(
 }
 
 fn run() -> Result<(), Box<dyn Error>> {
-    let mut renderer = OffscreenRenderer::new(RenderOptions {
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 160,
         height: 120,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let info = renderer.info();
     println!(
@@ -368,11 +369,12 @@ fn run() -> Result<(), Box<dyn Error>> {
         zero_report.scene_passes
     );
 
-    let mut transparent = OffscreenRenderer::new(RenderOptions {
+    let mut transparent = OffscreenRenderer::new(RendererConfig {
         width: 64,
         height: 48,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let half = line(3, &[[6.0, 12.0], [58.0, 12.0]], 8.0)?;
     let half_request = LineRenderRequest {
@@ -419,11 +421,12 @@ fn run() -> Result<(), Box<dyn Error>> {
         transparent_image.width, transparent_image.height, max_alpha, zero_alpha
     );
 
-    let mut resized = OffscreenRenderer::new(RenderOptions {
+    let mut resized = OffscreenRenderer::new(RendererConfig {
         width: 128,
         height: 96,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
     })?;
     let resized_line = line(4, &[[10.0, 20.0], [118.0, 80.0]], 5.0)?;
     let resized_request = LineRenderRequest {

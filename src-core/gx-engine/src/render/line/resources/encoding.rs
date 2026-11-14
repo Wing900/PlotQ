@@ -6,6 +6,7 @@ use super::{
     RUN_ID_STRIDE_BYTES, UNIFORM_BYTES,
 };
 use super::{MAX_ARC_SEGMENTS, MIN_ARC_SEGMENTS};
+use crate::render::line::instanced::srgb_to_linear;
 
 pub(super) fn pack_points(prepared: &PreparedLine) -> Result<Vec<u8>, LineError> {
     let mut bytes = Vec::new();
@@ -170,14 +171,6 @@ fn finite_f32(value: f64, name: &'static str) -> Result<f32, LineError> {
         return Err(LineError::InvalidConfiguration { name });
     }
     Ok(encoded)
-}
-
-fn srgb_to_linear(value: f32) -> f32 {
-    if value <= 0.040_45 {
-        value / 12.92
-    } else {
-        ((value + 0.055) / 1.055).powf(2.4)
-    }
 }
 
 fn put_f32(bytes: &mut [u8], offset: usize, value: f32) {
