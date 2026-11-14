@@ -27,6 +27,7 @@ fn renderer() -> Result<OffscreenRenderer, Box<dyn std::error::Error>> {
         height: HEIGHT,
         background_srgb8: [255, 255, 255, 255],
         antialiasing: Antialiasing::Msaa4,
+        storage: StorageStrategy::PerLine,
         ..RendererConfig::default()
     })?)
 }

@@ -53,6 +53,21 @@ pub(crate) struct InstancedLine {
     pub(crate) color_linear: [f32; 4],
 }
 
+/// Whether one prepared line qualifies for the instanced slice.
+///
+/// This is the yes/no form of `legacy_reason`, for callers that do not need
+/// the reason. Both read the same checks in the same order.
+#[cfg(feature = "experimental-depth")]
+pub(crate) fn qualifies(
+    prepared: &PreparedLine,
+    appearance: LineAppearance,
+    dash: bool,
+    alpha: f32,
+    width_px: f32,
+) -> bool {
+    legacy_reason(prepared, appearance, dash, alpha, width_px).is_none()
+}
+
 /// Classify one prepared line against the instanced slice.
 ///
 /// Returns `None` when the line qualifies. `dash`, `alpha` and `width_px` come
@@ -149,8 +164,11 @@ pub(crate) fn slot_draws_instanced(
 
 #[cfg(all(test, feature = "experimental-depth"))]
 mod tests {
-    use super::{draws_instanced, slot_draws_instanced};
-    use crate::render::line::LineInstancing;
+    use super::{LegacyReason, draws_instanced, legacy_reason, slot_draws_instanced};
+    use crate::model::{Line2D, LineData, LineId, LineStyle};
+    use crate::render::line::{
+        LineAppearance, LineCap, LineInstancing, LineJoin, LinePreparer, LineView, PrepareLimits,
+    };
 
     #[test]
     fn off_never_draws_instanced_even_with_descriptors() {
@@ -169,5 +187,100 @@ mod tests {
         assert!(draws_instanced(LineInstancing::On, true));
         assert!(slot_draws_instanced(LineInstancing::On, true, true));
         assert!(!slot_draws_instanced(LineInstancing::On, true, false));
+    }
+
+    fn view() -> LineView {
+        LineView::from_ranges([0.0, 640.0], [0.0, 480.0], [640.0, 480.0], 100.0)
+            .unwrap_or_else(|error| panic!("view: {error:?}"))
+    }
+
+    fn short_line(points: &[[f64; 2]]) -> Line2D {
+        Line2D::new(
+            LineId::new(1),
+            LineData::from_points(points.to_vec()),
+            LineStyle::default(),
+        )
+        .unwrap_or_else(|error| panic!("line: {error:?}"))
+    }
+
+    fn reason_for(
+        points: &[[f64; 2]],
+        appearance: LineAppearance,
+        alpha: f32,
+    ) -> Option<LegacyReason> {
+        let line = short_line(points);
+        let view = view();
+        let mut preparer = LinePreparer::new(PrepareLimits::default())
+            .unwrap_or_else(|error| panic!("preparer: {error:?}"));
+        let outcome = preparer
+            .prepare(&line, &view)
+            .unwrap_or_else(|error| panic!("prepare: {error:?}"));
+        legacy_reason(outcome.prepared, appearance, false, alpha, 2.0)
+    }
+
+    fn butt() -> LineAppearance {
+        LineAppearance {
+            cap: LineCap::Butt,
+            join: LineJoin::Miter,
+            miter_limit: 4.0,
+        }
+    }
+
+    #[test]
+    fn a_two_point_butt_line_qualifies() {
+        let points = [[10.0, 10.0], [34.0, 13.0]];
+        assert_eq!(reason_for(&points, butt(), 1.0), None);
+    }
+
+    #[test]
+    fn a_round_cap_keeps_the_line_on_the_per_artist_path() {
+        let points = [[10.0, 10.0], [34.0, 13.0]];
+        let appearance = LineAppearance {
+            cap: LineCap::Round,
+            ..butt()
+        };
+        assert_eq!(
+            reason_for(&points, appearance, 1.0),
+            Some(LegacyReason::Cap)
+        );
+    }
+
+    #[test]
+    fn a_zero_length_line_keeps_the_line_on_the_per_artist_path() {
+        // The preparer drops a coincident pair while compacting, so the reason
+        // that fires first is the run shape, not the zero-length check. Either
+        // way the line stays on the per-artist path, which is the contract.
+        let points = [[10.0, 10.0], [10.0, 10.0]];
+        assert!(reason_for(&points, butt(), 1.0).is_some());
+    }
+
+    #[test]
+    fn a_three_point_line_keeps_the_line_on_the_per_artist_path() {
+        let points = [[10.0, 10.0], [20.0, 20.0], [30.0, 10.0]];
+        assert_eq!(
+            reason_for(&points, butt(), 1.0),
+            Some(LegacyReason::PointCount)
+        );
+    }
+
+    #[test]
+    fn an_out_of_range_alpha_keeps_the_line_on_the_per_artist_path() {
+        let points = [[10.0, 10.0], [34.0, 13.0]];
+        assert_eq!(reason_for(&points, butt(), 1.5), Some(LegacyReason::Alpha));
+    }
+
+    #[test]
+    fn a_dash_request_never_qualifies() {
+        let line = short_line(&[[10.0, 10.0], [34.0, 13.0]]);
+        let view = view();
+        let mut preparer = LinePreparer::new(PrepareLimits::default())
+            .unwrap_or_else(|error| panic!("preparer: {error:?}"));
+        let outcome = preparer
+            .prepare(&line, &view)
+            .unwrap_or_else(|error| panic!("prepare: {error:?}"));
+        assert_eq!(
+            legacy_reason(outcome.prepared, butt(), true, 1.0, 2.0),
+            Some(LegacyReason::Dash)
+        );
     }
 }

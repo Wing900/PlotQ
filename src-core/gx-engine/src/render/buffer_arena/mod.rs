@@ -28,6 +28,9 @@
 //! buffers. Point ranges are bump-allocated with a first-fit free list; a
 //! Short line (2 points) needs 2 points of storage, not a minimum buffer.
 
+mod shadow;
+pub(crate) use shadow::PointShadow;
+
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -167,7 +170,19 @@ pub(crate) struct LineArena {
     bind_group_creations: u32,
     live: u32,
     live_points: u64,
+    /// Leases the arena has issued and not yet released.
+    ///
+    /// A shadow rebuild has to re-claim every one of them, so the arena keeps
+    /// the list instead of only a count.
+    live_leases: Vec<LineLease>,
     completed_frame: Arc<AtomicU64>,
+    /// CPU mirror of the point buffer with per-byte ownership.
+    shadow: PointShadow,
+    /// Whether this frame's point writes are merged before upload.
+    ///
+    /// Off by default so the historical one-copy-per-line behaviour stays the
+    /// control arm.
+    merge_points: bool,
 }
 
 /// Bytes one frame wrote into each arena uniform slot.
@@ -235,9 +250,12 @@ impl LineArena {
             bind_group_creations: 1,
             live: 0,
             live_points: 0,
+            live_leases: Vec::new(),
             uniform_writes: UniformWrites::default(),
             record_uniform_writes: false,
             completed_frame: Arc::new(AtomicU64::new(0)),
+            shadow: PointShadow::default(),
+            merge_points: false,
         }
     }
 
@@ -367,12 +385,15 @@ impl LineArena {
         let offset = self.take_range(capacity)?;
         self.live = self.live.saturating_add(1);
         self.live_points = self.live_points.saturating_add(capacity);
-        Ok(LineLease {
+        let lease = LineLease {
             point_offset: offset,
             point_capacity: capacity,
             uniform_slot: slot,
             generation: self.generation,
-        })
+        };
+        self.shadow_claim(lease)?;
+        self.live_leases.push(lease);
+        Ok(lease)
     }
 
     /// Return a lease. The range becomes reusable only after the GPU confirms
@@ -380,6 +401,10 @@ impl LineArena {
     pub(crate) fn release(&mut self, frame_id: u64, lease: LineLease) {
         self.live = self.live.saturating_sub(1);
         self.live_points = self.live_points.saturating_sub(lease.point_capacity);
+        self.shadow_release(lease);
+        if let Some(index) = self.live_leases.iter().position(|live| *live == lease) {
+            self.live_leases.swap_remove(index);
+        }
         self.retired.push((frame_id, lease));
     }
 
@@ -406,9 +431,11 @@ impl LineArena {
         self.retired.clear();
         self.live = 0;
         self.live_points = 0;
+        self.live_leases.clear();
         self.generation = self.generation.wrapping_add(1);
         self.buffer_creations += 3;
         self.bind_group_creations += 1;
+        self.rebuild_shadow();
     }
 
     /// Make room for one frame's requests before any upload is recorded.
@@ -443,6 +470,126 @@ impl LineArena {
             self.grow_uniforms(device, needed_slots)?;
         }
         Ok(())
+    }
+
+    /// Enable merged point uploads for every later frame.
+    ///
+    /// Off by default. When on, the arena keeps a CPU mirror of the point
+    /// buffer and a frame's point writes are merged into the fewest spans whose
+    /// every byte is owned. When off, each line keeps its own copy and the
+    /// behaviour matches the control arm.
+    pub(crate) fn set_merge_points(&mut self, enabled: bool) {
+        if self.merge_points == enabled {
+            return;
+        }
+        self.merge_points = enabled;
+        self.rebuild_shadow();
+    }
+
+    /// Whether merged point uploads are enabled.
+    pub(crate) fn merge_points(&self) -> bool {
+        self.merge_points
+    }
+
+    /// Rebuild the shadow for the current capacity and generation.
+    ///
+    /// Called after every buffer replacement. A replacement holds no data, so
+    /// nothing stays owned and every live line re-uploads on its next update.
+    fn rebuild_shadow(&mut self) {
+        let capacity = self.point_capacity;
+        let generation = self.generation;
+        if let Err(error) = self.shadow.rebuild(capacity, generation) {
+            // A capacity that cannot be mirrored is reported through the
+            // capacity limit checks before any lease is issued, so this only
+            // leaves the shadow empty and therefore unmergeable.
+            let _ = error;
+            self.shadow = PointShadow::default();
+            self.live_leases.clear();
+            return;
+        }
+        // The replacement buffer holds no data, so every live lease must own
+        // its range again before any line can merge into it. Without this the
+        // shadow would report every active slot as unowned and the frame would
+        // fall back to one copy per line for the rest of the arena's life.
+        let leases = std::mem::take(&mut self.live_leases);
+        for lease in &leases {
+            if self
+                .shadow
+                .claim(lease.point_offset, lease.point_capacity)
+                .is_err()
+            {
+                self.live_leases.clear();
+                self.shadow = PointShadow::default();
+                return;
+            }
+        }
+        self.live_leases = leases;
+    }
+
+    /// Claim a freshly issued lease in the shadow.
+    pub(crate) fn shadow_claim(&mut self, lease: LineLease) -> Result<(), LineError> {
+        if !self.merge_points {
+            return Ok(());
+        }
+        self.shadow.claim(lease.point_offset, lease.point_capacity)
+    }
+
+    /// Return a released lease's range to unowned.
+    pub(crate) fn shadow_release(&mut self, lease: LineLease) {
+        if self.merge_points {
+            self.shadow
+                .release(lease.point_offset, lease.point_capacity);
+        }
+    }
+
+    /// Record one line's point payload in the shadow.
+    ///
+    /// `payload` is the exact bytes the line would upload on its own. The
+    /// shadow marks them dirty so the frame can merge them with its neighbours.
+    pub(crate) fn shadow_write(
+        &mut self,
+        lease: LineLease,
+        payload: &[u8],
+    ) -> Result<(), LineError> {
+        if !self.merge_points || payload.is_empty() {
+            return Ok(());
+        }
+        self.shadow
+            .write_payload(lease.point_offset, lease.point_capacity, payload)
+    }
+
+    /// Merge this frame's dirty point windows into legal spans.
+    ///
+    /// Returns the spans and the bytes of each, in ascending offset order. A
+    /// gap that crosses unowned bytes stays a separate span; its size is
+    /// reported through [`PointShadow::unowned_gap_bytes`].
+    /// Visit this frame's merged point spans without copying them out.
+    ///
+    /// The shadow owns the bytes, so a caller that stages them immediately can
+    /// borrow each span in turn.
+    pub(crate) fn for_each_merged_point_span<F>(&mut self, mut visit: F)
+    where
+        F: FnMut(u64, &[u8]),
+    {
+        if !self.merge_points {
+            return;
+        }
+        let spans = self.shadow.merge_dirty();
+        for span in &spans {
+            if let Some(bytes) = self.shadow.span_bytes(span) {
+                visit(span.offset, bytes);
+            }
+        }
+        self.shadow.take_dirty();
+    }
+
+    /// Bytes the last merge could not join because an unowned gap split it.
+    ///
+    /// Read after [`Self::for_each_merged_point_span`] to report why a frame
+    /// needed more than one point copy.
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) fn merged_gap_bytes(&self) -> u64 {
+        self.shadow.unowned_gap_bytes()
     }
 
     /// Register the completion callback for the submission that just carried
@@ -573,6 +720,7 @@ impl LineArena {
         self.bind_group_creations += 1;
         self.growths += 1;
         self.generation = self.generation.wrapping_add(1);
+        self.rebuild_shadow();
         Ok(())
     }
 

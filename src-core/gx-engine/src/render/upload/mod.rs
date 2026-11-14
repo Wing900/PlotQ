@@ -82,7 +82,8 @@ struct Slot {
 
 /// One resource upload held for the current frame.
 struct Span {
-    target: wgpu::Buffer,
+    /// Target buffer, or `None` for a span a test built without a device.
+    target: Option<wgpu::Buffer>,
     offset: u64,
     start: usize,
     len: usize,
@@ -90,6 +91,12 @@ struct Span {
     source: UploadSource,
     /// Bytes as they are staged, kept only while a trace is recording.
     payload: Option<Vec<u8>>,
+    /// Set when the frame decided not to consume this write.
+    ///
+    /// A dropped span keeps its slot in the list so the staging arena does not
+    /// have to be rebuilt and every surviving span keeps its recorded start.
+    /// The flush and the counters skip it.
+    dropped: bool,
 }
 
 /// Preparation step that produced one upload.
@@ -288,12 +295,13 @@ impl FrameUploads {
         self.arena.extend_from_slice(bytes);
         let payload = self.is_tracing().then(|| bytes.to_vec());
         let span = Span {
-            target: target.clone(),
+            target: Some(target.clone()),
             offset,
             start,
             len: bytes.len(),
             source,
             payload,
+            dropped: false,
         };
         self.note_trace(&span);
         self.spans.push(span);
@@ -351,7 +359,10 @@ impl FrameUploads {
         if self.trace.is_none() {
             return;
         }
-        let target_id = self.trace_id(&span.target);
+        let Some(target) = span.target.as_ref() else {
+            return;
+        };
+        let target_id = self.trace_id(target);
         let Some(trace) = self.trace.as_mut() else {
             return;
         };
@@ -362,7 +373,7 @@ impl FrameUploads {
             generation: 0,
             offset: span.offset,
             len: span.len as u64,
-            capacity: span.target.size(),
+            capacity: target.size(),
             source: span.source,
             payload,
         });
@@ -412,8 +423,30 @@ impl FrameUploads {
     /// A staged flush encodes one copy per recorded span. A direct fallback
     /// uses `Queue::write_buffer` and therefore encodes none, which is why the
     /// count is observed here instead of derived from the write count.
+    /// Bytes the recorded spans would copy if this frame flushed now.
+    ///
+    /// This is the flush cost: the requested payload plus every owned byte a
+    /// merge pulled in between two dirty windows. A span without a target is
+    /// a device-free test span and contributes nothing.
+    pub(crate) fn recorded_bytes(&self) -> u64 {
+        self.spans
+            .iter()
+            .filter(|span| span.target.is_some() && !span.dropped)
+            .map(|span| span.len as u64)
+            .fold(0_u64, u64::saturating_add)
+    }
+
+    /// `copy_buffer_to_buffer` commands this frame will encode.
+    ///
+    /// The flush encodes one copy per recorded span, so the count is known as
+    /// soon as the request loop ends: it is the number of spans that carry a
+    /// target. Reading the counter the flush increments would report zero
+    /// before the encoder runs, which is exactly when prepare asks.
     pub(crate) fn copy_count(&self) -> u64 {
-        self.copies
+        self.spans
+            .iter()
+            .filter(|span| span.target.is_some() && !span.dropped)
+            .count() as u64
     }
 
     /// Encode this transaction's copies into the caller encoder and hand the
@@ -694,10 +727,16 @@ impl FrameUploads {
             slot.generation = generation;
         }
         for span in &self.spans {
+            let Some(target) = span.target.as_ref() else {
+                continue;
+            };
+            if span.dropped {
+                continue;
+            }
             encoder.copy_buffer_to_buffer(
                 &buffer,
                 span.start as u64,
-                &span.target,
+                target,
                 span.offset,
                 span.len as u64,
             );
@@ -720,8 +759,14 @@ impl FrameUploads {
             return;
         };
         for span in &self.spans {
+            let Some(target) = span.target.as_ref() else {
+                continue;
+            };
+            if span.dropped {
+                continue;
+            }
             queue.write_buffer(
-                &span.target,
+                target,
                 span.offset,
                 &self.arena[span.start..span.start + span.len],
             );

@@ -20,7 +20,9 @@
 12. [GPU 折线主路线与 lyon 退出计划](12-gpu-line-primary-route.md)：当前主路线、已删除旧链路、render/line 骨架、精度/删除/验收边界。
 13. [必做 C09：原生三维投影兼容计划](13-native-3d-compatibility-plan.md)：用户选择 Rust/GPU 相机、投影与排序；三维折线、散点、曲面、轴/交互/API 的必做阶段、目录和验收。
 14. [渲染调度实验计划](14-render-scheduling-experiment-plan.md)：深度去重透明直绘、共享 GPU arena、独立 oracle 与规模验证；已进入产品接入阶段，最新修复和待运行项见第14节及产品收尾记录。
-15. [单人短线 instancing 实验](15-short-line-instancing-experiment.md)：下一项；产品冻结，一人验证连续短线合批，分离CPU/GPU成本，交付画质/资源证据与可视化，有效后再审查产品化。
+15. [单人短线 instancing 实验](15-short-line-instancing-experiment.md)：历史实验计划；产品接入及当前缺口以最近审查为准。
+16. [批量更新详细计划（E4-U）](16-bulk-update-and-e4-foundation-plan.md)：本轮已保存1 draw/2 copy与A/B证据，完整2 ms目标未达，当前状态以收工记录为准。
+17. [C04退出条件与完整2D切片](17-c04-exit-and-next-slice.md)：当前排程；C04集中修复/验收收口，C05轴与C06文字按既有模块推进，性能专项单独追踪。
 
 ## 文档职责
 

@@ -29,7 +29,7 @@ mod resources;
 
 pub(crate) use classify::srgb_to_linear;
 #[cfg(feature = "experimental-depth")]
-pub(crate) use classify::{InstancedLine, legacy_reason, slot_draws_instanced};
+pub(crate) use classify::{InstancedLine, qualifies, slot_draws_instanced};
 #[cfg(feature = "experimental-depth")]
 pub(crate) use descriptor::InstanceDescriptor;
 #[cfg(feature = "experimental-depth")]

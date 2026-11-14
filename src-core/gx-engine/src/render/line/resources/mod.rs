@@ -8,7 +8,7 @@ use super::LineError;
 use super::dash::pipeline::DashLayouts;
 use super::dash::resources::{DashState, DashUpdate, DashUpdateInput};
 #[cfg(feature = "experimental-depth")]
-use super::instanced::{InstancedLine, legacy_reason, srgb_to_linear};
+use super::instanced::{InstancedLine, qualifies, srgb_to_linear};
 use super::pipeline::LineTargetInfo;
 use super::prepare::{LinePreparer, LineView, PreparedLine};
 use super::round_geometry::{
@@ -72,7 +72,18 @@ pub(crate) struct LineUpdate {
     pub(crate) appearance: LineAppearance,
     pub(crate) arc_segments: u32,
     pub(crate) point_upload_bytes: u64,
+    /// Run-id bytes the independent path recorded in this call.
+    ///
+    /// The arena path records these in [`LineResources::finish_legacy`] after
+    /// the instanced decision, so its geometry update leaves this zero and the
+    /// frame plan accounts for the bytes itself.
+    #[allow(dead_code)]
     pub(crate) run_id_upload_bytes: u64,
+    /// Uniform bytes the independent path recorded in this call.
+    ///
+    /// Same split as [`Self::run_id_upload_bytes`]: the arena path reports the
+    /// count from the legacy pass.
+    #[allow(dead_code)]
     pub(crate) uniform_upload_bytes: u64,
     pub(crate) buffer_creations: u32,
     pub(crate) scanned_points: usize,
@@ -87,6 +98,79 @@ pub(crate) struct LineUpdate {
     /// the range is what a consumer reads if the per-artist encoder draws it.
     #[cfg(feature = "experimental-depth")]
     pub(crate) uniform_span: Option<UniformSpan>,
+}
+
+/// A prepared line whose per-artist writes are still unrecorded.
+///
+/// [`LineResources::update_geometry`] returns this so the frame can decide,
+/// after the whole request set is prepared, which slots an instanced batch
+/// draws. A slot the batch covers drops the pending write; every other slot
+/// hands it back to [`LineResources::finish_legacy`].
+pub(crate) struct PendingLineUpdate {
+    pub(crate) update: LineUpdate,
+    pub(crate) legacy: Option<LegacyLineWrite>,
+}
+
+/// The per-artist writes one arena line still owes the GPU this frame.
+///
+/// Only the inputs are carried. The run-id payload and the 80-byte uniform are
+/// built inside [`LineResources::finish_legacy`], which the frame calls only for
+/// slots its instanced batch does not draw. Building them here would charge
+/// every line for work most frames discard.
+pub(crate) struct LegacyLineWrite {
+    lease: LineLease,
+    /// Run ids to encode, present only when this frame must write them.
+    run_ids: Option<RunIdPayload>,
+    /// Uniform inputs, present only when this frame must write the uniform.
+    uniforms: Option<LineUniformInput>,
+    key: UniformKey,
+}
+
+/// Run-id encoding work deferred to the legacy pass.
+///
+/// The prepared line's runs are a slice that does not outlive the geometry
+/// pass, so the runs are copied here. The copy is `runs`, not `points`: a
+/// two-point line carries one run, and the payload is expanded from it only in
+/// [`LineResources::finish_legacy`].
+pub(crate) struct RunIdPayload {
+    runs: Vec<Range<u32>>,
+    point_count: u32,
+}
+
+impl RunIdPayload {
+    /// Expand the runs into one `u32` run id per point.
+    ///
+    /// Called only from [`LineResources::finish_legacy`], so a slot an
+    /// instanced batch draws pays the copy of `runs` and nothing more.
+    fn encode(self) -> Result<Vec<u8>, LineError> {
+        let capacity = (self.point_count as usize)
+            .checked_mul(RUN_ID_STRIDE_BYTES as usize)
+            .ok_or(LineError::LimitExceeded {
+                resource: "run id bytes",
+                required: u64::MAX,
+                limit: u64::MAX,
+            })?;
+        let mut bytes = Vec::new();
+        bytes
+            .try_reserve(capacity)
+            .map_err(|_| LineError::AllocationFailed)?;
+        for (index, run) in self.runs.iter().enumerate() {
+            let run_id = u32::try_from(index).map_err(|_| LineError::LimitExceeded {
+                resource: "run ids",
+                required: index as u64,
+                limit: u64::from(u32::MAX),
+            })?;
+            for _ in run.start..run.end {
+                bytes.extend_from_slice(&run_id.to_le_bytes());
+            }
+        }
+        if bytes.len() != capacity {
+            return Err(LineError::InvalidConfiguration {
+                name: "run id coverage",
+            });
+        }
+        Ok(bytes)
+    }
 }
 
 /// One line's uniform range inside the shared arena uniform buffer.
@@ -135,6 +219,13 @@ pub(crate) struct LineResources {
     uniform_key: Option<UniformKey>,
     resident_data_revision: Option<Revision>,
     buffer_epoch: u64,
+    /// Whether the run-id bytes this line recorded reached the GPU.
+    ///
+    /// Kept apart from `resident_data_revision` because the point payload and
+    /// the run-id payload travel in separate writes. A frame that drops only
+    /// the run-id write must force exactly that write back, not the points.
+    #[cfg(feature = "experimental-depth")]
+    resident_run_ids: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -161,6 +252,8 @@ impl LineResources {
             uniform_key: None,
             resident_data_revision: None,
             buffer_epoch: 0,
+            #[cfg(feature = "experimental-depth")]
+            resident_run_ids: false,
         }
     }
 
@@ -192,6 +285,24 @@ impl LineResources {
         self.arena_upload_generation = None;
     }
 
+    /// Forget that this line's per-artist uniform and run ids reached the GPU.
+    ///
+    /// A frame that drops those writes because an instanced batch replaces them
+    /// must not leave the line believing the GPU holds them. The next frame
+    /// that draws the slot per artist compares `uniform_key` and the run-id
+    /// residency against these fields, so clearing them forces the re-upload
+    /// the legacy encoder needs.
+    ///
+    /// The point payload is deliberately not invalidated: the point buffer
+    /// still holds the bytes the shadow recorded, and `arena_upload_generation`
+    /// describes that buffer. Only the uniform and run-id residency is
+    /// forgotten, which is exactly what the skip removed.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn invalidate_legacy_residency(&mut self) {
+        self.uniform_key = None;
+        self.resident_run_ids = false;
+    }
+
     pub(crate) fn dash(&self) -> Option<&DashState> {
         self.dash.as_ref()
     }
@@ -200,7 +311,15 @@ impl LineResources {
         self.dash.as_mut()
     }
 
-    pub(crate) fn update(
+    /// Prepare one line's geometry and point payload, leaving the per-artist
+    /// uniform and run ids unrecorded.
+    ///
+    /// The returned [`PendingLineUpdate`] carries everything the frame plan
+    /// needs plus the values [`Self::finish_legacy`] needs to record the
+    /// remaining writes. A frame that draws the slot through an instanced batch
+    /// drops the pending update instead, and the line never pays for the
+    /// writes it would not consume.
+    pub(crate) fn update_geometry(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
@@ -208,7 +327,7 @@ impl LineResources {
         arena: Option<&mut LineArena>,
         frame_id: u64,
         input: LineUpdateInput<'_>,
-    ) -> Result<LineUpdate, LineError> {
+    ) -> Result<PendingLineUpdate, LineError> {
         let line = input.line;
         let view = input.view;
         let appearance = input.appearance;
@@ -221,6 +340,10 @@ impl LineResources {
             self.resident_data_revision = None;
             self.uniform_key = None;
             self.arena_upload_generation = None;
+            #[cfg(feature = "experimental-depth")]
+            {
+                self.resident_run_ids = false;
+            }
         }
         let resident_revision = self.resident_data_revision;
         let outcome = self.preparer.prepare(line, view)?;
@@ -255,40 +378,52 @@ impl LineResources {
             _ => false,
         };
         let needs_upload = data_changed || arena_stale;
-        let (point_upload, run_upload) = if needs_upload && point_count > 0 {
-            (pack_points(prepared)?, pack_run_ids(prepared)?)
+        // Run ids are packed by the legacy pass, which is the only consumer of
+        // those bytes and which the frame skips for slots an instanced batch
+        // draws. Packing them here would charge every line for a payload that
+        // most frames discard. The independent path has no batch and always
+        // writes them, so it packs now, while the prepared borrow is live.
+        let point_upload = if needs_upload && point_count > 0 {
+            pack_points(prepared)?
         } else {
-            (Vec::new(), Vec::new())
+            Vec::new()
+        };
+        let independent_run_ids = if needs_upload && point_count > 0 && !self.use_arena {
+            Some(pack_run_ids(prepared)?)
+        } else {
+            None
         };
         // The prepared borrow ends here; mutable resource updates follow.
         #[cfg(feature = "experimental-depth")]
         let instanced_candidate = self.use_arena
-            && legacy_reason(
+            && qualifies(
                 prepared,
                 appearance,
                 input.dash.is_some(),
                 line.style().color[3],
                 width_px,
-            )
-            .is_none();
+            );
 
         if point_count == 0 {
             self.dash = None;
-            return Ok(LineUpdate {
-                runs,
-                plan,
-                appearance,
-                arc_segments,
-                point_upload_bytes: 0,
-                run_id_upload_bytes: 0,
-                uniform_upload_bytes: 0,
-                buffer_creations: 0,
-                scanned_points,
-                dash: None,
-                #[cfg(feature = "experimental-depth")]
-                instanced: None,
-                #[cfg(feature = "experimental-depth")]
-                uniform_span: None,
+            return Ok(PendingLineUpdate {
+                update: LineUpdate {
+                    runs,
+                    plan,
+                    appearance,
+                    arc_segments,
+                    point_upload_bytes: 0,
+                    run_id_upload_bytes: 0,
+                    uniform_upload_bytes: 0,
+                    buffer_creations: 0,
+                    scanned_points,
+                    dash: None,
+                    #[cfg(feature = "experimental-depth")]
+                    instanced: None,
+                    #[cfg(feature = "experimental-depth")]
+                    uniform_span: None,
+                },
+                legacy: None,
             });
         }
 
@@ -300,6 +435,7 @@ impl LineResources {
         let mut point_base = 0_u32;
         #[cfg(feature = "experimental-depth")]
         let mut arena_uniform_span: Option<UniformSpan> = None;
+        let mut legacy = None;
 
         if self.use_arena && input.dash.is_none() {
             let arena = arena.ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
@@ -326,25 +462,32 @@ impl LineResources {
             let arena_generation = arena.generation();
             let reupload = data_changed || self.arena_upload_generation != Some(arena_generation);
             if reupload {
-                uploads.write_sourced(
-                    queue,
-                    arena.points(),
-                    lease.point_offset * POINT_STRIDE_BYTES,
-                    &point_upload,
-                    UploadSource::ArenaPoints,
-                );
-                uploads.write_sourced(
-                    queue,
-                    arena.run_ids(),
-                    lease.point_offset * RUN_ID_STRIDE_BYTES,
-                    &run_upload,
-                    UploadSource::ArenaRunIds,
-                );
+                // The arena owns the merged upload for this frame. The line
+                // only records its payload in the shadow, so the frame can
+                // combine it with its neighbours into one copy.
+                if arena.merge_points() {
+                    arena.shadow_write(lease, &point_upload)?;
+                } else {
+                    uploads.write_sourced(
+                        queue,
+                        arena.points(),
+                        lease.point_offset * POINT_STRIDE_BYTES,
+                        &point_upload,
+                        UploadSource::ArenaPoints,
+                    );
+                }
                 point_upload_bytes = point_upload.len() as u64;
-                run_id_upload_bytes = run_upload.len() as u64;
                 self.resident_data_revision = Some(data_revision);
                 self.arena_upload_generation = Some(arena_generation);
             }
+            // Run ids travel in their own write, so they follow their own
+            // residency. A frame that skipped the write because an instanced
+            // batch replaced it cleared `resident_run_ids`, which forces the
+            // write back here before any per-artist encoder can read the slot.
+            #[cfg(feature = "experimental-depth")]
+            let run_ids_stale = reupload || !self.resident_run_ids;
+            #[cfg(not(feature = "experimental-depth"))]
+            let run_ids_stale = reupload;
             point_base =
                 u32::try_from(lease.point_offset).map_err(|_| LineError::LimitExceeded {
                     resource: "arena point base",
@@ -360,42 +503,47 @@ impl LineResources {
                 width: target.width,
                 height: target.height,
             };
-            if self.uniform_key != Some(key) || reupload {
-                let uniforms = LineUniforms::new(LineUniformInput {
-                    anchor_offset,
-                    scale,
-                    target,
-                    half_width,
-                    appearance,
-                    arc_segments,
-                    color_srgb: line.style().color,
-                    point_count: plan.point_count,
-                    point_base,
-                })?;
-                let bytes = uniforms.to_bytes();
-                arena.note_uniform_write(lease.uniform_slot, &bytes);
-                uploads.write_sourced(
-                    queue,
-                    arena.uniforms(),
-                    u64::from(LineArena::uniform_offset(lease.uniform_slot)),
-                    &bytes,
-                    UploadSource::Uniform,
-                );
-                self.uniform_key = Some(key);
-                uniform_upload_bytes = UNIFORM_BYTES;
-            }
+            let uniform_stale = self.uniform_key != Some(key) || reupload;
+            // The per-artist uniform is the line's own record of its current
+            // state, so a frame that draws it per artist always writes it. A
+            // frame that draws the line through an instanced batch reads the
+            // descriptor instead, and that is where the upload is skipped. The
+            // 80 bytes are built in `finish_legacy`, not here, so a skipped
+            // slot never encodes them.
+            let uniforms = uniform_stale.then_some(LineUniformInput {
+                anchor_offset,
+                scale,
+                target,
+                half_width,
+                appearance,
+                arc_segments,
+                color_srgb: line.style().color,
+                point_count: plan.point_count,
+                point_base,
+            });
             // The uniform slot this line will read if a per-artist encoder
-            // draws it. Recorded whether or not the write was needed, because
+            // draws it. Recorded whether or not the write is needed, because
             // a consumer that resolves the range needs the slot, not the bytes.
+            // The frame plan uses `written` to name the write an instanced
+            // batch replaces, so the range is recorded for every arena line.
             #[cfg(feature = "experimental-depth")]
-            if uploads.is_tracing() {
+            {
                 arena_uniform_span = Some(UniformSpan {
                     target: arena.uniforms().clone(),
                     offset: u64::from(LineArena::uniform_offset(lease.uniform_slot)),
                     len: UNIFORM_BYTES,
-                    written: uniform_upload_bytes == UNIFORM_BYTES,
+                    written: uniform_stale,
                 });
             }
+            legacy = Some(LegacyLineWrite {
+                lease,
+                run_ids: run_ids_stale.then(|| RunIdPayload {
+                    runs: runs.clone(),
+                    point_count: u32::try_from(point_count).unwrap_or(u32::MAX),
+                }),
+                uniforms,
+                key,
+            });
         } else {
             // Independent path: one point buffer, one run-id buffer and one
             // uniform buffer per line.
@@ -408,6 +556,10 @@ impl LineResources {
                     self.arena_lease = None;
                 }
                 self.arena_upload_generation = None;
+                #[cfg(feature = "experimental-depth")]
+                {
+                    self.resident_run_ids = false;
+                }
             }
             if self.buffers.is_none()
                 || self.buffers.as_ref().is_some_and(|buffers| {
@@ -432,6 +584,7 @@ impl LineResources {
                     &point_upload,
                     UploadSource::LinePoints,
                 );
+                let run_upload = independent_run_ids.unwrap_or_default();
                 uploads.write_sourced(
                     queue,
                     &buffers.run_ids,
@@ -452,7 +605,8 @@ impl LineResources {
                 width: target.width,
                 height: target.height,
             };
-            if self.uniform_key != Some(key) {
+            let uniform_stale = self.uniform_key != Some(key);
+            if uniform_stale {
                 let buffers = self
                     .buffers
                     .as_ref()
@@ -556,22 +710,74 @@ impl LineResources {
             ],
         });
 
-        Ok(LineUpdate {
-            runs,
-            plan,
-            appearance,
-            arc_segments,
-            point_upload_bytes,
-            run_id_upload_bytes,
-            uniform_upload_bytes,
-            buffer_creations,
-            scanned_points,
-            dash: dash_update,
-            #[cfg(feature = "experimental-depth")]
-            instanced,
-            #[cfg(feature = "experimental-depth")]
-            uniform_span: arena_uniform_span,
+        Ok(PendingLineUpdate {
+            update: LineUpdate {
+                runs,
+                plan,
+                appearance,
+                arc_segments,
+                point_upload_bytes,
+                run_id_upload_bytes,
+                uniform_upload_bytes,
+                buffer_creations,
+                scanned_points,
+                dash: dash_update,
+                #[cfg(feature = "experimental-depth")]
+                instanced,
+                #[cfg(feature = "experimental-depth")]
+                uniform_span: arena_uniform_span,
+            },
+            legacy,
         })
+    }
+
+    /// Record the per-artist uniform and run-id writes for one prepared line.
+    ///
+    /// The frame calls this for every slot its instanced batch does not draw.
+    /// A slot the batch covers keeps its geometry and point payload, which the
+    /// batch reads, and never records the two writes it would not consume.
+    /// Returns the run-id and uniform byte counts the frame's stats need.
+    #[allow(unused_variables)]
+    pub(crate) fn finish_legacy(
+        &mut self,
+        queue: &wgpu::Queue,
+        legacy: LegacyLineWrite,
+        uploads: &mut FrameUploads,
+        arena: Option<&mut LineArena>,
+    ) -> Result<(u64, u64), LineError> {
+        let arena = arena.ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
+        let lease = legacy.lease;
+        let mut run_id_bytes = 0_u64;
+        let mut uniform_bytes = 0_u64;
+        if let Some(payload) = legacy.run_ids {
+            let run_ids = payload.encode()?;
+            uploads.write_sourced(
+                queue,
+                arena.run_ids(),
+                lease.point_offset * RUN_ID_STRIDE_BYTES,
+                &run_ids,
+                UploadSource::ArenaRunIds,
+            );
+            run_id_bytes = run_ids.len() as u64;
+            #[cfg(feature = "experimental-depth")]
+            {
+                self.resident_run_ids = true;
+            }
+        }
+        if let Some(input) = legacy.uniforms {
+            let bytes = LineUniforms::new(input)?.to_bytes();
+            arena.note_uniform_write(lease.uniform_slot, &bytes);
+            uploads.write_sourced(
+                queue,
+                arena.uniforms(),
+                u64::from(LineArena::uniform_offset(lease.uniform_slot)),
+                &bytes,
+                UploadSource::Uniform,
+            );
+            self.uniform_key = Some(legacy.key);
+            uniform_bytes = UNIFORM_BYTES;
+        }
+        Ok((run_id_bytes, uniform_bytes))
     }
 
     fn ensure_buffers(

@@ -129,6 +129,28 @@ pub struct LineDrawStats {
     pub curve_expansions: u32,
     /// Curve source commands scanned this prepare call.
     pub curve_scanned_commands: u64,
+    /// Point spans emitted by merged point uploads this prepare call.
+    ///
+    /// Zero when merged points are off. When on, this is the number of point
+    /// copies the arena issued for the whole frame; one means every dirty byte
+    /// merged into a single span.
+    pub merged_point_spans: u64,
+    /// Bytes that stayed in a separate span because an unowned gap split it.
+    /// Reported so a frame that needs more than one copy explains itself.
+    pub merged_point_gap_bytes: u64,
+    /// Bytes this frame asked to change, summed over points, run ids and
+    /// uniforms. This is the payload the frame actually needed.
+    pub requested_bytes: u64,
+    /// Bytes the flush would copy if every recorded span were submitted.
+    ///
+    /// This is what the frame costs today: the requested bytes plus every byte
+    /// a merge pulled in between two dirty windows.
+    pub uploaded_bytes: u64,
+    /// Bytes an instanced batch makes unnecessary this frame.
+    ///
+    /// A nonzero value proves the legacy skip actually removed work, and its
+    /// size is what the skip saved.
+    pub skipped_bytes: u64,
 }
 
 /// Geometry kind of one prepared frame slot.
@@ -323,6 +345,11 @@ pub(crate) struct PlannedLine {
     /// Draw calls the render stage issues for this line: the solid strip passes
     /// or the single dash indirect draw.
     pub(crate) planned_draws: u32,
+    /// Run-id bytes this line recorded during prepare.
+    ///
+    /// Kept so the instanced skip can report what it removed without asking
+    /// the upload collector.
+    pub(crate) run_id_bytes: u64,
     /// Per-artist values for the instanced short-line fast path, when the
     /// prepared line qualifies.
     #[cfg(feature = "experimental-depth")]
@@ -363,8 +390,17 @@ pub struct LineFramePlan {
     instances: Vec<InstanceDescriptor>,
     #[cfg(feature = "experimental-depth")]
     instance_of: Vec<Option<u32>>,
+    /// Per slot: whether the per-artist encoder consumes its uniform and run
+    /// ids this frame.
+    ///
+    /// Filled by [`Self::build_instances`], which is the only place that knows
+    /// the painter order and the instanced decision together. A slot the frame
+    /// draws through an instanced batch is `false`; every other slot is `true`.
     #[cfg(feature = "experimental-depth")]
     uniform_spans: Vec<Option<UniformSpan>>,
+    /// Reused scratch for [`Self::instanced_line_ids`].
+    #[cfg(feature = "experimental-depth")]
+    instanced_ids: Vec<LineId>,
     instancing: LineInstancing,
 }
 
@@ -398,6 +434,8 @@ impl LineFramePlan {
             instance_of,
             #[cfg(feature = "experimental-depth")]
             uniform_spans,
+            #[cfg(feature = "experimental-depth")]
+            instanced_ids: Vec::new(),
             instancing,
         }
     }
@@ -454,9 +492,61 @@ impl LineFramePlan {
     /// Prepare builds the rest of the stats as it walks the requests; the
     /// upload collector's counts are only final once every request has run, so
     /// they are stamped here.
+    /// Count of slots this frame draws through an instanced batch.
+    ///
+    /// Only an On plan that built descriptors can report a non-zero value.
+    #[cfg(feature = "experimental-depth")]
+    pub fn instanced_slot_count(&self) -> u32 {
+        u32::try_from(self.instances.len()).unwrap_or(u32::MAX)
+    }
+
+    /// Count of prepared slots this frame still draws per artist.
+    ///
+    /// This is the set whose per-artist uniform and run ids a batch does not
+    /// replace, so it is what an upload skip must leave alone.
+    #[cfg(feature = "experimental-depth")]
+    pub fn legacy_slot_count(&self) -> u32 {
+        u32::try_from(self.items.len().saturating_sub(self.instances.len())).unwrap_or(u32::MAX)
+    }
+
     pub(crate) fn set_upload_counts(&mut self, calls: u64, copies: u64) {
         self.stats.upload_calls = calls;
         self.stats.copy_commands = copies;
+    }
+
+    /// Record what the merged point upload did this frame.
+    pub(crate) fn set_merged_point_counts(&mut self, spans: u64, gap_bytes: u64) {
+        self.stats.merged_point_spans = spans;
+        self.stats.merged_point_gap_bytes = gap_bytes;
+    }
+
+    /// Bytes the frame asked to change, before any merge.
+    ///
+    /// This is the sum of the payloads the requests produced. A merge only
+    /// changes how many copies carry these bytes, never their total. The
+    /// bytes an instanced batch made unnecessary are reported separately as
+    /// [`LineDrawStats::skipped_bytes`], so the two accounts stay independent.
+    pub fn requested_bytes(&self) -> u64 {
+        self.stats
+            .point_upload_bytes
+            .saturating_add(self.stats.run_id_upload_bytes)
+            .saturating_add(self.stats.uniform_upload_bytes)
+            .saturating_add(self.stats.dash_upload_bytes)
+            .saturating_add(self.stats.curve_command_upload_bytes)
+            .saturating_add(self.stats.curve_bound_upload_bytes)
+            .saturating_add(self.stats.curve_cap_upload_bytes)
+    }
+
+    /// Record the byte account: what the frame needed and what the flush
+    /// would copy.
+    ///
+    /// `uploaded` is the sum of every recorded span, so it includes the owned
+    /// bytes a merge pulled in between two dirty windows. The skipped bytes
+    /// are recorded by [`Self::prepare_instances`], which is the only place
+    /// that knows which writes a batch replaces.
+    pub(crate) fn set_byte_account(&mut self, requested: u64, uploaded: u64) {
+        self.stats.requested_bytes = requested;
+        self.stats.uploaded_bytes = uploaded;
     }
 
     /// Whether this frame has any line draw.
@@ -576,6 +666,36 @@ impl LineFramePlan {
     #[cfg(feature = "experimental-depth")]
     pub(crate) fn instance_of(&self, slot: u32) -> Option<u32> {
         self.instance_of.get(slot as usize).copied().flatten()
+    }
+
+    /// Whether the frame draws at least one slot through an instanced batch.
+    ///
+    /// This is the frame-level question the prepare loop asks before it
+    /// decides to skip per-artist uploads: without a descriptor no slot can be
+    /// drawn instanced, so every slot still needs its legacy data.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn draws_any_instanced(&self) -> bool {
+        self.instancing == LineInstancing::On && !self.instances.is_empty()
+    }
+
+    /// Ids of the lines this frame draws through an instanced batch.
+    ///
+    /// Read by the caller that skips the per-artist writes: those lines must
+    /// also forget their GPU residency, because the skipped write is the only
+    /// thing that would have refreshed it. Only lines the batch draws are
+    /// returned, so a frame that skipped nothing invalidates nothing.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn instanced_line_ids(&mut self) -> &[LineId] {
+        self.instanced_ids.clear();
+        if self.draws_any_instanced() {
+            self.instanced_ids.extend(
+                self.items
+                    .iter()
+                    .filter(|item| item.instanced.is_some())
+                    .map(|item| item.id),
+            );
+        }
+        &self.instanced_ids
     }
 
     /// Build the descriptor list and the slot-to-instance map for this plan.
@@ -701,10 +821,13 @@ impl LineFramePlan {
         });
     }
 
-    /// Push one prepared line for `slot`.
+    /// Push one prepared line's geometry for `slot`.
     ///
     /// `slot` comes from [`FramePlan::line_slot`] for the same request index.
-    pub(crate) fn push(&mut self, slot: u32, id: LineId, update: LineUpdate) {
+    /// The per-artist uniform and run-id byte counts arrive later, from
+    /// [`Self::set_legacy_counts`], because the frame records those writes only
+    /// after the instanced decision is known.
+    pub(crate) fn push_geometry(&mut self, slot: u32, id: LineId, update: LineUpdate) {
         if update.runs.is_empty() {
             return;
         }
@@ -716,8 +839,6 @@ impl LineFramePlan {
         self.stats.disc_draw_calls += update.plan.disc_draw_calls;
         self.stats.draw_calls += update.plan.draw_calls;
         self.stats.point_upload_bytes += update.point_upload_bytes;
-        self.stats.run_id_upload_bytes += update.run_id_upload_bytes;
-        self.stats.uniform_upload_bytes += update.uniform_upload_bytes;
         self.stats.buffer_creations += update.buffer_creations;
         self.stats.data_point_scans += update.scanned_points as u64;
         let dash = update.dash;
@@ -739,6 +860,7 @@ impl LineFramePlan {
         self.items.push(PlannedLine {
             id,
             runs: update.runs,
+            run_id_bytes: 0,
             cap: update.appearance.cap,
             join: update.appearance.join,
             arc_segments: update.arc_segments,
@@ -747,6 +869,55 @@ impl LineFramePlan {
             #[cfg(feature = "experimental-depth")]
             instanced: update.instanced,
         });
+    }
+
+    /// Record the per-artist byte counts a slot's legacy write produced.
+    ///
+    /// The plan already holds the slot's geometry; the legacy pass only adds
+    /// the two byte counts the skip accounting needs, so a slot the batch draws
+    /// keeps a zero run-id count and reports no uniform bytes.
+    pub(crate) fn set_legacy_counts(
+        &mut self,
+        slot: u32,
+        run_id_bytes: u64,
+        uniform_bytes: u64,
+    ) -> Result<(), LineError> {
+        let Some(DrawTarget::Line(index)) = self.prepared(slot) else {
+            return Ok(());
+        };
+        let Some(item) = self.items.get_mut(index) else {
+            return Ok(());
+        };
+        item.run_id_bytes = run_id_bytes;
+        self.stats.run_id_upload_bytes += run_id_bytes;
+        self.stats.uniform_upload_bytes += uniform_bytes;
+        Ok(())
+    }
+
+    /// Account for the per-artist writes an instanced batch replaced.
+    ///
+    /// Called instead of the legacy pass for every slot the batch draws, so the
+    /// skipped byte total still reports what the skip saved even though the
+    /// writes were never recorded.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn note_skipped_instanced(&mut self) {
+        self.stats.skipped_bytes = 0;
+        if !self.draws_any_instanced() {
+            return;
+        }
+        let mut skipped_bytes = 0_u64;
+        for (index, item) in self.items.iter().enumerate() {
+            if item.instanced.is_none() {
+                continue;
+            }
+            if let Some(span) = self.uniform_spans.get(index).and_then(Option::as_ref)
+                && span.written
+            {
+                skipped_bytes = skipped_bytes.saturating_add(span.len);
+            }
+            skipped_bytes = skipped_bytes.saturating_add(item.run_id_bytes);
+        }
+        self.stats.skipped_bytes = skipped_bytes;
     }
 }
 

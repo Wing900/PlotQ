@@ -57,6 +57,34 @@ impl OffscreenRenderer {
         self.line.instancing()
     }
 
+    /// Select merged point uploads for the shared arena.
+    ///
+    /// Off by default. The switch is renderer state, so it applies to every
+    /// later frame and never reinterprets a prepared plan.
+    pub fn set_merge_points(&mut self, merge: bool) {
+        self.line.set_merge_points(merge);
+    }
+
+    /// Whether merged point uploads are enabled.
+    pub fn merge_points(&self) -> bool {
+        self.line.merge_points()
+    }
+
+    /// Select whether per-artist uniform writes an instanced batch replaces
+    /// are dropped before the frame is flushed.
+    ///
+    /// Off by default, which keeps the historical one-write-per-line path. On
+    /// is the U1 mechanism: a slot the depth route draws through a batch reads
+    /// its values from the descriptor, so its uniform write is not consumed.
+    pub fn set_skip_legacy_uniforms(&mut self, skip: bool) {
+        self.line.set_skip_legacy_uniforms(skip);
+    }
+
+    /// Whether per-artist uniform writes are dropped for instanced slots.
+    pub fn skip_legacy_uniforms(&self) -> bool {
+        self.line.skip_legacy_uniforms()
+    }
+
     /// Check one frame against the depth route's support matrix.
     ///
     /// This runs no prepare, creates no resource and changes no state, so
@@ -77,7 +105,7 @@ impl OffscreenRenderer {
 
     /// Draw one frame through the ordered MSAA depth route.
     ///
-    /// The route reuses this renderer's device, queue and [`LineRenderer`], so
+    /// The route reuses this renderer's device, queue and line renderer, so
     /// resident points, runs, curve results and bind groups are shared. The
     /// frame owns its color MSAA, depth and single-sample resolve attachments;
     /// the ordinary sRGB resolved target is not touched, so

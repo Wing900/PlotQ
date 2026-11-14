@@ -62,6 +62,10 @@ pub struct LineRenderer {
     uploads: RefCell<FrameUploads>,
     arena: Option<LineArena>,
     instancing: LineInstancing,
+    /// Drop per-artist uniform writes that an instanced batch replaces.
+    ///
+    /// Off by default, so the historical one-write-per-line path stays exact.
+    skip_legacy_uniforms: bool,
     #[cfg(feature = "experimental-depth")]
     instanced: Option<InstancedState>,
 }
@@ -137,6 +141,7 @@ impl LineRenderer {
             uploads: RefCell::new(FrameUploads::new()),
             arena: None,
             instancing: LineInstancing::Off,
+            skip_legacy_uniforms: false,
             #[cfg(feature = "experimental-depth")]
             instanced: None,
         })
@@ -171,6 +176,40 @@ impl LineRenderer {
     /// Instancing switch this renderer prepares frames with.
     pub fn instancing(&self) -> LineInstancing {
         self.instancing
+    }
+
+    /// Select merged point uploads for the shared arena.
+    ///
+    /// The default is off, so the historical one-copy-per-line behaviour stays
+    /// the control arm. When on, the arena keeps a CPU mirror of the point
+    /// buffer and merges a frame's point writes into the fewest spans whose
+    /// every byte is owned. Requires the arena; a renderer without one ignores
+    /// the switch.
+    pub fn set_merge_points(&mut self, merge: bool) {
+        if let Some(arena) = self.arena.as_mut() {
+            arena.set_merge_points(merge);
+        }
+    }
+
+    /// Whether merged point uploads are enabled.
+    pub fn merge_points(&self) -> bool {
+        self.arena.as_ref().is_some_and(LineArena::merge_points)
+    }
+
+    /// Select whether per-artist uniform writes an instanced batch replaces
+    /// are dropped before the frame is flushed.
+    ///
+    /// Off by default, which keeps the historical behaviour: every prepared
+    /// line records its uniform write whether or not the depth route draws it
+    /// through a batch. On drops exactly those writes, which is the U1
+    /// mechanism. This is renderer state, so it applies to every later frame.
+    pub fn set_skip_legacy_uniforms(&mut self, skip: bool) {
+        self.skip_legacy_uniforms = skip;
+    }
+
+    /// Whether per-artist uniform writes are dropped for instanced slots.
+    pub fn skip_legacy_uniforms(&self) -> bool {
+        self.skip_legacy_uniforms
     }
 
     /// Arena counters for one experiment sample.

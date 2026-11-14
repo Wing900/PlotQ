@@ -1,8 +1,8 @@
 # Matplotlib-GX
 
-**2026-11-14 当前检查点：[C04 更新调度审查](reports/2026-11-14-c04-update-checkpoint-review.md)。** 两点短线 instancing 已接入内核，默认 Off；统一构造配置为 `RendererConfig`，默认共享 arena。A 的缓存/统计与 B 的上传实验已审查，主审修正深度映射、上传中止后的缓存失效、trace 资源保留及 feature 门控。B 尚无可接入产品的上传合并收益；C04 更新性能继续待验证。本轮仅构建、格式及静态检查，未执行测试、GPU 或测速。
+**2026-11-14 本轮收工：[C04 批量更新检查点](reports/2026-11-14-c04-round-closure.md)。** 产品已有短线1 draw/2 copy与惰性legacy上传；A最新30帧筛选为5000短线更新p50约8.49–9.45 ms，固定A/B/A图像跨臂一致；2 ms目标未达。B已完成独立GPU计时端点修正，其冻结版本成绩不能代替A产品。当前整体仍为experimental / REVIEW_REQUIRED，路由、shadow恢复与统一验收尚待收口。本轮主审只做格式/构建/静态检查，未重新运行测试或GPU。
 
-下一步可由一位负责人进行 GX-E4 多点折线 Vertex Pulling 隔离实验；复用描边公式、保持画家顺序与现有能力，先证明收益再接入。原 [短线实验计划](docx/15-short-line-instancing-experiment.md) 保留为历史任务。
+**接下来：[C04退出条件与完整2D切片](docx/17-c04-exit-and-next-slice.md)。** C04集中完成路由/生命周期修复、统一验收及接口冻结；C05轴/C06文字按已有模块并行推进，C07随后接入。2 ms保留为性能专项，短线极限优化暂不继续扩范围。原 [批量更新计划](docx/16-bulk-update-and-e4-foundation-plan.md) 转为本轮执行与待办记录。
 
 2026-11-13 调度产品接入：`experimental-depth` 有序 MSAA4 透明路线与共享 GPU arena 已进入内核，复用现有 device/queue/描边算法；默认仍保留原策略，调用方显式选择 `Auto` / `OrderedMsaa`，arena 经 `RendererConfig.storage = StorageStrategy::SharedArena` 启用，与旁通道、短线合批同在一个 `RendererConfig` 里。C 的修复前产品实验中，5000 条透明短线约 19 ms、长线约 47 ms，仍约 10000 次 draw。主审已补齐窗口纹理用途、统一提交回收、实线/虚线存储迁移与 legacy Atlas 回退；本次仅构建和静态检查，修复后 GPU/窗口/测速尚未运行，保持 experimental。详见 [产品收尾记录](reports/2026-11-13-scheduling-product-closure.md)、[实验计划14](docx/14-render-scheduling-experiment-plan.md) 和 [主审发现](reports/2026-11-13-scheduling-product-root-review.md)。下一项是短线 instancing 合批；旧轮次性能不能代替修复后源码验收。
 

@@ -213,6 +213,7 @@ fn prepared_slots_report_the_geometry_the_composite_route_schedules() {
     let mut plan = three_slot_plan();
     plan.prepared[0] = Some(DrawTarget::Line(0));
     plan.items.push(PlannedLine {
+        run_id_bytes: 0,
         id: crate::model::LineId::new(1),
         runs: vec![0..2, 2..4],
         cap: LineCap::Butt,
@@ -225,6 +226,7 @@ fn prepared_slots_report_the_geometry_the_composite_route_schedules() {
     });
     plan.prepared[1] = Some(DrawTarget::Line(1));
     plan.items.push(PlannedLine {
+        run_id_bytes: 0,
         id: crate::model::LineId::new(2),
         runs: vec![0..2, 2..4],
         cap: LineCap::Butt,

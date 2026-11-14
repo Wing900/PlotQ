@@ -1,14 +1,14 @@
 //! Request validation, preparation and resident resource updates.
 use super::super::curve::{CurveResources, CurveUpdateInput};
 use super::super::frame::FrameAlphaMode;
-use super::super::resources::{LineResources, LineUpdateInput, POINT_ALIGN};
+use super::super::resources::{LineResources, LineUpdateInput, POINT_ALIGN, PendingLineUpdate};
 use super::super::{
     CurveRenderRequest, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, curve, dash,
 };
 use super::LineRenderer;
 use crate::draw::clip::ClipTarget;
 use crate::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
-use crate::render::upload::FrameToken;
+use crate::render::upload::{FrameToken, UploadSource};
 use std::collections::HashSet;
 
 /// Target and alpha policy for one prepare call.
@@ -213,27 +213,137 @@ impl LineRenderer {
             frame,
             self.instancing,
         );
+        // The instanced decision runs after the request loop, so the plan can
+        // name the exact upload spans a batch makes unnecessary. The loop below
+        // records only geometry and point payloads; the per-artist uniform and
+        // run-id writes are recorded afterwards, for the slots the batch does
+        // not draw. Recording a write only to drop it costs the same as
+        // recording one the frame keeps, so the skip has to happen here.
+        let mut pending = Vec::with_capacity(requests.len());
         for (index, request) in requests.iter().enumerate() {
             let slot = plan.line_slot(index)?;
-            self.prepare_request(device, queue, target, request, slot, &mut plan)?;
+            let update = self.prepare_line_geometry(device, queue, target, mode, request, slot)?;
+            match update {
+                Some(update) => {
+                    plan.push_geometry(slot, request.line.id(), update.update);
+                    pending.push(Some((slot, update.legacy)));
+                }
+                None => pending.push(None),
+            }
+        }
+        // The instanced decision is part of the frame, not part of the upload
+        // skip. Building descriptors here keeps the control arm a real control:
+        // with instancing On it draws one batch whether or not the skip is
+        // enabled, so a skip can only be credited with the uploads it removes.
+        //
+        // The skip is gated on the experimental mode as well as the switch. A
+        // plan from `prepare_frame_unified` is encoded slot by slot by
+        // `LineRenderer::encode`, which never issues an instanced batch, so
+        // dropping its per-artist writes would leave a slot the encoder still
+        // draws without the uniform and run ids it reads. Only the depth route
+        // consumes descriptors, and it only accepts an experimental plan.
+        #[cfg(feature = "experimental-depth")]
+        let skip_legacy = self.skip_legacy_uniforms && mode == FrameAlphaMode::Experimental;
+        #[cfg(feature = "experimental-depth")]
+        if self.instancing == super::super::LineInstancing::On && self.arena.is_some() {
+            plan.build_instances();
+            if skip_legacy {
+                // The skipped writes never reach the GPU, so the lines that
+                // would have recorded them must stop claiming that residency.
+                // Without this, a later frame that draws the same slot per
+                // artist would see an unchanged key and skip the re-upload the
+                // legacy encoder needs.
+                let ids = plan.instanced_line_ids();
+                for id in ids {
+                    if let Some(resources) = self.lines.get_mut(id) {
+                        resources.invalidate_legacy_residency();
+                    }
+                }
+            }
+        }
+        for (index, request) in requests.iter().enumerate() {
+            let Some((slot, legacy)) = pending[index].take() else {
+                continue;
+            };
+            let Some(legacy) = legacy else {
+                continue;
+            };
+            #[cfg(feature = "experimental-depth")]
+            if skip_legacy && plan.instance_of(slot).is_some() {
+                continue;
+            }
+            let id = request.line.id();
+            let Self {
+                lines,
+                arena,
+                uploads,
+                ..
+            } = self;
+            let resources = lines.get_mut(&id).ok_or(LineError::InvalidConfiguration {
+                name: "line resource",
+            })?;
+            let mut uploads = uploads.borrow_mut();
+            let (run_id_bytes, uniform_bytes) =
+                resources.finish_legacy(queue, legacy, &mut uploads, arena.as_mut())?;
+            plan.set_legacy_counts(slot, run_id_bytes, uniform_bytes)?;
+        }
+        #[cfg(feature = "experimental-depth")]
+        if skip_legacy {
+            plan.note_skipped_instanced();
         }
         for (index, request) in paths.iter().enumerate() {
             let slot = plan.path_slot(index)?;
             self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
         }
         #[cfg(feature = "experimental-depth")]
-        if self.instancing == super::super::LineInstancing::On && self.arena.is_some() {
-            plan.build_instances();
-            if plan.has_instances() {
-                self.upload_instances(device, queue, plan.frame_id(), plan.instances())?;
-            }
+        let mut descriptor_bytes = 0_u64;
+        #[cfg(not(feature = "experimental-depth"))]
+        let descriptor_bytes = 0_u64;
+        #[cfg(feature = "experimental-depth")]
+        if self.instancing == super::super::LineInstancing::On
+            && self.arena.is_some()
+            && plan.has_instances()
+        {
+            self.upload_instances(device, queue, plan.frame_id(), plan.instances())?;
+            descriptor_bytes = self
+                .instanced
+                .as_ref()
+                .map_or(0, |state| state.last_upload_bytes());
+        }
+        // The arena owns the merged point upload. Emitting it here, after every
+        // request has recorded its payload, keeps one span per legal run of
+        // owned bytes instead of one per line.
+        let mut merged_spans = 0_u64;
+        let mut merged_gap_bytes = 0_u64;
+        if let Some(arena) = self.arena.as_mut()
+            && arena.merge_points()
+        {
+            let points = arena.points().clone();
+            let mut uploads = self.uploads.borrow_mut();
+            arena.for_each_merged_point_span(|offset, bytes| {
+                merged_spans += 1;
+                uploads.write_sourced(queue, &points, offset, bytes, UploadSource::ArenaPoints);
+            });
+            drop(uploads);
+            merged_gap_bytes = arena.merged_gap_bytes();
         }
         // Every request has run, so the collector's counts are final.
-        let (upload_calls, copy_commands) = {
+        let (upload_calls, copy_commands, uploaded_bytes) = {
             let uploads = self.uploads.borrow();
-            (uploads.write_count(), uploads.copy_count())
+            (
+                uploads.write_count(),
+                uploads.copy_count(),
+                uploads.recorded_bytes(),
+            )
         };
         plan.set_upload_counts(upload_calls, copy_commands);
+        plan.set_merged_point_counts(merged_spans, merged_gap_bytes);
+        // Requested bytes are what the plan asked for; uploaded bytes are what
+        // the flush would copy, including owned bytes a merge pulled in. The
+        // instanced descriptors are recorded after the request loop, so they
+        // are added here instead of by `push`.
+        let requested = plan.requested_bytes().saturating_add(descriptor_bytes);
+        plan.set_byte_account(requested, uploaded_bytes);
         Ok(plan)
     }
 
@@ -302,22 +412,26 @@ impl LineRenderer {
         Ok(())
     }
 
-    fn prepare_request(
+    /// Prepare one line request and record its uploads.
+    ///
+    /// The returned update is what the plan pushes for this slot; `None` means
+    /// the request prepared nothing and the slot stays empty.
+    fn prepare_line_geometry(
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
         target: LineTargetInfo,
+        mode: FrameAlphaMode,
         request: &LineRenderRequest<'_>,
-        slot: u32,
-        plan: &mut LineFramePlan,
-    ) -> Result<(), LineError> {
+        _slot: u32,
+    ) -> Result<Option<PendingLineUpdate>, LineError> {
         let line = request.line;
         request.appearance.validate()?;
         let style = line.style();
         if !style.visible || style.width_points == 0.0 {
-            return Ok(());
+            return Ok(None);
         }
-        check_style_alpha(style.color[3], plan.alpha_mode())?;
+        check_style_alpha(style.color[3], mode)?;
         if request.dash.is_some() {
             self.ensure_dash_pipelines(device)?;
         }
@@ -327,7 +441,7 @@ impl LineRenderer {
             .map(|pipelines| pipelines.layouts.clone());
         let width_px = request.view.width_px(style.width_points)?;
         if width_px == 0.0 {
-            return Ok(());
+            return Ok(None);
         }
         let id = line.id();
         if !self.lines.contains_key(&id) {
@@ -347,7 +461,7 @@ impl LineRenderer {
             name: "line resource",
         })?;
         let mut uploads = uploads.borrow_mut();
-        let update = resources.update(
+        let update = resources.update_geometry(
             device,
             queue,
             &mut uploads,
@@ -363,11 +477,10 @@ impl LineRenderer {
                 target,
             },
         )?;
-        if update.runs.is_empty() || update.plan.point_count == 0 {
-            return Ok(());
+        if update.update.runs.is_empty() || update.update.plan.point_count == 0 {
+            return Ok(None);
         }
-        plan.push(slot, id, update);
-        Ok(())
+        Ok(Some(update))
     }
 }
 
