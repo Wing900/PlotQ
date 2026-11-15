@@ -1,6 +1,6 @@
 # Render Core / Primitives 解耦计划
 
-状态：D0/D1 已完成，D2–D5 待 GLM 执行。日期：2026-11-15。  
+状态：D0–D5 已全部完成（2026-11-15）。迁移提交链：`27f8201`（基线）→ composite/coverage 删除 → `6a39b5b`（D2 core）→ `85edd89`/`4419027`（D3 primitives）→ `0549c90`（D4 backends）→ `e5e73fb`（D5 删壳清零）。WGSL 字节全程冻结验证一致；feature matrix check/clippy 五组合通过；gpu-text 单独 --tests 的失败为基线即存的 depth 门控缺配（登记不处理）。日期：2026-11-15。  
 前置条件：Ordered Route 集成返工完成；Composite/Coverage 已从产品代码删除；删除后全矩阵与 GPU 回归通过。  
 范围：目录、职责、依赖、迁移步骤、代码规模与验收纪律。本文不授权运行测试。
 

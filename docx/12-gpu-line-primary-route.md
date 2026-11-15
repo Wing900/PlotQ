@@ -32,7 +32,7 @@ pygfx 从 `matplotlib-GX/tmp/gpu-line-research/pygfx/` 移到工作区同级，�
 model/line/              保留：权威数据与提交
 solve/axis/              保留：刻度与标签
 solve/transform/         保留：f64 数学定义、view 参数与参考计算
-render/line/
+render/primitives/stroke/  （2026-11-15 自 render/line 迁入，目录内布局不变）
   mod.rs                   声明与公开 re-export
   types.rs / error.rs      请求、样式、能力矩阵与错误
   renderer.rs              驻留对象与 prepare/compute/draw 帧调度
@@ -69,10 +69,21 @@ render/line/
     encoding.rs            命令/参数字节 ABI
     flatten.wgsl           GPU 曲线细分
   tests.rs                 帧代号、draw range 等回归源码
-render/surface/          保留并适配：获取目标、呈现
-render/offscreen/        保留并适配：离屏目标
-render/readback/         保留：导出与图像对照
-render/diagnostics/      保留并适配：CPU/GPU 计时与工作量
+render/line/                 已迁移为 render/primitives/stroke/（见 24 号文档）；结构：
+  mod.rs                   声明与公开 re-export
+  types.rs / error.rs      请求、样式、能力矩阵与错误
+  renderer.rs              驻留对象与 prepare/compute/draw 帧调度
+  renderer/diagnostics.rs   显式状态/点读回，与普通显示分离
+  draw_ranges.rs           精确 draw range
+  prepare.rs               Line2D 分段、anchor/local、精度
+  resources/、pipeline.rs、round_geometry.rs、line.wgsl、dash/、curve/、instanced/、frame.rs、depth.rs
+render/core/                 目标契约、共享 arena、帧上传、诊断（无 render 内依赖）
+render/backends/             offscreen/surface 帧协调与唯一 queue.submit、readback
+render/depth/                有序深度路线
+render/surface/              迁移为 render/backends/surface/
+render/offscreen/            迁移为 render/backends/offscreen/
+render/readback/             迁移为 render/backends/readback/
+render/diagnostics/          保留并适配：CPU/GPU 计时与工作量
 ```
 
 数据准备不创建窗口或发起 present。绘制管线接受外层提供的目标，在同一帧中与其他图元共享编码和有序合成，禁止为每条线单独 clear 画面。solve 不引入 wgpu。实验调用正式模块，产品不依赖实验。无需预先创建没有实现的 Rust 空模块。

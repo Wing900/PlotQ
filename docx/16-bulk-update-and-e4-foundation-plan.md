@@ -35,8 +35,8 @@ CPU 继续处理模型、Revision、有限性与精度准备。数据真正变�
 2. `reports/2026-11-14-c04-upload-batching.md`：B 的模型、真实 trace、顶部主审补注。
 3. `reports/2026-11-13-short-line-instancing.md`：快实验及端点；历史数字仅作参考。
 4. `docx/03-development-workflow.md` 第 12 节、`docx/04-performance-code-standard.md`：实验、产品化、替换、解耦与事务规则。
-5. 产品：`render/line/renderer/prepare.rs`、`renderer/instancing.rs`、`line/resources/{mod,plan,encoding}.rs`、`line/instanced/{classify,descriptor,resources}.rs` 与 `resources/ledger.rs`。
-6. 共享设施：`render/buffer_arena/`、`render/upload/`、`render/depth/route.rs`、`render/offscreen/depth.rs`、`render/surface/depth_route.rs`。
+5. 产品：`render/primitives/stroke/renderer/prepare.rs`、`renderer/instancing.rs`、`primitives/stroke/resources/{mod,plan,encoding}.rs`、`primitives/stroke/instanced/{classify,descriptor,resources}.rs` 与 `resources/ledger.rs`。
+6. 共享设施：`render/core/memory/arena/`、`render/core/memory/upload/`、`render/depth/route.rs`、`render/backends/offscreen/depth.rs`、`render/backends/surface/depth_route.rs`。
 7. 现有两个实验包：`experiments/2026-11-13-short-line-instancing/`、`experiments/2026-11-14-c04-upload-batching/`。
 
 算法来源优先为本仓库已验证的描边、ABI 和 FrameUploads 生命周期；本轮重构资源与调度，不移植新的描边公式。B 的 span 规划可作为实验输入，不能直接搬进产品并假设 padding 已知。
