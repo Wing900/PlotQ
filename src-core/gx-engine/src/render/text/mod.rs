@@ -1,0 +1,55 @@
+//! T3 reference text baseline on the stock glyphon renderer.
+//!
+//! This module owns the GPU side of text: it takes layouts the CPU text
+//! service already shaped, translates them into glyphon's pixel convention,
+//! and draws them into the same target the curves use. It never shapes, never
+//! locates ticks and never allocates atlas pages itself.
+//!
+//! # Coordinate convention
+//!
+//! GX display pixels have their origin at the bottom-left with `+Y` up.
+//! glyphon places a `TextArea` by its top-left corner with `+Y` down. The one
+//! conversion lives in [`adapt`]:
+//!
+//! ```text
+//! glyphon_top = target_height_px - gx_baseline_px - ascent_px
+//! ```
+//!
+//! # Layer order
+//!
+//! Curves first, text second. The text pass loads the resolved color target
+//! instead of clearing it, so the two never fight over the background.
+//!
+//! # Supported range
+//!
+//! Horizontal text at any physical size, weight, italic flag and color, one
+//! clip rectangle per target. Each label carries its own style key, so one
+//! overlay may mix a 10 pt tick label with a 14 pt title. Rotation and color
+//! glyphs are out of scope for T3.
+
+mod adapt;
+mod encode;
+mod error;
+mod layout;
+mod resources;
+mod stats;
+
+/// Colour mode the atlas must use for this crate's final colour target.
+///
+/// The glyph colour arrives as authored sRGB-encoded straight bytes, so it
+/// must stay encoded: `ColorMode::Web` stores the authored sRGB colour
+/// unchanged and glyphon's fixed `ALPHA_BLENDING` multiplies the source by its
+/// alpha in hardware, writing the correct premultiplied Source-over result
+/// into the resolve. `ColorMode::Accurate` would decode it to linear and the
+/// consuming bridge would decode the byte a second time. The choice is a
+/// constructor argument, so it adds no pass and no per-frame work.
+pub const fn atlas_color_mode() -> glyphon::ColorMode {
+    glyphon::ColorMode::Web
+}
+
+pub use adapt::GlyphonPlacement;
+pub use encode::TextOverlay;
+pub use error::TextRenderError;
+pub use layout::{TextAreaSpec, distinct_buffers, validate_specs};
+pub use resources::{BufferKey, TextResources};
+pub use stats::TextRenderStats;

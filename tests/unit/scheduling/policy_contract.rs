@@ -1,9 +1,8 @@
 //! Round-3 transparent-route policy contract (C, independent verification).
 //!
-//! `product-abi.md` section 3 fixes the observable policy surface: the default
-//! strategy, the route names written into reports, and the rejection reasons a
-//! caller can act on. These cases pin that surface so a later refactor cannot
-//! quietly change what a measurement run means.
+//! `product-abi.md` section 3 fixes the observable ordered-route rejection
+//! reasons a caller can act on. These cases pin that surface so a later
+//! refactor cannot quietly change what a measurement run means.
 //!
 //! Requires the product feature `experimental-depth`; A registers this file as
 //! a test target with `required-features = ["experimental-depth"]`.
@@ -12,33 +11,7 @@
 //! frames, that `Auto` falls back before touching resources, or that a frame
 //! renders correctly. Those need a device and belong to the GPU run.
 
-use matplotlib_gx_core::render::{
-    DepthFrameReport, DepthUnsupported, TransparentRoute, TransparentStrategy,
-};
-
-#[test]
-fn the_default_strategy_keeps_the_historical_path() {
-    assert_eq!(
-        TransparentStrategy::default(),
-        TransparentStrategy::Composite,
-        "an unconfigured renderer must stay on the historical composite path"
-    );
-}
-
-#[test]
-fn route_names_are_stable_report_strings() {
-    assert_eq!(TransparentRoute::Composite.to_string(), "composite");
-    assert_eq!(TransparentRoute::OrderedMsaa.to_string(), "ordered-msaa");
-}
-
-#[test]
-fn route_names_are_distinct() {
-    assert_ne!(TransparentRoute::Composite, TransparentRoute::OrderedMsaa);
-    assert_ne!(
-        TransparentRoute::Composite.to_string(),
-        TransparentRoute::OrderedMsaa.to_string()
-    );
-}
+use matplotlib_gx_core::render::{DepthFrameReport, DepthUnsupported};
 
 #[test]
 fn every_rejection_reason_names_the_offending_input() {
@@ -47,8 +20,7 @@ fn every_rejection_reason_names_the_offending_input() {
             DepthUnsupported::SampleCount { actual: 1 },
             "sample_count=4",
         ),
-        (DepthUnsupported::TransparentBackground, "opaque background"),
-        (DepthUnsupported::Dash { slot: 7 }, "slot 7"),
+        (DepthUnsupported::DashCurve { slot: 7 }, "slot 7"),
         (
             DepthUnsupported::ArtistLimit {
                 artists: 70_000,
@@ -56,7 +28,6 @@ fn every_rejection_reason_names_the_offending_input() {
             },
             "70000",
         ),
-        (DepthUnsupported::LayerOverride { slot: 3 }, "slot 3"),
     ];
     for (reason, expected) in cases {
         let text = reason.to_string();
@@ -85,16 +56,16 @@ fn rejection_reasons_carry_their_measured_value() {
 
 #[test]
 fn rejections_are_comparable_and_copyable() {
-    let reason = DepthUnsupported::Dash { slot: 2 };
+    let reason = DepthUnsupported::DashCurve { slot: 2 };
     let copy = reason;
     assert_eq!(reason, copy, "rejection reasons must compare by value");
-    assert_ne!(reason, DepthUnsupported::Dash { slot: 3 });
+    assert_ne!(reason, DepthUnsupported::DashCurve { slot: 3 });
 }
 
 #[test]
 fn rejections_are_errors() {
     fn assert_error<E: std::error::Error>(_: &E) {}
-    assert_error(&DepthUnsupported::TransparentBackground);
+    assert_error(&DepthUnsupported::SampleCount { actual: 1 });
 }
 
 #[test]
@@ -127,6 +98,7 @@ fn a_depth_report_exposes_the_counters_a_run_must_record() {
         submits: 1,
         line_draws: 2,
         curve_draws: 0,
+        dash_draws: 0,
         slots_total: 2,
         slots_drawn: 2,
         z_min: 0.5,

@@ -1,0 +1,76 @@
+{
+ "schema": "gx.c04.composite_timing/1",
+ "id": "composite-minimal",
+ "purpose": "One opaque solid line, so the measured frame is the fixed per-frame cost of the composite route.",
+ "mode": "update",
+ "endpoint": "update_and_draw_to_render_target_completion",
+ "warmup_frames": 5,
+ "measured_frames": 40,
+ "frame": {
+  "width": 640,
+  "height": 480,
+  "dpi": 100,
+  "sample_count": 4,
+  "background": "#ffffff"
+ },
+ "units": {
+  "frame": "physical pixels, Agg display pixels at dpi 100",
+  "artist": "display pixels, y measured from the bottom edge",
+  "alpha": "resolved Artist alpha in 0..=1, applied once per artist",
+  "update": "odd frames replace every artist's state with artists_alt"
+ },
+ "artists": [
+  {
+   "slot": 0,
+   "kind": "line",
+   "zorder": 1.0,
+   "insertion_index": 0,
+   "alpha": 1.0,
+   "style": {
+    "linewidth_pt": 16.0,
+    "color": "#d62728",
+    "solid_capstyle": "round",
+    "solid_joinstyle": "round",
+    "miter_limit": 4.0
+   },
+   "clip": null,
+   "points": [
+    [
+     80.0,
+     120.0
+    ],
+    [
+     520.0,
+     120.0
+    ]
+   ]
+  }
+ ],
+ "artists_alt": [
+  {
+   "slot": 0,
+   "kind": "line",
+   "zorder": 1.0,
+   "insertion_index": 0,
+   "alpha": 1.0,
+   "style": {
+    "linewidth_pt": 16.0,
+    "color": "#d62728",
+    "solid_capstyle": "round",
+    "solid_joinstyle": "round",
+    "miter_limit": 4.0
+   },
+   "clip": null,
+   "points": [
+    [
+     80.0,
+     120.0
+    ],
+    [
+     520.0,
+     120.0
+    ]
+   ]
+  }
+ ]
+}

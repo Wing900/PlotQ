@@ -840,6 +840,328 @@ fn resource_gate(
     (status, details)
 }
 
+/// Extract one top-level numeric constant from a gate script's text.
+///
+/// Recognizes the two frozen script styles: `NAME = value` (semantic gate) and
+/// `"key": value` inside the `FAMILY_BUDGETS = {` table (AA gate). A
+/// `family.field` name narrows the quoted lookup to the line that opens the
+/// named family, so per-family budgets can be frozen individually. The value
+/// stays a raw JSON number, so the comparison is exact.
+fn extract_constant(text: &str, name: &str) -> Result<Value> {
+    for line in text.lines() {
+        let trimmed = line.trim_start();
+        let rest = trimmed
+            .strip_prefix(name)
+            .filter(|rest| rest.starts_with(" = ") || rest.starts_with('['))
+            .map(|rest| &rest[3..])
+            .map(str::trim_start);
+        if let Some(rest) = rest {
+            let token: String = rest
+                .chars()
+                .take_while(|c| {
+                    c.is_ascii_digit() || matches!(c, '.' | '-' | 'e' | 'E' | '_' | '+')
+                })
+                .collect();
+            let cleaned = token.replace('_', "");
+            if let Ok(value) = cleaned.parse::<f64>() {
+                return serde_json::to_value(value).map_err(Into::into);
+            }
+        }
+        let lookup = quoted_lookup(trimmed, name);
+        if let Some(rest) = lookup {
+            let token: String = rest
+                .chars()
+                .take_while(|c| c.is_ascii_digit() || matches!(c, '.' | '-' | 'e' | 'E' | '_'))
+                .collect();
+            let cleaned = token.replace('_', "");
+            if let Ok(value) = cleaned.parse::<f64>() {
+                return serde_json::to_value(value).map_err(Into::into);
+            }
+        }
+    }
+    Err("constant not found".into())
+}
+
+/// Resolve the rest-of-line that carries one constant's numeric value.
+///
+/// A plain `key` searches for `"key": ` on the line. A `family.key` name first
+/// locates the family's quoted label and then the nested `"key": ` inside it,
+/// so one family's budget is never mixed up with another family's.
+fn quoted_lookup<'a>(line: &'a str, name: &str) -> Option<&'a str> {
+    let (key, after) = match name.split_once('.') {
+        Some((family, field)) => {
+            let family_label = format!("\"{family}\":");
+            let family_at = line.find(&family_label)?;
+            (field, family_at + family_label.len())
+        }
+        None => (name, 0),
+    };
+    let quoted = format!("\"{key}\": ");
+    let index = line[after..].find(&quoted)? + after;
+    Some(&line[index + quoted.len()..])
+}
+
+/// Verify the frozen double-gate evidence without executing any gate script.
+///
+/// The ordered-final-a experiment froze its scene input, run manifest,
+/// recorded gate results, metrics and calibration. This function re-reads those
+/// files, matches every declared SHA-256 against the actual bytes and confirms
+/// the recorded summary (scenes passed, failures zero) and the negative-case
+/// table (each applicable defect caught by its expected gate) still say what
+/// the standard froze. A later rerun that overwrote any file changes its hash
+/// and the identity check fails; the frozen verdicts themselves stay bound to
+/// the recorded producer source identity, which is reported separately.
+fn double_gate(root: &Path, standard: &Standard) -> (Status, Vec<String>) {
+    let Some(config) = &standard.double_gate else {
+        return (
+            Status::NotRun,
+            vec!["No frozen MSAA4 double-gate is configured for this standard".into()],
+        );
+    };
+    let mut details = Vec::new();
+    let files = [
+        (&config.scenes_file, &config.scenes_sha256, "scenes"),
+        (&config.manifest, &config.manifest_sha256, "manifest"),
+        (&config.gates, &config.gates_sha256, "gates"),
+        (&config.metrics, &config.metrics_sha256, "metrics"),
+        (
+            &config.calibration,
+            &config.calibration_sha256,
+            "calibration",
+        ),
+    ];
+    for (relative, expected, label) in files {
+        let path = match workspace_path(root, relative) {
+            Ok(path) => path,
+            Err(error) => return (Status::Fail, vec![format!("Unsafe {label} path: {error}")]),
+        };
+        let actual = match sha256(&path) {
+            Ok(actual) => actual,
+            Err(error) => return (Status::Fail, vec![format!("Cannot read {label}: {error}")]),
+        };
+        if &actual != expected {
+            details.push(format!(
+                "{label} hash mismatch: expected {expected}, found {actual}"
+            ));
+        }
+    }
+    if !details.is_empty() {
+        details.push(
+            "Frozen evidence identity changed after calibration; rerun the experiment into a fresh \
+             directory and freeze the new hashes"
+                .into(),
+        );
+        return (Status::Fail, details);
+    }
+    let mut script_checks = 0_usize;
+    for script in &config.scripts {
+        let path = match workspace_path(root, &script.path) {
+            Ok(path) => path,
+            Err(error) => return (Status::Fail, vec![format!("Unsafe script path: {error}")]),
+        };
+        let actual = match sha256(&path) {
+            Ok(actual) => actual,
+            Err(error) => return (Status::Fail, vec![format!("Cannot read script: {error}")]),
+        };
+        if actual != script.sha256 {
+            details.push(format!(
+                "gate script {} drifted: expected {}, found {}",
+                script.path, script.sha256, actual
+            ));
+        }
+        let text = match fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(error) => return (Status::Fail, vec![format!("Cannot read script: {error}")]),
+        };
+        for (name, declared) in &script.constants {
+            let found = match extract_constant(&text, name) {
+                Ok(found) => found,
+                Err(error) => {
+                    return (
+                        Status::Fail,
+                        vec![format!(
+                            "constant {name} missing from {}: {error}",
+                            script.path
+                        )],
+                    );
+                }
+            };
+            let numbers_match = match (found.as_f64(), declared.as_f64()) {
+                (Some(found), Some(declared)) => found == declared,
+                _ => found == *declared,
+            };
+            if !numbers_match {
+                details.push(format!(
+                    "constant {name} in {} is {}, frozen as {declared}",
+                    script.path, found
+                ));
+            }
+        }
+        script_checks += script.constants.len();
+    }
+    if !details.is_empty() {
+        details.push(
+            "Frozen gate thresholds no longer match the recorded gate scripts; the evidence cannot \
+             claim these budgets"
+                .into(),
+        );
+        return (Status::Fail, details);
+    }
+    let verify = (|| -> Result<()> {
+        let gates_path = workspace_path(root, &config.gates)?;
+        let gates: Value = serde_json::from_slice(&fs::read(gates_path)?)?;
+        let summary = &gates["summary"];
+        let scenes = summary["scenes"].as_u64().unwrap_or(0);
+        let passed = summary["passed"].as_u64().unwrap_or(0);
+        let failed = summary["failed"].as_u64().unwrap_or(u64::MAX);
+        let semantic_failures = summary["semantic_failures"].as_u64().unwrap_or(u64::MAX);
+        let aa_failures = summary["aa_failures"].as_u64().unwrap_or(u64::MAX);
+        if passed != scenes || failed != 0 || semantic_failures != 0 || aa_failures != 0 {
+            return Err("recorded gate summary is not a clean pass".into());
+        }
+        let results = gates["results"]
+            .as_array()
+            .ok_or("recorded gate results missing")?;
+        for result in results {
+            let family = result["family"].as_str().ok_or("result family missing")?;
+            let recorded = &result["aa"]["measurements"]["budget"];
+            let frozen = config
+                .aa
+                .family_budgets
+                .iter()
+                .find(|budget| budget.family == family)
+                .ok_or(format!("no frozen budget for family {family}"))?;
+            let alpha_mae = recorded["alpha_mae"]
+                .as_f64()
+                .ok_or("budget alpha_mae missing")?;
+            if (alpha_mae - frozen.alpha_mae).abs() > f64::EPSILON {
+                return Err(format!(
+                    "recorded budget for family {family} differs from the frozen budget: \
+                     alpha_mae {alpha_mae} vs {}",
+                    frozen.alpha_mae
+                )
+                .into());
+            }
+            let outside_strong = recorded["outside_strong"]
+                .as_i64()
+                .ok_or("budget outside_strong missing")?;
+            if outside_strong != frozen.outside_strong {
+                return Err(format!(
+                    "recorded budget for family {family} differs from the frozen budget: \
+                     outside_strong {outside_strong} vs {}",
+                    frozen.outside_strong
+                )
+                .into());
+            }
+            let area_ratio = recorded["area_ratio"]
+                .as_f64()
+                .ok_or("budget area_ratio missing")?;
+            if (area_ratio - frozen.area_ratio).abs() > f64::EPSILON {
+                return Err(format!(
+                    "recorded budget for family {family} differs from the frozen budget: \
+                     area_ratio {area_ratio} vs {}",
+                    frozen.area_ratio
+                )
+                .into());
+            }
+        }
+        let calibration_path = workspace_path(root, &config.calibration)?;
+        let calibration: Value = serde_json::from_slice(&fs::read(calibration_path)?)?;
+        for maximum in &config.honest_maxima {
+            let honest = &calibration["families"][&maximum.family]["honest"];
+            let band_alpha_mae = honest["max_band_alpha_mae"]
+                .as_f64()
+                .ok_or("calibration honest max_band_alpha_mae missing")?;
+            let recorded_area = honest["max_area_ratio"]
+                .as_f64()
+                .ok_or("calibration honest max_area_ratio missing")?;
+            let recorded_outside = honest["max_outside_strong"]
+                .as_i64()
+                .ok_or("calibration honest max_outside_strong missing")?;
+            if band_alpha_mae != maximum.band_alpha_mae
+                || recorded_area != maximum.area_ratio
+                || recorded_outside != maximum.outside_strong
+            {
+                return Err(format!(
+                    "frozen honest maximum for family {} disagrees with the recorded calibration: \
+                     ({}, {}, {}) vs ({}, {}, {})",
+                    maximum.family,
+                    maximum.band_alpha_mae,
+                    maximum.area_ratio,
+                    maximum.outside_strong,
+                    honest["max_band_alpha_mae"],
+                    honest["max_area_ratio"],
+                    honest["max_outside_strong"],
+                )
+                .into());
+            }
+        }
+        for negative in &config.negatives {
+            let families = calibration["families"][&negative.family]["entries"]
+                .as_array()
+                .ok_or("calibration family or entries missing")?;
+            let entry = families
+                .iter()
+                .find(|entry| entry["scene"] == negative.scene.as_str())
+                .ok_or("calibration scene entry missing")?;
+            let defect = entry["defects"]
+                .as_array()
+                .ok_or("calibration defect list missing")?
+                .iter()
+                .find(|defect| defect["defect"] == negative.defect.as_str())
+                .ok_or("calibration defect entry missing")?;
+            if !negative.applicable {
+                if defect["applicable"].as_bool() != Some(false) {
+                    return Err(format!(
+                        "frozen non-applicable defect changed: {} / {}",
+                        negative.scene, negative.defect
+                    )
+                    .into());
+                }
+                continue;
+            }
+            if defect["applicable"].as_bool() != Some(true) {
+                return Err(format!(
+                    "frozen defect applicability changed: {} / {}",
+                    negative.scene, negative.defect
+                )
+                .into());
+            }
+            let caught_semantic = defect["caught_semantic"].as_bool();
+            let caught_aa = defect["caught_aa"].as_bool();
+            let caught = match negative.expected_catch.as_str() {
+                "semantic" => caught_semantic == Some(true),
+                "aa" => caught_aa == Some(true),
+                _ => caught_semantic == Some(true) && caught_aa == Some(true),
+            };
+            if !caught {
+                return Err(format!(
+                    "frozen negative case no longer caught as declared ({}): {} / {}",
+                    negative.expected_catch, negative.scene, negative.defect
+                )
+                .into());
+            }
+        }
+        Ok(())
+    })();
+    match verify {
+        Ok(()) => {
+            details.push(format!(
+                "Frozen MSAA4 double gate verified against recorded evidence: {} negative cases, \
+                 {script_checks} threshold constants re-extracted from the frozen scripts",
+                config.negatives.len()
+            ));
+            details.push(
+                "Verdicts are bound to the recorded producer source identity; this check proves \
+                 evidence integrity, not that the current source still passes"
+                    .into(),
+            );
+            (Status::Pass, details)
+        }
+        Err(error) => (Status::Fail, vec![error.to_string()]),
+    }
+}
+
 /// Evaluate existing files without generating images or running tools.
 pub fn evaluate(
     root: &Path,
@@ -982,6 +1304,15 @@ pub fn evaluate(
             ),
         };
         gates.push(outcome(gate, required, status, detail));
+    }
+    if standard.double_gate.is_some() {
+        let (status, details) = double_gate(root, standard);
+        gates.push(GateOutcome {
+            id: "double-gate".into(),
+            required: true,
+            status,
+            details,
+        });
     }
     let status = aggregate(&gates)?;
     let producer = read_json(

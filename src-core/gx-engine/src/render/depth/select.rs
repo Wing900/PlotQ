@@ -1,7 +1,7 @@
 //! Pure support checks for the ordered MSAA depth route.
 //!
-//! These checks run before prepare, resource creation or submission, so `Auto`
-//! can pick the composite path without touching depth state.
+//! These checks run before prepare, resource creation or submission, so an
+//! unsupported frame fails without touching ordered-route state.
 
 use std::fmt;
 
@@ -16,11 +16,11 @@ pub enum DepthUnsupported {
         /// Actual sample count.
         actual: u32,
     },
-    /// The depth route requires an opaque background.
-    TransparentBackground,
-    /// A line artist requested dash; the depth route has no dash pipeline.
-    Dash {
-        /// Frame slot of the first dash request.
+    /// A curve path requested dash. Line dashes are supported; a dashed curve
+    /// stays a typed rejection because the curve flatten stage has no dash
+    /// phase input.
+    DashCurve {
+        /// Frame slot of the first dashed path request.
         slot: u32,
     },
     /// The frame has more artists than the painter-rank bound.
@@ -37,12 +37,6 @@ pub enum DepthUnsupported {
         /// Supplied slot count.
         actual: u32,
     },
-    /// A caller supplied a `LayerPaint` override that the style-driven depth
-    /// route cannot reproduce.
-    LayerOverride {
-        /// Frame slot with the override.
-        slot: u32,
-    },
 }
 
 impl fmt::Display for DepthUnsupported {
@@ -52,13 +46,10 @@ impl fmt::Display for DepthUnsupported {
                 f,
                 "ordered MSAA depth requires sample_count=4, renderer has {actual}"
             ),
-            Self::TransparentBackground => {
-                f.write_str("ordered MSAA depth requires an opaque background")
-            }
-            Self::Dash { slot } => {
+            Self::DashCurve { slot } => {
                 write!(
                     f,
-                    "artist slot {slot} requests dash; depth has no dash pipeline"
+                    "path slot {slot} requests dash; dashed curves stay unsupported on the depth route"
                 )
             }
             Self::ArtistLimit { artists, limit } => write!(
@@ -69,10 +60,6 @@ impl fmt::Display for DepthUnsupported {
                 f,
                 "frame has {actual} slots for {expected} artists; depth requires one slot per artist"
             ),
-            Self::LayerOverride { slot } => write!(
-                f,
-                "artist slot {slot} has a LayerPaint override; depth consumes request style"
-            ),
         }
     }
 }
@@ -82,8 +69,20 @@ impl std::error::Error for DepthUnsupported {}
 /// Check whether one frame can use the ordered MSAA depth route.
 ///
 /// `sample_count` is the renderer's actual color sample count. `background` is
-/// straight sRGB8; alpha must be 255. The artist count includes lines and
-/// curves. Structural slot validation stays with the frame planner.
+/// straight sRGB8; every alpha value is accepted, including a fully
+/// transparent background, because the route stores premultiplied encoded
+/// bytes and clears with the premultiplied background. The artist count
+/// includes lines and curves. Structural slot validation stays with the frame
+/// planner.
+///
+/// Line dashes are accepted: the depth route draws them through a depth
+/// variant of the dash render stage, with one constant depth per artist.
+/// Dashed curves stay a typed rejection.
+///
+/// Any background alpha is accepted, including a fully transparent one. The
+/// clear carries the background premultiplied and the MSAA resolve averages the
+/// samples per channel, so a transparent frame resolves to premultiplied RGBA
+/// that is zero outside the strokes.
 pub fn check_support(
     sample_count: u32,
     background: [u8; 4],
@@ -95,9 +94,7 @@ pub fn check_support(
             actual: sample_count,
         });
     }
-    if background[3] != 255 {
-        return Err(DepthUnsupported::TransparentBackground);
-    }
+    let _ = background;
     let artists = lines.len().saturating_add(paths.len());
     if artists > 65_536 {
         return Err(DepthUnsupported::ArtistLimit {
@@ -105,16 +102,9 @@ pub fn check_support(
             limit: 65_536,
         });
     }
-    for (index, request) in lines.iter().enumerate() {
-        if request.dash.is_some() {
-            return Err(DepthUnsupported::Dash {
-                slot: u32::try_from(index).unwrap_or(u32::MAX),
-            });
-        }
-    }
     for (index, request) in paths.iter().enumerate() {
         if request.dash.is_some() {
-            return Err(DepthUnsupported::Dash {
+            return Err(DepthUnsupported::DashCurve {
                 slot: u32::try_from(index).unwrap_or(u32::MAX),
             });
         }
@@ -140,21 +130,6 @@ pub fn check_slots(
             expected: u32::try_from(expected).unwrap_or(u32::MAX),
             actual: u32::try_from(slots.len()).unwrap_or(u32::MAX),
         })
-    }
-}
-
-/// Reject frames whose `LayerPaint` overrides cannot be reproduced by the
-/// style-driven depth route.
-///
-/// A zero-length override list is accepted. Any override entry is rejected:
-/// the depth route draws request style colors, so callers that need paint
-/// overrides stay on the composite path.
-#[cfg(feature = "experimental-composite")]
-pub fn check_layer_overrides(layers: usize) -> Result<(), DepthUnsupported> {
-    if layers == 0 {
-        Ok(())
-    } else {
-        Err(DepthUnsupported::LayerOverride { slot: 0 })
     }
 }
 
@@ -199,28 +174,37 @@ mod tests {
     }
 
     #[test]
-    fn sample_count_and_background_are_checked_first() -> TestResult {
+    fn sample_count_is_checked_first() -> TestResult {
         let line = test_line()?;
         let request = line_request(&line, false)?;
         assert_eq!(
             super::check_support(1, [255; 4], &[request], &[]),
             Err(DepthUnsupported::SampleCount { actual: 1 })
         );
-        assert_eq!(
-            super::check_support(4, [255, 255, 255, 128], &[request], &[]),
-            Err(DepthUnsupported::TransparentBackground)
-        );
         Ok(())
     }
 
     #[test]
-    fn dash_is_rejected_by_slot() -> TestResult {
+    fn transparent_background_is_supported() -> TestResult {
+        let line = test_line()?;
+        let request = line_request(&line, false)?;
+        // Every background alpha is accepted: the route clears with the
+        // premultiplied background and stores premultiplied encoded bytes.
+        for alpha in [0_u8, 1, 128, 254, 255] {
+            assert_eq!(
+                super::check_support(4, [255, 255, 255, alpha], &[request], &[]),
+                Ok(()),
+                "background alpha {alpha}"
+            );
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn line_dash_is_supported_by_the_depth_route() -> TestResult {
         let line = test_line()?;
         let request = line_request(&line, true)?;
-        assert_eq!(
-            super::check_support(4, [255; 4], &[request], &[]),
-            Err(DepthUnsupported::Dash { slot: 0 })
-        );
+        assert_eq!(super::check_support(4, [255; 4], &[request], &[]), Ok(()));
         Ok(())
     }
 

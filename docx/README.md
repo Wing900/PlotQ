@@ -30,6 +30,11 @@
 20. [GX-T文字与增量布局实施规格](20-gx-t-text-and-layout-plan.md)：用户任务书的T1–T6阶段闸门、模块所有权、A/B共享布局、Atlas/旋转/计时补充及工兵任务。
 
 21. [C04统一验收与交接](21-c04-unified-acceptance.md)：固定命令、Surface生命周期、17帧官方对照、对称配对测速和内容回执。
+22. [Ordered MSAA 主线及 Coverage/Composite 退役计划](22-ordered-msaa-primary-and-composite-retirement.md)：路线 1 能力闭合、正确性与性能闸门、最终颜色目标接线，以及路线 2 的冻结和整套删除清单。
+
+23. [C04单主线最终接入计划](23-ordered-route-final-integration.md)：A/B职责、透明背景、Paint、FinalColorTarget、文字与窗口接入，以及路线2最终删除。
+
+24. [Render Core / Primitives 解耦计划](24-render-core-primitives-decoupling.md)：旧路线删除后的目标目录、Core/Primitive/Backend 单向依赖、Frame Transaction 与 Target Contract、分批迁移和代码规模闸门。
 
 ## 文档职责
 

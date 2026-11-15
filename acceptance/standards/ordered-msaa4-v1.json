@@ -1,0 +1,475 @@
+{
+  "schema_version": 1,
+  "id": "ordered-msaa4-v1",
+  "scope": "MSAA4 透明度双闸门（语义 + AA 带宽）冻结标准：冻结 ordered-final-a 的场景输入哈希、五份证据文件身份、17 项语义阈值、7 族 AA 预算、18 个必须被拒绝的合成负例与 2 条不适用的空帧记录，并接入统一 gx-acceptance 评估（double_gate 闸门）。该闸门只验证冻结证据恒定性与记录结论，不执行 gate 脚本、实验或 GPU 工作。engineering/semantics 需要 Owner 授权的 runner 回执；image/resources/performance 未在冻结范围，保持 NOT_RUN；Composite/Coverage 在统一验证可判 PASS 前继续保留为冻结 Oracle。",
+  "required_gates": [
+    "engineering",
+    "semantics"
+  ],
+  "fixture_root": null,
+  "expected_renderer": null,
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "endpoint": "update_and_draw_to_render_target_completion",
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null,
+    "baseline_sha256": null,
+    "workloads": []
+  },
+  "resources": null,
+  "double_gate": {
+    "schema_version": 1,
+    "scenes_file": "experiments/2026-11-15-ordered-final-a/scenes/alpha-matrix.json",
+    "scenes_sha256": "75b1b2cdf2ea1dae20b061361feae70cf6cd193441343334cb0ad44b9756fc02",
+    "manifest": "output/2026-11-15/ordered-final-a/alpha-matrix-verified2/manifest.json",
+    "manifest_sha256": "40c032a033f832f6f14e4e96189d6188551a4c310811953b4ee64450104f5724",
+    "gates": "output/2026-11-15/ordered-final-a/alpha-matrix-verified2/gates.json",
+    "gates_sha256": "219eae27065474fdf9cedf0c3b4a1595d9e51ee46f5753c115836aaf28947e4e",
+    "metrics": "output/2026-11-15/ordered-final-a/alpha-matrix-verified2/metrics.json",
+    "metrics_sha256": "82053964f3e86b2cf5365ab8bd5e32856b56e6f1b0118b4c11b61c9a25512d84",
+    "calibration": "output/2026-11-15/ordered-final-a/alpha-matrix-verified2/calibration.json",
+    "calibration_sha256": "f85b9690e2ab8dbc978129a7030357b1d8b62410ca4b730e0ac96a1aa1b5f55b",
+    "semantic": {
+      "bbox_tolerance": 1,
+      "area_ratio_min": 0.9,
+      "area_ratio_max": 1.1,
+      "dash_phase_tolerance": 2,
+      "dash_run_count_tolerance": 1,
+      "cap_radius_tolerance": 1.5,
+      "self_overlap_alpha_tolerance": 2,
+      "clip_outside_max_ink": 0,
+      "interior_color_tolerance": 6,
+      "mask_mismatch_ratio": 0.22,
+      "color_mismatch_ratio": 0.05,
+      "color_delta": 24,
+      "color_orphan_limit": 300,
+      "color_orphan_share": 0.06,
+      "stroke_color_mean": 2.0,
+      "stroke_alpha_mean": 9.0,
+      "stroke_color_ratio": 0.035
+    },
+    "aa": {
+      "strong_delta": 24,
+      "family_budgets": [
+        {
+          "family": "straight",
+          "alpha_mae": 7.0,
+          "outside_strong": 0,
+          "area_ratio": 0.09
+        },
+        {
+          "family": "dash",
+          "alpha_mae": 33.0,
+          "outside_strong": 0,
+          "area_ratio": 0.12
+        },
+        {
+          "family": "curve",
+          "alpha_mae": 5.5,
+          "outside_strong": 0,
+          "area_ratio": 0.02
+        },
+        {
+          "family": "round",
+          "alpha_mae": 12.0,
+          "outside_strong": 0,
+          "area_ratio": 0.02
+        },
+        {
+          "family": "overlap",
+          "alpha_mae": 4.5,
+          "outside_strong": 0,
+          "area_ratio": 0.02
+        },
+        {
+          "family": "opaque",
+          "alpha_mae": 20.0,
+          "outside_strong": 0,
+          "area_ratio": 0.02
+        },
+        {
+          "family": "clip",
+          "alpha_mae": 7.0,
+          "outside_strong": 0,
+          "area_ratio": 0.09
+        }
+      ]
+    },
+    "negatives": [
+      {
+        "scene": "alpha-empty-frame",
+        "family": "opaque",
+        "defect": "shift",
+        "applicable": false,
+        "expected_catch": "none"
+      },
+      {
+        "scene": "alpha-empty-frame",
+        "family": "opaque",
+        "defect": "alpha",
+        "applicable": false,
+        "expected_catch": "none"
+      },
+      {
+        "scene": "alpha-opaque-baseline",
+        "family": "opaque",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "semantic"
+      },
+      {
+        "scene": "alpha-opaque-baseline",
+        "family": "opaque",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "semantic"
+      },
+      {
+        "scene": "alpha-half-background",
+        "family": "opaque",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "semantic"
+      },
+      {
+        "scene": "alpha-half-background",
+        "family": "opaque",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "semantic"
+      },
+      {
+        "scene": "alpha-full-opaque-artist",
+        "family": "opaque",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "aa"
+      },
+      {
+        "scene": "alpha-full-opaque-artist",
+        "family": "opaque",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-two-artists-cross",
+        "family": "straight",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "aa"
+      },
+      {
+        "scene": "alpha-two-artists-cross",
+        "family": "straight",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "semantic"
+      },
+      {
+        "scene": "alpha-self-overlap",
+        "family": "overlap",
+        "defect": "missing",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-self-overlap",
+        "family": "overlap",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-dash",
+        "family": "dash",
+        "defect": "phase",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-dash",
+        "family": "dash",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-curve",
+        "family": "curve",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "aa"
+      },
+      {
+        "scene": "alpha-curve",
+        "family": "curve",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-round-cap",
+        "family": "round",
+        "defect": "radius",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-round-cap",
+        "family": "round",
+        "defect": "shift",
+        "applicable": true,
+        "expected_catch": "aa"
+      },
+      {
+        "scene": "alpha-clip",
+        "family": "clip",
+        "defect": "leak",
+        "applicable": true,
+        "expected_catch": "both"
+      },
+      {
+        "scene": "alpha-clip",
+        "family": "clip",
+        "defect": "alpha",
+        "applicable": true,
+        "expected_catch": "semantic"
+      }
+    ],
+    "families": [
+      "opaque",
+      "straight",
+      "overlap",
+      "dash",
+      "curve",
+      "round",
+      "clip"
+    ],
+    "honest_maxima": [
+      {
+        "family": "opaque",
+        "band_alpha_mae": 10.0,
+        "area_ratio": 0.0,
+        "outside_strong": 0
+      },
+      {
+        "family": "straight",
+        "band_alpha_mae": 5.455,
+        "area_ratio": 0.0729,
+        "outside_strong": 0
+      },
+      {
+        "family": "overlap",
+        "band_alpha_mae": 3.805,
+        "area_ratio": 0.01,
+        "outside_strong": 0
+      },
+      {
+        "family": "dash",
+        "band_alpha_mae": 31.5,
+        "area_ratio": 0.0501,
+        "outside_strong": 0
+      },
+      {
+        "family": "curve",
+        "band_alpha_mae": 4.714,
+        "area_ratio": 0.0169,
+        "outside_strong": 0
+      },
+      {
+        "family": "round",
+        "band_alpha_mae": 4.357,
+        "area_ratio": 0.0141,
+        "outside_strong": 0
+      },
+      {
+        "family": "clip",
+        "band_alpha_mae": 5.0,
+        "area_ratio": 0.0833,
+        "outside_strong": 0
+      }
+    ],
+    "scripts": [
+      {
+        "path": "experiments/2026-11-15-ordered-final-a/tools/semantic_gate.py",
+        "sha256": "f0c7747b29434532e272499d24a33949df349aef346f2570735f291998d69779",
+        "constants": [
+          [
+            "BBOX_TOLERANCE",
+            1
+          ],
+          [
+            "AREA_RATIO_MIN",
+            0.9
+          ],
+          [
+            "AREA_RATIO_MAX",
+            1.1
+          ],
+          [
+            "DASH_PHASE_TOLERANCE",
+            2
+          ],
+          [
+            "DASH_RUN_COUNT_TOLERANCE",
+            1
+          ],
+          [
+            "CAP_RADIUS_TOLERANCE",
+            1.5
+          ],
+          [
+            "SELF_OVERLAP_ALPHA_TOLERANCE",
+            2
+          ],
+          [
+            "CLIP_OUTSIDE_MAX_INK",
+            0
+          ],
+          [
+            "INTERIOR_COLOR_TOLERANCE",
+            6
+          ],
+          [
+            "MASK_MISMATCH_RATIO",
+            0.22
+          ],
+          [
+            "COLOR_MISMATCH_RATIO",
+            0.05
+          ],
+          [
+            "COLOR_DELTA",
+            24
+          ],
+          [
+            "COLOR_ORPHAN_LIMIT",
+            300
+          ],
+          [
+            "COLOR_ORPHAN_SHARE",
+            0.06
+          ],
+          [
+            "STROKE_COLOR_MEAN",
+            2.0
+          ],
+          [
+            "STROKE_ALPHA_MEAN",
+            9.0
+          ],
+          [
+            "STROKE_COLOR_RATIO",
+            0.035
+          ]
+        ]
+      },
+      {
+        "path": "experiments/2026-11-15-ordered-final-a/tools/aa_band_gate.py",
+        "sha256": "33be2bf5155807fb3defeb399c2c9edb3367ad4d9d8e01edfde1591003786d76",
+        "constants": [
+          [
+            "STRONG_DELTA",
+            24
+          ],
+          [
+            "straight.alpha_mae",
+            7.0
+          ],
+          [
+            "straight.outside_strong",
+            0
+          ],
+          [
+            "straight.area_ratio",
+            0.09
+          ],
+          [
+            "dash.alpha_mae",
+            33.0
+          ],
+          [
+            "dash.outside_strong",
+            0
+          ],
+          [
+            "dash.area_ratio",
+            0.12
+          ],
+          [
+            "curve.alpha_mae",
+            5.5
+          ],
+          [
+            "curve.outside_strong",
+            0
+          ],
+          [
+            "curve.area_ratio",
+            0.02
+          ],
+          [
+            "round.alpha_mae",
+            12.0
+          ],
+          [
+            "round.outside_strong",
+            0
+          ],
+          [
+            "round.area_ratio",
+            0.02
+          ],
+          [
+            "overlap.alpha_mae",
+            4.5
+          ],
+          [
+            "overlap.outside_strong",
+            0
+          ],
+          [
+            "overlap.area_ratio",
+            0.02
+          ],
+          [
+            "opaque.alpha_mae",
+            20.0
+          ],
+          [
+            "opaque.outside_strong",
+            0
+          ],
+          [
+            "opaque.area_ratio",
+            0.02
+          ],
+          [
+            "clip.alpha_mae",
+            7.0
+          ],
+          [
+            "clip.outside_strong",
+            0
+          ],
+          [
+            "clip.area_ratio",
+            0.09
+          ]
+        ]
+      }
+    ]
+  },
+  "cases": []
+}

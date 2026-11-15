@@ -1,0 +1,36 @@
+{
+  "schema": "gx-t1-text-font-manifest-v1",
+  "note": "Fixed font identity for GX-T1. Digests are verified by TextService::new; OS fonts are never loaded.",
+  "fallback_order": [
+    "DejaVu Sans",
+    "SimHei"
+  ],
+  "faces": [
+    {
+      "role": "primary",
+      "family": "DejaVu Sans",
+      "file": "DejaVuSans.ttf",
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+      "face_index": 0,
+      "weight": 400,
+      "covers_han": false,
+      "license": "Bitstream Vera / DejaVu license",
+      "license_file": "LICENSE_DEJAVU.txt",
+      "license_sha256": "c61ba9e8668a511cbd0bcfdee8329e02ca6ca4048abda6ca7ee8ac68a059776a",
+      "source": "matplotlib 3.11.2 wheel mpl-data/fonts/ttf/DejaVuSans.ttf"
+    },
+    {
+      "role": "fallback",
+      "family": "SimHei",
+      "file": "SimHei.ttf",
+      "sha256": "aa4560dd8fe5645745fed3ffa301c3ca4d6c03cbd738145b613303961ba733b8",
+      "face_index": 0,
+      "weight": 400,
+      "covers_han": true,
+      "license": "Proprietary Microsoft Windows system font",
+      "license_file": null,
+      "license_sha256": null,
+      "source": "C:/Windows/Fonts/simhei.ttf (copied as a test fixture; redistribution not granted)"
+    }
+  ]
+}

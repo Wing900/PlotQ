@@ -8,6 +8,7 @@
 //! vertex stages keep `z = 0`, `w = 1` and the same expansion math.
 
 use super::LineError;
+use super::dash::pipeline::{DashPipelines, create_depth_render_pipeline};
 use super::pipeline::LinePipelines;
 
 /// Depth pipeline state choices used by the experiment's negative cases.
@@ -21,16 +22,29 @@ pub(crate) struct DepthPipelineConfig {
 /// premultiplied Source-over blending.
 pub(crate) struct DepthStages {
     pub(crate) line: LinePipelines,
+    /// Dash variant of the renderer's dash pipelines.
+    ///
+    /// `None` means the renderer had never prepared a dash request when the
+    /// depth route was built, so the frame cannot contain a dash artist. The
+    /// depth entry re-checks the plan and reports a typed error if a dash slot
+    /// appears without these stages.
+    pub(crate) dash: Option<DashPipelines>,
 }
 
 /// Create the four solid-stroke depth pipelines against an existing bind-group
 /// layout, so resident line and curve bind groups bind unchanged.
+///
+/// `dash` is the renderer's resident dash pipeline set, when one exists. The
+/// dash compute stages and the render bind-group layout are shared, and only
+/// the render stage is rebuilt for the depth target, so the resident dash
+/// buffers bind to it unchanged.
 pub(crate) fn create_depth_stages(
     device: &wgpu::Device,
     color_format: wgpu::TextureFormat,
     depth_format: wgpu::TextureFormat,
     sample_count: u32,
     bind_group_layout: &wgpu::BindGroupLayout,
+    dash: Option<&DashPipelines>,
     config: DepthPipelineConfig,
 ) -> Result<DepthStages, LineError> {
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
@@ -110,6 +124,26 @@ pub(crate) fn create_depth_stages(
     if let Some(error) = pollster::block_on(error_scope.pop()) {
         return Err(LineError::Pipeline(error.to_string()));
     }
+    let dash = match dash {
+        Some(base) => {
+            let dash_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+                label: Some("GX dash depth render layout"),
+                bind_group_layouts: &[Some(&base.layouts.render)],
+                immediate_size: 0,
+            });
+            let render = create_depth_render_pipeline(
+                device,
+                &dash_layout,
+                color_format,
+                depth_format,
+                sample_count,
+                config.compare,
+                config.depth_write,
+            )?;
+            Some(base.with_depth_render(render))
+        }
+        None => None,
+    };
     Ok(DepthStages {
         line: LinePipelines {
             bind_group_layout: bind_group_layout.clone(),
@@ -118,6 +152,7 @@ pub(crate) fn create_depth_stages(
             disc_cap,
             disc_join,
         },
+        dash,
     })
 }
 

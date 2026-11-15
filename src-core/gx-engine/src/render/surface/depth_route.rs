@@ -6,40 +6,19 @@
 //! swapchain image and presents once. The ordinary window pass and its MSAA
 //! resolve stay untouched.
 //!
-//! [`SurfaceRenderer::draw_frame_transparent`] is the strategy entry and exists
-//! only when `experimental-composite` is enabled, because that build owns both
-//! routes. `Auto` decides before prepare changes any resident resource and
-//! reports the rejection reason through
-//! [`crate::render::depth::TransparentFrameResult::fallback`].
-//!
 //! A skipped frame (suspended, outdated, occluded) submits nothing and returns
 //! no report. A failed depth frame aborts its compute marks; a submitted frame
 //! commits them and publishes the report. No CPU readback happens on this path.
 
 use crate::draw::frame::FrameSlot;
 use crate::render::depth::{
-    DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, TransparentStrategy, check_slots,
-    check_support, encoded_clear,
+    DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, check_slots, check_support,
+    encoded_clear,
 };
-#[cfg(feature = "experimental-composite")]
-use crate::render::depth::{TransparentFrameResult, TransparentRoute};
 use crate::render::line::{CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo};
 use crate::render::{PresentOutcome, RenderError, SurfaceRenderer};
 
 impl SurfaceRenderer<'_> {
-    /// Select the route used by [`Self::draw_frame_transparent`].
-    ///
-    /// The default is [`TransparentStrategy::Composite`], so every existing
-    /// window caller keeps the historical behaviour without changes.
-    pub fn set_transparent_strategy(&mut self, strategy: TransparentStrategy) {
-        self.transparent_strategy = strategy;
-    }
-
-    /// Route [`Self::draw_frame_transparent`] currently honors.
-    pub fn transparent_strategy(&self) -> TransparentStrategy {
-        self.transparent_strategy
-    }
-
     /// Select the instanced short-line fast path for the depth route.
     ///
     /// The default is [`LineInstancing::Off`], so every existing caller keeps
@@ -96,75 +75,6 @@ impl SurfaceRenderer<'_> {
     /// Report of the most recent submitted depth frame.
     pub fn last_depth_report(&self) -> Option<DepthFrameReport> {
         self.last_depth_report.clone()
-    }
-
-    /// Draw one translucent frame using the renderer's current strategy.
-    ///
-    /// `layers` is the composite route's per-slot paint list. The depth route
-    /// draws request style, so a non-empty list forces the composite route;
-    /// `Auto` records that reason in `fallback`.
-    ///
-    /// The result is `None` when the frame was skipped before submission.
-    ///
-    /// This entry is compiled only with `experimental-composite`; a depth-only
-    /// build calls [`Self::draw_frame_depth`].
-    #[cfg(feature = "experimental-composite")]
-    pub fn draw_frame_transparent(
-        &mut self,
-        lines: &[LineRenderRequest<'_>],
-        paths: &[CurveRenderRequest<'_>],
-        slots: &[FrameSlot],
-        layers: &[crate::render::composite::LayerPaint],
-    ) -> Result<(PresentOutcome, Option<TransparentFrameResult>), RenderError> {
-        self.last_depth_report = None;
-        let mut rejection = self.depth_capability(lines, paths, slots).err();
-        if rejection.is_none() {
-            rejection = crate::render::depth::check_layer_overrides(layers.len()).err();
-        }
-        match self.transparent_strategy {
-            TransparentStrategy::Composite => {
-                let outcome = self.draw_frame_composite(lines, paths, slots, layers)?;
-                Ok((outcome, self.composite_result(outcome, None)))
-            }
-            TransparentStrategy::OrderedMsaa => match rejection {
-                Some(reason) => Err(RenderError::DepthUnsupported(reason)),
-                None => {
-                    let (outcome, report) = self.draw_depth_inner(lines, paths, slots)?;
-                    Ok((outcome, report.map(depth_result)))
-                }
-            },
-            TransparentStrategy::Auto => match rejection {
-                Some(reason) => {
-                    let outcome = self.draw_frame_composite(lines, paths, slots, layers)?;
-                    Ok((outcome, self.composite_result(outcome, Some(reason))))
-                }
-                None => {
-                    let (outcome, report) = self.draw_depth_inner(lines, paths, slots)?;
-                    Ok((outcome, report.map(depth_result)))
-                }
-            },
-        }
-    }
-
-    /// Composite-route result, or `None` when that frame was skipped.
-    #[cfg(feature = "experimental-composite")]
-    fn composite_result(
-        &self,
-        outcome: PresentOutcome,
-        fallback: Option<DepthUnsupported>,
-    ) -> Option<TransparentFrameResult> {
-        if outcome == PresentOutcome::Skipped {
-            // A skipped frame never reached the composite executor, so the
-            // previous report does not describe this call.
-            return None;
-        }
-        self.last_composite_report()
-            .map(|report| TransparentFrameResult {
-                route: TransparentRoute::Composite,
-                fallback,
-                depth_report: None,
-                composite_report: Some(report),
-            })
     }
 
     fn draw_depth_inner(
@@ -284,16 +194,5 @@ impl SurfaceRenderer<'_> {
         // never encoded.
         self.last_frame_stats = None;
         Ok((PresentOutcome::Submitted, Some(report)))
-    }
-}
-
-/// Build the depth-route result for one submitted frame.
-#[cfg(feature = "experimental-composite")]
-fn depth_result(report: DepthFrameReport) -> TransparentFrameResult {
-    TransparentFrameResult {
-        route: TransparentRoute::OrderedMsaa,
-        fallback: None,
-        depth_report: Some(report),
-        composite_report: None,
     }
 }

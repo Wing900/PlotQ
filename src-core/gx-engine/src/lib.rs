@@ -17,3 +17,5 @@ pub mod model;
 #[cfg(feature = "gpu")]
 pub mod render;
 pub mod solve;
+#[cfg(feature = "text")]
+pub mod text;

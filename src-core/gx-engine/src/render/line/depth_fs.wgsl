@@ -4,7 +4,9 @@
 // per-artist depth through the viewport depth range, so vertices keep `z = 0`
 // and `w = 1`. This module only replaces the fragment output so the color
 // target can store sRGB-encoded premultiplied bytes and the fixed premultiplied
-// Source-over blend state reproduces the encoded-byte arithmetic.
+// Source-over blend state reproduces the encoded-byte arithmetic. The MSAA
+// resolve averages each channel of the four samples with no alpha division, so
+// the stored value stays premultiplied.
 //
 // The uniform block must match `Uniforms` in `line.wgsl` exactly.
 

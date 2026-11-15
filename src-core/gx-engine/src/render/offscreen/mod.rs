@@ -1,14 +1,8 @@
-#[cfg(feature = "experimental-composite")]
-mod composite;
 #[cfg(feature = "experimental-depth")]
 mod depth;
 mod draw;
-#[cfg(all(
-    test,
-    feature = "experimental-depth",
-    feature = "experimental-composite"
-))]
-mod scheduling_tests;
+#[cfg(feature = "gpu-text")]
+mod text;
 #[cfg(test)]
 mod upload_tests;
 
@@ -26,9 +20,6 @@ impl OffscreenRenderer {
         let use_arena = config.storage.uses_arena();
         if config.width == 0 || config.height == 0 {
             return Err(RenderError::InvalidSize);
-        }
-        if config.background_srgb8[3] != 255 {
-            return Err(RenderError::UnsupportedTransparency);
         }
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
         descriptor.backends = wgpu::Backends::DX12;
@@ -143,18 +134,20 @@ impl OffscreenRenderer {
             timestamp_probe: None,
             last_line_stats: None,
             last_frame_stats: None,
-            #[cfg(feature = "experimental-composite")]
-            composite: None,
-            #[cfg(feature = "experimental-composite")]
-            last_composite_report: None,
             #[cfg(feature = "experimental-depth")]
             depth: None,
             #[cfg(feature = "experimental-depth")]
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
-            last_prepare_probe: None,
+            depth_frame_encoded: false,
             #[cfg(feature = "experimental-depth")]
-            transparent_strategy: config.transparent,
+            last_prepare_probe: None,
+            #[cfg(feature = "gpu-text")]
+            text: None,
+            #[cfg(feature = "gpu-text")]
+            last_text_stats: None,
+            #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+            depth_text: None,
         })
     }
 }

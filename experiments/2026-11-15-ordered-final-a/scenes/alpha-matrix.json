@@ -1,0 +1,429 @@
+{
+  "schema": "gx.ordered_frame.v1",
+  "scenes": [
+    {
+      "name": "alpha-empty-frame",
+      "requirement": 1,
+      "purpose": "Transparent background with no artists. The whole frame must be straight (0,0,0,0): the premultiplied clear is zero and the export leaves it zero.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "empty transparent frame",
+          "artists": []
+        }
+      ]
+    },
+    {
+      "name": "alpha-opaque-baseline",
+      "requirement": 1,
+      "purpose": "Opaque white background with two opaque strokes. The premultiplied clear is the identity here, so this scene must stay byte-identical to the pre-change opaque route.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "opaque baseline",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [30.0, 30.0],
+                [130.0, 90.0]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [30.0, 90.0],
+                [130.0, 30.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-half-background",
+      "requirement": 1,
+      "purpose": "Half-transparent white background with one opaque stroke. The clear must be premultiplied (127,127,127,128) and the stroke must land on top of it, not replace it.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 128
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "half background, opaque stroke",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [40.0, 60.0],
+                [120.0, 60.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-two-artists-cross",
+      "requirement": 1,
+      "purpose": "Two half-alpha strokes crossing on a fully transparent background. The crossing pixel must blend once per artist over transparent black, and the export must recover the straight color from the premultiplied store.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "red and blue half alpha cross",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#ff0000",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [20.0, 60.0],
+                [140.0, 60.0]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#0000ff",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [80.0, 20.0],
+                [80.0, 100.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-self-overlap",
+      "requirement": 1,
+      "purpose": "One half-alpha polyline that crosses itself. Every pixel of the same artist must take the same painter rank, so the crossing draws once and cannot darken.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "self crossing half alpha polyline",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#2ca02c",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [30.0, 30.0],
+                [130.0, 90.0],
+                [30.0, 90.0],
+                [130.0, 30.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-dash",
+      "requirement": 1,
+      "purpose": "Half-alpha dashed line on a transparent background. The dash stage must premultiply once and the gaps must stay fully transparent.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "half alpha dashed line",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#9467bd",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [8.0, 6.0],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [20.0, 60.0],
+                [140.0, 60.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-curve",
+      "requirement": 1,
+      "purpose": "Half-alpha cubic curve on a transparent background. The flattened stroke must premultiply once and the export must recover the authored color.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "half alpha cubic curve",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#ff7f0e",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [[20.0, 40.0]]
+                },
+                {
+                  "code": "cubic",
+                  "points": [[60.0, 110.0], [100.0, 10.0], [140.0, 80.0]]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-round-cap",
+      "requirement": 1,
+      "purpose": "Half-alpha round caps and round join on a transparent background. The cap disc fan must not double-blend against the body.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "half alpha round cap and join",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#17becf",
+                "alpha": 0.5,
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [30.0, 40.0],
+                [80.0, 80.0],
+                [130.0, 40.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-clip",
+      "requirement": 1,
+      "purpose": "Half-alpha stroke clipped to a display-pixel rectangle on a transparent background. Outside the clip must stay fully transparent.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "half alpha clipped stroke",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#8c564b",
+                "alpha": 0.5,
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 50.0,
+                "y0": 30.0,
+                "x1": 110.0,
+                "y1": 90.0
+              },
+              "points": [
+                [20.0, 60.0],
+                [140.0, 60.0]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "alpha-full-opaque-artist",
+      "requirement": 1,
+      "purpose": "A fully opaque stroke on a transparent background. Straight alpha must be 255 inside the stroke and 0 outside; no demultiply rounding may leak.",
+      "frame": {
+        "width": 160,
+        "height": 120,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff",
+        "background_alpha": 0
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "opaque stroke on transparent background",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#000000",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [40.0, 60.0],
+                [120.0, 60.0]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

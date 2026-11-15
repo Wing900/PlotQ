@@ -1,5 +1,3 @@
-#[cfg(feature = "experimental-composite")]
-mod composite;
 #[cfg(feature = "experimental-depth")]
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
@@ -55,10 +53,6 @@ pub struct SurfaceRenderer<'window> {
     reconfigure: bool,
     last_line_stats: Option<LineDrawStats>,
     last_frame_stats: Option<LineFrameStats>,
-    #[cfg(feature = "experimental-composite")]
-    composite: Option<super::composite::TransparentFrameExecutor>,
-    #[cfg(feature = "experimental-composite")]
-    last_composite_report: Option<super::composite::FrameReport>,
     #[cfg(feature = "experimental-depth")]
     depth: Option<crate::render::depth::DepthRoute>,
     #[cfg(feature = "experimental-depth")]
@@ -66,8 +60,6 @@ pub struct SurfaceRenderer<'window> {
     #[cfg(feature = "experimental-depth")]
     last_depth_report: Option<crate::render::depth::DepthFrameReport>,
     #[cfg(feature = "experimental-depth")]
-    transparent_strategy: crate::render::depth::TransparentStrategy,
-    #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
     background_srgb8: [u8; 4],
 }
 
@@ -82,9 +74,6 @@ impl<'window> SurfaceRenderer<'window> {
         let use_arena = config.storage.uses_arena();
         if config.width == 0 || config.height == 0 {
             return Err(RenderError::InvalidSize);
-        }
-        if config.background_srgb8[3] != 255 {
-            return Err(RenderError::UnsupportedTransparency);
         }
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
         descriptor.backends = wgpu::Backends::DX12;
@@ -158,10 +147,6 @@ impl<'window> SurfaceRenderer<'window> {
             reconfigure: false,
             last_line_stats: None,
             last_frame_stats: None,
-            #[cfg(feature = "experimental-composite")]
-            composite: None,
-            #[cfg(feature = "experimental-composite")]
-            last_composite_report: None,
             #[cfg(feature = "experimental-depth")]
             depth: None,
             #[cfg(feature = "experimental-depth")]
@@ -169,8 +154,6 @@ impl<'window> SurfaceRenderer<'window> {
             #[cfg(feature = "experimental-depth")]
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
-            transparent_strategy: config.transparent,
-            #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
             background_srgb8: config.background_srgb8,
         })
     }
@@ -227,14 +210,6 @@ impl<'window> SurfaceRenderer<'window> {
         }
         self.surface.configure(&self.device, &self.config);
         self.reconfigure = false;
-        #[cfg(feature = "experimental-composite")]
-        {
-            // The executor owns scene and coverage textures at the old size.
-            // Dropping it here makes the next composite frame recreate at the
-            // new size instead of composing into a stale scene.
-            self.composite = None;
-            self.last_composite_report = None;
-        }
         self.line.set_target(LineTargetInfo {
             width: self.config.width,
             height: self.config.height,

@@ -1,0 +1,31 @@
+[package]
+name = "c04-composite-cost"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Standalone package on purpose: the root workspace must not gain a cost probe
+# as a member. Build with an explicit --target-dir so the product target dir is
+# not disturbed.
+[workspace]
+
+[[bin]]
+name = "c04-composite-cost"
+path = "src/main.rs"
+
+[dependencies]
+matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu", "experimental-composite"] }
+pollster = "=0.4.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["float_roundtrip"] }
+sha2 = "0.10"
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"

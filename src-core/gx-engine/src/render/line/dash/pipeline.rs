@@ -19,6 +19,25 @@ pub(crate) struct DashPipelines {
     pub(crate) render: wgpu::RenderPipeline,
 }
 
+#[cfg(feature = "experimental-depth")]
+impl DashPipelines {
+    /// Copy every handle but replace the render stage with a depth variant.
+    ///
+    /// Compute pipelines and bind-group layouts carry no target format, so the
+    /// depth route shares them with the renderer's own dash state. Only
+    /// [`Self::render`] differs, and the resident dash buffers bind to it
+    /// unchanged because the render bind-group layout is the same.
+    pub(crate) fn with_depth_render(&self, render: wgpu::RenderPipeline) -> Self {
+        Self {
+            layouts: self.layouts.clone(),
+            scan: self.scan.clone(),
+            tessellate: self.tessellate.clone(),
+            finalize: self.finalize.clone(),
+            render,
+        }
+    }
+}
+
 /// Create the dash shader module and pipelines for one target format.
 pub(crate) fn create_pipelines(
     device: &wgpu::Device,
@@ -195,6 +214,78 @@ fn create_compute_pipeline(
         compilation_options: Default::default(),
         cache: None,
     })
+}
+
+/// Create the dash render pipeline for the ordered MSAA depth route.
+///
+/// The compute pipelines are format-independent and stay resident in
+/// [`DashPipelines`]; only this render stage differs, because the depth route
+/// draws into an `Rgba8Unorm` target with a `Depth32Float` attachment and a
+/// premultiplied Source-over blend. The vertex stage is the same screen-space
+/// expansion, so the tessellated vertices are consumed unchanged and the
+/// per-artist depth arrives through the viewport depth range.
+#[cfg(feature = "experimental-depth")]
+pub(crate) fn create_depth_render_pipeline(
+    device: &wgpu::Device,
+    layout: &wgpu::PipelineLayout,
+    color_format: wgpu::TextureFormat,
+    depth_format: wgpu::TextureFormat,
+    sample_count: u32,
+    compare: wgpu::CompareFunction,
+    depth_write: bool,
+) -> Result<wgpu::RenderPipeline, LineError> {
+    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+        label: Some("GX dash depth render WGSL"),
+        source: wgpu::ShaderSource::Wgsl(include_str!("depth_render.wgsl").into()),
+    });
+    let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+        label: Some("GX dash depth render pipeline"),
+        layout: Some(layout),
+        vertex: wgpu::VertexState {
+            module: &shader,
+            entry_point: Some("vs_dash"),
+            compilation_options: Default::default(),
+            buffers: &[],
+        },
+        primitive: wgpu::PrimitiveState {
+            topology: wgpu::PrimitiveTopology::TriangleList,
+            strip_index_format: None,
+            front_face: wgpu::FrontFace::Ccw,
+            cull_mode: None,
+            unclipped_depth: false,
+            polygon_mode: wgpu::PolygonMode::Fill,
+            conservative: false,
+        },
+        depth_stencil: Some(wgpu::DepthStencilState {
+            format: depth_format,
+            depth_write_enabled: Some(depth_write),
+            depth_compare: Some(compare),
+            stencil: wgpu::StencilState::default(),
+            bias: wgpu::DepthBiasState::default(),
+        }),
+        multisample: wgpu::MultisampleState {
+            count: sample_count,
+            mask: !0,
+            alpha_to_coverage_enabled: false,
+        },
+        fragment: Some(wgpu::FragmentState {
+            module: &shader,
+            entry_point: Some("fs_dash"),
+            compilation_options: Default::default(),
+            targets: &[Some(wgpu::ColorTargetState {
+                format: color_format,
+                blend: Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
+                write_mask: wgpu::ColorWrites::ALL,
+            })],
+        }),
+        multiview_mask: None,
+        cache: None,
+    });
+    if let Some(error) = pollster::block_on(error_scope.pop()) {
+        return Err(LineError::Pipeline(error.to_string()));
+    }
+    Ok(pipeline)
 }
 
 fn create_render_pipeline(

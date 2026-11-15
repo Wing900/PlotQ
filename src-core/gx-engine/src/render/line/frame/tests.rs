@@ -210,7 +210,7 @@ fn unprepared_slots_report_no_kind_or_draws() {
 }
 
 #[test]
-fn prepared_slots_report_the_geometry_the_composite_route_schedules() {
+fn prepared_slots_report_the_geometry_the_ordered_route_schedules() {
     let mut plan = three_slot_plan();
     plan.prepared[0] = Some(DrawTarget::Line(0));
     plan.items.push(PlannedLine {

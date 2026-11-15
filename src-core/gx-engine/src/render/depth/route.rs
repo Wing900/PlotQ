@@ -21,6 +21,11 @@ pub struct DepthFrameReport {
     pub line_draws: u64,
     /// Curve indirect draws actually encoded.
     pub curve_draws: u64,
+    /// Dash indirect draws actually encoded.
+    ///
+    /// One per dashed line artist: the dash tessellation emits a single
+    /// indirect draw covering every body, cap and join triangle of that artist.
+    pub dash_draws: u64,
     /// Slots visited in painter order.
     pub slots_total: u64,
     /// Slots that encoded at least one draw.
@@ -146,13 +151,61 @@ impl DepthRoute {
         self.targets.readback(device, queue)
     }
 
+    /// Explicit copy of the resolved target converted to straight RGBA8.
+    ///
+    /// The resolve holds sRGB-encoded **premultiplied** bytes, and the
+    /// conversion is [`super::targets::demultiply_stored`], which divides the
+    /// encoded channels by alpha once. That division is the correct and only
+    /// inverse for this target; callers must not demultiply a second time.
+    /// Use [`crate::render::output::ExportMode::for_representation`] to choose
+    /// the export boundary's mode from the contract.
+    pub(crate) fn readback_straight(
+        &self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+    ) -> Result<RenderImage, RenderError> {
+        let stored = self.targets.readback(device, queue)?;
+        Ok(RenderImage {
+            width: stored.width,
+            height: stored.height,
+            rgba: super::targets::demultiply_stored(&stored.rgba),
+        })
+    }
+
+    /// Install the depth dash stage if prepare has created the dash pipelines.
+    ///
+    /// The depth route is built before any frame is prepared, so a renderer
+    /// that has not yet seen a dash request owns no dash pipelines and the
+    /// route starts without a dash stage. This runs after prepare and before
+    /// encode, once the first dash request has installed them.
+    ///
+    /// # Errors
+    ///
+    /// [] when the depth dash pipeline cannot be created.
+    pub(crate) fn ensure_dash_stage(
+        &mut self,
+        device: &wgpu::Device,
+        line: &LineRenderer,
+    ) -> Result<(), RenderError> {
+        line.ensure_depth_dash_stage(
+            device,
+            &mut self.stages,
+            wgpu::TextureFormat::Rgba8Unorm,
+            wgpu::TextureFormat::Depth32Float,
+            wgpu::CompareFunction::Less,
+            true,
+        )?;
+        Ok(())
+    }
+
     /// Encode one ordered frame into the depth attachments.
     ///
     /// The caller has already prepared the plan and encoded its compute work.
     /// This function begins the color/depth pass and encodes every slot in
-    /// painter order. On any encode error the plan's compute marks are aborted
-    /// before the error is returned; a successful return still requires the
-    /// caller to submit and commit the plan.
+    /// painter order. It submits nothing, commits nothing and aborts nothing:
+    /// the caller owns the encoder, the submit, the commit and the abort, so a
+    /// frame coordinator stays the single owner of the frame transaction. An
+    /// encode error is returned to that coordinator.
     pub(crate) fn encode(
         &mut self,
         line: &mut LineRenderer,
@@ -226,6 +279,7 @@ impl DepthRoute {
                         line.encode_slot_depth(&mut pass, plan, draw_index, &self.stages, depth)?;
                     report.line_draws = report.line_draws.saturating_add(slot.line_draws);
                     report.curve_draws = report.curve_draws.saturating_add(slot.curve_draws);
+                    report.dash_draws = report.dash_draws.saturating_add(slot.dash_draws);
                     if slot.line_draws + slot.curve_draws + slot.dash_draws > 0 {
                         report.slots_drawn = report.slots_drawn.saturating_add(1);
                     }
@@ -235,10 +289,7 @@ impl DepthRoute {
             }
             Ok(())
         })();
-        if let Err(error) = encoded {
-            line.abort_compute_validated(plan);
-            return Err(error);
-        }
+        encoded?;
         Ok(report)
     }
 
@@ -291,6 +342,7 @@ impl DepthRoute {
             legacy_drawn = legacy_drawn.saturating_add(encoded.line_draws);
             report.line_draws = report.line_draws.saturating_add(encoded.line_draws);
             report.curve_draws = report.curve_draws.saturating_add(encoded.curve_draws);
+            report.dash_draws = report.dash_draws.saturating_add(encoded.dash_draws);
             if encoded.line_draws + encoded.curve_draws + encoded.dash_draws > 0 {
                 report.slots_drawn = report.slots_drawn.saturating_add(1);
             }
@@ -381,12 +433,53 @@ impl DepthRoute {
     }
 }
 
-/// Convert an opaque sRGB8 background to the depth target's encoded clear.
+/// Convert a straight sRGB8 background to the depth target's encoded clear.
+///
+/// The clear value is the authored straight background scaled by its own alpha.
+/// For an opaque background this is the identity, which is why the same formula
+/// serves every opaque frame and leaves it byte-identical. A fully transparent
+/// background clears to zero, which keeps the MSAA resolve's division defined
+/// under either representation.
 pub(crate) fn encoded_clear([r, g, b, a]: [u8; 4]) -> wgpu::Color {
+    let alpha = f64::from(a) / 255.0;
+    let channel = |value: u8| f64::from(value) / 255.0 * alpha;
     wgpu::Color {
-        r: f64::from(r) / 255.0,
-        g: f64::from(g) / 255.0,
-        b: f64::from(b) / 255.0,
-        a: f64::from(a) / 255.0,
+        r: channel(r),
+        g: channel(g),
+        b: channel(b),
+        a: alpha,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::encoded_clear;
+
+    #[test]
+    fn opaque_background_clear_is_the_straight_value() {
+        let clear = encoded_clear([255, 128, 0, 255]);
+        assert!((clear.r - 1.0).abs() < 1e-9);
+        assert!((clear.g - 128.0 / 255.0).abs() < 1e-9);
+        assert!((clear.b - 0.0).abs() < 1e-9);
+        assert!((clear.a - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn transparent_background_clear_is_zero() {
+        let clear = encoded_clear([255, 128, 0, 0]);
+        assert_eq!(clear.r, 0.0);
+        assert_eq!(clear.g, 0.0);
+        assert_eq!(clear.b, 0.0);
+        assert_eq!(clear.a, 0.0);
+    }
+
+    #[test]
+    fn partial_background_clear_is_premultiplied() {
+        let clear = encoded_clear([200, 100, 50, 128]);
+        let alpha = 128.0 / 255.0;
+        assert!((clear.r - 200.0 / 255.0 * alpha).abs() < 1e-12);
+        assert!((clear.g - 100.0 / 255.0 * alpha).abs() < 1e-12);
+        assert!((clear.b - 50.0 / 255.0 * alpha).abs() < 1e-12);
+        assert!((clear.a - alpha).abs() < 1e-12);
     }
 }

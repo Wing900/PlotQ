@@ -153,12 +153,11 @@ ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时
 
 拆分后未运行测试或 GPU 图像，历史证据不能自动归属当前源码。定位和本轮检查见 [结构重构与审查报告](../../../../../reports/2026-11-12-render-modularity-review.md)。
 
-## 2026-11-12 透明帧接线（experimental-composite）
+## 2026-11-15 透明帧主路线
 
-- `coverage.rs::LineCoverageSource` 把本模块的 `encode_slot_covered` 接到 `composite::CoverageGeometry`：同一个 `LineRenderer`、同一份 `LineFramePlan`、同一批 resident buffers/clip，按原 slot 顺序重发实线/Round/Dash/Curve draw，并返回实际 draw 数。
-- `LineFramePlan::slot_kind` / `slot_planned_draws` / `has_dash` 供执行器建立 composite plan；不复制点、不做 CPU 三角化、不读回。
-- 默认 opaque `draw_frame_ordered` 未改；透明仅经显式实验入口。首帧无 Dash、后续首次加入 Dash 时，执行器用首次出现的 dash render layout 重建 coverage pipeline。
-- 状态：**已实现、已编译、未运行**；无透明帧 GPU/图像证据，不能据此判定 C04 PASS。
+- 透明描边统一进入 Ordered MSAA4 Depth 路线；Artist 顺序、Clip、Dash、Curve 与文字共享单帧协调器。
+- 历史 Coverage/Composite 路线、Feature、API 与专属资源已从产品树删除；历史实验和报告继续提供审计证据。
+- `LineFramePlan::slot_kind` / `slot_planned_draws` / `has_dash` 服务 Ordered Batch Planner；不复制点、不做 CPU 三角化、不读回。
 
 ### 提交、导出与呈现协议（复审 R1/R2/R3）
 
@@ -173,4 +172,4 @@ ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时
 - `after_submit` 返回 `Result`，外来 plan 在注册回调前返回 `PlanInstanceMismatch`。队列必须属于renderer的device，确认只可发生在实际submit之后；同实例旧代号可确认。
 - solid uniform=80 B，offset64为point_base，offset68..80为padding；arena动态slot=256 B，independent动态offset=0。Dash独立layout不变。
 - arena/independent后端切换使数据与uniform驻留key失效；相同revision也需要填充新buffer。Dash和Curve保留独立buffer，solid可用于opaque与depth透明路线。
-- `LineCoverageSource` 显式声明Atlas支持；legacy trait实现默认安全回退。完整状态见根README与调度实验计划14。
+- 透明主路线的完整状态见根README与调度实验计划14。

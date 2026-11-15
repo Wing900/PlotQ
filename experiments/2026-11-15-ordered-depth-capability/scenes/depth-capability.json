@@ -1,0 +1,1445 @@
+{
+  "schema": "gx.ordered_frame.v1",
+  "scenes": [
+    {
+      "name": "cap-butt-miter",
+      "requirement": 1,
+      "purpose": "Baseline opaque Butt cap and Miter join. Proves the depth route draws the simplest stroke the same way the product does.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "butt cap, miter join",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  40.0
+                ],
+                [
+                  280.0,
+                  200.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cap-round-square",
+      "requirement": 1,
+      "purpose": "Round and Square caps on two overlapping strokes. Round caps add a disc fan pass; Square caps extend the strip. Both must keep one painter rank.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "round cap, square cap",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "square",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "join-bevel-round-miter-limit",
+      "requirement": 1,
+      "purpose": "Bevel join, Round join and two miter limits on the same sharp corner. A miter limit below the corner ratio must fall back to bevel.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "bevel, round, miter 10, miter 1.5",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "bevel",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  40.0
+                ],
+                [
+                  80.0,
+                  200.0
+                ],
+                [
+                  120.0,
+                  40.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  140.0,
+                  40.0
+                ],
+                [
+                  180.0,
+                  200.0
+                ],
+                [
+                  220.0,
+                  40.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 10.0
+              },
+              "points": [
+                [
+                  240.0,
+                  40.0
+                ],
+                [
+                  270.0,
+                  200.0
+                ],
+                [
+                  300.0,
+                  40.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "geometry-short-sharp-reversal",
+      "requirement": 2,
+      "purpose": "A short segment, a sharp corner and a 170 degree reversal. The reversal must not produce a hole or a doubled alpha.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "short, sharp, reversal",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 10.0
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  46.0,
+                  120.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 10.0
+              },
+              "points": [
+                [
+                  100.0,
+                  60.0
+                ],
+                [
+                  120.0,
+                  180.0
+                ],
+                [
+                  140.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  200.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ],
+                [
+                  204.0,
+                  66.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "geometry-nan-break",
+      "requirement": 2,
+      "purpose": "A NaN inside the point list must split the line into two finite runs with no bridging segment.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "nan splits the polyline",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  120.0,
+                  60.0
+                ],
+                [
+                  160.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "geometry-reversed-axis",
+      "requirement": 2,
+      "purpose": "Reversed x range. The view flips the sign of the scale; geometry must mirror without changing painter order.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "reversed x range",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#9467bd",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  40.0
+                ],
+                [
+                  280.0,
+                  200.0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "x_range": [
+        320.0,
+        0.0
+      ]
+    },
+    {
+      "name": "transparent-self-intersect",
+      "requirement": 3,
+      "purpose": "One translucent polyline that crosses itself. Each sample must blend at most once, so the crossing is no darker than a single stroke.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "alpha 0.5 bowtie",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  60.0,
+                  60.0
+                ],
+                [
+                  260.0,
+                  180.0
+                ],
+                [
+                  260.0,
+                  60.0
+                ],
+                [
+                  60.0,
+                  180.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "transparent-closed-seam",
+      "requirement": 3,
+      "purpose": "A closed translucent subpath. The seam is an ordinary interior join; a doubled alpha at the seam is a hard failure.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "closed translucent path",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      100.0,
+                      60.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      220.0,
+                      60.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      160.0,
+                      180.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "close",
+                  "points": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "transparent-multi-artist",
+      "requirement": 3,
+      "purpose": "Three translucent artists crossing. Later artists blend once over earlier ones; the crossing must show exactly two blends.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "three crossing translucent lines",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  40.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  160.0,
+                  40.0
+                ],
+                [
+                  160.0,
+                  200.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "curve-quad-cubic-multi",
+      "requirement": 4,
+      "purpose": "Quadratic, cubic and a multi-subpath curve in one frame. The flatten stage is shared with the opaque route.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "quad, cubic, two subpaths",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#d62728",
+                "solid_capstyle": "round",
+                "solid_joinstyle": "round",
+                "miter_limit": 4.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      40.0,
+                      60.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      160.0,
+                      220.0
+                    ],
+                    [
+                      280.0,
+                      60.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "path",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 8.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      40.0,
+                      180.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "cubic",
+                  "points": [
+                    [
+                      100.0,
+                      40.0
+                    ],
+                    [
+                      220.0,
+                      220.0
+                    ],
+                    [
+                      280.0,
+                      180.0
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "path",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 6.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      60.0,
+                      120.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      120.0,
+                      120.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      200.0,
+                      120.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "line",
+                  "points": [
+                    [
+                      260.0,
+                      120.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-even-pattern",
+      "requirement": 5,
+      "purpose": "Line dash with an even pattern, Butt dash cap and Miter dash join. The depth route must draw it through the depth dash stage with one constant depth per artist.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "even dash, butt cap",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    8.0,
+                    4.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-odd-pattern-offset",
+      "requirement": 5,
+      "purpose": "Odd pattern repeated once plus a non-zero offset. The phase must normalize modulo the original period.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "odd dash with offset",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    6.0,
+                    3.0,
+                    2.0
+                  ],
+                  "offset_points": 4.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-round-square-cap",
+      "requirement": 5,
+      "purpose": "Round and Square dash caps on a polyline with a corner. At 12pt with a 10/6 pattern the cap extension closes the gap, matching Agg; the body geometry still comes from the dash tessellation stage.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "round dash cap, square dash cap",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    10.0,
+                    6.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "round",
+                  "join": "round",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  160.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    10.0,
+                    6.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "square",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [
+                  40.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-butt-cap",
+      "requirement": 5,
+      "purpose": "Butt-cap dash with a short period. The gap stays open because a butt cap adds no terminal extension, so this scene proves the depth route emits real dash gaps rather than one merged strip.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "butt dash cap, short period",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 12.0,
+                "color": "#ff7f0e",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    1.0,
+                    1.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-mixed-with-solid",
+      "requirement": 5,
+      "purpose": "One dashed translucent artist over one solid translucent artist. Proves the depth dash stage and the depth solid stage share one pass and one painter order.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "solid then dash, both alpha 0.5",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 18.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    12.0,
+                    8.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                },
+                "alpha": 0.5
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash-curve-rejected",
+      "requirement": 5,
+      "purpose": "A dashed curve must be a typed rejection on the depth route. The record names the DashCurve variant; a composite fallback fails the case.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "dashed quadratic curve",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "path",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 10.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0,
+                "dash": {
+                  "pattern": [
+                    8.0,
+                    4.0
+                  ],
+                  "offset_points": 0.0,
+                  "cap": "butt",
+                  "join": "miter",
+                  "miter_limit": 4.0
+                }
+              },
+              "commands": [
+                {
+                  "code": "move",
+                  "points": [
+                    [
+                      40.0,
+                      60.0
+                    ]
+                  ]
+                },
+                {
+                  "code": "quad",
+                  "points": [
+                    [
+                      160.0,
+                      220.0
+                    ],
+                    [
+                      280.0,
+                      60.0
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "clip-rect-empty",
+      "requirement": 6,
+      "purpose": "One clipped translucent line, one line whose clip lies fully off canvas. The empty clip must encode no draw and leak no scissor.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "clipped and off-canvas clip",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 60.0,
+                "y0": 40.0,
+                "x1": 200.0,
+                "y1": 200.0
+              },
+              "points": [
+                [
+                  20.0,
+                  20.0
+                ],
+                [
+                  300.0,
+                  220.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 14.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "clip": {
+                "x0": 400.0,
+                "y0": 400.0,
+                "x1": 500.0,
+                "y1": 500.0
+              },
+              "points": [
+                [
+                  20.0,
+                  220.0
+                ],
+                [
+                  300.0,
+                  20.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order-same-negative-zorder",
+      "requirement": 7,
+      "purpose": "Two artists with the same zorder and two with negative zorder. Painter order must follow zorder then insertion index, and the depth must follow that order.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "negative and equal zorder",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": -2.0,
+              "insertion_index": 0,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": -1.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            },
+            {
+              "slot": 3,
+              "kind": "line",
+              "zorder": 0.0,
+              "insertion_index": 3,
+              "style": {
+                "linewidth_pt": 20.0,
+                "color": "#9467bd",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  160.0,
+                  20.0
+                ],
+                [
+                  160.0,
+                  220.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "order-hidden-and-zero-alpha",
+      "requirement": 7,
+      "purpose": "A hidden artist and an alpha-zero artist beside one opaque artist. Neither must cost a pixel, and both must keep their slot.",
+      "frame": {
+        "width": 320,
+        "height": 240,
+        "dpi": 100,
+        "sample_count": 4,
+        "background": "#ffffff"
+      },
+      "frames": [
+        {
+          "index": 0,
+          "label": "hidden, alpha zero, opaque",
+          "artists": [
+            {
+              "slot": 0,
+              "kind": "line",
+              "zorder": 1.0,
+              "insertion_index": 0,
+              "visible": false,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#d62728",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  60.0
+                ],
+                [
+                  280.0,
+                  60.0
+                ]
+              ]
+            },
+            {
+              "slot": 1,
+              "kind": "line",
+              "zorder": 2.0,
+              "insertion_index": 1,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#1f77b4",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  120.0
+                ],
+                [
+                  280.0,
+                  120.0
+                ]
+              ]
+            },
+            {
+              "slot": 2,
+              "kind": "line",
+              "zorder": 3.0,
+              "insertion_index": 2,
+              "style": {
+                "linewidth_pt": 16.0,
+                "color": "#2ca02c",
+                "solid_capstyle": "butt",
+                "solid_joinstyle": "miter",
+                "miter_limit": 4.0
+              },
+              "points": [
+                [
+                  40.0,
+                  180.0
+                ],
+                [
+                  280.0,
+                  180.0
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

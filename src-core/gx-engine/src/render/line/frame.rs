@@ -63,7 +63,7 @@ impl fmt::Display for LineRendererInstance {
 pub(crate) enum FrameAlphaMode {
     /// Product entry: every visible style alpha must be exactly `1.0`.
     Opaque,
-    /// Explicit coverage/composite entry: finite alpha in `0..=1`.
+    /// Ordered translucent entry: finite alpha in `0..=1`.
     Experimental,
 }
 

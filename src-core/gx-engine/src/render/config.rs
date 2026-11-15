@@ -2,13 +2,11 @@
 //!
 //! One [`RendererConfig`] carries every construction-time choice a renderer
 //! makes: canvas size and background, antialiasing, storage organization,
-//! translucent-frame route and the short-line batching switch. Both
+//! ordered translucent-frame route and the short-line batching switch. Both
 //! [`crate::render::OffscreenRenderer`] and
 //! [`crate::render::SurfaceRenderer`] take it, so a caller that switches between
 //! an offscreen target and a window keeps one configuration value.
 
-#[cfg(feature = "experimental-depth")]
-use super::TransparentStrategy;
 use super::{Antialiasing, LineInstancing};
 
 /// Storage organization for solid line resources.
@@ -45,9 +43,6 @@ pub struct RendererConfig {
     pub antialiasing: Antialiasing,
     /// Solid line storage organization.
     pub storage: StorageStrategy,
-    /// Route used by the translucent frame entry.
-    #[cfg(feature = "experimental-depth")]
-    pub transparent: TransparentStrategy,
     /// Short-line instancing switch for the depth route.
     pub instancing: LineInstancing,
 }
@@ -60,8 +55,6 @@ impl Default for RendererConfig {
             background_srgb8: [255, 255, 255, 255],
             antialiasing: Antialiasing::Msaa4,
             storage: StorageStrategy::default(),
-            #[cfg(feature = "experimental-depth")]
-            transparent: TransparentStrategy::default(),
             instancing: LineInstancing::default(),
         }
     }

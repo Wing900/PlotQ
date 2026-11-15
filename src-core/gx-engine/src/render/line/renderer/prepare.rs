@@ -131,7 +131,7 @@ impl LineRenderer {
     ///
     /// Static metadata validation and failure semantics match
     /// [`Self::prepare_frame_unified`].
-    #[cfg(any(feature = "experimental-composite", feature = "experimental-depth"))]
+    #[cfg(feature = "experimental-depth")]
     pub fn prepare_frame_experimental(
         &mut self,
         device: &wgpu::Device,

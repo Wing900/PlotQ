@@ -23,15 +23,29 @@ pub mod buffer_arena;
 pub mod counters;
 pub mod line;
 
+/// Leaf contracts shared by the render routes.
+///
+/// Compiles with `experimental-depth`, the route whose storage contract it
+/// names; the modules here depend on no other render module.
+#[cfg(feature = "experimental-depth")]
+pub mod core;
+
 pub use config::{RendererConfig, StorageStrategy};
 
 #[cfg(feature = "experimental-depth")]
 pub mod depth;
 
-#[cfg(feature = "experimental-composite")]
-pub mod composite;
-#[cfg(feature = "experimental-composite")]
-pub mod coverage;
+/// Shared final-colour contract for the depth route's final target.
+///
+/// Compiles with `experimental-depth`, which owns the storage it describes.
+/// The one glyphon-dependent accessor, [`output::TextBlend::color_mode`], is
+/// gated on `gpu-text` inside the module, so a build without text still gets
+/// the representation, the target and the export boundary.
+#[cfg(feature = "experimental-depth")]
+pub mod output;
+
+#[cfg(feature = "gpu-text")]
+pub mod text;
 
 mod completion;
 mod config;
@@ -43,10 +57,7 @@ mod upload;
 pub use upload::{UploadSource, UploadTraceEntry};
 
 #[cfg(feature = "experimental-depth")]
-pub use depth::{
-    DepthFrameReport, DepthUnsupported, TransparentFrameResult, TransparentRoute,
-    TransparentStrategy,
-};
+pub use depth::{DepthFrameReport, DepthUnsupported};
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
 #[cfg(feature = "experimental-depth")]
 pub use line::PrepareProbe;
@@ -106,21 +117,12 @@ pub enum RenderError {
     Readback(String),
     /// GPU wait for the readback submission failed or timed out.
     Poll(String),
-    /// The opt-in transparent frame route rejected the frame.
-    #[cfg(feature = "experimental-composite")]
-    Composite(composite::FrameError),
     /// The ordered MSAA depth route does not support this frame.
     #[cfg(feature = "experimental-depth")]
     DepthUnsupported(depth::DepthUnsupported),
     /// A depth readback was requested before any depth frame was submitted.
     #[cfg(feature = "experimental-depth")]
     NoDepthFrame,
-    /// Explicit encoded-scene export conversion failed.
-    #[cfg(feature = "experimental-composite")]
-    Export(composite::ExportError),
-    /// Scene export was requested before a composite frame was submitted.
-    #[cfg(feature = "experimental-composite")]
-    NoCompositeFrame,
 }
 
 impl fmt::Display for RenderError {
@@ -146,21 +148,12 @@ impl fmt::Display for RenderError {
             Self::Surface(message) => write!(f, "window surface failed: {message}"),
             Self::Readback(message) => write!(f, "readback failed: {message}"),
             Self::Poll(message) => write!(f, "GPU wait failed: {message}"),
-            #[cfg(feature = "experimental-composite")]
-            Self::Composite(error) => write!(f, "transparent frame: {error}"),
             #[cfg(feature = "experimental-depth")]
             Self::DepthUnsupported(error) => write!(f, "depth route unsupported: {error}"),
             #[cfg(feature = "experimental-depth")]
             Self::NoDepthFrame => write!(
                 f,
                 "no depth frame was submitted for the current attachments"
-            ),
-            #[cfg(feature = "experimental-composite")]
-            Self::Export(error) => write!(f, "scene export failed: {error}"),
-            #[cfg(feature = "experimental-composite")]
-            Self::NoCompositeFrame => write!(
-                f,
-                "no experimental composite frame was submitted for the current scene"
             ),
         }
     }
@@ -170,12 +163,8 @@ impl std::error::Error for RenderError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Line(error) => Some(error),
-            #[cfg(feature = "experimental-composite")]
-            Self::Composite(error) => Some(error),
             #[cfg(feature = "experimental-depth")]
             Self::DepthUnsupported(error) => Some(error),
-            #[cfg(feature = "experimental-composite")]
-            Self::Export(error) => Some(error),
             _ => None,
         }
     }
@@ -184,20 +173,6 @@ impl std::error::Error for RenderError {
 impl From<LineError> for RenderError {
     fn from(error: LineError) -> Self {
         Self::Line(error)
-    }
-}
-
-#[cfg(feature = "experimental-composite")]
-impl From<composite::FrameError> for RenderError {
-    fn from(error: composite::FrameError) -> Self {
-        Self::Composite(error)
-    }
-}
-
-#[cfg(feature = "experimental-composite")]
-impl From<composite::ExportError> for RenderError {
-    fn from(error: composite::ExportError) -> Self {
-        Self::Export(error)
     }
 }
 
@@ -261,18 +236,27 @@ pub struct OffscreenRenderer {
     timestamp_probe: Option<diagnostics::TimestampProbe>,
     last_line_stats: Option<line::LineDrawStats>,
     last_frame_stats: Option<line::LineFrameStats>,
-    #[cfg(feature = "experimental-composite")]
-    composite: Option<composite::TransparentFrameExecutor>,
-    #[cfg(feature = "experimental-composite")]
-    last_composite_report: Option<composite::FrameReport>,
     #[cfg(feature = "experimental-depth")]
     depth: Option<depth::DepthRoute>,
     #[cfg(feature = "experimental-depth")]
     last_depth_report: Option<depth::DepthFrameReport>,
+    /// Whether the current attachments hold a depth frame that was encoded but
+    /// not yet committed.
+    ///
+    /// The depth encode step sets it before the text pass runs, and the commit
+    /// and abort paths clear it. It is what
+    /// [`OffscreenRenderer::encode_text_overlay_into_depth`] gates on, because
+    /// `last_depth_report` only exists after the submit.
+    #[cfg(feature = "experimental-depth")]
+    depth_frame_encoded: bool,
     #[cfg(feature = "experimental-depth")]
     last_prepare_probe: Option<line::PrepareProbe>,
-    #[cfg(feature = "experimental-depth")]
-    transparent_strategy: depth::TransparentStrategy,
+    #[cfg(feature = "gpu-text")]
+    text: Option<text::TextResources>,
+    #[cfg(feature = "gpu-text")]
+    last_text_stats: Option<text::TextRenderStats>,
+    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+    depth_text: Option<text::TextResources>,
 }
 
 impl OffscreenRenderer {

@@ -4,7 +4,6 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 use crate::render::{RenderError, RenderImage};
-
 /// One size's depth-route attachments.
 pub(crate) struct DepthTargets {
     pub(crate) color_msaa_view: wgpu::TextureView,
@@ -80,8 +79,11 @@ impl DepthTargets {
 
     /// Explicit diagnostic copy of the resolved color target.
     ///
-    /// This allocates a staging buffer, submits and waits. It must stay outside
-    /// any measured draw endpoint.
+    /// The resolved bytes are sRGB-encoded values in the target's
+    /// [`crate::render::output::ColorRepresentation`]: the MSAA resolve averages
+    /// each channel of the four samples, with no alpha division. This allocates
+    /// a staging buffer, submits and waits. It must stay outside any measured
+    /// draw endpoint.
     pub(crate) fn readback(
         &self,
         device: &wgpu::Device,
@@ -158,5 +160,101 @@ impl DepthTargets {
             height: self.height,
             rgba,
         })
+    }
+}
+
+/// Convert one tightly packed stored image to straight RGBA8.
+///
+/// This is the conversion for a premultiplied target: the encoded channels are
+/// divided by the stored alpha once, and a zero alpha becomes `(0, 0, 0, 0)`,
+/// the straight color that carries no information.
+///
+/// The division runs in the encoded domain, which is the exact inverse of what
+/// the fragment stage stored. It is valid only for encoded premultiplied
+/// values; a linear premultiplied buffer must be divided before it is encoded.
+/// A straight target needs no division, so
+/// [`crate::render::output::ExportMode::for_representation`] chooses whether
+/// this runs. Callers must not demultiply a second time.
+pub(crate) fn demultiply_stored(rgba: &[u8]) -> Vec<u8> {
+    let mut straight = rgba.to_vec();
+    for pixel in straight.as_chunks_mut::<4>().0 {
+        let alpha = u32::from(pixel[3]);
+        if alpha == 0 {
+            pixel[0] = 0;
+            pixel[1] = 0;
+            pixel[2] = 0;
+            continue;
+        }
+        for channel in &mut pixel[..3] {
+            // A premultiplied channel can never exceed alpha. The MSAA4 resolve
+            // averages four independently blended samples, so a resolved byte
+            // can land one count above its resolved alpha. Clamping to alpha
+            // before the divide keeps the recovered straight value in range and
+            // stops a low-alpha edge pixel from saturating to 255.
+            let stored = u32::from(*channel).min(alpha);
+            let scaled = (stored * 255 + alpha / 2) / alpha;
+            *channel = scaled.min(255) as u8;
+        }
+    }
+    straight
+}
+
+#[cfg(test)]
+mod tests {
+    use super::demultiply_stored;
+
+    #[test]
+    fn zero_alpha_becomes_transparent_black() {
+        let stored = [17_u8, 200, 3, 0];
+        assert_eq!(demultiply_stored(&stored), vec![0, 0, 0, 0]);
+    }
+
+    #[test]
+    fn opaque_pixels_pass_through_unchanged() {
+        let stored = [10_u8, 20, 30, 255, 200, 100, 0, 255];
+        assert_eq!(demultiply_stored(&stored), stored.to_vec());
+    }
+
+    #[test]
+    fn half_alpha_doubles_the_encoded_channels() {
+        // A straight 128 stored at alpha 128 is 64; the inverse recovers 128.
+        let stored = [64_u8, 32, 0, 128];
+        assert_eq!(demultiply_stored(&stored), vec![128, 64, 0, 128]);
+    }
+
+    #[test]
+    fn demultiply_saturates_instead_of_wrapping() {
+        // A stored channel above its alpha is a malformed value; it clamps.
+        let stored = [255_u8, 0, 0, 1];
+        assert_eq!(demultiply_stored(&stored), vec![255, 0, 0, 1]);
+    }
+
+    #[test]
+    fn demultiply_recovers_what_the_premultiply_kept() {
+        // Premultiplying an 8-bit channel by alpha loses information, so the
+        // inverse is exact only up to the quantization step the forward
+        // multiply introduced. The bound is one step of `1 / alpha` bytes,
+        // which is what a round trip can promise.
+        for alpha in [1_u8, 2, 64, 128, 254, 255] {
+            for straight in [0_u8, 1, 77, 128, 200, 255] {
+                let stored = ((u32::from(straight) * u32::from(alpha) + 127) / 255) as u8;
+                let image = [stored, 0, 0, alpha];
+                let recovered = demultiply_stored(&image)[0];
+                let step = i32::from((255_u32 / u32::from(alpha)) as u8).max(1);
+                let error = (i32::from(recovered) - i32::from(straight)).abs();
+                assert!(
+                    error <= step,
+                    "alpha {alpha} straight {straight} stored {stored} recovered {recovered} step {step}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn demultiply_is_exact_at_full_alpha() {
+        for straight in [0_u8, 1, 77, 128, 200, 255] {
+            let image = [straight, straight, straight, 255];
+            assert_eq!(demultiply_stored(&image), image.to_vec());
+        }
     }
 }

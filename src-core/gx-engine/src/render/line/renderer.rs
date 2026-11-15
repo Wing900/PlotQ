@@ -26,7 +26,7 @@ use super::{
     LineCap, LineCapabilities, LineError, LineJoin, LineTargetInfo, SlotEncode, SlotEncodeOutcome,
     pipeline,
 };
-use crate::draw::clip::{ScissorAction, ScissorRect};
+use crate::draw::clip::ScissorAction;
 use crate::model::{LineId, PathId};
 use crate::render::buffer_arena::LineArena;
 use crate::render::upload::{FrameUploads, UploadTraceEntry};
@@ -117,39 +117,20 @@ enum Stages<'a> {
         line: &'a LinePipelines,
         dash: Option<&'a DashPipelines>,
     },
-    // The coverage frame loop is the only caller.
-    #[cfg(feature = "experimental-composite")]
-    Coverage(&'a CoverageStages),
 }
 
 impl Stages<'_> {
     fn line(&self) -> &LinePipelines {
         match self {
             Self::Color { line, .. } => line,
-            #[cfg(feature = "experimental-composite")]
-            Self::Coverage(stages) => &stages.line,
         }
     }
 
     fn dash(&self) -> Option<&DashPipelines> {
         match self {
             Self::Color { dash, .. } => *dash,
-            #[cfg(feature = "experimental-composite")]
-            Self::Coverage(stages) => stages.dash.as_ref(),
         }
     }
-}
-
-/// Coverage-space stroke stages built from D's coverage pipelines.
-///
-/// The four solid stages reuse `LineRenderer`'s stroke bind-group layout, and
-/// the dash stage reuses its dash render layout, so the artist's existing bind
-/// groups and resident buffers bind unchanged. Build once per frame after
-/// prepare and reuse for every slot; the struct holds cheap wgpu handle clones.
-#[cfg(feature = "experimental-composite")]
-pub(crate) struct CoverageStages {
-    line: LinePipelines,
-    dash: Option<DashPipelines>,
 }
 
 impl LineRenderer {
@@ -450,7 +431,7 @@ impl LineRenderer {
             ..LineEncodeStats::default()
         };
         for draw_index in 0..plan.ordered_slots().len() {
-            let slot = self.encode_slot_with_stages(pass, plan, draw_index, stages, 0)?;
+            let slot = self.encode_slot_with_stages(pass, plan, draw_index, stages)?;
             stats.record(slot);
         }
         Ok(stats)
@@ -462,7 +443,6 @@ impl LineRenderer {
         plan: &LineFramePlan,
         draw_index: usize,
         stages: &Stages<'_>,
-        tile_y: u32,
     ) -> Result<SlotEncode, LineError> {
         let len = plan.ordered_slots().len();
         let slot = plan.ordered_slots().get(draw_index).copied().ok_or(
@@ -485,24 +465,7 @@ impl LineRenderer {
             result.outcome = SlotEncodeOutcome::SkippedEmptyClip;
             return Ok(result);
         };
-        // An atlas pass translates the whole slot by one integer tile origin:
-        // the same origin is added to the viewport before this call.
-        let tile_rect = if tile_y == 0 {
-            rect
-        } else {
-            let y = rect
-                .y()
-                .checked_add(tile_y)
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "coverage atlas tile origin",
-                })?;
-            ScissorRect::new(rect.x(), y, rect.width(), rect.height()).map_err(|_| {
-                LineError::InvalidConfiguration {
-                    name: "coverage atlas scissor",
-                }
-            })?
-        };
-        let (x, y, width, height) = tile_rect.as_wgpu_tuple();
+        let (x, y, width, height) = rect.as_wgpu_tuple();
         pass.set_scissor_rect(x, y, width, height);
         result.scissor_set = true;
         match prepared {
@@ -624,116 +587,20 @@ impl LineRenderer {
         Ok(draws)
     }
 
-    /// Bind-group layout the solid stroke pipelines use.
-    ///
-    /// Coverage pipelines must be created against this layout, so every
-    /// resident line/curve bind group binds to them unchanged.
-    #[cfg(feature = "experimental-composite")]
-    pub(crate) fn stroke_bind_group_layout(&self) -> &wgpu::BindGroupLayout {
-        &self.pipelines.bind_group_layout
-    }
-
-    /// Bind-group layout the dash render stage uses, once dash pipelines exist.
-    ///
-    /// Coverage with dash artists must create its dash stage against this
-    /// layout. `None` means no dash request has been prepared on this renderer.
-    #[cfg(feature = "experimental-composite")]
-    pub(crate) fn dash_render_layout(&self) -> Option<&wgpu::BindGroupLayout> {
-        self.dash_pipelines
-            .as_ref()
-            .map(|pipelines| &pipelines.layouts.render)
-    }
-
-    /// Build the coverage-space stroke stages for one frame.
-    ///
-    /// This does not create pipelines; D owns their creation and passes them
-    /// in. The returned stages borrow no resident point/run/command data and
-    /// can be reused for every slot of the frame.
-    #[cfg(feature = "experimental-composite")]
-    pub(crate) fn coverage_stages(
-        &self,
-        coverage: &super::super::coverage::CoveragePipelines,
-    ) -> Result<CoverageStages, LineError> {
-        let line = LinePipelines {
-            bind_group_layout: self.pipelines.bind_group_layout.clone(),
-            segment: coverage.segment.clone(),
-            join: coverage.join.clone(),
-            disc_cap: coverage.disc_cap.clone(),
-            disc_join: coverage.disc_join.clone(),
-        };
-        let dash = match (&coverage.dash, &self.dash_pipelines) {
-            (Some(render), Some(base)) => Some(DashPipelines {
-                layouts: base.layouts.clone(),
-                scan: base.scan.clone(),
-                tessellate: base.tessellate.clone(),
-                finalize: base.finalize.clone(),
-                render: render.clone(),
-            }),
-            _ => None,
-        };
-        Ok(CoverageStages { line, dash })
-    }
-
-    /// Encode exactly one prepared slot with coverage-space stroke stages.
-    ///
-    /// This reuses the plan's resident points, runs, dash results and curve
-    /// results; it re-runs no prepare and no compute. The plan's resolved clip
-    /// action is applied first, so the coverage pass uses the same
-    /// [`crate::draw::clip::ClipOutcome`] as the composite pass. A slot with an
-    /// `Empty` clip returns [`SlotEncodeOutcome::SkippedEmptyClip`] without
-    /// touching the pass. The caller owns the coverage pass, its clear, its
-    /// resolve and the later composite pass.
-    ///
-    /// The plan must belong to this renderer and current generation/target.
-    #[cfg(feature = "experimental-composite")]
-    pub(crate) fn encode_slot_covered(
-        &self,
-        pass: &mut wgpu::RenderPass<'_>,
-        plan: &LineFramePlan,
-        draw_index: usize,
-        stages: &CoverageStages,
-    ) -> Result<SlotEncode, LineError> {
-        self.encode_slot_covered_at(pass, plan, draw_index, stages, 0)
-    }
-
-    /// Encode one prepared slot into tile `tile_y` of a shared coverage atlas.
-    ///
-    /// The plan's uniform viewport stays the scene size, so the vertex stages
-    /// compute the same clip-space geometry as the scene pass. The pass
-    /// viewport is translated to `(0, tile_y)` with the same width and height;
-    /// wgpu maps the unchanged NDC rect into that framebuffer rect, which is an
-    /// exact integer translation. `encode_slot_with_stages` applies the same
-    /// origin to the slot's scissor, so geometry and clip stay aligned.
-    ///
-    /// The caller must have begun a pass whose attachment is at least
-    /// `tile_y + target.height` pixels tall.
-    #[cfg(feature = "experimental-composite")]
-    pub(crate) fn encode_slot_covered_at(
-        &self,
-        pass: &mut wgpu::RenderPass<'_>,
-        plan: &LineFramePlan,
-        draw_index: usize,
-        stages: &CoverageStages,
-        tile_y: u32,
-    ) -> Result<SlotEncode, LineError> {
-        self.validate_plan(plan)?;
-        let target = plan.target();
-        pass.set_viewport(
-            0.0,
-            tile_y as f32,
-            target.width as f32,
-            target.height as f32,
-            0.0,
-            1.0,
-        );
-        self.encode_slot_with_stages(pass, plan, draw_index, &Stages::Coverage(stages), tile_y)
-    }
-
     /// Build depth pipelines against this renderer's stroke bind-group layout.
     ///
     /// `color_format` is the depth route's `Rgba8Unorm` target, which differs
     /// from the renderer's own sRGB target. The bind-group layout, resident
     /// buffers and curve resources are shared with the opaque pipelines.
+    ///
+    /// When this renderer already owns dash pipelines, the depth route also
+    /// receives a depth variant of the dash render stage. The dash compute
+    /// stages are format-independent and are shared.
+    ///
+    /// A renderer that has not prepared a dash request yet owns no dash
+    /// pipelines, so the depth route starts without a dash stage. The depth
+    /// entry calls [] after prepare, once the
+    /// first dash request has installed them.
     #[cfg(feature = "experimental-depth")]
     pub(crate) fn create_depth_stages(
         &self,
@@ -749,11 +616,51 @@ impl LineRenderer {
             depth_format,
             self.sample_count,
             &self.pipelines.bind_group_layout,
+            self.dash_pipelines.as_ref(),
             super::DepthPipelineConfig {
                 compare,
                 depth_write,
             },
         )
+    }
+
+    /// Install the depth dash stage once prepare has created the dash pipelines.
+    ///
+    /// Returns  when the stage was created. A renderer with no dash
+    /// pipelines yet returns , and the caller retries on the next frame
+    /// that contains a dash artist.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn ensure_depth_dash_stage(
+        &self,
+        device: &wgpu::Device,
+        stages: &mut super::DepthStages,
+        color_format: wgpu::TextureFormat,
+        depth_format: wgpu::TextureFormat,
+        compare: wgpu::CompareFunction,
+        depth_write: bool,
+    ) -> Result<bool, LineError> {
+        if stages.dash.is_some() {
+            return Ok(true);
+        }
+        let Some(base) = self.dash_pipelines.as_ref() else {
+            return Ok(false);
+        };
+        let dash_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("GX dash depth render layout"),
+            bind_group_layouts: &[Some(&base.layouts.render)],
+            immediate_size: 0,
+        });
+        let render = super::dash::pipeline::create_depth_render_pipeline(
+            device,
+            &dash_layout,
+            color_format,
+            depth_format,
+            self.sample_count,
+            compare,
+            depth_write,
+        )?;
+        stages.dash = Some(base.with_depth_render(render));
+        Ok(true)
     }
 
     /// Encode one prepared slot with the depth pipelines and one constant
@@ -762,6 +669,11 @@ impl LineRenderer {
     /// The vertex stages keep `z = 0` and `w = 1`; the constant depth comes
     /// from the render-pass viewport depth range. The caller owns the depth
     /// attachment, its clear and the pass.
+    ///
+    /// A dash slot draws through the depth variant of the dash render stage.
+    /// Every dash fragment of one artist shares the slot's constant depth, so
+    /// the `Less` compare lets the first fragment of a sample win and later
+    /// overlapping fragments of the same artist blend at most once.
     #[cfg(feature = "experimental-depth")]
     pub(crate) fn encode_slot_depth(
         &self,
@@ -786,9 +698,9 @@ impl LineRenderer {
         );
         let stages = Stages::Color {
             line: &stages.line,
-            dash: None,
+            dash: stages.dash.as_ref(),
         };
-        self.encode_slot_with_stages(pass, plan, draw_index, &stages, 0)
+        self.encode_slot_with_stages(pass, plan, draw_index, &stages)
     }
 
     /// Start recording this frame's upload writes with their sources.

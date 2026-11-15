@@ -89,6 +89,8 @@ pub use super::axis::{AxisRange, OffsetMode};
 
 mod display;
 mod error;
+#[cfg(feature = "text")]
+pub mod layout;
 mod placement;
 mod request;
 mod solution;
