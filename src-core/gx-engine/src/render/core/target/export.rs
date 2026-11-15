@@ -12,7 +12,7 @@
 //! This module converts bytes. It creates no staging buffer, maps no memory
 //! and waits for no GPU work; the caller's explicit readback owns all of that.
 
-use super::{ColorRepresentation, FinalColorTarget};
+use super::contract::{ColorRepresentation, FinalColorTarget};
 
 /// How the stored bytes must be interpreted on export.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -165,7 +165,7 @@ fn demultiply_encoded(pixel: &mut [u8; 4]) {
 #[cfg(test)]
 mod tests {
     use super::{ExportMode, OutputError, straight_rgba, straight_texel};
-    use crate::render::output::{ColorRepresentation, FinalColorTarget};
+    use crate::render::core::target::contract::{ColorRepresentation, FinalColorTarget};
 
     #[test]
     fn an_opaque_image_round_trips_byte_for_byte() {

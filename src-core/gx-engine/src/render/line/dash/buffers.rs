@@ -1,4 +1,4 @@
-//! Dash buffer ownership and bind-group creation.
+﻿//! Dash buffer ownership and bind-group creation.
 use super::super::LineError;
 use super::resources::MIN_STORAGE_BYTES;
 
@@ -45,7 +45,7 @@ pub(super) fn grow_bytes(required: u64, limit: u64) -> Result<u64, LineError> {
 }
 
 pub(super) fn create_storage(device: &wgpu::Device, label: &str, size: u64) -> wgpu::Buffer {
-    crate::render::counters::record_buffer(size);
+    crate::render::core::diagnostics::counters::record_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,

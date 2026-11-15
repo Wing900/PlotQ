@@ -1,4 +1,4 @@
-use std::time::{Duration, Instant};
+﻿use std::time::{Duration, Instant};
 
 use super::super::{
     DrawCpuStages, OffscreenRenderer, RenderError,
@@ -31,7 +31,11 @@ impl OffscreenRenderer {
             .last_draw_submission
             .clone()
             .ok_or_else(|| RenderError::Poll("no draw submission to wait for".into()))?;
-        super::super::completion::wait_for_completion(&self.device, Some(submission), timeout)
+        crate::render::core::diagnostics::completion::wait_for_completion(
+            &self.device,
+            Some(submission),
+            timeout,
+        )
     }
 
     /// Drop resident GPU buffers for one line.
@@ -299,7 +303,7 @@ impl OffscreenRenderer {
 #[cfg(test)]
 mod tests {
     use crate::model::{Line2D, LineData, LineId, LineStyle};
-    use crate::render::completion::{ensure_wait_finished, map_poll_error};
+    use crate::render::core::diagnostics::completion::{ensure_wait_finished, map_poll_error};
     use crate::render::line::{
         LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
     };

@@ -34,7 +34,13 @@ mod targets;
 
 pub(crate) use present::DepthPresent;
 pub use route::DepthFrameReport;
-pub(crate) use route::{DepthRoute, encoded_clear};
+pub(crate) use route::DepthRoute;
+/// Background clear encoding for the depth target.
+///
+/// The single truth now lives in [`crate::render::core::target::clear`]; this
+/// path keeps the route's historical import sites compiling during the
+/// core/primitives decoupling.
+pub(crate) use crate::render::core::target::encoded_clear;
 pub use select::{DepthUnsupported, check_slots, check_support};
 
 /// Painter-rank capacity of the depth encoding.
@@ -47,19 +53,22 @@ pub const RANK_CAP: u32 = 65_536;
 ///
 /// The resolve is the final colour result every consumer reads. It is not an
 /// sRGB format, so the fragment stages write sRGB-encoded bytes themselves and
-/// a consumer must not encode them again.
-pub const DEPTH_COLOR_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8Unorm;
+/// a consumer must not encode them again. The single truth lives in
+/// [`crate::render::core::target::contract::COLOR_FORMAT`]; this constant
+/// keeps the route's historical consumer paths compiling.
+pub const DEPTH_COLOR_FORMAT: wgpu::TextureFormat =
+    crate::render::core::target::contract::COLOR_FORMAT;
 
 /// How the depth route's final resolve stores its alpha channel.
 ///
-/// This is the single colour truth of the build. The fragment stage writes
-/// `encoded * alpha`, the fixed premultiplied Source-over blend accumulates it
-/// and the probe-verified MSAA resolve averages each channel without an alpha
-/// division, so the stored RGB is the authored colour scaled by coverage.
-/// Text, present and export all read this value through
-/// [`crate::render::output::FinalColorTarget`] instead of assuming one. The
-/// type itself lives in the leaf contract
-/// [`crate::render::core::target::contract`], so this constant does not depend
-/// on the output module.
+/// This is the single colour truth the build pins: the fragment stage writes
+/// `encoded * alpha`, the fixed premultiplied Source-over blend accumulates
+/// it and the probe-verified MSAA resolve averages each channel without an
+/// alpha division, so the stored RGB is the authored colour scaled by
+/// coverage. Text, present and export all read this value through
+/// [`crate::render::core::target::FinalColorTarget`] instead of assuming one.
+/// The single truth lives in
+/// [`crate::render::core::target::contract::DEFAULT_REPRESENTATION`]; this
+/// constant keeps the route's historical consumer paths compiling.
 pub const DEPTH_COLOR_REPRESENTATION: crate::render::core::target::contract::ColorRepresentation =
-    crate::render::core::target::contract::ColorRepresentation::PremultipliedEncoded;
+    crate::render::core::target::contract::DEFAULT_REPRESENTATION;

@@ -1,4 +1,4 @@
-//! Fused serial batch preparation for the short-line support range.
+﻿//! Fused serial batch preparation for the short-line support range.
 //!
 //! # Why this exists
 //!
@@ -37,8 +37,8 @@ use super::super::prepare::{encode_points, encoding_precision};
 use super::super::resources::short_cache::ShortEncoding;
 use super::super::resources::{LineResources, POINT_STRIDE_BYTES, finite_f32};
 use super::super::{LineCap, LineError, LineRenderRequest, LineTargetInfo};
-use crate::render::buffer_arena::LineArena;
-use crate::render::upload::FrameUploads;
+use crate::render::core::memory::arena::LineArena;
+use crate::render::core::memory::upload::FrameUploads;
 
 /// Everything the fused loop needs from the frame.
 pub(super) struct BatchInput<'a> {

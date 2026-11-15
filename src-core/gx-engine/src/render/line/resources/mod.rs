@@ -1,8 +1,8 @@
-use std::ops::Range;
+﻿use std::ops::Range;
 
 use crate::model::{Line2D, LineStyle, Revision};
-use crate::render::buffer_arena::{LineArena, LineLease};
-use crate::render::upload::{FrameUploads, UploadSource};
+use crate::render::core::memory::arena::{LineArena, LineLease};
+use crate::render::core::memory::upload::{FrameUploads, UploadSource};
 
 use super::LineError;
 use super::dash::pipeline::DashLayouts;
@@ -56,7 +56,7 @@ const MIN_BUFFER_BYTES: u64 = 256;
 ///
 /// The arena rounds every lease up to this many points, so the frame's
 /// pre-reservation must use the same granularity to be an exact upper bound.
-pub(crate) const POINT_ALIGN: u64 = crate::render::buffer_arena::POINT_ALIGN;
+pub(crate) const POINT_ALIGN: u64 = crate::render::core::memory::arena::POINT_ALIGN;
 
 /// Inputs for one resident-line update.
 pub(crate) struct LineUpdateInput<'a> {

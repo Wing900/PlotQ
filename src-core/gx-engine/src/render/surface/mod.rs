@@ -1,4 +1,4 @@
-#[cfg(feature = "experimental-depth")]
+﻿#[cfg(feature = "experimental-depth")]
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
@@ -241,7 +241,7 @@ impl<'window> SurfaceRenderer<'window> {
     }
 
     /// Shared-arena counters, or `None` for a renderer built without the arena.
-    pub fn arena_stats(&self) -> Option<crate::render::buffer_arena::ArenaStats> {
+    pub fn arena_stats(&self) -> Option<crate::render::core::memory::arena::ArenaStats> {
         self.line.arena_stats()
     }
 

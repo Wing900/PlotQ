@@ -1,4 +1,4 @@
-//! Shared GPU storage arena for arena-backed solid lines (experimental, task B).
+﻿//! Shared GPU storage arena for arena-backed solid lines (experimental, task B).
 //!
 //! One points buffer, one run-id buffer and one uniform buffer serve every
 //! arena-backed line. A line owns a point range and one 256-byte uniform slot.
@@ -31,11 +31,103 @@
 mod shadow;
 pub(crate) use shadow::PointShadow;
 
+use std::num::NonZeroU64;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use super::LineError;
-use super::line::resources::{UNIFORM_BYTES, create_bind_group};
+use crate::render::core::diagnostics::counters;
+
+/// Typed failure of one arena operation.
+///
+/// The arena is a core memory facility shared by future primitives, so it
+/// reports its own limit failures instead of naming a single primitive's
+/// error type. `LineError` and the late `fill`/`marker` encoders wrap this
+/// into their own variants.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ArenaError {
+    /// A logical count or byte budget would be exceeded.
+    LimitExceeded {
+        /// Resource or logical array name.
+        resource: &'static str,
+        /// Required value.
+        required: u64,
+        /// Configured or device limit.
+        limit: u64,
+    },
+    /// A caller passed a value outside its documented domain.
+    InvalidConfiguration {
+        /// Stable parameter name used in diagnostics.
+        name: &'static str,
+    },
+}
+
+impl std::fmt::Display for ArenaError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::LimitExceeded {
+                resource,
+                required,
+                limit,
+            } => write!(
+                f,
+                "arena {resource} limit exceeded: required {required}, limit {limit}"
+            ),
+            Self::InvalidConfiguration { name } => {
+                write!(f, "invalid arena configuration: {name}")
+            }
+        }
+    }
+}
+
+impl std::error::Error for ArenaError {}
+
+/// Byte size of one per-artist uniform block the arena slots hold.
+///
+/// Mirrors the stroke route's `UNIFORM_BYTES` (64 bytes of transform/style
+/// fields plus `point_base` at offset 64) so one 256-byte slot always fits a
+/// block. Kept here so the arena, a core facility, never imports the stroke
+/// resource tree.
+pub(crate) const UNIFORM_BLOCK_BYTES: u64 = 80;
+
+/// Create the shared bind group of the arena's three buffers.
+///
+/// The layout is owned by the stroke pipeline and passed in, so this helper
+/// mirrors `line::resources::create_bind_group` without importing the stroke
+/// resource tree into `render::core`.
+fn create_bind_group(
+    device: &wgpu::Device,
+    layout: &wgpu::BindGroupLayout,
+    points: &wgpu::Buffer,
+    run_ids: &wgpu::Buffer,
+    uniforms: &wgpu::Buffer,
+) -> wgpu::BindGroup {
+    counters::record_bind_group();
+    device.create_bind_group(&wgpu::BindGroupDescriptor {
+        label: Some("GX line bind group"),
+        layout,
+        entries: &[
+            wgpu::BindGroupEntry {
+                binding: 0,
+                // Bind exactly one uniform block so a dynamic offset can select
+                // any 256-byte slot of a shared buffer. Binding the whole
+                // buffer would cap the maximum offset at zero.
+                resource: wgpu::BindingResource::Buffer(wgpu::BufferBinding {
+                    buffer: uniforms,
+                    offset: 0,
+                    size: NonZeroU64::new(UNIFORM_BLOCK_BYTES),
+                }),
+            },
+            wgpu::BindGroupEntry {
+                binding: 1,
+                resource: points.as_entire_binding(),
+            },
+            wgpu::BindGroupEntry {
+                binding: 2,
+                resource: run_ids.as_entire_binding(),
+            },
+        ],
+    })
+}
 
 /// Bytes reserved per uniform slot. Uniform dynamic offsets must be a multiple
 /// of 256, so one slot is one 256-byte stride.
@@ -46,7 +138,7 @@ pub(crate) const UNIFORM_SLOT_BYTES: u64 = 256;
 /// `COPY_SRC` is required because a growth copies the previous contents into
 /// the replacement buffer.
 fn create_arena_buffer(device: &wgpu::Device, label: &str, size: u64) -> wgpu::Buffer {
-    crate::render::counters::record_buffer(size);
+    counters::record_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,
@@ -60,7 +152,7 @@ fn create_arena_buffer(device: &wgpu::Device, label: &str, size: u64) -> wgpu::B
 /// Create the shared uniform buffer with one 256-byte slot per line.
 fn create_slot_buffer(device: &wgpu::Device, slots: u32) -> wgpu::Buffer {
     let size = u64::from(slots) * UNIFORM_SLOT_BYTES;
-    crate::render::counters::record_uniform_buffer(size);
+    counters::record_uniform_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("GX arena uniforms"),
         size,
@@ -364,14 +456,14 @@ impl LineArena {
     /// frame before the request loop, so a request that does not fit means the
     /// reserve under-estimated and the call fails instead of writing into a
     /// buffer the draws will not read.
-    pub(crate) fn acquire(&mut self, need_points: u64) -> Result<LineLease, LineError> {
+    pub(crate) fn acquire(&mut self, need_points: u64) -> Result<LineLease, ArenaError> {
         self.recycle();
         let capacity = need_points.max(1).next_multiple_of(POINT_ALIGN);
         let slot = match self.free_slots.pop() {
             Some(slot) => slot,
             None => {
                 if self.next_slot >= self.uniform_slots {
-                    return Err(LineError::LimitExceeded {
+                    return Err(ArenaError::LimitExceeded {
                         resource: "arena uniform slot (reserve under-estimated)",
                         required: u64::from(self.next_slot) + 1,
                         limit: u64::from(self.uniform_slots),
@@ -457,7 +549,7 @@ impl LineArena {
         device: &wgpu::Device,
         points: u64,
         slots: u64,
-    ) -> Result<(), LineError> {
+    ) -> Result<(), ArenaError> {
         let needed_points = self.next_point.saturating_add(points);
         if needed_points > self.point_capacity {
             self.grow_points(device, needed_points)?;
@@ -527,7 +619,7 @@ impl LineArena {
     }
 
     /// Claim a freshly issued lease in the shadow.
-    pub(crate) fn shadow_claim(&mut self, lease: LineLease) -> Result<(), LineError> {
+    pub(crate) fn shadow_claim(&mut self, lease: LineLease) -> Result<(), ArenaError> {
         if !self.merge_points {
             return Ok(());
         }
@@ -550,7 +642,7 @@ impl LineArena {
         &mut self,
         lease: LineLease,
         payload: &[u8],
-    ) -> Result<(), LineError> {
+    ) -> Result<(), ArenaError> {
         if !self.merge_points || payload.is_empty() {
             return Ok(());
         }
@@ -675,7 +767,7 @@ impl LineArena {
     /// sizes the buffers for the whole frame, so a miss here means the reserve
     /// under-estimated; failing loudly beats writing into a buffer the draws
     /// will not read.
-    fn take_range(&mut self, capacity: u64) -> Result<u64, LineError> {
+    fn take_range(&mut self, capacity: u64) -> Result<u64, ArenaError> {
         if let Some(index) = self
             .free_ranges
             .iter()
@@ -689,7 +781,7 @@ impl LineArena {
         }
         let end = self.next_point.saturating_add(capacity);
         if end > self.point_capacity {
-            return Err(LineError::LimitExceeded {
+            return Err(ArenaError::LimitExceeded {
                 resource: "arena point range (reserve under-estimated)",
                 required: end,
                 limit: self.point_capacity,
@@ -700,12 +792,12 @@ impl LineArena {
         Ok(offset)
     }
 
-    fn grow_points(&mut self, device: &wgpu::Device, required: u64) -> Result<(), LineError> {
+    fn grow_points(&mut self, device: &wgpu::Device, required: u64) -> Result<(), ArenaError> {
         let doubled = self.point_capacity.saturating_mul(2);
         let capacity = required.max(doubled).max(MIN_POINT_CAPACITY);
-        let limit = super::line::resources::storage_buffer_limit(device);
+        let limit = storage_buffer_limit(device);
         if capacity * 8 > limit || capacity * 4 > limit {
-            return Err(LineError::LimitExceeded {
+            return Err(ArenaError::LimitExceeded {
                 resource: "arena storage buffer bytes",
                 required: (capacity * 8).max(capacity * 4),
                 limit,
@@ -729,19 +821,19 @@ impl LineArena {
         Ok(())
     }
 
-    fn grow_uniforms(&mut self, device: &wgpu::Device, required: u64) -> Result<(), LineError> {
+    fn grow_uniforms(&mut self, device: &wgpu::Device, required: u64) -> Result<(), ArenaError> {
         let doubled = u64::from(self.uniform_slots).saturating_mul(2);
         let slots = required.max(doubled).max(u64::from(MIN_UNIFORM_SLOTS));
         let bytes = slots * UNIFORM_SLOT_BYTES;
-        let limit = super::line::resources::storage_buffer_limit(device);
+        let limit = storage_buffer_limit(device);
         if bytes > limit {
-            return Err(LineError::LimitExceeded {
+            return Err(ArenaError::LimitExceeded {
                 resource: "arena uniform buffer bytes",
                 required: bytes,
                 limit,
             });
         }
-        let slots = u32::try_from(slots).map_err(|_| LineError::LimitExceeded {
+        let slots = u32::try_from(slots).map_err(|_| ArenaError::LimitExceeded {
             resource: "arena uniform slots",
             required: slots,
             limit: u64::from(u32::MAX),
@@ -765,7 +857,18 @@ impl LineArena {
 
 /// Byte size of one uniform write. Kept next to the slot stride so a change to
 /// the uniform layout cannot silently exceed one slot.
-const _: () = assert!(UNIFORM_BYTES <= UNIFORM_SLOT_BYTES);
+const _: () = assert!(UNIFORM_BLOCK_BYTES <= UNIFORM_SLOT_BYTES);
 
-#[cfg(all(test, feature = "gpu"))]
+/// Device limit a shared storage buffer must fit.
+///
+/// The real limit is the smaller of the whole-buffer and per-binding maxima;
+/// the arena sizes every buffer against it before creating a replacement.
+pub(crate) fn storage_buffer_limit(device: &wgpu::Device) -> u64 {
+    device
+        .limits()
+        .max_buffer_size
+        .min(device.limits().max_storage_buffer_binding_size)
+}
+
+#[cfg(test)]
 mod tests;

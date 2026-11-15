@@ -8,9 +8,9 @@
 //! `copy_buffer_to_buffer` per write into the command buffer the frame already
 //! submits.
 //!
-//! Ownership is explicit: [`FrameUploads`] belongs to
-//! [`crate::render::line::LineRenderer`], opens and closes with a frame, and
-//! borrows the device and queue only for that frame. Resource modules keep
+//! Ownership is explicit: [`FrameUploads`] belongs to a primitive's renderer
+//! (today the stroke route's `LineRenderer`), opens and closes with a frame,
+//! and borrows the device and queue only for that frame. Resource modules keep
 //! deciding *whether* a write is needed; this module only decides where the
 //! bytes come from.
 //!

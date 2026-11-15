@@ -10,6 +10,7 @@
 //! Every case is `#[ignore]` because it creates a DX12 device.
 
 use crate::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use crate::render::core::memory::arena::ArenaStats;
 use crate::render::line::{LineAppearance, LineView};
 use crate::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig, StorageStrategy,
@@ -46,7 +47,7 @@ fn appearance() -> LineAppearance {
     LineAppearance::default()
 }
 
-fn arena_stats(renderer: &OffscreenRenderer) -> super::ArenaStats {
+fn arena_stats(renderer: &OffscreenRenderer) -> ArenaStats {
     renderer
         .arena_stats()
         .unwrap_or_else(|| panic!("arena mode must expose arena stats"))
@@ -283,30 +284,4 @@ fn churn_5000_artists_converges_and_recovers() -> Result<()> {
         final_stats.total_capacity_bytes,
     );
     Ok(())
-}
-
-/// The per-frame uniform write record is what a bulk copy needs to fill a gap.
-///
-/// Device-free: a slot reports its bytes only for the frame that wrote it, and
-/// `begin_frame` clears the record so a later frame cannot mistake an older
-/// slot for its own.
-#[test]
-fn uniform_writes_are_frame_scoped() {
-    let mut writes = super::UniformWrites::default();
-    writes.note(0, &[7; 80]);
-    writes.note(2, &[9; 80]);
-    assert_eq!(writes.get(0), Some(&[7_u8; 80][..]));
-    assert_eq!(writes.get(1), None);
-    assert_eq!(writes.get(2), Some(&[9_u8; 80][..]));
-    assert_eq!(writes.get(3), None);
-
-    writes.begin_frame();
-    assert_eq!(writes.get(0), None);
-    assert_eq!(writes.get(2), None);
-
-    // A second write to the same slot in one frame keeps the last bytes, which
-    // matches the last-write-wins behaviour of the upload itself.
-    writes.note(1, &[1; 80]);
-    writes.note(1, &[2; 80]);
-    assert_eq!(writes.get(1), Some(&[2_u8; 80][..]));
 }

@@ -1,4 +1,4 @@
-//! CPU shadow of the arena point bytes, with per-byte ownership.
+﻿//! CPU shadow of the arena point bytes, with per-byte ownership.
 //!
 //! The point buffer is shared by every arena-backed line, so a bulk upload can
 //! only merge two writes when every byte in between is also known. This module
@@ -32,7 +32,7 @@
 //! records the byte range a frame wrote, so a dense update of every line is one
 //! window and a single-line update is one window of 16 bytes.
 
-use super::LineError;
+use super::ArenaError;
 
 /// Byte stride of one point, matching the arena point buffer.
 pub(crate) const SHADOW_POINT_STRIDE: u64 = 8;
@@ -96,21 +96,21 @@ impl PointShadow {
         &mut self,
         capacity_points: u64,
         generation: u64,
-    ) -> Result<(), LineError> {
+    ) -> Result<(), ArenaError> {
         let bytes =
             capacity_points
                 .checked_mul(SHADOW_POINT_STRIDE)
-                .ok_or(LineError::LimitExceeded {
+                .ok_or(ArenaError::LimitExceeded {
                     resource: "point shadow bytes",
                     required: u64::MAX,
                     limit: usize::MAX as u64,
                 })?;
-        let bytes = usize::try_from(bytes).map_err(|_| LineError::LimitExceeded {
+        let bytes = usize::try_from(bytes).map_err(|_| ArenaError::LimitExceeded {
             resource: "point shadow bytes",
             required: bytes,
             limit: usize::MAX as u64,
         })?;
-        let points = usize::try_from(capacity_points).map_err(|_| LineError::LimitExceeded {
+        let points = usize::try_from(capacity_points).map_err(|_| ArenaError::LimitExceeded {
             resource: "point shadow points",
             required: capacity_points,
             limit: usize::MAX as u64,
@@ -155,7 +155,7 @@ impl PointShadow {
         &mut self,
         point_offset: u64,
         point_capacity: u64,
-    ) -> Result<(), LineError> {
+    ) -> Result<(), ArenaError> {
         let range = self.point_range(point_offset, point_capacity)?;
         let byte_start = range.start * SHADOW_POINT_STRIDE as usize;
         let byte_end = range.end * SHADOW_POINT_STRIDE as usize;
@@ -184,7 +184,7 @@ impl PointShadow {
         point_offset: u64,
         point_capacity: u64,
         payload: &[u8],
-    ) -> Result<(), LineError> {
+    ) -> Result<(), ArenaError> {
         if payload.is_empty() {
             return Ok(());
         }
@@ -194,18 +194,18 @@ impl PointShadow {
         let byte_end = byte_start.saturating_add(payload.len());
         let owned_end = range.end * stride;
         if byte_end > owned_end {
-            return Err(LineError::InvalidConfiguration {
+            return Err(ArenaError::InvalidConfiguration {
                 name: "point shadow payload exceeds its lease",
             });
         }
         if !payload.len().is_multiple_of(stride) {
-            return Err(LineError::InvalidConfiguration {
+            return Err(ArenaError::InvalidConfiguration {
                 name: "point shadow payload is not point-aligned",
             });
         }
         let points = &mut self.owners[range.start..range.start + payload.len() / stride];
         if points.contains(&ByteOwner::Unowned) {
-            return Err(LineError::InvalidConfiguration {
+            return Err(ArenaError::InvalidConfiguration {
                 name: "point shadow payload is not owned",
             });
         }
@@ -360,21 +360,21 @@ impl PointShadow {
         &self,
         point_offset: u64,
         point_capacity: u64,
-    ) -> Result<std::ops::Range<usize>, LineError> {
+    ) -> Result<std::ops::Range<usize>, ArenaError> {
         let end = point_offset.saturating_add(point_capacity);
         if end > self.capacity_points {
-            return Err(LineError::LimitExceeded {
+            return Err(ArenaError::LimitExceeded {
                 resource: "point shadow range",
                 required: end,
                 limit: self.capacity_points,
             });
         }
-        let start = usize::try_from(point_offset).map_err(|_| LineError::LimitExceeded {
+        let start = usize::try_from(point_offset).map_err(|_| ArenaError::LimitExceeded {
             resource: "point shadow offset",
             required: point_offset,
             limit: usize::MAX as u64,
         })?;
-        let end = usize::try_from(end).map_err(|_| LineError::LimitExceeded {
+        let end = usize::try_from(end).map_err(|_| ArenaError::LimitExceeded {
             resource: "point shadow offset",
             required: end,
             limit: usize::MAX as u64,

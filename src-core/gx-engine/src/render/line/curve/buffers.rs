@@ -1,4 +1,4 @@
-//! Curve buffers, growth and bind groups.
+﻿//! Curve buffers, growth and bind groups.
 use super::super::LineError;
 use super::super::resources::{
     UNIFORM_BYTES, create_bind_group, create_storage_buffer, grow_bytes,
@@ -36,7 +36,7 @@ pub(super) struct CurveBuffers {
 
 // The generated polyline is copyable for explicit diagnostic readback.
 pub(super) fn create_point_buffer(device: &wgpu::Device, label: &str, size: u64) -> wgpu::Buffer {
-    crate::render::counters::record_buffer(size);
+    crate::render::core::diagnostics::counters::record_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,
@@ -263,7 +263,7 @@ pub(super) fn create_uniform_buffer_sized(
     label: &str,
     size: u64,
 ) -> wgpu::Buffer {
-    crate::render::counters::record_uniform_buffer(size);
+    crate::render::core::diagnostics::counters::record_uniform_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,

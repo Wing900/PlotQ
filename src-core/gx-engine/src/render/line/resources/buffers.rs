@@ -1,4 +1,4 @@
-//! Solid buffer allocation, growth and bind groups.
+﻿//! Solid buffer allocation, growth and bind groups.
 use std::num::NonZeroU64;
 
 use super::{LineError, MIN_BUFFER_BYTES, UNIFORM_BYTES};
@@ -35,7 +35,7 @@ pub(crate) fn grow_bytes(required: u64, limit: u64) -> Result<u64, LineError> {
 }
 
 pub(crate) fn create_storage_buffer(device: &wgpu::Device, label: &str, size: u64) -> wgpu::Buffer {
-    crate::render::counters::record_buffer(size);
+    crate::render::core::diagnostics::counters::record_buffer(size);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some(label),
         size,
@@ -45,7 +45,7 @@ pub(crate) fn create_storage_buffer(device: &wgpu::Device, label: &str, size: u6
 }
 
 pub(crate) fn create_uniform_buffer(device: &wgpu::Device) -> wgpu::Buffer {
-    crate::render::counters::record_uniform_buffer(UNIFORM_BYTES);
+    crate::render::core::diagnostics::counters::record_uniform_buffer(UNIFORM_BYTES);
     device.create_buffer(&wgpu::BufferDescriptor {
         label: Some("GX line uniform"),
         size: UNIFORM_BYTES,
@@ -61,7 +61,7 @@ pub(crate) fn create_bind_group(
     run_ids: &wgpu::Buffer,
     uniform: &wgpu::Buffer,
 ) -> wgpu::BindGroup {
-    crate::render::counters::record_bind_group();
+    crate::render::core::diagnostics::counters::record_bind_group();
     device.create_bind_group(&wgpu::BindGroupDescriptor {
         label: Some("GX line bind group"),
         layout,

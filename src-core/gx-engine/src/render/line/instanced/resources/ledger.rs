@@ -1,6 +1,6 @@
-//! Device-free descriptor residency used by both the renderer and its tests.
+﻿//! Device-free descriptor residency used by both the renderer and its tests.
 
-use crate::render::upload::FrameToken;
+use crate::render::core::memory::upload::FrameToken;
 
 /// One buffer's submitted and pending descriptor identities.
 #[derive(Debug, Default)]

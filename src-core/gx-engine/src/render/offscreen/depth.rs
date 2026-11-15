@@ -14,6 +14,7 @@
 use std::time::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
+use crate::render::UploadTraceEntry;
 use crate::render::depth::{
     DepthFrameReport, DepthRoute, DepthUnsupported, check_slots, check_support, encoded_clear,
 };
@@ -22,7 +23,7 @@ use crate::render::line::{
 };
 #[cfg(feature = "gpu-text")]
 use crate::render::text::TextOverlay;
-use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage, UploadTraceEntry};
+use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage};
 
 /// One prepared depth frame, waiting for its encode and its single submit.
 ///

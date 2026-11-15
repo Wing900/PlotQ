@@ -1,9 +1,9 @@
-//! Per-line dash GPU state: phase scan, tessellation buffers and pipelines.
+﻿//! Per-line dash GPU state: phase scan, tessellation buffers and pipelines.
 
 use std::ops::Range;
 
 use crate::model::Revision;
-use crate::render::upload::FrameUploads;
+use crate::render::core::memory::upload::FrameUploads;
 
 use super::super::{LineCap, LineError, LineJoin, LineTargetInfo, LineView};
 use super::{GeometryKey, LineDash, MAX_DASH_INTERVALS, PhaseKey, ScaledDash, interval_at_phase};

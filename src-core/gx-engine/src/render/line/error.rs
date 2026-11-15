@@ -1,6 +1,7 @@
 //! Typed failures shared by preparation and rendering.
 use crate::draw::frame::FrameError;
 use crate::model::PathError;
+use crate::render::core::memory::arena::ArenaError;
 use crate::solve::TransformError;
 use std::fmt;
 
@@ -96,6 +97,8 @@ pub enum LineError {
     Transform(TransformError),
     /// The open-path command model rejected the input.
     Path(PathError),
+    /// The shared GPU arena rejected a reserve or lease request.
+    Arena(ArenaError),
 }
 
 impl fmt::Display for LineError {
@@ -161,6 +164,7 @@ impl fmt::Display for LineError {
             Self::Pipeline(message) => write!(f, "GPU line pipeline validation failed: {message}"),
             Self::Transform(error) => write!(f, "GPU line view transform: {error}"),
             Self::Path(error) => write!(f, "GPU curve path: {error}"),
+            Self::Arena(error) => write!(f, "GPU line arena: {error}"),
         }
     }
 }
@@ -171,6 +175,7 @@ impl std::error::Error for LineError {
             Self::Transform(error) => Some(error),
             Self::Path(error) => Some(error),
             Self::Frame(error) => Some(error),
+            Self::Arena(error) => Some(error),
             _ => None,
         }
     }
@@ -191,5 +196,11 @@ impl From<PathError> for LineError {
 impl From<FrameError> for LineError {
     fn from(error: FrameError) -> Self {
         Self::Frame(error)
+    }
+}
+
+impl From<ArenaError> for LineError {
+    fn from(error: ArenaError) -> Self {
+        Self::Arena(error)
     }
 }

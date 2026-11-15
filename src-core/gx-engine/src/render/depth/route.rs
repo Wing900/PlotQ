@@ -440,20 +440,9 @@ impl DepthRoute {
 /// serves every opaque frame and leaves it byte-identical. A fully transparent
 /// background clears to zero, which keeps the MSAA resolve's division defined
 /// under either representation.
-pub(crate) fn encoded_clear([r, g, b, a]: [u8; 4]) -> wgpu::Color {
-    let alpha = f64::from(a) / 255.0;
-    let channel = |value: u8| f64::from(value) / 255.0 * alpha;
-    wgpu::Color {
-        r: channel(r),
-        g: channel(g),
-        b: channel(b),
-        a: alpha,
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::encoded_clear;
+    use crate::render::core::target::encoded_clear;
 
     #[test]
     fn opaque_background_clear_is_the_straight_value() {

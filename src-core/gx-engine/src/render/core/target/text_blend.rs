@@ -26,7 +26,7 @@
 //! Zero. The atlas mode is a constructor argument; the blend state is glyphon's
 //! own fixed value. There is no pass, no copy and no per-frame work.
 
-use super::ColorRepresentation;
+use super::contract::ColorRepresentation;
 
 /// Colour space the stored bytes live in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -133,7 +133,7 @@ impl TextBlend {
 #[cfg(test)]
 mod tests {
     use super::{TextBlend, TextColorSpace};
-    use crate::render::output::{ColorRepresentation, DEFAULT_REPRESENTATION};
+    use crate::render::core::target::contract::{ColorRepresentation, DEFAULT_REPRESENTATION};
 
     #[test]
     fn the_premultiplied_convention_needs_no_conversion_pass() {

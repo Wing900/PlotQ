@@ -19,16 +19,41 @@
 
 use std::fmt;
 
-pub mod buffer_arena;
-pub mod counters;
 pub mod line;
 
 /// Leaf contracts shared by the render routes.
 ///
-/// Compiles with `experimental-depth`, the route whose storage contract it
-/// names; the modules here depend on no other render module.
-#[cfg(feature = "experimental-depth")]
+/// Target contract, clear/export/text-blend boundaries, the shared arena,
+/// the frame upload collector, the resource counters and the completion
+/// waits. The modules here depend on no other render module.
 pub mod core;
+
+/// Shared GPU storage arena for solid lines.
+///
+/// The single truth now lives in [`core::memory::arena`]; this module keeps
+/// the historical `render::buffer_arena` import paths compiling during the
+/// core/primitives decoupling.
+pub mod buffer_arena {
+    pub use crate::render::core::memory::arena::ArenaStats;
+}
+
+/// Frame-scoped resource uploads.
+///
+/// The single truth now lives in [`core::memory::upload`]; this module keeps
+/// the historical `render::upload` import paths compiling during the
+/// core/primitives decoupling.
+pub mod upload {
+    pub use crate::render::core::memory::upload::{UploadSource, UploadTraceEntry};
+}
+
+/// Process-wide GPU resource creation counters.
+///
+/// The single truth now lives in [`core::diagnostics::counters`]; this module
+/// keeps the historical `render::counters` import paths compiling during the
+/// core/primitives decoupling.
+pub mod counters {
+    pub use crate::render::core::diagnostics::counters::{ResourceCounters, snapshot};
+}
 
 pub use config::{RendererConfig, StorageStrategy};
 
@@ -47,20 +72,15 @@ pub mod output;
 #[cfg(feature = "gpu-text")]
 pub mod text;
 
-mod completion;
 mod config;
 mod diagnostics;
 mod offscreen;
 mod readback;
 mod surface;
-mod upload;
-pub use upload::{UploadSource, UploadTraceEntry};
 
 #[cfg(feature = "experimental-depth")]
 pub use depth::{DepthFrameReport, DepthUnsupported};
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
-#[cfg(feature = "experimental-depth")]
-pub use line::PrepareProbe;
 pub use line::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
@@ -68,6 +88,7 @@ pub use line::{
 };
 pub use readback::ReadbackTiming;
 pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
+pub use upload::{UploadSource, UploadTraceEntry};
 
 /// Target texture format used for the offscreen color target.
 pub const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;

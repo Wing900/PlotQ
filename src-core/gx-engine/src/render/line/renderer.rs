@@ -1,4 +1,4 @@
-//! Resident line/path ownership and frame command orchestration.
+﻿//! Resident line/path ownership and frame command orchestration.
 #[cfg(feature = "experimental-depth")]
 pub(crate) mod batch;
 mod compute;
@@ -28,8 +28,8 @@ use super::{
 };
 use crate::draw::clip::ScissorAction;
 use crate::model::{LineId, PathId};
-use crate::render::buffer_arena::LineArena;
-use crate::render::upload::{FrameUploads, UploadTraceEntry};
+use crate::render::core::memory::arena::LineArena;
+use crate::render::core::memory::upload::{FrameUploads, UploadTraceEntry};
 use compute::ComputeSubmission;
 use layout::BatchLayout;
 use prepare::IdScratch;
@@ -264,7 +264,7 @@ impl LineRenderer {
     }
 
     /// Arena counters for one experiment sample.
-    pub fn arena_stats(&self) -> Option<crate::render::buffer_arena::ArenaStats> {
+    pub fn arena_stats(&self) -> Option<crate::render::core::memory::arena::ArenaStats> {
         self.arena.as_ref().map(LineArena::stats)
     }
 
@@ -804,7 +804,7 @@ impl LineRenderer {
 
     /// Test-only snapshot of the open upload transaction and staging pool.
     #[cfg(test)]
-    pub(crate) fn upload_state(&self) -> crate::render::upload::UploadState {
+    pub(crate) fn upload_state(&self) -> crate::render::core::memory::upload::UploadState {
         self.uploads.borrow().state()
     }
 }

@@ -1,4 +1,4 @@
-//! GPU sequences for upload transaction identity and staging pool bounds.
+﻿//! GPU sequences for upload transaction identity and staging pool bounds.
 //!
 //! Every case is `#[ignore]` because it creates a DX12 device. Run them with
 //! `--ignored` on hardware; the ordinary upload transaction and budget
@@ -11,7 +11,7 @@ use crate::render::line::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash, LineError,
     LineFramePlan, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
 };
-use crate::render::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
+use crate::render::core::memory::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
 use crate::render::{Antialiasing, OffscreenRenderer, RendererConfig, StorageStrategy};
 
 const WIDTH: u32 = 160;
@@ -49,7 +49,7 @@ fn renderer_with_arena(use_arena: bool) -> Result<OffscreenRenderer, Box<dyn std
 /// and curves keep independent buffers even in arena mode, so only the solid
 /// line owns a lease. A completed frame must leave exactly that many live
 /// leases, no growth beyond the fixed-demand bound, and no growth copy.
-fn arena_stats(renderer: &OffscreenRenderer) -> crate::render::buffer_arena::ArenaStats {
+fn arena_stats(renderer: &OffscreenRenderer) -> crate::render::core::memory::arena::ArenaStats {
     renderer
         .arena_stats()
         .unwrap_or_else(|| panic!("arena mode must expose arena stats"))
@@ -62,7 +62,7 @@ fn assert_arena_lease_state(renderer: &OffscreenRenderer, expected_leases: u32, 
         "{label}: live leases must match the arena-resident lines"
     );
     assert!(
-        stats.growths <= crate::render::buffer_arena::ArenaStats::FIXED_DEMAND_GROWTH_UPPER_BOUND,
+        stats.growths <= crate::render::core::memory::arena::ArenaStats::FIXED_DEMAND_GROWTH_UPPER_BOUND,
         "{label}: growths {} exceed the fixed-demand bound",
         stats.growths
     );

@@ -1,9 +1,9 @@
-//! Connect instance resources to the renderer upload/encode lifecycle.
+﻿//! Connect instance resources to the renderer upload/encode lifecycle.
 //! Residency and buffer ownership remain in instanced::resources.
 use super::super::LineError;
 use super::super::instanced::{INSTANCE_VERTICES, InstanceDescriptor, InstancedState};
 use super::LineRenderer;
-use crate::render::upload::{FrameToken, UploadSource};
+use crate::render::core::memory::upload::{FrameToken, UploadSource};
 
 impl LineRenderer {
     /// Build the instanced short-line pipeline for the depth route.

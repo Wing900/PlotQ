@@ -1,4 +1,4 @@
-//! Compute encoding, submission hand-off and frame-local dispatch observations.
+﻿//! Compute encoding, submission hand-off and frame-local dispatch observations.
 //!
 //! # Submission protocol
 //!
@@ -30,7 +30,7 @@ use super::super::frame::{LineRendererInstance, check_plan_owner};
 use super::super::{LineComputeStats, LineError, LineFramePlan};
 use super::{LineRenderer, PendingCompute};
 use crate::model::{LineId, PathId};
-use crate::render::upload::FrameToken;
+use crate::render::core::memory::upload::FrameToken;
 
 /// Submission state for the compute this renderer has encoded.
 ///

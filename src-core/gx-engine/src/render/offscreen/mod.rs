@@ -5,6 +5,8 @@ mod draw;
 mod text;
 #[cfg(test)]
 mod upload_tests;
+#[cfg(all(test, feature = "gpu"))]
+mod arena_protocol_tests;
 
 use super::{
     Antialiasing, OffscreenRenderer, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,

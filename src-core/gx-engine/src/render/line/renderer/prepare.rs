@@ -1,4 +1,4 @@
-//! Request validation, preparation and resident resource updates.
+﻿//! Request validation, preparation and resident resource updates.
 use std::ops::Range;
 use std::sync::Arc;
 
@@ -12,7 +12,7 @@ use super::LineRenderer;
 use super::layout::BatchLayout;
 use super::store::LineSlotRef;
 use crate::draw::frame::{FrameSlot, FrameTarget};
-use crate::render::upload::{FrameToken, UploadSource};
+use crate::render::core::memory::upload::{FrameToken, UploadSource};
 
 /// Target and alpha policy for one prepare call.
 #[derive(Clone, Copy)]

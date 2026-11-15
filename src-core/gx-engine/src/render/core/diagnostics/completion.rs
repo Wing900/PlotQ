@@ -1,5 +1,5 @@
 //! Explicit completion waits, shared by target diagnostics. Never used by draw.
-use super::RenderError;
+use crate::render::RenderError;
 use std::time::Duration;
 
 pub(crate) fn wait_for_completion(

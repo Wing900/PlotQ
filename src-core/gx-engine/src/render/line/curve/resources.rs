@@ -1,4 +1,4 @@
-//! Resident GPU state for one curve path.
+﻿//! Resident GPU state for one curve path.
 //!
 //! The module owns the compute pipelines that expand anchor-local cubic
 //! controls into a screen-space polyline and the render-side bind groups that
@@ -8,7 +8,7 @@
 //! subdivision limits are unchanged, so pure panning re-uploads nothing.
 
 use crate::model::{LineStyle, Path2D, PathId, Revision};
-use crate::render::upload::FrameUploads;
+use crate::render::core::memory::upload::FrameUploads;
 
 use super::super::pipeline::LinePipelines;
 use super::super::prepare::LineView;

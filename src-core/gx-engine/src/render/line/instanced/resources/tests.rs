@@ -1,6 +1,6 @@
-//! Exercise the production residency ledger and descriptor packer directly.
+﻿//! Exercise the production residency ledger and descriptor packer directly.
 use super::ledger::DescriptorLedger;
-use crate::render::upload::FrameToken;
+use crate::render::core::memory::upload::FrameToken;
 type StageLedger = DescriptorLedger<u32>;
 
 fn token(frame_id: u64) -> FrameToken {

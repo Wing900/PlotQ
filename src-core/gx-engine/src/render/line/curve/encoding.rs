@@ -1,8 +1,8 @@
-//! Curve compute parameters and explicit upload byte encoding.
+﻿//! Curve compute parameters and explicit upload byte encoding.
 use super::super::LineError;
 use super::prepare::PreparedCurve;
 use super::resources::{COMMAND_STRIDE_BYTES, CURVE_PARAMS_BYTES, GENERATED_POINT_STRIDE_BYTES};
-use crate::render::upload::FrameUploads;
+use crate::render::core::memory::upload::FrameUploads;
 
 /// 48-byte compute parameter block. Offsets must match `CurveParams` in
 /// `flatten.wgsl`.
