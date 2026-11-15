@@ -1,4 +1,4 @@
-//! 5000-Artist churn regression for the shared arena.
+﻿//! 5000-Artist churn regression for the shared arena.
 //!
 //! The 120-line churn in `gx-arena-checks` proves the recycle path works at
 //! small scale. This test drives the same protocol at the scale the product
@@ -11,7 +11,7 @@
 
 use crate::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use crate::render::core::memory::arena::ArenaStats;
-use crate::render::line::{LineAppearance, LineView};
+use crate::render::primitives::stroke::{LineAppearance, LineView};
 use crate::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig, StorageStrategy,
 };

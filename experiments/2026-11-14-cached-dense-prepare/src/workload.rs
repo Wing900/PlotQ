@@ -1,4 +1,4 @@
-//! Frozen input scene for the cached dense prepare experiment.
+﻿//! Frozen input scene for the cached dense prepare experiment.
 //!
 //! One scene: 5000 translucent two-point lines on a 640x480 target at 100 DPI,
 //! every endpoint replaced each frame. The geometry formula matches
@@ -10,7 +10,7 @@
 //! commits nothing. The driver asserts the counts, so a data measurement can
 //! never be credited with uniform work it did not isolate.
 
-use matplotlib_gx_core::render::line::{LineCap, LineJoin};
+use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineJoin};
 
 /// Target width in physical pixels.
 pub const WIDTH: u32 = 640;

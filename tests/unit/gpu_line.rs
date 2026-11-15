@@ -1,11 +1,11 @@
-//! GPU line boundary contracts. Compilation requires `--features gpu`.
+﻿//! GPU line boundary contracts. Compilation requires `--features gpu`.
 //!
 //! These cases exercise CPU preparation and typed validation only. Shader
 //! execution, rasterization and image correctness require a separate explicit
 //! GPU run authorization.
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineCapabilities, LineError, LineJoin, LinePreparer, LineResourcePlan,
     LineSupport, LineView,
 };

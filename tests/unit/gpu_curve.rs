@@ -1,4 +1,4 @@
-//! GPU curve path contracts. Compilation requires `--features gpu`.
+﻿//! GPU curve path contracts. Compilation requires `--features gpu`.
 //!
 //! The CPU cases run everywhere. The device cases require `GX_GPU_TESTS=1`; the
 //! curve acceptance profile sets that variable, and the receipt test prints
@@ -12,7 +12,7 @@ use std::time::Duration;
 use matplotlib_gx_core::model::{
     LineStyle, Path2D, PathCommand, PathData, PathError, PathId, PathUpdate,
 };
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurvePreparer, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance,
     LineCap, LineDrawStats, LineError, LineJoin, LineView,
 };
@@ -260,7 +260,7 @@ fn dash_curve_is_rejected_with_a_typed_error() -> Result<()> {
     }
     let path = quad_path(5)?;
     let mut renderer = renderer()?;
-    let dash = matplotlib_gx_core::render::line::LineDash::new(
+    let dash = matplotlib_gx_core::render::primitives::stroke::LineDash::new(
         &[4.0, 2.0],
         0.0,
         LineCap::Butt,

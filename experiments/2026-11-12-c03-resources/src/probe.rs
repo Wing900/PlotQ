@@ -19,7 +19,7 @@ use matplotlib_gx_core::{
     },
     render::{
         Antialiasing, CurveRenderRequest, OffscreenRenderer, RendererConfig,
-        line::{
+        primitives::stroke::{
             CurveLimits, CurveTolerance, LineAppearance, LineCap, LineDash, LineJoin,
             LineRenderRequest, LineView,
         },

@@ -1,4 +1,4 @@
-//! Support classification and painter-order command planning.
+﻿//! Support classification and painter-order command planning.
 //!
 //! Three classes, in the order the product must decide them:
 //!
@@ -21,7 +21,7 @@
 
 use matplotlib_gx_core::draw::clip::ClipRect;
 use matplotlib_gx_core::model::Line2D;
-use matplotlib_gx_core::render::line::LineCap;
+use matplotlib_gx_core::render::primitives::stroke::LineCap;
 
 use crate::workload::Artist;
 

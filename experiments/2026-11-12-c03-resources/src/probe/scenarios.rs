@@ -9,7 +9,7 @@ use matplotlib_gx_core::{
     model::{Line2D, LineData, LineId, LineUpdate, Path2D, PathId, PathUpdate},
     render::{
         RendererConfig,
-        line::{LineAppearance, LineRenderRequest, LineView},
+        primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
     },
 };
 use std::error::Error;

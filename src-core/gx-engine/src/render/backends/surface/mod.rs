@@ -10,7 +10,7 @@ use crate::model::LineId;
 
 use crate::render::{
     DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT,
-    line::{
+    primitives::stroke::{
         CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
         LineTargetInfo,
     },
@@ -287,7 +287,7 @@ impl<'window> SurfaceRenderer<'window> {
     pub fn draw_frame_ordered(
         &mut self,
         lines: &[LineRenderRequest<'_>],
-        paths: &[crate::render::line::CurveRenderRequest<'_>],
+        paths: &[crate::render::primitives::stroke::CurveRenderRequest<'_>],
         slots: &[FrameSlot],
     ) -> Result<PresentOutcome, RenderError> {
         self.draw_frame_inner(lines, paths, Some(slots), false)

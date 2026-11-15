@@ -16,7 +16,7 @@ use std::time::{Duration, Instant};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, PresentOutcome, RendererConfig, SurfaceRenderer,
-    line::{LineAppearance, LineView},
+    primitives::stroke::{LineAppearance, LineView},
 };
 use winit::application::ApplicationHandler;
 use winit::dpi::PhysicalSize;

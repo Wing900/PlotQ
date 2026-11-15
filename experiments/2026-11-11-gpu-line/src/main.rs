@@ -1,4 +1,4 @@
-//! Offscreen GPU line caller for the first 2D subset.
+﻿//! Offscreen GPU line caller for the first 2D subset.
 //!
 //! This is an experiment entry point, not a product algorithm. It draws two
 //! lines in one frame (one NaN-broken miter line and one bevel line), reads the
@@ -11,7 +11,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
+use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };

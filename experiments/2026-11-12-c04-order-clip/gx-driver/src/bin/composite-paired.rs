@@ -1,4 +1,4 @@
-//! C04 composite paired benchmark: candidate side.
+﻿//! C04 composite paired benchmark: candidate side.
 //!
 //! Usage:
 //!
@@ -43,7 +43,7 @@ use matplotlib_gx_core::model::{
     PathUpdate,
 };
 use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };

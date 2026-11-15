@@ -1,4 +1,4 @@
-//! GPU line validation renderer for the shared JSON case manifest.
+﻿//! GPU line validation renderer for the shared JSON case manifest.
 //!
 //! This is an experiment caller. It reuses line objects across frames to
 //! exercise data updates, reuses the offscreen renderer for view changes, and
@@ -15,7 +15,7 @@ use matplotlib_gx_core::model::{
     Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
     PathUpdate,
 };
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash,
     LineDrawStats, LineJoin, LineView,
 };
@@ -108,7 +108,7 @@ struct PathCommandSpec {
 }
 
 fn default_tolerance_px() -> f64 {
-    matplotlib_gx_core::render::line::DEFAULT_CURVE_TOLERANCE_PX
+    matplotlib_gx_core::render::primitives::stroke::DEFAULT_CURVE_TOLERANCE_PX
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]

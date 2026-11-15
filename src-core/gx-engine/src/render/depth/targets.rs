@@ -1,4 +1,4 @@
-//! Color, depth and resolve attachments owned by one depth route size.
+﻿//! Color, depth and resolve attachments owned by one depth route size.
 
 use std::sync::mpsc;
 use std::time::Duration;
@@ -80,7 +80,7 @@ impl DepthTargets {
     /// Explicit diagnostic copy of the resolved color target.
     ///
     /// The resolved bytes are sRGB-encoded values in the target's
-    /// [`crate::render::output::ColorRepresentation`]: the MSAA resolve averages
+    /// [`crate::render::core::target::ColorRepresentation`]: the MSAA resolve averages
     /// each channel of the four samples, with no alpha division. This allocates
     /// a staging buffer, submits and waits. It must stay outside any measured
     /// draw endpoint.
@@ -173,7 +173,7 @@ impl DepthTargets {
 /// the fragment stage stored. It is valid only for encoded premultiplied
 /// values; a linear premultiplied buffer must be divided before it is encoded.
 /// A straight target needs no division, so
-/// [`crate::render::output::ExportMode::for_representation`] chooses whether
+/// [`crate::render::core::target::ExportMode::for_representation`] chooses whether
 /// this runs. Callers must not demultiply a second time.
 pub(crate) fn demultiply_stored(rgba: &[u8]) -> Vec<u8> {
     let mut straight = rgba.to_vec();

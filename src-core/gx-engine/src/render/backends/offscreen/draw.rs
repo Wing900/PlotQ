@@ -2,7 +2,7 @@
 
 use crate::render::{
     DrawCpuStages, OffscreenRenderer, RenderError,
-    line::{
+    primitives::stroke::{
         CurveRenderRequest, CurveStatus, LineEncodeStats, LineFrameStats, LineRenderRequest,
         LineTargetInfo,
     },
@@ -304,7 +304,7 @@ impl OffscreenRenderer {
 mod tests {
     use crate::model::{Line2D, LineData, LineId, LineStyle};
     use crate::render::core::diagnostics::completion::{ensure_wait_finished, map_poll_error};
-    use crate::render::line::{
+    use crate::render::primitives::stroke::{
         LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
     };
     use crate::render::{Antialiasing, OffscreenRenderer, RenderError, RendererConfig};
@@ -395,7 +395,7 @@ mod tests {
 
     fn draw_prepared(
         renderer: &mut OffscreenRenderer,
-        plan: &crate::render::line::LineFramePlan,
+        plan: &crate::render::primitives::stroke::LineFramePlan,
     ) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
         let mut encoder = renderer
             .device
@@ -484,7 +484,7 @@ mod tests {
     fn prepare(
         renderer: &mut OffscreenRenderer,
         request: LineRenderRequest<'_>,
-    ) -> Result<crate::render::line::LineFramePlan, Box<dyn std::error::Error>> {
+    ) -> Result<crate::render::primitives::stroke::LineFramePlan, Box<dyn std::error::Error>> {
         Ok(renderer.line.prepare_frame(
             &renderer.device,
             &renderer.queue,

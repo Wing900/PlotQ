@@ -1,4 +1,4 @@
-//! GX-T3 reference text overlay contracts.
+﻿//! GX-T3 reference text overlay contracts.
 //!
 //! CPU cases run everywhere. Device cases require `GX_GPU_TESTS=1`; without it
 //! they print `gx-gpu-tests=off` and the acceptance gate records NOT_RUN.
@@ -13,7 +13,7 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::text::{
+use matplotlib_gx_core::render::primitives::text::{
     GlyphonPlacement, TextAreaSpec, TextRenderError, distinct_buffers,
 };
 use matplotlib_gx_core::text::{StyleKey, TextLimits, TextService, TextStyle, TextWrap};
@@ -47,7 +47,7 @@ fn gpu_enabled() -> bool {
     std::env::var("GX_GPU_TESTS").is_ok_and(|value| value == "1")
 }
 
-// ── Coordinate conversion ──────────────────────────────────────────────────
+// 鈹€鈹€ Coordinate conversion 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn baseline_anchor_flips_y_and_subtracts_the_ascent() {
@@ -68,7 +68,7 @@ fn a_label_at_the_gx_origin_lands_on_the_target_bottom() {
     assert_eq!(placement.top, 480.0);
 }
 
-// ── Spec construction ──────────────────────────────────────────────────────
+// 鈹€鈹€ Spec construction 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn a_spec_carries_the_shaped_handle_and_its_placement() {
@@ -102,15 +102,15 @@ fn building_specs_never_shapes() {
 #[test]
 fn a_shaped_layout_keeps_its_source_text() {
     let mut service = service();
-    let (shaped, _status) = service.measure_handle("温度", style()).expect("shapes");
-    assert_eq!(shaped.text(), "温度");
+    let (shaped, _status) = service.measure_handle("娓╁害", style()).expect("shapes");
+    assert_eq!(shaped.text(), "娓╁害");
 }
 
-// ── Errors ─────────────────────────────────────────────────────────────────
+// 鈹€鈹€ Errors 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn an_empty_overlay_is_rejected() {
-    let error = matplotlib_gx_core::render::text::validate_specs(&[], 800)
+    let error = matplotlib_gx_core::render::primitives::text::validate_specs(&[], 800)
         .expect_err("an empty overlay has nothing to draw");
     assert_eq!(error, TextRenderError::EmptyOverlay);
 }
@@ -120,12 +120,12 @@ fn a_spec_left_of_the_target_is_rejected() {
     let mut service = service();
     let (shaped, _status) = service.measure_handle("x", style()).expect("shapes");
     let spec = TextAreaSpec::from_top_left(Arc::clone(&shaped), -5.0, 10.0, 600, [0, 0, 0, 255]);
-    let error = matplotlib_gx_core::render::text::validate_specs(&[spec], 800)
+    let error = matplotlib_gx_core::render::primitives::text::validate_specs(&[spec], 800)
         .expect_err("a negative pen start lies outside the target");
     assert!(matches!(error, TextRenderError::OutsideTarget { .. }));
 }
 
-// ── Device cases ───────────────────────────────────────────────────────────
+// 鈹€鈹€ Device cases 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn device_receipt() {
@@ -162,7 +162,7 @@ fn a_text_overlay_draws_into_the_curve_target() {
         return;
     }
     use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-    use matplotlib_gx_core::render::line::{
+    use matplotlib_gx_core::render::primitives::stroke::{
         CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
     };
     use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
@@ -300,11 +300,11 @@ fn a_hidden_label_never_reaches_the_overlay() {
     );
 }
 
-// ── Final colour target ────────────────────────────────────────────────────
+// 鈹€鈹€ Final colour target 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn the_final_target_is_the_depth_resolve_format() {
-    use matplotlib_gx_core::render::output::{ColorRepresentation, FinalColorTarget};
+    use matplotlib_gx_core::render::core::target::{ColorRepresentation, FinalColorTarget};
 
     let target = FinalColorTarget::new(800, 600);
     assert_eq!(target.format(), wgpu::TextureFormat::Rgba8Unorm);
@@ -325,7 +325,7 @@ fn the_final_target_is_the_depth_resolve_format() {
 
 #[test]
 fn the_text_blend_needs_no_conversion_pass() {
-    use matplotlib_gx_core::render::output::{ColorRepresentation, TextBlend, TextColorSpace};
+    use matplotlib_gx_core::render::core::target::{ColorRepresentation, TextBlend, TextColorSpace};
 
     let blend = TextBlend::for_representation(ColorRepresentation::PremultipliedEncoded);
     assert_eq!(blend, TextBlend::PREMULTIPLIED_ENCODED);
@@ -345,7 +345,7 @@ fn the_text_blend_needs_no_conversion_pass() {
 
 #[test]
 fn every_representation_selects_a_matching_export_mode() {
-    use matplotlib_gx_core::render::output::{ColorRepresentation, ExportMode};
+    use matplotlib_gx_core::render::core::target::{ColorRepresentation, ExportMode};
 
     assert_eq!(
         ExportMode::for_representation(ColorRepresentation::StraightEncoded),
@@ -359,7 +359,7 @@ fn every_representation_selects_a_matching_export_mode() {
 
 #[test]
 fn export_keeps_alpha_and_zeroes_a_transparent_pixel() {
-    use matplotlib_gx_core::render::output::{
+    use matplotlib_gx_core::render::core::target::{
         ExportMode, FinalColorTarget, OutputError, straight_rgba,
     };
 
@@ -386,7 +386,7 @@ fn text_on_the_final_target_reaches_readback_and_present() {
     }
     use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
     use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-    use matplotlib_gx_core::render::line::{
+    use matplotlib_gx_core::render::primitives::stroke::{
         CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
     };
     use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
@@ -479,7 +479,7 @@ fn a_depth_frame_is_one_submit_and_one_depth_pass() {
     }
     use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
     use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-    use matplotlib_gx_core::render::line::{
+    use matplotlib_gx_core::render::primitives::stroke::{
         CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
     };
     use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
@@ -567,7 +567,7 @@ fn a_failed_coordinated_frame_publishes_no_report() {
     }
     use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
     use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-    use matplotlib_gx_core::render::line::{
+    use matplotlib_gx_core::render::primitives::stroke::{
         CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
     };
     use matplotlib_gx_core::render::{
@@ -687,7 +687,7 @@ fn a_depth_overlay_without_an_encoded_frame_is_rejected() {
     ));
 }
 
-// ── Style identity ─────────────────────────────────────────────────────────
+// 鈹€鈹€ Style identity 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
 #[test]
 fn one_style_key_carries_every_shaping_input() {

@@ -10,7 +10,7 @@ mod arena_protocol_tests;
 
 use crate::render::{
     Antialiasing, OffscreenRenderer, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
-    line::LineRenderer, multisample_view, srgb8_to_linear,
+    multisample_view, primitives::stroke::LineRenderer, srgb8_to_linear,
 };
 
 impl OffscreenRenderer {

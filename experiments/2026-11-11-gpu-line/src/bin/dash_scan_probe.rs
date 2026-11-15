@@ -1,4 +1,4 @@
-//! Diagnostic scan-granularity probe for dashed lines.
+﻿//! Diagnostic scan-granularity probe for dashed lines.
 //!
 //! Compares one long dash run against many shorter finite runs with the same
 //! total point count and one indirect draw. Both variants execute the same dash
@@ -12,7 +12,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
 use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};

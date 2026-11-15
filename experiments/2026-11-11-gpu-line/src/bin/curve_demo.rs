@@ -1,4 +1,4 @@
-//! Simple GPU curve demonstration.
+﻿//! Simple GPU curve demonstration.
 //!
 //! Draws one quadratic path, one cubic path with an inflection, one mixed
 //! line/curve path and one two-subpath path through the product
@@ -12,7 +12,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineJoin, LineView,
 };
 use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};

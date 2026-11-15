@@ -1,4 +1,4 @@
-//! Offscreen GPU line performance probe.
+﻿//! Offscreen GPU line performance probe.
 //!
 //! Runs one workload serially: static redraw, view pan/zoom, or full data
 //! update. Every frame uses the stamped draw + explicit readback path, so GPU
@@ -15,7 +15,7 @@ use std::process::Command;
 use std::time::Instant;
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
+use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
@@ -343,7 +343,7 @@ fn view_for(workload: Workload, frame: usize) -> Result<LineView> {
     )?)
 }
 
-fn stats_json(stats: matplotlib_gx_core::render::line::LineDrawStats) -> serde_json::Value {
+fn stats_json(stats: matplotlib_gx_core::render::primitives::stroke::LineDrawStats) -> serde_json::Value {
     serde_json::json!({
         "line_count": stats.line_count,
         "point_count": stats.point_count,

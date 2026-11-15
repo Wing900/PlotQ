@@ -1,4 +1,4 @@
-//! GX-T3 measurement driver: stock glyphon text on a real chart.
+﻿//! GX-T3 measurement driver: stock glyphon text on a real chart.
 //!
 //! The scene is one curve, a real x axis and y axis solved through the T2
 //! layout, a horizontal title and Chinese axis names. Text goes through the
@@ -48,11 +48,11 @@ use std::time::{Duration, Instant};
 
 use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
 use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
 };
-use matplotlib_gx_core::render::output::{ExportMode, FinalColorTarget, straight_rgba};
-use matplotlib_gx_core::render::text::TextAreaSpec;
+use matplotlib_gx_core::render::core::target::{ExportMode, FinalColorTarget, straight_rgba};
+use matplotlib_gx_core::render::primitives::text::TextAreaSpec;
 use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderImage, RendererConfig};
 use matplotlib_gx_core::solve::OffsetMode;
 use matplotlib_gx_core::solve::axes::layout::{AxisRoundWork, ServiceMeasurer, layout_once};
@@ -427,9 +427,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         [0, 0, 0, 255],
     );
 
-    let title = "GX-T3 文字基线";
-    let x_name = "时间 (s)";
-    let y_name = "温度 (°C)";
+    let title = "GX-T3 鏂囧瓧鍩虹嚎";
+    let x_name = "鏃堕棿 (s)";
+    let y_name = "娓╁害 (掳C)";
     let title_shaped = Arc::new(service.measure_handle(title, title_style)?.0);
     let x_name_shaped = Arc::new(service.measure_handle(x_name, label_style)?.0);
     let y_name_shaped = Arc::new(service.measure_handle(y_name, label_style)?.0);
@@ -1447,7 +1447,7 @@ fn run_transparency_scene(
         italic: false,
         wrap: TextWrap::None,
     };
-    let text = "GX 透明文字验证";
+    let text = "GX 閫忔槑鏂囧瓧楠岃瘉";
     let (shaped, _) = service.measure_handle(text, label_style)?;
     let specs = vec![TextAreaSpec::from_top_left(
         shaped, 120.0, 200.0, HEIGHT, text_color,
@@ -1591,7 +1591,7 @@ fn out_dir_marker() -> Result<PathBuf, Box<dyn std::error::Error>> {
         .ok_or("run directory was never recorded")?)
 }
 
-fn depth_representation() -> matplotlib_gx_core::render::output::ColorRepresentation {
+fn depth_representation() -> matplotlib_gx_core::render::core::target::ColorRepresentation {
     matplotlib_gx_core::render::depth::DEPTH_COLOR_REPRESENTATION
 }
 

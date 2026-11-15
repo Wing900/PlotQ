@@ -1,4 +1,4 @@
-//! Frozen input scenes for the bulk-update experiment.
+﻿//! Frozen input scenes for the bulk-update experiment.
 //!
 //! Every scene is a deterministic function of its id, so two arms can run the
 //! same frame sequence without shipping input files. The formulas match
@@ -15,7 +15,7 @@
 //! `View` and `Style` scenes change something other than the data, which is
 //! what tells a point-upload optimisation from a uniform one.
 
-use matplotlib_gx_core::render::line::LineCap;
+use matplotlib_gx_core::render::primitives::stroke::LineCap;
 
 /// Target width in physical pixels.
 pub const WIDTH: u32 = 640;

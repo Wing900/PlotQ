@@ -1,4 +1,4 @@
-//! C04 composite stage-cost probe.
+﻿//! C04 composite stage-cost probe.
 //!
 //! This binary answers one question: for the frozen `timing-alpha` and
 //! `timing-geometry` workloads, how much of the measured frame is spent in
@@ -57,7 +57,7 @@ use matplotlib_gx_core::model::{
     PathUpdate,
 };
 use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };
@@ -630,8 +630,8 @@ fn point(command: &Command, index: usize) -> Result<[f64; 2], String> {
         .ok_or_else(|| format!("command {} is missing point {index}", command.code))
 }
 
-fn parse_cap(text: &str) -> Result<matplotlib_gx_core::render::line::LineCap, String> {
-    use matplotlib_gx_core::render::line::LineCap;
+fn parse_cap(text: &str) -> Result<matplotlib_gx_core::render::primitives::stroke::LineCap, String> {
+    use matplotlib_gx_core::render::primitives::stroke::LineCap;
     match text {
         "butt" => Ok(LineCap::Butt),
         "round" => Ok(LineCap::Round),
@@ -640,8 +640,8 @@ fn parse_cap(text: &str) -> Result<matplotlib_gx_core::render::line::LineCap, St
     }
 }
 
-fn parse_join(text: &str) -> Result<matplotlib_gx_core::render::line::LineJoin, String> {
-    use matplotlib_gx_core::render::line::LineJoin;
+fn parse_join(text: &str) -> Result<matplotlib_gx_core::render::primitives::stroke::LineJoin, String> {
+    use matplotlib_gx_core::render::primitives::stroke::LineJoin;
     match text {
         "miter" => Ok(LineJoin::Miter),
         "round" => Ok(LineJoin::Round),

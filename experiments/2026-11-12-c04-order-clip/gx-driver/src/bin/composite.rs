@@ -1,4 +1,4 @@
-//! C04 transparent composite candidate entry.
+﻿//! C04 transparent composite candidate entry.
 //!
 //! Usage:
 //!
@@ -35,7 +35,7 @@ use matplotlib_gx_core::model::{
     Line2D, LineData, LineId, LineStyle, Path2D, PathCommand, PathData, PathId,
 };
 use matplotlib_gx_core::render::composite::{Background, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };

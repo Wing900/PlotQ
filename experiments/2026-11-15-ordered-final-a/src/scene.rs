@@ -1,4 +1,4 @@
-//! Neutral C04 image scene file: types, validation and small parsers.
+﻿//! Neutral C04 image scene file: types, validation and small parsers.
 //!
 //! The file is owned by this task. Both image entries read it and neither
 //! derives geometry from the other: clip rectangles and Artist points are
@@ -7,7 +7,7 @@
 use std::error::Error;
 use std::fmt;
 
-use matplotlib_gx_core::render::line::{LineCap, LineJoin};
+use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineJoin};
 
 /// Driver result alias.
 pub type Result<T> = std::result::Result<T, Box<dyn Error>>;

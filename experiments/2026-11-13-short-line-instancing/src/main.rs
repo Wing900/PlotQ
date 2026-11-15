@@ -1,4 +1,4 @@
-//! Single-owner short-line instancing experiment driver.
+﻿//! Single-owner short-line instancing experiment driver.
 //!
 //! Four arms share one frozen input, one target size and one timing endpoint:
 //!
@@ -40,14 +40,15 @@ use matplotlib_gx_core::draw::clip::ClipRect;
 use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate, Revision};
 use matplotlib_gx_core::render::RenderImage as ProductImage;
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineError, LineInstancing, LineJoin, LinePreparer, LineRenderRequest,
     LineView, PrepareLimits,
 };
 use matplotlib_gx_core::render::{
     Antialiasing, DepthFrameReport, OffscreenRenderer, RenderError, RendererConfig, RendererInfo,
-    StorageStrategy, UploadSource, UploadTraceEntry,
+    StorageStrategy,
 };
+use matplotlib_gx_core::render::core::memory::upload::{UploadSource, UploadTraceEntry};
 use serde::Serialize;
 
 use batch::{

@@ -2,9 +2,9 @@
 //!
 //! This module is compiled only with the crate feature `gpu`; model, solve and
 //! geometry stay device-independent. The line drawing entry is
-//! [`line::LineRenderer`]: CPU preparation, resident point buffers and static
-//! WGSL expansion. The deleted CPU/lyon stroke mesh pipeline has no
-//! compatibility entry.
+//! [`primitives::stroke::LineRenderer`]: CPU preparation, resident point
+//! buffers and static WGSL expansion. The deleted CPU/lyon stroke mesh
+//! pipeline has no compatibility entry.
 //!
 //! Coordinate mapping is explicit: line points use bottom-left display pixels
 //! in `[0, width] x [0, height]`. The shader maps them to NDC with
@@ -19,50 +19,19 @@
 
 use std::fmt;
 
+use self::core::memory::arena::ArenaStats;
+#[cfg(feature = "experimental-depth")]
+use self::primitives::stroke::PrepareProbe;
+use self::primitives::stroke::LineRenderer;
+#[cfg(feature = "gpu-text")]
+use self::primitives::text::{TextRenderStats, TextResources};
+
 /// GPU primitive implementations: preparation and encoding only.
 ///
 /// A primitive never creates a surface, never submits a queue and never reads
 /// back pixels. It consumes the core memory/target facilities and encodes into
 /// the pass a backend hands it.
 pub mod primitives;
-
-/// Polyline stroke primitive (historical `render::line` path).
-///
-/// The single truth now lives in [`primitives::stroke`]; this module keeps the
-/// historical `render::line` import paths compiling during the core/primitives
-/// decoupling.
-pub mod line {
-    pub use crate::render::primitives::stroke::{
-        AGG_CURVE_TOLERANCE_PX, CurveCommand, CurveLimits, CurvePreparer, CurveRenderRequest,
-        CurveStatus, CurveTolerance, DEFAULT_CURVE_TOLERANCE_PX, DEFAULT_MAX_CURVE_COMMANDS,
-        DEFAULT_MAX_CURVE_POINTS, DEFAULT_MAX_SEGMENTS_PER_CURVE, DEFAULT_MAX_SUBDIVISION_DEPTH,
-        LineAppearance, LineCapabilities, LineCap, LineComputeStats, LineDash, LineDrawStats,
-        LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing, LineJoin,
-        LinePreparer, LinePrecision, LineRenderRequest, LineRenderer, LineRendererInstance,
-        LineResourcePlan, LineSlotKind, LineSupport, LineTargetInfo, LineView,
-        MAX_DASH_INTERVALS, MAX_SUBDIVISION_DEPTH, PrepareCurveOutcome, PrepareLimits,
-        PrepareOutcome, PreparedCurve, PreparedLine,
-    };
-    #[cfg(feature = "experimental-depth")]
-    pub use crate::render::primitives::stroke::PrepareProbe;
-    #[cfg(feature = "experimental-depth")]
-    pub(crate) use crate::render::primitives::stroke::{
-        DepthStages, slot_draws_instanced,
-    };
-}
-
-/// Text primitive (historical `render::text` path).
-///
-/// The single truth now lives in [`primitives::text`]; this module keeps the
-/// historical `render::text` import paths compiling during the core/primitives
-/// decoupling.
-#[cfg(feature = "gpu-text")]
-pub mod text {
-    pub use crate::render::primitives::text::{
-        BufferKey, GlyphonPlacement, TextAreaSpec, TextOverlay, TextRenderError, TextRenderStats,
-        TextResources, atlas_color_mode, distinct_buffers, validate_specs,
-    };
-}
 
 /// Leaf contracts shared by the render routes.
 ///
@@ -71,46 +40,10 @@ pub mod text {
 /// waits. The modules here depend on no other render module.
 pub mod core;
 
-/// Shared GPU storage arena for solid lines.
-///
-/// The single truth now lives in [`core::memory::arena`]; this module keeps
-/// the historical `render::buffer_arena` import paths compiling during the
-/// core/primitives decoupling.
-pub mod buffer_arena {
-    pub use crate::render::core::memory::arena::ArenaStats;
-}
-
-/// Frame-scoped resource uploads.
-///
-/// The single truth now lives in [`core::memory::upload`]; this module keeps
-/// the historical `render::upload` import paths compiling during the
-/// core/primitives decoupling.
-pub mod upload {
-    pub use crate::render::core::memory::upload::{UploadSource, UploadTraceEntry};
-}
-
-/// Process-wide GPU resource creation counters.
-///
-/// The single truth now lives in [`core::diagnostics::counters`]; this module
-/// keeps the historical `render::counters` import paths compiling during the
-/// core/primitives decoupling.
-pub mod counters {
-    pub use crate::render::core::diagnostics::counters::{ResourceCounters, snapshot};
-}
-
 pub use config::{RendererConfig, StorageStrategy};
 
 #[cfg(feature = "experimental-depth")]
 pub mod depth;
-
-/// Shared final-colour contract for the depth route's final target.
-///
-/// Compiles with `experimental-depth`, which owns the storage it describes.
-/// The one glyphon-dependent accessor, [`output::TextBlend::color_mode`], is
-/// gated on `gpu-text` inside the module, so a build without text still gets
-/// the representation, the target and the export boundary.
-#[cfg(feature = "experimental-depth")]
-pub mod output;
 
 mod config;
 mod diagnostics;
@@ -124,14 +57,13 @@ pub mod backends;
 #[cfg(feature = "experimental-depth")]
 pub use depth::{DepthFrameReport, DepthUnsupported};
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
-pub use line::{
+pub use primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
     LineRenderRequest, LineRendererInstance, LineTargetInfo, LineView,
 };
 pub use backends::readback::ReadbackTiming;
 pub use backends::surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
-pub use upload::{UploadSource, UploadTraceEntry};
 
 /// Target texture format used for the offscreen color target.
 pub const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
@@ -284,7 +216,7 @@ pub struct OffscreenRenderer {
     info: RendererInfo,
     device: wgpu::Device,
     queue: wgpu::Queue,
-    line: line::LineRenderer,
+    line: LineRenderer,
     multisampled: Option<wgpu::TextureView>,
     resolved: wgpu::Texture,
     resolved_view: wgpu::TextureView,
@@ -298,8 +230,8 @@ pub struct OffscreenRenderer {
     last_draw_cpu: Option<DrawCpuStages>,
     timestamp_support: bool,
     timestamp_probe: Option<diagnostics::TimestampProbe>,
-    last_line_stats: Option<line::LineDrawStats>,
-    last_frame_stats: Option<line::LineFrameStats>,
+    last_line_stats: Option<LineDrawStats>,
+    last_frame_stats: Option<LineFrameStats>,
     #[cfg(feature = "experimental-depth")]
     depth: Option<depth::DepthRoute>,
     #[cfg(feature = "experimental-depth")]
@@ -314,13 +246,13 @@ pub struct OffscreenRenderer {
     #[cfg(feature = "experimental-depth")]
     depth_frame_encoded: bool,
     #[cfg(feature = "experimental-depth")]
-    last_prepare_probe: Option<line::PrepareProbe>,
+    last_prepare_probe: Option<PrepareProbe>,
     #[cfg(feature = "gpu-text")]
-    text: Option<text::TextResources>,
+    text: Option<TextResources>,
     #[cfg(feature = "gpu-text")]
-    last_text_stats: Option<text::TextRenderStats>,
+    last_text_stats: Option<TextRenderStats>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
-    depth_text: Option<text::TextResources>,
+    depth_text: Option<TextResources>,
 }
 
 impl OffscreenRenderer {
@@ -342,7 +274,7 @@ impl OffscreenRenderer {
     /// This keeps the historical prepare-only meaning. Use
     /// [`Self::last_frame_stats`] for actual encoded draws, scissor sets and
     /// compute counters.
-    pub fn last_line_stats(&self) -> Option<line::LineDrawStats> {
+    pub fn last_line_stats(&self) -> Option<LineDrawStats> {
         self.last_line_stats
     }
 
@@ -352,18 +284,18 @@ impl OffscreenRenderer {
     /// `pack`, so they add up to it. A frame prepared by a route that does not
     /// stamp the probe reports `None`.
     #[cfg(feature = "experimental-depth")]
-    pub fn last_line_probe(&self) -> Option<line::PrepareProbe> {
+    pub fn last_line_probe(&self) -> Option<PrepareProbe> {
         self.last_prepare_probe
     }
 
     /// Prepare, compute and encode counters for the most recent successful
     /// frame.
-    pub fn last_frame_stats(&self) -> Option<line::LineFrameStats> {
+    pub fn last_frame_stats(&self) -> Option<LineFrameStats> {
         self.last_frame_stats
     }
 
     /// Shared-arena counters, or `None` for a renderer built without the arena.
-    pub fn arena_stats(&self) -> Option<buffer_arena::ArenaStats> {
+    pub fn arena_stats(&self) -> Option<ArenaStats> {
         self.line.arena_stats()
     }
 

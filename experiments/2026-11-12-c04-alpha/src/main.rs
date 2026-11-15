@@ -1,4 +1,4 @@
-//! C04 transparent frame executor contract harness.
+﻿//! C04 transparent frame executor contract harness.
 //!
 //! This binary is device-free by default. `--contract`, `--export` and
 //! `--present` exercise the pure schedule, the storage-protocol conversion and
@@ -23,7 +23,7 @@ use matplotlib_gx_core::render::composite::{
     present_supported, ring_capacity_for,
 };
 use matplotlib_gx_core::render::coverage::{CoverageError, CoveragePipelines};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
 use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};

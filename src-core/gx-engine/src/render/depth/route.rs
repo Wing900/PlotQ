@@ -1,7 +1,7 @@
-//! One reusable depth-route execution state: pipelines plus attachments.
+﻿//! One reusable depth-route execution state: pipelines plus attachments.
 
 use crate::draw::clip::ScissorAction;
-use crate::render::line::{
+use crate::render::primitives::stroke::{
     DepthStages, LineError, LineFramePlan, LineRenderer, LineTargetInfo, slot_draws_instanced,
 };
 use crate::render::{RenderError, RenderImage};
@@ -157,7 +157,7 @@ impl DepthRoute {
     /// conversion is [`super::targets::demultiply_stored`], which divides the
     /// encoded channels by alpha once. That division is the correct and only
     /// inverse for this target; callers must not demultiply a second time.
-    /// Use [`crate::render::output::ExportMode::for_representation`] to choose
+    /// Use [`crate::render::core::target::ExportMode::for_representation`] to choose
     /// the export boundary's mode from the contract.
     pub(crate) fn readback_straight(
         &self,

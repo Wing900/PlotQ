@@ -25,7 +25,7 @@
 
 use crate::render::{
     OffscreenRenderer, RenderError, TARGET_FORMAT,
-    text::{TextAreaSpec, TextOverlay, TextRenderStats, TextResources},
+    primitives::text::{TextAreaSpec, TextOverlay, TextRenderStats, TextResources},
 };
 use crate::text::TextService;
 

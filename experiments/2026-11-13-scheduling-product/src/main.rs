@@ -1,4 +1,4 @@
-//! Round-3 product verification driver.
+﻿//! Round-3 product verification driver.
 //!
 //! Builds against the live product tree (`src-core/gx-engine`), never a frozen
 //! copy. It reads the frozen `gx.scheduling.workload/1` inputs and writes
@@ -32,7 +32,7 @@ use matplotlib_gx_core::draw::clip::ClipRect;
 use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::line::{LineCap, LineDash, LineJoin};
+use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
 use matplotlib_gx_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RenderImage,
     RendererConfig, counters,

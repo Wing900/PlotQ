@@ -1,4 +1,4 @@
-//! Pure support checks for the ordered MSAA depth route.
+﻿//! Pure support checks for the ordered MSAA depth route.
 //!
 //! These checks run before prepare, resource creation or submission, so an
 //! unsupported frame fails without touching ordered-route state.
@@ -6,7 +6,7 @@
 use std::fmt;
 
 use crate::draw::frame::FrameSlot;
-use crate::render::line::{CurveRenderRequest, LineRenderRequest};
+use crate::render::primitives::stroke::{CurveRenderRequest, LineRenderRequest};
 
 /// Why a frame cannot use the ordered MSAA depth route.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -137,7 +137,7 @@ pub fn check_slots(
 mod tests {
     use super::DepthUnsupported;
     use crate::model::{Line2D, LineData, LineId, LineStyle};
-    use crate::render::line::{LineCap, LineDash, LineJoin, LineRenderRequest, LineView};
+    use crate::render::primitives::stroke::{LineCap, LineDash, LineJoin, LineRenderRequest, LineView};
 
     type TestResult = Result<(), Box<dyn std::error::Error>>;
 

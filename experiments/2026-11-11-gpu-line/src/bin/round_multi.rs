@@ -1,4 +1,4 @@
-//! Multi-run / multi-line Round workload probe.
+﻿//! Multi-run / multi-line Round workload probe.
 //!
 //! This experiment caller reuses the product `OffscreenRenderer` and its
 //! render-target completion endpoint. It does not read pixels. Each input
@@ -13,7 +13,7 @@ use std::process::Command;
 use std::time::{Duration, Instant};
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::line::{LineAppearance, LineCap, LineJoin, LineView};
+use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
 use matplotlib_gx_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };

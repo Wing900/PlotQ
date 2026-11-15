@@ -1,7 +1,7 @@
-//! Product integration regressions. GPU cases are compiled but opt-in to run.
+﻿//! Product integration regressions. GPU cases are compiled but opt-in to run.
 
 use super::*;
-use matplotlib_gx_core::render::line::{LineCap, LineDash, LineJoin};
+use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 

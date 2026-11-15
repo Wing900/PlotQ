@@ -1,4 +1,4 @@
-//! Ordered MSAA depth route for translucent offscreen frames (experimental).
+﻿//! Ordered MSAA depth route for translucent offscreen frames (experimental).
 //!
 //! [`OffscreenRenderer::draw_frame_depth`] is the forced entry: it checks the
 //! frame against the depth route's support matrix, prepares the frame through
@@ -14,15 +14,15 @@
 use std::time::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
-use crate::render::UploadTraceEntry;
+use crate::render::core::memory::upload::UploadTraceEntry;
 use crate::render::depth::{
     DepthFrameReport, DepthRoute, DepthUnsupported, check_slots, check_support, encoded_clear,
 };
-use crate::render::line::{
+use crate::render::primitives::stroke::{
     CurveRenderRequest, LineFramePlan, LineInstancing, LineRenderRequest, LineTargetInfo,
 };
 #[cfg(feature = "gpu-text")]
-use crate::render::text::TextOverlay;
+use crate::render::primitives::text::TextOverlay;
 use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage};
 
 /// One prepared depth frame, waiting for its encode and its single submit.

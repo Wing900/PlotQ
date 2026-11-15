@@ -1,4 +1,4 @@
-//! Typed rejection checks for the current GPU line boundary.
+﻿//! Typed rejection checks for the current GPU line boundary.
 //!
 //! This creates a real DX12 device and pipelines, then exercises unsupported
 //! style, precision, target, duplicate-ID and stale-frame-plan paths. It does
@@ -12,7 +12,7 @@ use std::path::PathBuf;
 
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
 use matplotlib_gx_core::render::TARGET_FORMAT;
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineError, LineJoin, LineRenderRequest, LineRenderer, LineTargetInfo,
     LineView,
 };

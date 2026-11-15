@@ -7,7 +7,7 @@
 use crate::model::{
     Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
 };
-use crate::render::line::{
+use crate::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash, LineError,
     LineFramePlan, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
 };

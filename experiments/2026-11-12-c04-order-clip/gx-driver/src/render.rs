@@ -1,4 +1,4 @@
-//! Real GX candidate entry: neutral scene -> ordered clipped frame -> PNG.
+﻿//! Real GX candidate entry: neutral scene -> ordered clipped frame -> PNG.
 //!
 //! The driver builds the same slot metadata the product validates, checks the
 //! resolved order and scissor against the scene file *before* drawing, then
@@ -13,7 +13,7 @@ use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
 use matplotlib_gx_core::model::{
     Line2D, LineData, LineId, LineStyle, Path2D, PathCommand, PathData, PathId,
 };
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineDrawStats,
     LineRenderRequest, LineView,
 };

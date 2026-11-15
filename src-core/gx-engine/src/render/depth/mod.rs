@@ -1,4 +1,4 @@
-//! Ordered MSAA depth route for translucent 2D lines (experimental).
+﻿//! Ordered MSAA depth route for translucent 2D lines (experimental).
 //!
 //! One MSAA4 `Rgba8Unorm` color target, one same-size MSAA4 `Depth32Float`
 //! target and one single-sample `Rgba8Unorm` resolve target are reused across
@@ -18,7 +18,7 @@
 //! remains.
 //!
 //! The route borrows the renderer's existing device, queue and
-//! [`crate::render::line::LineRenderer`]. It never creates a second device and
+//! [`crate::render::primitives::stroke::LineRenderer`]. It never creates a second device and
 //! never performs a readback or a queue wait on the draw path.
 //!
 //! Support is deliberately narrow: MSAA4, any background alpha including a

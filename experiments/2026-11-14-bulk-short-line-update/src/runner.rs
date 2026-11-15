@@ -1,4 +1,4 @@
-//! One product arm over one frozen scene.
+﻿//! One product arm over one frozen scene.
 //!
 //! Every arm runs the same product entry, the same target size and the same
 //! input sequence. Arms differ only in two renderer switches:
@@ -22,7 +22,7 @@ use std::time::{Duration, Instant};
 
 use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
 use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::line::{LineAppearance, LineRenderRequest, LineView};
+use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
 use matplotlib_gx_core::render::{
     Antialiasing, DepthFrameReport, LineInstancing, OffscreenRenderer, RenderError, RendererConfig,
     RendererInfo, StorageStrategy,

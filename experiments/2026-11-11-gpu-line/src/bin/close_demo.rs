@@ -1,4 +1,4 @@
-//! Simple closed-path demonstration.
+﻿//! Simple closed-path demonstration.
 //!
 //! Draws one closed path that mixes a straight edge, a cubic and a quadratic
 //! through the product `OffscreenRenderer`. The closing segment runs from the
@@ -13,7 +13,7 @@ use std::io::Write;
 use std::path::PathBuf;
 
 use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use matplotlib_gx_core::render::line::{
+use matplotlib_gx_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineJoin, LineView,
 };
 use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};

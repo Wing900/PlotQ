@@ -1,4 +1,4 @@
-//! Frozen scene definitions for the short-line instancing experiment.
+﻿//! Frozen scene definitions for the short-line instancing experiment.
 //!
 //! The main matrix and the three cross/dense/self scenes reproduce the exact
 //! integer formulas of
@@ -7,7 +7,7 @@
 //! scenes isolate one state change each.
 
 use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::render::line::{LineCap, LineDash, LineJoin};
+use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
 
 /// Target width in physical pixels, matching the scheduling experiment.
 pub const WIDTH: u32 = 640;

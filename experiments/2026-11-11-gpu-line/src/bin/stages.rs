@@ -1,4 +1,4 @@
-//! Diagnostic stage split for the render-target-completion line endpoint.
+﻿//! Diagnostic stage split for the render-target-completion line endpoint.
 //!
 //! This binary is intentionally separate from the official paired benchmark:
 //! it wraps the render pass with GPU timestamps and resolves them after the
@@ -10,7 +10,7 @@ use matplotlib_gx_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::{
         Antialiasing, CompletionTiming, LineRenderRequest, OffscreenRenderer, RendererConfig,
-        line::{LineAppearance, LineCap, LineJoin, LineView},
+        primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView},
     },
 };
 use serde::Deserialize;
@@ -187,7 +187,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 fn sample_json(
     frame: usize,
     timing: CompletionTiming,
-    stats: matplotlib_gx_core::render::line::LineDrawStats,
+    stats: matplotlib_gx_core::render::primitives::stroke::LineDrawStats,
 ) -> serde_json::Value {
     json!({
         "frame": frame,
