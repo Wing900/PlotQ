@@ -1,9 +1,9 @@
-use std::{
+﻿use std::{
     sync::mpsc,
     time::{Duration, Instant},
 };
 
-use super::{OffscreenRenderer, RenderError, RenderImage};
+use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 
 /// CPU wall-clock durations for an explicit diagnostic readback.
 #[derive(Debug, Default)]
@@ -43,7 +43,7 @@ impl OffscreenRenderer {
     }
 
     /// Read pixels with phase timing and timestamp writes at indices 2 and 3.
-    pub(super) fn readback_timed_stamped(
+    pub(crate) fn readback_timed_stamped(
         &mut self,
         query_set: &wgpu::QuerySet,
     ) -> Result<(RenderImage, ReadbackTiming), RenderError> {
@@ -119,7 +119,7 @@ impl OffscreenRenderer {
             });
         let wait_started = TIMED.then(Instant::now);
         if SPIN {
-            super::diagnostics::wait_spin(&self.device, &submission)?;
+            crate::render::diagnostics::wait_spin(&self.device, &submission)?;
         } else {
             self.device
                 .poll(wgpu::PollType::Wait {

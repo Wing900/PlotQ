@@ -1,4 +1,4 @@
-#[cfg(feature = "experimental-depth")]
+﻿#[cfg(feature = "experimental-depth")]
 mod depth;
 mod draw;
 #[cfg(feature = "gpu-text")]
@@ -8,7 +8,7 @@ mod upload_tests;
 #[cfg(all(test, feature = "gpu"))]
 mod arena_protocol_tests;
 
-use super::{
+use crate::render::{
     Antialiasing, OffscreenRenderer, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
     line::LineRenderer, multisample_view, srgb8_to_linear,
 };

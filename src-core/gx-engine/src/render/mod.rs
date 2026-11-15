@@ -114,9 +114,12 @@ pub mod output;
 
 mod config;
 mod diagnostics;
-mod offscreen;
-mod readback;
-mod surface;
+/// Render backends: frame assembly and queue submit ownership.
+///
+/// Offscreen and surface each hold one frame-coordinator role over the
+/// shared device and the primitives; see [`backends`] for the boundary
+/// rules every backend obeys.
+pub mod backends;
 
 #[cfg(feature = "experimental-depth")]
 pub use depth::{DepthFrameReport, DepthUnsupported};
@@ -126,8 +129,8 @@ pub use line::{
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
     LineRenderRequest, LineRendererInstance, LineTargetInfo, LineView,
 };
-pub use readback::ReadbackTiming;
-pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
+pub use backends::readback::ReadbackTiming;
+pub use backends::surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
 pub use upload::{UploadSource, UploadTraceEntry};
 
 /// Target texture format used for the offscreen color target.

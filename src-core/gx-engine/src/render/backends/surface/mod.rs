@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use crate::draw::frame::FrameSlot;
 use crate::model::LineId;
 
-use super::{
+use crate::render::{
     DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT,
     line::{
         CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
@@ -287,7 +287,7 @@ impl<'window> SurfaceRenderer<'window> {
     pub fn draw_frame_ordered(
         &mut self,
         lines: &[LineRenderRequest<'_>],
-        paths: &[super::line::CurveRenderRequest<'_>],
+        paths: &[crate::render::line::CurveRenderRequest<'_>],
         slots: &[FrameSlot],
     ) -> Result<PresentOutcome, RenderError> {
         self.draw_frame_inner(lines, paths, Some(slots), false)

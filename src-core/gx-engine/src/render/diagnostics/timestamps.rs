@@ -3,7 +3,8 @@ use std::{
     time::{Duration, Instant},
 };
 
-use super::super::{OffscreenRenderer, ReadbackTiming, RenderError, RenderImage};
+use crate::render::backends::readback::ReadbackTiming;
+use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 use super::DrawCpuStages;
 use crate::render::line::{LineRenderRequest, LineTargetInfo};
 

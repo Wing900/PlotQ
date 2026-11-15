@@ -1,6 +1,6 @@
 ﻿use std::time::{Duration, Instant};
 
-use super::super::{
+use crate::render::{
     DrawCpuStages, OffscreenRenderer, RenderError,
     line::{
         CurveRenderRequest, CurveStatus, LineEncodeStats, LineFrameStats, LineRenderRequest,
