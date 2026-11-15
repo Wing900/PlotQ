@@ -51,8 +51,18 @@ pub mod line {
     };
 }
 
+/// Text primitive (historical `render::text` path).
+///
+/// The single truth now lives in [`primitives::text`]; this module keeps the
+/// historical `render::text` import paths compiling during the core/primitives
+/// decoupling.
 #[cfg(feature = "gpu-text")]
-pub mod text;
+pub mod text {
+    pub use crate::render::primitives::text::{
+        BufferKey, GlyphonPlacement, TextAreaSpec, TextOverlay, TextRenderError, TextRenderStats,
+        TextResources, atlas_color_mode, distinct_buffers, validate_specs,
+    };
+}
 
 /// Leaf contracts shared by the render routes.
 ///

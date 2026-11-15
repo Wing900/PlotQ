@@ -9,3 +9,5 @@
 //! Primitives are horizontal peers: no primitive imports another.
 
 pub mod stroke;
+#[cfg(feature = "gpu-text")]
+pub mod text;
