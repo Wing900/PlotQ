@@ -30,13 +30,13 @@ fn a_fresh_shadow_owns_nothing() {
 }
 
 #[test]
-fn claiming_a_lease_marks_padding_owned_and_zeroed() {
+fn claiming_a_lease_marks_payload_pending_until_restored() {
     let mut shadow = shadow(8);
     shadow
         .claim(0, 4)
         .unwrap_or_else(|error| panic!("claim: {error:?}"));
-    assert_eq!(shadow.owner(0), Some(ByteOwner::Padding));
-    assert_eq!(shadow.owner(3), Some(ByteOwner::Padding));
+    assert_eq!(shadow.owner(0), Some(ByteOwner::Pending));
+    assert_eq!(shadow.owner(3), Some(ByteOwner::Pending));
     assert_eq!(shadow.owner(4), Some(ByteOwner::Unowned));
     assert_eq!(shadow.payload(0, 4), Some(&[0_u8; 32][..]));
 }
@@ -92,7 +92,8 @@ fn adjacent_windows_merge_into_one_span() {
     shadow.note_dirty(0, 16);
     shadow.note_dirty(16, 16);
     shadow.note_dirty(32, 16);
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged, vec![DirtyWindow { offset: 0, len: 48 }]);
     assert_eq!(shadow.unowned_gap_bytes(), 0);
 }
@@ -108,7 +109,8 @@ fn an_unowned_gap_keeps_two_spans_and_is_counted() {
         .unwrap_or_else(|error| panic!("claim: {error:?}"));
     shadow.note_dirty(0, 16);
     shadow.note_dirty(32, 16);
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged.len(), 2);
     assert_eq!(merged[0], DirtyWindow { offset: 0, len: 16 });
     assert_eq!(
@@ -130,7 +132,8 @@ fn a_released_range_blocks_a_merge_that_used_to_be_legal() {
     shadow.release(2, 2);
     shadow.note_dirty(0, 16);
     shadow.note_dirty(32, 16);
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged.len(), 2);
     assert_eq!(shadow.unowned_gap_bytes(), 16);
 }
@@ -162,7 +165,8 @@ fn span_bytes_reads_exactly_the_merged_range() {
     shadow
         .write_payload(0, 4, &payload(4, 9))
         .unwrap_or_else(|error| panic!("write: {error:?}"));
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged.len(), 1);
     assert_eq!(shadow.span_bytes(&merged[0]), Some(&payload(4, 9)[..]));
 }
@@ -185,7 +189,8 @@ fn a_dense_frame_of_short_lines_merges_into_one_span() {
             .write_payload(offset, 2, &payload(2, line as u8))
             .unwrap_or_else(|error| panic!("write: {error:?}"));
     }
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged.len(), 1);
     assert_eq!(
         merged[0],
@@ -210,7 +215,8 @@ fn a_sparse_frame_keeps_one_span_per_owned_run() {
             .write_payload(offset, 2, &payload(2, 7))
             .unwrap_or_else(|error| panic!("write: {error:?}"));
     }
-    let merged = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let merged = shadow.merged().to_vec();
     assert_eq!(merged.len(), 10, "windows: {merged:?}");
     assert_eq!(shadow.merged_spans(), 10);
     assert_eq!(
@@ -232,15 +238,44 @@ fn merge_counters_reset_on_the_next_merge() {
     shadow.note_dirty(0, 16);
     shadow.note_dirty(32, 16);
     shadow.release(2, 2);
-    assert_eq!(shadow.merge_dirty().len(), 2);
+    shadow.merge_dirty();
+    assert_eq!(shadow.merged().len(), 2);
     assert_eq!(shadow.unowned_gap_bytes(), 16);
     shadow
         .claim(2, 2)
         .unwrap_or_else(|error| panic!("claim: {error:?}"));
+    shadow
+        .write_payload(2, 2, &payload(2, 7))
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    let _ = shadow.take_dirty();
     shadow.note_dirty(0, 16);
     shadow.note_dirty(32, 16);
-    let second = shadow.merge_dirty();
+    shadow.merge_dirty();
+    let second = shadow.merged().to_vec();
     assert_eq!(second.len(), 1, "windows: {second:?}");
     assert_eq!(shadow.unowned_gap_bytes(), 0);
     assert_eq!(shadow.merged_spans(), 1);
+}
+
+#[test]
+fn pending_live_payload_blocks_merge_after_shadow_rebuild() {
+    let mut shadow = shadow(12);
+    shadow
+        .claim(0, 4)
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    shadow
+        .claim(4, 4)
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    shadow
+        .claim(8, 4)
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    shadow
+        .write_payload(0, 4, &payload(2, 3))
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    shadow
+        .write_payload(8, 4, &payload(2, 9))
+        .unwrap_or_else(|error| panic!("shadow: {error:?}"));
+    shadow.merge_dirty();
+    assert_eq!(shadow.merged().len(), 2);
+    assert_eq!(shadow.owner(4), Some(ByteOwner::Pending));
 }

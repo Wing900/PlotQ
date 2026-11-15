@@ -58,6 +58,7 @@ impl Update {
     }
 
     /// Whether every line keeps its coordinates this frame.
+    #[cfg(test)]
     pub fn is_static(self) -> bool {
         matches!(self, Self::Static | Self::View | Self::Style)
     }

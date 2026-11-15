@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "c04-shared-resources-v1",
+  "scope": "Shared C03/C04 core resource lifecycle only: line, dash, curve, capacity, clear/remove/recreate and multi-renderer churn. Ordered-depth/instancing lifecycle is covered by separate current-source image probes. Resource budgets remain pending; this profile cannot approve C04 images, performance or the project.",
+  "required_gates": [
+    "resources"
+  ],
+  "fixture_root": null,
+  "expected_renderer": null,
+  "baseline_manifest": null,
+  "thresholds_calibrated": false,
+  "image_thresholds": {
+    "max_rgb_mae": null,
+    "max_rgb_rmse": null,
+    "max_changed_pixel_fraction": null,
+    "max_bbox_edge_difference_px": null,
+    "min_ssim": null
+  },
+  "performance": {
+    "min_paired_rounds": 5,
+    "min_speedup": null,
+    "max_small_case_p95_regression_fraction": null,
+    "max_memory_bytes": null
+  },
+  "cases": [],
+  "resources": {
+    "spec": "experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json",
+    "result": "probe-result.json",
+    "envelope": "probe-envelope.json",
+    "probe": {
+      "spec_sha256": "82dea920115520baddb1e3358e17a7e96459931ec7992beaf18838defc561211",
+      "path_count": 4,
+      "rounds": 6
+    },
+    "budget": {
+      "max_peak_rss_bytes": null,
+      "max_churn_growth_bytes": null
+    },
+    "timeout_seconds": 300
+  }
+}

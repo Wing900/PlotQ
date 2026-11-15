@@ -400,7 +400,10 @@ pub fn run(bytes: Vec<u8>, output: &str, identities: Identities) -> Result<(), B
         miter_limit: 4.0,
     };
     appearance.validate()?;
+    // Frozen resource invariants measure per-line allocation and growth.
+    // Keep this explicit when product defaults evolve to shared arenas.
     let options = RendererConfig {
+        storage: matplotlib_gx_core::render::StorageStrategy::PerLine,
         width: spec.width,
         height: spec.height,
         background_srgb8: [255; 4],

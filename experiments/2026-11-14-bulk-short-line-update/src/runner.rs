@@ -155,13 +155,33 @@ fn build_models(scene: &Scene) -> Result<Vec<Model>, String> {
     Ok(models)
 }
 
+/// What one frame's model commits changed.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct FrameChanges {
+    /// Lines whose coordinates this frame replaced.
+    pub data_changed: u64,
+    /// Lines whose style this frame replaced.
+    pub style_changed: u64,
+}
+
 /// Commit the selected state for every artist, skipping unchanged commits.
 ///
-/// A dense scene replaces both points every frame. A static, view or style
-/// scene keeps every line's data, so its commits are skipped and the frame
-/// measures only the uniform or view work it actually does.
-fn set_frame(scene: &Scene, models: &mut [Model], alternate: bool) -> Result<u64, String> {
-    let touches_data = !scene.update.is_static();
+/// Each update class touches exactly one thing:
+///
+/// - `Dense` replaces every line's coordinates and no style.
+/// - `Sparse` replaces the coordinates of every `stride`-th line and no style.
+/// - `Style` replaces every line's style and no coordinates.
+/// - `View` and `Static` commit nothing.
+///
+/// A style change is never used to make a data frame look different, so a
+/// data measurement cannot be credited with uniform work it did not isolate.
+fn set_frame(
+    scene: &Scene,
+    models: &mut [Model],
+    alternate: bool,
+) -> Result<FrameChanges, String> {
+    let touches_data = matches!(scene.update, Update::Dense | Update::Sparse(_));
+    let touches_style = scene.update == Update::Style;
     // A sparse frame replaces the points of every `stride`-th line, so the
     // frame produces scattered dirty windows instead of one contiguous run.
     // The rest keep their current points and commit nothing for data.
@@ -169,7 +189,7 @@ fn set_frame(scene: &Scene, models: &mut [Model], alternate: bool) -> Result<u64
         Update::Sparse(every) => every.max(1),
         _ => 1,
     };
-    let mut changed = 0_u64;
+    let mut changes = FrameChanges::default();
     for (index, model) in models.iter_mut().enumerate() {
         let selected = (index as u64).is_multiple_of(stride);
         let points = if alternate {
@@ -182,12 +202,13 @@ fn set_frame(scene: &Scene, models: &mut [Model], alternate: bool) -> Result<u64
         } else {
             model.base_style
         };
-        let points = if selected {
+        let points = if touches_data && selected {
             points
         } else {
             model.line.data().points()
         };
-        let data_changed = touches_data && model.line.data().points() != points;
+        let style = if touches_style { style } else { model.line.style() };
+        let data_changed = model.line.data().points() != points;
         let style_changed = model.line.style() != style;
         if !data_changed && !style_changed {
             continue;
@@ -203,9 +224,10 @@ fn set_frame(scene: &Scene, models: &mut [Model], alternate: bool) -> Result<u64
             .line
             .commit(update)
             .map_err(|error| format!("commit: {error:?}"))?;
-        changed += 1;
+        changes.data_changed += u64::from(data_changed);
+        changes.style_changed += u64::from(style_changed);
     }
-    Ok(changed)
+    Ok(changes)
 }
 
 /// Painter order: ascending zorder, then insertion index, then model index.
@@ -290,7 +312,7 @@ pub fn run_frame(
     let started = Instant::now();
 
     let update_started = Instant::now();
-    let models_changed = set_frame(scene, models, alternate).map_err(FrameFailure::Failed)?;
+    let changes = set_frame(scene, models, alternate).map_err(FrameFailure::Failed)?;
     let update_ns = nanos(update_started.elapsed());
 
     let (x, y) = scene.view_ranges(alternate);
@@ -323,7 +345,8 @@ pub fn run_frame(
     let encode_ns = draw_ns.saturating_sub(pack_ns).saturating_sub(submit_ns);
 
     let mut counters = counters_for(renderer, &report);
-    counters.models_changed = models_changed;
+    counters.data_changed = changes.data_changed;
+    counters.style_changed = changes.style_changed;
     // `pack` covers the whole prepare call, so it is the prepare stage. It is
     // also part of the draw window, so `encode_ns` excludes it to keep the
     // stages disjoint and their sum equal to `total_ns`.

@@ -382,11 +382,12 @@ impl LineRenderer {
             if !item.dash {
                 continue;
             }
-            let resources = lines
-                .get_mut(&item.id)
-                .ok_or(LineError::InvalidConfiguration {
-                    name: "line resource",
-                })?;
+            let resources =
+                lines
+                    .get_mut_by_id(item.id)
+                    .ok_or(LineError::InvalidConfiguration {
+                        name: "line resource",
+                    })?;
             let dash = resources
                 .dash_mut()
                 .ok_or(LineError::InvalidConfiguration {
@@ -414,7 +415,7 @@ impl LineRenderer {
         curve_marks: &[(PathId, CurvePending)],
     ) {
         for &(id, pending) in dash_marks {
-            if let Some(resources) = self.lines.get_mut(&id)
+            if let Some(resources) = self.lines.get_mut_by_id(id)
                 && let Some(dash) = resources.dash_mut()
             {
                 dash.abort_compute(pending);

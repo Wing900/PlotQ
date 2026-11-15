@@ -1,6 +1,6 @@
 # 一个月实施计划与 70% 完成度口径
 
-> 2026-11-14 本轮收工后排程：优先 [C04退出条件与完整2D切片](17-c04-exit-and-next-slice.md)。批量更新实现已形成1 draw/2 copy检查点，C04仍待路由/shadow正确性、统一验收与资源收尾；C05/C06可按边界并行，不以短线2 ms专项无限阻塞完整图表切片。原 [E4-U计划](16-bulk-update-and-e4-foundation-plan.md) 保留执行与待办，C01–C09必做范围不变。
+> 2026-11-14 用户最新排程：重新优先极限速度，C05/C06暂缓；执行 [GX-E6 CPU Prepare计划](18-cached-dense-batch-prepare-plan.md)，由一位新助手实验连续索引、逻辑batch缓存和融合准备，目标prepare≤1 ms。C04边界与验收继续必做，2 ms完整帧目标独立跟踪，C01–C09范围不变。
 
 2026-11-13 下一项性能任务按 [15：单人短线 instancing 实验](15-short-line-instancing-experiment.md) 执行：只安排一位负责人，产品冻结；比较逐Artist与连续实例化提交，定位CPU/GPU成本，交付可视化。实验有效后再审查产品化；计划本身不授权运行测试，不改变C03/C04/C09完成度。
 
@@ -192,3 +192,12 @@ Line2D f64 数据 + 显式 f64 view + cap/join 样式
 - 源码/输入/环境身份、每次 run_id、已知问题、下一月优先项和交接报告。
 
 验收细则沿用 [质量与 Baseline](05-validation-and-baselines.md)，命令与统一机器结果见 [统一验收入口](10-unified-acceptance.md)，每日流程沿用 [开发流程](03-development-workflow.md)，实现接受 [性能代码规范](04-performance-code-standard.md) 审查。工程 profile 通过不自动增加功能得分；C 项所需语义/图像/资源/性能证据仍按范围审核。本文是排期和范围账本，不替代这些规则，也不确认尚待用户确认的 70% 分母。
+
+
+## 2026-11-15：GX-T细化C05/C06
+
+按用户[GX-T规格](20-gx-t-text-and-layout-plan.md)推进T1测量整形→T2增量轴布局→T3glyphon基线→T4持久实例→T5数字快路→T6Atlas策略。复用既有axis/axes与C04调度，不另起引擎。当前仅依赖/架构预检与工兵任务完成，产品阶段均NOT_RUN；工程预算保持目标，C04正式状态不随GX-T计划自动通过。
+
+## 2026-11-15：集成状态更新
+
+C04统一运行已覆盖工程、设备契约、Surface、图像、资源与性能；预算待审，仍为REVIEW_REQUIRED。T1/T2已交付源码及各自报告，专项审查与T3 GPU文字基线接续推进。最新步骤以[收口报告](../reports/2026-11-15-c04-root-close.md)与[统一验收说明](21-c04-unified-acceptance.md)为准。上文NOT_RUN描述保留其当时状态。

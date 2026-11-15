@@ -152,6 +152,8 @@ impl OffscreenRenderer {
             #[cfg(feature = "experimental-depth")]
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
+            last_prepare_probe: None,
+            #[cfg(feature = "experimental-depth")]
             transparent_strategy: config.transparent,
         })
     }

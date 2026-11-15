@@ -224,43 +224,58 @@ impl PreparedLine {
                 budget_px,
             });
         }
-        let scale = view.scale();
-        if !scale.iter().all(|value| value.is_finite()) {
+        encoding_precision(self.anchor, self.max_abs_local, view, budget_px)
+    }
+}
+
+/// Shared conservative precision guard for cached and fused point encodings.
+pub(crate) fn encoding_precision(
+    anchor: [f64; 2],
+    max_abs_local: [f64; 2],
+    view: &LineView,
+    budget_px: f64,
+) -> Result<LinePrecision, LineError> {
+    if !budget_px.is_finite() || budget_px <= 0.0 {
+        return Err(LineError::InvalidConfiguration {
+            name: "precision budget",
+        });
+    }
+    let scale = view.scale();
+    if !scale.iter().all(|value| value.is_finite()) {
+        return Err(LineError::PrecisionBudgetExceeded {
+            error_px: f64::INFINITY,
+            budget_px,
+        });
+    }
+    let anchor_offset = view.anchor_offset(anchor);
+    let mut local_span_px = [0.0; 2];
+    let mut anchor_offset_px = [0.0; 2];
+    for axis in 0..2 {
+        local_span_px[axis] = (max_abs_local[axis] * scale[axis]).abs();
+        anchor_offset_px[axis] = (anchor_offset[axis] * scale[axis]).abs();
+        if !local_span_px[axis].is_finite() || !anchor_offset_px[axis].is_finite() {
             return Err(LineError::PrecisionBudgetExceeded {
                 error_px: f64::INFINITY,
                 budget_px,
             });
         }
-        let anchor_offset = view.anchor_offset(self.anchor);
-        let mut local_span_px = [0.0; 2];
-        let mut anchor_offset_px = [0.0; 2];
-        for axis in 0..2 {
-            local_span_px[axis] = (self.max_abs_local[axis] * scale[axis]).abs();
-            anchor_offset_px[axis] = (anchor_offset[axis] * scale[axis]).abs();
-            if !local_span_px[axis].is_finite() || !anchor_offset_px[axis].is_finite() {
-                return Err(LineError::PrecisionBudgetExceeded {
-                    error_px: f64::INFINITY,
-                    budget_px,
-                });
-            }
-        }
-        let relative = f64::from(f32::EPSILON);
-        let estimated_error_px =
-            (local_span_px[0] + local_span_px[1] + anchor_offset_px[0] + anchor_offset_px[1])
-                * relative;
-        if estimated_error_px > budget_px {
-            return Err(LineError::PrecisionBudgetExceeded {
-                error_px: estimated_error_px,
-                budget_px,
-            });
-        }
-        Ok(LinePrecision {
-            local_span_px,
-            anchor_offset_px,
-            estimated_error_px,
-            budget_px,
-        })
     }
+    let relative = f64::from(f32::EPSILON);
+    let estimated_error_px =
+        (local_span_px[0] + local_span_px[1] + anchor_offset_px[0] + anchor_offset_px[1])
+            * relative;
+    if estimated_error_px > budget_px {
+        return Err(LineError::PrecisionBudgetExceeded {
+            error_px: estimated_error_px,
+            budget_px,
+        });
+    }
+    Ok(LinePrecision {
+        local_span_px,
+        anchor_offset_px,
+        estimated_error_px,
+        budget_px,
+    })
 }
 
 /// Result of one prepare call, with data and view invalidation separated.
@@ -293,6 +308,11 @@ pub struct LinePreparer {
 }
 
 impl LinePreparer {
+    /// Return the logical limits this cache validates against.
+    pub fn limits(&self) -> PrepareLimits {
+        self.limits
+    }
+
     /// Validate logical limits and create an empty preparation cache.
     pub fn new(limits: PrepareLimits) -> Result<Self, LineError> {
         Ok(Self {
@@ -370,6 +390,10 @@ impl LinePreparer {
 }
 
 impl PreparedLine {
+    /// Build the prepared encoding for one line and view.
+    ///
+    /// This is the only O(N) scan in the line route. It reads the authoritative
+    /// f64 points, encodes `f32(p - anchor)` and records the finite runs.
     fn build(
         line: &Line2D,
         view: &LineView,
@@ -391,84 +415,120 @@ impl PreparedLine {
                 budget_px: limits.max_error_px,
             });
         }
-        let mut source_runs = finite_runs(line.data());
-        let first = source_runs.next();
-        let anchor = first.map(|run| run[0]).unwrap_or([0.0, 0.0]);
         let mut points = Vec::new();
         points
             .try_reserve(source_points.len())
             .map_err(|_| LineError::AllocationFailed)?;
         let mut runs = Vec::new();
-        let mut max_abs_local = [0.0_f64; 2];
-        let mut data_total_length = 0.0_f64;
-        for run in first.into_iter().chain(source_runs) {
-            let start = points.len();
-            let mut last_encoded: Option<[f32; 2]> = None;
-            let mut previous_source: Option<[f64; 2]> = None;
-            for point in run {
-                if let Some(previous) = previous_source {
-                    data_total_length += (point[0] - previous[0]).hypot(point[1] - previous[1]);
-                }
-                previous_source = Some(*point);
-                let local = [point[0] - anchor[0], point[1] - anchor[1]];
-                if !local.iter().all(|value| value.is_finite()) {
-                    return Err(LineError::PrecisionBudgetExceeded {
-                        error_px: f64::INFINITY,
-                        budget_px: limits.max_error_px,
-                    });
-                }
-                let encoded = [local[0] as f32, local[1] as f32];
-                if !encoded.iter().all(|value| value.is_finite()) {
-                    return Err(LineError::PrecisionBudgetExceeded {
-                        error_px: f64::INFINITY,
-                        budget_px: limits.max_error_px,
-                    });
-                }
-                for axis in 0..2 {
-                    max_abs_local[axis] = max_abs_local[axis].max(local[axis].abs());
-                    let error_px =
-                        (f64::from(encoded[axis]) - local[axis]).abs() * scale[axis].abs();
-                    if !error_px.is_finite() || error_px > limits.max_error_px {
-                        return Err(LineError::PrecisionBudgetExceeded {
-                            error_px,
-                            budget_px: limits.max_error_px,
-                        });
-                    }
-                }
-                if last_encoded == Some(encoded) {
-                    continue;
-                }
-                last_encoded = Some(encoded);
-                points.push(encoded);
-            }
-            let end = points.len();
-            if end - start >= 2 {
-                let start = u32::try_from(start).map_err(|_| LineError::LimitExceeded {
-                    resource: "points",
-                    required: start as u64,
-                    limit: u64::from(u32::MAX),
-                })?;
-                let end = u32::try_from(end).map_err(|_| LineError::LimitExceeded {
-                    resource: "points",
-                    required: end as u64,
-                    limit: u64::from(u32::MAX),
-                })?;
-                runs.try_reserve(1)
-                    .map_err(|_| LineError::AllocationFailed)?;
-                runs.push(start..end);
-            } else {
-                points.truncate(start);
-            }
-        }
+        let scan = encode_points(line.data(), scale, limits, &mut points, &mut runs)?;
         let prepared = Self {
             data_revision: line.revisions().data,
-            anchor,
+            anchor: scan.anchor,
             points,
             runs,
-            max_abs_local,
-            data_total_length,
+            max_abs_local: scan.max_abs_local,
+            data_total_length: scan.data_total_length,
         };
         let precision = prepared.precision_for(view, limits.max_error_px)?;
         Ok((prepared, precision))
     }
+}
+
+/// What one point-encoding scan produced besides the points themselves.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct PointScan {
+    /// f64 data-space anchor the local coordinates are relative to.
+    pub(crate) anchor: [f64; 2],
+    /// Largest absolute f64 local component before f32 encoding.
+    pub(crate) max_abs_local: [f64; 2],
+    /// Summed f64 data-space length of all finite runs.
+    pub(crate) data_total_length: f64,
+}
+
+/// Encode one line's f64 points into anchor-local f32 points and finite runs.
+///
+/// This is the shared precision kernel. The per-line path
+/// ([`PreparedLine::build`]) and the fused batch path both call it, so the
+/// anchor choice, the duplicate collapse, the run splitting and the error
+/// budget are one implementation. It appends to `points` and `runs` without
+/// clearing them, so a caller can encode several lines into one buffer.
+///
+/// The anchor is the first finite point of the line, matching the per-line
+/// path exactly. `scale` is display pixels per data unit and is used only for
+/// the error check.
+pub(crate) fn encode_points(
+    data: &crate::model::LineData,
+    scale: [f64; 2],
+    limits: PrepareLimits,
+    points: &mut Vec<[f32; 2]>,
+    runs: &mut Vec<Range<u32>>,
+) -> Result<PointScan, LineError> {
+    let mut source_runs = finite_runs(data);
+    let first = source_runs.next();
+    let anchor = first.map(|run| run[0]).unwrap_or([0.0, 0.0]);
+    let mut max_abs_local = [0.0_f64; 2];
+    let mut data_total_length = 0.0_f64;
+    for run in first.into_iter().chain(source_runs) {
+        let start = points.len();
+        let mut last_encoded: Option<[f32; 2]> = None;
+        let mut previous_source: Option<[f64; 2]> = None;
+        for point in run {
+            if let Some(previous) = previous_source {
+                data_total_length += (point[0] - previous[0]).hypot(point[1] - previous[1]);
+            }
+            previous_source = Some(*point);
+            let local = [point[0] - anchor[0], point[1] - anchor[1]];
+            if !local.iter().all(|value| value.is_finite()) {
+                return Err(LineError::PrecisionBudgetExceeded {
+                    error_px: f64::INFINITY,
+                    budget_px: limits.max_error_px,
+                });
+            }
+            let encoded = [local[0] as f32, local[1] as f32];
+            if !encoded.iter().all(|value| value.is_finite()) {
+                return Err(LineError::PrecisionBudgetExceeded {
+                    error_px: f64::INFINITY,
+                    budget_px: limits.max_error_px,
+                });
+            }
+            for axis in 0..2 {
+                max_abs_local[axis] = max_abs_local[axis].max(local[axis].abs());
+                let error_px = (f64::from(encoded[axis]) - local[axis]).abs() * scale[axis].abs();
+                if !error_px.is_finite() || error_px > limits.max_error_px {
+                    return Err(LineError::PrecisionBudgetExceeded {
+                        error_px,
+                        budget_px: limits.max_error_px,
+                    });
+                }
+            }
+            if last_encoded == Some(encoded) {
+                continue;
+            }
+            last_encoded = Some(encoded);
+            points.push(encoded);
+        }
+        let end = points.len();
+        if end - start >= 2 {
+            let start = u32::try_from(start).map_err(|_| LineError::LimitExceeded {
+                resource: "points",
+                required: start as u64,
+                limit: u64::from(u32::MAX),
+            })?;
+            let end = u32::try_from(end).map_err(|_| LineError::LimitExceeded {
+                resource: "points",
+                required: end as u64,
+                limit: u64::from(u32::MAX),
+            })?;
+            runs.try_reserve(1)
+                .map_err(|_| LineError::AllocationFailed)?;
+            runs.push(start..end);
+        } else {
+            points.truncate(start);
+        }
+    }
+    Ok(PointScan {
+        anchor,
+        max_abs_local,
+        data_total_length,
+    })
 }

@@ -183,7 +183,7 @@ pub(crate) fn cargo(root: &Path, output: &Path, id: &str) -> Result<CommandRecei
 /// opts in so the recorded log proves the GPU contracts executed.
 fn fixed_env(id: &str) -> &'static [(&'static str, &'static str)] {
     match id {
-        "semantic-tests" => &[("GX_GPU_TESTS", "1")],
+        id if id == "semantic-tests" || id.starts_with("c04-tests-") => &[("GX_GPU_TESTS", "1")],
         _ => &[],
     }
 }

@@ -86,8 +86,10 @@ pub struct FrameCounters {
     pub arena_point_capacity: u64,
     /// Arena growths so far.
     pub arena_growths: u64,
-    /// Artists whose model this frame committed.
-    pub models_changed: u64,
+    /// Artists whose coordinates this frame replaced.
+    pub data_changed: u64,
+    /// Artists whose style this frame replaced.
+    pub style_changed: u64,
 }
 
 impl FrameCounters {
@@ -117,7 +119,8 @@ impl FrameCounters {
             reserved_bytes: self.reserved_bytes.max(other.reserved_bytes),
             arena_point_capacity: self.arena_point_capacity.max(other.arena_point_capacity),
             arena_growths: self.arena_growths.max(other.arena_growths),
-            models_changed: self.models_changed + other.models_changed,
+            data_changed: self.data_changed + other.data_changed,
+            style_changed: self.style_changed + other.style_changed,
         }
     }
 }

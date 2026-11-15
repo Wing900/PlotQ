@@ -59,3 +59,14 @@ GPU kernel 时间、CPU 三角化时间、吞吐或 buffer-clear 探针不能代
 输入、标准范围、闸门集合、ROI、阈值、参考图集和性能口径的变更必须单独展示及审核。显著语义变化使用新版本 ID，保留旧标准与历史证据的关联；schema 结构变化也需要版本化。
 
 禁止为了获得绿色状态删除失败场景、放宽阈值、改写参考图、增加容易计分项或改变完成度分母。候选图像不进入输入 fixtures，也不能自动成为官方 Baseline。首次参考图集和阈值校准仍需显式审核。
+
+
+## C04共享资源专项（2026-11-15）
+
+`c04-shared-resources-v1.json` 已配置既有 `cargo accept resources --execute` 入口，固定schema-2 spec、2条曲线+2条线、6轮churn。探针显式采用PerLine，验证共享核心的独立资源生命周期；arena/depth由当前定向图像探针补充，不能互相冒充。
+
+最终执行见 `output/2026-11-14/e6-night-final/resources/`：7类场景齐全，生命周期不变量满足，两项资源预算为null，REVIEW_REQUIRED（exit 2）。这不批准C04图像、速度或整体验收。详情见[夜间报告](../../reports/2026-11-15-c04-night-handoff.md)。旧段落的资源NOT_RUN仅描述当时未配置的历史profile。
+
+## C04完整切片入口（2026-11-15）
+
+`c04-frame-v1.json` 使用专属 `cargo accept c04 plan/run/evaluate`，复用共同状态、源码身份、命令回执与资源评估器；独立schema不交给原line profile解析器。固定order 10帧、composite 7帧、Surface 20阶段及两个五轮配对负载。图集、图像阈值和性能预算为空时保持REVIEW_REQUIRED；资源预算由引用的资源profile管理。详见[使用说明](../../docx/21-c04-unified-acceptance.md)。

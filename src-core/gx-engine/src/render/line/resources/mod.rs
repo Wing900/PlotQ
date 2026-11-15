@@ -20,13 +20,18 @@ use super::{LineAppearance, LineCap, LineDash, LineJoin};
 mod buffers;
 mod encoding;
 mod plan;
+#[cfg(feature = "experimental-depth")]
+pub(crate) mod short_cache;
+
 use buffers::LineBuffers;
 pub(crate) use buffers::{
     create_bind_group, create_storage_buffer, create_uniform_buffer, grow_bytes,
     storage_buffer_limit,
 };
+#[cfg(feature = "experimental-depth")]
+pub(crate) use encoding::finite_f32;
 pub(crate) use encoding::{LineUniformInput, LineUniforms};
-use encoding::{pack_points, pack_run_ids};
+use encoding::{pack_points_into, pack_run_ids};
 pub use plan::LineResourcePlan;
 
 /// Byte stride of one anchor-local `vec2<f32>` point.
@@ -98,6 +103,11 @@ pub(crate) struct LineUpdate {
     /// the range is what a consumer reads if the per-artist encoder draws it.
     #[cfg(feature = "experimental-depth")]
     pub(crate) uniform_span: Option<UniformSpan>,
+    /// Observation-only time spent inside `LinePreparer::prepare` for this
+    /// line. The frame probe subtracts it from the per-line total to split the
+    /// data scan from the resource bookkeeping.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) prepare_scan: std::time::Duration,
 }
 
 /// A prepared line whose per-artist writes are still unrecorded.
@@ -132,9 +142,28 @@ pub(crate) struct LegacyLineWrite {
 /// pass, so the runs are copied here. The copy is `runs`, not `points`: a
 /// two-point line carries one run, and the payload is expanded from it only in
 /// [`LineResources::finish_legacy`].
+///
+/// The copy reuses the buffer the previous frame left behind, so a steady-state
+/// frame that keeps the write allocates nothing.
 pub(crate) struct RunIdPayload {
     runs: Vec<Range<u32>>,
     point_count: u32,
+}
+
+impl RunIdPayload {
+    /// Fill a reused payload buffer with this line's runs.
+    ///
+    /// `slot` is the per-line scratch the frame keeps between frames. It is
+    /// cleared and refilled, so the allocation happens once per line, not once
+    /// per frame.
+    fn fill(slot: &mut Vec<Range<u32>>, runs: &[Range<u32>], point_count: u32) -> Self {
+        slot.clear();
+        slot.extend_from_slice(runs);
+        Self {
+            runs: std::mem::take(slot),
+            point_count,
+        }
+    }
 }
 
 impl RunIdPayload {
@@ -174,11 +203,14 @@ impl RunIdPayload {
 }
 
 /// One line's uniform range inside the shared arena uniform buffer.
+///
+/// The buffer handle is not carried here. Every arena line reads the same
+/// uniform buffer, so the plan holds it once and a span is only an offset, a
+/// length and a written flag. Cloning a `wgpu::Buffer` per line per frame was
+/// two atomic bumps of the same handle.
 #[cfg(feature = "experimental-depth")]
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct UniformSpan {
-    /// Buffer the range belongs to.
-    pub(crate) target: wgpu::Buffer,
     /// Byte offset of the 80-byte uniform.
     pub(crate) offset: u64,
     /// Bytes the range covers.
@@ -209,6 +241,8 @@ pub(crate) enum LineBinding<'a> {
 /// data revision did not change.
 pub(crate) struct LineResources {
     preparer: LinePreparer,
+    #[cfg(feature = "experimental-depth")]
+    short_encoding: Option<short_cache::ShortEncoding>,
     bind_group_layout: wgpu::BindGroupLayout,
     dash_layouts: Option<DashLayouts>,
     dash: Option<DashState>,
@@ -219,6 +253,18 @@ pub(crate) struct LineResources {
     uniform_key: Option<UniformKey>,
     resident_data_revision: Option<Revision>,
     buffer_epoch: u64,
+    /// Reused point byte buffer for the geometry pass.
+    ///
+    /// A line re-encodes its points on every data change, and the encoding is
+    /// the same size every frame a two-point line moves. Keeping the buffer on
+    /// the resource turns that per-frame allocation into a per-frame copy.
+    point_scratch: Vec<u8>,
+    /// Reused buffer for the deferred run-id payload.
+    ///
+    /// The legacy write copies the prepared runs into a payload that outlives
+    /// the geometry pass. Keeping the buffer on the resource turns that copy
+    /// into a refill, so a frame that keeps the write allocates nothing.
+    run_id_scratch: Vec<Range<u32>>,
     /// Whether the run-id bytes this line recorded reached the GPU.
     ///
     /// Kept apart from `resident_data_revision` because the point payload and
@@ -242,6 +288,8 @@ impl LineResources {
     pub(crate) fn new(bind_group_layout: &wgpu::BindGroupLayout, use_arena: bool) -> Self {
         Self {
             preparer: LinePreparer::default(),
+            #[cfg(feature = "experimental-depth")]
+            short_encoding: None,
             bind_group_layout: bind_group_layout.clone(),
             dash_layouts: None,
             dash: None,
@@ -252,6 +300,32 @@ impl LineResources {
             uniform_key: None,
             resident_data_revision: None,
             buffer_epoch: 0,
+            point_scratch: Vec::new(),
+            run_id_scratch: Vec::new(),
+            #[cfg(feature = "experimental-depth")]
+            resident_run_ids: false,
+        }
+    }
+
+    /// Resource with no GPU handles, for store tests that only need identity.
+    #[cfg(test)]
+    pub(crate) fn detached_for_test(bind_group_layout: &wgpu::BindGroupLayout) -> Self {
+        Self {
+            preparer: LinePreparer::default(),
+            #[cfg(feature = "experimental-depth")]
+            short_encoding: None,
+            bind_group_layout: bind_group_layout.clone(),
+            dash_layouts: None,
+            dash: None,
+            buffers: None,
+            arena_lease: None,
+            arena_upload_generation: None,
+            use_arena: true,
+            uniform_key: None,
+            resident_data_revision: None,
+            buffer_epoch: 0,
+            point_scratch: Vec::new(),
+            run_id_scratch: Vec::new(),
             #[cfg(feature = "experimental-depth")]
             resident_run_ids: false,
         }
@@ -285,6 +359,13 @@ impl LineResources {
         self.arena_upload_generation = None;
     }
 
+    /// A shadow-mode change may discard an unflushed CPU payload. Require a
+    /// fresh upload before treating this allocation as current again.
+    pub(crate) fn invalidate_point_residency(&mut self) {
+        self.resident_data_revision = None;
+        self.arena_upload_generation = None;
+    }
+
     /// Forget that this line's per-artist uniform and run ids reached the GPU.
     ///
     /// A frame that drops those writes because an instanced batch replaces them
@@ -303,6 +384,108 @@ impl LineResources {
         self.resident_run_ids = false;
     }
 
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn short_encoding(&self, revision: Revision) -> Option<short_cache::ShortEncoding> {
+        self.short_encoding
+            .as_ref()
+            .filter(|encoding| encoding.revision == revision)
+            .copied()
+    }
+
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn batch_source_current(&self, revision: Revision) -> bool {
+        self.resident_data_revision == Some(revision)
+    }
+
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn remember_short(&mut self, encoding: short_cache::ShortEncoding) {
+        self.short_encoding = Some(encoding);
+    }
+
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn batch_points_current(&self, revision: Revision, generation: u64) -> bool {
+        self.buffers.is_none()
+            && self.arena_lease.is_some()
+            && self.resident_data_revision == Some(revision)
+            && self.arena_upload_generation == Some(generation)
+    }
+
+    /// Limits the fused batch loop encodes with.
+    ///
+    /// The batch calls the same endpoint kernel the per-line path calls, so it
+    /// must read the same limits.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn prepare_limits(&self) -> super::PrepareLimits {
+        self.preparer.limits()
+    }
+
+    /// Take or grow this line's arena range for a batched write.
+    ///
+    /// A batched line keeps the same lease across frames when it still fits,
+    /// exactly like the per-line path, so a steady-state frame allocates no
+    /// arena range at all.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn reserve_batch_lease(
+        &mut self,
+        arena: &mut LineArena,
+        frame_id: u64,
+        need_points: u64,
+    ) -> Result<LineLease, LineError> {
+        if self.buffers.take().is_some() {
+            self.arena_upload_generation = None;
+        }
+        let lease = match self.arena_lease {
+            Some(lease) if lease.point_capacity >= need_points => lease,
+            Some(lease) => {
+                arena.release(frame_id, lease);
+                let lease = arena.acquire(need_points)?;
+                self.arena_lease = Some(lease);
+                self.arena_upload_generation = None;
+                lease
+            }
+            None => {
+                let lease = arena.acquire(need_points)?;
+                self.arena_lease = Some(lease);
+                self.arena_upload_generation = None;
+                lease
+            }
+        };
+        Ok(lease)
+    }
+
+    /// Write one line's point bytes into the arena at its lease.
+    ///
+    /// Returns the bytes recorded. The write goes through the arena shadow when
+    /// the frame merges point uploads, so a dense frame still emits one copy.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn write_batch_points(
+        &mut self,
+        queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
+        arena: &mut LineArena,
+        lease: LineLease,
+        payload: &[u8],
+        data_revision: Revision,
+    ) -> Result<u64, LineError> {
+        if payload.is_empty() {
+            return Ok(0);
+        }
+        if arena.merge_points() {
+            arena.shadow_write(lease, payload)?;
+        } else {
+            uploads.write_sourced(
+                queue,
+                arena.points(),
+                lease.point_offset * POINT_STRIDE_BYTES,
+                payload,
+                UploadSource::ArenaPoints,
+            );
+        }
+        self.resident_data_revision = Some(data_revision);
+        self.arena_upload_generation = Some(arena.generation());
+        Ok(payload.len() as u64)
+    }
+
     pub(crate) fn dash(&self) -> Option<&DashState> {
         self.dash.as_ref()
     }
@@ -319,6 +502,11 @@ impl LineResources {
     /// remaining writes. A frame that draws the slot through an instanced batch
     /// drops the pending update instead, and the line never pays for the
     /// writes it would not consume.
+    ///
+    /// `runs` is a scratch vector the caller owns. It is cleared and refilled
+    /// with the prepared runs, and the returned update borrows it, so a dense
+    /// frame copies no run ranges and allocates nothing here.
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn update_geometry(
         &mut self,
         device: &wgpu::Device,
@@ -327,6 +515,7 @@ impl LineResources {
         arena: Option<&mut LineArena>,
         frame_id: u64,
         input: LineUpdateInput<'_>,
+        runs: &mut Vec<Range<u32>>,
     ) -> Result<PendingLineUpdate, LineError> {
         let line = input.line;
         let view = input.view;
@@ -346,7 +535,11 @@ impl LineResources {
             }
         }
         let resident_revision = self.resident_data_revision;
+        #[cfg(feature = "experimental-depth")]
+        let scan_at = std::time::Instant::now();
         let outcome = self.preparer.prepare(line, view)?;
+        #[cfg(feature = "experimental-depth")]
+        let scan_time = scan_at.elapsed();
         let prepared = outcome.prepared;
         let half_width = width_px * 0.5;
         let arc_segments = arc_segments_for_half_width(f64::from(half_width))?;
@@ -355,7 +548,6 @@ impl LineResources {
         let data_changed =
             outcome.data_changed || resident_revision != Some(prepared.data_revision());
         let scanned_points = outcome.scanned_points;
-        let runs = prepared.runs().to_vec();
         let point_count = prepared.point_count();
         let anchor = prepared.anchor();
         let data_total_length = prepared.data_total_length();
@@ -383,11 +575,24 @@ impl LineResources {
         // draws. Packing them here would charge every line for a payload that
         // most frames discard. The independent path has no batch and always
         // writes them, so it packs now, while the prepared borrow is live.
-        let point_upload = if needs_upload && point_count > 0 {
-            pack_points(prepared)?
-        } else {
-            Vec::new()
-        };
+        // The point bytes are encoded into the line's own scratch buffer, so a
+        // frame that re-encodes the same point count allocates nothing. The
+        // payload is only borrowed between here and the write below, which is
+        // why the scratch can live on the resource.
+        // The point bytes are encoded into the line's own scratch buffer, so a
+        // frame that re-encodes the same point count allocates nothing. The
+        // scratch is borrowed only at the write below, after every mutable
+        // resource update, so the borrow cannot overlap them.
+        let packs_points = needs_upload && point_count > 0;
+        if packs_points {
+            pack_points_into(prepared, &mut self.point_scratch)?;
+        }
+        // The run ranges are copied into the caller's scratch once, here, while
+        // the prepared borrow is live. The copy is `runs`, not `points`: a
+        // two-point line carries one range, and the run-id payload is expanded
+        // from it only when the frame keeps that write.
+        runs.clear();
+        runs.extend_from_slice(prepared.runs());
         let independent_run_ids = if needs_upload && point_count > 0 && !self.use_arena {
             Some(pack_run_ids(prepared)?)
         } else {
@@ -408,7 +613,7 @@ impl LineResources {
             self.dash = None;
             return Ok(PendingLineUpdate {
                 update: LineUpdate {
-                    runs,
+                    runs: std::mem::take(runs),
                     plan,
                     appearance,
                     arc_segments,
@@ -422,6 +627,8 @@ impl LineResources {
                     instanced: None,
                     #[cfg(feature = "experimental-depth")]
                     uniform_span: None,
+                    #[cfg(feature = "experimental-depth")]
+                    prepare_scan: scan_time,
                 },
                 legacy: None,
             });
@@ -466,17 +673,17 @@ impl LineResources {
                 // only records its payload in the shadow, so the frame can
                 // combine it with its neighbours into one copy.
                 if arena.merge_points() {
-                    arena.shadow_write(lease, &point_upload)?;
+                    arena.shadow_write(lease, &self.point_scratch)?;
                 } else {
                     uploads.write_sourced(
                         queue,
                         arena.points(),
                         lease.point_offset * POINT_STRIDE_BYTES,
-                        &point_upload,
+                        &self.point_scratch,
                         UploadSource::ArenaPoints,
                     );
                 }
-                point_upload_bytes = point_upload.len() as u64;
+                point_upload_bytes = self.point_scratch.len() as u64;
                 self.resident_data_revision = Some(data_revision);
                 self.arena_upload_generation = Some(arena_generation);
             }
@@ -529,7 +736,6 @@ impl LineResources {
             #[cfg(feature = "experimental-depth")]
             {
                 arena_uniform_span = Some(UniformSpan {
-                    target: arena.uniforms().clone(),
                     offset: u64::from(LineArena::uniform_offset(lease.uniform_slot)),
                     len: UNIFORM_BYTES,
                     written: uniform_stale,
@@ -537,9 +743,12 @@ impl LineResources {
             }
             legacy = Some(LegacyLineWrite {
                 lease,
-                run_ids: run_ids_stale.then(|| RunIdPayload {
-                    runs: runs.clone(),
-                    point_count: u32::try_from(point_count).unwrap_or(u32::MAX),
+                run_ids: run_ids_stale.then(|| {
+                    RunIdPayload::fill(
+                        &mut self.run_id_scratch,
+                        runs,
+                        u32::try_from(point_count).unwrap_or(u32::MAX),
+                    )
                 }),
                 uniforms,
                 key,
@@ -581,7 +790,7 @@ impl LineResources {
                     queue,
                     &buffers.points,
                     0,
-                    &point_upload,
+                    &self.point_scratch,
                     UploadSource::LinePoints,
                 );
                 let run_upload = independent_run_ids.unwrap_or_default();
@@ -592,7 +801,7 @@ impl LineResources {
                     &run_upload,
                     UploadSource::LineRunIds,
                 );
-                point_upload_bytes = point_upload.len() as u64;
+                point_upload_bytes = self.point_scratch.len() as u64;
                 run_id_upload_bytes = run_upload.len() as u64;
                 self.resident_data_revision = Some(data_revision);
             }
@@ -669,7 +878,7 @@ impl LineResources {
                     points: &points,
                     run_ids: &run_ids,
                     point_count,
-                    runs: &runs,
+                    runs,
                     data_revision,
                     anchor,
                     data_total_length,
@@ -712,7 +921,7 @@ impl LineResources {
 
         Ok(PendingLineUpdate {
             update: LineUpdate {
-                runs,
+                runs: std::mem::take(runs),
                 plan,
                 appearance,
                 arc_segments,
@@ -726,6 +935,8 @@ impl LineResources {
                 instanced,
                 #[cfg(feature = "experimental-depth")]
                 uniform_span: arena_uniform_span,
+                #[cfg(feature = "experimental-depth")]
+                prepare_scan: scan_time,
             },
             legacy,
         })

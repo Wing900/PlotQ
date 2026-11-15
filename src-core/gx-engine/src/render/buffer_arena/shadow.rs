@@ -45,6 +45,8 @@ pub(crate) enum ByteOwner {
     /// Padding of a live lease, initialized by the arena when it issued the
     /// lease. Safe to merge and resend.
     Padding,
+    /// Live lease whose payload has not been restored into this shadow.
+    Pending,
     /// No live lease covers this byte, so its content is unknown.
     Unowned,
 }
@@ -143,10 +145,11 @@ impl PointShadow {
         self.capacity_points == capacity_points && self.generation == generation
     }
 
-    /// Claim a lease range as owned padding.
+    /// Claim a live lease with payload pending restoration.
     ///
     /// The arena issues a fresh lease with zeroed padding, so the shadow writes
-    /// the same zeroes and marks the whole range owned. The caller overwrites
+    /// the same zeroes and marks the payload pending. Merges cannot cross it
+    /// until the caller restores the known payload. The caller overwrites
     /// the payload with [`Self::write_payload`].
     pub(crate) fn claim(
         &mut self,
@@ -157,7 +160,7 @@ impl PointShadow {
         let byte_start = range.start * SHADOW_POINT_STRIDE as usize;
         let byte_end = range.end * SHADOW_POINT_STRIDE as usize;
         self.bytes[byte_start..byte_end].fill(0);
-        self.owners[range].fill(ByteOwner::Padding);
+        self.owners[range].fill(ByteOwner::Pending);
         Ok(())
     }
 
@@ -208,6 +211,7 @@ impl PointShadow {
         }
         self.bytes[byte_start..byte_end].copy_from_slice(payload);
         points.fill(ByteOwner::Payload);
+        self.owners[range.start + payload.len() / stride..range.end].fill(ByteOwner::Padding);
         self.note_dirty(byte_start as u64, payload.len() as u64);
         Ok(())
     }
@@ -269,52 +273,55 @@ impl PointShadow {
     /// crosses unowned bytes stays a separate span and its size is added to
     /// [`Self::unowned_gap_bytes`], so the report can show why a frame needed
     /// more than one copy.
-    pub(crate) fn merge_dirty(&mut self) -> Vec<DirtyWindow> {
+    ///
+    /// The spans stay in the shadow; use [`Self::merged`] to read them. A frame
+    /// that merges every frame therefore allocates nothing here.
+    pub(crate) fn merge_dirty(&mut self) {
         self.unowned_gap_bytes = 0;
-        let windows = std::mem::take(&mut self.dirty);
-        if windows.is_empty() {
+        if self.dirty.is_empty() {
             self.merged_spans = 0;
-            return windows;
+            return;
         }
-        // Normalize first: sort by offset, then fold overlapping or touching
+        // Normalize in place: sort by offset, then fold overlapping or touching
         // windows into one. Overlap must extend to the furthest end, because a
         // later write inside an earlier range only replaces part of it.
-        let mut sorted = windows;
-        sorted.sort_unstable_by_key(|window| window.offset);
-        let mut normalized: Vec<DirtyWindow> = Vec::with_capacity(sorted.len());
-        for window in sorted {
-            match normalized.last_mut() {
-                Some(last) if window.offset <= last.end() => {
-                    last.len = last.end().max(window.end()) - last.offset;
-                }
-                _ => normalized.push(window),
+        self.dirty.sort_unstable_by_key(|window| window.offset);
+        let mut write = 0;
+        for read in 1..self.dirty.len() {
+            let window = self.dirty[read];
+            let last = self.dirty[write];
+            if window.offset <= last.end() {
+                self.dirty[write].len = last.end().max(window.end()) - last.offset;
+            } else {
+                write += 1;
+                self.dirty[write] = window;
             }
         }
-        if normalized.len() == 1 {
-            self.merged_spans = 1;
-            let span = normalized[0];
-            self.dirty = normalized;
-            return vec![span];
-        }
-        let mut merged: Vec<DirtyWindow> = Vec::with_capacity(normalized.len());
-        for window in normalized {
-            match merged.last_mut() {
-                Some(last) if self.gap_is_owned(last.end(), window.offset) => {
-                    last.len = window.end() - last.offset;
-                }
-                Some(last) => {
-                    self.unowned_gap_bytes = self
-                        .unowned_gap_bytes
-                        .saturating_add(window.offset.saturating_sub(last.end()));
-                    merged.push(window);
-                }
-                None => merged.push(window),
+        self.dirty.truncate(write + 1);
+
+        // Fold touching windows whose gap is fully owned.
+        let mut write = 0;
+        for read in 1..self.dirty.len() {
+            let window = self.dirty[read];
+            let last = self.dirty[write];
+            if self.gap_is_owned(last.end(), window.offset) {
+                self.dirty[write].len = window.end() - last.offset;
+            } else {
+                self.unowned_gap_bytes = self
+                    .unowned_gap_bytes
+                    .saturating_add(window.offset.saturating_sub(last.end()));
+                write += 1;
+                self.dirty[write] = window;
             }
         }
-        self.merged_spans = merged.len() as u64;
-        let spans = merged.clone();
-        self.dirty = merged;
-        spans
+        self.dirty.truncate(write + 1);
+        self.merged_spans = self.dirty.len() as u64;
+    }
+
+    /// Spans the last [`Self::merge_dirty`] produced.
+    #[cfg_attr(not(test), allow(dead_code))]
+    pub(crate) fn merged(&self) -> &[DirtyWindow] {
+        &self.dirty
     }
 
     /// Bytes of one merged span, read from the shadow.
@@ -341,9 +348,11 @@ impl PointShadow {
         }
         let first = start / stride;
         let last = end / stride;
-        self.owners
-            .get(first..last)
-            .is_some_and(|points| points.iter().all(|owner| *owner != ByteOwner::Unowned))
+        self.owners.get(first..last).is_some_and(|points| {
+            points
+                .iter()
+                .all(|owner| matches!(owner, ByteOwner::Payload | ByteOwner::Padding))
+        })
     }
 
     /// Point range of one lease, checked against the mirrored capacity.

@@ -574,9 +574,14 @@ impl LineArena {
         if !self.merge_points {
             return;
         }
-        let spans = self.shadow.merge_dirty();
-        for span in &spans {
-            if let Some(bytes) = self.shadow.span_bytes(span) {
+        self.shadow.merge_dirty();
+        // The merged spans live in the shadow, so the visit walks them by
+        // index instead of copying the list out first. The list is fixed by
+        // the merge above, so an index walk sees every span exactly once.
+        let count = self.shadow.merged().len();
+        for index in 0..count {
+            let span = self.shadow.merged()[index];
+            if let Some(bytes) = self.shadow.span_bytes(&span) {
                 visit(span.offset, bytes);
             }
         }

@@ -240,7 +240,7 @@ impl SurfaceRenderer<'_> {
             height: self.config.height,
             sample_count: 4,
         };
-        let plan = self.line.prepare_frame_experimental(
+        let plan = self.line.prepare_frame_depth(
             &self.device,
             &self.queue,
             target,

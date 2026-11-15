@@ -85,6 +85,19 @@ impl OffscreenRenderer {
         self.line.skip_legacy_uniforms()
     }
 
+    /// Select whether the fused batch loop owns the short-line support range.
+    ///
+    /// On by default. The experiment turns it off to measure the per-line path
+    /// with the same arena and instancing switches.
+    pub fn set_fuse_batch(&mut self, fuse: bool) {
+        self.line.set_fuse_batch(fuse);
+    }
+
+    /// Whether the fused batch loop owns the short-line support range.
+    pub fn fuse_batch(&self) -> bool {
+        self.line.fuse_batch()
+    }
+
     /// Check one frame against the depth route's support matrix.
     ///
     /// This runs no prepare, creates no resource and changes no state, so
@@ -269,7 +282,7 @@ impl OffscreenRenderer {
             sample_count: 4,
         };
         let prepare_started = Instant::now();
-        let plan = self.line.prepare_frame_experimental(
+        let plan = self.line.prepare_frame_depth(
             &self.device,
             &self.queue,
             target,
@@ -279,6 +292,7 @@ impl OffscreenRenderer {
         )?;
         let pack = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
+        self.last_prepare_probe = Some(plan.prepare_probe());
 
         let mut encoder = self
             .device

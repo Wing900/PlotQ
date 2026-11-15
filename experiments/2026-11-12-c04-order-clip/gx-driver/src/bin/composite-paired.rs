@@ -173,7 +173,13 @@ fn run() -> Result<()> {
             .ok_or_else(|| error("missing resident draw counters"))?;
         let composite = report.composite;
         if composite.layers_drawn != 5
-            || composite.composite_passes != 5
+            || composite.layers_total != 5
+            || composite.composite_draws != 5
+            || composite.coverage.draws as u64 != report.planned_coverage_draws
+            || composite.composite_passes != if report.merged_composite { 1 } else { 5 }
+            || report.scene_clears != 1
+            || report.scene_passes
+                != composite.composite_passes + u32::from(!report.merged_composite)
             || report.skipped_zero_alpha != 0
             || report.skipped_empty_clip != 0
         {

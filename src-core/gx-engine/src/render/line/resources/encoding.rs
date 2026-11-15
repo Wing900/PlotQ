@@ -8,8 +8,15 @@ use super::{
 use super::{MAX_ARC_SEGMENTS, MIN_ARC_SEGMENTS};
 use crate::render::line::instanced::srgb_to_linear;
 
-pub(super) fn pack_points(prepared: &PreparedLine) -> Result<Vec<u8>, LineError> {
-    let mut bytes = Vec::new();
+/// Encode one prepared line's points into `bytes`, replacing its contents.
+///
+/// The buffer is reused across frames, so a steady-state frame pays no
+/// allocation here. Capacity is reserved before the clear so a failed reserve
+/// leaves the caller's buffer untouched rather than truncated.
+pub(super) fn pack_points_into(
+    prepared: &PreparedLine,
+    bytes: &mut Vec<u8>,
+) -> Result<(), LineError> {
     let capacity = prepared
         .point_count()
         .checked_mul(POINT_STRIDE_BYTES as usize)
@@ -18,6 +25,7 @@ pub(super) fn pack_points(prepared: &PreparedLine) -> Result<Vec<u8>, LineError>
             required: u64::MAX,
             limit: u64::MAX,
         })?;
+    bytes.clear();
     bytes
         .try_reserve(capacity)
         .map_err(|_| LineError::AllocationFailed)?;
@@ -30,7 +38,7 @@ pub(super) fn pack_points(prepared: &PreparedLine) -> Result<Vec<u8>, LineError>
             name: "point encoding length",
         });
     }
-    Ok(bytes)
+    Ok(())
 }
 
 pub(super) fn pack_run_ids(prepared: &PreparedLine) -> Result<Vec<u8>, LineError> {
@@ -165,7 +173,7 @@ impl LineUniforms {
     }
 }
 
-fn finite_f32(value: f64, name: &'static str) -> Result<f32, LineError> {
+pub(crate) fn finite_f32(value: f64, name: &'static str) -> Result<f32, LineError> {
     let encoded = value as f32;
     if !encoded.is_finite() {
         return Err(LineError::InvalidConfiguration { name });

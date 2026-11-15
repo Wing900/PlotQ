@@ -1,9 +1,14 @@
 //! Resident line/path ownership and frame command orchestration.
+#[cfg(feature = "experimental-depth")]
+pub(crate) mod batch;
 mod compute;
 mod diagnostics;
+mod identities;
 #[cfg(feature = "experimental-depth")]
 mod instancing;
+mod layout;
 mod prepare;
+mod store;
 use super::curve::{CurvePending, CurvePipelines, CurveResources};
 use super::dash::DashPending;
 use super::dash::pipeline::DashPipelines;
@@ -16,7 +21,7 @@ use super::frame::{
 use super::instanced::InstancedState;
 use super::instanced::LineInstancing;
 use super::pipeline::LinePipelines;
-use super::resources::{LineBinding, LineResources};
+use super::resources::{LegacyLineWrite, LineBinding};
 use super::{
     LineCap, LineCapabilities, LineError, LineJoin, LineTargetInfo, SlotEncode, SlotEncodeOutcome,
     pipeline,
@@ -26,8 +31,11 @@ use crate::model::{LineId, PathId};
 use crate::render::buffer_arena::LineArena;
 use crate::render::upload::{FrameUploads, UploadTraceEntry};
 use compute::ComputeSubmission;
+use layout::BatchLayout;
+use prepare::IdScratch;
 use std::cell::RefCell;
 use std::collections::HashMap;
+use store::{DenseLineStore, LineSlotRef};
 
 /// Compute one frame encoded into a command buffer that has not been submitted
 /// yet.
@@ -57,7 +65,7 @@ pub struct LineRenderer {
     frame_id: u64,
     instance: LineRendererInstance,
     submission: ComputeSubmission,
-    lines: HashMap<LineId, LineResources>,
+    lines: DenseLineStore,
     paths: HashMap<PathId, CurveResources>,
     uploads: RefCell<FrameUploads>,
     arena: Option<LineArena>,
@@ -66,8 +74,41 @@ pub struct LineRenderer {
     ///
     /// Off by default, so the historical one-write-per-line path stays exact.
     skip_legacy_uniforms: bool,
+    /// Whether the fused batch loop owns the short-line support range.
+    ///
+    /// On by default. The experiment turns it off to measure the per-line
+    /// path with the same arena and instancing switches, so the two arms
+    /// differ only in the loop that prepares the lines.
+    fuse_batch: bool,
     #[cfg(feature = "experimental-depth")]
     instanced: Option<InstancedState>,
+    /// Per-frame vectors reused across prepares.
+    ///
+    /// A dense frame prepares every line every frame, so the per-line
+    /// bookkeeping vectors are the same length each time. Keeping them on the
+    /// renderer turns a per-frame allocation into a per-frame fill.
+    frame_scratch: FrameScratch,
+    /// Reused id buffers for the per-frame duplicate check.
+    id_scratch: IdScratch,
+    /// Cached logical layout of the last prepared frame.
+    ///
+    /// A dense frame replaces every endpoint but keeps its slots, target and
+    /// alpha mode, so the validated plan, painter order and slot maps are the
+    /// same every frame. This holds them until a structural input changes.
+    layout: Option<BatchLayout>,
+    identities: identities::RequestIdentities,
+}
+
+/// Vectors one prepare fills and the next prepare clears.
+#[derive(Default)]
+pub(crate) struct FrameScratch {
+    /// Per request: the slot reference the geometry pass resolved.
+    pub(crate) resolved: Vec<Option<LineSlotRef>>,
+    /// Per request: the deferred per-artist write, when the line has geometry.
+    pub(crate) pending: Vec<Option<(u32, Option<LegacyLineWrite>)>>,
+    /// Buffers the fused batch loop reuses between frames.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) batch: batch::BatchScratch,
 }
 
 /// Stroke stages selected for one encode call.
@@ -136,14 +177,19 @@ impl LineRenderer {
             frame_id: 0,
             instance: LineRendererInstance::allocate(),
             submission: ComputeSubmission::default(),
-            lines: HashMap::new(),
+            lines: DenseLineStore::default(),
             paths: HashMap::new(),
             uploads: RefCell::new(FrameUploads::new()),
             arena: None,
             instancing: LineInstancing::Off,
             skip_legacy_uniforms: false,
+            fuse_batch: true,
             #[cfg(feature = "experimental-depth")]
             instanced: None,
+            frame_scratch: FrameScratch::default(),
+            id_scratch: IdScratch::default(),
+            layout: None,
+            identities: identities::RequestIdentities::default(),
         })
     }
 
@@ -186,8 +232,12 @@ impl LineRenderer {
     /// every byte is owned. Requires the arena; a renderer without one ignores
     /// the switch.
     pub fn set_merge_points(&mut self, merge: bool) {
-        if let Some(arena) = self.arena.as_mut() {
+        if let Some(arena) = self.arena.as_mut()
+            && arena.merge_points() != merge
+        {
             arena.set_merge_points(merge);
+            self.lines
+                .for_each_mut(|resources| resources.invalidate_point_residency());
         }
     }
 
@@ -210,6 +260,26 @@ impl LineRenderer {
     /// Whether per-artist uniform writes are dropped for instanced slots.
     pub fn skip_legacy_uniforms(&self) -> bool {
         self.skip_legacy_uniforms
+    }
+    /// Whether the fused batch loop owns the short-line support range.
+    pub fn set_fuse_batch(&mut self, fuse: bool) {
+        self.fuse_batch = fuse;
+    }
+
+    /// Whether the fused batch loop owns the short-line support range.
+    pub fn fuse_batch(&self) -> bool {
+        self.fuse_batch
+    }
+
+    /// Index lookups the resident-line store has answered.
+    ///
+    /// Measurement only. Every entry point that reads the id index counts, so
+    /// a caller can report how many hash lookups one prepare performed instead
+    /// of inferring the number from the source. The count is cumulative over
+    /// the renderer's lifetime; a caller subtracts two readings.
+    #[allow(dead_code)]
+    pub fn line_lookups(&self) -> u64 {
+        self.lines.lookups()
     }
 
     /// Arena counters for one experiment sample.
@@ -465,9 +535,15 @@ impl LineRenderer {
         item: &PlannedLine,
         stages: &Stages<'_>,
     ) -> Result<(u64, u64), LineError> {
+        #[cfg(feature = "experimental-depth")]
+        if item.batch.is_some() {
+            return Err(LineError::InvalidConfiguration {
+                name: "batch-only item requires ordered depth",
+            });
+        }
         let resources = self
             .lines
-            .get(&item.id)
+            .get_by_id(item.id)
             .ok_or(LineError::InvalidConfiguration {
                 name: "line resource",
             })?;
@@ -749,13 +825,14 @@ impl LineRenderer {
     /// An arena-backed line returns its range to the arena, retired at the
     /// current frame id so an in-flight frame cannot see it overwritten.
     pub fn remove_line(&mut self, id: LineId) -> bool {
-        let removed = self.lines.remove(&id);
+        let removed = self.lines.remove(id);
         if let Some(mut resources) = removed {
             if let Some(arena) = self.arena.as_mut() {
                 resources.release_arena(arena, self.frame_id);
             }
             self.frame_id = self.frame_id.wrapping_add(1);
             self.submission.clear_computed();
+            self.layout = None;
             return true;
         }
         false
@@ -767,6 +844,7 @@ impl LineRenderer {
         if removed {
             self.frame_id = self.frame_id.wrapping_add(1);
             self.submission.clear_computed();
+            self.layout = None;
         }
         removed
     }
@@ -777,21 +855,24 @@ impl LineRenderer {
     /// without that the arena's live count would leak and the range would
     /// never be recycled.
     pub fn clear(&mut self) {
-        if let Some(arena) = self.arena.as_mut() {
-            for resources in self.lines.values_mut() {
-                resources.release_arena(arena, self.frame_id);
+        let frame_id = self.frame_id;
+        let mut arena = self.arena.as_mut();
+        self.lines.clear_with(|mut resources| {
+            if let Some(arena) = arena.as_deref_mut() {
+                resources.release_arena(arena, frame_id);
             }
-        }
-        self.lines.clear();
+        });
         self.paths.clear();
         self.frame_id = self.frame_id.wrapping_add(1);
         self.submission.reset();
+        self.layout = None;
     }
 
     /// Drop every line and path and start the arena from empty buffers.
     pub fn clear_with_arena_reset(&mut self, device: &wgpu::Device) {
-        self.lines.clear();
+        self.lines.clear_with(|_| {});
         self.paths.clear();
+        self.layout = None;
         if let Some(arena) = self.arena.as_mut() {
             arena.reset(device);
         }

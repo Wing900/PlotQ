@@ -2,6 +2,8 @@
 mod composite;
 #[cfg(feature = "experimental-depth")]
 mod depth_route;
+#[cfg(feature = "experimental-depth")]
+mod diagnostics;
 
 use std::time::{Duration, Instant};
 

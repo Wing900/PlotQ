@@ -1,11 +1,16 @@
 //! Prepared frame state: ordered slots, typed targets, clips and draw stats.
 use std::fmt;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
+#[cfg(feature = "experimental-depth")]
+use std::time::Duration;
 
 use crate::draw::clip::{ClipOutcome, ClipTarget, ScissorAction};
 use crate::draw::frame::{FrameError, FramePlan};
 use crate::model::{LineId, PathId};
 
+#[cfg(feature = "experimental-depth")]
+use super::LineAppearance;
 use super::curve::CurveUpdate;
 use super::instanced::LineInstancing;
 #[cfg(feature = "experimental-depth")]
@@ -60,6 +65,49 @@ pub(crate) enum FrameAlphaMode {
     Opaque,
     /// Explicit coverage/composite entry: finite alpha in `0..=1`.
     Experimental,
+}
+
+/// Observation-only split of one prepare call.
+///
+/// Every field is a duration the probe measured around a stage prepare already
+/// performs, so the stages are disjoint and their sum is the prepare call. A
+/// frame with no probe attached reports zeros and pays only the cost of the
+/// stage boundaries that already exist.
+#[cfg(feature = "experimental-depth")]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct PrepareProbe {
+    /// Frame metadata validation, slot planning and request preflight.
+    pub validate: Duration,
+    /// Arena reserve pre-pass: one residency lookup per request.
+    pub reserve: Duration,
+    /// Per-request geometry: prepare cache, O(N) scan, f32 encode, packing.
+    pub geometry: Duration,
+    /// The part of `geometry` spent inside `LinePreparer::prepare`: the data
+    /// revision check, the O(N) scan and the f32 encoding. Observation only.
+    pub geometry_scan: Duration,
+    /// The part of `geometry` spent in `LineResources::update_geometry`:
+    /// resource plan, uniform key, lease, shadow write and the legacy payload.
+    /// Observation only.
+    pub geometry_bookkeeping: Duration,
+
+    /// Instanced decision, descriptor build and residency invalidation.
+    pub instances: Duration,
+    /// Per-artist uniform and run-id writes a batch did not replace.
+    pub legacy: Duration,
+    /// Descriptor upload and merged point span emission.
+    pub upload: Duration,
+    /// Byte accounting and plan finalization.
+    pub finish: Duration,
+}
+
+/// One arena line's uniform range, resolved against the plan's buffer.
+#[cfg(feature = "experimental-depth")]
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct UniformRange<'a> {
+    /// Buffer the range belongs to.
+    pub(crate) target: &'a wgpu::Buffer,
+    /// The range itself.
+    pub(crate) span: &'a UniformSpan,
 }
 
 /// Work reported by one prepared line frame.
@@ -354,6 +402,13 @@ pub(crate) struct PlannedLine {
     /// prepared line qualifies.
     #[cfg(feature = "experimental-depth")]
     pub(crate) instanced: Option<InstancedLine>,
+    /// Descriptor the fused batch loop already built for this line.
+    ///
+    /// A batched line never builds an [`InstancedLine`]: the loop encodes the
+    /// descriptor directly, and the plan only stamps its painter rank. The two
+    /// fields are exclusive, so a line appears in at most one descriptor slot.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) batch: Option<InstanceDescriptor>,
 }
 
 /// Prepared item addressed by one frame slot.
@@ -377,7 +432,11 @@ pub(crate) enum DrawTarget {
 /// dash and curve sub-passes stay contiguous inside its slot.
 #[derive(Debug)]
 pub struct LineFramePlan {
-    frame: FramePlan,
+    /// Validated frame metadata, shared with the renderer's cached layout.
+    ///
+    /// The plan is immutable once built, so sharing it costs one atomic bump
+    /// and lets the cache keep a complete plan while a frame holds its own.
+    frame: Arc<FramePlan>,
     items: Vec<PlannedLine>,
     curves: Vec<PlannedCurve>,
     prepared: Vec<Option<DrawTarget>>,
@@ -398,10 +457,19 @@ pub struct LineFramePlan {
     /// draws through an instanced batch is `false`; every other slot is `true`.
     #[cfg(feature = "experimental-depth")]
     uniform_spans: Vec<Option<UniformSpan>>,
-    /// Reused scratch for [`Self::instanced_line_ids`].
+    /// Uniform buffer every arena span in this plan belongs to.
+    ///
+    /// Held once per plan instead of once per span: every arena line reads
+    /// the same buffer, so a span only needs its offset.
     #[cfg(feature = "experimental-depth")]
-    instanced_ids: Vec<LineId>,
+    uniform_target: Option<wgpu::Buffer>,
     instancing: LineInstancing,
+    /// Observation-only prepare breakdown, zero unless a probe is attached.
+    ///
+    /// The probe never changes what prepare does; it only splits the one
+    /// `prepare_frame_experimental` duration the caller already measures.
+    #[cfg(feature = "experimental-depth")]
+    prepare_probe: PrepareProbe,
 }
 
 impl LineFramePlan {
@@ -410,7 +478,7 @@ impl LineFramePlan {
         frame_id: u64,
         target: LineTargetInfo,
         alpha: FrameAlphaMode,
-        frame: FramePlan,
+        frame: Arc<FramePlan>,
         instancing: LineInstancing,
     ) -> Self {
         let prepared = vec![None; frame.len()];
@@ -435,8 +503,10 @@ impl LineFramePlan {
             #[cfg(feature = "experimental-depth")]
             uniform_spans,
             #[cfg(feature = "experimental-depth")]
-            instanced_ids: Vec::new(),
+            uniform_target: None,
             instancing,
+            #[cfg(feature = "experimental-depth")]
+            prepare_probe: PrepareProbe::default(),
         }
     }
 
@@ -512,6 +582,18 @@ impl LineFramePlan {
     pub(crate) fn set_upload_counts(&mut self, calls: u64, copies: u64) {
         self.stats.upload_calls = calls;
         self.stats.copy_commands = copies;
+    }
+
+    /// The observation-only prepare split for this frame.
+    #[cfg(feature = "experimental-depth")]
+    pub fn prepare_probe(&self) -> PrepareProbe {
+        self.prepare_probe
+    }
+
+    /// Replace the prepare split once every stage has run.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn set_prepare_probe(&mut self, probe: PrepareProbe) {
+        self.prepare_probe = probe;
     }
 
     /// Record what the merged point upload did this frame.
@@ -654,12 +736,22 @@ impl LineFramePlan {
     /// `draw_index` is a position in [`Self::ordered_slots`], matching what the
     /// encoders walk. A slot that is not a prepared arena line has no range.
     #[cfg(feature = "experimental-depth")]
-    pub(crate) fn uniform_span(&self, draw_index: usize) -> Option<&UniformSpan> {
+    pub(crate) fn uniform_span(&self, draw_index: usize) -> Option<UniformRange<'_>> {
         let slot = self.frame.slot_at(draw_index)?;
         let Some(DrawTarget::Line(index)) = self.prepared(slot) else {
             return None;
         };
-        self.uniform_spans.get(index)?.as_ref()
+        let span = self.uniform_spans.get(index)?.as_ref()?;
+        Some(UniformRange {
+            target: self.uniform_target.as_ref()?,
+            span,
+        })
+    }
+
+    /// Record the uniform buffer every arena span of this plan belongs to.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn set_uniform_target(&mut self, target: wgpu::Buffer) {
+        self.uniform_target = Some(target);
     }
 
     /// Dense instance index of one slot, or `None` when it draws per artist.
@@ -676,26 +768,6 @@ impl LineFramePlan {
     #[cfg(feature = "experimental-depth")]
     pub(crate) fn draws_any_instanced(&self) -> bool {
         self.instancing == LineInstancing::On && !self.instances.is_empty()
-    }
-
-    /// Ids of the lines this frame draws through an instanced batch.
-    ///
-    /// Read by the caller that skips the per-artist writes: those lines must
-    /// also forget their GPU residency, because the skipped write is the only
-    /// thing that would have refreshed it. Only lines the batch draws are
-    /// returned, so a frame that skipped nothing invalidates nothing.
-    #[cfg(feature = "experimental-depth")]
-    pub(crate) fn instanced_line_ids(&mut self) -> &[LineId] {
-        self.instanced_ids.clear();
-        if self.draws_any_instanced() {
-            self.instanced_ids.extend(
-                self.items
-                    .iter()
-                    .filter(|item| item.instanced.is_some())
-                    .map(|item| item.id),
-            );
-        }
-        &self.instanced_ids
     }
 
     /// Build the descriptor list and the slot-to-instance map for this plan.
@@ -720,28 +792,39 @@ impl LineFramePlan {
             let Some(DrawTarget::Line(index)) = self.prepared(slot) else {
                 continue;
             };
-            let Some(instanced) = self.items.get(index).and_then(|item| item.instanced) else {
+            let Some(item) = self.items.get(index) else {
                 continue;
             };
             let Ok(painter_rank) = u32::try_from(draw_index) else {
                 continue;
             };
+            // A batched line arrives with its descriptor already encoded; the
+            // per-line path arrives with the per-artist values and needs the
+            // frame-wide fields stamped on. Both produce the same 64 bytes.
+            let descriptor = match (item.batch, item.instanced) {
+                (Some(mut descriptor), _) => {
+                    descriptor.painter_rank = painter_rank;
+                    descriptor
+                }
+                (None, Some(instanced)) => InstanceDescriptor {
+                    anchor_offset: [
+                        instanced.anchor_offset[0] as f32,
+                        instanced.anchor_offset[1] as f32,
+                    ],
+                    scale: [instanced.scale[0] as f32, instanced.scale[1] as f32],
+                    viewport,
+                    half_width: instanced.half_width,
+                    point_base: instanced.point_base,
+                    color: instanced.color_linear,
+                    painter_rank,
+                    pad0: 0,
+                    pad1: 0,
+                    pad2: 0,
+                },
+                (None, None) => continue,
+            };
             self.instance_of[slot as usize] = Some(self.instances.len() as u32);
-            self.instances.push(InstanceDescriptor {
-                anchor_offset: [
-                    instanced.anchor_offset[0] as f32,
-                    instanced.anchor_offset[1] as f32,
-                ],
-                scale: [instanced.scale[0] as f32, instanced.scale[1] as f32],
-                viewport,
-                half_width: instanced.half_width,
-                point_base: instanced.point_base,
-                color: instanced.color_linear,
-                painter_rank,
-                pad0: 0,
-                pad1: 0,
-                pad2: 0,
-            });
+            self.instances.push(descriptor);
         }
     }
 
@@ -868,6 +951,39 @@ impl LineFramePlan {
             planned_draws,
             #[cfg(feature = "experimental-depth")]
             instanced: update.instanced,
+            #[cfg(feature = "experimental-depth")]
+            batch: None,
+        });
+    }
+
+    /// Record a batch-only item. Its descriptor owns addressing; no run Vec is needed.
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn push_batched(
+        &mut self,
+        slot: u32,
+        id: LineId,
+        appearance: LineAppearance,
+        prepared: super::renderer::batch::BatchPrepared,
+    ) {
+        self.stats.line_count += 1;
+        self.stats.point_count += 2;
+        self.stats.segment_vertex_count += 12;
+        self.stats.draw_calls += 1;
+        self.stats.point_upload_bytes += prepared.point_bytes;
+        self.stats.data_point_scans += prepared.scanned_points;
+        self.uniform_spans.push(None);
+        self.prepared[slot as usize] = Some(DrawTarget::Line(self.items.len()));
+        self.items.push(PlannedLine {
+            id,
+            runs: Vec::new(),
+            run_id_bytes: 0,
+            cap: appearance.cap,
+            join: appearance.join,
+            arc_segments: 0,
+            dash: false,
+            planned_draws: 1,
+            instanced: None,
+            batch: Some(prepared.descriptor),
         });
     }
 
@@ -907,7 +1023,7 @@ impl LineFramePlan {
         }
         let mut skipped_bytes = 0_u64;
         for (index, item) in self.items.iter().enumerate() {
-            if item.instanced.is_none() {
+            if item.instanced.is_none() && item.batch.is_none() {
                 continue;
             }
             if let Some(span) = self.uniform_spans.get(index).and_then(Option::as_ref)

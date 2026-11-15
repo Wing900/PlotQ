@@ -278,13 +278,13 @@ impl DepthRoute {
             let depth = self.depth_for(draw_index)?;
             let encoded = line.encode_slot_depth(pass, plan, draw_index, &self.stages, depth)?;
             if encoded.line_draws > 0
-                && let Some(span) = plan.uniform_span(draw_index)
+                && let Some(range) = plan.uniform_span(draw_index)
             {
                 consumed.push(ConsumedUniform {
-                    target: span.target.clone(),
-                    offset: span.offset,
-                    len: span.len,
-                    written: span.written,
+                    target: range.target.clone(),
+                    offset: range.span.offset,
+                    len: range.span.len,
+                    written: range.span.written,
                     instanced: plan.instance_of(slot).is_some(),
                 });
             }

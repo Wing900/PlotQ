@@ -37,6 +37,8 @@ pub use curve::{
     PrepareCurveOutcome, PreparedCurve,
 };
 pub use dash::{LineDash, MAX_DASH_INTERVALS};
+#[cfg(feature = "experimental-depth")]
+pub use frame::PrepareProbe;
 pub use frame::{
     LineComputeStats, LineDrawStats, LineEncodeStats, LineFramePlan, LineFrameStats,
     LineRendererInstance, LineSlotKind,

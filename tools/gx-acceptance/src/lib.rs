@@ -1,5 +1,6 @@
 //! Typed, conservative acceptance decisions for GX development evidence.
 
+pub mod c04;
 mod evidence;
 mod gpu_line;
 mod performance;

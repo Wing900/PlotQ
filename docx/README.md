@@ -22,7 +22,14 @@
 14. [渲染调度实验计划](14-render-scheduling-experiment-plan.md)：深度去重透明直绘、共享 GPU arena、独立 oracle 与规模验证；已进入产品接入阶段，最新修复和待运行项见第14节及产品收尾记录。
 15. [单人短线 instancing 实验](15-short-line-instancing-experiment.md)：历史实验计划；产品接入及当前缺口以最近审查为准。
 16. [批量更新详细计划（E4-U）](16-bulk-update-and-e4-foundation-plan.md)：本轮已保存1 draw/2 copy与A/B证据，完整2 ms目标未达，当前状态以收工记录为准。
-17. [C04退出条件与完整2D切片](17-c04-exit-and-next-slice.md)：当前排程；C04集中修复/验收收口，C05轴与C06文字按既有模块推进，性能专项单独追踪。
+17. [C04退出条件与完整2D切片](17-c04-exit-and-next-slice.md)：退出条件保留，横向优先排程已被用户最新决定覆盖。
+18. [GX-E6 CPU Prepare极限优化](18-cached-dense-batch-prepare-plan.md)：性能专项目标继续开放；稳定资源索引、逻辑布局缓存与融合准备，prepare≤1 ms目标、分阶段实验和产品接入。
+
+19. [C04接入交接](19-c04-integration-handoff.md)：夜间工程收口、当前验收边界、明早C05/C06职责与共享调度消费契约。
+
+20. [GX-T文字与增量布局实施规格](20-gx-t-text-and-layout-plan.md)：用户任务书的T1–T6阶段闸门、模块所有权、A/B共享布局、Atlas/旋转/计时补充及工兵任务。
+
+21. [C04统一验收与交接](21-c04-unified-acceptance.md)：固定命令、Surface生命周期、17帧官方对照、对称配对测速和内容回执。
 
 ## 文档职责
 

@@ -1,4 +1,7 @@
 //! Request validation, preparation and resident resource updates.
+use std::ops::Range;
+use std::sync::Arc;
+
 use super::super::curve::{CurveResources, CurveUpdateInput};
 use super::super::frame::FrameAlphaMode;
 use super::super::resources::{LineResources, LineUpdateInput, POINT_ALIGN, PendingLineUpdate};
@@ -6,16 +9,17 @@ use super::super::{
     CurveRenderRequest, LineError, LineFramePlan, LineRenderRequest, LineTargetInfo, curve, dash,
 };
 use super::LineRenderer;
-use crate::draw::clip::ClipTarget;
-use crate::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
+use super::layout::BatchLayout;
+use super::store::LineSlotRef;
+use crate::draw::frame::{FrameSlot, FrameTarget};
 use crate::render::upload::{FrameToken, UploadSource};
-use std::collections::HashSet;
 
 /// Target and alpha policy for one prepare call.
 #[derive(Clone, Copy)]
 struct PrepareTarget {
     target: LineTargetInfo,
     mode: FrameAlphaMode,
+    ordered_depth: bool,
 }
 
 impl LineRenderer {
@@ -108,6 +112,7 @@ impl LineRenderer {
             PrepareTarget {
                 target,
                 mode: FrameAlphaMode::Opaque,
+                ordered_depth: false,
             },
             requests,
             paths,
@@ -117,7 +122,7 @@ impl LineRenderer {
 
     /// Prepare a frame for an experimental alpha route.
     ///
-    /// This is the only alpha-enabled prepare entry. It accepts finite style
+    /// This general alpha entry accepts finite style
     /// alpha in `0..=1`; the default entry keeps rejecting any alpha other than
     /// `1.0`. The choice is per call and leaves no global state, so a later
     /// normal frame is unaffected. A plan from this entry is rejected by
@@ -142,6 +147,36 @@ impl LineRenderer {
             PrepareTarget {
                 target,
                 mode: FrameAlphaMode::Experimental,
+                ordered_depth: false,
+            },
+            requests,
+            paths,
+            slots,
+        )
+    }
+
+    /// Prepare a frame for the depth route.
+    ///
+    /// This entry enables descriptor-only preparation for supported instances.
+    /// Consume its plan through the ordered-depth route; coverage and generic
+    /// per-slot encoders require `prepare_frame_experimental` instead.
+    #[cfg(feature = "experimental-depth")]
+    pub fn prepare_frame_depth(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+    ) -> Result<LineFramePlan, LineError> {
+        self.prepare_frame_with_mode(
+            device,
+            queue,
+            PrepareTarget {
+                target,
+                mode: FrameAlphaMode::Experimental,
+                ordered_depth: true,
             },
             requests,
             paths,
@@ -158,12 +193,52 @@ impl LineRenderer {
         paths: &[CurveRenderRequest<'_>],
         slots: &[FrameSlot],
     ) -> Result<LineFramePlan, LineError> {
-        let PrepareTarget { target, mode } = prepare;
+        let PrepareTarget {
+            target,
+            mode,
+            ordered_depth,
+        } = prepare;
+        #[cfg(feature = "experimental-depth")]
+        let instancing = if ordered_depth {
+            self.instancing
+        } else {
+            super::super::LineInstancing::Off
+        };
+        #[cfg(not(feature = "experimental-depth"))]
+        let instancing = self.instancing;
+        #[cfg(not(feature = "experimental-depth"))]
+        let _ = ordered_depth;
+        #[cfg(feature = "experimental-depth")]
+        let mut probe = super::super::frame::PrepareProbe::default();
+        #[cfg(feature = "experimental-depth")]
+        let mut probe_at = std::time::Instant::now();
         self.check_target(target)?;
-        validate_request_set(requests, paths)?;
-        let clip_target = ClipTarget::new(target.width, target.height).map_err(FrameError::Clip)?;
-        let frame = plan_frame(clip_target, requests.len(), paths.len(), slots)?;
+        validate_request_set(requests, paths, &mut self.id_scratch)?;
         preflight_requests(requests, paths, mode)?;
+        // The plan, painter order and slot maps are pure functions of the
+        // target, the alpha mode and the slot list. A dense frame replaces
+        // endpoints and keeps all three, so they are rebuilt only when the
+        // structural key changes. The per-line data checks still run below.
+        let rebuild = !self
+            .layout
+            .as_ref()
+            .is_some_and(|layout| layout.matches(target, mode, requests.len(), paths.len(), slots));
+        if rebuild {
+            match self.layout.as_mut() {
+                Some(layout) => {
+                    layout.rebuild(target, mode, requests.len(), paths.len(), slots)?;
+                }
+                None => {
+                    self.layout = Some(BatchLayout::build(
+                        target,
+                        mode,
+                        requests.len(),
+                        paths.len(),
+                        slots,
+                    )?);
+                }
+            }
+        }
         let frame_id = self.next_frame_id(target)?;
         self.target = Some(target);
         self.frame_id = frame_id;
@@ -175,6 +250,21 @@ impl LineRenderer {
             arena.recycle_confirmed();
             arena.begin_frame();
         }
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.validate = probe_at.elapsed();
+            probe_at = std::time::Instant::now();
+        }
+        // Stable requests reuse exact identities; store generation/epoch checks
+        // catch removal, slot reuse and clear without a hot-path hash lookup.
+        let mut resolved = std::mem::take(&mut self.frame_scratch.resolved);
+        self.identities.resolve_into(
+            requests,
+            &mut self.lines,
+            &self.pipelines.bind_group_layout,
+            self.arena.is_some(),
+            &mut resolved,
+        );
         if self.arena.is_some() {
             // Reserve the ranges this frame will bump-allocate before any
             // upload is recorded. A request that already holds a range large
@@ -184,16 +274,15 @@ impl LineRenderer {
             // request loop.
             let mut points = 0_u64;
             let mut slots = 0_u64;
-            for request in requests {
+            for (index, request) in requests.iter().enumerate() {
                 let style = request.line.style();
                 if !style.visible || style.width_points == 0.0 || request.dash.is_some() {
                     continue;
                 }
                 let need =
                     (request.line.data().points().len() as u64).next_multiple_of(POINT_ALIGN);
-                let reuses = self
-                    .lines
-                    .get(&request.line.id())
+                let reuses = resolved[index]
+                    .and_then(|reference| self.lines.get(reference))
                     .and_then(LineResources::arena_lease_capacity)
                     .is_some_and(|capacity| capacity >= need);
                 if !reuses {
@@ -205,31 +294,137 @@ impl LineRenderer {
                 arena.reserve(device, points, slots)?;
             }
         }
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.reserve = probe_at.elapsed();
+            probe_at = std::time::Instant::now();
+        }
         let mut plan = LineFramePlan::new(
             self.instance,
             frame_id,
             target,
             mode,
-            frame,
-            self.instancing,
+            Arc::clone(self.layout.as_ref().map(BatchLayout::frame).ok_or(
+                LineError::InvalidConfiguration {
+                    name: "line batch layout",
+                },
+            )?),
+            instancing,
         );
+        // Every arena line reads the same uniform buffer, so the plan holds
+        // the handle once and each span carries only its offset.
+        #[cfg(feature = "experimental-depth")]
+        if let Some(arena) = self.arena.as_ref() {
+            plan.set_uniform_target(arena.uniforms().clone());
+        }
         // The instanced decision runs after the request loop, so the plan can
         // name the exact upload spans a batch makes unnecessary. The loop below
         // records only geometry and point payloads; the per-artist uniform and
         // run-id writes are recorded afterwards, for the slots the batch does
         // not draw. Recording a write only to drop it costs the same as
         // recording one the frame keeps, so the skip has to happen here.
-        let mut pending = Vec::with_capacity(requests.len());
+        // Both vectors are reused across frames: a dense frame prepares every
+        // line every frame, so their length is the same each time.
+        let mut pending = std::mem::take(&mut self.frame_scratch.pending);
+        pending.clear();
+        pending.resize_with(requests.len(), || None);
+        // One run-range buffer for the whole loop. A dense frame copies every
+        // line's prepared runs, and the plan keeps the copy, so the buffer is
+        // handed on instead of being refilled in place.
+        let mut runs = Vec::new();
+
+        // The fused batch loop owns the short-line support range when the frame
+        // can draw it as one instanced batch. It writes points and descriptors directly, so the per-line path only runs for requests it
+        // declines.
+        #[cfg(feature = "experimental-depth")]
+        let mut batch_scratch = std::mem::take(&mut self.frame_scratch.batch);
+        #[cfg(feature = "experimental-depth")]
+        batch_scratch.begin_frame();
+        #[cfg(feature = "experimental-depth")]
+        let batched = ordered_depth
+            && self.skip_legacy_uniforms
+            && self.fuse_batch
+            && instancing == super::super::LineInstancing::On
+            && self.arena.is_some()
+            && mode == FrameAlphaMode::Experimental;
+
         for (index, request) in requests.iter().enumerate() {
             let slot = plan.line_slot(index)?;
-            let update = self.prepare_line_geometry(device, queue, target, mode, request, slot)?;
-            match update {
-                Some(update) => {
-                    plan.push_geometry(slot, request.line.id(), update.update);
-                    pending.push(Some((slot, update.legacy)));
+            #[cfg(feature = "experimental-depth")]
+            let line_probe_at = std::time::Instant::now();
+            #[cfg(feature = "experimental-depth")]
+            if batched {
+                let Self {
+                    lines,
+                    arena,
+                    uploads,
+                    frame_id,
+                    ..
+                } = self;
+                let Some(reference) = resolved[index] else {
+                    continue;
+                };
+                let Some(resources) = lines.get_mut(reference) else {
+                    return Err(LineError::InvalidConfiguration {
+                        name: "line resource",
+                    });
+                };
+                let arena = arena
+                    .as_mut()
+                    .ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
+                let mut uploads = uploads.borrow_mut();
+                let mut input = super::batch::BatchInput {
+                    target,
+                    frame_id: *frame_id,
+                    arena,
+                    uploads: &mut uploads,
+                    queue,
+                };
+                let batched_line =
+                    super::batch::prepare_one(resources, request, &mut input, &mut batch_scratch)?;
+                if let Some(prepared) = batched_line {
+                    super::batch::push(&mut plan, slot, request, prepared);
+                    // Only descriptors and points are consumed for this slot.
+                    pending[index] = None;
+                    #[cfg(feature = "experimental-depth")]
+                    {
+                        // The fused loop encodes and packs in one pass, so the
+                        // whole per-line cost is the scan it replaced.
+                        let elapsed = line_probe_at.elapsed();
+                        probe.geometry_scan += elapsed;
+                    }
+                    continue;
                 }
-                None => pending.push(None),
             }
+            let (update, reference) = self.prepare_line_geometry(
+                device,
+                queue,
+                target,
+                mode,
+                request,
+                resolved[index],
+                &mut runs,
+            )?;
+            #[cfg(feature = "experimental-depth")]
+            {
+                let elapsed = line_probe_at.elapsed();
+                let scan = update.as_ref().map_or(std::time::Duration::ZERO, |update| {
+                    update.update.prepare_scan
+                });
+                probe.geometry_scan += scan;
+                probe.geometry_bookkeeping += elapsed.saturating_sub(scan);
+            }
+            if let Some(update) = update {
+                plan.push_geometry(slot, request.line.id(), update.update);
+                pending[index] = Some((slot, update.legacy));
+            }
+            resolved[index] = reference;
+        }
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.geometry = probe_at.elapsed();
+
+            probe_at = std::time::Instant::now();
         }
         // The instanced decision is part of the frame, not part of the upload
         // skip. Building descriptors here keeps the control arm a real control:
@@ -243,9 +438,9 @@ impl LineRenderer {
         // draws without the uniform and run ids it reads. Only the depth route
         // consumes descriptors, and it only accepts an experimental plan.
         #[cfg(feature = "experimental-depth")]
-        let skip_legacy = self.skip_legacy_uniforms && mode == FrameAlphaMode::Experimental;
+        let skip_legacy = self.skip_legacy_uniforms && ordered_depth;
         #[cfg(feature = "experimental-depth")]
-        if self.instancing == super::super::LineInstancing::On && self.arena.is_some() {
+        if instancing == super::super::LineInstancing::On && self.arena.is_some() {
             plan.build_instances();
             if skip_legacy {
                 // The skipped writes never reach the GPU, so the lines that
@@ -253,15 +448,22 @@ impl LineRenderer {
                 // Without this, a later frame that draws the same slot per
                 // artist would see an unchanged key and skip the re-upload the
                 // legacy encoder needs.
-                let ids = plan.instanced_line_ids();
-                for id in ids {
-                    if let Some(resources) = self.lines.get_mut(id) {
+                for (index, reference) in resolved.iter().enumerate() {
+                    if plan.instance_of(plan.line_slot(index)?).is_some()
+                        && let Some(resources) =
+                            reference.and_then(|reference| self.lines.get_mut(reference))
+                    {
                         resources.invalidate_legacy_residency();
                     }
                 }
             }
         }
-        for (index, request) in requests.iter().enumerate() {
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.instances = probe_at.elapsed();
+            probe_at = std::time::Instant::now();
+        }
+        for (index, _request) in requests.iter().enumerate() {
             let Some((slot, legacy)) = pending[index].take() else {
                 continue;
             };
@@ -272,16 +474,20 @@ impl LineRenderer {
             if skip_legacy && plan.instance_of(slot).is_some() {
                 continue;
             }
-            let id = request.line.id();
+            let reference = resolved[index].ok_or(LineError::InvalidConfiguration {
+                name: "line resource",
+            })?;
             let Self {
                 lines,
                 arena,
                 uploads,
                 ..
             } = self;
-            let resources = lines.get_mut(&id).ok_or(LineError::InvalidConfiguration {
-                name: "line resource",
-            })?;
+            let resources = lines
+                .get_mut(reference)
+                .ok_or(LineError::InvalidConfiguration {
+                    name: "line resource",
+                })?;
             let mut uploads = uploads.borrow_mut();
             let (run_id_bytes, uniform_bytes) =
                 resources.finish_legacy(queue, legacy, &mut uploads, arena.as_mut())?;
@@ -296,11 +502,16 @@ impl LineRenderer {
             self.prepare_curve_request(device, queue, target, request, slot, &mut plan)?;
         }
         #[cfg(feature = "experimental-depth")]
+        {
+            probe.legacy = probe_at.elapsed();
+            probe_at = std::time::Instant::now();
+        }
+        #[cfg(feature = "experimental-depth")]
         let mut descriptor_bytes = 0_u64;
         #[cfg(not(feature = "experimental-depth"))]
         let descriptor_bytes = 0_u64;
         #[cfg(feature = "experimental-depth")]
-        if self.instancing == super::super::LineInstancing::On
+        if instancing == super::super::LineInstancing::On
             && self.arena.is_some()
             && plan.has_instances()
         {
@@ -327,6 +538,11 @@ impl LineRenderer {
             drop(uploads);
             merged_gap_bytes = arena.merged_gap_bytes();
         }
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.upload = probe_at.elapsed();
+            probe_at = std::time::Instant::now();
+        }
         // Every request has run, so the collector's counts are final.
         let (upload_calls, copy_commands, uploaded_bytes) = {
             let uploads = self.uploads.borrow();
@@ -344,6 +560,19 @@ impl LineRenderer {
         // are added here instead of by `push`.
         let requested = plan.requested_bytes().saturating_add(descriptor_bytes);
         plan.set_byte_account(requested, uploaded_bytes);
+        #[cfg(feature = "experimental-depth")]
+        {
+            probe.finish = probe_at.elapsed();
+            plan.set_prepare_probe(probe);
+        }
+        // Hand the vectors back for the next frame. They are empty of live
+        // values here, so returning them costs a move.
+        self.frame_scratch.pending = pending;
+        self.frame_scratch.resolved = resolved;
+        #[cfg(feature = "experimental-depth")]
+        {
+            self.frame_scratch.batch = batch_scratch;
+        }
         Ok(plan)
     }
 
@@ -415,7 +644,10 @@ impl LineRenderer {
     /// Prepare one line request and record its uploads.
     ///
     /// The returned update is what the plan pushes for this slot; `None` means
-    /// the request prepared nothing and the slot stays empty.
+    /// the request prepared nothing and the slot stays empty. The slot
+    /// reference is returned even when the request prepared nothing, so the
+    /// legacy pass never resolves an id a second time.
+    #[allow(clippy::too_many_arguments)]
     fn prepare_line_geometry(
         &mut self,
         device: &wgpu::Device,
@@ -423,13 +655,14 @@ impl LineRenderer {
         target: LineTargetInfo,
         mode: FrameAlphaMode,
         request: &LineRenderRequest<'_>,
-        _slot: u32,
-    ) -> Result<Option<PendingLineUpdate>, LineError> {
+        reference: Option<LineSlotRef>,
+        runs: &mut Vec<Range<u32>>,
+    ) -> Result<(Option<PendingLineUpdate>, Option<LineSlotRef>), LineError> {
         let line = request.line;
         request.appearance.validate()?;
         let style = line.style();
         if !style.visible || style.width_points == 0.0 {
-            return Ok(None);
+            return Ok((None, None));
         }
         check_style_alpha(style.color[3], mode)?;
         if request.dash.is_some() {
@@ -441,15 +674,11 @@ impl LineRenderer {
             .map(|pipelines| pipelines.layouts.clone());
         let width_px = request.view.width_px(style.width_points)?;
         if width_px == 0.0 {
-            return Ok(None);
+            return Ok((None, None));
         }
-        let id = line.id();
-        if !self.lines.contains_key(&id) {
-            self.lines.insert(
-                id,
-                LineResources::new(&self.pipelines.bind_group_layout, self.arena.is_some()),
-            );
-        }
+        let reference = reference.ok_or(LineError::InvalidConfiguration {
+            name: "line resource handle",
+        })?;
         let frame_id = self.frame_id;
         let Self {
             lines,
@@ -457,9 +686,11 @@ impl LineRenderer {
             uploads,
             ..
         } = self;
-        let resources = lines.get_mut(&id).ok_or(LineError::InvalidConfiguration {
-            name: "line resource",
-        })?;
+        let resources = lines
+            .get_mut(reference)
+            .ok_or(LineError::InvalidConfiguration {
+                name: "line resource",
+            })?;
         let mut uploads = uploads.borrow_mut();
         let update = resources.update_geometry(
             device,
@@ -476,11 +707,12 @@ impl LineRenderer {
                 width_px,
                 target,
             },
+            runs,
         )?;
         if update.update.runs.is_empty() || update.update.plan.point_count == 0 {
-            return Ok(None);
+            return Ok((None, Some(reference)));
         }
-        Ok(Some(update))
+        Ok((Some(update), Some(reference)))
     }
 }
 
@@ -525,29 +757,44 @@ fn legacy_slots(line_count: usize, path_count: usize) -> Result<Vec<FrameSlot>, 
 fn validate_request_set(
     requests: &[LineRenderRequest<'_>],
     paths: &[CurveRenderRequest<'_>],
+    scratch: &mut IdScratch,
 ) -> Result<(), LineError> {
-    let mut seen = HashSet::new();
-    for request in requests {
-        if !seen.insert(request.line.id()) {
-            return Err(LineError::InvalidConfiguration {
-                name: "duplicate line id",
-            });
-        }
+    // Duplicate detection sorts a reused buffer instead of building two sets.
+    // A dense frame passes every line id through this check, and a sort over a
+    // contiguous `u64` slice costs less than a set insert and a hash per id.
+    scratch.lines.clear();
+    scratch
+        .lines
+        .extend(requests.iter().map(|request| request.line.id().value()));
+    scratch.lines.sort_unstable();
+    if scratch.lines.windows(2).any(|pair| pair[0] == pair[1]) {
+        return Err(LineError::InvalidConfiguration {
+            name: "duplicate line id",
+        });
     }
-    let mut seen_paths = HashSet::new();
-    for request in paths {
-        if request.dash.is_some() {
-            return Err(LineError::Unsupported {
-                feature: "dash curve path",
-            });
-        }
-        if !seen_paths.insert(request.path.id()) {
-            return Err(LineError::InvalidConfiguration {
-                name: "duplicate path id",
-            });
-        }
+    scratch.paths.clear();
+    scratch
+        .paths
+        .extend(paths.iter().map(|request| request.path.id().value()));
+    scratch.paths.sort_unstable();
+    if scratch.paths.windows(2).any(|pair| pair[0] == pair[1]) {
+        return Err(LineError::InvalidConfiguration {
+            name: "duplicate path id",
+        });
+    }
+    if paths.iter().any(|request| request.dash.is_some()) {
+        return Err(LineError::Unsupported {
+            feature: "dash curve path",
+        });
     }
     Ok(())
+}
+
+/// Reused id buffers for the per-frame duplicate check.
+#[derive(Default)]
+pub(crate) struct IdScratch {
+    lines: Vec<u64>,
+    paths: Vec<u64>,
 }
 
 /// Apply the frame's alpha policy to one visible request.

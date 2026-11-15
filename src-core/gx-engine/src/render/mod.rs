@@ -33,6 +33,7 @@ pub mod composite;
 #[cfg(feature = "experimental-composite")]
 pub mod coverage;
 
+mod completion;
 mod config;
 mod diagnostics;
 mod offscreen;
@@ -47,6 +48,8 @@ pub use depth::{
     TransparentStrategy,
 };
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+#[cfg(feature = "experimental-depth")]
+pub use line::PrepareProbe;
 pub use line::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
@@ -267,6 +270,8 @@ pub struct OffscreenRenderer {
     #[cfg(feature = "experimental-depth")]
     last_depth_report: Option<depth::DepthFrameReport>,
     #[cfg(feature = "experimental-depth")]
+    last_prepare_probe: Option<line::PrepareProbe>,
+    #[cfg(feature = "experimental-depth")]
     transparent_strategy: depth::TransparentStrategy,
 }
 
@@ -293,6 +298,16 @@ impl OffscreenRenderer {
         self.last_line_stats
     }
 
+    /// Observation-only split of the most recent prepare call.
+    ///
+    /// The fields divide the same call [`Self::last_draw_cpu`] reports as
+    /// `pack`, so they add up to it. A frame prepared by a route that does not
+    /// stamp the probe reports `None`.
+    #[cfg(feature = "experimental-depth")]
+    pub fn last_line_probe(&self) -> Option<line::PrepareProbe> {
+        self.last_prepare_probe
+    }
+
     /// Prepare, compute and encode counters for the most recent successful
     /// frame.
     pub fn last_frame_stats(&self) -> Option<line::LineFrameStats> {
@@ -302,6 +317,14 @@ impl OffscreenRenderer {
     /// Shared-arena counters, or `None` for a renderer built without the arena.
     pub fn arena_stats(&self) -> Option<buffer_arena::ArenaStats> {
         self.line.arena_stats()
+    }
+
+    /// Cumulative index lookups the resident-line store has answered.
+    ///
+    /// Measurement only. The count covers the renderer's whole lifetime, so a
+    /// caller that wants one frame's cost subtracts two readings around it.
+    pub fn line_lookups(&self) -> u64 {
+        self.line.line_lookups()
     }
 
     /// Whether solid lines use the shared storage arena.

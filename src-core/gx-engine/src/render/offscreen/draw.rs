@@ -31,14 +31,7 @@ impl OffscreenRenderer {
             .last_draw_submission
             .clone()
             .ok_or_else(|| RenderError::Poll("no draw submission to wait for".into()))?;
-        let status = self
-            .device
-            .poll(wgpu::PollType::Wait {
-                submission_index: Some(submission),
-                timeout: Some(timeout),
-            })
-            .map_err(map_poll_error)?;
-        ensure_wait_finished(status)
+        super::super::completion::wait_for_completion(&self.device, Some(submission), timeout)
     }
 
     /// Drop resident GPU buffers for one line.
@@ -303,24 +296,10 @@ impl OffscreenRenderer {
     }
 }
 
-fn map_poll_error(error: wgpu::PollError) -> RenderError {
-    RenderError::Poll(error.to_string())
-}
-
-fn ensure_wait_finished(status: wgpu::PollStatus) -> Result<(), RenderError> {
-    if status.wait_finished() {
-        Ok(())
-    } else {
-        Err(RenderError::Poll(format!(
-            "submission completed without WaitSucceeded/QueueEmpty: {status:?}"
-        )))
-    }
-}
-
 #[cfg(test)]
 mod tests {
-    use super::{ensure_wait_finished, map_poll_error};
     use crate::model::{Line2D, LineData, LineId, LineStyle};
+    use crate::render::completion::{ensure_wait_finished, map_poll_error};
     use crate::render::line::{
         LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
     };

@@ -1,8 +1,20 @@
 # Matplotlib-GX
 
+**2026-11-15 当前状态：C04 统一执行与交接收口，整体 REVIEW_REQUIRED。** 工程、407项定向测试与真实Surface 20阶段通过；17帧Agg对照无硬失败，资源与五轮配对测速已执行。正式图像阈值及性能/内存预算待审核；1 ms prepare / 2 ms完整帧目标继续开放。入口和复现步骤见[统一验收说明](docx/21-c04-unified-acceptance.md)，结果见[本轮报告](reports/2026-11-15-c04-root-close.md)。
+
+GX-T的T1文字服务与T2增量轴布局已由A/B交付到工作区，当前C04集成检查包含其源码；其专项行为与性能仍以各自报告和后续审查为准。T3 glyphon GPU文字绘制尚未交付。以下按日期保留历史状态，旧的“待跑Surface”等描述不覆盖本段最新结论。
+
+
 **2026-11-14 本轮收工：[C04 批量更新检查点](reports/2026-11-14-c04-round-closure.md)。** 产品已有短线1 draw/2 copy与惰性legacy上传；A最新30帧筛选为5000短线更新p50约8.49–9.45 ms，固定A/B/A图像跨臂一致；2 ms目标未达。B已完成独立GPU计时端点修正，其冻结版本成绩不能代替A产品。当前整体仍为experimental / REVIEW_REQUIRED，路由、shadow恢复与统一验收尚待收口。本轮主审只做格式/构建/静态检查，未重新运行测试或GPU。
 
-**接下来：[C04退出条件与完整2D切片](docx/17-c04-exit-and-next-slice.md)。** C04集中完成路由/生命周期修复、统一验收及接口冻结；C05轴/C06文字按已有模块并行推进，C07随后接入。2 ms保留为性能专项，短线极限优化暂不继续扩范围。原 [批量更新计划](docx/16-bulk-update-and-e4-foundation-plan.md) 转为本轮执行与待办记录。
+**当前交接：[C04 接入交接](docx/19-c04-integration-handoff.md)。** 夜间已完成资源身份缓存、静态/稀疏编码复用与shadow边界修复；明早推进C05/C06隔离开发，共享render由唯一集成人写入。C04正式状态仍为REVIEW_REQUIRED，预算与Surface/在途专项待收口；1 ms / 2 ms目标继续独立跟踪。
+
+**GX-T新规格：** [文字与增量轴布局计划](docx/20-gx-t-text-and-layout-plan.md)。固定文字依赖预检通过；A负责T2轴布局，B先交T1文字服务、待T2通过后交T3原版glyphon基线。T4持久实例以T3实测为前置，当前各产品阶段NOT_RUN。
+
+最新事实见[2026-11-15夜间报告](reports/2026-11-15-c04-night-handoff.md)：5000条线稳定prepare查找归零，静态热帧0扫描/0点上传/0 copy；全量更新prepare约2.04 ms持平，静态/稀疏约1.68–1.72 ms。
+
+**E6 收口实测：** [融合准备与配对报告](reports/2026-11-14-e6-root-close.md)。5000 条透明短线全更新，五轮 p50 中位数 prepare 3.67→2.08 ms、完整帧 6.01→4.18 ms；copy 3→2、lookup 15000→5000、draw/wait 区间分配 10144→106。51 个跨版本状态与36个混合路由状态图像一致。1 ms / 2 ms 目标和 E6 GO 门槛仍未达到，正式测试与统一验收未重跑。
+
 
 2026-11-13 调度产品接入：`experimental-depth` 有序 MSAA4 透明路线与共享 GPU arena 已进入内核，复用现有 device/queue/描边算法；默认仍保留原策略，调用方显式选择 `Auto` / `OrderedMsaa`，arena 经 `RendererConfig.storage = StorageStrategy::SharedArena` 启用，与旁通道、短线合批同在一个 `RendererConfig` 里。C 的修复前产品实验中，5000 条透明短线约 19 ms、长线约 47 ms，仍约 10000 次 draw。主审已补齐窗口纹理用途、统一提交回收、实线/虚线存储迁移与 legacy Atlas 回退；本次仅构建和静态检查，修复后 GPU/窗口/测速尚未运行，保持 experimental。详见 [产品收尾记录](reports/2026-11-13-scheduling-product-closure.md)、[实验计划14](docx/14-render-scheduling-experiment-plan.md) 和 [主审发现](reports/2026-11-13-scheduling-product-root-review.md)。下一项是短线 instancing 合批；旧轮次性能不能代替修复后源码验收。
 
