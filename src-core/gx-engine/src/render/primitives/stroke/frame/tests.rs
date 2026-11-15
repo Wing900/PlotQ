@@ -1,7 +1,7 @@
-use super::*;
+﻿use super::*;
 use crate::draw::clip::ClipTarget;
 use crate::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-use crate::render::line::LineInstancing;
+use crate::render::primitives::stroke::LineInstancing;
 use std::sync::Arc;
 
 fn target(width: u32, height: u32) -> LineTargetInfo {

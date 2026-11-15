@@ -1,4 +1,4 @@
-//! Dash parameters, validation, unit conversion and cache keys.
+﻿//! Dash parameters, validation, unit conversion and cache keys.
 //!
 //! The authoritative semantics are Matplotlib 3.11.2 / Agg:
 //! - pattern and offset are supplied in typographic points;
@@ -498,7 +498,7 @@ mod tests {
         phase_is_on,
     };
     use crate::model::Revision;
-    use crate::render::line::{LineCap, LineJoin};
+    use crate::render::primitives::stroke::{LineCap, LineJoin};
 
     fn dash(pattern: &[f64], offset: f64) -> Result<LineDash, Box<dyn std::error::Error>> {
         Ok(LineDash::new(

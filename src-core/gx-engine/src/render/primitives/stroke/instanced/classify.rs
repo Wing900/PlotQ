@@ -1,4 +1,4 @@
-//! Which prepared lines the instanced slice accepts, and their per-artist values.
+﻿//! Which prepared lines the instanced slice accepts, and their per-artist values.
 //!
 //! Classification runs after the existing preflight, precision guard and
 //! [`PreparedLine`] encoding, so it never re-scans the model data. It reads the
@@ -166,7 +166,7 @@ pub(crate) fn slot_draws_instanced(
 mod tests {
     use super::{LegacyReason, draws_instanced, legacy_reason, slot_draws_instanced};
     use crate::model::{Line2D, LineData, LineId, LineStyle};
-    use crate::render::line::{
+    use crate::render::primitives::stroke::{
         LineAppearance, LineCap, LineInstancing, LineJoin, LinePreparer, LineView, PrepareLimits,
     };
 

@@ -847,7 +847,7 @@ fn preflight_requests(
 #[cfg(test)]
 mod tests {
     use super::{FrameAlphaMode, check_style_alpha};
-    use crate::render::line::LineError;
+    use crate::render::primitives::stroke::LineError;
 
     #[test]
     fn opaque_policy_rejects_non_unit_alpha() {

@@ -19,7 +19,40 @@
 
 use std::fmt;
 
-pub mod line;
+/// GPU primitive implementations: preparation and encoding only.
+///
+/// A primitive never creates a surface, never submits a queue and never reads
+/// back pixels. It consumes the core memory/target facilities and encodes into
+/// the pass a backend hands it.
+pub mod primitives;
+
+/// Polyline stroke primitive (historical `render::line` path).
+///
+/// The single truth now lives in [`primitives::stroke`]; this module keeps the
+/// historical `render::line` import paths compiling during the core/primitives
+/// decoupling.
+pub mod line {
+    pub use crate::render::primitives::stroke::{
+        AGG_CURVE_TOLERANCE_PX, CurveCommand, CurveLimits, CurvePreparer, CurveRenderRequest,
+        CurveStatus, CurveTolerance, DEFAULT_CURVE_TOLERANCE_PX, DEFAULT_MAX_CURVE_COMMANDS,
+        DEFAULT_MAX_CURVE_POINTS, DEFAULT_MAX_SEGMENTS_PER_CURVE, DEFAULT_MAX_SUBDIVISION_DEPTH,
+        LineAppearance, LineCapabilities, LineCap, LineComputeStats, LineDash, LineDrawStats,
+        LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing, LineJoin,
+        LinePreparer, LinePrecision, LineRenderRequest, LineRenderer, LineRendererInstance,
+        LineResourcePlan, LineSlotKind, LineSupport, LineTargetInfo, LineView,
+        MAX_DASH_INTERVALS, MAX_SUBDIVISION_DEPTH, PrepareCurveOutcome, PrepareLimits,
+        PrepareOutcome, PreparedCurve, PreparedLine,
+    };
+    #[cfg(feature = "experimental-depth")]
+    pub use crate::render::primitives::stroke::PrepareProbe;
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) use crate::render::primitives::stroke::{
+        DepthStages, slot_draws_instanced,
+    };
+}
+
+#[cfg(feature = "gpu-text")]
+pub mod text;
 
 /// Leaf contracts shared by the render routes.
 ///
@@ -68,9 +101,6 @@ pub mod depth;
 /// the representation, the target and the export boundary.
 #[cfg(feature = "experimental-depth")]
 pub mod output;
-
-#[cfg(feature = "gpu-text")]
-pub mod text;
 
 mod config;
 mod diagnostics;

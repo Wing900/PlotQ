@@ -1,4 +1,4 @@
-//! Cached logical batch layout: the part of a frame plan that only changes
+﻿//! Cached logical batch layout: the part of a frame plan that only changes
 //! when the frame's structure changes.
 //!
 //! # What is cached
@@ -11,7 +11,7 @@
 //! [`BatchLayout`] holds that plan plus the draw-list shell: the slot ids in
 //! painter order and the request-to-slot maps. Those are structural too. The
 //! per-frame values a plan needs (frame id, stats, uploads, descriptors) stay
-//! on [`crate::render::line::LineFramePlan`] and are rebuilt every frame.
+//! on [`crate::render::primitives::stroke::LineFramePlan`] and are rebuilt every frame.
 //!
 //! # Ownership
 //!

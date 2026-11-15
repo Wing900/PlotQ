@@ -9,7 +9,7 @@
 use super::super::LineError;
 use super::descriptor::{INSTANCE_STRIDE_BYTES, InstanceDescriptor};
 use super::pipeline::create_bind_group_layout;
-use crate::render::line::resources::storage_buffer_limit;
+use crate::render::primitives::stroke::resources::storage_buffer_limit;
 use crate::render::core::memory::upload::FrameToken;
 
 mod ledger;

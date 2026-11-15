@@ -542,11 +542,11 @@ fn cpu_interval(phase: f32, scaled: &ScaledDash) -> u32 {
 mod tests {
     use super::{DashKeyState, DashUniforms, GeometryKey, PATTERN_VALUES, PhaseKey, pack_pattern};
     use crate::model::Revision;
-    use crate::render::line::dash::LineDash;
-    use crate::render::line::pipeline::LineTargetInfo;
-    use crate::render::line::{LineCap, LineJoin};
+    use crate::render::primitives::stroke::dash::LineDash;
+    use crate::render::primitives::stroke::pipeline::LineTargetInfo;
+    use crate::render::primitives::stroke::{LineCap, LineJoin};
 
-    fn scaled(pattern: &[f64], lw: f64) -> crate::render::line::dash::ScaledDash {
+    fn scaled(pattern: &[f64], lw: f64) -> crate::render::primitives::stroke::dash::ScaledDash {
         match LineDash::new(pattern, 0.0, LineCap::Round, LineJoin::Round, 4.0)
             .and_then(|dash| dash.scale(lw, 100.0, 3.0))
         {
@@ -564,7 +564,7 @@ mod tests {
         };
         let geometry = GeometryKey {
             phase,
-            intervals_px: [0.0; crate::render::line::dash::MAX_DASH_INTERVALS],
+            intervals_px: [0.0; crate::render::primitives::stroke::dash::MAX_DASH_INTERVALS],
             interval_count: 0,
             offset_phase_px: 0.0,
             half_width_bits: 3.0_f32.to_bits(),
@@ -607,7 +607,7 @@ mod tests {
         };
         let geometry = GeometryKey {
             phase,
-            intervals_px: [0.0; crate::render::line::dash::MAX_DASH_INTERVALS],
+            intervals_px: [0.0; crate::render::primitives::stroke::dash::MAX_DASH_INTERVALS],
             interval_count: 0,
             offset_phase_px: 0.0,
             half_width_bits: 3.0_f32.to_bits(),

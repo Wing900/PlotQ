@@ -1,6 +1,6 @@
-use super::{CurveCommand, CurveLimits, CurvePreparer, CurveTolerance, run_range};
+﻿use super::{CurveCommand, CurveLimits, CurvePreparer, CurveTolerance, run_range};
 use crate::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use crate::render::line::LineView;
+use crate::render::primitives::stroke::LineView;
 
 /// Flatten the staged line records of one run into the node sequence the
 /// flatten pass would emit: the first record contributes its start point,
@@ -169,7 +169,7 @@ fn capacity_limit_is_typed() -> Result<(), Box<dyn std::error::Error>> {
     )?;
     assert!(matches!(
         preparer.prepare(&path, &view()?, CurveTolerance::default()),
-        Err(crate::render::line::LineError::LimitExceeded { .. })
+        Err(crate::render::primitives::stroke::LineError::LimitExceeded { .. })
     ));
     Ok(())
 }

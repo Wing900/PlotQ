@@ -1,4 +1,4 @@
-//! Contiguous resident-line store.
+﻿//! Contiguous resident-line store.
 //!
 //! The renderer used to reach a line's resident state through a
 //! `HashMap<LineId, LineResources>` three times per frame: the arena reserve
@@ -394,7 +394,7 @@ mod tests {
     fn a_reordered_slot_list_changes_the_layout_key() {
         use crate::draw::frame::FrameTarget;
 
-        let target = crate::render::line::LineTargetInfo {
+        let target = crate::render::primitives::stroke::LineTargetInfo {
             width: 64,
             height: 64,
             sample_count: 4,
@@ -406,7 +406,7 @@ mod tests {
             insertion_index: insertion,
             clip: None,
         };
-        let alpha = crate::render::line::frame::FrameAlphaMode::Experimental;
+        let alpha = crate::render::primitives::stroke::frame::FrameAlphaMode::Experimental;
         let forward = [slot(0, 0.0, 0), slot(1, 0.0, 1)];
         let swapped = [slot(0, 0.0, 1), slot(1, 0.0, 0)];
         let Ok(first) = super::super::layout::BatchLayout::build(target, alpha, 2, 0, &forward)
@@ -416,7 +416,7 @@ mod tests {
         assert!(first.matches(target, alpha, 2, 0, &forward));
         assert!(!first.matches(target, alpha, 2, 0, &swapped));
         assert!(!first.matches(
-            crate::render::line::LineTargetInfo {
+            crate::render::primitives::stroke::LineTargetInfo {
                 width: 65,
                 ..target
             },
@@ -432,12 +432,12 @@ mod tests {
     fn a_rebuild_keeps_the_painter_order_and_slot_maps() {
         use crate::draw::frame::FrameTarget;
 
-        let target = crate::render::line::LineTargetInfo {
+        let target = crate::render::primitives::stroke::LineTargetInfo {
             width: 64,
             height: 64,
             sample_count: 4,
         };
-        let alpha = crate::render::line::frame::FrameAlphaMode::Experimental;
+        let alpha = crate::render::primitives::stroke::frame::FrameAlphaMode::Experimental;
         let slots = [
             crate::draw::frame::FrameSlot {
                 slot: 0,
@@ -476,12 +476,12 @@ mod tests {
     fn two_consecutive_hits_leave_the_cached_plan_unchanged() {
         use crate::draw::frame::FrameTarget;
 
-        let target = crate::render::line::LineTargetInfo {
+        let target = crate::render::primitives::stroke::LineTargetInfo {
             width: 64,
             height: 64,
             sample_count: 4,
         };
-        let alpha = crate::render::line::frame::FrameAlphaMode::Experimental;
+        let alpha = crate::render::primitives::stroke::frame::FrameAlphaMode::Experimental;
         let slots = [
             crate::draw::frame::FrameSlot {
                 slot: 0,
@@ -521,12 +521,12 @@ mod tests {
     fn a_rebuild_does_not_disturb_a_plan_already_handed_out() {
         use crate::draw::frame::FrameTarget;
 
-        let target = crate::render::line::LineTargetInfo {
+        let target = crate::render::primitives::stroke::LineTargetInfo {
             width: 64,
             height: 64,
             sample_count: 4,
         };
-        let alpha = crate::render::line::frame::FrameAlphaMode::Experimental;
+        let alpha = crate::render::primitives::stroke::frame::FrameAlphaMode::Experimental;
         let before = [
             crate::draw::frame::FrameSlot {
                 slot: 0,
@@ -581,12 +581,12 @@ mod tests {
     fn an_invalid_structure_is_rejected_twice_and_keeps_the_old_layout() {
         use crate::draw::frame::{FrameSlot, FrameTarget};
 
-        let target = crate::render::line::LineTargetInfo {
+        let target = crate::render::primitives::stroke::LineTargetInfo {
             width: 64,
             height: 64,
             sample_count: 4,
         };
-        let alpha = crate::render::line::frame::FrameAlphaMode::Experimental;
+        let alpha = crate::render::primitives::stroke::frame::FrameAlphaMode::Experimental;
         let good = [FrameSlot {
             slot: 0,
             target: FrameTarget::Line(0),

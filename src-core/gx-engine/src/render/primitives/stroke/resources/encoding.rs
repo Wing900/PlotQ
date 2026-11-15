@@ -1,4 +1,4 @@
-//! Explicit byte packing for the solid shader ABI.
+﻿//! Explicit byte packing for the solid shader ABI.
 #[cfg(test)]
 use super::arc_segments_for_half_width;
 use super::{
@@ -6,7 +6,7 @@ use super::{
     RUN_ID_STRIDE_BYTES, UNIFORM_BYTES,
 };
 use super::{MAX_ARC_SEGMENTS, MIN_ARC_SEGMENTS};
-use crate::render::line::instanced::srgb_to_linear;
+use crate::render::primitives::stroke::instanced::srgb_to_linear;
 
 /// Encode one prepared line's points into `bytes`, replacing its contents.
 ///
@@ -192,8 +192,8 @@ fn put_u32(bytes: &mut [u8], offset: usize, value: u32) {
 #[cfg(test)]
 mod tests {
     use super::{LineUniforms, UNIFORM_BYTES};
-    use crate::render::line::pipeline::LineTargetInfo;
-    use crate::render::line::{LineAppearance, LineCap, LineJoin};
+    use crate::render::primitives::stroke::pipeline::LineTargetInfo;
+    use crate::render::primitives::stroke::{LineAppearance, LineCap, LineJoin};
 
     #[test]
     fn uniform_byte_layout_matches_wgsl_offsets() {

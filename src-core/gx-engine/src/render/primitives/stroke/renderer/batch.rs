@@ -254,7 +254,7 @@ fn pack_points(points: &[[f32; 2]], bytes: &mut Vec<u8>) -> Result<(), LineError
 #[cfg(all(test, feature = "experimental-depth"))]
 mod tests {
     use super::{BatchScratch, pack_points};
-    use crate::render::line::resources::POINT_STRIDE_BYTES;
+    use crate::render::primitives::stroke::resources::POINT_STRIDE_BYTES;
 
     #[test]
     fn packed_points_are_little_endian_pairs() {
