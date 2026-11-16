@@ -1,7 +1,7 @@
-﻿//! Solid buffer allocation, growth and bind groups.
+//! Solid buffer allocation, growth and bind groups.
 use std::num::NonZeroU64;
 
-use super::{LineError, MIN_BUFFER_BYTES, UNIFORM_BYTES};
+use super::{LineError, LineResources, MIN_BUFFER_BYTES, UNIFORM_BYTES};
 
 pub(super) struct LineBuffers {
     pub(super) points: wgpu::Buffer,
@@ -87,4 +87,35 @@ pub(crate) fn create_bind_group(
             },
         ],
     })
+}
+impl LineResources {
+    pub(super) fn ensure_buffers(
+        &mut self,
+        device: &wgpu::Device,
+        point_bytes: u64,
+        run_id_bytes: u64,
+    ) -> Result<u32, LineError> {
+        let limit = storage_buffer_limit(device);
+        let point_capacity = grow_bytes(point_bytes, limit)?;
+        let run_capacity = grow_bytes(run_id_bytes, limit)?;
+        let points = create_storage_buffer(device, "GX line points", point_capacity);
+        let run_ids = create_storage_buffer(device, "GX line run ids", run_capacity);
+        let uniform = self
+            .buffers
+            .as_ref()
+            .map(|buffers| buffers.uniform.clone())
+            .unwrap_or_else(|| create_uniform_buffer(device));
+        let bind_group =
+            create_bind_group(device, &self.bind_group_layout, &points, &run_ids, &uniform);
+        self.buffers = Some(LineBuffers {
+            points,
+            run_ids,
+            uniform,
+            bind_group,
+            point_capacity_bytes: point_capacity,
+            run_id_capacity_bytes: run_capacity,
+        });
+        self.buffer_epoch = self.buffer_epoch.wrapping_add(1);
+        Ok(1)
+    }
 }
