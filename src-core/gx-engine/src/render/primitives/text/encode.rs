@@ -11,8 +11,6 @@
 //! built from that spec's own style; the overlay never applies one style to a
 //! whole batch.
 
-use glyphon::TextBounds;
-
 use crate::text::TextService;
 
 use super::error::TextRenderError;
@@ -21,9 +19,12 @@ use super::resources::TextResources;
 use super::stats::TextRenderStats;
 
 /// One prepared text overlay, ready to encode.
+///
+/// Bounds are per area: every spec carried its own `TextBounds` (full target
+/// or the label's converted clip) into glyphon's prepare, so the overlay
+/// itself needs no clip state.
 pub struct TextOverlay {
     stats: TextRenderStats,
-    bounds: TextBounds,
     skipped: usize,
 }
 
@@ -43,7 +44,9 @@ impl TextOverlay {
     /// A spec whose buffer is not resident is built through
     /// [`TextService::glyphon_buffer`] with that spec's own style, which is the
     /// only entry that shapes for glyphon. A caller that keeps the buffers
-    /// across frames skips this entirely.
+    /// across frames skips this entirely. Every spec's own bounds go straight
+    /// into its glyphon area, so a per-label clip resolves inside glyphon's
+    /// prepare with no extra pass.
     ///
     /// # Errors
     ///
@@ -61,6 +64,15 @@ impl TextOverlay {
         layout::validate_specs(specs, resources.width())?;
 
         let before = service.shaping_calls();
+        for spec in specs.iter().filter(|spec| !spec.custom_glyphs.is_empty()) {
+            let key = (String::new(), spec.style);
+            if !resources.has_buffer("", spec.style) {
+                let buffer = service
+                    .glyphon_buffer("", spec.style.to_text_style())
+                    .map_err(|error| TextRenderError::Prepare(error.to_string()))?;
+                resources.insert_buffer(key, buffer);
+            }
+        }
         for (text, style) in resources.missing_buffers(specs) {
             let buffer = service
                 .glyphon_buffer(&text, style.to_text_style())
@@ -78,17 +90,7 @@ impl TextOverlay {
         stats.buffers_built = shaped_now;
         stats.distinct_buffers = resources.buffer_count();
 
-        let bounds = TextBounds {
-            left: 0,
-            top: 0,
-            right: resources.width() as i32,
-            bottom: resources.height() as i32,
-        };
-        Ok(Self {
-            stats,
-            bounds,
-            skipped,
-        })
+        Ok(Self { stats, skipped })
     }
 
     /// Encode the prepared overlay into an open pass.
@@ -181,11 +183,6 @@ impl TextOverlay {
     /// Counters of this overlay.
     pub fn stats(&self) -> TextRenderStats {
         self.stats
-    }
-
-    /// Clip rectangle applied to every area.
-    pub fn bounds(&self) -> TextBounds {
-        self.bounds
     }
 
     /// Specs that had no resident buffer and were therefore not drawn.

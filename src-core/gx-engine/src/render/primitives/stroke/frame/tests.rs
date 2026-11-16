@@ -1,4 +1,7 @@
-﻿use super::*;
+use super::super::{
+    LineEncodeStats, SlotEncode, SlotEncodeOutcome, check_plan_binding, check_plan_owner,
+};
+use super::*;
 use crate::draw::clip::ClipTarget;
 use crate::draw::frame::{FrameSlot, FrameTarget, plan_frame};
 use crate::render::primitives::stroke::LineInstancing;

@@ -2,6 +2,8 @@
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
+#[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+mod text;
 
 use std::time::{Duration, Instant};
 
@@ -41,6 +43,8 @@ pub struct SurfaceTiming {
 
 /// GPU-only window presentation. The host owns the window and event loop.
 pub struct SurfaceRenderer<'window> {
+    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+    depth_text: Option<crate::render::primitives::text::TextResources>,
     surface: wgpu::Surface<'window>,
     config: wgpu::SurfaceConfiguration,
     device: wgpu::Device,
@@ -135,6 +139,8 @@ impl<'window> SurfaceRenderer<'window> {
         );
         surface.configure(&device, &surface_config);
         Ok(Self {
+            #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+            depth_text: None,
             surface,
             config: surface_config,
             device,
@@ -209,6 +215,10 @@ impl<'window> SurfaceRenderer<'window> {
             self.config.height = height;
         }
         self.surface.configure(&self.device, &self.config);
+        #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+        if let Some(text) = self.depth_text.as_mut() {
+            text.resize(&self.queue, width, height);
+        }
         self.reconfigure = false;
         self.line.set_target(LineTargetInfo {
             width: self.config.width,

@@ -15,6 +15,3 @@ pub(crate) use plan::{DrawTarget, PlannedCurve, PlannedLine};
 pub use stats::PrepareProbe;
 pub use stats::{LineComputeStats, LineDrawStats, LineEncodeStats, LineFrameStats, LineSlotKind};
 pub(crate) use stats::{SlotEncode, SlotEncodeOutcome};
-
-#[cfg(test)]
-mod tests;

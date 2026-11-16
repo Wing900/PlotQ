@@ -23,7 +23,8 @@
 //! commit_after_encode → PreparedTextBatch [Resident]
 //! ```
 
-use std::collections::HashMap;
+mod registry;
+pub use registry::{RegistryError, TextLabelId, TextLabelRegistry};
 use std::sync::Arc;
 
 use crate::text::{ShapedText, StyleKey, TextMetrics};
@@ -32,229 +33,6 @@ use super::adapt::GlyphonPlacement;
 use super::layout::TextAreaSpec;
 
 // ── Stable identity ───────────────────────────────────────────────────
-
-/// Stable identity of one text label across frames.
-///
-/// `slot` identifies a position in the label set; `generation` distinguishes
-/// different content that occupied the same slot. A stable frame reuses every
-/// id unchanged; a content change bumps the generation via
-/// [`TextLabelRegistry::refresh`]; a removal retires the slot.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-pub struct TextLabelId {
-    /// Position in the label set, allocated by [`TextLabelRegistry`].
-    pub slot: u32,
-    /// Content generation of this slot.
-    pub generation: u32,
-}
-
-impl TextLabelId {
-    /// Build an id from its raw parts.
-    pub fn new(slot: u32, generation: u32) -> Self {
-        Self { slot, generation }
-    }
-}
-
-/// Failure of a [`TextLabelRegistry`] operation.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum RegistryError {
-    /// The id's generation does not match the slot's current generation.
-    StaleId {
-        /// Slot that was addressed.
-        slot: u32,
-        /// Generation the caller supplied.
-        expected: u32,
-        /// Generation the registry currently holds.
-        actual: u32,
-    },
-    /// The slot has never been allocated.
-    UnknownSlot {
-        /// Slot that was addressed.
-        slot: u32,
-    },
-    /// The slot is already unoccupied; `retire` was called twice.
-    DoubleRetire {
-        /// Slot that was addressed.
-        slot: u32,
-    },
-    /// A content refresh addressed a slot that has already been retired.
-    RetiredSlot {
-        /// Retired slot that was addressed.
-        slot: u32,
-    },
-    /// The registry exhausted its slot address space.
-    SlotOverflow,
-    /// The generation counter would overflow `u32`.
-    GenerationOverflow {
-        /// Slot that exhausted its generation space.
-        slot: u32,
-    },
-}
-
-impl std::fmt::Display for RegistryError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::StaleId {
-                slot,
-                expected,
-                actual,
-            } => write!(
-                f,
-                "stale id for slot {slot}: expected generation {expected}, current is {actual}"
-            ),
-            Self::UnknownSlot { slot } => write!(f, "slot {slot} was never allocated"),
-            Self::DoubleRetire { slot } => {
-                write!(f, "slot {slot} is already retired (double retire)")
-            }
-            Self::RetiredSlot { slot } => write!(f, "slot {slot} is retired"),
-            Self::SlotOverflow => write!(f, "text label slot space is exhausted"),
-            Self::GenerationOverflow { slot } => {
-                write!(f, "generation overflow for slot {slot}")
-            }
-        }
-    }
-}
-
-impl std::error::Error for RegistryError {}
-
-/// Authoritative state of one slot in the registry.
-#[derive(Debug, Clone, Copy)]
-struct SlotEntry {
-    generation: u32,
-    occupied: bool,
-}
-
-/// Allocates and recycles [`TextLabelId`] slots with authority.
-///
-/// The registry tracks the generation and occupied state of every slot.
-/// Allocation of a recycled slot always increments the generation, so a
-/// retired id can never collide with a fresh one. `refresh` and `retire`
-/// validate the caller's id against the current generation and reject stale,
-/// unknown, or double-retire operations with [`RegistryError`].
-#[derive(Debug, Default)]
-pub struct TextLabelRegistry {
-    next_slot: u32,
-    entries: HashMap<u32, SlotEntry>,
-    free_slots: Vec<u32>,
-}
-
-impl TextLabelRegistry {
-    /// Create an empty registry.
-    pub fn new() -> Self {
-        Self::default()
-    }
-
-    /// Allocate a fresh id.
-    ///
-    /// A recycled slot gets `previous_generation + 1`; a brand-new slot starts
-    /// at generation 0.
-    ///
-    /// # Errors
-    ///
-    /// Returns [`RegistryError::GenerationOverflow`] when a recycled slot's
-    /// generation would overflow `u32`.
-    pub fn allocate(&mut self) -> Result<TextLabelId, RegistryError> {
-        if let Some(slot) = self.free_slots.pop() {
-            let entry = self
-                .entries
-                .get_mut(&slot)
-                .ok_or(RegistryError::UnknownSlot { slot })?;
-            entry.generation = entry
-                .generation
-                .checked_add(1)
-                .ok_or(RegistryError::GenerationOverflow { slot })?;
-            entry.occupied = true;
-            Ok(TextLabelId {
-                slot,
-                generation: entry.generation,
-            })
-        } else {
-            let slot = self.next_slot;
-            self.next_slot = self
-                .next_slot
-                .checked_add(1)
-                .ok_or(RegistryError::SlotOverflow)?;
-            self.entries.insert(
-                slot,
-                SlotEntry {
-                    generation: 0,
-                    occupied: true,
-                },
-            );
-            Ok(TextLabelId {
-                slot,
-                generation: 0,
-            })
-        }
-    }
-
-    /// Bump the generation of an existing id, signalling a content change.
-    ///
-    /// The caller's id must match the slot's current generation; a stale id
-    /// returns [`RegistryError::StaleId`].
-    ///
-    /// # Errors
-    ///
-    /// - [`RegistryError::StaleId`] when the id's generation is outdated.
-    /// - [`RegistryError::UnknownSlot`] when the slot was never allocated.
-    /// - [`RegistryError::GenerationOverflow`] when the generation would
-    ///   overflow `u32`.
-    pub fn refresh(&mut self, id: TextLabelId) -> Result<TextLabelId, RegistryError> {
-        let entry = self
-            .entries
-            .get_mut(&id.slot)
-            .ok_or(RegistryError::UnknownSlot { slot: id.slot })?;
-        if entry.generation != id.generation {
-            return Err(RegistryError::StaleId {
-                slot: id.slot,
-                expected: id.generation,
-                actual: entry.generation,
-            });
-        }
-        if !entry.occupied {
-            return Err(RegistryError::RetiredSlot { slot: id.slot });
-        }
-        entry.generation = entry
-            .generation
-            .checked_add(1)
-            .ok_or(RegistryError::GenerationOverflow { slot: id.slot })?;
-        Ok(TextLabelId {
-            slot: id.slot,
-            generation: entry.generation,
-        })
-    }
-
-    /// Mark a slot as unoccupied so a future allocation can recycle it.
-    ///
-    /// # Errors
-    ///
-    /// - [`RegistryError::StaleId`] when the id's generation is outdated.
-    /// - [`RegistryError::UnknownSlot`] when the slot was never allocated.
-    /// - [`RegistryError::DoubleRetire`] when the slot is already unoccupied.
-    pub fn retire(&mut self, id: TextLabelId) -> Result<(), RegistryError> {
-        let entry = self
-            .entries
-            .get_mut(&id.slot)
-            .ok_or(RegistryError::UnknownSlot { slot: id.slot })?;
-        if entry.generation != id.generation {
-            return Err(RegistryError::StaleId {
-                slot: id.slot,
-                expected: id.generation,
-                actual: entry.generation,
-            });
-        }
-        if !entry.occupied {
-            return Err(RegistryError::DoubleRetire { slot: id.slot });
-        }
-        entry.occupied = false;
-        self.free_slots.push(id.slot);
-        Ok(())
-    }
-
-    /// Number of slots currently allocated (not retired).
-    pub fn active_slots(&self) -> u32 {
-        u32::try_from(self.entries.values().filter(|e| e.occupied).count()).unwrap_or(u32::MAX)
-    }
-}
 
 // ── Clip rectangle ────────────────────────────────────────────────────
 
@@ -369,11 +147,23 @@ pub struct TextLabelSpec {
 }
 
 impl TextLabelSpec {
-    /// Convert to a [`TextAreaSpec`] (dropping id and protocol fields).
-    pub fn to_area_spec(&self) -> TextAreaSpec {
+    /// Convert to a [`TextAreaSpec`], consuming the per-label clip.
+    ///
+    /// A clip rectangle converts through [`super::clip::clip_to_bounds`], the
+    /// single GX-to-glyphon clip conversion, against the same target height
+    /// that resolved [`Self::placement`]; a missing clip keeps the
+    /// full-target bounds. Protocol fields (id, rotation, painter rank)
+    /// drop out here because glyphon has no counterpart for them.
+    pub fn to_area_spec(&self, target_width_px: u32, target_height_px: u32) -> TextAreaSpec {
         TextAreaSpec {
+            #[cfg(feature = "gpu-text")]
+            custom_glyphs: Vec::new(),
             shaped: Arc::clone(&self.shaped),
             placement: self.placement,
+            bounds: match self.clip {
+                Some(clip) => super::clip::clip_to_bounds(clip, target_height_px),
+                None => super::clip::full_target(target_width_px, target_height_px),
+            },
             color: self.color,
             style: self.shaped.style(),
         }
@@ -505,6 +295,13 @@ impl AxisTextPlacement {
                 tick.vertical_align,
                 &tick.shaped.metrics,
             );
+            let (pen_x, baseline) = rotate_origin(
+                pen_x,
+                baseline,
+                tick.anchor_x_px,
+                tick.anchor_y_px,
+                tick.rotation_degrees,
+            );
             let placement = GlyphonPlacement::from_gx_baseline(
                 pen_x,
                 baseline,
@@ -539,6 +336,13 @@ impl AxisTextPlacement {
                 named.vertical_align,
                 &named.shaped.metrics,
             );
+            let (pen_x, baseline) = rotate_origin(
+                pen_x,
+                baseline,
+                named.anchor_x_px,
+                named.anchor_y_px,
+                named.rotation_degrees,
+            );
             let placement = GlyphonPlacement::from_gx_baseline(
                 pen_x,
                 baseline,
@@ -568,6 +372,14 @@ impl AxisTextPlacement {
 
 // ── Batch request ─────────────────────────────────────────────────────
 
+fn rotate_origin(x: f64, y: f64, ax: f64, ay: f64, degrees: f64) -> (f64, f64) {
+    let (s, c) = degrees.to_radians().sin_cos();
+    (
+        ax + c * (x - ax) - s * (y - ay),
+        ay + s * (x - ax) + c * (y - ay),
+    )
+}
+
 /// A batch of text labels to prepare for one frame.
 #[derive(Debug, Clone)]
 pub struct TextBatchRequest {
@@ -596,8 +408,27 @@ impl TextBatchRequest {
     }
 
     /// Convert all labels to [`TextAreaSpec`]s (dropping protocol fields).
+    ///
+    /// A label whose clip rectangle is empty (non-positive width or height)
+    /// clips everything away and is skipped here, so glyphon never sees a
+    /// zero-area draw.
     pub fn to_area_specs(&self) -> Vec<TextAreaSpec> {
-        self.labels.iter().map(|s| s.to_area_spec()).collect()
+        self.labels
+            .iter()
+            .filter(|label| match label.clip {
+                Some(clip) => !super::clip::is_empty(clip),
+                None => true,
+            })
+            .map(|label| label.to_area_spec(self.target_width_px, self.target_height_px))
+            .collect()
+    }
+
+    /// Labels skipped by [`Self::to_area_specs`] because their clip is empty.
+    pub fn empty_clip_count(&self) -> usize {
+        self.labels
+            .iter()
+            .filter(|label| label.clip.is_some_and(super::clip::is_empty))
+            .count()
     }
 
     /// Total glyph count across every label.

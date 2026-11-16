@@ -44,11 +44,6 @@ pub enum ChartTextError {
     Text(TextError),
     /// Stable label identity bookkeeping failed.
     Registry(RegistryError),
-    /// C05 exposes offset content but has no placement slot yet.
-    MissingOffsetPlacement {
-        /// Axis whose formatter emitted the offset.
-        axis: AxisName,
-    },
 }
 
 impl fmt::Display for ChartTextError {
@@ -56,9 +51,6 @@ impl fmt::Display for ChartTextError {
         match self {
             Self::Text(error) => write!(f, "chart text shaping failed: {error}"),
             Self::Registry(error) => write!(f, "chart text identity failed: {error}"),
-            Self::MissingOffsetPlacement { axis } => {
-                write!(f, "{axis} formatter offset has no C05 placement slot")
-            }
         }
     }
 }
@@ -68,7 +60,6 @@ impl std::error::Error for ChartTextError {
         match self {
             Self::Text(error) => Some(error),
             Self::Registry(error) => Some(error),
-            Self::MissingOffsetPlacement { .. } => None,
         }
     }
 }
@@ -89,6 +80,7 @@ impl From<RegistryError> for ChartTextError {
 enum ChartLabelKey {
     Tick(TickKey),
     AxisName(AxisName),
+    OffsetText(AxisName),
     Title,
 }
 
@@ -120,9 +112,10 @@ impl ChartTextAdapter {
 
     /// Convert one solved chart into an ordered text batch.
     ///
-    /// Formatter offsets currently return a typed error because C05 publishes
-    /// their content without a placement slot. This prevents a silent label
-    /// drop or a backend-specific coordinate patch.
+    /// Every furniture piece with content — tick labels, both axis names,
+    /// the title and both formatter offset slots — resolves through the same
+    /// identity pipeline, so content and style changes refresh only the
+    /// affected label generation.
     pub fn prepare(
         &mut self,
         layout: &ChartLayout,
@@ -131,12 +124,6 @@ impl ChartTextAdapter {
         target_width_px: u32,
         target_height_px: u32,
     ) -> Result<TextBatchRequest, ChartTextError> {
-        for axis in [layout.x_axis(), layout.y_axis()] {
-            if !axis.offset_text().is_empty() {
-                return Err(ChartTextError::MissingOffsetPlacement { axis: axis.axis() });
-            }
-        }
-
         let mut active = HashSet::new();
         let mut placement = AxisTextPlacement::default();
         let mut painter_rank = 0_u32;
@@ -231,6 +218,27 @@ impl ChartTextAdapter {
                 painter_rank: *painter_rank,
             };
             placement.axis_names.push(named);
+            *painter_rank = painter_rank.saturating_add(1);
+        }
+
+        if let Some(offset) = axis.offset_text_slot() {
+            let key = ChartLabelKey::OffsetText(axis.axis());
+            let (id, shaped) = self.resolve(key, offset.text(), styles.tick.text, service)?;
+            active.insert(key);
+            let named = NamedLabelPlacement {
+                id,
+                anchor_x_px: offset.anchor_x_px(),
+                anchor_y_px: offset.anchor_y_px(),
+                horizontal_align: map_horizontal(offset.horizontal_align()),
+                vertical_align: map_vertical(offset.vertical_align()),
+                rotation_degrees: offset.rotation_degrees(),
+                shaped,
+                color: styles.tick.color,
+                visible: offset.visible(),
+                clip: None,
+                painter_rank: *painter_rank,
+            };
+            placement.offset_texts.push(named);
             *painter_rank = painter_rank.saturating_add(1);
         }
         Ok(())

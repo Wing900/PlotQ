@@ -27,8 +27,8 @@ use matplotlib_gx_core::solve::axes::layout::chart_convergence;
 use matplotlib_gx_core::solve::axes::layout::product_cache::{ChartProductKey, ChartProductStats};
 use matplotlib_gx_core::solve::axes::layout::state::LayoutState;
 use matplotlib_gx_core::solve::axes::{
-    AxesError, AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, ChartLayout, LabelStyle,
-    SpineSide, TickDirection, TickKey, TickStyle, YLabelSide,
+    AxesError, AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, ChartLayout, HorizontalAlign,
+    LabelStyle, SpineSide, TickDirection, TickKey, TickStyle, VerticalAlign, YLabelSide,
 };
 use matplotlib_gx_core::solve::{AxisRange, OffsetMode};
 
@@ -115,6 +115,49 @@ fn solve_default() -> Result<(ChartLayoutSolver, Arc<ChartLayout>), Box<dyn std:
     let mut solver = ChartLayoutSolver::new();
     let layout = solver.layout(&req, &mut mock(), TickStepHint::NONE)?;
     Ok((solver, layout))
+}
+
+#[test]
+fn product_geometry_filters_locator_ticks_outside_view() -> TestResult {
+    let (_, layout) = solve_default()?;
+    for axis in [layout.x_axis(), layout.y_axis()] {
+        let (lo, hi) = match axis.axis() {
+            AxisName::X => (0.0, 10.0),
+            AxisName::Y => (0.0, 4.0),
+        };
+        for tick in axis.ticks() {
+            if tick.identity().value() < lo - 1e-9 || tick.identity().value() > hi + 1e-9 {
+                assert!(!tick.visibility().geometry_visible());
+                assert!(!tick.visibility().label_visible());
+                assert!(tick.segment().is_none());
+            }
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn axis_names_clear_visible_tick_ink() -> TestResult {
+    let base = default_request()?;
+    let req = chart_request(&base, named_text(), y_text(), YLabelSide::Left);
+    let layout = ChartLayoutSolver::new().layout(&req, &mut mock(), TickStepHint::NONE)?;
+    let x = layout.x_axis();
+    let y = layout.y_axis();
+    let x_bottom = x
+        .drawable_ticks()
+        .map(|t| t.label_box().bounds.min_y)
+        .reduce(f64::min)
+        .unwrap();
+    let y_left = y
+        .drawable_ticks()
+        .map(|t| t.label_box().bounds.min_x)
+        .reduce(f64::min)
+        .unwrap();
+    assert!(
+        x.axis_name_slot().anchor_y_px() + x.axis_name_slot().line_height_px() / 2.0 < x_bottom
+    );
+    assert!(y.axis_name_slot().anchor_x_px() + y.axis_name_slot().line_height_px() / 2.0 < y_left);
+    Ok(())
 }
 
 /// Sum of all six per-state revisions.
@@ -833,7 +876,7 @@ fn negative_and_offset_views_solve_consistently() -> TestResult {
         .map(|tick| tick.label())
         .collect();
     assert!(!y_values.is_empty());
-    let any_offset = !layout.y_axis().offset_text().is_empty();
+    let any_offset = layout.y_axis().offset_text_slot().is_some();
     if any_offset {
         for label in &y_values {
             assert!(
@@ -842,6 +885,41 @@ fn negative_and_offset_views_solve_consistently() -> TestResult {
             );
         }
     }
+    Ok(())
+}
+
+#[test]
+fn offset_slot_anchors_and_alignments_follow_axis_side() -> TestResult {
+    // The 996..1004 range crosses the offset threshold, so the Y axis
+    // publishes an offset text slot.
+    let base = request((-10.0, -2.0), (996.0, 1004.0), (100.0, 50.0, 400.0, 300.0))?;
+    let req = chart_request(&base, empty_text(), empty_text(), YLabelSide::Left);
+    let mut solver = ChartLayoutSolver::new();
+    let layout = solver.layout(&req, &mut mock(), TickStepHint::NONE)?;
+
+    let slot = layout
+        .y_axis()
+        .offset_text_slot()
+        .expect("offset range must publish a Y offset slot");
+    assert_eq!(slot.axis(), AxisName::Y);
+    assert!(!slot.is_empty());
+    assert!(slot.visible());
+    assert_eq!(slot.rotation_degrees(), 0.0);
+    assert_eq!(slot.horizontal_align(), HorizontalAlign::Left);
+    assert_eq!(slot.vertical_align(), VerticalAlign::Baseline);
+    let (left, _bottom, _width, _height) = layout.plot_rect();
+    // Left-side offset text sits to the left of the plot, above the top tick.
+    assert!(slot.anchor_x_px() < left);
+    assert!(slot.anchor_y_px() > layout.plot_rect().1 + layout.plot_rect().3);
+    assert!(!slot.text().is_empty());
+
+    // A plain 0..4 range publishes no slot at all.
+    let plain = default_request()?;
+    let req = chart_request(&plain, empty_text(), empty_text(), YLabelSide::Left);
+    let mut solver = ChartLayoutSolver::new();
+    let layout = solver.layout(&req, &mut mock(), TickStepHint::NONE)?;
+    assert!(layout.y_axis().offset_text_slot().is_none());
+    assert!(layout.x_axis().offset_text_slot().is_none());
     Ok(())
 }
 

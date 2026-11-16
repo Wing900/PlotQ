@@ -269,6 +269,13 @@ impl AxisRoundWork {
         self.axis
     }
 
+    /// Apply the shared linear-axis visible interval rule to one tick.
+    pub fn contains_tick(&self, value: f64) -> bool {
+        let (low, high) = self.limits.sorted();
+        let tolerance = (high - low) * 1e-10;
+        value >= low - tolerance && value <= high + tolerance
+    }
+
     /// Located tick values from the last round.
     pub fn located(&self) -> &[f64] {
         &self.located

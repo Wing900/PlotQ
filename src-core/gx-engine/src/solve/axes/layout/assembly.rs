@@ -26,16 +26,20 @@
 
 use std::sync::Arc;
 
+mod furniture;
+use furniture::{AxisNameSlotOf, OffsetTextSlotOf, title_slot_for};
+
 use super::super::display::DisplaySegment;
 use super::super::solution::{HorizontalAlign, VerticalAlign};
 use super::AxisLayoutCache;
-use super::axis_work::{AxisRoundWork, AxisText, TITLE_PAD_PX};
+use super::axis_work::{AxisRoundWork, AxisText, OFFSET_TEXT_PAD_PX, TITLE_PAD_PX};
 use super::convergence::RoundWork;
 use super::measure::{LabelMeasurer, MeasureError};
 use super::product_cache::{ChartProductCache, ChartProductKey, ChartProductStats};
 use super::state::{LayoutKey, LayoutState, RecomputeCounts, StateRevisions};
 use crate::solve::axes::chart::{
-    AxisNameSlot, ChartAxisLayout, ChartLayout, LaidOutTick, TickKey, TickVisibility, TitleSlot,
+    AxisNameSlot, ChartAxisLayout, ChartLayout, LaidOutTick, OffsetTextSlot, TickKey,
+    TickVisibility, TitleSlot,
 };
 use crate::solve::axes::{AxisName, SpineSide, YLabelSide};
 
@@ -336,7 +340,6 @@ impl ChartLayoutSolver {
             segments: x_work.tick_segments(),
             anchors: x_work.label_anchors(),
             style: SceneStyle::of(&x_work),
-            artifact: &x_artifact,
             step_hint: tick_step_hint.x,
             rotation_degrees: request.x_rotation.1,
         })?;
@@ -346,23 +349,33 @@ impl ChartLayoutSolver {
             segments: y_work.tick_segments(),
             anchors: y_work.label_anchors(),
             style: SceneStyle::of(&y_work),
-            artifact: &y_artifact,
             step_hint: tick_step_hint.y,
             rotation_degrees: request.y_rotation.1,
         })?;
         let x_laid = x_laid.with_axis_name_slot(AxisNameSlotOf::x(
             &request.x_text,
             &x_artifact,
+            &outcome.x,
             outcome.plot_rect,
         ));
         let y_laid = y_laid.with_axis_name_slot(AxisNameSlotOf::y(
             &request.y_text,
             &y_artifact,
+            &outcome.y,
             outcome.plot_rect,
             request.y_label_side,
         ));
-        let x_laid = x_laid.with_offset_text(x_artifact.offset_text.clone());
-        let y_laid = y_laid.with_offset_text(y_artifact.offset_text.clone());
+        let x_laid = x_laid.with_offset_text_slot(OffsetTextSlotOf::x(
+            &x_artifact,
+            &outcome.x,
+            outcome.plot_rect,
+        ));
+        let y_laid = y_laid.with_offset_text_slot(OffsetTextSlotOf::y(
+            &y_artifact,
+            &outcome.y,
+            outcome.plot_rect,
+            request.y_label_side,
+        ));
 
         // ── Publish per-axis revisions through the per-axis caches ──
         let x_revisions = publish_axis(&mut self.x_cache, &x_key, &outcome.x_counts);
@@ -425,7 +438,6 @@ struct AxisAssemblyInput<'a> {
     segments: &'a [DisplaySegment],
     anchors: &'a [crate::solve::axes::DisplayPoint],
     style: SceneStyle,
-    artifact: &'a AxisArtifacts,
     step_hint: f64,
     rotation_degrees: f64,
 }
@@ -437,7 +449,6 @@ fn assemble_axis(input: AxisAssemblyInput<'_>) -> Result<ChartAxisLayout, Measur
         segments,
         anchors,
         style,
-        artifact,
         step_hint,
         rotation_degrees,
     } = input;
@@ -452,28 +463,32 @@ fn assemble_axis(input: AxisAssemblyInput<'_>) -> Result<ChartAxisLayout, Measur
     check_lengths(axis, "anchors", located.len(), anchors.len())?;
     check_lengths(axis, "visibility", located.len(), visibility.len())?;
 
-    let offset_text = artifact.offset_text.clone();
     let mut ticks = Vec::with_capacity(located.len());
     for (index, value) in located.iter().enumerate() {
         let identity = TickKey::new(axis, *value, step_hint);
         ticks.push(LaidOutTick::new(
             identity,
             labels[index].clone(),
-            Some(segments[index]),
+            (visibility.reason(index) != Some(super::collision::HideReason::OutsideView))
+                .then_some(segments[index]),
             anchors[index],
             boxes[index],
             style.horizontal_align,
             style.vertical_align,
             rotation_degrees,
             None,
-            TickVisibility::new(true, visibility.is_visible(index), visibility.reason(index)),
+            TickVisibility::new(
+                visibility.reason(index) != Some(super::collision::HideReason::OutsideView),
+                visibility.is_visible(index),
+                visibility.reason(index),
+            ),
         ));
     }
 
     Ok(ChartAxisLayout::new(
         axis,
         ticks,
-        offset_text,
+        None,
         match axis {
             AxisName::Y => style.y_label_side,
             AxisName::X => YLabelSide::Left,
@@ -502,7 +517,11 @@ fn finalize_axis_placement(
         &outcome.labels,
         measurer,
     )?;
-    let in_view = vec![true; boxes.len()];
+    let in_view = outcome
+        .located
+        .iter()
+        .map(|value| work.contains_tick(*value))
+        .collect::<Vec<_>>();
     let visibility = super::collision::resolve(
         &boxes,
         &in_view,
@@ -540,64 +559,20 @@ impl ChartAxisLayout {
         ChartAxisLayout::new(
             self.axis(),
             self.ticks().to_vec(),
-            self.offset_text().to_owned(),
+            self.offset_text_slot().cloned(),
             self.y_label_side(),
             slot,
         )
     }
 
-    /// Attach the formatter offset text after the fact.
-    fn with_offset_text(self, offset_text: String) -> Self {
+    /// Attach the formatter offset text slot after the fact.
+    fn with_offset_text_slot(self, slot: Option<OffsetTextSlot>) -> Self {
         ChartAxisLayout::new(
             self.axis(),
             self.ticks().to_vec(),
-            offset_text,
+            slot,
             self.y_label_side(),
             self.axis_name_slot().clone(),
-        )
-    }
-}
-
-/// Slot construction, bundled for the assembly call sites.
-struct AxisNameSlotOf;
-
-impl AxisNameSlotOf {
-    fn x(
-        text: &AxisText,
-        artifact: &AxisArtifacts,
-        plot_rect: (f64, f64, f64, f64),
-    ) -> AxisNameSlot {
-        let (left, bottom, width, _) = plot_rect;
-        let line_height = artifact.axis_name_height_px;
-        AxisNameSlot::new(
-            AxisName::X,
-            Arc::clone(&text.axis_name),
-            left + width / 2.0,
-            bottom - (line_height / 2.0 + axis_name_pad()),
-            line_height,
-            0.0,
-        )
-    }
-
-    fn y(
-        text: &AxisText,
-        artifact: &AxisArtifacts,
-        plot_rect: (f64, f64, f64, f64),
-        side: YLabelSide,
-    ) -> AxisNameSlot {
-        let (left, bottom, width, height) = plot_rect;
-        let line_height = artifact.axis_name_height_px;
-        let anchor_x = match side {
-            YLabelSide::Left => left - (line_height / 2.0 + axis_name_pad()),
-            YLabelSide::Right => left + width + (line_height / 2.0 + axis_name_pad()),
-        };
-        AxisNameSlot::new(
-            AxisName::Y,
-            Arc::clone(&text.axis_name),
-            anchor_x,
-            bottom + height / 2.0,
-            line_height,
-            90.0,
         )
     }
 }
@@ -638,25 +613,6 @@ fn clone_text(text: &AxisText) -> AxisText {
         axis_name: Arc::clone(&text.axis_name),
         title: Arc::clone(&text.title),
     }
-}
-
-/// Title slot: centred above the plot rectangle, above the top margin.
-fn title_slot_for(
-    x_text: &AxisText,
-    x_artifact: &AxisArtifacts,
-    plot_rect: (f64, f64, f64, f64),
-) -> TitleSlot {
-    let (left, bottom, width, height) = plot_rect;
-    TitleSlot::new(
-        Arc::clone(&x_text.title),
-        left + width / 2.0,
-        bottom + height + TITLE_PAD_PX,
-        x_artifact.title_height_px,
-    )
-}
-
-fn axis_name_pad() -> f64 {
-    super::axis_work::AXIS_NAME_PAD_PX
 }
 
 /// Convenience one-shot solve without a resident solver.

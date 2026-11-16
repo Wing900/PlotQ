@@ -1,0 +1,11 @@
+[package]
+name = "gx-chart-frame"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth"] }
+png = "0.18"
+serde_json = "1"

@@ -79,7 +79,7 @@ impl FrameUploads {
     /// Test-only: the real path derives the buffer identity from the target,
     /// which a device-free test cannot construct.
     #[cfg(test)]
-    fn note_trace_parts(
+    pub(super) fn note_trace_parts(
         &mut self,
         target_id: u64,
         offset: u64,

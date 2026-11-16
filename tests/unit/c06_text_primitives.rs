@@ -155,11 +155,7 @@ fn error_display_covers_every_variant() {
     );
     let rot = TextRenderError::UnsupportedRotation { degrees: 45.0 };
     assert!(rot.to_string().contains("45"));
-    assert!(
-        TextRenderError::UnsupportedClip
-            .to_string()
-            .contains("clipping")
-    );
+    assert!(TextRenderError::EmptyOverlay.to_string().contains("areas"));
 }
 
 // ── TextRenderStats ───────────────────────────────────────────────────
@@ -418,8 +414,38 @@ fn label_spec_to_area_spec_drops_protocol_fields() {
         clip: None,
         painter_rank: 0,
     };
-    let area = spec.to_area_spec();
+    let area = spec.to_area_spec(TARGET_W, TARGET_H);
     assert!(Arc::ptr_eq(&area.shaped, &s));
+    assert_eq!(area.bounds.left, 0);
+    assert_eq!(area.bounds.top, 0);
+    assert_eq!(area.bounds.right, TARGET_W as i32);
+    assert_eq!(area.bounds.bottom, TARGET_H as i32);
+}
+
+#[test]
+fn label_spec_clip_converts_to_flipped_bounds() {
+    let s = shaped("x", style());
+    let spec = TextLabelSpec {
+        id: TextLabelId::new(0, 0),
+        shaped: Arc::clone(&s),
+        placement: GlyphonPlacement::from_gx_baseline(0.0, 0.0, 0.0, TARGET_H),
+        color: BLACK,
+        rotation_degrees: 0.0,
+        visible: true,
+        clip: Some(ClipRect {
+            left_px: 10.0,
+            top_px: 100.0,
+            width_px: 20.0,
+            height_px: 30.0,
+        }),
+        painter_rank: 0,
+    };
+    let area = spec.to_area_spec(TARGET_W, TARGET_H);
+    // One flip: GX top 100 from bottom becomes 380 from the top.
+    assert_eq!(area.bounds.left, 10);
+    assert_eq!(area.bounds.top, TARGET_H as i32 - 100);
+    assert_eq!(area.bounds.right, 30);
+    assert_eq!(area.bounds.bottom, TARGET_H as i32 - 100 + 30);
 }
 
 // ── AxisTextPlacement stable IDs (P0-2) ───────────────────────────────
@@ -536,6 +562,38 @@ fn clip_and_rank_preserved_in_batch() {
     let req = p.into_batch_request(TARGET_W, TARGET_H);
     assert_eq!(req.labels[0].painter_rank, 7);
     assert!(req.labels[0].clip.is_some());
+}
+
+#[test]
+fn empty_clip_labels_are_skipped_in_area_specs() {
+    let mut clipped_away = tick_placement(TextLabelId::new(0, 0), "gone");
+    clipped_away.clip = Some(ClipRect {
+        left_px: 5.0,
+        top_px: 5.0,
+        width_px: 0.0,
+        height_px: 8.0,
+    });
+    let mut clipped = tick_placement(TextLabelId::new(1, 0), "kept");
+    clipped.clip = Some(ClipRect {
+        left_px: 5.0,
+        top_px: 5.0,
+        width_px: 50.0,
+        height_px: 8.0,
+    });
+    let unclipped = tick_placement(TextLabelId::new(2, 0), "plain");
+    let req = AxisTextPlacement {
+        tick_labels: vec![clipped_away, clipped, unclipped],
+        axis_names: Vec::new(),
+        title: None,
+        offset_texts: Vec::new(),
+    }
+    .into_batch_request(TARGET_W, TARGET_H);
+    assert_eq!(req.label_count(), 3);
+    assert_eq!(req.empty_clip_count(), 1);
+    let specs = req.to_area_specs();
+    assert_eq!(specs.len(), 2);
+    // The surviving clipped label keeps flipped per-label bounds.
+    assert_eq!(specs[1].bounds.top, TARGET_H as i32 - 5);
 }
 
 #[test]

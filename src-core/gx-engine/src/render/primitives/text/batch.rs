@@ -88,12 +88,17 @@ impl TextBatchTransaction {
     ///
     /// # Errors
     ///
-    /// - [`TextRenderError::EmptyOverlay`] when the request has no labels.
+    /// - [`TextRenderError::EmptyOverlay`] when the request has no labels, or
+    ///   every label is clipped away by an empty clip rectangle.
     /// - [`TextRenderError::UnsupportedRotation`] when any label has non-zero
     ///   rotation.
     /// - [`TextRenderError::OutsideTarget`] when a label lies outside the
     ///   target.
     /// - [`TextRenderError::Prepare`] when glyphon rejects the areas.
+    ///
+    /// Per-label clip rectangles are consumed: each converts to a glyphon
+    /// `TextBounds` through [`super::clip`]; an empty clip (non-positive width
+    /// or height) skips its label before glyphon sees it.
     ///
     /// [`Pending`]: super::identity::BatchState::Pending
     pub fn prepare(
@@ -103,10 +108,23 @@ impl TextBatchTransaction {
         device: &wgpu::Device,
         queue: &wgpu::Queue,
     ) -> Result<(), TextRenderError> {
+        self.overlay = None;
+        self.prepared_meta = None;
+        self.encoded = false;
+        if self.request.target_width_px != resources.width()
+            || self.request.target_height_px != resources.height()
+        {
+            return Err(TextRenderError::SizeMismatch {
+                overlay: self.request.target_width_px,
+                target: resources.width(),
+            });
+        }
         if self.request.is_empty() {
             return Err(TextRenderError::EmptyOverlay);
         }
-        if self.request.has_rotation() {
+        if self.request.labels.iter().any(|s| {
+            s.rotation_degrees != 0.0 && super::rotation::quarter_turn(s.rotation_degrees).is_none()
+        }) {
             let degrees = self
                 .request
                 .labels
@@ -116,11 +134,30 @@ impl TextBatchTransaction {
                 .unwrap_or(0.0);
             return Err(TextRenderError::UnsupportedRotation { degrees });
         }
-        if self.request.has_clip() {
-            return Err(TextRenderError::UnsupportedClip);
-        }
 
-        let specs = self.request.to_area_specs();
+        let mut specs = self.request.to_area_specs();
+        let visible = self.request.labels.iter().filter(|label| {
+            label.visible && label.clip.is_none_or(|clip| !super::clip::is_empty(clip))
+        });
+        for (spec, label) in specs.iter_mut().zip(visible) {
+            if label.rotation_degrees != 0.0 {
+                let transform = super::rotation::LabelTransform::from_placement(
+                    spec.placement.left,
+                    spec.placement.top,
+                    spec.shaped.metrics.ascent_px,
+                    label.rotation_degrees,
+                );
+                spec.custom_glyphs = resources.rotated.prepare_label(
+                    service,
+                    spec.style,
+                    &transform,
+                    &spec.shaped.glyphs,
+                )?;
+            }
+        }
+        if specs.is_empty() {
+            return Err(TextRenderError::EmptyOverlay);
+        }
         validate_specs(&specs, self.request.target_width_px)?;
 
         let shaping_before = service.shaping_calls();

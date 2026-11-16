@@ -169,6 +169,100 @@ impl AxisNameSlot {
     }
 }
 
+/// Layout slot of the formatter offset text of one axis.
+///
+/// The slot carries the anchor, the alignment pair, the rotation and the
+/// visibility the renderer consumes directly. The anchor convention follows
+/// Matplotlib 3.11.2 `Axis._update_offset_text_position`
+/// (`lib/matplotlib/axis.py`, Matplotlib/PSF license): an x offset hangs at
+/// the right end below the union of the tick-label boxes, a y offset sits at
+/// the top of the label side, both one pad away in physical pixels. Only the
+/// behaviour and the placement formulas were borrowed; no Python source is
+/// reproduced.
+#[derive(Debug, Clone, PartialEq)]
+pub struct OffsetTextSlot {
+    axis: AxisName,
+    text: Arc<str>,
+    anchor_x_px: f64,
+    anchor_y_px: f64,
+    horizontal_align: HorizontalAlign,
+    vertical_align: VerticalAlign,
+    rotation_degrees: f64,
+    visible: bool,
+}
+
+impl OffsetTextSlot {
+    /// Build a slot; the anchor and alignments are decided by the layout.
+    pub(crate) fn new(
+        axis: AxisName,
+        text: Arc<str>,
+        anchor: (f64, f64),
+        horizontal_align: HorizontalAlign,
+        vertical_align: VerticalAlign,
+        rotation_degrees: f64,
+        visible: bool,
+    ) -> Self {
+        Self {
+            axis,
+            text,
+            anchor_x_px: anchor.0,
+            anchor_y_px: anchor.1,
+            horizontal_align,
+            vertical_align,
+            rotation_degrees,
+            visible,
+        }
+    }
+
+    /// Which axis the offset text belongs to.
+    pub fn axis(&self) -> AxisName {
+        self.axis
+    }
+
+    /// Offset text, possibly empty.
+    pub fn text(&self) -> &str {
+        &self.text
+    }
+
+    /// Whether the slot carries content.
+    pub fn is_empty(&self) -> bool {
+        self.text.is_empty()
+    }
+
+    /// Horizontal anchor in display pixels.
+    pub fn anchor_x_px(&self) -> f64 {
+        self.anchor_x_px
+    }
+
+    /// Vertical anchor in display pixels.
+    pub fn anchor_y_px(&self) -> f64 {
+        self.anchor_y_px
+    }
+
+    /// Horizontal alignment of the text against the anchor.
+    pub fn horizontal_align(&self) -> HorizontalAlign {
+        self.horizontal_align
+    }
+
+    /// Vertical alignment of the text against the anchor.
+    pub fn vertical_align(&self) -> VerticalAlign {
+        self.vertical_align
+    }
+
+    /// Rotation of the text about its anchor, in degrees; `0` on this slice.
+    pub fn rotation_degrees(&self) -> f64 {
+        self.rotation_degrees
+    }
+
+    /// Whether the offset text enters the draw list.
+    ///
+    /// A slot with content is visible in this slice; the flag exists so a
+    /// later visibility decision never changes the output type.
+    pub fn visible(&self) -> bool {
+        self.visible
+    }
+}
+
 /// Stable identity of one tick, safe to hash across frames.
 ///
 /// The identity is `(axis, step identity, grid index, canonical value bits)`.
@@ -421,7 +515,7 @@ impl LaidOutTick {
 pub struct ChartAxisLayout {
     axis: AxisName,
     ticks: Vec<LaidOutTick>,
-    offset_text: String,
+    offset_text_slot: Option<OffsetTextSlot>,
     y_label_side: YLabelSide,
     axis_name_slot: AxisNameSlot,
 }
@@ -431,14 +525,14 @@ impl ChartAxisLayout {
     pub(crate) fn new(
         axis: AxisName,
         ticks: Vec<LaidOutTick>,
-        offset_text: String,
+        offset_text_slot: Option<OffsetTextSlot>,
         y_label_side: YLabelSide,
         axis_name_slot: AxisNameSlot,
     ) -> Self {
         Self {
             axis,
             ticks,
-            offset_text,
+            offset_text_slot,
             y_label_side,
             axis_name_slot,
         }
@@ -462,9 +556,15 @@ impl ChartAxisLayout {
         self.ticks.iter().filter(|tick| tick.in_label_draw_list())
     }
 
-    /// Formatter offset text of this axis, possibly empty.
-    pub fn offset_text(&self) -> &str {
-        &self.offset_text
+    /// Layout slot of this axis's formatter offset text, if the formatter
+    /// emitted one.
+    ///
+    /// `None` means the formatter produced no offset for this axis. An empty
+    /// text is never published: the slot exists exactly when there is
+    /// content, and the anchor is final-rect geometry the renderer consumes
+    /// without re-running layout math.
+    pub fn offset_text_slot(&self) -> Option<&OffsetTextSlot> {
+        self.offset_text_slot.as_ref()
     }
 
     /// Which vertical spine the y labels hang from; `Left` for an x axis.

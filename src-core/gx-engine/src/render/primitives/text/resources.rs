@@ -36,6 +36,7 @@ pub struct TextResources {
     height: u32,
     format: wgpu::TextureFormat,
     buffers: HashMap<BufferKey, Buffer>,
+    pub(super) rotated: super::rotation::RotatedGlyphTable,
 }
 
 impl std::fmt::Debug for TextResources {
@@ -95,6 +96,7 @@ impl TextResources {
             height,
             format,
             buffers: HashMap::new(),
+            rotated: super::rotation::RotatedGlyphTable::default(),
         })
     }
 
@@ -238,7 +240,10 @@ impl TextResources {
     ///
     /// Every label must already have a buffer for its own style key; a missing
     /// one is skipped rather than shaped here, so this call never reaches the
-    /// text service.
+    /// text service. Each area draws inside its own `spec.bounds`: the
+    /// full-target bounds for an unclipped label, or the glyphon `TextBounds`
+    /// converted from the label's GX clip rectangle (the only conversion, in
+    /// [`super::clip`]).
     ///
     /// # Errors
     ///
@@ -250,36 +255,40 @@ impl TextResources {
         font_system: &mut cosmic_text::FontSystem,
         specs: &[TextAreaSpec],
     ) -> Result<usize, TextRenderError> {
-        let bounds = glyphon::TextBounds {
-            left: 0,
-            top: 0,
-            right: self.width as i32,
-            bottom: self.height as i32,
-        };
         let areas: Vec<glyphon::TextArea<'_>> = specs
             .iter()
             .filter_map(|spec| {
-                let buffer = self.buffers.get(&spec.cache_identity())?;
+                let key = if spec.custom_glyphs.is_empty() {
+                    spec.cache_identity()
+                } else {
+                    (String::new(), spec.style)
+                };
+                let buffer = self.buffers.get(&key)?;
                 Some(glyphon::TextArea {
                     buffer,
                     left: spec.placement.left,
                     top: spec.placement.top,
                     scale: 1.0,
-                    bounds,
+                    bounds: glyphon::TextBounds {
+                        left: spec.bounds.left,
+                        top: spec.bounds.top,
+                        right: spec.bounds.right,
+                        bottom: spec.bounds.bottom,
+                    },
                     default_color: glyphon::Color::rgba(
                         spec.color[0],
                         spec.color[1],
                         spec.color[2],
                         spec.color[3],
                     ),
-                    custom_glyphs: &[],
+                    custom_glyphs: &spec.custom_glyphs,
                 })
             })
             .collect();
         let skipped = specs.len().saturating_sub(areas.len());
 
         self.renderer
-            .prepare(
+            .prepare_with_custom(
                 device,
                 queue,
                 font_system,
@@ -287,6 +296,7 @@ impl TextResources {
                 &self.viewport,
                 areas,
                 &mut self.swash,
+                |request| self.rotated.mask(request.id),
             )
             .map_err(|error| TextRenderError::Prepare(error.to_string()))?;
         Ok(skipped)

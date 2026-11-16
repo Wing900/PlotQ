@@ -138,3 +138,7 @@ pub struct LineFramePlan {
 
 mod contract;
 mod update;
+
+#[cfg(test)]
+#[path = "tests.rs"]
+mod tests;

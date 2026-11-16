@@ -25,6 +25,15 @@ pub struct TextAreaSpec {
     pub shaped: std::sync::Arc<ShapedText>,
     /// glyphon top-left corner in physical pixels.
     pub placement: GlyphonPlacement,
+    /// Per-label clip bounds in glyphon top-left pixels.
+    ///
+    /// Defaults to glyphon's all-visible bounds; the batch fills the real
+    /// value — full target or the clip converted through [`super::clip`] —
+    /// when it builds the spec from an identified label.
+    pub bounds: super::clip::TextBounds,
+    /// Optional quarter-turn glyphs sharing the normal atlas.
+    #[cfg(feature = "gpu-text")]
+    pub custom_glyphs: Vec<glyphon::CustomGlyph>,
     /// Text color as sRGB8.
     pub color: [u8; 4],
     /// Style the layout was shaped with.
@@ -39,7 +48,7 @@ impl TextAreaSpec {
     ///
     /// `gx_x` is the pen start, `gx_baseline` the baseline height above the GX
     /// origin. The ascent comes from the layout itself, so the caller never
-    /// supplies a line box.
+    /// supplies a line box. The clip is the full target.
     pub fn from_baseline(
         shaped: std::sync::Arc<ShapedText>,
         gx_x: f64,
@@ -77,6 +86,9 @@ impl TextAreaSpec {
             style: shaped.style(),
             shaped,
             placement,
+            bounds: super::clip::TextBounds::default(),
+            #[cfg(feature = "gpu-text")]
+            custom_glyphs: Vec::new(),
             color,
         }
     }

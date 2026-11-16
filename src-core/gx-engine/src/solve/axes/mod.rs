@@ -100,7 +100,8 @@ mod solve;
 
 #[cfg(feature = "text")]
 pub use chart::{
-    AxisNameSlot, ChartAxisLayout, ChartLayout, LaidOutTick, TickKey, TickVisibility, TitleSlot,
+    AxisNameSlot, ChartAxisLayout, ChartLayout, LaidOutTick, OffsetTextSlot, TickKey,
+    TickVisibility, TitleSlot,
 };
 pub use display::{DisplayPoint, DisplaySegment};
 pub use error::AxesError;

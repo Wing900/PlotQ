@@ -33,8 +33,6 @@ pub enum TextRenderError {
         /// Rotation in degrees that was requested.
         degrees: f64,
     },
-    /// Per-label clipping has not been encoded into the glyphon area yet.
-    UnsupportedClip,
 }
 
 impl fmt::Display for TextRenderError {
@@ -59,7 +57,6 @@ impl fmt::Display for TextRenderError {
                     "rotation {degrees}° is not supported in the first version"
                 )
             }
-            Self::UnsupportedClip => write!(f, "per-label text clipping is not supported"),
         }
     }
 }

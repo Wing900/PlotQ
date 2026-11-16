@@ -22,14 +22,15 @@
 //!
 //! # Supported range
 //!
-//! Horizontal text at any physical size, weight, italic flag and color, one
-//! clip rectangle per target. Each label carries its own style key, so one
-//! overlay may mix a 10 pt tick label with a 14 pt title. Rotation and color
-//! glyphs are out of scope for T3.
+//! Horizontal text at any physical size, weight, italic flag and color, with
+//! one clip rectangle per label. Each label carries its own style key, so one
+//! overlay may mix a 10 pt tick label with a 14 pt title. Rotation support
+//! lives in the label-transform module; color glyphs are out of scope.
 
 mod adapt;
 #[cfg(feature = "gpu-text")]
 mod batch;
+mod clip;
 #[cfg(feature = "gpu-text")]
 mod encode;
 mod error;
@@ -37,6 +38,8 @@ mod identity;
 mod layout;
 #[cfg(feature = "gpu-text")]
 mod resources;
+#[cfg(feature = "gpu-text")]
+mod rotation;
 mod stats;
 
 /// Colour mode the atlas must use for this crate's final colour target.
@@ -56,6 +59,7 @@ pub const fn atlas_color_mode() -> glyphon::ColorMode {
 pub use adapt::GlyphonPlacement;
 #[cfg(feature = "gpu-text")]
 pub use batch::TextBatchTransaction;
+pub use clip::{TextBounds, clip_to_bounds, full_target, is_empty as clip_is_empty};
 #[cfg(feature = "gpu-text")]
 pub use encode::TextOverlay;
 pub use error::TextRenderError;

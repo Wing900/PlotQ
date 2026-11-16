@@ -71,7 +71,25 @@ impl SurfaceRenderer<'_> {
         paths: &[CurveRenderRequest<'_>],
         slots: &[FrameSlot],
     ) -> Result<(PresentOutcome, Option<DepthFrameReport>), RenderError> {
-        self.draw_depth_inner(lines, paths, slots)
+        self.draw_depth_inner(
+            lines,
+            paths,
+            slots,
+            #[cfg(feature = "gpu-text")]
+            None,
+        )
+    }
+
+    /// Encode ordered strokes and prepared text, then submit and present once.
+    #[cfg(feature = "gpu-text")]
+    pub fn draw_frame_depth_with_text_batch(
+        &mut self,
+        lines: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+        text: crate::render::primitives::text::TextBatchTransaction,
+    ) -> Result<(PresentOutcome, Option<DepthFrameReport>), RenderError> {
+        self.draw_depth_inner(lines, paths, slots, Some(text))
     }
 
     /// Report of the most recent submitted depth frame.
@@ -84,6 +102,9 @@ impl SurfaceRenderer<'_> {
         lines: &[LineRenderRequest<'_>],
         paths: &[CurveRenderRequest<'_>],
         slots: &[FrameSlot],
+        #[cfg(feature = "gpu-text")] mut text: Option<
+            crate::render::primitives::text::TextBatchTransaction,
+        >,
     ) -> Result<(PresentOutcome, Option<DepthFrameReport>), RenderError> {
         self.last_depth_report = None;
         if self.suspended {
@@ -180,6 +201,20 @@ impl SurfaceRenderer<'_> {
             .curve_compute_calls
             .saturating_add(compute.dash_compute_calls);
         report.present_passes = 1;
+        #[cfg(feature = "gpu-text")]
+        if let Some(transaction) = text.as_mut() {
+            let encoded = self
+                .depth_text
+                .as_ref()
+                .ok_or(crate::render::primitives::text::TextRenderError::NotInitialized)
+                .and_then(|resources| {
+                    transaction.encode_into(resources, &mut encoder, route.resolved_view())
+                });
+            if let Err(error) = encoded {
+                self.line.abort_compute_validated(&plan);
+                return Err(error.into());
+            }
+        }
         let bridge = self
             .present_bridge
             .as_ref()
@@ -194,6 +229,10 @@ impl SurfaceRenderer<'_> {
             &self.queue,
         );
         self.queue.submit([encoder.finish()]);
+        #[cfg(feature = "gpu-text")]
+        if let Some(transaction) = text {
+            transaction.commit_after_encode()?;
+        }
         self.line.commit_submission_validated(&self.queue, &plan);
         self.queue.present(frame);
         self.last_depth_report = Some(report.clone());
