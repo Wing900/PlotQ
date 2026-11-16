@@ -1,5 +1,17 @@
 # Complete Chart Frame
 
+## 交互窗口
+
+```powershell
+cargo run --release --manifest-path experiments/2026-11-16-chart-frame/Cargo.toml --bin interactive
+```
+
+左键拖动平移，滚轮以视图中心缩放，Space 切换动画，R 重置，Esc 关闭。三条 2048 点曲线随数据范围采样；超出 Y 范围的样本以 NaN 分段，属于此玩具的裁剪近似。窗口尺寸小于 240×200 暂停绘制。当前 DPI 固定 100。
+
+标题 FPS 是 Fifo/VSync 下实际提交帧率；CPU frame 包含布局更新（发生时）、文字准备、绘制编码、Acquire 与 Present，不是 GPU Timestamp。稳定帧复用 Scene，交互时更新 Line2D Revision，禁止相同 ID/Revision 替换数据。
+
+当前交互宿主是实验代码，未执行自动事件回归，不替代正式交互验收。
+
 使用真实 TextService 测量、C05 ChartLayoutSolver、ChartTextAdapter、C06 Batch Transaction 与 Ordered MSAA Offscreen Frame。固定 DejaVuSans 文件及 SHA-256；800×600 / 100 DPI。
 
 示例包含曲线、Spines、Ticks、Title、X/Y Axis Names（Y 名称 90°）。`--offset` 使用大坐标以触发 Formatter Offset。
