@@ -2,6 +2,8 @@
 
 本目录使用 Markdown，名称 `docx/` 按项目约定保留。面向第一次接手项目的开发者，也作为每日开发入口。
 
+2026-11-16 下一阶段：[Fill / Marker / Image 算法调研情境](25-fill-marker-image-research-context.md)。该文说明现有调度原理、三类图元的研究问题及后续三路实验设计。后续派发计划默认允许任务相关测试、GPU 对照与测速，授权规则见 [开发流程](03-development-workflow.md)。
+
 ## 必读顺序
 
 **当前路线优先阅读：[GPU 折线主路线与 lyon 退出计划](12-gpu-line-primary-route.md)。** 2026-11-11 已实际删除旧 CPU/lyon mesh 链路；新 `render/line/` 的首版 2D GPU 折线已落地：prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU mesh 文档（09）仅作历史说明。
