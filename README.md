@@ -1,6 +1,6 @@
 # Matplotlib-GX
 
-**当前执行：[Render Core / Primitives 解耦计划](docx/24-render-core-primitives-decoupling.md)。** D0–D6 结构收口已完成：`render/` 现为 core（target/memory/diagnostics）、primitives（stroke/text）与 backends（offscreen/surface/readback，含 depth、diagnostics 与 upload recovery 提交权）三层。`OffscreenRenderer` 与产品 `queue.submit` 均归 Backend；Upload Recovery Slot 在 Backend Claim 时惰性取得，修复提交为 `172c686`。剩余巨型文件职责拆分登记为 D7。迁移阶段未修改描边数学、Shader ABI、颜色契约或性能阈值。
+**当前执行：[Render Core / Primitives 解耦计划](docx/24-render-core-primitives-decoupling.md)。** D0–D7 已完成：`render/` 现为 core（target/memory/diagnostics）、primitives（stroke/text）与 backends（offscreen/surface/readback）三层；`OffscreenRenderer`、产品 Submit 与 Upload Recovery 均归 Backend。D7 将 Frame Plan、Stroke Resources、Frame Upload 和 Offscreen Draw 按职责拆开，提交为 `af1837a`、`12bab43`、`ebdab0c`、`0f4181c`。迁移阶段未修改描边数学、Shader ABI、颜色契约或性能阈值。
 
 **2026-11-15 旧透明路线已退役。** 产品树已删除 `render/composite/`、`render/coverage/`、`line/coverage.rs`、`experimental-composite`、`LayerPaint`、`TransparentStrategy/Auto/Fallback` 与 Offscreen/Surface 旧入口。删除后 Feature Matrix、Workspace 测试、Depth GPU 6项、Text+Depth GPU 31项通过；T3 新证据保持单帧1 submit，三个透明场景的预乘不变量成立且双导出路径最大差为0。见[退役报告](reports/2026-11-15-composite-retirement.md)。
 

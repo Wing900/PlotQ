@@ -1,6 +1,6 @@
 # Render Core / Primitives 解耦计划
 
-状态：D0–D6 架构边界已完成（2026-11-16）。D6 目录迁移完成于 `702a7b9`，Core 提交权迁移完成于 `f38649e`；主审随后发现 Parked Recovery 提前占用仍标记为 Free 的 Slot，提交 `172c686` 改为 Backend Claim 时 Lazy Acquire，并补入产品真实顺序的 GPU 回归源码。当前真实 Core 目录为 target/memory/diagnostics；frame/schedule 仍是长期目标名称，尚未建立独立目录。巨型文件职责拆分登记为 D7。本轮主审只执行静态检查，没有运行测试、GPU 实验或 Benchmark。日期：2026-11-16。
+状态：D0–D7 已完成（2026-11-16）。D6 建立 Core/Primitives/Backends 边界并由 `172c686` 修复 Recovery Slot 所有权；D7 将 Offscreen Draw 测试、Frame Identity/Stats/Plan、Stroke Resource Batch/Update/Legacy、Upload Collector/Pool/Recovery/Trace 拆成单责文件，提交为 `af1837a`、`12bab43`、`ebdab0c`、`0f4181c`。当前真实 Core 目录为 target/memory/diagnostics；frame/schedule 仍是长期目标名称，尚未建立独立目录。本轮通过两套 Library Check 与严格 Clippy，没有运行测试、GPU 实验、图像对照或 Benchmark。日期：2026-11-16。
 前置条件：Ordered Route 集成返工完成；Composite/Coverage 已从产品代码删除；删除后全矩阵与 GPU 回归通过。  
 范围：目录、职责、依赖、迁移步骤、代码规模与验收纪律。本文不授权运行测试。
 

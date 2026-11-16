@@ -136,15 +136,17 @@ Abort A → Prepare B → Encode B → Claim A → Submit B → Image Compare
 
 新增 GPU 回归仍需未来明确授权后执行。因此当前仅可声明 `STATIC_PASS`。
 
-## 6. D7 文件职责债务
+## 6. D7 文件职责拆分
 
-架构边界已清晰，文件规模仍有四个优先项：
+D7 已完成，只调整文件职责，没有修改 Shader、GPU ABI、算法或提交语义。
 
-| 文件 | 当前行数 | D7 方向 |
+| 原文件 | 原行数 | 最终职责分布 |
 |---|---:|---|
-| `primitives/stroke/frame.rs` | 1084 | Plan / Token / Stats / Validation |
-| `primitives/stroke/resources/mod.rs` | 1023 | Owner / Update / Binding / Cache |
-| `core/memory/upload/mod.rs` | 966 | Collector / Pool / Recovery / Trace |
-| `backends/offscreen/draw.rs` | 609 | Public Entry / Coordinator / Diagnostic Helper |
+| `primitives/stroke/frame.rs` | 1084 | 20 行门面；Identity 96；Stats 296；Plan Contract 401；Plan Update 172 |
+| `primitives/stroke/resources/mod.rs` | 1023 | Owner 339；Batch 113；Geometry Update 441；Legacy 106；Buffers 121 |
+| `core/memory/upload/mod.rs` | 966 | 数据模型 278；Collector 249；Pool 179；Recovery 182；Trace 105 |
+| `backends/offscreen/draw.rs` | 609 | Coordinator 307；GPU 回归 301 |
 
-D7 只调整文件职责，不修改 Shader、GPU ABI、算法或提交语义。
+`Geometry Update` 与 `Plan Contract` 略高于 400 行。二者各自包含一个连续算法/契约单元，继续机械切分会制造跨文件状态流；后续只有在出现第二个独立职责时再拆。
+
+验证状态：默认与 `gpu + experimental-depth + gpu-text` 两套 Library Check 通过；对应 Library Clippy `-D warnings` 通过。测试、GPU 实验、图像对照和 Benchmark 均未运行。
