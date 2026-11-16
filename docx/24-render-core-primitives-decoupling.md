@@ -1,6 +1,6 @@
 # Render Core / Primitives 解耦计划
 
-状态：D0–D5 已全部完成（2026-11-15）。D6 三分推进：目录迁移（offscreen renderer/depth/diagnostics 入 backends）已完成于 `702a7b9`；提交权收口（Core 去 queue.submit，Recovery Submit 入 backends/upload_recovery.rs）已完成于 `f38649e`；巨型拆分（frame.rs、resources/mod.rs、upload/mod.rs、draw.rs）登记为 D7。迁移提交链：`27f8201`（基线）→ composite/coverage 删除 → `6a39b5b`（D2 core）→ `85edd89`/`4419027`（D3 primitives）→ `0549c90`（D4 backends）→ `e5e73fb`（D5 删壳清零）→ `702a7b9`/`f38649e`（D6 结构与提交权）。WGSL 字节全程冻结验证一致；feature matrix check/clippy 五组合通过；gpu-text 单独 --tests 的失败为基线即存的 depth 门控缺配（登记不处理）。日期：2026-11-15。
+状态：D0–D6 架构边界已完成（2026-11-16）。D6 目录迁移完成于 `702a7b9`，Core 提交权迁移完成于 `f38649e`；主审随后发现 Parked Recovery 提前占用仍标记为 Free 的 Slot，提交 `172c686` 改为 Backend Claim 时 Lazy Acquire，并补入产品真实顺序的 GPU 回归源码。当前真实 Core 目录为 target/memory/diagnostics；frame/schedule 仍是长期目标名称，尚未建立独立目录。巨型文件职责拆分登记为 D7。本轮主审只执行静态检查，没有运行测试、GPU 实验或 Benchmark。日期：2026-11-16。
 前置条件：Ordered Route 集成返工完成；Composite/Coverage 已从产品代码删除；删除后全矩阵与 GPU 回归通过。  
 范围：目录、职责、依赖、迁移步骤、代码规模与验收纪律。本文不授权运行测试。
 
