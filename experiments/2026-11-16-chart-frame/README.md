@@ -12,6 +12,8 @@ cargo run --release --manifest-path experiments/2026-11-16-chart-frame/Cargo.tom
 
 当前交互宿主是实验代码，未执行自动事件回归，不替代正式交互验收。
 
+窗口启动调用 `SurfaceRenderer::set_vsync(false)`，优先 Immediate，其次 Mailbox；不支持时显式报错。默认产品构造仍为 Fifo。实际模式写入 stderr。2026-11-16 人工预览确认 Immediate 启动成功，一次静止窗口观察约 1564 提交 FPS / 0.60 ms CPU frame；这是瞬时观察，未构成统计性能验收，也未代表屏幕实际刷新率。
+
 使用真实 TextService 测量、C05 ChartLayoutSolver、ChartTextAdapter、C06 Batch Transaction 与 Ordered MSAA Offscreen Frame。固定 DejaVuSans 文件及 SHA-256；800×600 / 100 DPI。
 
 示例包含曲线、Spines、Ticks、Title、X/Y Axis Names（Y 名称 90°）。`--offset` 使用大坐标以触发 Formatter Offset。

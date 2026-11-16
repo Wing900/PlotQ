@@ -115,6 +115,9 @@ impl ApplicationHandler for App {
                 window.clone(),
                 RendererConfig::new(1000, 700, [255; 4]),
             )?);
+            let renderer = self.renderer.as_mut().ok_or("renderer missing")?;
+            renderer.set_vsync(false)?;
+            eprintln!("PRESENT_MODE={:?}", renderer.present_mode());
             self.window = Some(window);
             Ok(())
         })();

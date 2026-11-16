@@ -43,6 +43,7 @@ pub struct SurfaceTiming {
 
 /// GPU-only window presentation. The host owns the window and event loop.
 pub struct SurfaceRenderer<'window> {
+    present_modes: Vec<wgpu::PresentMode>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     depth_text: Option<crate::render::primitives::text::TextResources>,
     surface: wgpu::Surface<'window>,
@@ -139,6 +140,7 @@ impl<'window> SurfaceRenderer<'window> {
         );
         surface.configure(&device, &surface_config);
         Ok(Self {
+            present_modes: capabilities.present_modes,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
             surface,
@@ -170,6 +172,32 @@ impl<'window> SurfaceRenderer<'window> {
     /// property available to the single frame pass created here.
     pub fn background(&self) -> wgpu::Color {
         self.background
+    }
+
+    /// Select synchronized FIFO or a supported uncapped presentation mode.
+    /// Immediate is preferred when disabling VSync; Mailbox is the fallback.
+    /// Returns an error when neither uncapped mode is supported.
+    pub fn set_vsync(&mut self, enabled: bool) -> Result<(), RenderError> {
+        let mode = if enabled {
+            wgpu::PresentMode::Fifo
+        } else {
+            [wgpu::PresentMode::Immediate, wgpu::PresentMode::Mailbox]
+                .into_iter()
+                .find(|mode| self.present_modes.contains(mode))
+                .ok_or_else(|| RenderError::Surface("no uncapped present mode supported".into()))?
+        };
+        if self.config.present_mode != mode {
+            self.config.present_mode = mode;
+            if !self.suspended {
+                self.surface.configure(&self.device, &self.config);
+            }
+        }
+        Ok(())
+    }
+
+    /// Actual configured presentation mode.
+    pub fn present_mode(&self) -> wgpu::PresentMode {
+        self.config.present_mode
     }
 
     /// Work reported by the most recent successful line prepare.
