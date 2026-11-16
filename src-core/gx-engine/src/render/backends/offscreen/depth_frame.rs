@@ -14,10 +14,11 @@
 use std::time::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
-use crate::render::core::memory::upload::UploadTraceEntry;
 use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthRoute, DepthUnsupported, check_slots, check_support, encoded_clear,
 };
+use crate::render::backends::upload_recovery;
+use crate::render::core::memory::upload::UploadTraceEntry;
 use crate::render::primitives::stroke::{
     CurveRenderRequest, LineFramePlan, LineInstancing, LineRenderRequest, LineTargetInfo,
 };
@@ -230,6 +231,7 @@ impl OffscreenRenderer {
             }
         };
         let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         let submission = self.queue.submit([encoder.finish()]);
         let submit = submit_started.elapsed();
         let pack = prepared.pack;
@@ -417,6 +419,7 @@ impl OffscreenRenderer {
         }
         let pack = prepared.pack;
         let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         let submission = self.queue.submit([encoder.finish()]);
         let submit = submit_started.elapsed();
         self.commit_depth_frame(prepared, &mut report);

@@ -9,6 +9,7 @@ use crate::render::{
 };
 use crate::draw::frame::FrameSlot;
 use crate::model::{LineId, PathId};
+use crate::render::backends::upload_recovery;
 
 impl OffscreenRenderer {
     /// Draw one GPU line into the retained offscreen target.
@@ -202,6 +203,7 @@ impl OffscreenRenderer {
             encoded,
         });
         let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         let submission = self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
         let submit = submit_started.elapsed();
@@ -287,6 +289,7 @@ impl OffscreenRenderer {
         });
         encoder.write_timestamp(query_set, 1);
         let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         let submission = self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
         let submit = submit_started.elapsed();
@@ -303,6 +306,7 @@ impl OffscreenRenderer {
 #[cfg(test)]
 mod tests {
     use crate::model::{Line2D, LineData, LineId, LineStyle};
+    use crate::render::backends::upload_recovery;
     use crate::render::core::diagnostics::completion::{ensure_wait_finished, map_poll_error};
     use crate::render::primitives::stroke::{
         LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
@@ -426,6 +430,7 @@ mod tests {
             });
             renderer.line.encode(&mut pass, plan)?;
         }
+        upload_recovery::submit_upload_recovery(&mut renderer.line, &renderer.device, &renderer.queue);
         let submission = renderer.queue.submit([encoder.finish()]);
         renderer.last_draw_submission = Some(submission);
         renderer.wait_for_last_draw(std::time::Duration::from_secs(10))?;

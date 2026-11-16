@@ -186,6 +186,11 @@ impl SurfaceRenderer<'_> {
             self.line.abort_compute_validated(&plan);
             return Err(error);
         }
+        crate::render::backends::upload_recovery::submit_upload_recovery(
+            &mut self.line,
+            &self.device,
+            &self.queue,
+        );
         self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
         self.queue.present(frame);

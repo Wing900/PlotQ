@@ -112,7 +112,7 @@ fn stale_callback_cannot_change_a_reused_slot() -> Result<(), Box<dyn std::error
     });
 
     let mut uploads = FrameUploads::new();
-    uploads.begin_frame(token(1), &device, &queue);
+    uploads.begin_frame(token(1), &device);
     uploads.write(&queue, &target, 0, &[1, 2, 3, 4]);
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
     uploads.flush(token(1), &mut encoder);

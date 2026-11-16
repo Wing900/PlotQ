@@ -245,7 +245,7 @@ impl LineRenderer {
         self.submission.clear_computed();
         self.uploads
             .borrow_mut()
-            .begin_frame(FrameToken::new(frame_id), device, queue);
+            .begin_frame(FrameToken::new(frame_id), device);
         if let Some(arena) = self.arena.as_mut() {
             arena.recycle_confirmed();
             arena.begin_frame();

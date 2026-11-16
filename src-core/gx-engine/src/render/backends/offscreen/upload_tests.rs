@@ -11,6 +11,7 @@ use crate::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash, LineError,
     LineFramePlan, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
 };
+use crate::render::backends::upload_recovery;
 use crate::render::core::memory::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
 use crate::render::{Antialiasing, OffscreenRenderer, RendererConfig, StorageStrategy};
 
@@ -238,6 +239,7 @@ fn encode_submit(
         });
         renderer.line.encode(&mut pass, plan)?;
     }
+    upload_recovery::submit_upload_recovery(&mut renderer.line, &renderer.device, &renderer.queue);
     renderer.queue.submit([encoder.finish()]);
     if commit {
         renderer
@@ -358,6 +360,11 @@ fn late_commit_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let token_b = plan_b.frame_id();
     assert_ne!(token_a, token_b);
     assert_eq!(subject.line.upload_state().token, Some(token_b));
+    upload_recovery::submit_upload_recovery(
+        &mut subject.line,
+        &subject.device,
+        &subject.queue,
+    );
 
     // A's confirmation arrives after B's writes were collected.
     subject.line.commit_compute(&plan_a)?;
@@ -438,6 +445,11 @@ fn abort_storm_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
         subject.line.encode_compute_tracked(&mut encoder, &plan)?;
         drop(encoder);
         subject.line.abort_compute(&plan)?;
+        upload_recovery::submit_upload_recovery(
+            &mut subject.line,
+            &subject.device,
+            &subject.queue,
+        );
 
         let state = subject.line.upload_state();
         assert_eq!(state.token, None, "abort must close the transaction");

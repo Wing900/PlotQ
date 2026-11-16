@@ -29,7 +29,7 @@ use super::{
 use crate::draw::clip::ScissorAction;
 use crate::model::{LineId, PathId};
 use crate::render::core::memory::arena::LineArena;
-use crate::render::core::memory::upload::{FrameUploads, UploadTraceEntry};
+use crate::render::core::memory::upload::{FrameUploads, UploadRecovery, UploadTraceEntry};
 use compute::ComputeSubmission;
 use layout::BatchLayout;
 use prepare::IdScratch;
@@ -721,6 +721,28 @@ impl LineRenderer {
             arena.record_uniform_writes(false);
         }
         self.uploads.borrow_mut().take_trace()
+    }
+
+    /// Take the upload recovery work parked for the backend frame
+    /// coordinator.
+    ///
+    /// `None` means no transaction left bytes behind. LineRenderer only
+    /// forwards this: whether a recovery is completed through the named
+    /// recovery submit or a native-write fallback stays a backend decision.
+    pub(crate) fn take_upload_recovery(&mut self) -> Option<UploadRecovery> {
+        self.uploads.borrow_mut().take_recovery()
+    }
+
+    /// Stage one parked upload recovery into the recovery submit's encoder.
+    ///
+    /// Returns `false` when the work carries no usable staging slot, so the
+    /// recovery submit falls back to [`UploadRecovery::write_direct`].
+    pub(crate) fn stage_upload_recovery(
+        &mut self,
+        work: &UploadRecovery,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> bool {
+        self.uploads.borrow_mut().stage_recovery(work, encoder)
     }
 
     /// Bytes this frame wrote into one arena uniform slot.

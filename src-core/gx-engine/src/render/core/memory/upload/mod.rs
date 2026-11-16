@@ -10,9 +10,9 @@
 //!
 //! Ownership is explicit: [`FrameUploads`] belongs to a primitive's renderer
 //! (today the stroke route's `LineRenderer`), opens and closes with a frame,
-//! and borrows the device and queue only for that frame. Resource modules keep
-//! deciding *whether* a write is needed; this module only decides where the
-//! bytes come from.
+//! and borrows the device only for that frame. Resource modules keep deciding
+//! *whether* a write is needed; this module only decides where the bytes come
+//! from.
 //!
 //! # Transaction identity
 //!
@@ -40,11 +40,17 @@
 //! callback cannot modify a slot that was evicted or reused, because slot ids
 //! are never reused and every hand-off increments the generation.
 //!
-//! A frame that never reaches a submission re-issues its copies in a dedicated
-//! submit, so a committed data revision never points at bytes the GPU has not
-//! received. Each abandoned transaction re-issues at most once; when no slot
-//! can be acquired the writes fall back to native `Queue::write_buffer` calls
-//! in span order.
+//! # Recovery
+//!
+//! Core never submits. `begin_frame`, `abort_frame` and a `flush` that
+//! could not acquire or fill a slot park leftover staged bytes as recovery
+//! work instead of dropping or re-issuing them:
+//! [`FrameUploads::take_recovery`] hands that work to the backend frame
+//! coordinator, which completes it through one named recovery submit in
+//! `backends::upload_recovery`, or, when no staging slot could be acquired,
+//! through the same native `Queue::write_buffer` fallback, in span order,
+//! at a time it controls. Submitting stays a backend decision: nothing in
+//! this module calls `queue.submit`.
 
 use std::sync::mpsc;
 
@@ -152,6 +158,82 @@ pub struct UploadTraceEntry {
 /// Callback payload: which hand-off finished and whether its remap succeeded.
 type SlotReturn = (u64, u64, bool);
 
+/// Recovery work for one abandoned or leftover upload transaction.
+///
+/// `begin_frame` and `abort_frame` leave the frame's staged bytes here instead
+/// of submitting them; the backend frame coordinator takes the work with
+/// [`FrameUploads::take_recovery`] and owns whether it is encoded into the
+/// next frame encoder or submitted on its own. Core never submits.
+///
+/// The batch borrows nothing from `FrameUploads`: the staged bytes move into
+/// the work item, so the collector may open the next transaction immediately.
+#[derive(Debug)]
+pub(crate) struct UploadRecovery {
+    /// The whole staged arena of the closed transaction.
+    bytes: Vec<u8>,
+    /// Target-owning live spans in original write order.
+    copies: Vec<RecoveryOwner>,
+    /// Staging slot the submit may hand to the queue, when one was acquired.
+    slot: Option<u64>,
+}
+
+/// One live recovery span, owning its target buffer.
+#[derive(Debug)]
+struct RecoveryOwner {
+    target: wgpu::Buffer,
+    offset: u64,
+    start: usize,
+    len: usize,
+}
+
+impl UploadRecovery {
+    /// Whether there is no live copy to recover.
+    pub(crate) fn is_empty(&self) -> bool {
+        self.copies.is_empty()
+    }
+
+    /// Issue every copy as a native `Queue::write_buffer`, in span order.
+    ///
+    /// This is the fallback the historical re-issue used when no staging slot
+    /// could be acquired. The span order is preserved. The backend decides
+    /// when this runs; nothing here submits.
+    pub(crate) fn write_direct(&self, queue: &wgpu::Queue) {
+        for copy in &self.copies {
+            queue.write_buffer(
+                &copy.target,
+                copy.offset,
+                &self.bytes[copy.start..copy.start + copy.len],
+            );
+        }
+    }
+
+    /// Encode one `copy_buffer_to_buffer` per live span into `encoder`,
+    /// reading from the passed staging buffer.
+    ///
+    /// Returns `false` when this recovery carries no staged slot buffer, so
+    /// the caller can fall back to [`Self::write_direct`].
+    #[allow(dead_code)]
+    pub(crate) fn encode_into(
+        &self,
+        staging: &wgpu::Buffer,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> bool {
+        if self.slot.is_none() {
+            return false;
+        }
+        for copy in &self.copies {
+            encoder.copy_buffer_to_buffer(
+                staging,
+                copy.start as u64,
+                &copy.target,
+                copy.offset,
+                copy.len as u64,
+            );
+        }
+        true
+    }
+}
+
 /// Frame-scoped upload collector with a reusable mapped staging pool.
 pub(crate) struct FrameUploads {
     arena: Vec<u8>,
@@ -162,8 +244,11 @@ pub(crate) struct FrameUploads {
     returned: mpsc::Sender<SlotReturn>,
     recycled: mpsc::Receiver<SlotReturn>,
     device: Option<wgpu::Device>,
-    queue: Option<wgpu::Queue>,
     flushed_slot: Option<u64>,
+    /// Leftover work from the transaction `begin_frame`, `abort_frame` or a
+    /// failed `flush` closed, waiting for the backend to claim it with
+    /// [`Self::take_recovery`].
+    pending: Option<UploadRecovery>,
     /// Non-empty upload writes recorded for the current transaction.
     writes: u64,
     /// Recorded writes of the current frame, when tracing is on.
@@ -221,8 +306,8 @@ impl FrameUploads {
             returned,
             recycled,
             device: None,
-            queue: None,
             flushed_slot: None,
+            pending: None,
             writes: 0,
             trace: None,
             trace_ids: Vec::new(),
@@ -233,22 +318,17 @@ impl FrameUploads {
         }
     }
 
-    /// Open the transaction for `token` and hold its device and queue until it
-    /// is flushed or closed. Unconfirmed uploads from the previous transaction
-    /// are re-issued first.
-    pub(crate) fn begin_frame(
-        &mut self,
-        token: FrameToken,
-        device: &wgpu::Device,
-        queue: &wgpu::Queue,
-    ) {
+    /// Open the transaction for `token` and hold its device until it is
+    /// flushed or closed. Leftover staged bytes from the previous transaction
+    /// are parked as recovery work for the backend to claim through
+    /// [`Self::take_recovery`]; this call never submits.
+    pub(crate) fn begin_frame(&mut self, token: FrameToken, device: &wgpu::Device) {
         if self.flushed_slot.is_some() || !self.spans.is_empty() {
-            self.reissue();
+            self.park_recovery();
         }
         self.reset();
         self.transaction.begin(token);
         self.device = Some(device.clone());
-        self.queue = Some(queue.clone());
     }
 
     /// Record one upload. Outside an open transaction this keeps the historical
@@ -454,7 +534,9 @@ impl FrameUploads {
     ///
     /// A token that does not own the open transaction is ignored, as is a
     /// repeated flush of the same token. An empty frame marks the transaction
-    /// flushed without submitting anything.
+    /// flushed without submitting anything. When no slot can be acquired or
+    /// filled, the staged bytes are parked as recovery work instead: Core
+    /// itself never falls back to native writes on the spot.
     pub(crate) fn flush(&mut self, token: FrameToken, encoder: &mut wgpu::CommandEncoder) {
         if !self.transaction.accepts_open(token) {
             return;
@@ -469,10 +551,10 @@ impl FrameUploads {
                 if self.encode_slot(id, used, encoder) {
                     self.flushed_slot = Some(id);
                 } else {
-                    self.fallback_direct();
+                    self.park_recovery();
                 }
             }
-            None => self.fallback_direct(),
+            None => self.park_recovery(),
         }
         let _ = self.transaction.mark_flushed(token);
     }
@@ -480,16 +562,17 @@ impl FrameUploads {
     /// The caller dropped the encoder without submitting it.
     ///
     /// A direct `write_buffer` would still have made the bytes visible on the
-    /// next submit, so the copies are re-issued in a dedicated submit instead
-    /// of being discarded. Only the transaction that owns `token` is aborted;
-    /// a late abort of an older frame leaves the current arena and pool alone,
-    /// and repeating the abort is a no-op.
+    /// next submit, so the staged spans are parked as recovery work for the
+    /// backend instead of being discarded; no published data revision may
+    /// point at bytes the GPU has not received. Only the transaction that
+    /// owns `token` is aborted; a late abort of an older frame leaves the
+    /// current arena and pool alone, and repeating the abort is a no-op.
     pub(crate) fn abort_frame(&mut self, token: FrameToken) {
         if !self.transaction.accepts(token) {
             return;
         }
-        if !self.spans.is_empty() {
-            self.reissue();
+        if self.flushed_slot.is_some() || !self.spans.is_empty() {
+            self.park_recovery();
         }
         self.transaction.close(token);
         self.reset();
@@ -548,11 +631,28 @@ impl FrameUploads {
         budget
     }
 
-    fn reissue(&mut self) {
-        let (Some(device), Some(queue)) = (self.device.clone(), self.queue.clone()) else {
-            self.reset();
-            return;
-        };
+    /// Park the current staged bytes as recovery work for the backend.
+    ///
+    /// Called by `begin_frame`, `abort_frame` and a failed `flush` when the
+    /// previous transaction left unsubmitted work behind. The staging state
+    /// that a recovery submit needs (a free slot, or the knowledge that none
+    /// can be acquired, in which case the recovery falls back to native
+    /// writes) is captured here; nothing is encoded or submitted by this
+    /// call.
+    ///
+    /// An earlier parked recovery that was never claimed is folded into the
+    /// new work item: its bytes are prepended and its span start offsets are
+    /// shifted, so one recovery submit delivers both transactions in the
+    /// original write order. The older work item's slot, when it had one,
+    /// is left for the pool to recycle and cannot leak: the collector still
+    /// owns the record and the slot is never remapped while a submission may
+    /// read it.
+    fn park_recovery(&mut self) {
+        let older = self.pending.take().filter(|older| !older.is_empty());
+        let shift = older
+            .as_ref()
+            .map(|older| align_up(older.bytes.len() as u64) as usize)
+            .unwrap_or(0);
         if let Some(id) = self.flushed_slot.take()
             && let Some(slot) = self
                 .slots
@@ -561,7 +661,32 @@ impl FrameUploads {
         {
             slot.state = SlotState::Lost;
         }
-        if self.spans.is_empty() {
+        let mut copies: Vec<RecoveryOwner> = Vec::new();
+        let mut has_live_target = false;
+        let mut bytes = Vec::with_capacity(shift + self.arena.len());
+        if let Some(older) = older {
+            has_live_target = true;
+            bytes.extend_from_slice(&older.bytes);
+            copies.extend(older.copies.iter().map(|copy| RecoveryOwner {
+                target: copy.target.clone(),
+                offset: copy.offset,
+                start: copy.start,
+                len: copy.len,
+            }));
+        }
+        for span in self.spans.iter().filter(|span| !span.dropped) {
+            let Some(target) = span.target.as_ref() else {
+                continue;
+            };
+            has_live_target = true;
+            copies.push(RecoveryOwner {
+                target: target.clone(),
+                offset: span.offset,
+                start: span.start + shift,
+                len: span.len,
+            });
+        }
+        if !has_live_target {
             self.reset();
             return;
         }
@@ -569,21 +694,114 @@ impl FrameUploads {
         {
             self.stats.reissues += 1;
         }
-        let used = align_up(self.arena.len() as u64);
-        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-            label: Some("GX upload reissue encoder"),
-        });
-        match self.acquire(used) {
-            Some(id) => {
-                if self.encode_slot(id, used, &mut encoder) {
-                    queue.submit([encoder.finish()]);
-                } else {
-                    self.fallback_direct();
-                }
-            }
-            None => self.fallback_direct(),
+        bytes.resize(shift, 0);
+        bytes.extend_from_slice(&self.arena);
+        let used = align_up(bytes.len() as u64);
+        let slot = self.acquire(used);
+        #[cfg(test)]
+        if slot.is_none() {
+            self.stats.fallbacks += 1;
         }
+        self.pending = Some(UploadRecovery { bytes, copies, slot });
         self.reset();
+    }
+
+    /// Take the recovery work parked by `begin_frame`, `abort_frame` or a
+    /// failed `flush`.
+    ///
+    /// `None` means no transaction left bytes behind. With `Some(work)` the
+    /// backend frame coordinator owns the recovery: the named recovery
+    /// submit in `backends::upload_recovery` stages the work through
+    /// [`Self::stage_recovery`] and submits, or falls back to
+    /// [`UploadRecovery::write_direct`] when the work carries no staging
+    /// slot.
+    pub(crate) fn take_recovery(&mut self) -> Option<UploadRecovery> {
+        self.drain();
+        self.pending.take()
+    }
+
+    /// Stage `work` into the collector's slot and encode its copies into
+    /// `encoder`, the recovery submit path used by the backend.
+    ///
+    /// The slot is filled from `work.bytes`, the map callback the slot's
+    /// recycling needs is registered here, and one `copy_buffer_to_buffer`
+    /// per live span is encoded. Returns `false` when the work carries no
+    /// slot or the slot cannot be filled, so the caller can fall back to
+    /// [`UploadRecovery::write_direct`]. Nothing here submits: the backend
+    /// owns the submit that carries this encoder.
+    pub(crate) fn stage_recovery(
+        &mut self,
+        work: &UploadRecovery,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> bool {
+        let Some(id) = work.slot else {
+            return false;
+        };
+        if !self.submit_slot(id, encoder, work.bytes.len() as u64, &work.bytes) {
+            return false;
+        }
+        let Some(staging) = self.staging_buffer(id) else {
+            return false;
+        };
+        for copy in &work.copies {
+            encoder.copy_buffer_to_buffer(
+                staging,
+                copy.start as u64,
+                &copy.target,
+                copy.offset,
+                copy.len as u64,
+            );
+        }
+        true
+    }
+
+    /// The staging buffer of `id`, when the slot still exists.
+    ///
+    /// A recovery submit hands this buffer to its encoder; the slot record
+    /// stays owned by the collector and is recycled by the completion
+    /// callback the submit registers through this module.
+    fn staging_buffer(&self, id: u64) -> Option<&wgpu::Buffer> {
+        self.slots
+            .iter()
+            .find(|slot| slot.id == id)
+            .map(|slot| &slot.buffer)
+    }
+
+    /// Hand slot `id` to the submission that reads it.
+    ///
+    /// The recovery submit cannot encode the map callback through the
+    /// collector, so the backend asks for the hand-off here: the slot moves
+    /// to `Submitted`, the generation advances and the callback target is
+    /// the collector's channel.
+    fn submit_slot(
+        &mut self,
+        id: u64,
+        encoder: &mut wgpu::CommandEncoder,
+        arena_len: u64,
+        bytes: &[u8],
+    ) -> bool {
+        let Some(slot) = self.slots.iter_mut().find(|slot| slot.id == id) else {
+            return false;
+        };
+        if slot.mapped {
+            let Ok(mut view) = slot.buffer.slice(..).get_mapped_range_mut() else {
+                slot.mapped = false;
+                slot.state = SlotState::Lost;
+                return false;
+            };
+            view.slice(0..arena_len as usize).copy_from_slice(bytes);
+            drop(view);
+            slot.buffer.unmap();
+            slot.mapped = false;
+        }
+        let generation = slot.generation.wrapping_add(1);
+        slot.generation = generation;
+        let sender = self.returned.clone();
+        encoder.map_buffer_on_submit(&slot.buffer, wgpu::MapMode::Write, .., move |result| {
+            let _ = sender.send((id, generation, result.is_ok()));
+        });
+        slot.state = SlotState::Submitted;
+        true
     }
 
     fn reset(&mut self) {
@@ -748,31 +966,6 @@ impl FrameUploads {
         });
         self.slots[index].state = SlotState::Submitted;
         true
-    }
-
-    fn fallback_direct(&mut self) {
-        #[cfg(test)]
-        {
-            self.stats.fallbacks += 1;
-        }
-        let Some(queue) = self.queue.as_ref() else {
-            return;
-        };
-        for span in &self.spans {
-            let Some(target) = span.target.as_ref() else {
-                continue;
-            };
-            if span.dropped {
-                continue;
-            }
-            queue.write_buffer(
-                target,
-                span.offset,
-                &self.arena[span.start..span.start + span.len],
-            );
-        }
-        self.arena.clear();
-        self.spans.clear();
     }
 }
 
