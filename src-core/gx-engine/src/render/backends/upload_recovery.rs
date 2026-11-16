@@ -12,10 +12,12 @@ use crate::render::primitives::stroke::LineRenderer;
 /// RECOVERY SUBMIT SITE: complete one parked upload transaction.
 ///
 /// The backend frame coordinators call this immediately before their own
-/// submit. When the parked work carries a staging slot it is staged into a
-/// dedicated command encoder and submitted on its own; when no slot could be
-/// acquired the same native `Queue::write_buffer` fallback runs, in span
-/// order, at this submit site. Both paths are decided here, never in Core.
+/// submit. Slot acquisition happens only after the backend claims the work,
+/// so a later frame cannot reuse a slot reserved by parked bytes. The work is
+/// staged into a dedicated command encoder and submitted on its own; when no
+/// slot can be acquired the same native `Queue::write_buffer` fallback runs,
+/// in span order, at this submit site. Both paths are decided here, never in
+/// Core.
 pub(crate) fn submit_upload_recovery(
     line: &mut LineRenderer,
     device: &wgpu::Device,

@@ -2,7 +2,7 @@
 //!
 //! Pool policy lives in `upload::budget::tests`, transaction state in
 //! `upload::transaction::tests`, and the GPU sequences in
-//! `render::offscreen::upload_tests`.
+//! `render::backends::offscreen::upload_tests`.
 
 use super::*;
 

@@ -173,8 +173,6 @@ pub(crate) struct UploadRecovery {
     bytes: Vec<u8>,
     /// Target-owning live spans in original write order.
     copies: Vec<RecoveryOwner>,
-    /// Staging slot the submit may hand to the queue, when one was acquired.
-    slot: Option<u64>,
 }
 
 /// One live recovery span, owning its target buffer.
@@ -205,32 +203,6 @@ impl UploadRecovery {
                 &self.bytes[copy.start..copy.start + copy.len],
             );
         }
-    }
-
-    /// Encode one `copy_buffer_to_buffer` per live span into `encoder`,
-    /// reading from the passed staging buffer.
-    ///
-    /// Returns `false` when this recovery carries no staged slot buffer, so
-    /// the caller can fall back to [`Self::write_direct`].
-    #[allow(dead_code)]
-    pub(crate) fn encode_into(
-        &self,
-        staging: &wgpu::Buffer,
-        encoder: &mut wgpu::CommandEncoder,
-    ) -> bool {
-        if self.slot.is_none() {
-            return false;
-        }
-        for copy in &self.copies {
-            encoder.copy_buffer_to_buffer(
-                staging,
-                copy.start as u64,
-                &copy.target,
-                copy.offset,
-                copy.len as u64,
-            );
-        }
-        true
     }
 }
 
@@ -635,10 +607,10 @@ impl FrameUploads {
     ///
     /// Called by `begin_frame`, `abort_frame` and a failed `flush` when the
     /// previous transaction left unsubmitted work behind. The staging state
-    /// that a recovery submit needs (a free slot, or the knowledge that none
-    /// can be acquired, in which case the recovery falls back to native
-    /// writes) is captured here; nothing is encoded or submitted by this
-    /// call.
+    /// is captured here; staging-slot acquisition is deliberately deferred
+    /// until the backend claims the recovery. This prevents a later frame
+    /// from acquiring a slot that parked work still intends to use. Nothing
+    /// is encoded or submitted by this call.
     ///
     /// An earlier parked recovery that was never claimed is folded into the
     /// new work item: its bytes are prepended and its span start offsets are
@@ -696,13 +668,7 @@ impl FrameUploads {
         }
         bytes.resize(shift, 0);
         bytes.extend_from_slice(&self.arena);
-        let used = align_up(bytes.len() as u64);
-        let slot = self.acquire(used);
-        #[cfg(test)]
-        if slot.is_none() {
-            self.stats.fallbacks += 1;
-        }
-        self.pending = Some(UploadRecovery { bytes, copies, slot });
+        self.pending = Some(UploadRecovery { bytes, copies });
         self.reset();
     }
 
@@ -726,7 +692,7 @@ impl FrameUploads {
     /// The slot is filled from `work.bytes`, the map callback the slot's
     /// recycling needs is registered here, and one `copy_buffer_to_buffer`
     /// per live span is encoded. Returns `false` when the work carries no
-    /// slot or the slot cannot be filled, so the caller can fall back to
+    /// free slot or the slot cannot be filled, so the caller can fall back to
     /// [`UploadRecovery::write_direct`]. Nothing here submits: the backend
     /// owns the submit that carries this encoder.
     pub(crate) fn stage_recovery(
@@ -734,10 +700,19 @@ impl FrameUploads {
         work: &UploadRecovery,
         encoder: &mut wgpu::CommandEncoder,
     ) -> bool {
-        let Some(id) = work.slot else {
+        let used = align_up(work.bytes.len() as u64);
+        let Some(id) = self.acquire(used) else {
+            #[cfg(test)]
+            {
+                self.stats.fallbacks += 1;
+            }
             return false;
         };
         if !self.submit_slot(id, encoder, work.bytes.len() as u64, &work.bytes) {
+            #[cfg(test)]
+            {
+                self.stats.fallbacks += 1;
+            }
             return false;
         }
         let Some(staging) = self.staging_buffer(id) else {
@@ -783,17 +758,18 @@ impl FrameUploads {
         let Some(slot) = self.slots.iter_mut().find(|slot| slot.id == id) else {
             return false;
         };
-        if slot.mapped {
-            let Ok(mut view) = slot.buffer.slice(..).get_mapped_range_mut() else {
-                slot.mapped = false;
-                slot.state = SlotState::Lost;
-                return false;
-            };
-            view.slice(0..arena_len as usize).copy_from_slice(bytes);
-            drop(view);
-            slot.buffer.unmap();
-            slot.mapped = false;
+        if slot.state != SlotState::Free || !slot.mapped {
+            return false;
         }
+        let Ok(mut view) = slot.buffer.slice(..).get_mapped_range_mut() else {
+            slot.mapped = false;
+            slot.state = SlotState::Lost;
+            return false;
+        };
+        view.slice(0..arena_len as usize).copy_from_slice(bytes);
+        drop(view);
+        slot.buffer.unmap();
+        slot.mapped = false;
         let generation = slot.generation.wrapping_add(1);
         slot.generation = generation;
         let sender = self.returned.clone();

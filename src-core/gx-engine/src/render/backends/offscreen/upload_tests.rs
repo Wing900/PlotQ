@@ -1,4 +1,4 @@
-﻿//! GPU sequences for upload transaction identity and staging pool bounds.
+//! GPU sequences for upload transaction identity and staging pool bounds.
 //!
 //! Every case is `#[ignore]` because it creates a DX12 device. Run them with
 //! `--ignored` on hardware; the ordinary upload transaction and budget
@@ -7,12 +7,12 @@
 use crate::model::{
     Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
 };
+use crate::render::backends::upload_recovery;
+use crate::render::core::memory::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
 use crate::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash, LineError,
     LineFramePlan, LineJoin, LineRenderRequest, LineTargetInfo, LineView,
 };
-use crate::render::backends::upload_recovery;
-use crate::render::core::memory::upload::{MAX_SLOT_BYTES, MAX_SLOTS, MAX_TOTAL_BYTES};
 use crate::render::{Antialiasing, OffscreenRenderer, RendererConfig, StorageStrategy};
 
 const WIDTH: u32 = 160;
@@ -63,7 +63,8 @@ fn assert_arena_lease_state(renderer: &OffscreenRenderer, expected_leases: u32, 
         "{label}: live leases must match the arena-resident lines"
     );
     assert!(
-        stats.growths <= crate::render::core::memory::arena::ArenaStats::FIXED_DEMAND_GROWTH_UPPER_BOUND,
+        stats.growths
+            <= crate::render::core::memory::arena::ArenaStats::FIXED_DEMAND_GROWTH_UPPER_BOUND,
         "{label}: growths {} exceed the fixed-demand bound",
         stats.growths
     );
@@ -360,11 +361,7 @@ fn late_commit_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     let token_b = plan_b.frame_id();
     assert_ne!(token_a, token_b);
     assert_eq!(subject.line.upload_state().token, Some(token_b));
-    upload_recovery::submit_upload_recovery(
-        &mut subject.line,
-        &subject.device,
-        &subject.queue,
-    );
+    upload_recovery::submit_upload_recovery(&mut subject.line, &subject.device, &subject.queue);
 
     // A's confirmation arrives after B's writes were collected.
     subject.line.commit_compute(&plan_a)?;
@@ -382,6 +379,63 @@ fn late_commit_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
     if use_arena {
         assert_arena_lease_state(&subject, 1, "late commit");
     }
+    Ok(())
+}
+
+/// A parked recovery must acquire its staging slot only after the next frame
+/// has encoded its own uploads. This is the product ordering used by
+/// `draw_with_requests`: prepare B, encode B, claim A, submit B.
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_abort_then_product_draw_does_not_alias_recovery_slot()
+-> Result<(), Box<dyn std::error::Error>> {
+    abort_then_product_draw_body(false)
+}
+
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn upload_abort_then_product_draw_does_not_alias_recovery_slot_arena()
+-> Result<(), Box<dyn std::error::Error>> {
+    abort_then_product_draw_body(true)
+}
+
+fn abort_then_product_draw_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
+    let abandoned = Scene::new(
+        &[[12.0, 18.0], [148.0, 22.0]],
+        &[7.0, 2.0],
+        0.75,
+        [[24.0, 15.0], [86.0, 80.0], [148.0, 28.0]],
+    )?;
+    let visible = Scene::new(
+        &[[10.0, 76.0], [150.0, 34.0]],
+        &[3.0, 5.0],
+        1.25,
+        [[18.0, 28.0], [82.0, 92.0], [150.0, 52.0]],
+    )?;
+
+    let mut control = renderer_with_arena(use_arena)?;
+    draw(&mut control, &visible)?;
+    let expected = read(&mut control)?;
+
+    let mut subject = renderer_with_arena(use_arena)?;
+    let abandoned_plan = prepare(&mut subject, &abandoned)?;
+    let mut abandoned_encoder =
+        subject
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("GX abandoned upload before product draw"),
+            });
+    subject
+        .line
+        .encode_compute_tracked(&mut abandoned_encoder, &abandoned_plan)?;
+    drop(abandoned_encoder);
+    subject.line.abort_compute(&abandoned_plan)?;
+
+    // Use the public product ordering. It prepares and encodes the visible
+    // frame before claiming the abandoned frame's recovery.
+    draw(&mut subject, &visible)?;
+    let actual = read(&mut subject)?;
+    assert_same(&actual, &expected, "abort A then product draw B");
     Ok(())
 }
 
@@ -445,11 +499,7 @@ fn abort_storm_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
         subject.line.encode_compute_tracked(&mut encoder, &plan)?;
         drop(encoder);
         subject.line.abort_compute(&plan)?;
-        upload_recovery::submit_upload_recovery(
-            &mut subject.line,
-            &subject.device,
-            &subject.queue,
-        );
+        upload_recovery::submit_upload_recovery(&mut subject.line, &subject.device, &subject.queue);
 
         let state = subject.line.upload_state();
         assert_eq!(state.token, None, "abort must close the transaction");
