@@ -1,6 +1,6 @@
 # Matplotlib-GX
 
-**当前执行：[Render Core / Primitives 解耦计划](docx/24-render-core-primitives-decoupling.md)。** Ordered MSAA4 已成为透明帧唯一产品路线；下一阶段只迁移职责与目录，不修改描边数学、Shader ABI、颜色契约或性能阈值。
+**当前执行：[Render Core / Primitives 解耦计划](docx/24-render-core-primitives-decoupling.md)。** D0–D5 与 D6 结构收口已完成：`render/` 现为 core（frame/target/schedule/memory/diagnostics）、primitives（stroke/text）与 backends（offscreen/surface，含 depth 树、diagnostics 与 upload recovery 提交权）三层，`queue.submit` 仅存在于 backends；剩余巨型文件拆分（frame.rs、resources/mod.rs、upload/mod.rs、draw.rs）登记为 D7。迁移阶段未修改描边数学、Shader ABI、颜色契约或性能阈值。
 
 **2026-11-15 旧透明路线已退役。** 产品树已删除 `render/composite/`、`render/coverage/`、`line/coverage.rs`、`experimental-composite`、`LayerPaint`、`TransparentStrategy/Auto/Fallback` 与 Offscreen/Surface 旧入口。删除后 Feature Matrix、Workspace 测试、Depth GPU 6项、Text+Depth GPU 31项通过；T3 新证据保持单帧1 submit，三个透明场景的预乘不变量成立且双导出路径最大差为0。见[退役报告](reports/2026-11-15-composite-retirement.md)。
 

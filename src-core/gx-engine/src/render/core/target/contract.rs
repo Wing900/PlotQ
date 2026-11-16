@@ -164,4 +164,3 @@ impl FinalColorTarget {
         self.representation.is_premultiplied()
     }
 }
-
