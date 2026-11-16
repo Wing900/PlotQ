@@ -6,6 +6,8 @@
 
 ## 必读顺序
 
+三路执行协议：[26：Primitive Spike 计划与机械自检](26-primitive-spike-execution-contract.md)。分发任务在 `tmp/primitive-spikes/a-fill.md`、`b-marker.md`、`c-image.md`；统一自检入口 `tools/gx-spike-audit/audit.py`。
+
 **当前路线优先阅读：[GPU 折线主路线与 lyon 退出计划](12-gpu-line-primary-route.md)。** 2026-11-11 已实际删除旧 CPU/lyon mesh 链路；新 `render/line/` 的首版 2D GPU 折线已落地：prepare、静态 WGSL、Surface/离屏同帧接入。旧 CPU mesh 文档（09）仅作历史说明。
 
 1. [项目目标与假设](01-project-and-hypotheses.md)：为什么开发、哪些已经确定、哪些仍待证明。
