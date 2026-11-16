@@ -1,4 +1,4 @@
-﻿//! GX-T3 reference text overlay contracts.
+//! GX-T3 reference text overlay contracts.
 //!
 //! CPU cases run everywhere. Device cases require `GX_GPU_TESTS=1`; without it
 //! they print `gx-gpu-tests=off` and the acceptance gate records NOT_RUN.
@@ -325,7 +325,9 @@ fn the_final_target_is_the_depth_resolve_format() {
 
 #[test]
 fn the_text_blend_needs_no_conversion_pass() {
-    use matplotlib_gx_core::render::core::target::{ColorRepresentation, TextBlend, TextColorSpace};
+    use matplotlib_gx_core::render::core::target::{
+        ColorRepresentation, TextBlend, TextColorSpace,
+    };
 
     let blend = TextBlend::for_representation(ColorRepresentation::PremultipliedEncoded);
     assert_eq!(blend, TextBlend::PREMULTIPLIED_ENCODED);

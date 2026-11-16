@@ -1,23 +1,23 @@
-﻿#[cfg(feature = "experimental-depth")]
+#[cfg(all(test, feature = "gpu"))]
+mod arena_protocol_tests;
+#[cfg(feature = "experimental-depth")]
 pub mod depth;
-pub(crate) mod diagnostics;
 #[cfg(feature = "experimental-depth")]
 mod depth_frame;
+pub(crate) mod diagnostics;
 mod draw;
 mod renderer;
 #[cfg(feature = "gpu-text")]
 mod text;
 #[cfg(test)]
 mod upload_tests;
-#[cfg(all(test, feature = "gpu"))]
-mod arena_protocol_tests;
 
-pub use renderer::OffscreenRenderer;
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+pub use renderer::OffscreenRenderer;
 
 use crate::render::{
-    Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
-    multisample_view, primitives::stroke::LineRenderer, srgb8_to_linear,
+    Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT, multisample_view,
+    primitives::stroke::LineRenderer, srgb8_to_linear,
 };
 
 impl OffscreenRenderer {

@@ -25,11 +25,74 @@
 
 use crate::render::{
     OffscreenRenderer, RenderError, TARGET_FORMAT,
-    primitives::text::{TextAreaSpec, TextOverlay, TextRenderStats, TextResources},
+    primitives::text::{
+        TextAreaSpec, TextBatchRequest, TextBatchTransaction, TextOverlay, TextRenderStats,
+        TextResources,
+    },
 };
 use crate::text::TextService;
 
 impl OffscreenRenderer {
+    /// Prepare one identified text batch against the ordinary final target.
+    pub fn prepare_text_batch(
+        &mut self,
+        service: &mut TextService,
+        request: TextBatchRequest,
+    ) -> Result<TextBatchTransaction, RenderError> {
+        let resources = self.text.as_mut().ok_or_else(|| {
+            RenderError::DeviceRequest("text resources are not initialized".to_string())
+        })?;
+        let mut transaction = TextBatchTransaction::new(request);
+        transaction.prepare(resources, service, &self.device, &self.queue)?;
+        Ok(transaction)
+    }
+
+    /// Prepare one identified text batch against the ordered depth target.
+    #[cfg(feature = "experimental-depth")]
+    pub fn prepare_depth_text_batch(
+        &mut self,
+        service: &mut TextService,
+        request: TextBatchRequest,
+    ) -> Result<TextBatchTransaction, RenderError> {
+        let resources = self.depth_text.as_mut().ok_or_else(|| {
+            RenderError::DeviceRequest("depth text resources are not initialized".to_string())
+        })?;
+        let mut transaction = TextBatchTransaction::new(request);
+        transaction.prepare(resources, service, &self.device, &self.queue)?;
+        Ok(transaction)
+    }
+
+    /// Encode an identified batch into the ordinary final target.
+    pub fn encode_text_batch_into(
+        &self,
+        transaction: &mut TextBatchTransaction,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> Result<(), RenderError> {
+        let resources = self.text.as_ref().ok_or_else(|| {
+            RenderError::DeviceRequest("text resources are not initialized".to_string())
+        })?;
+        transaction.encode_into(resources, encoder, &self.resolved_view)?;
+        Ok(())
+    }
+
+    /// Encode an identified batch into the ordered depth final target.
+    #[cfg(feature = "experimental-depth")]
+    pub fn encode_depth_text_batch_into(
+        &self,
+        transaction: &mut TextBatchTransaction,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> Result<(), RenderError> {
+        if !self.depth_frame_encoded {
+            return Err(RenderError::NoDepthFrame);
+        }
+        let route = self.depth.as_ref().ok_or(RenderError::NoDepthFrame)?;
+        let resources = self.depth_text.as_ref().ok_or_else(|| {
+            RenderError::DeviceRequest("depth text resources are not initialized".to_string())
+        })?;
+        transaction.encode_into(resources, encoder, route.resolved_view())?;
+        Ok(())
+    }
+
     /// Create the glyphon resources for the ordinary sRGB target.
     ///
     /// Idempotent: a second call keeps the existing resources. Call it once

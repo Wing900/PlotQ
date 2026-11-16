@@ -1,4 +1,4 @@
-﻿//! Opt-in scheduling controls and completion observation for surface probes.
+//! Opt-in scheduling controls and completion observation for surface probes.
 //! All resource state remains owned by LineRenderer; display never calls wait.
 use crate::render::{RenderError, SurfaceRenderer};
 use std::time::Duration;
@@ -36,6 +36,10 @@ impl SurfaceRenderer<'_> {
     /// This diagnostic drain is not an exact-frame benchmark endpoint. Normal
     /// display remains asynchronous and performs no CPU pixel readback.
     pub fn wait_for_submitted_work(&self, timeout: Duration) -> Result<(), RenderError> {
-        crate::render::core::diagnostics::completion::wait_for_completion(&self.device, None, timeout)
+        crate::render::core::diagnostics::completion::wait_for_completion(
+            &self.device,
+            None,
+            timeout,
+        )
     }
 }

@@ -1,4 +1,4 @@
-﻿#[cfg(feature = "experimental-depth")]
+#[cfg(feature = "experimental-depth")]
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
@@ -9,12 +9,12 @@ use crate::draw::frame::FrameSlot;
 use crate::model::LineId;
 
 use crate::render::{
-    DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT,
+    DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT, multisample_view,
     primitives::stroke::{
         CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
         LineTargetInfo,
     },
-    multisample_view, srgb8_to_linear,
+    srgb8_to_linear,
 };
 
 /// Outcome of a request to display one frame.

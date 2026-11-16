@@ -1,4 +1,4 @@
-﻿//! Ordered MSAA depth route for window frames (experimental).
+//! Ordered MSAA depth route for window frames (experimental).
 //!
 //! [`SurfaceRenderer::draw_frame_depth`] prepares one frame through the
 //! alpha-enabled prepare entry, encodes the depth route's own color/depth pass
@@ -15,7 +15,9 @@ use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, check_slots, check_support,
     encoded_clear,
 };
-use crate::render::primitives::stroke::{CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo};
+use crate::render::primitives::stroke::{
+    CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo,
+};
 use crate::render::{PresentOutcome, RenderError, SurfaceRenderer};
 
 impl SurfaceRenderer<'_> {

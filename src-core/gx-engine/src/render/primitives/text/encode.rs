@@ -68,7 +68,7 @@ impl TextOverlay {
             resources.insert_buffer((text, style), buffer);
         }
         let shaped_now = service.shaping_calls() - before;
-        resources.prepare_cached(device, queue, service.font_system_mut(), specs)?;
+        let skipped = resources.prepare_cached(device, queue, service.font_system_mut(), specs)?;
 
         let mut stats = TextRenderStats {
             shaping_calls: service.shaping_calls(),
@@ -87,7 +87,7 @@ impl TextOverlay {
         Ok(Self {
             stats,
             bounds,
-            skipped: 0,
+            skipped,
         })
     }
 
@@ -104,6 +104,9 @@ impl TextOverlay {
         resources: &TextResources,
         pass: &mut wgpu::RenderPass<'_>,
     ) -> Result<(), TextRenderError> {
+        if self.stats.areas > 0 && resources.buffer_count() == 0 {
+            return Err(TextRenderError::NotInitialized);
+        }
         resources
             .renderer()
             .render(resources.atlas(), resources.viewport(), pass)

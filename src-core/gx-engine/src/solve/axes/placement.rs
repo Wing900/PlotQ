@@ -19,11 +19,11 @@
 //!   `get_tick_padding`, `Axes.get_xaxis_text1_transform` /
 //!   `get_yaxis_text1_transform`).
 //!
-//! Bottom and left are the only drawn axes in this slice; top and right tick
-//! placement is not computed.
+//! Bottom and left are the only drawn axes in this slice; the right-side y
+//! placement mirrors the left one about the plot rectangle.
 use super::{
     AxesRect, AxisName, DisplayPoint, DisplaySegment, HorizontalAlign, SpineGeometry, SpineSide,
-    Spines, TickDirection, TickGeometry, VerticalAlign,
+    Spines, TickDirection, TickGeometry, VerticalAlign, YLabelSide,
 };
 use crate::solve::{AxisRange, LinearTransform, TransformError};
 
@@ -75,8 +75,13 @@ pub(crate) fn spines(
 }
 
 /// Build the tick mark segment and label anchor for one drawn tick.
-pub(crate) fn tick_geometry(
+///
+/// `y_side` selects which vertical spine a y tick hangs from; it changes the
+/// label anchor and alignment only, never the tick value or its mapping.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn tick_geometry_side(
     axis: AxisName,
+    y_side: YLabelSide,
     rect: AxesRect,
     transform: LinearTransform,
     value: f64,
@@ -113,25 +118,28 @@ pub(crate) fn tick_geometry(
         }
         AxisName::Y => {
             let y_px = rect.bottom_px() + map_y(transform, value)?;
-            let base = rect.left_px();
+            let (base, outward, horizontal_align) = match y_side {
+                YLabelSide::Left => (rect.left_px(), -1.0, HorizontalAlign::Right),
+                YLabelSide::Right => (rect.right_px(), 1.0, HorizontalAlign::Left),
+            };
             let segment = match direction {
                 TickDirection::Out => DisplaySegment::new(
                     DisplayPoint::new(base, y_px),
-                    DisplayPoint::new(base - length_px, y_px),
+                    DisplayPoint::new(base + length_px * outward, y_px),
                 ),
                 TickDirection::In => DisplaySegment::new(
                     DisplayPoint::new(base, y_px),
-                    DisplayPoint::new(base + length_px, y_px),
+                    DisplayPoint::new(base - length_px * outward, y_px),
                 ),
                 TickDirection::InOut => DisplaySegment::new(
-                    DisplayPoint::new(base - half, y_px),
-                    DisplayPoint::new(base + half, y_px),
+                    DisplayPoint::new(base + half * outward, y_px),
+                    DisplayPoint::new(base - half * outward, y_px),
                 ),
             };
             (
                 segment,
-                DisplayPoint::new(base - anchor_pad, y_px),
-                HorizontalAlign::Right,
+                DisplayPoint::new(base + anchor_pad * outward, y_px),
+                horizontal_align,
                 VerticalAlign::CenterBaseline,
             )
         }
@@ -142,6 +150,28 @@ pub(crate) fn tick_geometry(
         horizontal_align,
         vertical_align,
     ))
+}
+
+/// Backwards-compatible left-spine wrapper used by `solve_axes`.
+pub(crate) fn tick_geometry(
+    axis: AxisName,
+    rect: AxesRect,
+    transform: LinearTransform,
+    value: f64,
+    length_px: f64,
+    pad_px: f64,
+    direction: TickDirection,
+) -> Result<TickGeometry, TransformError> {
+    tick_geometry_side(
+        axis,
+        YLabelSide::Left,
+        rect,
+        transform,
+        value,
+        length_px,
+        pad_px,
+        direction,
+    )
 }
 
 fn map_x(transform: LinearTransform, value: f64) -> Result<f64, TransformError> {

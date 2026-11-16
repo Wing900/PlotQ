@@ -13,6 +13,8 @@
 
 use crate::text::{ShapedText, StyleKey};
 
+use std::collections::HashSet;
+
 use super::adapt::GlyphonPlacement;
 use super::error::TextRenderError;
 
@@ -130,12 +132,9 @@ pub fn total_glyphs(specs: &[TextAreaSpec]) -> usize {
 /// A chart that draws the same string at two sizes yields two identities, so
 /// this is the exact number of glyphon buffers the overlay needs.
 pub fn distinct_buffers(specs: &[TextAreaSpec]) -> usize {
-    let mut seen: Vec<(String, StyleKey)> = Vec::new();
+    let mut seen: HashSet<(String, StyleKey)> = HashSet::new();
     for spec in specs {
-        let identity = spec.cache_identity();
-        if !seen.contains(&identity) {
-            seen.push(identity);
-        }
+        seen.insert(spec.cache_identity());
     }
     seen.len()
 }

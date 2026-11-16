@@ -39,22 +39,30 @@
 //! reach the key invalidates exactly the states the table names, never all six
 //! by default.
 
+pub mod assembly;
 pub mod axis_work;
 pub mod cache;
+pub mod chart_convergence;
 pub mod collision;
 pub mod convergence;
 pub mod dependencies;
+pub mod error;
 pub mod margins;
 pub mod measure;
+pub mod product_cache;
 pub mod state;
 
+pub use assembly::{ChartLayoutSolver, ChartRequest, TickStepHint, layout_chart_once};
 pub use axis_work::{AxisRoundWork, AxisText, label_box};
 pub use cache::{AxisLayoutCache, LayoutCacheStats, LayoutCost, LayoutSolution, layout_once};
+pub use chart_convergence::{ChartConvergenceOutcome, converge};
 pub use collision::{HideReason, LabelBox, VisibilityMask};
 pub use convergence::{
     CONVERGENCE_TOLERANCE_PX, ConvergenceOutcome, Degradation, MAX_ROUNDS, RoundWork,
 };
 pub use dependencies::{downstream, invalidate};
+pub use error::LayoutError;
 pub use margins::{Box2, MarginInputs, Margins, Side, rotated_ink_box, shrink};
 pub use measure::{LabelMeasurer, LabelMetrics, MeasureError, MockMeasurer, ServiceMeasurer};
+pub use product_cache::{ChartProductKey, ChartProductStats};
 pub use state::{FormatterKey, LayoutKey, LayoutState, RecomputeCounts, StateRevisions};

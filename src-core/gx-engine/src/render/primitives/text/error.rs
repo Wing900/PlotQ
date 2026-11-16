@@ -3,7 +3,7 @@
 use std::fmt;
 
 /// Failure of the reference text path.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum TextRenderError {
     /// The requested overlay has no text areas.
     EmptyOverlay,
@@ -27,6 +27,14 @@ pub enum TextRenderError {
         /// Target width in pixels.
         target: u32,
     },
+    /// The batch contains a label with non-zero rotation, which the first
+    /// version does not support.
+    UnsupportedRotation {
+        /// Rotation in degrees that was requested.
+        degrees: f64,
+    },
+    /// Per-label clipping has not been encoded into the glyphon area yet.
+    UnsupportedClip,
 }
 
 impl fmt::Display for TextRenderError {
@@ -45,6 +53,13 @@ impl fmt::Display for TextRenderError {
                     "overlay width {overlay} does not match target width {target}"
                 )
             }
+            Self::UnsupportedRotation { degrees } => {
+                write!(
+                    f,
+                    "rotation {degrees}° is not supported in the first version"
+                )
+            }
+            Self::UnsupportedClip => write!(f, "per-label text clipping is not supported"),
         }
     }
 }

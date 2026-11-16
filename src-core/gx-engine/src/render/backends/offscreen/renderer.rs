@@ -1,4 +1,4 @@
-﻿//! Offscreen frame coordinator identity and state.
+//! Offscreen frame coordinator identity and state.
 //!
 //! [`OffscreenRenderer`] holds the adapter, device, queue, the stroke
 //! primitive and fixed-size target textures for the renderer's whole
@@ -8,10 +8,10 @@
 //! for the GPU. The frame entries live in `draw`, `depth`, `text` and
 //! `diagnostics`; this module owns only the type and its read accessors.
 
+use crate::render::backends::offscreen::diagnostics::TimestampProbe;
 use crate::render::core::memory::arena::ArenaStats;
 use crate::render::primitives::stroke::{LineDrawStats, LineFrameStats, LineRenderer};
 use crate::render::{DrawCpuStages, RendererInfo};
-use crate::render::backends::offscreen::diagnostics::TimestampProbe;
 
 #[cfg(feature = "experimental-depth")]
 use crate::render::backends::offscreen::depth::{DepthFrameReport, DepthRoute};

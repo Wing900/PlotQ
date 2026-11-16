@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/text-compare", "crates/gx-text-candidate-adapter"]
+resolver = "3"

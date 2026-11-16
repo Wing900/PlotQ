@@ -12,6 +12,29 @@ use crate::solve::axis::{MAX_POWER_OF_TEN, MIN_POWER_OF_TEN};
 /// Largest offset threshold whose `10^(threshold - 1)` scale exists.
 const MAX_OFFSET_THRESHOLD: usize = MAX_POWER_OF_TEN as usize + 1;
 
+/// Which vertical spine the y tick labels hang from.
+///
+/// The two sides are exact mirrors: same pad mathematics, same tick lengths,
+/// opposite horizontal anchor alignment. This is a label-side choice, so it
+/// never changes what the locator or formatter produce.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum YLabelSide {
+    /// Labels sit left of the left spine, aligned to its right edge.
+    Left,
+    /// Labels sit right of the right spine, aligned to its left edge.
+    Right,
+}
+
+impl YLabelSide {
+    /// Stable tag stored in incremental layout keys (`0` left, `1` right).
+    pub fn as_tag(self) -> u8 {
+        match self {
+            Self::Left => 0,
+            Self::Right => 1,
+        }
+    }
+}
+
 /// Render target size in physical pixels plus its resolution scale.
 ///
 /// The DPR is already folded into `dpi`; this type never multiplies it again.
@@ -143,7 +166,7 @@ impl AxesRect {
 }
 
 /// Identity of one linear data axis.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum AxisName {
     /// Horizontal axis along the bottom spine.
     X,

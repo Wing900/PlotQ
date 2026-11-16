@@ -87,6 +87,8 @@
 //! and an out-of-range bin count. See [`AxesError`] for the typed reasons.
 pub use super::axis::{AxisRange, OffsetMode};
 
+#[cfg(feature = "text")]
+mod chart;
 mod display;
 mod error;
 #[cfg(feature = "text")]
@@ -96,10 +98,15 @@ mod request;
 mod solution;
 mod solve;
 
+#[cfg(feature = "text")]
+pub use chart::{
+    AxisNameSlot, ChartAxisLayout, ChartLayout, LaidOutTick, TickKey, TickVisibility, TitleSlot,
+};
 pub use display::{DisplayPoint, DisplaySegment};
 pub use error::AxesError;
 pub use request::{
     AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, LabelStyle, TickDirection, TickStyle,
+    YLabelSide,
 };
 pub use solution::{
     AxesSolution, AxisSolution, HorizontalAlign, OffsetText, ResolvedLabelStyle, ResolvedTickStyle,

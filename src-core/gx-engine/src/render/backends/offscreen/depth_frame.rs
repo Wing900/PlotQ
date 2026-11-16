@@ -23,7 +23,7 @@ use crate::render::primitives::stroke::{
     CurveRenderRequest, LineFramePlan, LineInstancing, LineRenderRequest, LineTargetInfo,
 };
 #[cfg(feature = "gpu-text")]
-use crate::render::primitives::text::TextOverlay;
+use crate::render::primitives::text::{PreparedTextBatch, TextBatchTransaction, TextOverlay};
 use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, RenderImage};
 
 /// One prepared depth frame, waiting for its encode and its single submit.
@@ -430,5 +430,60 @@ impl OffscreenRenderer {
             submit,
         });
         Ok(report)
+    }
+
+    /// Draw one ordered depth frame with an identified C06 text transaction.
+    ///
+    /// The transaction must come from [`Self::prepare_depth_text_batch`].
+    /// Stroke and text encode into one command buffer; text publication occurs
+    /// only after its encode succeeds, then the frame submits once.
+    #[cfg(feature = "gpu-text")]
+    pub fn draw_frame_depth_with_text_batch(
+        &mut self,
+        lines: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+        mut text: TextBatchTransaction,
+    ) -> Result<(DepthFrameReport, PreparedTextBatch), RenderError> {
+        self.depth_capability(lines, paths, slots)
+            .map_err(RenderError::DepthUnsupported)?;
+        let background = self.background_srgb8;
+        let prepared = self.prepare_depth_frame(lines, paths, slots)?;
+        let mut encoder = self
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("GX depth chart frame encoder"),
+            });
+        let mut report = match self.encode_depth_into(&mut encoder, &prepared, background) {
+            Ok(report) => report,
+            Err(error) => {
+                self.abort_depth_frame(prepared);
+                return Err(error);
+            }
+        };
+        if let Err(error) = self.encode_depth_text_batch_into(&mut text, &mut encoder) {
+            self.abort_depth_frame(prepared);
+            return Err(error);
+        }
+        let text_meta = match text.commit_after_encode() {
+            Ok(meta) => meta,
+            Err(error) => {
+                self.abort_depth_frame(prepared);
+                return Err(error.into());
+            }
+        };
+        let pack = prepared.pack;
+        let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
+        let submission = self.queue.submit([encoder.finish()]);
+        let submit = submit_started.elapsed();
+        self.commit_depth_frame(prepared, &mut report);
+        self.last_draw_submission = Some(submission);
+        self.last_draw_cpu = Some(DrawCpuStages {
+            pack,
+            write: Duration::ZERO,
+            submit,
+        });
+        Ok((report, text_meta))
     }
 }

@@ -41,10 +41,10 @@
 
 use std::sync::Arc;
 
+use super::super::display::DisplaySegment;
 use super::super::request::PreparedAxis;
-use super::super::{
-    AxesRect, AxisName, DisplayPoint, HorizontalAlign, TickDirection, VerticalAlign,
-};
+use super::super::solution::{HorizontalAlign, VerticalAlign};
+use super::super::{AxesRect, AxisName, DisplayPoint, TickDirection, YLabelSide};
 use super::collision::LabelBox;
 use super::convergence::RoundWork;
 use super::margins::{self, Box2, MarginInputs, Margins, Side};
@@ -87,6 +87,7 @@ pub struct AxisRoundWork {
     text: AxisText,
     quarter_turns: u8,
     rotation_degrees: f64,
+    y_label_side: super::super::YLabelSide,
     located: Vec<f64>,
     labels: Vec<String>,
     offset_text: String,
@@ -94,6 +95,8 @@ pub struct AxisRoundWork {
     axis_name_height_px: f64,
     title_height_px: f64,
     label_boxes: Vec<LabelBox>,
+    label_anchors: Vec<DisplayPoint>,
+    tick_segments: Vec<DisplaySegment>,
 }
 
 impl AxisRoundWork {
@@ -122,6 +125,7 @@ impl AxisRoundWork {
             text: AxisText::default(),
             quarter_turns: 0,
             rotation_degrees: 0.0,
+            y_label_side: super::super::YLabelSide::Left,
             located: Vec::new(),
             labels: Vec::new(),
             offset_text: String::new(),
@@ -129,6 +133,8 @@ impl AxisRoundWork {
             axis_name_height_px: 0.0,
             title_height_px: 0.0,
             label_boxes: Vec::new(),
+            label_anchors: Vec::new(),
+            tick_segments: Vec::new(),
         }
     }
 
@@ -155,11 +161,21 @@ impl AxisRoundWork {
     /// Label boxes from the most recent placement round.
     ///
     /// Each box is the ink extent of one label in GX display pixels, in the
-    /// same order as [`Self::labels`]. A GPU text consumer uses the box's top
-    /// and left edges as the label's anchor; the layout owns the placement, so
-    /// the renderer never re-derives tick positions.
+    /// same order as [`Self::labels`]. It serves collision and clipping. Text
+    /// placement consumes [`Self::label_anchors`] because an ink box cannot
+    /// recover the font baseline and bearing.
     pub fn label_boxes(&self) -> &[LabelBox] {
         &self.label_boxes
+    }
+
+    /// Baseline anchors from the most recent placement round.
+    ///
+    /// The anchors remain in GX display space and align one-to-one with
+    /// [`Self::labels`], [`Self::label_boxes`] and [`Self::tick_segments`].
+    /// A text consumer must use this point plus the reported alignment;
+    /// reconstructing a baseline from the ink box loses font bearing data.
+    pub fn label_anchors(&self) -> &[DisplayPoint] {
+        &self.label_anchors
     }
 
     /// Build the layout key that matches this round work exactly.
@@ -215,6 +231,7 @@ impl AxisRoundWork {
         key.title = Arc::clone(&self.text.title);
         key.rotation_quarter_turns = self.quarter_turns;
         key.rotation_degrees_bits = self.rotation_degrees.to_bits();
+        key.y_label_side = self.y_label_side.as_tag();
         key
     }
 
@@ -232,6 +249,19 @@ impl AxisRoundWork {
         self.quarter_turns = quarter_turns;
         self.rotation_degrees = degrees;
         self
+    }
+
+    /// Attach the side the y tick labels hang from.
+    ///
+    /// Only meaningful for a y axis; an x axis keeps its bottom placement.
+    pub fn with_y_label_side(mut self, side: super::super::YLabelSide) -> Self {
+        self.y_label_side = side;
+        self
+    }
+
+    /// The side the y tick labels hang from.
+    pub fn y_label_side(&self) -> super::super::YLabelSide {
+        self.y_label_side
     }
 
     /// The axis this work solves.
@@ -252,6 +282,43 @@ impl AxisRoundWork {
     /// Offset or scientific-notation text from the last round.
     pub fn offset_text(&self) -> &str {
         &self.offset_text
+    }
+
+    /// Tick mark segments from the most recent placement round.
+    ///
+    /// Same order as [`Self::label_boxes`]; a consumer that draws marks and
+    /// labels together never re-runs the placement math.
+    pub fn tick_segments(&self) -> &[DisplaySegment] {
+        &self.tick_segments
+    }
+
+    /// Horizontal alignment every label of this axis uses.
+    pub fn horizontal_align(&self) -> HorizontalAlign {
+        match self.axis {
+            AxisName::X => HorizontalAlign::Center,
+            AxisName::Y => match self.y_label_side {
+                YLabelSide::Left => HorizontalAlign::Right,
+                YLabelSide::Right => HorizontalAlign::Left,
+            },
+        }
+    }
+
+    /// Vertical alignment every label of this axis uses.
+    pub fn vertical_align(&self) -> VerticalAlign {
+        match self.axis {
+            AxisName::X => VerticalAlign::Top,
+            AxisName::Y => VerticalAlign::CenterBaseline,
+        }
+    }
+
+    /// Measured line height of the axis name from the last round, or zero.
+    pub fn axis_name_height_px(&self) -> f64 {
+        self.axis_name_height_px
+    }
+
+    /// Measured line height of the title from the last round, or zero.
+    pub fn title_height_px(&self) -> f64 {
+        self.title_height_px
     }
 
     /// Margin inputs for this axis, with the measured text heights filled in.
@@ -275,7 +342,10 @@ impl AxisRoundWork {
     fn label_side(&self) -> Side {
         match self.axis {
             AxisName::X => Side::Bottom,
-            AxisName::Y => Side::Left,
+            AxisName::Y => match self.y_label_side {
+                super::super::YLabelSide::Left => Side::Left,
+                super::super::YLabelSide::Right => Side::Right,
+            },
         }
     }
 }
@@ -286,24 +356,30 @@ impl RoundWork for AxisRoundWork {
         _round: u32,
         _plot_rect: (f64, f64, f64, f64),
     ) -> Result<Vec<f64>, MeasureError> {
-        let locator = MaxNLocator::new(self.config.nbins).map_err(|error| MeasureError {
-            reason: format!("locator rejected nbins {}: {error}", self.config.nbins),
+        let locator = MaxNLocator::new(self.config.nbins).map_err(|error| {
+            MeasureError::measure(format!(
+                "locator rejected nbins {}: {error}",
+                self.config.nbins
+            ))
         })?;
         let values = locator
             .tick_values(self.limits)
-            .map_err(|error| MeasureError {
-                reason: format!("locator failed: {error}"),
-            })?;
+            .map_err(|error| MeasureError::measure(format!("locator failed: {error}")))?;
         self.located = values.clone();
         Ok(values)
     }
 
     fn format(&mut self, _round: u32, values: &[f64]) -> Result<(Vec<String>, f64), MeasureError> {
+        // The convergence loop may reduce the located set before formatting,
+        // so the values that reach this call are the ones the labels will
+        // correspond to. Keep the pair consistent: labels, boxes and segments
+        // all index this sequence.
+        self.located = values.to_vec();
         let mut formatter = ScalarFormatter::new();
         formatter
             .set_use_offset(self.config.offset_mode)
-            .map_err(|error| MeasureError {
-                reason: format!("formatter rejected offset mode: {error}"),
+            .map_err(|error| {
+                MeasureError::measure(format!("formatter rejected offset mode: {error}"))
             })?;
         formatter.set_scientific(self.config.scientific);
         formatter.set_power_limits(self.config.power_limits);
@@ -311,9 +387,7 @@ impl RoundWork for AxisRoundWork {
         formatter.set_unicode_minus(self.config.unicode_minus);
         let formatted = formatter
             .format(values, self.limits)
-            .map_err(|error| MeasureError {
-                reason: format!("formatter failed: {error}"),
-            })?;
+            .map_err(|error| MeasureError::measure(format!("formatter failed: {error}")))?;
 
         self.labels = formatted.labels().to_vec();
         self.offset_text = formatted.offset().to_owned();
@@ -329,8 +403,8 @@ impl RoundWork for AxisRoundWork {
         measurer: &mut dyn LabelMeasurer,
     ) -> Result<(Vec<LabelBox>, Margins), MeasureError> {
         let (left, bottom, width, height) = plot_rect;
-        let rect = AxesRect::new(left, bottom, width, height).map_err(|error| MeasureError {
-            reason: format!("layout produced an invalid plot rect: {error}"),
+        let rect = AxesRect::new(left, bottom, width, height).map_err(|error| {
+            MeasureError::measure(format!("layout produced an invalid plot rect: {error}"))
         })?;
         // `tick_geometry` maps one data coordinate at a time. The axis under
         // layout supplies its own limits on its own component; the other
@@ -343,11 +417,11 @@ impl RoundWork for AxisRoundWork {
             AxisName::Y => (other, own),
         };
         let transform = crate::solve::LinearTransform::new(x_range, y_range, [width, height])
-            .map_err(|error| MeasureError {
-                reason: format!("layout transform failed: {error}"),
-            })?;
+            .map_err(|error| MeasureError::measure(format!("layout transform failed: {error}")))?;
 
         let mut boxes = Vec::with_capacity(values.len());
+        let mut anchors = Vec::with_capacity(values.len());
+        let mut segments = Vec::with_capacity(values.len());
         let mut widest_ink = 0.0_f64;
         let mut tallest_ink = 0.0_f64;
         let mut line_height = 0.0_f64;
@@ -358,8 +432,9 @@ impl RoundWork for AxisRoundWork {
             tallest_ink = tallest_ink.max(metrics.ink_height());
             line_height = line_height.max(metrics.line_height_px);
 
-            let geometry = super::super::placement::tick_geometry(
+            let geometry = super::super::placement::tick_geometry_side(
                 self.axis,
+                self.y_label_side,
                 rect,
                 transform,
                 *value,
@@ -367,11 +442,11 @@ impl RoundWork for AxisRoundWork {
                 self.config.tick_pad_px,
                 self.config.direction,
             )
-            .map_err(|error| MeasureError {
-                reason: format!("tick placement failed: {error}"),
-            })?;
+            .map_err(|error| MeasureError::measure(format!("tick placement failed: {error}")))?;
 
             let anchor = geometry.label_anchor();
+            anchors.push(anchor);
+            segments.push(geometry.segment());
             let bounds = label_box(
                 anchor,
                 geometry.horizontal_align(),
@@ -421,6 +496,8 @@ impl RoundWork for AxisRoundWork {
             required.set(Side::Top, margins::side_margin_for_title(inputs));
         }
         self.label_boxes = boxes.clone();
+        self.label_anchors = anchors;
+        self.tick_segments = segments;
         Ok((boxes, required))
     }
 

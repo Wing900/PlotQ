@@ -1,4 +1,4 @@
-﻿//! Ordered MSAA depth route for translucent 2D lines (experimental).
+//! Ordered MSAA depth route for translucent 2D lines (experimental).
 //!
 //! One MSAA4 `Rgba8Unorm` color target, one same-size MSAA4 `Depth32Float`
 //! target and one single-sample `Rgba8Unorm` resolve target are reused across
@@ -32,15 +32,15 @@ mod route;
 mod select;
 mod targets;
 
-pub(crate) use present::DepthPresent;
-pub use route::DepthFrameReport;
-pub(crate) use route::DepthRoute;
 /// Background clear encoding for the depth target.
 ///
 /// The single truth now lives in [`crate::render::core::target::clear`]; this
 /// path keeps the route's historical import sites compiling during the
 /// core/primitives decoupling.
 pub(crate) use crate::render::core::target::encoded_clear;
+pub(crate) use present::DepthPresent;
+pub use route::DepthFrameReport;
+pub(crate) use route::DepthRoute;
 pub use select::{DepthUnsupported, check_slots, check_support};
 
 /// Painter-rank capacity of the depth encoding.

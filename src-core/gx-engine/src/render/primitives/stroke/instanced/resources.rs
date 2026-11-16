@@ -1,4 +1,4 @@
-﻿//! Descriptor storage for the instanced slice: buffer, bind group, generations.
+//! Descriptor storage for the instanced slice: buffer, bind group, generations.
 //!
 //! This module is the single owner of the descriptor buffer and of the bind
 //! group that reads it. It distinguishes the descriptors a frame *asked* to
@@ -9,8 +9,8 @@
 use super::super::LineError;
 use super::descriptor::{INSTANCE_STRIDE_BYTES, InstanceDescriptor};
 use super::pipeline::create_bind_group_layout;
-use crate::render::primitives::stroke::resources::storage_buffer_limit;
 use crate::render::core::memory::upload::FrameToken;
+use crate::render::primitives::stroke::resources::storage_buffer_limit;
 
 mod ledger;
 use ledger::DescriptorLedger;

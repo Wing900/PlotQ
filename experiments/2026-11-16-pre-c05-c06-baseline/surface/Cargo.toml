@@ -1,0 +1,28 @@
+[package]
+name = "gx-pre-c05-c06-surface"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+publish = false
+
+# Standalone package. Drives the product `SurfaceRenderer` through a hidden
+# winit window so the display submit endpoint is measured with no readback.
+[workspace]
+
+[[bin]]
+name = "gx-pre-c05-c06-surface"
+path = "src/main.rs"
+
+[dependencies]
+matplotlib-gx-core = { path = "../../../src-core/gx-engine", features = ["gpu", "experimental-depth"] }
+winit = "=0.30.12"
+serde_json = "1.0"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+unwrap_used = "warn"
+expect_used = "warn"

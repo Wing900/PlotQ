@@ -13,7 +13,7 @@
 //! and a 14 pt title share one buffer, which is exactly the defect this key
 //! exists to prevent.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use glyphon::{Buffer, Cache, SwashCache, TextAtlas, TextRenderer, Viewport};
 
@@ -206,10 +206,11 @@ impl TextResources {
     /// [`Self::insert_buffer`] and [`Self::prepare_cached`]. Splitting the two
     /// steps keeps the service borrow out of the prepare call.
     pub fn missing_buffers(&self, specs: &[TextAreaSpec]) -> Vec<BufferKey> {
+        let mut seen: HashSet<BufferKey> = HashSet::new();
         let mut missing: Vec<BufferKey> = Vec::new();
         for spec in specs {
             let identity = spec.cache_identity();
-            if !self.buffers.contains_key(&identity) && !missing.contains(&identity) {
+            if !self.buffers.contains_key(&identity) && seen.insert(identity.clone()) {
                 missing.push(identity);
             }
         }
@@ -248,7 +249,7 @@ impl TextResources {
         queue: &wgpu::Queue,
         font_system: &mut cosmic_text::FontSystem,
         specs: &[TextAreaSpec],
-    ) -> Result<(), TextRenderError> {
+    ) -> Result<usize, TextRenderError> {
         let bounds = glyphon::TextBounds {
             left: 0,
             top: 0,
@@ -275,6 +276,7 @@ impl TextResources {
                 })
             })
             .collect();
+        let skipped = specs.len().saturating_sub(areas.len());
 
         self.renderer
             .prepare(
@@ -286,7 +288,8 @@ impl TextResources {
                 areas,
                 &mut self.swash,
             )
-            .map_err(|error| TextRenderError::Prepare(error.to_string()))
+            .map_err(|error| TextRenderError::Prepare(error.to_string()))?;
+        Ok(skipped)
     }
 
     /// Trim atlas pages that no glyph references.

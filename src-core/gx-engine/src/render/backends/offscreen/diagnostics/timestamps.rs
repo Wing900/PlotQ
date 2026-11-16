@@ -1,12 +1,12 @@
-﻿use std::{
+use std::{
     sync::mpsc,
     time::{Duration, Instant},
 };
 
-use crate::render::backends::readback::ReadbackTiming;
-use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 use super::DrawCpuStages;
+use crate::render::backends::readback::ReadbackTiming;
 use crate::render::primitives::stroke::{LineRenderRequest, LineTargetInfo};
+use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 
 /// GPU timestamp durations for one stamped diagnostic frame.
 #[derive(Debug, Clone, Copy, Default)]

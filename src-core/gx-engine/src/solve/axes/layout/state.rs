@@ -167,6 +167,11 @@ pub struct LayoutKey {
     pub rotation_quarter_turns: u8,
     /// Exact rotation angle in degrees as raw bits.
     pub rotation_degrees_bits: u64,
+    /// Which vertical spine the y tick labels hang from (`0` left, `1` right).
+    ///
+    /// The side changes which margins grow and where the anchors land, so it
+    /// belongs to the key; it changes no glyph metrics.
+    pub y_label_side: u8,
 }
 
 /// Formatter configuration packed into the layout key.
@@ -223,6 +228,7 @@ impl LayoutKey {
             title: Arc::from(""),
             rotation_quarter_turns: 0,
             rotation_degrees_bits: 0.0_f64.to_bits(),
+            y_label_side: 0,
         }
     }
 }

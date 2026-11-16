@@ -88,6 +88,7 @@ pub fn invalidate(previous: Option<&LayoutKey>, next: &LayoutKey) -> [bool; 6] {
 
     if previous.rotation_quarter_turns != next.rotation_quarter_turns
         || previous.rotation_degrees_bits != next.rotation_degrees_bits
+        || previous.y_label_side != next.y_label_side
     {
         mark(&[
             LayoutState::Margins,

@@ -13,7 +13,7 @@ mod text_blend;
 
 pub use clear::encoded_clear;
 pub use contract::{
-    COLOR_FORMAT, DEFAULT_REPRESENTATION, SAMPLE_COUNT, ColorRepresentation, FinalColorTarget,
+    COLOR_FORMAT, ColorRepresentation, DEFAULT_REPRESENTATION, FinalColorTarget, SAMPLE_COUNT,
 };
 pub use export::{ExportMode, OutputError, straight_rgba, straight_texel};
 pub use text_blend::{TextBlend, TextColorSpace};

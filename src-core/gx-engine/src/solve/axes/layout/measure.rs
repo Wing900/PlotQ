@@ -13,6 +13,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
+use super::error::LayoutError;
 use crate::text::{InkBounds, ShapedText, TextMetrics};
 
 /// Metrics the layout needs from one label.
@@ -66,20 +67,14 @@ impl LabelMetrics {
     }
 }
 
-/// Failure of one label measurement.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct MeasureError {
-    /// Human-readable reason, taken from the text service.
-    pub reason: String,
-}
-
-impl std::fmt::Display for MeasureError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "label measurement failed: {}", self.reason)
-    }
-}
-
-impl std::error::Error for MeasureError {}
+/// Alias of the layout error type every layout step reports.
+///
+/// The historical name of the failure is kept so the per-axis pipeline keeps
+/// one error channel; the value itself is the typed [`LayoutError`] enum:
+/// upstream measurement failures carry their reason, broken internal
+/// invariants carry the two lengths that disagreed. Construct through
+/// [`LayoutError::measure`] or [`LayoutError::internal_invariant`].
+pub type MeasureError = LayoutError;
 
 /// Source of label metrics for the layout.
 ///
@@ -198,9 +193,7 @@ impl LabelMeasurer for ServiceMeasurer<'_> {
         let (shaped, _status) = self
             .service
             .measure_handle(text, self.style)
-            .map_err(|error| MeasureError {
-                reason: error.to_string(),
-            })?;
+            .map_err(|error| MeasureError::measure(error.to_string()))?;
         let metrics = LabelMetrics::from_text_metrics(&shaped.metrics);
         self.handles.insert(text.to_string(), shaped);
         Ok(metrics)

@@ -144,6 +144,28 @@ impl AxisLayoutCache {
         self.key.as_ref()
     }
 
+    /// Per-state revisions of the resident solution.
+    ///
+    /// Public for the chart assembly path, which advances the revisions of
+    /// the states a joint convergence recomputed.
+    pub fn revisions(&self) -> StateRevisions {
+        self.revisions
+    }
+
+    /// Advance one state's revision, for the joint-solve publisher.
+    pub fn bump(&mut self, state: LayoutState) {
+        self.revisions.bump(state);
+    }
+
+    /// Record the key a joint convergence produced a solution under.
+    ///
+    /// The joint X/Y loop (not this cache's own `layout`) computes the axis's
+    /// new stable layout; the chart assembly calls this so a later
+    /// per-axis consumer still sees a consistent resident key.
+    pub fn publish_key(&mut self, key: LayoutKey) {
+        self.key = Some(key);
+    }
+
     /// Drop the resident layout so the next request recomputes everything.
     pub fn clear(&mut self) {
         self.key = None;

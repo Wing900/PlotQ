@@ -28,9 +28,14 @@
 //! glyphs are out of scope for T3.
 
 mod adapt;
+#[cfg(feature = "gpu-text")]
+mod batch;
+#[cfg(feature = "gpu-text")]
 mod encode;
 mod error;
+mod identity;
 mod layout;
+#[cfg(feature = "gpu-text")]
 mod resources;
 mod stats;
 
@@ -43,13 +48,23 @@ mod stats;
 /// into the resolve. `ColorMode::Accurate` would decode it to linear and the
 /// consuming bridge would decode the byte a second time. The choice is a
 /// constructor argument, so it adds no pass and no per-frame work.
+#[cfg(feature = "gpu-text")]
 pub const fn atlas_color_mode() -> glyphon::ColorMode {
     glyphon::ColorMode::Web
 }
 
 pub use adapt::GlyphonPlacement;
+#[cfg(feature = "gpu-text")]
+pub use batch::TextBatchTransaction;
+#[cfg(feature = "gpu-text")]
 pub use encode::TextOverlay;
 pub use error::TextRenderError;
-pub use layout::{TextAreaSpec, distinct_buffers, validate_specs};
+pub use identity::{
+    AxisTextPlacement, BatchState, ClipRect, NamedLabelPlacement, PreparedTextBatch, RegistryError,
+    TextBatchRequest, TextBatchStats, TextLabelId, TextLabelRegistry, TextLabelSpec,
+    TickHorizontalAlign, TickLabelPlacement, TickVerticalAlign, resolve_pen_origin,
+};
+pub use layout::{TextAreaSpec, distinct_buffers, total_glyphs, validate_specs};
+#[cfg(feature = "gpu-text")]
 pub use resources::{BufferKey, TextResources};
 pub use stats::TextRenderStats;

@@ -49,8 +49,23 @@ name = "c05_axes_contract"
 path = "../../tests/unit/c05_axes.rs"
 
 [[test]]
+name = "c06_text_primitives_contract"
+path = "../../tests/unit/c06_text_primitives.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "c06_text_transaction_contract"
+path = "../../tests/unit/c06_text_transaction.rs"
+required-features = ["gpu-text"]
+
+[[test]]
 name = "gx_t2_layout_contract"
 path = "../../tests/unit/gx_t2_layout.rs"
+required-features = ["text"]
+
+[[test]]
+name = "c05_chart_layout_contract"
+path = "../../tests/unit/c05_chart_layout.rs"
 required-features = ["text"]
 
 [[test]]

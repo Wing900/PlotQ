@@ -32,6 +32,11 @@ use std::fmt;
 /// the pass a backend hands it.
 pub mod primitives;
 
+/// Device-independent assembly from solved chart products to primitive
+/// requests. It owns no target, encoder or queue submission.
+#[cfg(feature = "text")]
+pub mod chart;
+
 /// Leaf contracts shared by the render routes.
 ///
 /// Target contract, clear/export/text-blend boundaries, the shared arena,
@@ -50,11 +55,11 @@ mod config;
 /// rules every backend obeys.
 pub mod backends;
 
+pub use backends::offscreen::OffscreenRenderer;
 #[cfg(feature = "experimental-depth")]
 pub use backends::offscreen::depth::{
-    DepthFrameReport, DepthUnsupported, DEPTH_COLOR_FORMAT, DEPTH_COLOR_REPRESENTATION,
+    DEPTH_COLOR_FORMAT, DEPTH_COLOR_REPRESENTATION, DepthFrameReport, DepthUnsupported,
 };
-pub use backends::offscreen::OffscreenRenderer;
 pub use backends::offscreen::{
     CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
 };
@@ -112,6 +117,9 @@ pub enum RenderError {
     Surface(String),
     /// Explicit readback failed to map within the timeout.
     Readback(String),
+    /// Text preparation, validation or encoding failed.
+    #[cfg(feature = "gpu-text")]
+    Text(primitives::text::TextRenderError),
     /// GPU wait for the readback submission failed or timed out.
     Poll(String),
     /// The ordered MSAA depth route does not support this frame.
@@ -144,6 +152,8 @@ impl fmt::Display for RenderError {
             Self::Line(error) => write!(f, "GPU line: {error}"),
             Self::Surface(message) => write!(f, "window surface failed: {message}"),
             Self::Readback(message) => write!(f, "readback failed: {message}"),
+            #[cfg(feature = "gpu-text")]
+            Self::Text(error) => write!(f, "GPU text: {error}"),
             Self::Poll(message) => write!(f, "GPU wait failed: {message}"),
             #[cfg(feature = "experimental-depth")]
             Self::DepthUnsupported(error) => write!(f, "depth route unsupported: {error}"),
@@ -160,6 +170,8 @@ impl std::error::Error for RenderError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Line(error) => Some(error),
+            #[cfg(feature = "gpu-text")]
+            Self::Text(error) => Some(error),
             #[cfg(feature = "experimental-depth")]
             Self::DepthUnsupported(error) => Some(error),
             _ => None,
@@ -170,6 +182,13 @@ impl std::error::Error for RenderError {
 impl From<LineError> for RenderError {
     fn from(error: LineError) -> Self {
         Self::Line(error)
+    }
+}
+
+#[cfg(feature = "gpu-text")]
+impl From<primitives::text::TextRenderError> for RenderError {
+    fn from(error: primitives::text::TextRenderError) -> Self {
+        Self::Text(error)
     }
 }
 
