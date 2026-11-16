@@ -227,7 +227,7 @@ impl OffscreenRenderer {
 }
 
 /// Zero-timeout poll loop shared by the diagnostic wait probes.
-pub(super) fn wait_spin(
+pub(in crate::render::backends) fn wait_spin(
     device: &wgpu::Device,
     submission: &wgpu::SubmissionIndex,
 ) -> Result<Duration, RenderError> {

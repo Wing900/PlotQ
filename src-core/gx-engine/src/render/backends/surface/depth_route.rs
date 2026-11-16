@@ -11,7 +11,7 @@
 //! commits them and publishes the report. No CPU readback happens on this path.
 
 use crate::draw::frame::FrameSlot;
-use crate::render::depth::{
+use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, check_slots, check_support,
     encoded_clear,
 };

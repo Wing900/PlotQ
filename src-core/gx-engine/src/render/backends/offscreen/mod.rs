@@ -1,6 +1,10 @@
 ﻿#[cfg(feature = "experimental-depth")]
-mod depth;
+pub mod depth;
+pub(crate) mod diagnostics;
+#[cfg(feature = "experimental-depth")]
+mod depth_frame;
 mod draw;
+mod renderer;
 #[cfg(feature = "gpu-text")]
 mod text;
 #[cfg(test)]
@@ -8,8 +12,11 @@ mod upload_tests;
 #[cfg(all(test, feature = "gpu"))]
 mod arena_protocol_tests;
 
+pub use renderer::OffscreenRenderer;
+pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+
 use crate::render::{
-    Antialiasing, OffscreenRenderer, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
+    Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT,
     multisample_view, primitives::stroke::LineRenderer, srgb8_to_linear,
 };
 

@@ -54,11 +54,11 @@ pub struct SurfaceRenderer<'window> {
     last_line_stats: Option<LineDrawStats>,
     last_frame_stats: Option<LineFrameStats>,
     #[cfg(feature = "experimental-depth")]
-    depth: Option<crate::render::depth::DepthRoute>,
+    depth: Option<crate::render::backends::offscreen::depth::DepthRoute>,
     #[cfg(feature = "experimental-depth")]
-    present_bridge: Option<crate::render::depth::DepthPresent>,
+    present_bridge: Option<crate::render::backends::offscreen::depth::DepthPresent>,
     #[cfg(feature = "experimental-depth")]
-    last_depth_report: Option<crate::render::depth::DepthFrameReport>,
+    last_depth_report: Option<crate::render::backends::offscreen::depth::DepthFrameReport>,
     #[cfg(feature = "experimental-depth")]
     background_srgb8: [u8; 4],
 }

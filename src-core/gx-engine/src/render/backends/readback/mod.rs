@@ -119,7 +119,7 @@ impl OffscreenRenderer {
             });
         let wait_started = TIMED.then(Instant::now);
         if SPIN {
-            crate::render::diagnostics::wait_spin(&self.device, &submission)?;
+            crate::render::backends::offscreen::diagnostics::wait_spin(&self.device, &submission)?;
         } else {
             self.device
                 .poll(wgpu::PollType::Wait {

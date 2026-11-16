@@ -1592,7 +1592,7 @@ fn out_dir_marker() -> Result<PathBuf, Box<dyn std::error::Error>> {
 }
 
 fn depth_representation() -> matplotlib_gx_core::render::core::target::ColorRepresentation {
-    matplotlib_gx_core::render::depth::DEPTH_COLOR_REPRESENTATION
+    matplotlib_gx_core::render::DEPTH_COLOR_REPRESENTATION
 }
 
 /// A flat sine curve whose authored alpha exercises the premultiplied store.

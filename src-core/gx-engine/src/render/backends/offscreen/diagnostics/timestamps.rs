@@ -50,11 +50,11 @@ pub struct CompletionTiming {
 }
 
 /// Lazily allocated timestamp resources. Diagnostic only.
-pub(in crate::render) struct TimestampProbe {
-    pub(in crate::render) query_set: wgpu::QuerySet,
-    pub(in crate::render) resolve: wgpu::Buffer,
-    pub(in crate::render) staging: wgpu::Buffer,
-    pub(in crate::render) period_ns: f32,
+pub(crate) struct TimestampProbe {
+    pub(crate) query_set: wgpu::QuerySet,
+    pub(crate) resolve: wgpu::Buffer,
+    pub(crate) staging: wgpu::Buffer,
+    pub(crate) period_ns: f32,
 }
 
 impl OffscreenRenderer {

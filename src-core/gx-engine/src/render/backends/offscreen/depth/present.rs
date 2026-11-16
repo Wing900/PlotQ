@@ -12,7 +12,7 @@
 //! path. [`DepthPresent::new_with_alpha`] keeps the stored alpha for a
 //! `PreMultiplied` window, where the compositor expects a premultiplied frame.
 //! The resolve already stores sRGB-encoded premultiplied bytes, so
-//! [`crate::render::depth::DEPTH_COLOR_REPRESENTATION`] is the contract the
+//! [`crate::render::DEPTH_COLOR_REPRESENTATION`] is the contract the
 //! carried-alpha entry point needs; it stays unexercised until a window entry
 //! selects it. The offscreen export path is the supported transparent route;
 //! see `crate::render::output`.

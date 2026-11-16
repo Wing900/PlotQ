@@ -15,7 +15,7 @@ use std::time::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
 use crate::render::core::memory::upload::UploadTraceEntry;
-use crate::render::depth::{
+use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthRoute, DepthUnsupported, check_slots, check_support, encoded_clear,
 };
 use crate::render::primitives::stroke::{

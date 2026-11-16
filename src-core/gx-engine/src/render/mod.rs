@@ -16,15 +16,14 @@
 //! requested sample count, creation fails with
 //! [`RenderError::UnsupportedAntialiasing`]; quality never changes silently.
 //! Readback is a separate explicit call and is never performed by a draw.
+//!
+//! This file is a thin facade: module declarations, stable re-exports and the
+//! renderer-level shared types. The frame coordinators live in
+//! [`backends::offscreen`] and [`backends::surface`]; the ordered depth route
+//! is [`backends::offscreen::depth`]; offscreen timing probes are
+//! [`backends::offscreen::diagnostics`].
 
 use std::fmt;
-
-use self::core::memory::arena::ArenaStats;
-#[cfg(feature = "experimental-depth")]
-use self::primitives::stroke::PrepareProbe;
-use self::primitives::stroke::LineRenderer;
-#[cfg(feature = "gpu-text")]
-use self::primitives::text::{TextRenderStats, TextResources};
 
 /// GPU primitive implementations: preparation and encoding only.
 ///
@@ -42,11 +41,8 @@ pub mod core;
 
 pub use config::{RendererConfig, StorageStrategy};
 
-#[cfg(feature = "experimental-depth")]
-pub mod depth;
-
 mod config;
-mod diagnostics;
+
 /// Render backends: frame assembly and queue submit ownership.
 ///
 /// Offscreen and surface each hold one frame-coordinator role over the
@@ -55,15 +51,20 @@ mod diagnostics;
 pub mod backends;
 
 #[cfg(feature = "experimental-depth")]
-pub use depth::{DepthFrameReport, DepthUnsupported};
-pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+pub use backends::offscreen::depth::{
+    DepthFrameReport, DepthUnsupported, DEPTH_COLOR_FORMAT, DEPTH_COLOR_REPRESENTATION,
+};
+pub use backends::offscreen::OffscreenRenderer;
+pub use backends::offscreen::{
+    CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
+};
+pub use backends::readback::ReadbackTiming;
+pub use backends::surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
 pub use primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
     LineRenderRequest, LineRendererInstance, LineTargetInfo, LineView,
 };
-pub use backends::readback::ReadbackTiming;
-pub use backends::surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
 
 /// Target texture format used for the offscreen color target.
 pub const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
@@ -115,7 +116,7 @@ pub enum RenderError {
     Poll(String),
     /// The ordered MSAA depth route does not support this frame.
     #[cfg(feature = "experimental-depth")]
-    DepthUnsupported(depth::DepthUnsupported),
+    DepthUnsupported(backends::offscreen::depth::DepthUnsupported),
     /// A depth readback was requested before any depth frame was submitted.
     #[cfg(feature = "experimental-depth")]
     NoDepthFrame,
@@ -204,118 +205,6 @@ pub struct RenderImage {
     pub height: u32,
     /// Straight (non-premultiplied) RGBA8 bytes, row 0 = top row.
     pub rgba: Vec<u8>,
-}
-
-/// Reusable offscreen target: one instance, adapter, device, queue, line entry
-/// and fixed-size target textures live for the renderer's whole lifetime.
-///
-/// Line draw requests prepare resources before the pass, then encode into one
-/// render pass with a single clear. `readback` is an explicit verification
-/// entry point; the line draw path never maps buffers or waits for the GPU.
-pub struct OffscreenRenderer {
-    info: RendererInfo,
-    device: wgpu::Device,
-    queue: wgpu::Queue,
-    line: LineRenderer,
-    multisampled: Option<wgpu::TextureView>,
-    resolved: wgpu::Texture,
-    resolved_view: wgpu::TextureView,
-    width: u32,
-    height: u32,
-    background: wgpu::Color,
-    #[cfg(feature = "experimental-depth")]
-    background_srgb8: [u8; 4],
-    readback_staging: Option<wgpu::Buffer>,
-    last_draw_submission: Option<wgpu::SubmissionIndex>,
-    last_draw_cpu: Option<DrawCpuStages>,
-    timestamp_support: bool,
-    timestamp_probe: Option<diagnostics::TimestampProbe>,
-    last_line_stats: Option<LineDrawStats>,
-    last_frame_stats: Option<LineFrameStats>,
-    #[cfg(feature = "experimental-depth")]
-    depth: Option<depth::DepthRoute>,
-    #[cfg(feature = "experimental-depth")]
-    last_depth_report: Option<depth::DepthFrameReport>,
-    /// Whether the current attachments hold a depth frame that was encoded but
-    /// not yet committed.
-    ///
-    /// The depth encode step sets it before the text pass runs, and the commit
-    /// and abort paths clear it. It is what
-    /// [`OffscreenRenderer::encode_text_overlay_into_depth`] gates on, because
-    /// `last_depth_report` only exists after the submit.
-    #[cfg(feature = "experimental-depth")]
-    depth_frame_encoded: bool,
-    #[cfg(feature = "experimental-depth")]
-    last_prepare_probe: Option<PrepareProbe>,
-    #[cfg(feature = "gpu-text")]
-    text: Option<TextResources>,
-    #[cfg(feature = "gpu-text")]
-    last_text_stats: Option<TextRenderStats>,
-    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
-    depth_text: Option<TextResources>,
-}
-
-impl OffscreenRenderer {
-    /// Identity of the adapter, format, AA mode and coordinate mapping.
-    pub fn info(&self) -> &RendererInfo {
-        &self.info
-    }
-
-    /// Linear background color reserved for the outer frame clear.
-    ///
-    /// The line route never clears a target. This accessor keeps the target
-    /// property available to the eventual single frame pass.
-    pub fn background(&self) -> wgpu::Color {
-        self.background
-    }
-
-    /// Work reported by the most recent successful line prepare.
-    ///
-    /// This keeps the historical prepare-only meaning. Use
-    /// [`Self::last_frame_stats`] for actual encoded draws, scissor sets and
-    /// compute counters.
-    pub fn last_line_stats(&self) -> Option<LineDrawStats> {
-        self.last_line_stats
-    }
-
-    /// Observation-only split of the most recent prepare call.
-    ///
-    /// The fields divide the same call [`Self::last_draw_cpu`] reports as
-    /// `pack`, so they add up to it. A frame prepared by a route that does not
-    /// stamp the probe reports `None`.
-    #[cfg(feature = "experimental-depth")]
-    pub fn last_line_probe(&self) -> Option<PrepareProbe> {
-        self.last_prepare_probe
-    }
-
-    /// Prepare, compute and encode counters for the most recent successful
-    /// frame.
-    pub fn last_frame_stats(&self) -> Option<LineFrameStats> {
-        self.last_frame_stats
-    }
-
-    /// Shared-arena counters, or `None` for a renderer built without the arena.
-    pub fn arena_stats(&self) -> Option<ArenaStats> {
-        self.line.arena_stats()
-    }
-
-    /// Cumulative index lookups the resident-line store has answered.
-    ///
-    /// Measurement only. The count covers the renderer's whole lifetime, so a
-    /// caller that wants one frame's cost subtracts two readings around it.
-    pub fn line_lookups(&self) -> u64 {
-        self.line.line_lookups()
-    }
-
-    /// Whether solid lines use the shared storage arena.
-    pub fn uses_arena(&self) -> bool {
-        self.line.uses_arena()
-    }
-
-    /// Drop every resident line and start the arena from empty buffers.
-    pub fn clear_line_resources_with_arena_reset(&mut self) {
-        self.line.clear_with_arena_reset(&self.device);
-    }
 }
 
 /// Convert one opaque sRGB8 color to linear channels for a wgpu clear value.

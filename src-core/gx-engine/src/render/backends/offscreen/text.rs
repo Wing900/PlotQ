@@ -67,7 +67,7 @@ impl OffscreenRenderer {
         let resources = TextResources::new(
             &self.device,
             &self.queue,
-            crate::render::depth::DEPTH_COLOR_FORMAT,
+            crate::render::backends::offscreen::depth::DEPTH_COLOR_FORMAT,
             self.width,
             self.height,
         )

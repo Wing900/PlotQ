@@ -1,4 +1,4 @@
-mod offscreen;
+pub(crate) mod offscreen;
 pub(crate) mod readback;
 pub(crate) mod surface;
 

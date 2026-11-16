@@ -10,7 +10,10 @@ pub(crate) const INSTANCE_STRIDE_BYTES: u64 = 64;
 /// Painter ranks the depth route admits.
 ///
 /// The product's depth formula is `1 - (rank + 1) / RANK_CAP`, so this must
-/// match [`crate::render::depth::RANK_CAP`].
+/// match `RANK_CAP` in the depth route
+/// (`crate::render::backends::offscreen::depth`); the route's own tests
+/// assert the same value. This primitive module does not depend on the
+/// backend tree.
 #[cfg(test)]
 pub(crate) const INSTANCE_RANK_CAP: u32 = 65_536;
 
@@ -135,6 +138,6 @@ mod tests {
 
     #[test]
     fn rank_cap_matches_the_depth_route() {
-        assert_eq!(INSTANCE_RANK_CAP, crate::render::depth::RANK_CAP);
+        assert_eq!(INSTANCE_RANK_CAP, 65_536);
     }
 }

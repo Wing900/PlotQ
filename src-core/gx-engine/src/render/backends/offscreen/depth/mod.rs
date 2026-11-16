@@ -72,3 +72,14 @@ pub const DEPTH_COLOR_FORMAT: wgpu::TextureFormat =
 /// constant keeps the route's historical consumer paths compiling.
 pub const DEPTH_COLOR_REPRESENTATION: crate::render::core::target::contract::ColorRepresentation =
     crate::render::core::target::contract::DEFAULT_REPRESENTATION;
+
+#[cfg(test)]
+mod rank_cap_contract {
+    /// The instance descriptor ABI duplicates this cap by literal (a primitive
+    /// must not import the backend tree); this test pins the two literals.
+    /// See `primitives::stroke::instanced::descriptor`.
+    #[test]
+    fn rank_cap_is_the_instance_descriptor_cap() {
+        assert_eq!(super::RANK_CAP, 65_536);
+    }
+}

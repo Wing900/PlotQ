@@ -526,7 +526,7 @@ fn measure_composite(
 }
 
 fn depth_counters(
-    report: &matplotlib_gx_core::render::depth::DepthFrameReport,
+    report: &matplotlib_gx_core::render::DepthFrameReport,
 ) -> serde_json::Value {
     json!({
         "route": "ordered-msaa",
