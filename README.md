@@ -1,6 +1,6 @@
 # Matplotlib-GX
 
-**当前执行：原生二维图元底座接入。** 按 [31：执行任务书与依赖图](docx/31-native-primitive-foundation-execution.md) 连续完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
+**当前执行：原生二维图元底座接入。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 连续完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
 
 **2026-11-17 Image 产品接入（PARTIAL）。** `gpu-image` 已接入共享 FrameUploads 纹理事务、Scene 排序与 Offscreen/Surface 出口；7 种 Feature 组合编译零警告，fmt/clippy 全绿，CPU 契约 16 项通过。产品像素（Agg 3.11.2 对照）、设备生命周期与 Release 性能矩阵 **NOT_RUN**，自检退出 1。见 [报告](reports/2026-11-17-image-product-integration.md) 与 [设计](docx/28-image-product-integration.md)。
 

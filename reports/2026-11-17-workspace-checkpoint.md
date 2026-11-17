@@ -23,7 +23,7 @@
 
 ## 当前有效入口
 
-下一阶段唯一执行入口：[31：原生二维图元底座任务书](../docx/31-native-primitive-foundation-execution.md)。
+下一阶段唯一执行入口：[原生二维图元底座任务书](../tmp/native-primitives-closure/task.md)。任务书位于 `tmp/`，设计与事实报告分别保留在 `docx/` 和 `reports/`。
 
 优先级：Fill/Image 产品缺口 → Marker 机制与产品接入 → 统一帧/资源契约 → C09 前置交接。C07 后置；T4–T6 独立；玩具与 30 号性能实验任务当前暂停投入，不是本轮主线。
 
