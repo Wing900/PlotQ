@@ -18,8 +18,14 @@ experimental-depth = ["gpu"]
 # T3 reference text baseline: stock glyphon on the same device, queue and
 # target as the curves. Off by default; requires the CPU text service.
 gpu-text = ["gpu", "text", "dep:glyphon"]
+# Resident fill meshes share the ordered route and its upload transaction.
+gpu-fill = ["experimental-depth", "dep:earcut"]
+# Resident image textures share the ordered route and its upload transaction.
+# Independent of gpu-fill: it pulls in no tessellator.
+gpu-image = ["experimental-depth"]
 
 [dependencies]
+earcut = { version = "=0.4.12", optional = true }
 cosmic-text = { version = "=0.19.0", optional = true }
 glyphon = { version = "=0.12.0", optional = true }
 pollster = { version = "=0.4.0", optional = true }
@@ -28,8 +34,26 @@ unicode-script = { version = "=0.5.9", optional = true }
 swash = { version = "=0.2.10", default-features = false, features = ["render", "scale"], optional = true }
 wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
 
+[dev-dependencies]
+# The surface acquisition contract needs a real window surface to acquire from.
+winit = "=0.30.12"
+
 [lints]
 workspace = true
+
+[[example]]
+name = "fill_product"
+required-features = ["gpu-fill"]
+
+[[test]]
+name = "gpu_fill_contract"
+path = "../../tests/unit/gpu_fill.rs"
+required-features = ["gpu-fill"]
+
+[[test]]
+name = "gpu_image_contract"
+path = "../../tests/unit/gpu_image.rs"
+required-features = ["gpu-image"]
 
 [[test]]
 name = "line2d_contract"
@@ -71,7 +95,9 @@ required-features = ["text"]
 [[test]]
 name = "gx_t3_text_render_contract"
 path = "../../tests/unit/gx_t3_text_render.rs"
-required-features = ["gpu-text"]
+# The suite exercises the depth overlay unconditionally, so it needs the
+# depth feature in addition to the text one.
+required-features = ["gpu-text", "experimental-depth"]
 
 [[test]]
 name = "gpu_line_contract"
@@ -102,6 +128,16 @@ required-features = ["gpu"]
 [[test]]
 name = "depth_route_contract"
 path = "../../tests/unit/depth_route.rs"
+required-features = ["experimental-depth"]
+
+[[test]]
+name = "c06_chart_text_adapter_contract"
+path = "../../tests/unit/c06_chart_text_adapter.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "surface_acquire_contract"
+path = "../../tests/unit/surface_acquire.rs"
 required-features = ["experimental-depth"]
 
 [[test]]

@@ -176,6 +176,8 @@ pub(crate) struct OverrideInput {
 #[allow(dead_code)]
 pub(crate) struct ManifestFile {
     pub(crate) schema: String,
+    #[serde(default)]
+    pub(crate) note: String,
     pub(crate) fallback_order: Vec<String>,
     pub(crate) faces: Vec<ManifestFace>,
 }
@@ -192,6 +194,12 @@ pub(crate) struct ManifestFace {
     pub(crate) weight: u16,
     pub(crate) covers_han: bool,
     pub(crate) license: String,
+    #[serde(default)]
+    pub(crate) license_file: Option<String>,
+    #[serde(default)]
+    pub(crate) license_sha256: Option<String>,
+    #[serde(default)]
+    pub(crate) source: Option<String>,
 }
 
 /// Apply every override to a clone of the base scene document.

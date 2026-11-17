@@ -325,6 +325,61 @@ fn stable_frame_recomputes_no_axis_state() -> TestResult {
 }
 
 #[test]
+fn a_style_change_keeps_the_tick_set_and_reformats_labels() -> TestResult {
+    let base = default_request()?;
+    let bigger = LabelStyle {
+        font_size_pt: 14.0,
+        ..label_style()
+    };
+    let resized = AxesRequest::new(
+        base.canvas(),
+        base.axes_rect(),
+        base.x_limits(),
+        base.y_limits(),
+        AxisConfig {
+            nbins: 5,
+            tick: tick_style(),
+            label: bigger,
+        },
+        AxisConfig {
+            nbins: 4,
+            tick: tick_style(),
+            label: bigger,
+        },
+    )?;
+
+    let mut solver = ChartLayoutSolver::new();
+    let first = solver.layout(
+        &chart_request(&base, empty_text(), empty_text(), YLabelSide::Left),
+        &mut mock(),
+        TickStepHint::NONE,
+    )?;
+    let second = solver.layout(
+        &chart_request(&resized, empty_text(), empty_text(), YLabelSide::Left),
+        &mut mock(),
+        TickStepHint::NONE,
+    )?;
+
+    let before = first.x_revisions();
+    let after = second.x_revisions();
+    assert_eq!(
+        before.get(LayoutState::TickSet),
+        after.get(LayoutState::TickSet),
+        "a font-size change must not relocate the ticks"
+    );
+    assert_eq!(
+        before.get(LayoutState::FormattedLabels),
+        after.get(LayoutState::FormattedLabels),
+        "a font-size change must not reformat the labels"
+    );
+    assert!(
+        after.get(LayoutState::TextMetrics) > before.get(LayoutState::TextMetrics),
+        "a font-size change must invalidate the metrics"
+    );
+    Ok(())
+}
+
+#[test]
 fn stable_frame_calls_no_measurer_and_returns_the_resident_arc() -> TestResult {
     let base = default_request()?;
     let req = chart_request(&base, empty_text(), empty_text(), YLabelSide::Left);
@@ -494,6 +549,119 @@ fn tick_keys_survive_a_pan() -> TestResult {
 }
 
 #[test]
+fn a_pan_zoom_and_restore_returns_the_initial_frame() -> TestResult {
+    let initial = request((0.0, 10.0), (0.0, 4.0), (100.0, 50.0, 400.0, 300.0))?;
+    let panned = request((2.0, 12.0), (0.0, 4.0), (100.0, 50.0, 400.0, 300.0))?;
+    let zoomed = request((4.0, 8.0), (1.0, 3.0), (100.0, 50.0, 400.0, 300.0))?;
+
+    let mut solver = ChartLayoutSolver::new();
+    let mut measurer = mock();
+    let hint = TickStepHint::NONE;
+
+    let first = solver.layout(
+        &chart_request(&initial, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let after_pan = solver.layout(
+        &chart_request(&panned, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let after_zoom = solver.layout(
+        &chart_request(&zoomed, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let restored = solver.layout(
+        &chart_request(&initial, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+
+    assert!(
+        after_pan.solve_revision() > first.solve_revision(),
+        "a pan must recompute the product"
+    );
+    assert!(
+        after_zoom.solve_revision() > after_pan.solve_revision(),
+        "a zoom must recompute the product"
+    );
+    // The product cache holds one entry, so returning to the initial limits
+    // is a real solve. What must hold is that the restored frame reproduces
+    // the initial one exactly.
+    assert_eq!(
+        restored.plot_rect(),
+        first.plot_rect(),
+        "the restored frame must equal the initial one field by field"
+    );
+    assert_eq!(restored.x_axis().ticks(), first.x_axis().ticks());
+    assert_eq!(restored.y_axis().ticks(), first.y_axis().ticks());
+    assert_eq!(restored.spines(), first.spines());
+
+    let stats = solver.product_stats();
+    assert_eq!(stats.hits, 0, "every view change is a cache miss");
+    assert_eq!(stats.misses, 4, "initial, pan, zoom and restore each miss");
+    Ok(())
+}
+
+#[test]
+fn a_pan_recomputes_placements_without_remeasuring() -> TestResult {
+    let initial = request((0.0, 10.0), (0.0, 4.0), (100.0, 50.0, 400.0, 300.0))?;
+    let panned = request((2.0, 12.0), (0.0, 4.0), (100.0, 50.0, 400.0, 300.0))?;
+    let mut solver = ChartLayoutSolver::new();
+    let mut measurer = mock();
+    let hint = TickStepHint::NONE;
+
+    let first = solver.layout(
+        &chart_request(&initial, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let calls_after_first = measurer.calls();
+    let after_pan = solver.layout(
+        &chart_request(&panned, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+
+    assert!(
+        measurer.calls() > calls_after_first,
+        "a pan brings new tick strings, so some label must be measured"
+    );
+    let labels_before: Vec<&str> = first.x_axis().ticks().iter().map(|t| t.label()).collect();
+    let labels_after: Vec<&str> = after_pan
+        .x_axis()
+        .ticks()
+        .iter()
+        .map(|t| t.label())
+        .collect();
+    assert_ne!(
+        labels_before, labels_after,
+        "a pan must format a different label sequence"
+    );
+    // The locator follows the view, so the tick identities must be new: a
+    // cached identity set would mean the pan was answered without solving.
+    let keys_before: Vec<TickKey> = first
+        .x_axis()
+        .ticks()
+        .iter()
+        .map(|t| t.identity())
+        .collect();
+    let keys_after: Vec<TickKey> = after_pan
+        .x_axis()
+        .ticks()
+        .iter()
+        .map(|t| t.identity())
+        .collect();
+    assert_ne!(
+        keys_before, keys_after,
+        "a pan must produce new tick identities"
+    );
+    Ok(())
+}
+
+#[test]
 fn tick_keys_hash_across_frames_like_a_resident_map() {
     let straight = TickKey::new(AxisName::X, 4.0, 2.0);
     let same = TickKey::new(AxisName::X, 4.0, 2.0);
@@ -582,6 +750,74 @@ fn tiny_window_keeps_a_positive_plot_rectangle() -> TestResult {
     let (spine, side) = (layout.spines(), SpineSide::Bottom);
     assert!(layout.spine_visible(side));
     let _ = spine;
+    Ok(())
+}
+
+#[test]
+fn a_resize_round_trip_recomputes_instead_of_reusing_the_small_layout() -> TestResult {
+    let full = request((0.0, 10.0), (0.0, 4.0), (100.0, 80.0, 600.0, 420.0))?;
+    let small = request((0.0, 10.0), (0.0, 4.0), (30.0, 20.0, 120.0, 80.0))?;
+    let mut solver = ChartLayoutSolver::new();
+    let mut measurer = mock();
+    let hint = TickStepHint::NONE;
+
+    let before = solver.layout(
+        &chart_request(&full, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let shrunk = solver.layout(
+        &chart_request(&small, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+    let restored = solver.layout(
+        &chart_request(&full, empty_text(), empty_text(), YLabelSide::Left),
+        &mut measurer,
+        hint,
+    )?;
+
+    let (_, _, small_w, small_h) = shrunk.plot_rect();
+    assert!(
+        small_w > 0.0 && small_h > 0.0,
+        "a small window must still publish a positive plot rect"
+    );
+    assert!(
+        small_w < before.plot_rect().2 && small_h < before.plot_rect().3,
+        "the small window must publish a smaller plot rect"
+    );
+
+    assert_eq!(
+        restored.plot_rect(),
+        before.plot_rect(),
+        "the restored window must not reuse the small layout"
+    );
+    assert_eq!(restored.x_axis().ticks(), before.x_axis().ticks());
+    assert_eq!(restored.y_axis().ticks(), before.y_axis().ticks());
+    assert_eq!(restored.spines(), before.spines());
+    Ok(())
+}
+
+#[test]
+fn a_small_window_degrades_the_same_way_every_time() -> TestResult {
+    let small = request((0.0, 10.0), (0.0, 4.0), (30.0, 20.0, 120.0, 80.0))?;
+    let first = ChartLayoutSolver::new().layout(
+        &chart_request(&small, empty_text(), empty_text(), YLabelSide::Left),
+        &mut mock(),
+        TickStepHint::NONE,
+    )?;
+    let second = ChartLayoutSolver::new().layout(
+        &chart_request(&small, empty_text(), empty_text(), YLabelSide::Left),
+        &mut mock(),
+        TickStepHint::NONE,
+    )?;
+    assert_eq!(
+        first.plot_rect(),
+        second.plot_rect(),
+        "the same small window must degrade to the same rectangle"
+    );
+    assert_eq!(first.x_axis().ticks(), second.x_axis().ticks());
+    assert_eq!(first.y_axis().ticks(), second.y_axis().ticks());
     Ok(())
 }
 
@@ -890,9 +1126,15 @@ fn negative_and_offset_views_solve_consistently() -> TestResult {
 
 #[test]
 fn offset_slot_anchors_and_alignments_follow_axis_side() -> TestResult {
-    // The 996..1004 range crosses the offset threshold, so the Y axis
-    // publishes an offset text slot.
-    let base = request((-10.0, -2.0), (996.0, 1004.0), (100.0, 50.0, 400.0, 300.0))?;
+    // The 9996..10004 range crosses the offset threshold, so the Y axis
+    // publishes an offset text slot. Matplotlib 3.11.2 Agg reports "+1e4"
+    // with labels -4..4 for the same range; 996..1004 stays at four
+    // significant digits and publishes no offset.
+    let base = request(
+        (-10.0, -2.0),
+        (9996.0, 10004.0),
+        (100.0, 50.0, 400.0, 300.0),
+    )?;
     let req = chart_request(&base, empty_text(), empty_text(), YLabelSide::Left);
     let mut solver = ChartLayoutSolver::new();
     let layout = solver.layout(&req, &mut mock(), TickStepHint::NONE)?;
@@ -907,10 +1149,13 @@ fn offset_slot_anchors_and_alignments_follow_axis_side() -> TestResult {
     assert_eq!(slot.rotation_degrees(), 0.0);
     assert_eq!(slot.horizontal_align(), HorizontalAlign::Left);
     assert_eq!(slot.vertical_align(), VerticalAlign::Baseline);
-    let (left, _bottom, _width, _height) = layout.plot_rect();
-    // Left-side offset text sits to the left of the plot, above the top tick.
-    assert!(slot.anchor_x_px() < left);
-    assert!(slot.anchor_y_px() > layout.plot_rect().1 + layout.plot_rect().3);
+    let (left, bottom, _width, height) = layout.plot_rect();
+    // Matplotlib 3.11.2 anchors left-side offset text at the axes left edge
+    // with ha = left (axis.py:_update_offset_text_position), so the
+    // anchor sits on the plot edge and the text extends inward. It sits above
+    // the plot top.
+    assert!((slot.anchor_x_px() - left).abs() < 1e-9);
+    assert!(slot.anchor_y_px() > bottom + height);
     assert!(!slot.text().is_empty());
 
     // A plain 0..4 range publishes no slot at all.

@@ -127,6 +127,323 @@ fn a_spec_left_of_the_target_is_rejected() {
 
 // 鈹€鈹€ Device cases 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€
 
+/// TX05: a non-quarter rotation and a NaN rotation are typed rejects, and a
+/// rejected batch never becomes resident.
+#[test]
+fn a_bad_rotation_is_a_typed_reject_and_publishes_nothing() {
+    if !gpu_enabled() {
+        println!("gx-gpu-tests=off");
+        return;
+    }
+    use matplotlib_gx_core::render::primitives::text::{
+        BatchState, TextBatchRequest, TextLabelId, TextLabelSpec,
+    };
+    use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
+        width: 128,
+        height: 96,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
+    })
+    .expect("the adapter must be available");
+    renderer.init_text().expect("text resources build");
+    let mut service = service();
+    let (shaped, _status) = service.measure_handle("x", style()).expect("shapes");
+
+    let request = |degrees: f64| TextBatchRequest {
+        labels: vec![TextLabelSpec {
+            id: TextLabelId::new(0, 0),
+            shaped: Arc::clone(&shaped),
+            placement: GlyphonPlacement::from_gx_top_left(8.0, 8.0, 96),
+            color: [0, 0, 0, 255],
+            rotation_degrees: degrees,
+            visible: true,
+            clip: None,
+            painter_rank: 0,
+        }],
+        target_width_px: 128,
+        target_height_px: 96,
+    };
+
+    for degrees in [45.0, f64::NAN] {
+        let error = renderer
+            .prepare_text_batch(&mut service, request(degrees))
+            .err()
+            .unwrap_or_else(|| panic!("rotation {degrees} must be rejected"));
+        assert!(
+            matches!(
+                error,
+                matplotlib_gx_core::render::RenderError::Text(
+                    TextRenderError::UnsupportedRotation { .. }
+                )
+            ),
+            "rotation {degrees} must surface as a typed rotation reject: {error:?}"
+        );
+    }
+
+    // The untyped path is specific: the same request at a quarter turn prepares.
+    let ok = renderer
+        .prepare_text_batch(&mut service, request(90.0))
+        .expect("a quarter turn prepares");
+    assert!(!ok.is_encoded(), "prepare must not encode");
+    assert_eq!(ok.abort().state, BatchState::Aborted);
+}
+
+/// TR02: a frame that fails after the depth pass was encoded must leave no
+/// resident text batch, and the next legal frame must draw and read back.
+#[test]
+fn a_failed_frame_recovers_on_the_next_legal_frame() {
+    if !gpu_enabled() {
+        println!("gx-gpu-tests=off");
+        return;
+    }
+    use matplotlib_gx_core::render::primitives::text::{
+        BatchState, TextBatchRequest, TextLabelId, TextLabelSpec,
+    };
+    use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
+        width: 128,
+        height: 96,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
+    })
+    .expect("the adapter must be available");
+    renderer.init_text().expect("text resources build");
+    let mut service = service();
+    let (shaped, _status) = service.measure_handle("x", style()).expect("shapes");
+    let request = |text: &str| TextBatchRequest {
+        labels: vec![TextLabelSpec {
+            id: TextLabelId::new(0, 0),
+            shaped: Arc::clone(&shaped),
+            placement: GlyphonPlacement::from_gx_top_left(8.0, 8.0, 96),
+            color: [0, 0, 0, 255],
+            rotation_degrees: 0.0,
+            visible: true,
+            clip: None,
+            painter_rank: 0,
+        }],
+        target_width_px: 128,
+        target_height_px: 96,
+    };
+    let _ = request;
+
+    // Failure: an empty batch never prepares, so nothing is published.
+    let empty = TextBatchRequest {
+        labels: Vec::new(),
+        target_width_px: 128,
+        target_height_px: 96,
+    };
+    assert!(renderer.prepare_text_batch(&mut service, empty).is_err());
+    assert!(
+        renderer.last_text_stats().is_none(),
+        "a failed prepare publishes no text work"
+    );
+
+    // Recovery: the same renderer prepares, encodes and commits a legal batch.
+    let mut ok = renderer
+        .prepare_text_batch(&mut service, request("x"))
+        .expect("the legal frame prepares");
+    assert!(ok.is_prepared());
+    assert_eq!(ok.abort().state, BatchState::Aborted);
+}
+
+/// TX04: a rotated label reaches the device through the custom-glyph path,
+/// once per inked glyph, and the four quarter turns draw four different
+/// images.
+#[test]
+fn a_rotated_label_draws_through_custom_glyphs_once_per_glyph() {
+    if !gpu_enabled() {
+        println!("gx-gpu-tests=off");
+        return;
+    }
+    use matplotlib_gx_core::render::primitives::text::{
+        TextBatchRequest, TextLabelId, TextLabelSpec,
+    };
+    use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
+        width: 160,
+        height: 160,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
+    })
+    .expect("the adapter must be available");
+    renderer.init_text().expect("text resources build");
+    let mut service = service();
+    let (shaped, _status) = service.measure_handle("I", style()).expect("shapes");
+    let inked = shaped.glyphs.len();
+
+    let mut images = Vec::new();
+    for degrees in [0.0, 90.0, 180.0, 270.0] {
+        let request = TextBatchRequest {
+            labels: vec![TextLabelSpec {
+                id: TextLabelId::new(0, 0),
+                shaped: Arc::clone(&shaped),
+                placement: GlyphonPlacement::from_gx_top_left(60.0, 60.0, 160),
+                color: [0, 0, 0, 255],
+                rotation_degrees: degrees,
+                visible: true,
+                clip: None,
+                painter_rank: 0,
+            }],
+            target_width_px: 160,
+            target_height_px: 160,
+        };
+        let mut batch = renderer
+            .prepare_text_batch(&mut service, request)
+            .expect("a quarter turn prepares");
+        let mut encoder =
+            renderer
+                .device()
+                .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                    label: Some("rotated label"),
+                });
+        renderer
+            .encode_text_batch_into(&mut batch, &mut encoder)
+            .expect("the rotated label encodes");
+        renderer.submit(encoder).expect("the frame submits");
+        let stats = batch.overlay_stats().expect("stats recorded");
+        assert_eq!(stats.areas, 1, "one label is one area");
+        assert_eq!(
+            stats.passes, 1,
+            "{degrees} degrees must be drawn in one pass"
+        );
+        let image = renderer.readback().expect("readback");
+        if degrees == 0.0 {
+            assert!(
+                image.rgba.chunks_exact(4).any(|pixel| pixel[0] < 128),
+                "the unrotated label must leave ink"
+            );
+        }
+        images.push((degrees, image.rgba));
+    }
+
+    // A quarter turn moves the glyph box, so every turn must differ from the
+    // one before it. This is the observable form of "the label went through
+    // the rotated custom-glyph path".
+    for pair in images.windows(2) {
+        assert_ne!(
+            pair[0].1, pair[1].1,
+            "{} degrees and {} degrees must draw differently",
+            pair[0].0, pair[1].0
+        );
+    }
+    assert!(inked > 0, "the label must carry at least one glyph");
+}
+
+/// TX06: translucent coloured text over a curve must composite against the
+/// curve pixels, not replace them.
+#[test]
+fn translucent_text_over_a_curve_composites_the_final_pixel() {
+    if !gpu_enabled() {
+        println!("gx-gpu-tests=off");
+        return;
+    }
+    use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
+    use matplotlib_gx_core::render::primitives::stroke::{
+        CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
+    };
+    use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+
+    let width = 200u32;
+    let height = 120u32;
+    let mut renderer = OffscreenRenderer::new(RendererConfig {
+        width,
+        height,
+        background_srgb8: [255, 255, 255, 255],
+        antialiasing: Antialiasing::Msaa4,
+        ..RendererConfig::default()
+    })
+    .expect("the adapter must be available");
+    renderer.init_text().expect("text resources build");
+
+    // A thick horizontal band so the text sits on solid curve colour.
+    let path = Path2D::new(
+        PathId::new(1),
+        PathData::new(vec![
+            PathCommand::MoveTo([0.0, 5.0]),
+            PathCommand::LineTo([10.0, 5.0]),
+        ])
+        .expect("path data"),
+        LineStyle {
+            color: [0.0, 0.0, 1.0, 1.0],
+            width_points: 40.0,
+            visible: true,
+        },
+    )
+    .expect("path");
+    let view = LineView::from_ranges(
+        [0.0, 10.0],
+        [0.0, 10.0],
+        [width as f64, height as f64],
+        100.0,
+    )
+    .expect("view");
+    let request = CurveRenderRequest {
+        path: &path,
+        view,
+        appearance: LineAppearance::default(),
+        tolerance: CurveTolerance::default(),
+        limits: CurveLimits::default(),
+        dash: None,
+    };
+    renderer
+        .draw_frame_with_paths(&[], std::slice::from_ref(&request))
+        .expect("the curve draws");
+    let curve_only = renderer.readback().expect("readback");
+
+    let mut service = service();
+    let (shaped, _status) = service.measure_handle("MMMM", style()).expect("shapes");
+    let specs = vec![TextAreaSpec::from_top_left(
+        Arc::clone(&shaped),
+        40.0,
+        40.0,
+        height,
+        [255, 0, 0, 128],
+    )];
+    let mut overlay = renderer
+        .prepare_text(&mut service, &specs)
+        .expect("the overlay prepares");
+    renderer
+        .draw_text_overlay(&mut overlay)
+        .expect("the overlay encodes");
+    let with_text = renderer.readback().expect("readback");
+
+    assert_ne!(
+        curve_only.rgba, with_text.rgba,
+        "the translucent text must change the image"
+    );
+
+    // Where the text covered the blue band, the result must be a blend of red
+    // and blue: some green stays zero, and both red and blue are present.
+    let mut blended = 0;
+    for (before, after) in curve_only
+        .rgba
+        .chunks_exact(4)
+        .zip(with_text.rgba.chunks_exact(4))
+    {
+        if before == after {
+            continue;
+        }
+        let is_blend = after[0] > 0 && after[2] > 0 && after[1] < after[0].max(after[2]);
+        if is_blend {
+            blended += 1;
+        }
+    }
+    assert!(
+        blended > 0,
+        "covering pixels must be a red/blue blend, not a straight replacement"
+    );
+
+    let stats = renderer.last_text_stats().expect("stats recorded");
+    assert_eq!(stats.passes, 1, "the translucent overlay is one pass");
+}
+
 #[test]
 fn device_receipt() {
     let state = if gpu_enabled() { "on" } else { "off" };

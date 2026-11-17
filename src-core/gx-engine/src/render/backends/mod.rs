@@ -3,4 +3,9 @@ pub(crate) mod readback;
 pub(crate) mod surface;
 pub(crate) mod upload_recovery;
 
-pub use surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
+pub use surface::{
+    OrderedSurfaceTiming, PresentOutcome, SurfaceAcquire, SurfaceRenderer, SurfaceTiming,
+};
+/// Mixed-primitive frame contract and submission preparation.
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+pub mod scene;

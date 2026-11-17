@@ -106,6 +106,11 @@ impl FrameUploads {
     /// Write the arena into a free slot and encode the copies. Returns false
     /// when the slot is not in the mapped state we expect, so the caller can
     /// fall back to native writes instead of dropping the upload.
+    ///
+    /// Buffer spans read the packed arena directly. Texture operations are laid
+    /// out after the arena, each with its own 256-byte row pitch, and encoded as
+    /// `copy_buffer_to_texture` from the same slot: one slot, one map callback,
+    /// one transaction.
     pub(super) fn encode_slot(
         &mut self,
         id: u64,
@@ -115,17 +120,10 @@ impl FrameUploads {
         let Some(index) = self.slots.iter().position(|slot| slot.id == id) else {
             return false;
         };
-        let (buffer, capacity, generation) = {
-            let slot = &self.slots[index];
-            (
-                slot.buffer.clone(),
-                slot.capacity,
-                slot.generation.wrapping_add(1),
-            )
-        };
-        if capacity < used {
+        if self.slots[index].capacity < used {
             return false;
         }
+        let buffer = self.slots[index].buffer.clone();
         let Ok(mut view) = buffer.slice(..).get_mapped_range_mut() else {
             let slot = &mut self.slots[index];
             slot.mapped = false;
@@ -133,13 +131,29 @@ impl FrameUploads {
             return false;
         };
         view.slice(0..self.arena.len()).copy_from_slice(&self.arena);
+        #[cfg(feature = "gpu-image")]
+        let mut cursor = align_up(self.arena.len() as u64);
+        // Texture rows are laid out with the same helper the recovery path
+        // uses, so the two protocols cannot drift.
+        #[cfg(feature = "gpu-image")]
+        let mut texture_offsets: Vec<u64> = Vec::with_capacity(self.textures.len());
+        #[cfg(feature = "gpu-image")]
+        for texture in &self.textures {
+            texture_offsets.push(cursor);
+            cursor = write_texture_rows(
+                &mut view,
+                &self.arena,
+                texture.start,
+                texture.width,
+                texture.height,
+                texture.texel_bytes,
+                cursor,
+                texture.pitch,
+            );
+        }
         drop(view);
         buffer.unmap();
-        {
-            let slot = &mut self.slots[index];
-            slot.mapped = false;
-            slot.generation = generation;
-        }
+        self.slots[index].mapped = false;
         for span in &self.spans {
             let Some(target) = span.target.as_ref() else {
                 continue;
@@ -156,12 +170,33 @@ impl FrameUploads {
             );
             self.copies += 1;
         }
-        let sender = self.returned.clone();
-        encoder.map_buffer_on_submit(&buffer, wgpu::MapMode::Write, .., move |result| {
-            let _ = sender.send((id, generation, result.is_ok()));
-        });
-        self.slots[index].state = SlotState::Submitted;
-        true
+        #[cfg(feature = "gpu-image")]
+        for (texture, offset) in self.textures.iter().zip(&texture_offsets) {
+            encoder.copy_buffer_to_texture(
+                wgpu::TexelCopyBufferInfo {
+                    buffer: &buffer,
+                    layout: wgpu::TexelCopyBufferLayout {
+                        offset: *offset,
+                        bytes_per_row: Some(u32::try_from(texture.pitch).unwrap_or(u32::MAX)),
+                        rows_per_image: Some(texture.height),
+                    },
+                },
+                wgpu::TexelCopyTextureInfo {
+                    texture: &texture.target.texture,
+                    mip_level: 0,
+                    origin: texture.target.origin,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                wgpu::Extent3d {
+                    width: texture.width,
+                    height: texture.height,
+                    depth_or_array_layers: 1,
+                },
+            );
+        }
+        // One hand-off: bump the generation, register the recycling callback
+        // and mark the slot submitted. The recovery path uses the same call.
+        self.hand_off(id, encoder)
     }
 }
 

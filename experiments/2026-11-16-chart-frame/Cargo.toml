@@ -7,7 +7,7 @@ default-run = "gx-chart-frame"
 [workspace]
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth"] }
+matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth", "gpu-image"] }
 png = "0.18"
 serde_json = "1"
 winit = "=0.30.12"
@@ -15,3 +15,11 @@ winit = "=0.30.12"
 [[bin]]
 name = "interactive"
 path = "src/interactive.rs"
+
+[[bin]]
+name = "matrix"
+path = "src/matrix.rs"
+
+[[bin]]
+name = "perf"
+path = "src/perf.rs"

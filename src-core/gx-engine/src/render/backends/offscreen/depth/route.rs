@@ -7,6 +7,11 @@ use crate::render::primitives::stroke::{
 use crate::render::{RenderError, RenderImage};
 
 use super::targets::DepthTargets;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[path = "scene.rs"]
+mod scene;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+pub(crate) use scene::SceneEncoding;
 
 /// Counters from one ordered MSAA depth frame.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -423,7 +428,12 @@ impl DepthRoute {
         Ok(())
     }
 
-    fn depth_for(&self, rank: usize) -> Result<f32, RenderError> {
+    /// Constant depth of one painter rank.
+    ///
+    /// Depth decreases with rank, so the last slot is the nearest. A primitive
+    /// that draws in the same pass reads its depth from here instead of
+    /// inventing a second ordering rule.
+    pub(crate) fn depth_for(&self, rank: usize) -> Result<f32, RenderError> {
         if rank >= self.rank_cap as usize {
             return Err(RenderError::Line(LineError::InvalidConfiguration {
                 name: "depth rank",

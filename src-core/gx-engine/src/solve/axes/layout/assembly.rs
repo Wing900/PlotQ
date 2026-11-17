@@ -225,6 +225,14 @@ impl ChartLayoutSolver {
         self.product_cache.stats()
     }
 
+    /// The product key of the resident layout, if one has been solved.
+    ///
+    /// Two frames with equal keys are a stable frame: the second is answered
+    /// by the resident product without measuring anything.
+    pub fn product_key(&self) -> Option<&ChartProductKey> {
+        self.product_cache.key()
+    }
+
     /// Cumulative per-axis cache statistics.
     pub fn cache_stats(
         &self,

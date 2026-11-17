@@ -258,6 +258,99 @@ fn reversed_limits_keep_caller_order_and_flip_tick_positions() -> TestResult {
 }
 
 #[test]
+fn x_only_reversal_flips_x_and_leaves_y_intact() -> TestResult {
+    let request = request_with_limits(
+        AxisRange::new(10.0, 0.0)?,
+        AxisRange::new(0.0, 4.0)?,
+        5,
+        4,
+        TickDirection::Out,
+        DPI,
+    )?;
+    let solution = solve(&request)?;
+    assert_eq!(solution.x_limits().min(), 10.0);
+    assert_eq!(solution.y_limits().min(), 0.0);
+
+    let x_low = geometry(tick(&solution, AxisName::X, 0))?;
+    let x_high = geometry(tick(&solution, AxisName::X, 5))?;
+    assert_px(x_low.label_anchor().x_px(), 500.0);
+    assert_px(x_high.label_anchor().x_px(), 100.0);
+
+    let y_low = geometry(tick(&solution, AxisName::Y, 0))?;
+    assert_px(y_low.label_anchor().y_px(), 50.0);
+    Ok(())
+}
+
+#[test]
+fn y_only_reversal_flips_y_and_leaves_x_intact() -> TestResult {
+    let request = request_with_limits(
+        AxisRange::new(0.0, 10.0)?,
+        AxisRange::new(4.0, 0.0)?,
+        5,
+        4,
+        TickDirection::Out,
+        DPI,
+    )?;
+    let solution = solve(&request)?;
+    assert_eq!(solution.x_limits().min(), 0.0);
+    assert_eq!(solution.y_limits().min(), 4.0);
+
+    let y_low = geometry(tick(&solution, AxisName::Y, 0))?;
+    let y_high = geometry(tick(&solution, AxisName::Y, 4))?;
+    assert_px(y_low.label_anchor().y_px(), 350.0);
+    assert_px(y_high.label_anchor().y_px(), 50.0);
+
+    let x_low = geometry(tick(&solution, AxisName::X, 0))?;
+    assert_px(x_low.label_anchor().x_px(), 100.0);
+    Ok(())
+}
+
+#[test]
+fn tick_anchors_track_the_transform_sign_under_reversal() -> TestResult {
+    // The anchor must move with the transform, not against it: a tick value
+    // nearer the caller's first limit sits nearer the start of the axis on
+    // screen, whichever end that is.
+    let straight = solve(&request_with_limits(
+        AxisRange::new(0.0, 10.0)?,
+        AxisRange::new(0.0, 4.0)?,
+        5,
+        4,
+        TickDirection::Out,
+        DPI,
+    )?)?;
+    let reversed = solve(&request_with_limits(
+        AxisRange::new(10.0, 0.0)?,
+        AxisRange::new(4.0, 0.0)?,
+        5,
+        4,
+        TickDirection::Out,
+        DPI,
+    )?)?;
+
+    let first = tick(&straight, AxisName::X, 0);
+    let last = tick(&straight, AxisName::X, 5);
+    let first_on_screen = geometry(first)?.label_anchor().x_px();
+    let last_on_screen = geometry(last)?.label_anchor().x_px();
+    assert!(first_on_screen < last_on_screen);
+
+    let first_reversed = geometry(tick(&reversed, AxisName::X, 0))?
+        .label_anchor()
+        .x_px();
+    let last_reversed = geometry(tick(&reversed, AxisName::X, 5))?
+        .label_anchor()
+        .x_px();
+    assert!(
+        first_reversed > last_reversed,
+        "reversing the limits must reverse the screen order of the same ticks"
+    );
+    // Mirroring the limits mirrors the axis: the value at one end lands where
+    // the value at the other end used to be.
+    assert_px(first_reversed, last_on_screen);
+    assert_px(last_reversed, first_on_screen);
+    Ok(())
+}
+
+#[test]
 fn out_of_view_ticks_are_marked_undrawn_and_never_clamped() -> TestResult {
     let request = request_with_limits(
         AxisRange::new(0.3, 9.7)?,
@@ -373,6 +466,45 @@ fn dpi_scales_points_exactly_once() -> TestResult {
     let first = geometry(tick(&solution, AxisName::X, 0))?;
     assert_px(first.segment().end().y_px(), 50.0 - 7.0);
     assert_px(first.label_anchor().y_px(), 50.0 - 14.0);
+    Ok(())
+}
+
+#[test]
+fn dpi_and_font_size_matrix_scales_points_exactly_once() -> TestResult {
+    for dpi in [96.0, 100.0, 150.0, 200.0] {
+        for size_pt in [8.0, 10.0, 18.0, 24.0] {
+            let label = LabelStyle {
+                font_size_pt: size_pt,
+                ..label_style()
+            };
+            let request = AxesRequest::new(
+                Canvas::new(800, 600, dpi)?,
+                AxesRect::new(100.0, 50.0, 400.0, 300.0)?,
+                AxisRange::new(0.0, 10.0)?,
+                AxisRange::new(0.0, 4.0)?,
+                AxisConfig {
+                    nbins: 5,
+                    tick: tick_style(TickDirection::Out),
+                    label,
+                },
+                axis_config(4, TickDirection::Out),
+            )?;
+            let solution = solve(&request)?;
+            let style = solution.x_axis().label_style();
+            let expected = size_pt * dpi / 72.0;
+            assert_px(style.font_size_px(), expected);
+
+            let tick_style = solution.x_axis().tick_style();
+            assert_px(tick_style.length_px(), 3.5 * dpi / 72.0);
+            assert_px(tick_style.width_px(), 0.8 * dpi / 72.0);
+            assert_px(tick_style.pad_px(), 3.5 * dpi / 72.0);
+
+            let first = geometry(tick(&solution, AxisName::X, 0))?;
+            let outward = 3.5 * dpi / 72.0;
+            assert_px(first.segment().end().y_px(), 50.0 - outward);
+            assert_px(first.label_anchor().y_px(), 50.0 - 2.0 * outward);
+        }
+    }
     Ok(())
 }
 

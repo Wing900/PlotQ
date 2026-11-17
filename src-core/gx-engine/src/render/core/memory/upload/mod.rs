@@ -76,6 +76,43 @@ pub(crate) const MAX_SLOT_BYTES: u64 = 8 * 1024 * 1024;
 pub(crate) const MAX_TOTAL_BYTES: u64 = 16 * 1024 * 1024;
 /// Upper bound on slot records in every state. In steady state one exists.
 pub(crate) const MAX_SLOTS: usize = 8;
+/// `copy_buffer_to_texture` requires every row to start on this boundary.
+#[cfg(feature = "gpu-image")]
+pub(crate) const COPY_BYTES_PER_ROW_ALIGNMENT: u64 = 256;
+/// Largest packed texture payload one frame may stage.
+///
+/// The staging pool cannot hold a single 4096^2 `R32Float` image (64 MiB), so
+/// texture traffic gets its own per-frame ceiling instead of an enlarged pool
+/// budget. A frame above this limit is rejected, never silently downgraded.
+#[cfg(feature = "gpu-image")]
+pub(crate) const MAX_TEXTURE_FRAME_BYTES: u64 = 32 * 1024 * 1024;
+/// Largest number of texture operations one frame may record.
+#[cfg(feature = "gpu-image")]
+pub(crate) const MAX_TEXTURE_OPERATIONS: usize = 64;
+
+/// Why a texture operation was not recorded.
+#[cfg(feature = "gpu-image")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum UploadRejected {
+    /// The operation alone exceeds [`MAX_TEXTURE_FRAME_BYTES`].
+    RegionTooLarge { bytes: u64, limit: u64 },
+    /// The frame's staged texture bytes would exceed [`MAX_TEXTURE_FRAME_BYTES`].
+    FrameBudget { bytes: u64, limit: u64 },
+    /// The frame already recorded [`MAX_TEXTURE_OPERATIONS`] operations.
+    TooManyOperations { limit: usize },
+    /// A row is wider than the 256-byte-aligned pitch can express.
+    RowTooWide { width: u32, texel_bytes: u32 },
+}
+
+/// Row pitch a `copy_buffer_to_texture` of `width` texels needs.
+#[cfg(feature = "gpu-image")]
+pub(crate) fn texture_row_pitch(width: u32, texel_bytes: u32) -> Option<u64> {
+    let raw = u64::from(width).checked_mul(u64::from(texel_bytes))?;
+    if raw == 0 || raw > u64::from(u32::MAX) {
+        return None;
+    }
+    Some(raw.div_ceil(COPY_BYTES_PER_ROW_ALIGNMENT) * COPY_BYTES_PER_ROW_ALIGNMENT)
+}
 
 /// One staging slot and the identity of its most recent hand-off.
 struct Slot {
@@ -107,6 +144,34 @@ struct Span {
     /// have to be rebuilt and every surviving span keeps its recorded start.
     /// The flush and the counters skip it.
     dropped: bool,
+}
+
+/// The destination of one texture operation.
+///
+/// The texture handle keeps the resource alive for as long as the operation is
+/// recorded, which is what lets an aborted frame park the copy without the
+/// caller holding the texture.
+#[derive(Debug, Clone)]
+struct TextureTarget {
+    texture: wgpu::Texture,
+    origin: wgpu::Origin3d,
+}
+
+/// One staged texture region: packed rows inside the frame arena plus the
+/// destination sub-rectangle.
+///
+/// `start`/`len` describe the packed payload in the arena. `pitch` is the
+/// 256-byte-aligned row stride the flush lays the payload out with, so
+/// `staging_len` is what the slot actually has to carry.
+#[derive(Debug, Clone)]
+struct TextureOperation {
+    target: TextureTarget,
+    start: usize,
+    len: usize,
+    width: u32,
+    height: u32,
+    texel_bytes: u32,
+    pitch: u64,
 }
 
 /// Preparation step that produced one upload.
@@ -177,6 +242,8 @@ pub(crate) struct UploadRecovery {
     bytes: Vec<u8>,
     /// Target-owning live spans in original write order.
     copies: Vec<RecoveryOwner>,
+    /// Target-owning live texture operations in original write order.
+    textures: Vec<TextureRecoveryOwner>,
 }
 
 /// One live recovery span, owning its target buffer.
@@ -188,13 +255,30 @@ struct RecoveryOwner {
     len: usize,
 }
 
+/// One live recovery texture operation, owning its destination.
+///
+/// The payload stays in the recovery's arena; `pitch` is the aligned row
+/// stride the recovery encodes with, so a parked operation needs no second
+/// copy of its bytes.
+#[derive(Debug)]
+struct TextureRecoveryOwner {
+    target: TextureTarget,
+    start: usize,
+    len: usize,
+    width: u32,
+    height: u32,
+    texel_bytes: u32,
+    pitch: u64,
+}
+
 impl UploadRecovery {
     /// Whether there is no live copy to recover.
     pub(crate) fn is_empty(&self) -> bool {
-        self.copies.is_empty()
+        self.copies.is_empty() && self.textures.is_empty()
     }
 
-    /// Issue every copy as a native `Queue::write_buffer`, in span order.
+    /// Issue every copy as a native `Queue::write_buffer` / `Queue::write_texture`,
+    /// in span order.
     ///
     /// This is the fallback the historical re-issue used when no staging slot
     /// could be acquired. The span order is preserved. The backend decides
@@ -207,6 +291,40 @@ impl UploadRecovery {
                 &self.bytes[copy.start..copy.start + copy.len],
             );
         }
+        for texture in &self.textures {
+            queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture: &texture.target.texture,
+                    mip_level: 0,
+                    origin: texture.target.origin,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                &self.bytes[texture.start..texture.start + texture.len],
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(texture.width * texture.texel_bytes),
+                    rows_per_image: Some(texture.height),
+                },
+                wgpu::Extent3d {
+                    width: texture.width,
+                    height: texture.height,
+                    depth_or_array_layers: 1,
+                },
+            );
+        }
+    }
+
+    /// Bytes the recovery's staging slot has to carry.
+    ///
+    /// Buffer copies read the packed arena; texture copies read an aligned
+    /// layout, so the slot must reserve the larger of the two.
+    fn staged_len(&self) -> u64 {
+        let mut used = align_up(self.bytes.len() as u64);
+        for texture in &self.textures {
+            used = used.saturating_add(texture.pitch.saturating_mul(u64::from(texture.height)));
+            used = align_up(used);
+        }
+        used
     }
 }
 
@@ -214,6 +332,10 @@ impl UploadRecovery {
 pub(crate) struct FrameUploads {
     arena: Vec<u8>,
     spans: Vec<Span>,
+    /// Texture regions staged this frame, in write order.
+    textures: Vec<TextureOperation>,
+    /// Packed texture bytes staged this frame.
+    texture_bytes: u64,
     slots: Vec<Slot>,
     next_slot: u64,
     transaction: Transaction,
@@ -262,6 +384,16 @@ pub(crate) struct UploadBudget {
     pub(crate) evictions: u64,
 }
 
+/// Largest staging slot the pool will hand out.
+///
+/// A frame whose staged bytes (packed arena plus padded texture rows) exceed
+/// this cannot be flushed through one slot; the collector parks it as recovery
+/// work instead. Reported so a caller can state the real threshold rather than
+/// guess it.
+pub(crate) const fn max_staging_slot_bytes() -> u64 {
+    MAX_SLOT_BYTES
+}
+
 /// Open transaction token plus pool budget, for targeted tests.
 #[cfg(test)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -272,6 +404,37 @@ pub(crate) struct UploadState {
 
 fn align_up(value: u64) -> u64 {
     value.div_ceil(COPY_ALIGN) * COPY_ALIGN
+}
+
+/// Lay out one texture region's packed rows into a mapped slot view.
+///
+/// `arena` holds the packed rows contiguously starting at `start`; each row is
+/// `width * texel_bytes` bytes. The destination row begins at `offset` and is
+/// padded to `pitch`. Returns the next free aligned offset.
+#[cfg(feature = "gpu-image")]
+#[allow(clippy::too_many_arguments)]
+fn write_texture_rows(
+    view: &mut wgpu::BufferViewMut,
+    arena: &[u8],
+    start: usize,
+    width: u32,
+    height: u32,
+    texel_bytes: u32,
+    offset: u64,
+    pitch: u64,
+) -> u64 {
+    let row = width as usize * texel_bytes as usize;
+    let pitch_usize = pitch as usize;
+    for y in 0..height as usize {
+        let src = start + y * row;
+        let dst = offset as usize + y * pitch_usize;
+        view.slice(dst..dst + row)
+            .copy_from_slice(&arena[src..src + row]);
+        if pitch_usize > row {
+            view.slice(dst + row..dst + pitch_usize).fill(0);
+        }
+    }
+    align_up(offset.saturating_add(pitch.saturating_mul(u64::from(height))))
 }
 
 #[cfg(test)]

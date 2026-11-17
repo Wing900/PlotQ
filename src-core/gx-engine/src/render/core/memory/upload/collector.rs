@@ -8,6 +8,8 @@ impl FrameUploads {
         Self {
             arena: Vec::new(),
             spans: Vec::new(),
+            textures: Vec::new(),
+            texture_bytes: 0,
             slots: Vec::new(),
             next_slot: 1,
             transaction: Transaction::default(),
@@ -31,7 +33,7 @@ impl FrameUploads {
     /// are parked as recovery work for the backend to claim through
     /// [`Self::take_recovery`]; this call never submits.
     pub(crate) fn begin_frame(&mut self, token: FrameToken, device: &wgpu::Device) {
-        if self.flushed_slot.is_some() || !self.spans.is_empty() {
+        if self.flushed_slot.is_some() || self.has_uploads() {
             self.park_recovery();
         }
         self.reset();
@@ -105,6 +107,112 @@ impl FrameUploads {
         self.writes
     }
 
+    /// Stage `packed` into `texture` as one texture operation.
+    ///
+    /// `packed` is contiguous row-major data for `extent`, `width *
+    /// texel_bytes` bytes per row with no padding; the flush pads each row to
+    /// [`COPY_BYTES_PER_ROW_ALIGNMENT`] when it encodes the copy.
+    ///
+    /// The operation joins the frame's existing transaction: it shares the
+    /// staging slot, the [`FrameToken`] and the abort/recovery bookkeeping with
+    /// buffer spans. Outside an open transaction the bytes are written straight
+    /// to the queue, matching the historical buffer behaviour.
+    ///
+    /// # Errors
+    ///
+    /// A region or frame above [`MAX_TEXTURE_FRAME_BYTES`], or a frame above
+    /// [`MAX_TEXTURE_OPERATIONS`], is rejected before any byte is staged, so a
+    /// rejected operation cannot leave a half-recorded frame behind.
+    #[cfg(feature = "gpu-image")]
+    pub(crate) fn write_texture_region(
+        &mut self,
+        queue: &wgpu::Queue,
+        texture: &wgpu::Texture,
+        origin: wgpu::Origin3d,
+        extent: wgpu::Extent3d,
+        packed: &[u8],
+        texel_bytes: u32,
+    ) -> Result<(), UploadRejected> {
+        if extent.width == 0 || extent.height == 0 || packed.is_empty() {
+            return Ok(());
+        }
+        let Some(pitch) = texture_row_pitch(extent.width, texel_bytes) else {
+            return Err(UploadRejected::RowTooWide {
+                width: extent.width,
+                texel_bytes,
+            });
+        };
+        if !self.transaction.is_open() {
+            queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture,
+                    mip_level: 0,
+                    origin,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                packed,
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(extent.width * texel_bytes),
+                    rows_per_image: Some(extent.height),
+                },
+                extent,
+            );
+            return Ok(());
+        }
+        let bytes = packed.len() as u64;
+        if bytes > MAX_TEXTURE_FRAME_BYTES {
+            return Err(UploadRejected::RegionTooLarge {
+                bytes,
+                limit: MAX_TEXTURE_FRAME_BYTES,
+            });
+        }
+        if self.textures.len() >= MAX_TEXTURE_OPERATIONS {
+            return Err(UploadRejected::TooManyOperations {
+                limit: MAX_TEXTURE_OPERATIONS,
+            });
+        }
+        let total = self.texture_bytes.saturating_add(bytes);
+        if total > MAX_TEXTURE_FRAME_BYTES {
+            return Err(UploadRejected::FrameBudget {
+                bytes: total,
+                limit: MAX_TEXTURE_FRAME_BYTES,
+            });
+        }
+        let start = align_up(self.arena.len() as u64) as usize;
+        if start > self.arena.len() {
+            self.arena.resize(start, 0);
+        }
+        self.arena.extend_from_slice(packed);
+        self.textures.push(TextureOperation {
+            target: TextureTarget {
+                texture: texture.clone(),
+                origin,
+            },
+            start,
+            len: packed.len(),
+            width: extent.width,
+            height: extent.height,
+            texel_bytes,
+            pitch,
+        });
+        self.texture_bytes = total;
+        self.writes += 1;
+        Ok(())
+    }
+
+    /// Packed texture bytes staged for the current transaction.
+    #[cfg(feature = "gpu-image")]
+    pub(crate) fn texture_byte_count(&self) -> u64 {
+        self.texture_bytes
+    }
+
+    /// Texture operations recorded for the current transaction.
+    #[cfg(feature = "gpu-image")]
+    pub(crate) fn texture_op_count(&self) -> u64 {
+        self.textures.len() as u64
+    }
+
     /// Number of `copy_buffer_to_buffer` commands encoded for the current
     /// transaction.
     ///
@@ -115,7 +223,9 @@ impl FrameUploads {
     ///
     /// This is the flush cost: the requested payload plus every owned byte a
     /// merge pulled in between two dirty windows. A span without a target is
-    /// a device-free test span and contributes nothing.
+    /// a device-free test span and contributes nothing. Texture payloads are
+    /// counted separately by [`Self::texture_byte_count`], so a caller can
+    /// still tell matrix movement from buffer movement.
     pub(crate) fn recorded_bytes(&self) -> u64 {
         self.spans
             .iter()
@@ -137,6 +247,35 @@ impl FrameUploads {
             .count() as u64
     }
 
+    /// `copy_buffer_to_texture` commands this frame will encode.
+    ///
+    /// Known before the encoder runs, for the same reason as
+    /// [`Self::copy_count`]. Texture copies are reported apart from buffer
+    /// copies so "zero buffer copies" cannot be read as "zero uploads".
+    #[cfg(feature = "gpu-image")]
+    pub(crate) fn texture_copy_count(&self) -> u64 {
+        self.textures.len() as u64
+    }
+
+    /// Whether the frame recorded any upload at all.
+    fn has_uploads(&self) -> bool {
+        !self.spans.is_empty() || !self.textures.is_empty()
+    }
+
+    /// Bytes the staging slot has to carry for this frame.
+    ///
+    /// Buffer copies read the packed arena directly. Texture copies need an
+    /// aligned layout, so their payload is laid out after the arena with one
+    /// 256-byte row pitch each. The slot reserves the sum.
+    fn staged_len(&self) -> u64 {
+        let mut used = align_up(self.arena.len() as u64);
+        for texture in &self.textures {
+            used = used.saturating_add(texture.pitch.saturating_mul(u64::from(texture.height)));
+            used = align_up(used);
+        }
+        used
+    }
+
     /// Encode this transaction's copies into the caller encoder and hand the
     /// staging slot to the submission for recycling.
     ///
@@ -149,11 +288,11 @@ impl FrameUploads {
         if !self.transaction.accepts_open(token) {
             return;
         }
-        if self.spans.is_empty() {
+        if !self.has_uploads() {
             let _ = self.transaction.mark_flushed(token);
             return;
         }
-        let used = align_up(self.arena.len() as u64);
+        let used = self.staged_len();
         match self.acquire(used) {
             Some(id) => {
                 if self.encode_slot(id, used, encoder) {
@@ -179,7 +318,7 @@ impl FrameUploads {
         if !self.transaction.accepts(token) {
             return;
         }
-        if self.flushed_slot.is_some() || !self.spans.is_empty() {
+        if self.flushed_slot.is_some() || self.has_uploads() {
             self.park_recovery();
         }
         self.transaction.close(token);
@@ -242,6 +381,8 @@ impl FrameUploads {
     pub(super) fn reset(&mut self) {
         self.arena.clear();
         self.spans.clear();
+        self.textures.clear();
+        self.texture_bytes = 0;
         self.flushed_slot = None;
         self.writes = 0;
         self.copies = 0;

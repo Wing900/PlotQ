@@ -350,16 +350,13 @@ impl RotatedGlyphTable {
     }
 }
 
-/// Attach rotated custom glyphs to a label's area spec.
-///
-/// A spec carrying custom glyphs is drawn through them only; the batch never
-/// walks its buffer runs (see `TextResources::prepare_cached`), so a rotated
-/// label cannot double-draw.
-
 #[cfg(test)]
 mod tests {
-    use super::{LabelTransform, QuarterTurn, RotatedGlyphTable, quarter_turn, rotate_mask};
-    use crate::text::RasterImage;
+    use super::{
+        quarter_turn, rotate_mask, rotated_quad, LabelTransform, QuarterTurn, RotatedGlyphTable,
+        RotatedQuad,
+    };
+    use crate::text::{GlyphPlacement, RasterImage, SubpixelBucket};
 
     fn image(width: u32, height: u32, data: Vec<u8>) -> RasterImage {
         RasterImage {
@@ -464,5 +461,99 @@ mod tests {
         assert_eq!(transform.top, 20.0);
         assert_eq!(transform.ascent_px, 8.0);
         assert_eq!(transform.turn(), Some(QuarterTurn::One));
+    }
+
+    fn glyph(x: f64, y: f64) -> GlyphPlacement {
+        GlyphPlacement {
+            face_index: 0,
+            glyph_id: 1,
+            x,
+            y,
+            advance_px: 6.0,
+            x_bucket: SubpixelBucket::from_fraction(0.0),
+            y_bucket: SubpixelBucket::from_fraction(0.0),
+            ink: None,
+        }
+    }
+
+    /// A bitmap whose bearings are known: 2 px wide, 3 px tall, sitting 1 px
+    /// right of the pen origin and 4 px above the baseline.
+    fn bitmap() -> RasterImage {
+        RasterImage {
+            width: 2,
+            height: 3,
+            left: 1,
+            top: 4,
+            data: vec![1, 2, 3, 4, 5, 6],
+        }
+    }
+
+    /// Every quarter turn must place the glyph box where the rotation of the
+    /// horizontal box puts it, and must swap the box extents for odd turns.
+    #[test]
+    fn every_quarter_turn_places_the_glyph_box_by_rotation() {
+        let g = glyph(10.0, 0.0);
+        let image = bitmap();
+        let ascent = 12.0;
+
+        // Horizontal box in GX terms, relative to the pen origin:
+        // x in [x + left, x + left + w] = [11, 13]
+        // y in [top - h, top] = [1, 4]
+        let one = rotated_quad(QuarterTurn::One, &g, &image, ascent);
+        // (x, y) -> (-y, x): x in [-4, -1], y in [11, 13]
+        assert_eq!((one.left, one.width), (-4.0, 3.0));
+        assert_eq!((one.top, one.height), (-13.0 + ascent, 2.0));
+
+        // The quad is relative to the label area origin, which sits `ascent`
+        // above the pen baseline, so every `top` carries that offset.
+        let two = rotated_quad(QuarterTurn::Two, &g, &image, ascent);
+        // (x, y) -> (-x, -y): x in [-13, -11], y in [-4, -1], and `top` is the
+        // box's lower edge, so it takes the ascent plus the box height.
+        assert_eq!((two.left, two.width), (-13.0, 2.0));
+        assert_eq!((two.top, two.height), (1.0 + ascent, 3.0));
+
+        let three = rotated_quad(QuarterTurn::Three, &g, &image, ascent);
+        // (x, y) -> (y, -x): x in [1, 4], y in [-13, -11]. `top` is the box's
+        // lower edge in the same frame, so it takes the ascent plus the x span.
+        assert_eq!((three.left, three.width), (1.0, 3.0));
+        assert_eq!((three.top, three.height), (11.0 + ascent, 2.0));
+    }
+
+    /// The glyph's own baseline-relative `y` offset must move the box with it.
+    #[test]
+    fn a_glyph_y_offset_moves_the_rotated_box() {
+        let image = bitmap();
+        let flat = rotated_quad(QuarterTurn::One, &glyph(10.0, 0.0), &image, 12.0);
+        let lifted = rotated_quad(QuarterTurn::One, &glyph(10.0, 2.0), &image, 12.0);
+        assert_eq!(lifted.left, flat.left - 2.0, "a +2 y offset moves x by -2");
+        assert_eq!(lifted.top, flat.top, "the y extent is unchanged");
+        assert_eq!(lifted.width, flat.width);
+        assert_eq!(lifted.height, flat.height);
+    }
+
+    /// Rotating the same box by 0, 90, 180 and 270 degrees must preserve its
+    /// area and swap its extents on odd turns, so no turn loses or invents ink.
+    #[test]
+    fn every_turn_preserves_the_glyph_box_area() {
+        let g = glyph(10.0, 0.0);
+        let image = bitmap();
+        let area = f64::from(image.width) * f64::from(image.height);
+        let flat = RotatedQuad {
+            left: g.x + f64::from(image.left),
+            top: f64::from(image.top) - f64::from(image.height),
+            width: f64::from(image.width),
+            height: f64::from(image.height),
+        };
+        assert_eq!(flat.width * flat.height, area);
+        for turn in [QuarterTurn::One, QuarterTurn::Two, QuarterTurn::Three] {
+            let rotated = rotated_quad(turn, &g, &image, 12.0);
+            assert_eq!(rotated.width * rotated.height, area, "{turn:?} keeps area");
+        }
+        let one = rotated_quad(QuarterTurn::One, &g, &image, 12.0);
+        let three = rotated_quad(QuarterTurn::Three, &g, &image, 12.0);
+        assert_eq!((one.width, one.height), (flat.height, flat.width));
+        assert_eq!((three.width, three.height), (flat.height, flat.width));
+        let two = rotated_quad(QuarterTurn::Two, &g, &image, 12.0);
+        assert_eq!((two.width, two.height), (flat.width, flat.height));
     }
 }

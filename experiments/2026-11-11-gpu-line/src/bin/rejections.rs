@@ -286,5 +286,6 @@ fn typed(error: &LineError) -> &'static str {
         LineError::Pipeline(_) => "Pipeline",
         LineError::Transform(_) => "Transform",
         LineError::Path(_) => "Path",
+        LineError::Arena(_) => "Arena",
     }
 }

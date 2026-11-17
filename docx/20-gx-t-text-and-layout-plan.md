@@ -2,6 +2,23 @@
 
 日期：2026-11-15。来源：用户本轮GX-T开发任务书；本文补齐项目落点、阶段接口、依赖预检和可执行交接。当前状态：SPECIFIED / dependency preflight completed，T1–T6均未开始产品实现。
 
+## 阶段状态（2026-11-17）
+
+本表是当前阶段口径；第 4–9 节的原始规格保留为历史与验收定义，不随本表改写。状态只描述证据覆盖到的范围，未运行项一律 `NOT_RUN`。
+
+| 阶段 | 状态 | 已落地 | 缺口 | 来源 |
+|---|---|---|---|---|
+| T1 测量与整形 | IMPLEMENTED / 定向契约 PASS | `text/` 服务、固定字体 manifest、`(text, StyleKey)` 缓存键、advance/ink/baseline 度量 | 字形 ink 与 Matplotlib 未 hint 轮廓存在一像素量级差异（见收尾报告） | [报告](../reports/2026-11-15-gx-t1-text.md)、`tests/unit/gx_t1_text.rs`、[收尾报告](../reports/2026-11-17-c05-c06-closure.md) |
+| T2 增量轴布局 | IMPLEMENTED / 定向契约 PASS | 六状态独立 revision、失效表、三轮联合收敛、确定性降级、`ChartProductCache` | 0.3 ms 交互目标未测；resize/DPI 组合未出图 | [报告](../reports/2026-11-15-gx-t2-axis-layout-a.md)、`tests/unit/gx_t2_layout.rs`、[收尾报告](../reports/2026-11-17-c05-c06-closure.md) |
+| T3 原版 glyphon 基线 | MEASURED (v3–v5) / 阶段闸门未闭合 | 冷/热帧、CPU 提交、GPU 完成、有界吞吐、深度路由单 submit、颜色检查 | R1.3 所需同端点纯曲线基线、标签规模扩展；Atlas 字节不可观察 | [基线报告](../reports/2026-11-15-gx-t3-glyphon-baseline.md)、`output/2026-11-15/gx-t3-glyphon-v5-run*` |
+| T4 持久实例 | NOT_RUN | 稳定 Label ID 与 Shape 复用（C06 切片） | 持久 Glyph Instance、Label Transform 增量上传、Atlas 引用与在途安全；当前每帧仍执行 glyphon prepare | [恢复核对](../reports/2026-11-17-c05-c06-resumption-audit.md) |
+| T5 数字快速路径 | NOT_RUN | 无 | 数字 glyph 预热与通用整形路径对照 | 本文第 8 节 |
+| T6 Atlas 预算与淘汰 | NOT_RUN | 无 | CPU shape/raster 与 GPU Atlas 预算、淘汰与重入 | 本文第 9 节 |
+
+C05/C06 基础切片的联合验收状态另见 [C05/C06 收尾报告](../reports/2026-11-17-c05-c06-closure.md)；T4–T6 分别独立维护，不随基础切片通过自动完成。
+
+2026-11-17 收尾执行结果：组 1 CPU 契约 175 项全过，组 2 T3 GPU 31 项与 `gpu_image` 28 项通过，组 3 oracle 四步跑通且结论 `DIFF`（0 `structure_fail`，残余差异全部为 ink）。整体 `REVIEW_REQUIRED`。
+
 ## 1. 目标与阶段顺序
 
 建设数字、拉丁文字、中文普通标签、旋转、DPI和亚像素文字基础设施。固定字体下刻度标签、轴名、标题先闭环，再支持数千个动态对象标签。基本路线为成熟整形服务、位图Glyph Atlas、增量布局、GX持久化实例。

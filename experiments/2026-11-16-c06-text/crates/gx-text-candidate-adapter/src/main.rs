@@ -18,8 +18,11 @@
 //! the measure loop and again after it; any difference aborts the run before
 //! an output file is written.
 //!
+//! The font manifest path comes from `frozen.font_manifest_path` inside the
+//! scenes file; there is no separate manifest flag.
+//!
 //! Usage:
-//!   gx-text-candidate-adapter --scenes <path> --manifest <path> --output <path> [--overwrite]
+//!   gx-text-candidate-adapter --scenes <path> --output <path> [--overwrite]
 //!
 //! Exit codes: 0 written, 1 usage, IO, identity or product failure.
 

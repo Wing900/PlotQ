@@ -5,6 +5,12 @@ checked. Nothing has been executed: no product test, no oracle run, no candidate
 run, no comparison, no image. C06 is not accepted. No glyph, layout, image or
 performance claim is made here.
 
+2026-11-17 revision: the baseline venv `.venv-baseline/` is present and reports
+matplotlib 3.11.2, so the oracle step is runnable once authorized. The compare
+command now places `-p text-compare` before `--`, the adapter usage no longer
+mentions a `--manifest` flag, and the output paths point at the closure run
+directory. Steps 1-4 remain unexecuted.
+
 This experiment is the B side of the parallel C06 round. It owns the neutral
 input, the official Matplotlib oracle draft, the candidate adapter and the
 independent comparator. It does not modify the product crate, the shared Cargo
@@ -72,14 +78,15 @@ against a product that fails its own contract would measure the wrong thing.
 ```powershell
 .venv-baseline\Scripts\python.exe experiments\2026-11-16-c06-text\oracle\official_text_oracle.py `
   --scenes experiments\2026-11-16-c06-text\scenes.json `
-  --output output\2026-11-16\c06-oracle\oracle.json `
+  --output output\2026-11-17\c05-c06-closure-160937\c06-oracle\oracle.json `
   --source-commit d3ca9172e39204ec242b90e8423e88d1a3000b2 `
   --source-tree ..\matplotlib
 ```
 
 Exit `0` writes the reference; any version, commit, dirty-tree, font or input
-failure stops the sequence. **The baseline venv (matplotlib 3.11.2) is not
-materialized on this machine; this step cannot run until it is created.**
+failure stops the sequence. The baseline venv at `.venv-baseline/` is present
+and reports matplotlib 3.11.2; the earlier "not materialized" note in this
+file is superseded. The output directory must exist first.
 
 ### 3. Candidate adapter
 
@@ -88,26 +95,32 @@ cargo build --manifest-path experiments\2026-11-16-c06-text\Cargo.toml --locked 
   -p gx-text-candidate-adapter
 experiments\2026-11-16-c06-text\target\debug\gx-text-candidate-adapter.exe `
   --scenes experiments\2026-11-16-c06-text\scenes.json `
-  --output output\2026-11-16\c06-candidate\candidate.json `
+  --output output\2026-11-17\c05-c06-closure-160937\c06-candidate\candidate.json `
   --overwrite
 ```
 
-The build comes first so the binary that runs is the one the locked build
-produced. Exit `0` writes the candidate; `1` means a schema, identity, product
-or reject mismatch. The adapter captures product, adapter, input, lock and
-font-manifest digests before the measure loop and again afterwards; any
-difference aborts before the output file is created.
+The adapter takes `--scenes` and `--output` only; the font manifest path comes
+from `frozen.font_manifest_path` inside `scenes.json`, so there is no
+`--manifest` flag. The build comes first so the binary that runs is the one the
+locked build produced. Exit `0` writes the candidate; `1` means a schema,
+identity, product or reject mismatch. The adapter captures product, adapter,
+input, lock and font-manifest digests before the measure loop and again
+afterwards; any difference aborts before the output file is created.
 
 ### 4. Comparison
 
 ```powershell
-cargo run --manifest-path experiments\2026-11-16-c06-text\Cargo.toml --locked --offline -- `
+cargo run --manifest-path experiments\2026-11-16-c06-text\Cargo.toml --locked --offline `
   -p text-compare -- compare `
   --scenes experiments\2026-11-16-c06-text\scenes.json `
-  --oracle output\2026-11-16\c06-oracle\oracle.json `
-  --candidate output\2026-11-16\c06-candidate\candidate.json `
-  --out output\2026-11-16\c06-compare\report.json
+  --oracle output\2026-11-17\c05-c06-closure-160937\c06-oracle\oracle.json `
+  --candidate output\2026-11-17\c05-c06-closure-160937\c06-candidate\candidate.json `
+  --out output\2026-11-17\c05-c06-closure-160937\c06-compare\report.json
 ```
+
+`-p text-compare` belongs before `--`; everything after `--` is the program's
+own argument list, which starts with the subcommand. The earlier example in
+this file placed `-p` after `--` and was wrong.
 
 Exit codes: `0 MATCH`, `2 DIFF`, `3 NOT_RUN`, `4 FAIL_STRUCTURE`,
 `5 REVIEW_REQUIRED`. The report always carries `acceptance: NOT_CLAIMED` and

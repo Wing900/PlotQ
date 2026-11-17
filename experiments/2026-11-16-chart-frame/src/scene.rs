@@ -1,6 +1,6 @@
 //! CPU chart assembly shared by the interactive host's events.
 use matplotlib_gx_core::{
-    model::{Line2D, LineData, LineId, LineStyle},
+    model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::chart::{ChartTextAdapter, ChartTextStyle, ChartTextStyles},
     render::primitives::text::TextBatchRequest,
     solve::axes::layout::{
@@ -24,6 +24,12 @@ pub struct Scene {
     pub y: [f64; 2],
     pub phase: f64,
     pub plot: (f64, f64, f64, f64),
+    /// Display-pixel rectangle the data maps into, kept in step with the
+    /// renderer's `LineView` so pan and zoom stay on the same axes.
+    pub viewport: (f64, f64, f64, f64),
+    axis_count: usize,
+    pub curve_count: usize,
+    pub points_per_curve: usize,
 }
 
 impl Scene {
@@ -45,14 +51,18 @@ impl Scene {
             adapter: ChartTextAdapter::new(),
             lines: Vec::new(),
             text: None,
-            x: [0., 10.],
-            y: [-1., 1.],
+            x: [-1.6, 1.6],
+            y: [-1.6, 1.6],
+            viewport: (0., 0., 1., 1.),
             phase: 0.,
             plot: (100., 80., 600., 420.),
+            axis_count: 0,
+            curve_count: workload_size("GX_CURVES", 24, 2, 4096)?,
+            points_per_curve: workload_size("GX_POINTS", 1200, 2, 1_000_000)?,
         })
     }
 
-    pub fn rebuild(&mut self, width: u32, height: u32) -> Result<()> {
+    pub fn rebuild_layout(&mut self, width: u32, height: u32) -> Result<()> {
         let style = TextStyle {
             font_size_pt: 10.,
             dpi: 100.,
@@ -88,11 +98,11 @@ impl Scene {
         let request = ChartRequest::new(
             axes,
             AxisText {
-                axis_name: "Time".into(),
-                title: "GX interactive chart".into(),
+                axis_name: "velocity".into(),
+                title: "Damped driven oscillator: phase portrait over initial phases".into(),
             },
             AxisText {
-                axis_name: "Amplitude".into(),
+                axis_name: "position".into(),
                 title: "".into(),
             },
             YLabelSide::Left,
@@ -103,6 +113,8 @@ impl Scene {
             TickStepHint::NONE,
         )?;
         self.plot = layout.plot_rect();
+        let (l, b, w, h) = self.plot;
+        self.viewport = (l, b, w, h);
         let ts = ChartTextStyle {
             text: style,
             color: [0, 0, 0, 255],
@@ -137,59 +149,96 @@ impl Scene {
                 }
             }
         }
-        let (l, b, w, h) = self.plot;
-        for wave in 0..3 {
-            paths.push(
-                (0..2048)
-                    .map(|i| {
-                        let t = i as f64 / 2047.;
-                        let x = self.x[0] + t * (self.x[1] - self.x[0]);
-                        let y = 0.8 * (x + self.phase + wave as f64 * 0.7).sin();
-                        if y < self.y[0] || y > self.y[1] {
-                            [f64::NAN, f64::NAN]
+        self.axis_count = paths.len();
+        for (index, points) in paths.into_iter().enumerate() {
+            self.update_line(index, points, [0., 0., 0., 1.])?;
+        }
+        Ok(())
+    }
+
+    /// Update animated data without invalidating furniture or shaped labels.
+    pub fn update_curves(&mut self) -> Result<()> {
+        // The curves draw in display pixels, matching the LineView the host
+        // builds from `viewport`; a NaN is the only way to break a stroke.
+        let (vl, vb, vw, vh) = self.viewport;
+        let to_display = |x: f64, y: f64| {
+            [
+                vl + (x - self.x[0]) / (self.x[1] - self.x[0]) * vw,
+                vb + (y - self.y[0]) / (self.y[1] - self.y[0]) * vh,
+            ]
+        };
+        let in_view = |y: f64| y >= self.y[0].min(self.y[1]) && y <= self.y[0].max(self.y[1]);
+
+        // A damped driven oscillator sampled as a family of initial phases:
+        // each curve is one solution, so the picture reads as a phase portrait
+        // of the transient settling onto the same limit cycle.
+        let omega = 1.0 + self.phase * 0.15;
+        let damping = 0.18;
+        // The forcing is constant during this frame's integration.
+        let forcing = (omega * self.phase).cos();
+        let mut curves = Vec::with_capacity(self.curve_count);
+        for curve in 0..self.curve_count {
+            let k = curve as f64 / (self.curve_count - 1) as f64;
+            let phi = k * std::f64::consts::TAU;
+            let (mut x, mut v) = (0.0, phi.sin() * 2.4);
+            let dt = 0.02;
+            curves.push(
+                (0..self.points_per_curve)
+                    .map(|_| {
+                        let accel = forcing - 2.0 * damping * v - x;
+                        v += accel * dt;
+                        x += v * dt;
+                        if in_view(x) {
+                            to_display(v * 0.35, x)
                         } else {
-                            [l + t * w, b + (y - self.y[0]) / (self.y[1] - self.y[0]) * h]
+                            [f64::NAN, f64::NAN]
                         }
                     })
                     .collect(),
             );
         }
-        let axis_count = paths.len() - 3;
-        let next = paths
-            .into_iter()
-            .enumerate()
-            .map(|(i, p)| {
-                Line2D::new(
-                    LineId::new(i as u64 + 1),
-                    LineData::from_points(p),
-                    LineStyle {
-                        color: if i < axis_count {
-                            [0., 0., 0., 1.]
-                        } else {
-                            [
-                                [0.1, 0.3, 0.8, 1.],
-                                [0.9, 0.3, 0.1, 1.],
-                                [0.1, 0.6, 0.3, 1.],
-                            ][i - axis_count]
-                        },
-                        width_points: 1.,
-                        visible: true,
-                    },
-                )
-            })
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        self.lines.truncate(next.len());
-        for (index, line) in next.into_iter().enumerate() {
-            if let Some(resident) = self.lines.get_mut(index) {
-                let update =
-                    matplotlib_gx_core::model::LineUpdate::new(resident.revisions().commit)
-                        .with_data(LineData::from_points(line.data().points().to_vec()))
-                        .with_style(line.style());
-                resident.commit(update)?;
-            } else {
-                self.lines.push(line);
-            }
+        for (curve, points) in curves.into_iter().enumerate() {
+            let hue = curve as f64 / self.curve_count as f64 * 6.0 + self.phase * 0.15;
+            let channel = |offset: f64| (0.5 + 0.5 * (hue + offset).sin()).clamp(0.0, 1.0) as f32;
+            self.update_line(
+                self.axis_count + curve,
+                points,
+                [channel(0.0), channel(2.1), channel(4.2), 0.85],
+            )?;
+        }
+        self.lines.truncate(self.axis_count + self.curve_count);
+        Ok(())
+    }
+
+    fn update_line(&mut self, index: usize, points: Vec<[f64; 2]>, color: [f32; 4]) -> Result<()> {
+        let data = LineData::from_points(points);
+        let style = LineStyle {
+            color,
+            width_points: 1.,
+            visible: true,
+        };
+        if let Some(resident) = self.lines.get_mut(index) {
+            resident.commit(
+                LineUpdate::new(resident.revisions().commit)
+                    .with_data(data)
+                    .with_style(style),
+            )?;
+        } else {
+            self.lines
+                .push(Line2D::new(LineId::new(index as u64 + 1), data, style)?);
         }
         Ok(())
     }
+}
+
+fn workload_size(name: &str, default: usize, minimum: usize, maximum: usize) -> Result<usize> {
+    let value = match std::env::var(name) {
+        Ok(value) => value.parse::<usize>()?,
+        Err(std::env::VarError::NotPresent) => default,
+        Err(error) => return Err(error.into()),
+    };
+    if !(minimum..=maximum).contains(&value) {
+        return Err(format!("{name} must be in {minimum}..={maximum}").into());
+    }
+    Ok(value)
 }

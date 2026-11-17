@@ -409,18 +409,20 @@ impl TextBatchRequest {
 
     /// Convert all labels to [`TextAreaSpec`]s (dropping protocol fields).
     ///
-    /// A label whose clip rectangle is empty (non-positive width or height)
-    /// clips everything away and is skipped here, so glyphon never sees a
-    /// zero-area draw.
+    /// Hidden labels and labels whose clip is empty (non-positive width or
+    /// height) are skipped, so preparation and custom-glyph rotation consume
+    /// exactly the same visible sequence.
     pub fn to_area_specs(&self) -> Vec<TextAreaSpec> {
-        self.labels
-            .iter()
-            .filter(|label| match label.clip {
-                Some(clip) => !super::clip::is_empty(clip),
-                None => true,
-            })
+        self.drawable_labels()
             .map(|label| label.to_area_spec(self.target_width_px, self.target_height_px))
             .collect()
+    }
+
+    /// Visible labels with nonempty clips, in the same order as area specs.
+    pub(crate) fn drawable_labels(&self) -> impl Iterator<Item = &TextLabelSpec> {
+        self.labels.iter().filter(|label| {
+            label.visible && label.clip.is_none_or(|clip| !super::clip::is_empty(clip))
+        })
     }
 
     /// Labels skipped by [`Self::to_area_specs`] because their clip is empty.

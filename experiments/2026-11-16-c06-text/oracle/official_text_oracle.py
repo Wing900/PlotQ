@@ -1,7 +1,9 @@
 """Official Matplotlib 3.11.2 oracle for the C06 text-label first slice.
 
-Status: draft, statically parsed only. Not executed. The baseline venv
-(matplotlib 3.11.2) is not materialized on this machine.
+Status: measurement implemented and exercised once on 2026-11-17 against
+``scenes.json`` (23 labels, 11 rejects, exit 0). That run proves the extraction
+works; it is not a C06 acceptance result. The baseline venv at
+``.venv-baseline/`` reports matplotlib 3.11.2.
 
 This oracle reads the neutral ``scenes.json``, creates one ``Text`` artist per
 label under the frozen font and DPI, draws through the Agg backend, and
@@ -27,7 +29,7 @@ Run (authorized command only):
     .venv-baseline\\Scripts\\python.exe \\
         experiments/2026-11-16-c06-text/oracle/official_text_oracle.py \\
         --scenes experiments/2026-11-16-c06-text/scenes.json \\
-        --output output/2026-11-16/c06-oracle/oracle.json \\
+        --output output/2026-11-17/c05-c06-closure-160937/c06-oracle/oracle.json \\
         --source-commit d3ca9172e39204ec242b90e8423e88d1a3000b2 \\
         --source-tree ../matplotlib
 """
@@ -40,6 +42,10 @@ import json
 import os
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import measure as _measure
 
 
 def parse_args() -> argparse.Namespace:
@@ -74,6 +80,32 @@ def load_scenes(path: str) -> dict:
         return json.load(f)
 
 
+def _source_head(source_tree: str) -> tuple[str, bool]:
+    """HEAD commit and dirty flag of the read-only matplotlib checkout.
+
+    Returns ``("unknown", False)`` when the tree is not a git checkout, so a
+    partial checkout cannot silently claim a clean identity.
+    """
+    import subprocess
+
+    try:
+        head = subprocess.run(
+            ["git", "-C", source_tree, "rev-parse", "HEAD"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "-C", source_tree, "status", "--porcelain"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown", False
+    return head, bool(status.strip())
+
+
 def verify_frozen(scenes: dict) -> None:
     frozen = scenes["frozen"]
     assert frozen["display_units"] == "physical_pixels"
@@ -85,52 +117,22 @@ def verify_frozen(scenes: dict) -> None:
     assert frozen["rcparams"]["axes.unicode_minus"] is True
 
 
-def measure_label(scene: dict, font_manager, ft2font) -> dict:
-    """Measure one label using matplotlib's FreeType backend.
+def measure_label(
+    scene: dict,
+    font_manager,
+    ft2font,
+    textpath_module,
+    revision: int = 0,
+    faces: list[dict] | None = None,
+) -> dict:
+    """Measure one label through :mod:`measure`.
 
-    This is a draft: the actual extraction uses ``Text.get_window_extent()``
-    for the ink box, ``TextPath`` for glyph-level data, and the FreeType face
-    for ascent/descent/baseline. The implementation below is a skeleton that
-    records the input identity; the real extraction is filled in when the
-    baseline venv is materialized.
+    The extraction rules live in ``measure.py`` so the CLI stays thin; this
+    wrapper exists only to keep the import site explicit.
     """
-    style = scene["style"]
-    text = scene["text"]
-    font_size_pt = style["font_size_pt"]
-    dpi = style["dpi"]
-
-    physical_px = font_size_pt * dpi / 72.0
-
-    return {
-        "id": scene["id"],
-        "status": "measured",
-        "role": scene.get("role"),
-        "text": text,
-        "style": style,
-        "font_revision": 1,
-        "style_key": {
-            "font_revision": 1,
-            "font_size_px_bits": float(physical_px).hex(),
-            "weight": style["weight"],
-            "italic": style["italic"],
-            "wrap": [0, 0],
-        },
-        "shape_cache_status": None,
-        "shaping_calls_before": None,
-        "shaping_calls_after": None,
-        "used_fallback": False,
-        "faces": [0],
-        "glyphs": [],
-        "metrics": {
-            "advance_px": 0.0,
-            "ascent_px": 0.0,
-            "descent_px": 0.0,
-            "line_height_px": 0.0,
-            "baseline_px": 0.0,
-            "glyph_count": 0,
-        },
-        "ink_bounds": None,
-    }
+    return _measure.measure_label(
+        scene, font_manager, ft2font, textpath_module, revision, faces
+    )
 
 
 def build_identity(scenes: dict, scenes_path: str, source_commit: str, source_tree: str) -> dict:
@@ -149,10 +151,20 @@ def build_identity(scenes: dict, scenes_path: str, source_commit: str, source_tr
 
     backend = "Agg"
 
+    import matplotlib.font_manager as _fm
+
+    resolved_font = _fm.findfont(
+        _fm.FontProperties(family=frozen["rcparams"]["font.sans-serif"]),
+        fallback_to_default=False,
+    )
+    resolved_font_sha = file_sha256(resolved_font)
+
+    source_head, source_dirty = _source_head(source_tree)
+
     freetype_version = "unknown"
     freetype_build_type = "unknown"
     try:
-        from matplotlib import _ft2font as ft2
+        from matplotlib import ft2font as ft2
 
         freetype_version = ft2.__freetype_version__
         freetype_build_type = "unknown"
@@ -176,8 +188,8 @@ def build_identity(scenes: dict, scenes_path: str, source_commit: str, source_tr
         "font": {
             "family": frozen["rcparams"]["font.family"],
             "sans_serif": frozen["rcparams"]["font.sans-serif"],
-            "resolved_file": "unknown",
-            "resolved_file_sha256": "unknown",
+            "resolved_file": resolved_font,
+            "resolved_file_sha256": resolved_font_sha,
             "default_size_pt": 10.0,
         },
         "rcparams": frozen["rcparams"],
@@ -185,13 +197,15 @@ def build_identity(scenes: dict, scenes_path: str, source_commit: str, source_tr
             "tree": source_tree,
             "commit": source_commit,
             "describe": "unknown",
-            "head_matches_arg": False,
-            "dirty": False,
+            "head": source_head,
+            "head_matches_arg": source_head == source_commit,
+            "dirty": source_dirty,
             "files_sha256": {},
         },
         "oracle_source_sha256": file_sha256(__file__),
         "oracle_sources_sha256": {
             "official_text_oracle.py": file_sha256(__file__),
+            "measure.py": file_sha256(Path(__file__).with_name("measure.py")),
         },
         "units": {
             "display": "physical_pixels_bottom_left_y_up",
@@ -215,15 +229,54 @@ def main() -> int:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.font_manager as fm
-    from matplotlib import _ft2font as ft2
+    from matplotlib import ft2font
+    from matplotlib import textpath as textpath_module
 
     identity = build_identity(scenes, args.scenes, args.source_commit, args.source_tree)
 
+    manifest = json.loads(
+        Path(scenes["frozen"]["font_manifest_path"]).read_text(encoding="utf-8")
+    )
+    revision = _measure.font_revision(manifest)
+
+    font_dir = Path(scenes["frozen"]["font_dir"])
+    for face in manifest["faces"]:
+        face_path = font_dir / face["file"]
+        if face_path.exists():
+            fm.fontManager.addfont(str(face_path))
+    faces = [
+        {
+            "role": face["role"],
+            "family": face["family"],
+            "covers_han": bool(face["covers_han"]),
+            "sha256": face["sha256"],
+        }
+        for face in manifest["faces"]
+    ]
+
     measured = []
     for scene in scenes["scenes"]:
-        measured.append(measure_label(scene, fm, ft2))
+        measured.append(measure_label(scene, fm, ft2font, textpath_module, revision, faces))
 
     skipped = [r["id"] for r in scenes["rejects"]]
+
+    # Every face that shaped any label must be the file the manifest declares.
+    # A mismatch is a structure failure, not a measurement difference.
+    mismatched = sorted(
+        {
+            identity["path"]
+            for label in measured
+            for identity in label.get("face_identity", {}).values()
+            if not identity["matches"]
+        }
+    )
+    if mismatched:
+        print(
+            "error: measured font files do not match the manifest: "
+            + ", ".join(mismatched),
+            file=sys.stderr,
+        )
+        return 4
 
     oracle = {
         "schema_version": 1,

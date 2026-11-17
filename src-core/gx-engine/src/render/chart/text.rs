@@ -110,6 +110,16 @@ impl ChartTextAdapter {
         self.labels.len()
     }
 
+    /// Live label identities in slot order, for frame-to-frame comparison.
+    ///
+    /// A placement-only frame returns the same ids in the same order; a
+    /// content or style change replaces exactly the affected ids.
+    pub fn resident_ids(&self) -> Vec<TextLabelId> {
+        let mut ids: Vec<TextLabelId> = self.labels.values().map(|label| label.id).collect();
+        ids.sort_unstable_by_key(|id| (id.slot, id.generation));
+        ids
+    }
+
     /// Convert one solved chart into an ordered text batch.
     ///
     /// Every furniture piece with content — tick labels, both axis names,

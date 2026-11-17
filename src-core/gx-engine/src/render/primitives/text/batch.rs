@@ -28,6 +28,7 @@ use crate::render::primitives::text::identity::{
 };
 use crate::render::primitives::text::layout::{total_glyphs, validate_specs};
 use crate::render::primitives::text::resources::TextResources;
+use crate::render::primitives::text::stats::TextRenderStats;
 use crate::text::TextService;
 
 /// One batch transaction: prepare → encode → commit or abort.
@@ -122,23 +123,16 @@ impl TextBatchTransaction {
         if self.request.is_empty() {
             return Err(TextRenderError::EmptyOverlay);
         }
-        if self.request.labels.iter().any(|s| {
+        if let Some(label) = self.request.drawable_labels().find(|s| {
             s.rotation_degrees != 0.0 && super::rotation::quarter_turn(s.rotation_degrees).is_none()
         }) {
-            let degrees = self
-                .request
-                .labels
-                .iter()
-                .find(|s| s.rotation_degrees != 0.0)
-                .map(|s| s.rotation_degrees)
-                .unwrap_or(0.0);
-            return Err(TextRenderError::UnsupportedRotation { degrees });
+            return Err(TextRenderError::UnsupportedRotation {
+                degrees: label.rotation_degrees,
+            });
         }
 
         let mut specs = self.request.to_area_specs();
-        let visible = self.request.labels.iter().filter(|label| {
-            label.visible && label.clip.is_none_or(|clip| !super::clip::is_empty(clip))
-        });
+        let visible = self.request.drawable_labels();
         for (spec, label) in specs.iter_mut().zip(visible) {
             if label.rotation_degrees != 0.0 {
                 let transform = super::rotation::LabelTransform::from_placement(
@@ -275,5 +269,14 @@ impl TextBatchTransaction {
     /// Snapshot of the prepared metadata, if available.
     pub fn prepared(&self) -> Option<&PreparedTextBatch> {
         self.prepared_meta.as_ref()
+    }
+
+    /// Counters of the overlay this transaction owns.
+    ///
+    /// A frame coordinator that encodes the batch into its own command buffer
+    /// reads these to publish the same work a standalone overlay would report.
+    /// Returns `None` before a successful `prepare`.
+    pub fn overlay_stats(&self) -> Option<TextRenderStats> {
+        self.overlay.as_ref().map(TextOverlay::stats)
     }
 }

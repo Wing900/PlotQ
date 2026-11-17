@@ -1,4 +1,4 @@
-﻿//! Resident line/path ownership and frame command orchestration.
+//! Resident line/path ownership and frame command orchestration.
 #[cfg(feature = "experimental-depth")]
 pub(crate) mod batch;
 mod compute;
@@ -134,6 +134,16 @@ impl Stages<'_> {
 }
 
 impl LineRenderer {
+    /// Borrow the existing open frame transport for a sibling primitive.
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    pub(crate) fn shared_uploads(
+        &self,
+        plan: &LineFramePlan,
+    ) -> Result<std::cell::RefMut<'_, FrameUploads>, LineError> {
+        self.validate_plan(plan)?;
+        Ok(self.uploads.borrow_mut())
+    }
+
     /// Create pipelines for one target format and sample count.
     ///
     /// Validation errors from WGSL or pipeline creation are captured and

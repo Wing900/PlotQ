@@ -1,5 +1,12 @@
 //! Visible interactive chart host; display has no CPU image readback.
+//!
+//! Set `GX_SF01_TRACE=<path>` to record one JSON line per resize and per
+//! redraw, so a minimize/restore session leaves evidence instead of a
+//! screenshot. F9 flushes the trace to disk; closing the window flushes it
+//! too.
+mod frame_profile;
 mod scene;
+mod sf01;
 use matplotlib_gx_core::{
     draw::frame::{FrameSlot, FrameTarget},
     render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
@@ -26,6 +33,9 @@ struct App {
     stats_start: Instant,
     frames: u32,
     cpu_ms: f64,
+    trace: Option<sf01::Trace>,
+    profile: frame_profile::Profile,
+    slots: Vec<FrameSlot>,
 }
 impl App {
     fn draw(&mut self) -> scene::Result<()> {
@@ -41,25 +51,41 @@ impl App {
         self.last = Instant::now();
         if self.animate {
             self.scene.phase += dt;
-            self.dirty = true;
         }
+        let layout_changed = self.dirty;
+        let previous_lines = self.scene.lines.len();
+        let layout_started = Instant::now();
         if self.dirty {
-            let previous_lines = self.scene.lines.len();
-            self.scene.rebuild(size.width, size.height)?;
-            if let Some(renderer) = self.renderer.as_mut() {
-                for index in self.scene.lines.len()..previous_lines {
-                    renderer.remove_line(matplotlib_gx_core::model::LineId::new(index as u64 + 1));
-                }
-            }
+            self.scene.rebuild_layout(size.width, size.height)?;
             self.dirty = false;
         }
+        let layout_ms = if layout_changed {
+            layout_started.elapsed().as_secs_f64() * 1000.
+        } else {
+            0.
+        };
+        let data_started = Instant::now();
+        if self.animate || layout_changed {
+            self.scene.update_curves()?;
+        }
+        let data_ms = if self.animate || layout_changed {
+            data_started.elapsed().as_secs_f64() * 1000.
+        } else {
+            0.
+        };
         let renderer = self.renderer.as_mut().ok_or("renderer missing")?;
+        for index in self.scene.lines.len()..previous_lines {
+            renderer.remove_line(matplotlib_gx_core::model::LineId::new(index as u64 + 1));
+        }
+        let text_started = Instant::now();
         let text = self.scene.text.as_ref().ok_or("text missing")?.clone();
         let text = renderer.prepare_depth_text_batch(&mut self.scene.service, text)?;
+        let text_ms = text_started.elapsed().as_secs_f64() * 1000.;
+        let (vl, vb, vw, vh) = self.scene.viewport;
         let view = LineView::from_ranges(
             [0., size.width as f64],
             [0., size.height as f64],
-            [size.width as f64, size.height as f64],
+            [vl + vw, vb + vh],
             100.,
         )?;
         let requests = self
@@ -73,24 +99,54 @@ impl App {
                 dash: None,
             })
             .collect::<Vec<_>>();
-        let slots = (0..requests.len())
-            .map(|i| FrameSlot {
-                slot: i as u32,
-                target: FrameTarget::Line(i as u32),
-                zorder: i as f64,
-                insertion_index: i as u64,
-                clip: None,
-            })
-            .collect::<Vec<_>>();
-        let (outcome, _) =
-            renderer.draw_frame_depth_with_text_batch(&requests, &[], &slots, text)?;
+        if self.slots.len() != requests.len() {
+            self.slots = (0..requests.len())
+                .map(|i| FrameSlot {
+                    slot: i as u32,
+                    target: FrameTarget::Line(i as u32),
+                    zorder: i as f64,
+                    insertion_index: i as u64,
+                    clip: None,
+                })
+                .collect::<Vec<_>>();
+        }
+        let (outcome, report) =
+            renderer.draw_frame_depth_with_text_batch(&requests, &[], &self.slots, text)?;
         if outcome == PresentOutcome::Submitted {
             self.frames += 1;
-            self.cpu_ms += start.elapsed().as_secs_f64() * 1000.;
+            let total_ms = start.elapsed().as_secs_f64() * 1000.;
+            self.cpu_ms += total_ms;
+            if let Some(timing) = renderer.last_ordered_timing() {
+                let ms = |duration: std::time::Duration| duration.as_secs_f64() * 1000.;
+                self.profile.record(
+                    [
+                        layout_ms,
+                        data_ms,
+                        text_ms,
+                        ms(timing.acquire),
+                        ms(timing.prepare),
+                        ms(timing.encode),
+                        ms(timing.submit),
+                        ms(timing.present),
+                        total_ms,
+                    ],
+                    serde_json::json!({
+                        "curves": self.scene.curve_count,
+                        "points_per_curve": self.scene.points_per_curve,
+                        "animated": self.animate,
+                        "layout_changed": layout_changed,
+                        "shaping_calls": self.scene.service.shaping_calls(),
+                        "upload_bytes": report.as_ref().map(|report| report.upload_bytes),
+                        "planned_draws": report.as_ref().map(|report| report.planned_draws),
+                        "present_mode": format!("{:?}", renderer.present_mode()),
+                    }),
+                )?;
+            }
         }
         let elapsed = self.stats_start.elapsed().as_secs_f64();
         if elapsed >= 1. {
-            window.set_title(&format!("GX | {:.0} FPS | CPU frame {:.2} ms (incl acquire/present) | drag: pan / wheel: zoom / Space: animate / R: reset",self.frames as f64/elapsed,self.cpu_ms/self.frames.max(1) as f64));
+            let phases = self.profile.finish_interval()?;
+            window.set_title(&format!("GX | {}x{} | {:.0} submit FPS | frame {:.2} ms | data {:.2} / text {:.2} / stroke {:.2} / encode {:.2} / acquire {:.2} ms | Space: animate", self.scene.curve_count, self.scene.points_per_curve, self.frames as f64/elapsed, self.cpu_ms/self.frames.max(1) as f64, phases[1], phases[2], phases[4], phases[5], phases[3]));
             self.frames = 0;
             self.cpu_ms = 0.;
             self.stats_start = Instant::now();
@@ -134,13 +190,38 @@ impl ApplicationHandler for App {
                     eprintln!("DRAW ERROR: {e}");
                     event_loop.exit();
                 }
+                if let Some(trace) = self.trace.as_mut() {
+                    if let Some(r) = self.renderer.as_ref() {
+                        trace.record_redraw(
+                            r.window_size(),
+                            r.text_target_size(),
+                            r.skipped_frames(),
+                        );
+                    }
+                }
             }
             WindowEvent::Resized(s) => {
+                let before = self
+                    .renderer
+                    .as_ref()
+                    .map(|r| (r.window_size(), r.text_target_size()));
                 if let Some(r) = self.renderer.as_mut() {
                     if let Err(e) = r.resize(s.width, s.height) {
                         eprintln!("RESIZE ERROR: {e}");
                         event_loop.exit();
                     }
+                }
+                if let (Some(trace), Some(r)) = (self.trace.as_mut(), self.renderer.as_ref()) {
+                    trace.record(
+                        "resize",
+                        s.width,
+                        s.height,
+                        before.map(|b| b.0),
+                        before.and_then(|b| b.1),
+                        r.window_size(),
+                        r.text_target_size(),
+                        r.skipped_frames(),
+                    );
                 }
                 self.dirty = true;
             }
@@ -182,12 +263,17 @@ impl ApplicationHandler for App {
                 match event.physical_key {
                     PhysicalKey::Code(KeyCode::Space) => self.animate = !self.animate,
                     PhysicalKey::Code(KeyCode::KeyR) => {
-                        self.scene.x = [0., 10.];
-                        self.scene.y = [-1., 1.];
+                        self.scene.x = [-1.6, 1.6];
+                        self.scene.y = [-1.6, 1.6];
                         self.scene.phase = 0.;
                         self.dirty = true;
                     }
                     PhysicalKey::Code(KeyCode::Escape) => event_loop.exit(),
+                    PhysicalKey::Code(KeyCode::F9) => {
+                        if let Some(trace) = self.trace.as_mut() {
+                            let _ = trace.write();
+                        }
+                    }
                     _ => {}
                 }
             }
@@ -215,6 +301,9 @@ fn main() -> scene::Result<()> {
         stats_start: Instant::now(),
         frames: 0,
         cpu_ms: 0.,
+        trace: sf01::Trace::from_env(),
+        profile: frame_profile::Profile::new()?,
+        slots: Vec::new(),
     };
     event_loop.run_app(&mut app)?;
     Ok(())

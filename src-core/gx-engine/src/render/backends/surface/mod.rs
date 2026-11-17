@@ -2,6 +2,8 @@
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+mod scene;
 #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
 mod text;
 
@@ -28,6 +30,69 @@ pub enum PresentOutcome {
     Skipped,
 }
 
+/// Result a host or test can force for the next surface acquisition.
+///
+/// The window system decides these outcomes in production; a headless test
+/// cannot make a real surface report `Lost` on demand. Injecting the outcome
+/// keeps the frame's reaction to it assertable without a window.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SurfaceAcquire {
+    /// A usable texture was acquired.
+    Success,
+    /// A usable texture was acquired, and the surface should be reconfigured.
+    Suboptimal,
+    /// The surface no longer matches the window; reconfigure and skip.
+    Outdated,
+    /// No texture became available in time.
+    Timeout,
+    /// The window is not visible.
+    Occluded,
+    /// The surface was lost and the renderer must be recreated.
+    Lost,
+    /// The acquisition failed validation.
+    Validation,
+}
+
+/// What one acquisition attempt produced.
+///
+/// `Skipped` and `Failed` are terminal for the frame: nothing is encoded,
+/// submitted or presented. `Frame` carries the acquired texture.
+pub(crate) enum Acquired {
+    Frame(wgpu::SurfaceTexture),
+    Skipped,
+    Failed(RenderError),
+}
+
+/// Reaction the frame takes to one acquisition result.
+///
+/// Every acquisition path in this backend reads the reaction from here, so the
+/// injected and the real outcome cannot drift apart.
+pub(crate) fn acquire_reaction(outcome: SurfaceAcquire) -> AcquireReaction {
+    match outcome {
+        SurfaceAcquire::Success => AcquireReaction::Draw { reconfigure: false },
+        SurfaceAcquire::Suboptimal => AcquireReaction::Draw { reconfigure: true },
+        SurfaceAcquire::Outdated => AcquireReaction::Skip { reconfigure: true },
+        SurfaceAcquire::Timeout | SurfaceAcquire::Occluded => {
+            AcquireReaction::Skip { reconfigure: false }
+        }
+        SurfaceAcquire::Lost => AcquireReaction::Fail("surface lost; recreate the window renderer"),
+        SurfaceAcquire::Validation => {
+            AcquireReaction::Fail("surface acquisition failed validation")
+        }
+    }
+}
+
+/// What a frame does with one acquisition result.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum AcquireReaction {
+    /// Encode and submit, optionally requesting a reconfigure afterwards.
+    Draw { reconfigure: bool },
+    /// Encode nothing, optionally requesting a reconfigure afterwards.
+    Skip { reconfigure: bool },
+    /// Abort the frame with a surface error.
+    Fail(&'static str),
+}
+
 /// CPU phases measured for one surface frame.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct SurfaceTiming {
@@ -41,8 +106,27 @@ pub struct SurfaceTiming {
     pub total: Duration,
 }
 
+/// CPU intervals of an ordered window frame; no interval measures GPU execution.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct OrderedSurfaceTiming {
+    /// Surface acquisition, including any queue backpressure observed there.
+    pub acquire: Duration,
+    /// Stroke planning, packing and upload preparation.
+    pub prepare: Duration,
+    /// Compute, stroke, text and presentation-bridge command encoding.
+    pub encode: Duration,
+    /// Upload recovery and queue submission, excluding command encoding.
+    pub submit: Duration,
+    /// Queue presentation call.
+    pub present: Duration,
+    /// Whole ordered draw call, excluding the caller's text preparation.
+    pub total: Duration,
+}
+
 /// GPU-only window presentation. The host owns the window and event loop.
 pub struct SurfaceRenderer<'window> {
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    scene: Option<crate::render::backends::scene::SceneResources>,
     present_modes: Vec<wgpu::PresentMode>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     depth_text: Option<crate::render::primitives::text::TextResources>,
@@ -58,6 +142,11 @@ pub struct SurfaceRenderer<'window> {
     reconfigure: bool,
     last_line_stats: Option<LineDrawStats>,
     last_frame_stats: Option<LineFrameStats>,
+    injected_acquire: Option<SurfaceAcquire>,
+    injected_draw: bool,
+    skipped_frames: u64,
+    #[cfg(feature = "experimental-depth")]
+    last_ordered_timing: Option<OrderedSurfaceTiming>,
     #[cfg(feature = "experimental-depth")]
     depth: Option<crate::render::backends::offscreen::depth::DepthRoute>,
     #[cfg(feature = "experimental-depth")]
@@ -140,6 +229,8 @@ impl<'window> SurfaceRenderer<'window> {
         );
         surface.configure(&device, &surface_config);
         Ok(Self {
+            #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+            scene: None,
             present_modes: capabilities.present_modes,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
@@ -155,6 +246,11 @@ impl<'window> SurfaceRenderer<'window> {
             reconfigure: false,
             last_line_stats: None,
             last_frame_stats: None,
+            injected_acquire: None,
+            injected_draw: false,
+            skipped_frames: 0,
+            #[cfg(feature = "experimental-depth")]
+            last_ordered_timing: None,
             #[cfg(feature = "experimental-depth")]
             depth: None,
             #[cfg(feature = "experimental-depth")]
@@ -198,6 +294,82 @@ impl<'window> SurfaceRenderer<'window> {
     /// Actual configured presentation mode.
     pub fn present_mode(&self) -> wgpu::PresentMode {
         self.config.present_mode
+    }
+
+    /// Force the outcome of the next acquisition, or resume the real surface.
+    ///
+    /// The injection is consumed by the next `draw_*` call. `Timeout`,
+    /// `Occluded` and `Outdated` skip the frame with no submission; `Lost` and
+    /// `Validation` return [`RenderError::Surface`]. An injected `Success` or
+    /// `Suboptimal` also skips, because no real texture backs it, and only
+    /// reports the reaction; `None` restores the real surface.
+    pub fn set_next_acquire(&mut self, outcome: Option<SurfaceAcquire>) {
+        self.injected_acquire = outcome;
+    }
+
+    /// The pending injected acquisition outcome, if any.
+    pub fn next_acquire(&self) -> Option<SurfaceAcquire> {
+        self.injected_acquire
+    }
+
+    /// Whether the last frame was skipped because an injected `Success` or
+    /// `Suboptimal` had no real texture behind it.
+    ///
+    /// `PresentOutcome::Skipped` alone cannot separate "the window system
+    /// refused the frame" from "the test forced a draw reaction". This flag
+    /// reports the injected draw case, and is cleared by the next frame.
+    pub fn last_acquire_was_injected(&self) -> bool {
+        self.injected_draw
+    }
+
+    /// Acquire one frame texture, honouring a pending injection.
+    ///
+    /// The injection is consumed by the call, so one forced outcome affects
+    /// exactly one frame.
+    pub(crate) fn acquire(&mut self) -> Acquired {
+        self.injected_draw = false;
+        if let Some(outcome) = self.injected_acquire.take() {
+            // An injected success has no real texture behind it, so the frame
+            // reports the reaction only and never fakes a present.
+            return match acquire_reaction(outcome) {
+                AcquireReaction::Fail(message) => {
+                    Acquired::Failed(RenderError::Surface(message.into()))
+                }
+                AcquireReaction::Skip { reconfigure } => {
+                    self.reconfigure |= reconfigure;
+                    Acquired::Skipped
+                }
+                AcquireReaction::Draw { reconfigure } => {
+                    self.reconfigure |= reconfigure;
+                    self.injected_draw = true;
+                    Acquired::Skipped
+                }
+            };
+        }
+        let (frame, outcome) = match self.surface.get_current_texture() {
+            wgpu::CurrentSurfaceTexture::Success(frame) => (Some(frame), SurfaceAcquire::Success),
+            wgpu::CurrentSurfaceTexture::Suboptimal(frame) => {
+                (Some(frame), SurfaceAcquire::Suboptimal)
+            }
+            wgpu::CurrentSurfaceTexture::Outdated => (None, SurfaceAcquire::Outdated),
+            wgpu::CurrentSurfaceTexture::Timeout => (None, SurfaceAcquire::Timeout),
+            wgpu::CurrentSurfaceTexture::Occluded => (None, SurfaceAcquire::Occluded),
+            wgpu::CurrentSurfaceTexture::Lost => (None, SurfaceAcquire::Lost),
+            wgpu::CurrentSurfaceTexture::Validation => (None, SurfaceAcquire::Validation),
+        };
+        match acquire_reaction(outcome) {
+            AcquireReaction::Fail(message) => {
+                Acquired::Failed(RenderError::Surface(message.into()))
+            }
+            AcquireReaction::Skip { reconfigure } => {
+                self.reconfigure |= reconfigure;
+                Acquired::Skipped
+            }
+            AcquireReaction::Draw { reconfigure } => {
+                self.reconfigure |= reconfigure;
+                frame.map_or(Acquired::Skipped, Acquired::Frame)
+            }
+        }
     }
 
     /// Work reported by the most recent successful line prepare.
@@ -356,6 +528,14 @@ impl<'window> SurfaceRenderer<'window> {
         timed: bool,
     ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
         let started = timed.then(Instant::now);
+        // A frame that encodes nothing must not leave the previous frame's
+        // counters readable as if they described this one.
+        self.last_line_stats = None;
+        self.last_frame_stats = None;
+        #[cfg(feature = "experimental-depth")]
+        {
+            self.last_ordered_timing = None;
+        }
         if self.suspended {
             return Ok((PresentOutcome::Skipped, skipped_timing(started, None)));
         }
@@ -363,35 +543,16 @@ impl<'window> SurfaceRenderer<'window> {
             self.resize(self.config.width, self.config.height)?;
         }
         let acquire_started = timed.then(Instant::now);
-        let frame = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(frame) => frame,
-            wgpu::CurrentSurfaceTexture::Suboptimal(frame) => {
-                self.reconfigure = true;
-                frame
-            }
-            wgpu::CurrentSurfaceTexture::Outdated => {
-                self.reconfigure = true;
+        let frame = match self.acquire() {
+            Acquired::Frame(frame) => frame,
+            Acquired::Skipped => {
+                self.skipped_frames += 1;
                 return Ok((
                     PresentOutcome::Skipped,
                     skipped_timing(started, acquire_started),
                 ));
             }
-            wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
-                return Ok((
-                    PresentOutcome::Skipped,
-                    skipped_timing(started, acquire_started),
-                ));
-            }
-            wgpu::CurrentSurfaceTexture::Lost => {
-                return Err(RenderError::Surface(
-                    "surface lost; recreate the window renderer".into(),
-                ));
-            }
-            wgpu::CurrentSurfaceTexture::Validation => {
-                return Err(RenderError::Surface(
-                    "surface acquisition failed validation".into(),
-                ));
-            }
+            Acquired::Failed(error) => return Err(error),
         };
         let acquire = acquire_started
             .map(|time| time.elapsed())
@@ -508,4 +669,97 @@ fn check_size(device: &wgpu::Device, width: u32, height: u32) -> Result<(), Rend
         )));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{AcquireReaction, SurfaceAcquire, acquire_reaction};
+
+    const ALL: [SurfaceAcquire; 7] = [
+        SurfaceAcquire::Success,
+        SurfaceAcquire::Suboptimal,
+        SurfaceAcquire::Outdated,
+        SurfaceAcquire::Timeout,
+        SurfaceAcquire::Occluded,
+        SurfaceAcquire::Lost,
+        SurfaceAcquire::Validation,
+    ];
+
+    #[test]
+    fn only_a_live_surface_draws_the_frame() {
+        for outcome in ALL {
+            let draws = matches!(acquire_reaction(outcome), AcquireReaction::Draw { .. });
+            let expected = matches!(
+                outcome,
+                SurfaceAcquire::Success | SurfaceAcquire::Suboptimal
+            );
+            assert_eq!(draws, expected, "{outcome:?} draw reaction");
+        }
+    }
+
+    #[test]
+    fn a_skipped_frame_never_submits() {
+        for outcome in ALL {
+            if let AcquireReaction::Skip { .. } = acquire_reaction(outcome) {
+                assert!(
+                    matches!(
+                        outcome,
+                        SurfaceAcquire::Outdated
+                            | SurfaceAcquire::Timeout
+                            | SurfaceAcquire::Occluded
+                    ),
+                    "{outcome:?} must not skip"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_lost_or_invalid_surface_is_a_typed_surface_error() {
+        for outcome in ALL {
+            match acquire_reaction(outcome) {
+                AcquireReaction::Fail(message) => {
+                    assert!(
+                        matches!(outcome, SurfaceAcquire::Lost | SurfaceAcquire::Validation),
+                        "{outcome:?} must not fail"
+                    );
+                    assert!(!message.is_empty(), "{outcome:?} needs a reason");
+                }
+                AcquireReaction::Draw { .. } | AcquireReaction::Skip { .. } => assert!(
+                    !matches!(outcome, SurfaceAcquire::Lost | SurfaceAcquire::Validation),
+                    "{outcome:?} must fail"
+                ),
+            }
+        }
+    }
+
+    #[test]
+    fn only_an_outdated_or_suboptimal_surface_requests_a_reconfigure() {
+        for outcome in ALL {
+            let reconfigure = match acquire_reaction(outcome) {
+                AcquireReaction::Draw { reconfigure } | AcquireReaction::Skip { reconfigure } => {
+                    reconfigure
+                }
+                AcquireReaction::Fail(_) => false,
+            };
+            let expected = matches!(
+                outcome,
+                SurfaceAcquire::Suboptimal | SurfaceAcquire::Outdated
+            );
+            assert_eq!(reconfigure, expected, "{outcome:?} reconfigure request");
+        }
+    }
+
+    #[test]
+    fn a_skipped_reaction_never_claims_a_commit() {
+        for outcome in ALL {
+            if let AcquireReaction::Skip { .. } = acquire_reaction(outcome) {
+                assert_ne!(
+                    outcome,
+                    SurfaceAcquire::Success,
+                    "a successful acquisition must reach the encoder"
+                );
+            }
+        }
+    }
 }

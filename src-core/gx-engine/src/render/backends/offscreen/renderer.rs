@@ -23,6 +23,8 @@ use crate::render::primitives::text::{TextRenderStats, TextResources};
 /// Reusable offscreen target: one instance, adapter, device, queue, line entry
 /// and fixed-size target textures live for the renderer's whole lifetime.
 pub struct OffscreenRenderer {
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    pub(crate) scene: Option<crate::render::backends::scene::SceneResources>,
     pub(crate) info: RendererInfo,
     pub(crate) device: wgpu::Device,
     pub(crate) queue: wgpu::Queue,

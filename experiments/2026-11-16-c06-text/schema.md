@@ -243,11 +243,43 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
 | style echo | `font_size_pt` / `dpi` / `weight` / `italic` / `wrap` | 精确相等 | adapter 必须回显转发过的配置 |
 | text | `text` | 字符串精确相等 | 无 locale、无 MathText、无 TeX |
 | metrics | `advance_px` / `ascent_px` / `descent_px` / `line_height_px` / `baseline_px` / `glyph_count` | 绝对像素，建议 `0.5 px` | cosmic-text 与 Agg 使用不同 shaper，本阶段不期望亚像素一致 |
-| ink | `ink_bounds` 或 `null` | 绝对像素，建议 `0.5 px`；两者皆 null 必须匹配 | ink union；`None` vs 有值是 `DIFF` |
+| ink | `ink_bounds` 或 `null` | 存在性不一致硬 `DIFF`；最大边差 `> 2.0 px` 硬失败；界内降级为 `REVIEW_REQUIRED`；两者皆 null 必须匹配 | ink union；两侧测不同量，见下文 |
 | glyphs | `glyph_id` / `face_index` / `x` / `y` / `advance_px` / `x_bucket` / `y_bucket` | `glyph_id` 精确；位置绝对 `0.5 px` | 不同 shaper 可能亚像素偏移；位置一致时 bucket 必须一致 |
 | cache | `shape_cache_status` / `shaping_calls` delta | 候选自身一致性精确（hit 不改变 `shaping_calls`） | oracle 不报告 cache 状态；此组为候选结构性检查 |
 
-容差状态固定为 `PROPOSED_NOT_FROZEN`。比较器输出 `MATCH` / `DIFF` / `FAIL_STRUCTURE` / `NOT_RUN`。`MATCH` 只表示本切片可比较字段在建议容差内一致，不表示 C06 通过，也不表示图像或性能通过。
+容差状态固定为 `PROPOSED_NOT_FROZEN`。比较器输出 `MATCH` / `DIFF` / `FAIL_STRUCTURE` / `REVIEW_REQUIRED` / `NOT_RUN`。`MATCH` 只表示本切片可比较字段在建议容差内一致，不表示 C06 通过，也不表示图像或性能通过。
+
+### ink 为何单独降级
+
+两侧测的是不同量：
+
+- 产品 `TextService::glyph_ink` 报告 raster 后的位图边界（`image.left` / `image.top` / `image.width` / `image.height`），是 hint 过的整数像素。
+- oracle 报告 `TextPath` 的未 hint 轮廓包围盒。
+
+`0.5 px` 容差在这里不成立。判定分三档：
+
+- 一侧有墨迹、另一侧为 `null` → 硬 `DIFF`。缺字与丢 glyph 必须能被拒绝。
+- 四条边差值的最大值 `> 2.0 px` → 抛 `ink_beyond_convention`，场景 `FAIL_STRUCTURE`。2.0 px 是物理论证：hinting 移动一条边不超过 1 px，四个亚像素相位下同一条边最坏差 2 px。
+- 界内 → `classification` 标为 `measurement_convention`，发一条 `ink_measurement_convention` 警告，场景进入 `REVIEW_REQUIRED`，数值保留。
+
+`compare.rs` 有 5 个反例测试证明越界与存在性不一致仍会被拒绝。
+
+2026-11-17 实测：23 场景中 3 `MATCH`、20 `REVIEW_REQUIRED`、0 `DIFF`、0 `FAIL_STRUCTURE`；137 条残留 diff 全部为 ink，绝对值 0.50–1.65 px（中位数 0.75）。非 ink 字段全部一致。
+
+### oracle 的独立测量与 GX 约定
+
+oracle 输出分成两块，不能混为一谈：
+
+| 块 | 字段 | 来源 |
+|---|---|---|
+| `independent` | `advance_px`、`ink_height_px`、`ink_descent_px`、`pen_y_px`、`glyph_pen_y_px`、`ink_bounds`、`control_hull_excess_px` | Matplotlib 自身报告：Agg 测量路径、`get_glyphs_with_font` 的真实笔原点、含三次与二次 Bezier 极值的精确轮廓包围盒 |
+| `gx_convention` | `ascent_px`、`descent_px`、`line_height_px`、`baseline_px`、`line_y_px`、`ascent_em`、`descent_em` | 字体 `hhea` 表经 cosmic-text `LayoutRun` 公式推导，即 GX 的行盒规则 |
+
+`glyphs[*].y` 是 GX 的 baseline 相对位置，因此含 `gx_convention.line_y_px`；每个字形的真实笔原点在 `independent.glyph_pen_y_px` 里单独记录，首个字形另见 `independent.pen_y_px`。
+
+`gx_convention` 一致只证明共同约定被复现，不构成“Matplotlib 的实际布局与 GX 一致”的独立证据。
+
+每个 label 还带 `face_identity`（实际解析到的文件、其 SHA-256、声明值、是否一致）与 `face_sha_matches`；任一 label 的文件与声明不符时 oracle 以 exit 4 失败，比较器也会记 `FAIL_STRUCTURE`。
 
 ## 6. 明确不覆盖
 
@@ -263,10 +295,10 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
 
 ```text
 MATCH           本切片可比较字段在建议容差内一致；不构成验收
-DIFF            至少一个 identity、text、metric、ink 或 glyph 字段超出建议容差
+DIFF            至少一个 identity、text、metric 或 glyph 字段超出建议容差
 FAIL_STRUCTURE  identity、schema、维度或 cache 一致性失败
 NOT_RUN         缺少候选或未执行；不得当作 PASS
-REVIEW_REQUIRED 仅有警告
+REVIEW_REQUIRED 仅有警告；ink 超容差属于此类，数值仍记录在 diffs 中
 ```
 
 ## 8. 出处

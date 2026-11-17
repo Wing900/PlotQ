@@ -280,11 +280,15 @@ pub(crate) struct LabelOutput {
     pub(crate) metrics: Option<MetricsOutput>,
     #[serde(default)]
     pub(crate) ink_bounds: Option<InkOutput>,
+    /// Whether every measured font file matched its declared digest.
+    #[serde(default)]
+    pub(crate) face_sha_matches: Option<bool>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub(crate) struct StyleKeyOutput {
-    pub(crate) font_revision: u64,
+    #[serde(default)]
+    pub(crate) font_revision: Option<u64>,
     pub(crate) font_size_px_bits: u64,
     pub(crate) weight: u16,
     pub(crate) italic: bool,

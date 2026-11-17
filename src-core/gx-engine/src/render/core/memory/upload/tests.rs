@@ -76,6 +76,86 @@ fn repeated_commit_and_abort_are_no_ops() {
     assert_eq!(uploads.token(), None);
 }
 
+/// R1-3: a recovery carrying both buffer spans and a texture region fills the
+/// slot in one mapped window, then encodes both copies.
+///
+/// The defect was calling `get_mapped_range_mut` a second time after the slot
+/// had already been unmapped, so the texture rows were never written. This
+/// stages the mixed work and checks the call succeeds and the slot is handed
+/// off exactly once.
+#[cfg(feature = "gpu-image")]
+#[test]
+#[ignore = "requires DX12 hardware; run with --ignored"]
+fn mixed_buffer_and_texture_recovery_fills_one_window() -> Result<(), Box<dyn std::error::Error>> {
+    let (device, _queue) = test_device()?;
+    let mut uploads = FrameUploads::new();
+    let token = token(1);
+    uploads.begin_frame(token, &device);
+
+    // A buffer span.
+    let buffer = device.create_buffer(&wgpu::BufferDescriptor {
+        label: Some("recovery buffer"),
+        size: 64,
+        usage: wgpu::BufferUsages::COPY_DST,
+        mapped_at_creation: false,
+    });
+    uploads.spans.push(Span {
+        target: Some(buffer.clone()),
+        offset: 0,
+        start: 0,
+        len: 16,
+        source: UploadSource::Other,
+        payload: None,
+        dropped: false,
+    });
+    uploads.arena.extend_from_slice(&[7u8; 16]);
+
+    // A 4x4 R32Float texture region.
+    let texture = device.create_texture(&wgpu::TextureDescriptor {
+        label: Some("recovery texture"),
+        size: wgpu::Extent3d {
+            width: 4,
+            height: 4,
+            depth_or_array_layers: 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: wgpu::TextureDimension::D2,
+        format: wgpu::TextureFormat::R32Float,
+        usage: wgpu::TextureUsages::COPY_DST,
+        view_formats: &[],
+    });
+    let start = align_up(uploads.arena.len() as u64) as usize;
+    uploads.arena.resize(start, 0);
+    uploads.arena.extend_from_slice(&[1u8; 64]);
+    let pitch = texture_row_pitch(4, 4).ok_or("pitch")?;
+    uploads.textures.push(TextureOperation {
+        target: TextureTarget {
+            texture,
+            origin: wgpu::Origin3d::ZERO,
+        },
+        start,
+        len: 64,
+        width: 4,
+        height: 4,
+        texel_bytes: 4,
+        pitch,
+    });
+
+    // Abort parks the mixed work; the recovery then stages it.
+    uploads.abort_frame(token);
+    let work = uploads.take_recovery().ok_or("no recovery work")?;
+    assert!(!work.is_empty());
+    assert_eq!(work.copies.len(), 1);
+    assert_eq!(work.textures.len(), 1);
+
+    let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
+        label: Some("recovery test"),
+    });
+    assert!(uploads.stage_recovery(&work, &mut encoder));
+    Ok(())
+}
+
 fn test_device() -> Result<(wgpu::Device, wgpu::Queue), Box<dyn std::error::Error>> {
     let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
     descriptor.backends = wgpu::Backends::DX12;

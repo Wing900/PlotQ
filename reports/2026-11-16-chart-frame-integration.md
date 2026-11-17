@@ -57,6 +57,16 @@ Surface 仅完成静态接线，窗口运行、Resize、中文、反向坐标和
 
 遵守用户约束，未执行 cargo test、GPU、图像与性能实验。尚无最终 PNG 或窗口截图，不能声明视觉验收通过。Surface 公共接线完成；窗口示例宿主和自动截图尚未补齐。
 
+## 修订（2026-11-17）
+
+已有人工窗口预览，自动交互验收待补。`--bench` 只存在于主二进制，没有交互式 bench；此前"未实现自动截图或性能测量"的说法已过期，静态 Release 帧数据见上表。
+
+最小化/还原（`SF01`）需要人工观察，自动化无法替代，在 C05/C06 收尾清单中标记 `MANUAL_REQUIRED`。自动化交互矩阵仍未建立。
+
+本轮收尾记录：`output/2026-11-17/c05-c06-closure-160937/`，结论见 `reports/2026-11-17-c05-c06-closure.md`。
+
+2026-11-17 获得运行授权后，组 1 CPU 契约 175 项、组 2 T3 GPU 31 项与 `gpu_image` 28 项均通过；`gpu_fill_contract` 因 Fill/Image 轮次未完成的 `SceneFrame` 改动无法编译，`SC01`（文字与 Fill/Image 同帧）标记 `BLOCKED`。窗口交互仍需一次人工会话。
+
 ## 后续验证
 
 明确授权后运行示例，检查 Y 名称 Pivot、Offset 位置、Glyph Bearing、半透明 Clip 边缘。Quarter-turn Mask 缓存沿用 Glyph Identity；连续角度、自有 GPU Transform / T4 持久实例仍属后续任务。

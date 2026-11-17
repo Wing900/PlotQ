@@ -8,6 +8,10 @@
 //!
 //! Primitives are horizontal peers: no primitive imports another.
 
+#[cfg(feature = "gpu-fill")]
+pub mod fill;
+#[cfg(feature = "gpu-image")]
+pub mod image;
 pub mod stroke;
 #[cfg(feature = "text")]
 pub mod text;

@@ -4,6 +4,9 @@
 /tmp/*
 !/tmp/.gitkeep
 /target/
+# Standalone experiments keep generated evidence/builds locally.
+/experiments/**/output/
+/experiments/**/target/
 /.venv/
 /.venv-baseline/
 __pycache__/

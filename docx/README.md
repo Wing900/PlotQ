@@ -1,5 +1,7 @@
 # GX 开发手册
 
+**当前唯一派发入口：[31：原生二维图元底座执行任务书](31-native-primitive-foundation-execution.md)。** 内含依赖图、文件边界、S0–S5 顺序与条件处理表。C07 后置，玩具停止投入；旧文档的默认运行授权不覆盖用户最新“未经要求不启动测试”的约束。
+
 本目录使用 Markdown，名称 `docx/` 按项目约定保留。面向第一次接手项目的开发者，也作为每日开发入口。
 
 2026-11-16 下一阶段：[Fill / Marker / Image 算法调研情境](25-fill-marker-image-research-context.md)。该文说明现有调度原理、三类图元的研究问题及后续三路实验设计。后续派发计划默认允许任务相关测试、GPU 对照与测速，授权规则见 [开发流程](03-development-workflow.md)。
@@ -41,6 +43,10 @@
 24. [Render Core / Primitives 解耦计划](24-render-core-primitives-decoupling.md)：旧路线删除后的目标目录、Core/Primitive/Backend 单向依赖、Frame Transaction 与 Target Contract、分批迁移和代码规模闸门。
 
 ## 文档职责
+
+27. [Fill 产品共享调度接入](27-fill-product-integration.md)：共享资源、混合顺序、事务、冷/热测速端点与待验收项。
+28. [Image 产品接入](28-image-product-integration.md)：纹理事务、Scene 排序、Offscreen/Surface 出口与待验收项。
+29. [C05/C06 基础切片收尾任务书](29-c05-c06-closure-execution.md)：联合验收表、执行入口、静态检查与交接要求；本轮结果见 [收尾报告](../reports/2026-11-17-c05-c06-closure.md)。
 
 - `docx/`：当前有效的设计、规则、流程；随项目演进更新。
 - `reports/`：带日期的实验事实、失败结论、验收、ADR 和交接；历史结论追加修订。

@@ -10,6 +10,7 @@
 //! no report. A failed depth frame aborts its compute marks; a submitted frame
 //! commits them and publishes the report. No CPU readback happens on this path.
 
+use super::OrderedSurfaceTiming;
 use crate::draw::frame::FrameSlot;
 use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, check_slots, check_support,
@@ -19,8 +20,15 @@ use crate::render::primitives::stroke::{
     CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo,
 };
 use crate::render::{PresentOutcome, RenderError, SurfaceRenderer};
+use std::time::Instant;
 
 impl SurfaceRenderer<'_> {
+    /// CPU phase timings of the last successfully submitted ordered stroke frame.
+    /// Skipped and failed attempts clear the previous receipt.
+    pub fn last_ordered_timing(&self) -> Option<OrderedSurfaceTiming> {
+        self.last_ordered_timing
+    }
+
     /// Select the instanced short-line fast path for the depth route.
     ///
     /// The default is [`LineInstancing::Off`], so every existing caller keeps
@@ -106,7 +114,11 @@ impl SurfaceRenderer<'_> {
             crate::render::primitives::text::TextBatchTransaction,
         >,
     ) -> Result<(PresentOutcome, Option<DepthFrameReport>), RenderError> {
+        let started = Instant::now();
+        self.last_ordered_timing = None;
         self.last_depth_report = None;
+        self.last_frame_stats = None;
+        self.last_line_stats = None;
         if self.suspended {
             return Ok((PresentOutcome::Skipped, None));
         }
@@ -116,30 +128,16 @@ impl SurfaceRenderer<'_> {
         check_support(self.samples, self.background_srgb8, lines, paths)
             .map_err(RenderError::DepthUnsupported)?;
         check_slots(lines, paths, slots).map_err(RenderError::DepthUnsupported)?;
-        let frame = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(frame) => frame,
-            wgpu::CurrentSurfaceTexture::Suboptimal(frame) => {
-                self.reconfigure = true;
-                frame
-            }
-            wgpu::CurrentSurfaceTexture::Outdated => {
-                self.reconfigure = true;
+        let acquire_started = Instant::now();
+        let frame = match self.acquire() {
+            crate::render::backends::surface::Acquired::Frame(frame) => frame,
+            crate::render::backends::surface::Acquired::Skipped => {
+                self.skipped_frames += 1;
                 return Ok((PresentOutcome::Skipped, None));
             }
-            wgpu::CurrentSurfaceTexture::Timeout | wgpu::CurrentSurfaceTexture::Occluded => {
-                return Ok((PresentOutcome::Skipped, None));
-            }
-            wgpu::CurrentSurfaceTexture::Lost => {
-                return Err(RenderError::Surface(
-                    "surface lost; recreate the window renderer".into(),
-                ));
-            }
-            wgpu::CurrentSurfaceTexture::Validation => {
-                return Err(RenderError::Surface(
-                    "surface acquisition failed validation".into(),
-                ));
-            }
+            crate::render::backends::surface::Acquired::Failed(error) => return Err(error),
         };
+        let acquire = acquire_started.elapsed();
         let view = frame
             .texture
             .create_view(&wgpu::TextureViewDescriptor::default());
@@ -173,6 +171,7 @@ impl SurfaceRenderer<'_> {
             height: self.config.height,
             sample_count: 4,
         };
+        let prepare_started = Instant::now();
         let plan = self.line.prepare_frame_depth(
             &self.device,
             &self.queue,
@@ -181,22 +180,36 @@ impl SurfaceRenderer<'_> {
             paths,
             slots,
         )?;
+        let prepare = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
         self.last_depth_report = None;
 
+        let encode_started = Instant::now();
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX depth window encoder"),
             });
-        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let compute = match self.line.encode_compute_tracked(&mut encoder, &plan) {
+            Ok(compute) => compute,
+            Err(error) => {
+                self.line.abort_compute_validated(&plan);
+                return Err(error.into());
+            }
+        };
         let route = self.depth.as_mut().ok_or(RenderError::InvalidSize)?;
-        let mut report = route.encode(
+        let mut report = match route.encode(
             &mut self.line,
             &mut encoder,
             &plan,
             encoded_clear(self.background_srgb8),
-        )?;
+        ) {
+            Ok(report) => report,
+            Err(error) => {
+                self.line.abort_compute_validated(&plan);
+                return Err(error);
+            }
+        };
         report.compute_calls = compute
             .curve_compute_calls
             .saturating_add(compute.dash_compute_calls);
@@ -223,22 +236,36 @@ impl SurfaceRenderer<'_> {
             self.line.abort_compute_validated(&plan);
             return Err(error);
         }
+        let commands = encoder.finish();
+        let encode = encode_started.elapsed();
+        let submit_started = Instant::now();
         crate::render::backends::upload_recovery::submit_upload_recovery(
             &mut self.line,
             &self.device,
             &self.queue,
         );
-        self.queue.submit([encoder.finish()]);
+        self.queue.submit([commands]);
+        let submit = submit_started.elapsed();
         #[cfg(feature = "gpu-text")]
         if let Some(transaction) = text {
             transaction.commit_after_encode()?;
         }
         self.line.commit_submission_validated(&self.queue, &plan);
+        let present_started = Instant::now();
         self.queue.present(frame);
+        let present = present_started.elapsed();
         self.last_depth_report = Some(report.clone());
         // The ordinary frame statistics describe the sRGB target this entry
         // never encoded.
         self.last_frame_stats = None;
+        self.last_ordered_timing = Some(OrderedSurfaceTiming {
+            acquire,
+            prepare,
+            encode,
+            submit,
+            present,
+            total: started.elapsed(),
+        });
         Ok((PresentOutcome::Submitted, Some(report)))
     }
 }

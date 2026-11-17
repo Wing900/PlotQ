@@ -41,6 +41,8 @@ pub(crate) use crate::render::core::target::encoded_clear;
 pub(crate) use present::DepthPresent;
 pub use route::DepthFrameReport;
 pub(crate) use route::DepthRoute;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+pub(crate) use route::SceneEncoding;
 pub use select::{DepthUnsupported, check_slots, check_support};
 
 /// Painter-rank capacity of the depth encoding.

@@ -371,9 +371,7 @@ impl TextService {
         let mut ink_cache: std::collections::HashMap<(u8, u16), Option<GlyphInk>> =
             std::collections::HashMap::new();
 
-        let mut runs = 0usize;
         for run in buffer.layout_runs() {
-            runs += 1;
             advance_px = advance_px.max(f64::from(run.line_w));
             ascent_px = ascent_px.max(f64::from(run.line_y));
             descent_px = descent_px.max(f64::from(run.line_height - run.line_y));
@@ -404,10 +402,12 @@ impl TextService {
             }
         }
 
-        // A layout with no run at all (for example an empty string) still has
-        // a defined line box: the font's ascent and descent at this size, with
-        // the baseline at the ascent.
-        if runs == 0 {
+        // A layout with no glyph still has a defined line box: the font's
+        // ascent and descent at this size, with the baseline at the ascent.
+        // cosmic-text emits a placeholder run for an empty line with zero
+        // ascent and descent, which would otherwise split the line height
+        // evenly and place the baseline in the middle.
+        if glyphs.is_empty() {
             let (font_ascent, font_descent) = self.font_line_box(style)?;
             ascent_px = font_ascent;
             descent_px = font_descent;

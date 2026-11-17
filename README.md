@@ -1,5 +1,11 @@
 # Matplotlib-GX
 
+**当前执行：原生二维图元底座接入。** 按 [31：执行任务书与依赖图](docx/31-native-primitive-foundation-execution.md) 连续完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
+
+**2026-11-17 Image 产品接入（PARTIAL）。** `gpu-image` 已接入共享 FrameUploads 纹理事务、Scene 排序与 Offscreen/Surface 出口；7 种 Feature 组合编译零警告，fmt/clippy 全绿，CPU 契约 16 项通过。产品像素（Agg 3.11.2 对照）、设备生命周期与 Release 性能矩阵 **NOT_RUN**，自检退出 1。见 [报告](reports/2026-11-17-image-product-integration.md) 与 [设计](docx/28-image-product-integration.md)。
+
+**2026-11-17 Fill 产品验证：** `gpu-fill` 已接入共享 FrameUploads、Ordered MSAA 和 Offscreen/Surface 出口。定向 CPU 3 项、GPU 4 项通过；1000 区域静态完成 p50 **0.3449 ms**，1 Draw，热帧上传 0。慢帧、启动成本与待验收项见 [运行报告](reports/2026-11-17-fill-product-validation.md)，架构见 [接入设计](docx/27-fill-product-integration.md)。
+
 **当前执行：[Render Core / Primitives 解耦计划](docx/24-render-core-primitives-decoupling.md)。** D0–D7 已完成：`render/` 现为 core（target/memory/diagnostics）、primitives（stroke/text）与 backends（offscreen/surface/readback）三层；`OffscreenRenderer`、产品 Submit 与 Upload Recovery 均归 Backend。D7 将 Frame Plan、Stroke Resources、Frame Upload 和 Offscreen Draw 按职责拆开，提交为 `af1837a`、`12bab43`、`ebdab0c`、`0f4181c`。迁移阶段未修改描边数学、Shader ABI、颜色契约或性能阈值。
 
 **2026-11-15 旧透明路线已退役。** 产品树已删除 `render/composite/`、`render/coverage/`、`line/coverage.rs`、`experimental-composite`、`LayerPaint`、`TransparentStrategy/Auto/Fallback` 与 Offscreen/Surface 旧入口。删除后 Feature Matrix、Workspace 测试、Depth GPU 6项、Text+Depth GPU 31项通过；T3 新证据保持单帧1 submit，三个透明场景的预乘不变量成立且双导出路径最大差为0。见[退役报告](reports/2026-11-15-composite-retirement.md)。
@@ -8,7 +14,7 @@
 
 **2026-11-15 当前状态：C04 统一执行与交接收口，整体 REVIEW_REQUIRED。** 工程、407项定向测试与真实Surface 20阶段通过；17帧Agg对照无硬失败，资源与五轮配对测速已执行。正式图像阈值及性能/内存预算待审核；1 ms prepare / 2 ms完整帧目标继续开放。入口和复现步骤见[统一验收说明](docx/21-c04-unified-acceptance.md)，结果见[本轮报告](reports/2026-11-15-c04-root-close.md)。
 
-GX-T 的 T1/T2 与 T3 glyphon GPU 基线均已由 A/B 交付到工作区。T3 已具备离屏文字叠加原型；样式感知缓存键、GPU 完成端点和 Ordered MSAA 最终颜色目标接线仍待修正，因此当前不得把其提交耗时解释为完整文字帧耗时。以下按日期保留历史状态，旧描述不覆盖本段最新结论。
+GX-T 的 T1/T2 与 T3 glyphon GPU 基线均已由 A/B 交付到工作区。样式感知缓存键 `(text, StyleKey)` 与 Ordered MSAA 最终颜色目标接线已完成；T3 的 v3–v5 证据分别记录 CPU 提交、GPU 完成与吞吐三个端点，提交耗时仍不等于完整文字帧耗时。T4–T6 未开始。各阶段当前状态与来源链接见 [GX-T 阶段表](docx/20-gx-t-text-and-layout-plan.md)，基础切片收尾见 [C05/C06 收尾报告](reports/2026-11-17-c05-c06-closure.md)。以下按日期保留历史状态，旧描述不覆盖本段最新结论。
 
 
 **2026-11-14 本轮收工：[C04 批量更新检查点](reports/2026-11-14-c04-round-closure.md)。** 产品已有短线1 draw/2 copy与惰性legacy上传；A最新30帧筛选为5000短线更新p50约8.49–9.45 ms，固定A/B/A图像跨臂一致；2 ms目标未达。B已完成独立GPU计时端点修正，其冻结版本成绩不能代替A产品。当前整体仍为experimental / REVIEW_REQUIRED，路由、shadow恢复与统一验收尚待收口。本轮主审只做格式/构建/静态检查，未重新运行测试或GPU。

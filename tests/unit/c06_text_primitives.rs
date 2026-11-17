@@ -352,7 +352,10 @@ fn pen_origin_center_align_averages_ascent_descent() {
         TickVerticalAlign::Center,
         &s.metrics,
     );
-    let expected = 300.0 + (s.metrics.descent_px - s.metrics.ascent_px) / 2.0;
+    // Center alignment puts the ink centre on the anchor, so the baseline
+    // lands at the anchor minus the ink centre offset (identity.rs:113-119).
+    let ink = s.metrics.ink_or_empty();
+    let expected = 300.0 - (ink.min_y + ink.max_y) / 2.0;
     assert!((baseline - expected).abs() < 1e-9);
 }
 
@@ -592,8 +595,9 @@ fn empty_clip_labels_are_skipped_in_area_specs() {
     assert_eq!(req.empty_clip_count(), 1);
     let specs = req.to_area_specs();
     assert_eq!(specs.len(), 2);
-    // The surviving clipped label keeps flipped per-label bounds.
-    assert_eq!(specs[1].bounds.top, TARGET_H as i32 - 5);
+    // The empty-clip label is dropped first, so the surviving clipped label
+    // moves to index 0 and keeps its flipped per-label bounds.
+    assert_eq!(specs[0].bounds.top, TARGET_H as i32 - 5);
 }
 
 #[test]

@@ -1,4 +1,4 @@
-﻿//! Request validation, preparation and resident resource updates.
+//! Request validation, preparation and resident resource updates.
 use std::ops::Range;
 use std::sync::Arc;
 
@@ -16,10 +16,11 @@ use crate::render::core::memory::upload::{FrameToken, UploadSource};
 
 /// Target and alpha policy for one prepare call.
 #[derive(Clone, Copy)]
-struct PrepareTarget {
+struct PrepareTarget<'a> {
     target: LineTargetInfo,
     mode: FrameAlphaMode,
     ordered_depth: bool,
+    ranks: Option<&'a [u32]>,
 }
 
 impl LineRenderer {
@@ -113,6 +114,7 @@ impl LineRenderer {
                 target,
                 mode: FrameAlphaMode::Opaque,
                 ordered_depth: false,
+                ranks: None,
             },
             requests,
             paths,
@@ -148,6 +150,7 @@ impl LineRenderer {
                 target,
                 mode: FrameAlphaMode::Experimental,
                 ordered_depth: false,
+                ranks: None,
             },
             requests,
             paths,
@@ -177,6 +180,34 @@ impl LineRenderer {
                 target,
                 mode: FrameAlphaMode::Experimental,
                 ordered_depth: true,
+                ranks: None,
+            },
+            requests,
+            paths,
+            slots,
+        )
+    }
+
+    /// Prepare strokes at ranks assigned by a mixed-primitive coordinator.
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    pub(crate) fn prepare_frame_depth_ranked(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        target: LineTargetInfo,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        ordered: (&[FrameSlot], &[u32]),
+    ) -> Result<LineFramePlan, LineError> {
+        let (slots, ranks) = ordered;
+        self.prepare_frame_with_mode(
+            device,
+            queue,
+            PrepareTarget {
+                target,
+                mode: FrameAlphaMode::Experimental,
+                ordered_depth: true,
+                ranks: Some(ranks),
             },
             requests,
             paths,
@@ -188,7 +219,7 @@ impl LineRenderer {
         &mut self,
         device: &wgpu::Device,
         queue: &wgpu::Queue,
-        prepare: PrepareTarget,
+        prepare: PrepareTarget<'_>,
         requests: &[LineRenderRequest<'_>],
         paths: &[CurveRenderRequest<'_>],
         slots: &[FrameSlot],
@@ -197,6 +228,7 @@ impl LineRenderer {
             target,
             mode,
             ordered_depth,
+            ranks,
         } = prepare;
         #[cfg(feature = "experimental-depth")]
         let instancing = if ordered_depth {
@@ -213,6 +245,13 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         let mut probe_at = std::time::Instant::now();
         self.check_target(target)?;
+        if let Some(ranks) = ranks
+            && (ranks.len() != slots.len() || ranks.iter().any(|rank| *rank >= 65536))
+        {
+            return Err(LineError::InvalidConfiguration {
+                name: "scene painter ranks",
+            });
+        }
         validate_request_set(requests, paths, &mut self.id_scratch)?;
         preflight_requests(requests, paths, mode)?;
         // The plan, painter order and slot maps are pure functions of the
@@ -442,6 +481,9 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         if instancing == super::super::LineInstancing::On && self.arena.is_some() {
             plan.build_instances();
+            if let Some(ranks) = ranks {
+                plan.remap_instance_ranks(ranks);
+            }
             if skip_legacy {
                 // The skipped writes never reach the GPU, so the lines that
                 // would have recorded them must stop claiming that residency.

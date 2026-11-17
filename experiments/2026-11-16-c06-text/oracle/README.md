@@ -1,14 +1,15 @@
 # Official text oracle
 
-Status: draft, statically parsed only. Not executed. The baseline venv
-(matplotlib 3.11.2) is not materialized on this machine.
+Status: draft, statically parsed only. Not executed. The baseline venv at
+`.venv-baseline/` is present and reports matplotlib 3.11.2; the earlier
+"not materialized" note is superseded.
 
 ## Authorized run command
 
 ```powershell
 .venv-baseline\Scripts\python.exe experiments\2026-11-16-c06-text\oracle\official_text_oracle.py `
   --scenes experiments\2026-11-16-c06-text\scenes.json `
-  --output output\2026-11-16\c06-oracle\oracle.json `
+  --output output\2026-11-17\c05-c06-closure-160937\c06-oracle\oracle.json `
   --source-commit d3ca9172e39204ec242b90e8423e88d1a3000b2 `
   --source-tree ..\matplotlib
 ```

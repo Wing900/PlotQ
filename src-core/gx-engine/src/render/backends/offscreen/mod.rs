@@ -7,6 +7,8 @@ mod depth_frame;
 pub(crate) mod diagnostics;
 mod draw;
 mod renderer;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+mod scene;
 #[cfg(feature = "gpu-text")]
 mod text;
 #[cfg(test)]
@@ -124,6 +126,8 @@ impl OffscreenRenderer {
                     .into(),
         };
         Ok(Self {
+            #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+            scene: None,
             info,
             device,
             queue,

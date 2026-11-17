@@ -27,4 +27,30 @@ impl SurfaceRenderer<'_> {
         transaction.prepare(resources, service, &self.device, &self.queue)?;
         Ok(transaction)
     }
+
+    /// Size of the resident text target, or `None` before the first prepare.
+    ///
+    /// A window resize must leave this equal to the window's physical size;
+    /// otherwise the next overlay is prepared against a stale viewport.
+    pub fn text_target_size(&self) -> Option<(u32, u32)> {
+        self.depth_text
+            .as_ref()
+            .map(|resources| (resources.width(), resources.height()))
+    }
+
+    /// The window's physical size, in pixels.
+    ///
+    /// The text target follows this value; the two are equal on every frame
+    /// that is not suspended.
+    pub fn window_size(&self) -> (u32, u32) {
+        (self.config.width, self.config.height)
+    }
+
+    /// Number of overlay draws the window path has skipped so far.
+    ///
+    /// A skipped frame encodes nothing, so its counters stay absent; this
+    /// counter is the only cumulative record of them.
+    pub fn skipped_frames(&self) -> u64 {
+        self.skipped_frames
+    }
 }

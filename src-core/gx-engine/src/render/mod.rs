@@ -54,6 +54,8 @@ mod config;
 /// shared device and the primitives; see [`backends`] for the boundary
 /// rules every backend obeys.
 pub mod backends;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+pub use backends::scene::{SceneCpuStages, SceneFrame, SceneItem, SceneReport};
 
 pub use backends::offscreen::OffscreenRenderer;
 #[cfg(feature = "experimental-depth")]
@@ -64,7 +66,9 @@ pub use backends::offscreen::{
     CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
 };
 pub use backends::readback::ReadbackTiming;
-pub use backends::surface::{PresentOutcome, SurfaceRenderer, SurfaceTiming};
+pub use backends::surface::{
+    OrderedSurfaceTiming, PresentOutcome, SurfaceAcquire, SurfaceRenderer, SurfaceTiming,
+};
 pub use primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
@@ -113,6 +117,15 @@ pub enum RenderError {
     },
     /// The GPU line route rejected the request or failed validation.
     Line(LineError),
+    /// Fill geometry, precision or resource validation failed.
+    #[cfg(feature = "gpu-fill")]
+    Fill(primitives::fill::FillError),
+    /// Image input, precision or resource validation failed.
+    #[cfg(feature = "gpu-image")]
+    Image(primitives::image::ImageError),
+    /// The mixed scene rejected its own painter order or primitive set.
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    Scene(String),
     /// Window surface creation, configuration or acquisition failed.
     Surface(String),
     /// Explicit readback failed to map within the timeout.
@@ -150,6 +163,12 @@ impl fmt::Display for RenderError {
                 "requested {requested}x MSAA is unsupported by this format: {supported}"
             ),
             Self::Line(error) => write!(f, "GPU line: {error}"),
+            #[cfg(feature = "gpu-fill")]
+            Self::Fill(error) => write!(f, "GPU {error}"),
+            #[cfg(feature = "gpu-image")]
+            Self::Image(error) => write!(f, "GPU {error}"),
+            #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+            Self::Scene(message) => write!(f, "mixed scene: {message}"),
             Self::Surface(message) => write!(f, "window surface failed: {message}"),
             Self::Readback(message) => write!(f, "readback failed: {message}"),
             #[cfg(feature = "gpu-text")]
@@ -170,6 +189,10 @@ impl std::error::Error for RenderError {
     fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
         match self {
             Self::Line(error) => Some(error),
+            #[cfg(feature = "gpu-fill")]
+            Self::Fill(error) => Some(error),
+            #[cfg(feature = "gpu-image")]
+            Self::Image(error) => Some(error),
             #[cfg(feature = "gpu-text")]
             Self::Text(error) => Some(error),
             #[cfg(feature = "experimental-depth")]
@@ -182,6 +205,18 @@ impl std::error::Error for RenderError {
 impl From<LineError> for RenderError {
     fn from(error: LineError) -> Self {
         Self::Line(error)
+    }
+}
+#[cfg(feature = "gpu-fill")]
+impl From<primitives::fill::FillError> for RenderError {
+    fn from(error: primitives::fill::FillError) -> Self {
+        Self::Fill(error)
+    }
+}
+#[cfg(feature = "gpu-image")]
+impl From<primitives::image::ImageError> for RenderError {
+    fn from(error: primitives::image::ImageError) -> Self {
+        Self::Image(error)
     }
 }
 

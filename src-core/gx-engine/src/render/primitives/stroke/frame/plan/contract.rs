@@ -358,6 +358,13 @@ impl LineFramePlan {
         }
     }
 
+    #[cfg(feature = "experimental-depth")]
+    pub(crate) fn remap_instance_ranks(&mut self, ranks: &[u32]) {
+        for descriptor in &mut self.instances {
+            descriptor.painter_rank = ranks[descriptor.painter_rank as usize];
+        }
+    }
+
     pub(crate) fn curve_items(&self) -> &[PlannedCurve] {
         &self.curves
     }
