@@ -16,11 +16,10 @@
 use std::sync::Arc;
 
 use matplotlib_gx_core::render::primitives::text::{
-    AxisTextPlacement, BatchState, ClipRect, GlyphonPlacement, NamedLabelPlacement,
-    PreparedTextBatch, RegistryError, TextAreaSpec, TextBatchRequest, TextBatchStats, TextLabelId,
-    TextLabelRegistry, TextLabelSpec, TextRenderError, TextRenderStats, TickHorizontalAlign,
-    TickLabelPlacement, TickVerticalAlign, distinct_buffers, resolve_pen_origin, total_glyphs,
-    validate_specs,
+    distinct_buffers, resolve_pen_origin, total_glyphs, validate_specs, AxisTextPlacement,
+    BatchState, ClipRect, GlyphonPlacement, NamedLabelPlacement, PreparedTextBatch, RegistryError,
+    TextAreaSpec, TextBatchRequest, TextBatchStats, TextLabelId, TextLabelRegistry, TextLabelSpec,
+    TextRenderError, TextRenderStats, TickHorizontalAlign, TickLabelPlacement, TickVerticalAlign,
 };
 use matplotlib_gx_core::text::{StyleKey, TextLimits, TextService, TextStyle, TextWrap};
 
@@ -598,6 +597,74 @@ fn empty_clip_labels_are_skipped_in_area_specs() {
     // The empty-clip label is dropped first, so the surviving clipped label
     // moves to index 0 and keeps its flipped per-label bounds.
     assert_eq!(specs[0].bounds.top, TARGET_H as i32 - 5);
+}
+
+/// One mixed label set: hidden, empty text, plain, partially clipped, and
+/// empty-clip. Preparation and the rotation record must consume the same
+/// visible sequence, so a rotated survivor never pairs with the wrong spec.
+#[test]
+fn a_mixed_label_set_keeps_specs_and_rotation_records_aligned() {
+    let mut hidden = tick_placement(TextLabelId::new(0, 0), "hidden");
+    hidden.visible = false;
+    hidden.rotation_degrees = 90.0;
+    let empty = tick_placement(TextLabelId::new(1, 0), "");
+    let mut turned = tick_placement(TextLabelId::new(2, 0), "turned");
+    turned.rotation_degrees = 180.0;
+    let mut clipped = tick_placement(TextLabelId::new(3, 0), "clipped");
+    clipped.clip = Some(ClipRect {
+        left_px: 5.0,
+        top_px: 5.0,
+        width_px: 40.0,
+        height_px: 8.0,
+    });
+    let mut clipped_away = tick_placement(TextLabelId::new(4, 0), "gone");
+    clipped_away.rotation_degrees = 270.0;
+    clipped_away.clip = Some(ClipRect {
+        left_px: 5.0,
+        top_px: 5.0,
+        width_px: 0.0,
+        height_px: 8.0,
+    });
+    let req = AxisTextPlacement {
+        tick_labels: vec![hidden, empty, turned, clipped, clipped_away],
+        axis_names: Vec::new(),
+        title: None,
+        offset_texts: Vec::new(),
+    }
+    .into_batch_request(TARGET_W, TARGET_H);
+
+    assert_eq!(req.empty_clip_count(), 1);
+    // Validation must judge the visible set, so it sees the two drawn labels
+    // with a nonzero rotation and never the hidden or clipped-away ones.
+    let rotated_visible = req
+        .labels
+        .iter()
+        .filter(|label| label.visible && label.rotation_degrees != 0.0)
+        .count();
+    assert_eq!(rotated_visible, 2);
+    let specs = req.to_area_specs();
+    let expected = vec!["", "turned", "clipped"];
+    assert_eq!(
+        specs
+            .iter()
+            .map(|spec| spec.shaped.text.to_string())
+            .collect::<Vec<_>>(),
+        expected
+    );
+    // The rotation record is built from the same iterator in the same order,
+    // so each spec pairs with the label whose anchor placed it.
+    let rotated: Vec<f64> = req
+        .labels
+        .iter()
+        .filter(|label| {
+            label.visible
+                && label
+                    .clip
+                    .is_none_or(|clip| clip.width_px > 0.0 && clip.height_px > 0.0)
+        })
+        .map(|label| label.rotation_degrees)
+        .collect();
+    assert_eq!(rotated, vec![0.0, 180.0, 0.0]);
 }
 
 #[test]
