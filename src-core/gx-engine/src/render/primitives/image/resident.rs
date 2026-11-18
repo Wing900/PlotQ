@@ -12,6 +12,7 @@ use super::pipeline::ShaderParams;
 use super::request::DataPath;
 use super::resources::{Generation, ImageResident, create_resident};
 use super::scene::ImageStyle;
+use super::colors::LutSpec;
 
 /// Identity of one cached image: the scene owner plus the slot generation.
 ///
@@ -32,6 +33,12 @@ pub(super) struct Resident {
     pub(super) resident_data: u64,
     /// Style revision the LUT texture is known to hold.
     pub(super) resident_lut: u64,
+    /// Packed rows the LUT texture is known to hold.
+    ///
+    /// The revision alone cannot distinguish a norm-only restyle from a
+    /// colormap swap; the bytes can, and a norm-only change must not re-upload
+    /// the LUT.
+    pub(super) resident_lut_bytes: LutSpec,
     /// Payload revision the last prepare staged.
     pub(super) prepared_data: u64,
     /// Style revision the last prepare staged for the LUT.
@@ -46,9 +53,9 @@ pub(super) struct Resident {
     pub(super) last_used: u64,
     /// Scene slot generation this resident was built for.
     ///
-    /// Distinct from , which identifies the texture. A
-    /// recycled slot bumps the handle generation, so the two must be compared
-    /// against each other, never against the texture identity.
+    /// Distinct from [`ImageResident::generation`], which identifies the
+    /// texture. A recycled slot bumps the handle generation, so the two must be
+    /// compared against each other, never against the texture identity.
     pub(super) slot_generation: u64,
 }
 
@@ -75,6 +82,7 @@ impl Resident {
                 bind_group: None,
                 resident_data: 0,
                 resident_lut: 0,
+                resident_lut_bytes: style.lut.clone(),
                 prepared_data: 0,
                 prepared_lut: 0,
                 data_valid: false,
@@ -107,9 +115,10 @@ impl Resident {
     }
 
     /// Publish the staged revisions: the GPU received them.
-    pub(super) fn commit(&mut self) {
+    pub(super) fn commit(&mut self, lut: &LutSpec) {
         self.resident_data = self.prepared_data;
         self.resident_lut = self.prepared_lut;
+        self.resident_lut_bytes = lut.clone();
         self.data_valid = true;
         self.lut_valid = true;
     }

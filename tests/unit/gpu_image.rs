@@ -383,14 +383,16 @@ fn stable_frame_uploads_zero_bytes_and_restyle_uploads_zero_matrix() -> Result<(
     let hot = gpu.draw_scene_depth(frame_of(view, &order, &scene, &handles, &draws))?;
     assert_eq!(hot.image.upload_bytes(), 0);
     assert_eq!(hot.image.texture_copies, 0);
-    // Same bin count, different colours: the LUT is rewritten, the data is not.
+    // A norm-only restyle keeps the same colormap, so the LUT rows are
+    // unchanged and only the params uniform moves.
     let mut restyled = style();
     restyled.vmin = 0.0;
     restyled.vmax = 2.0;
     scene.set_style(id, restyled)?;
     let styled = gpu.draw_scene_depth(frame_of(view, &order, &scene, &handles, &draws))?;
     assert_eq!(styled.image.matrix_bytes, 0);
-    assert!(styled.image.lut_bytes > 0);
+    assert_eq!(styled.image.lut_bytes, 0);
+    assert!(styled.image.params_bytes > 0);
     // A moved quad rewrites only the params uniform.
     let moved_draws = [ImageDraw::new([0.0, 64.0, 0.0, 64.0])];
     let moved = gpu.draw_scene_depth(frame_of(view, &order, &scene, &handles, &moved_draws))?;

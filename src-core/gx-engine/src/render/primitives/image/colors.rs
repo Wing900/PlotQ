@@ -75,6 +75,14 @@ impl LutSpec {
     pub fn same_rows(&self, other: &Self) -> bool {
         self.rows() == other.rows()
     }
+
+    /// Whether another LUT holds exactly the same packed bytes.
+    ///
+    /// A norm-only change keeps the same colormap, so the packed rows are
+    /// identical and the LUT texture does not need re-uploading.
+    pub fn same_bytes(&self, other: &Self) -> bool {
+        self.bins == other.bins && self.data == other.data
+    }
 }
 
 /// Normalize parameters mirroring `matplotlib.colors.Normalize`.

@@ -258,10 +258,12 @@ impl ImageRenderer {
                 padded_row_bytes(rect.width(), texel_bytes) * u64::from(rect.height());
         }
 
-        // LUT upload: a rebuild or a style change rewrites the small LUT
-        // texture. Its bytes never count as matrix bytes, and it never forces a
-        // matrix upload.
-        if !resident.lut_valid || needs_lut_rebuild || resident.resident_lut != style_revision {
+        // LUT upload: a rebuild, a style change with different colour stops, or
+        // a frame that never published its LUT. A norm-only change keeps the
+        // same packed rows, so it rewrites params and leaves the LUT alone.
+        let lut_changed = resident.resident_lut != style_revision
+            && !resident.resident_lut_bytes.same_bytes(&style.lut);
+        if !resident.lut_valid || needs_lut_rebuild || lut_changed {
             uploads
                 .write_texture_region(
                     queue,
@@ -417,9 +419,13 @@ impl ImageRenderer {
     }
 
     /// Publish the prepared revisions: the GPU received them.
-    pub(crate) fn commit(&mut self) {
-        for resident in self.entries.values_mut() {
-            resident.commit();
+    pub(crate) fn commit(&mut self, scene: &ImageScene) {
+        for (key, resident) in self.entries.iter_mut() {
+            let lut = scene
+                .style_of(key.owner, key.slot)
+                .map(|style| style.lut.clone())
+                .unwrap_or_else(|| resident.resident_lut_bytes.clone());
+            resident.commit(&lut);
         }
     }
 

@@ -432,6 +432,21 @@ impl ImageScene {
         self.slots.len()
     }
 
+    /// Style of a live slot, addressed by owner and slot instead of a handle.
+    ///
+    /// The renderer commits by cache key, and a commit must publish the LUT
+    /// bytes it actually staged. A recycled or removed slot has no style, so
+    /// the caller keeps what it already published.
+    pub(crate) fn style_of(&self, owner: u64, slot: u32) -> Option<&ImageStyle> {
+        if owner != self.owner {
+            return None;
+        }
+        self.slots
+            .get(slot as usize)
+            .and_then(|slot| slot.entry.as_ref())
+            .map(|entry| &entry.style)
+    }
+
     /// Unique owner identity of this scene.
     ///
     /// Part of the renderer's cache key, so two scenes that both use slot 0
