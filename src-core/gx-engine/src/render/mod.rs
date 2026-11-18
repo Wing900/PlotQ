@@ -54,7 +54,7 @@ mod config;
 /// shared device and the primitives; see [`backends`] for the boundary
 /// rules every backend obeys.
 pub mod backends;
-#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 pub use backends::scene::{SceneCpuStages, SceneFrame, SceneItem, SceneReport};
 
 pub use backends::offscreen::OffscreenRenderer;
@@ -123,8 +123,11 @@ pub enum RenderError {
     /// Image input, precision or resource validation failed.
     #[cfg(feature = "gpu-image")]
     Image(primitives::image::ImageError),
+    /// Marker input, precision or resource validation failed.
+    #[cfg(feature = "gpu-marker")]
+    Marker(primitives::marker::MarkerError),
     /// The mixed scene rejected its own painter order or primitive set.
-    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     Scene(String),
     /// Window surface creation, configuration or acquisition failed.
     Surface(String),
@@ -167,7 +170,9 @@ impl fmt::Display for RenderError {
             Self::Fill(error) => write!(f, "GPU {error}"),
             #[cfg(feature = "gpu-image")]
             Self::Image(error) => write!(f, "GPU {error}"),
-            #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+            #[cfg(feature = "gpu-marker")]
+            Self::Marker(error) => write!(f, "GPU {error}"),
+            #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             Self::Scene(message) => write!(f, "mixed scene: {message}"),
             Self::Surface(message) => write!(f, "window surface failed: {message}"),
             Self::Readback(message) => write!(f, "readback failed: {message}"),
@@ -193,6 +198,8 @@ impl std::error::Error for RenderError {
             Self::Fill(error) => Some(error),
             #[cfg(feature = "gpu-image")]
             Self::Image(error) => Some(error),
+            #[cfg(feature = "gpu-marker")]
+            Self::Marker(error) => Some(error),
             #[cfg(feature = "gpu-text")]
             Self::Text(error) => Some(error),
             #[cfg(feature = "experimental-depth")]
@@ -217,6 +224,12 @@ impl From<primitives::fill::FillError> for RenderError {
 impl From<primitives::image::ImageError> for RenderError {
     fn from(error: primitives::image::ImageError) -> Self {
         Self::Image(error)
+    }
+}
+#[cfg(feature = "gpu-marker")]
+impl From<primitives::marker::MarkerError> for RenderError {
+    fn from(error: primitives::marker::MarkerError) -> Self {
+        Self::Marker(error)
     }
 }
 

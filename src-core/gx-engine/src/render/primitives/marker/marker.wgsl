@@ -1,0 +1,245 @@
+//! Marker SDF stage: one quad per marker, distance in the fragment stage.
+//!
+//! # Geometry
+//!
+//! One instanced draw per collection. The vertex index selects a corner of
+//! `[-1,-1], [1,-1], [-1,1], [1,1]`; the instance index selects a point
+//! *inside the current collection*; the collection slot is vertex_index / 4,
+//! encoded in each draw's first_vertex argument. The two indices are independent:
+//! a collection with 3 points reads descriptor `vertex_index / 4` and points
+//! `point_base + 0..3`.
+//!
+//! # Coordinates
+//!
+//! The point buffer stores each point as `point - stable_data_anchor`, in data
+//! units. The uniform carries the anchor's *display* position and the scale,
+//! so the vertex stage computes `display = display_anchor + local * scale`.
+//! The anchor lives in data space, so a pan, a zoom or a resize rewrites the
+//! 64-byte uniform and nothing else: no point is re-mapped on the CPU and no
+//! point buffer is re-uploaded.
+//!
+//! # Coverage
+//!
+//! The fragment stage computes a signed distance to the shape in display
+//! pixels and turns it into coverage, then layers the stroke over the fill:
+//!
+//! 1. `fill_coverage` feathers across one pixel at the outline.
+//! 2. `stroke_coverage` is the same profile evaluated on the distance to the
+//!    stroke band, which is centred on the outline.
+//! 3. The stroke is composited over the fill with straight alpha, then the
+//!    result is multiplied by alpha exactly once and written as premultiplied
+//!    encoded colour.
+//!
+//! The face-then-edge order and the centred stroke match Agg's
+//! `draw_markers`, which blits the fill scanline buffer before the stroke
+//! buffer. Agg antialiases the circle and the triangle's slanted edges, but the
+//! axis-aligned square comes out of its cached marker bitmap with hard edges,
+//! so `coverage` takes the shape and lets the square snap.
+//!
+//! # Colour
+//!
+//! The target stores sRGB-encoded premultiplied bytes in `Rgba8Unorm`
+//! (`render/core/target/contract.rs`). The fragment converts the linear
+//! descriptor colour to sRGB and multiplies by the composited alpha, exactly
+//! like `stroke/depth_fs.wgsl`.
+
+struct Uniform {
+    display_anchor: vec2<f32>,
+    scale: vec2<f32>,
+    viewport: vec2<f32>,
+    depth: f32,
+    aa_px: f32,
+    half_extent_px: f32,
+    pad0: f32,
+    pad1: vec4<f32>,
+};
+
+// A 64-byte packed ABI (see `descriptor::InstanceDescriptor`). `vec4<f32>`
+// carries 16-byte alignment, which would push `fill` from offset 32 to 48 and
+// shift the stroke colour, so the two colours are spelled as four scalars
+// each. WGSL has no way to lower a vector's alignment.
+struct Instance {
+    point_base: u32,
+    point_count: u32,
+    uniform_index: u32,
+    shape: u32,
+    flags: u32,
+    size_px: f32,
+    edge_px: f32,
+    pad0: u32,
+    fill_r: f32,
+    fill_g: f32,
+    fill_b: f32,
+    fill_a: f32,
+    stroke_r: f32,
+    stroke_g: f32,
+    stroke_b: f32,
+    stroke_a: f32,
+};
+
+@group(0) @binding(0) var<storage, read> instances: array<Instance>;
+@group(0) @binding(1) var<storage, read> uniforms: array<Uniform>;
+@group(0) @binding(2) var<storage, read> points: array<vec2<f32>>;
+
+const SHAPE_CIRCLE: u32 = 0u;
+const SHAPE_SQUARE: u32 = 1u;
+const SHAPE_TRIANGLE: u32 = 2u;
+
+const FLAG_FILL: u32 = 1u;
+const FLAG_STROKE: u32 = 2u;
+
+struct VsOut {
+    @builtin(position) position: vec4<f32>,
+    @location(0) local: vec2<f32>,
+    @location(1) @interpolate(flat) size_px: f32,
+    @location(2) @interpolate(flat) edge_px: f32,
+    @location(3) @interpolate(flat) shape: u32,
+    @location(4) @interpolate(flat) flags: u32,
+    @location(5) @interpolate(flat) fill: vec4<f32>,
+    @location(6) @interpolate(flat) stroke: vec4<f32>,
+    @location(7) @interpolate(flat) aa_px: f32,
+};
+
+fn corner(vertex_index: u32) -> vec2<f32> {
+    switch vertex_index {
+        case 0u: { return vec2<f32>(-1.0, -1.0); }
+        case 1u: { return vec2<f32>(1.0, -1.0); }
+        case 2u: { return vec2<f32>(-1.0, 1.0); }
+        default: { return vec2<f32>(1.0, 1.0); }
+    }
+}
+
+fn to_ndc(screen: vec2<f32>, viewport: vec2<f32>, depth: f32) -> vec4<f32> {
+    return vec4<f32>(
+        2.0 * screen.x / viewport.x - 1.0,
+        2.0 * screen.y / viewport.y - 1.0,
+        depth,
+        1.0,
+    );
+}
+
+@vertex
+fn vs_main(
+    @builtin(vertex_index) vertex_index: u32,
+    @builtin(instance_index) instance_index: u32,
+) -> VsOut {
+    let instance = instances[vertex_index / 4u];
+    let u = uniforms[instance.uniform_index];
+
+    // `instance_index` is the point index inside this collection; `vertex_index / 4`
+    // selected the collection. The two never share a value.
+    let local_data = points[instance.point_base + instance_index];
+    let centre = u.display_anchor + local_data * u.scale;
+
+    let local = corner(vertex_index % 4u) * u.half_extent_px;
+    let screen = centre + local;
+
+    var out: VsOut;
+    out.position = to_ndc(screen, u.viewport, u.depth);
+    // The shape distance is measured from the marker centre, so the fragment
+    // receives the offset from the centre rather than from the quad corner.
+    out.local = local;
+    out.size_px = instance.size_px;
+    out.edge_px = instance.edge_px;
+    out.shape = instance.shape;
+    out.flags = instance.flags;
+    out.fill = vec4<f32>(
+        instance.fill_r,
+        instance.fill_g,
+        instance.fill_b,
+        instance.fill_a,
+    );
+    out.stroke = vec4<f32>(
+        instance.stroke_r,
+        instance.stroke_g,
+        instance.stroke_b,
+        instance.stroke_a,
+    );
+    out.aa_px = u.aa_px;
+    return out;
+}
+
+fn circle_distance(p: vec2<f32>, size_px: f32) -> f32 {
+    return length(p) - size_px * 0.5;
+}
+
+fn square_distance(p: vec2<f32>, size_px: f32) -> f32 {
+    return max(abs(p.x), abs(p.y)) - size_px * 0.5;
+}
+
+fn triangle_distance(p: vec2<f32>, size_px: f32) -> f32 {
+    // Matplotlib `^`: apex at y = +size/2, base at y = -size/2, half-width
+    // size/2. Two half-planes bound it, each positive outside: the base
+    // `y = -size/2` and the pair of slanted edges `2*|x| + y = size/2`.
+    let half = size_px * 0.5;
+    let normal = sqrt(5.0);
+    let base = -half - p.y;
+    let slant = (2.0 * abs(p.x) + p.y - half) / normal;
+    return max(base, slant);
+}
+
+fn shape_distance(shape: u32, p: vec2<f32>, size_px: f32) -> f32 {
+    switch shape {
+        case SHAPE_CIRCLE: { return circle_distance(p, size_px); }
+        case SHAPE_SQUARE: { return square_distance(p, size_px); }
+        case SHAPE_TRIANGLE: { return triangle_distance(p, size_px); }
+        default: { return 1.0e9; }
+    }
+}
+
+fn coverage(distance: f32, aa_px: f32, shape: u32) -> f32 {
+    if (shape == SHAPE_SQUARE) {
+        if (distance <= 0.0) {
+            return 1.0;
+        }
+        return 0.0;
+    }
+    if (aa_px <= 0.0) {
+        if (distance <= 0.0) {
+            return 1.0;
+        }
+        return 0.0;
+    }
+    return clamp(0.5 - distance / aa_px, 0.0, 1.0);
+}
+
+fn linear_to_srgb(value: f32) -> f32 {
+    if (value <= 0.0031308) {
+        return 12.92 * value;
+    }
+    return 1.055 * pow(value, 1.0 / 2.4) - 0.055;
+}
+
+@fragment
+fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
+    let aa = in.aa_px;
+    let distance = shape_distance(in.shape, in.local, in.size_px);
+
+    var fill_alpha = 0.0;
+    if ((in.flags & FLAG_FILL) != 0u) {
+        fill_alpha = coverage(distance, aa, in.shape) * in.fill.a;
+    }
+
+    var stroke_alpha = 0.0;
+    if ((in.flags & FLAG_STROKE) != 0u && in.edge_px > 0.0) {
+        let band = abs(distance) - in.edge_px * 0.5;
+        stroke_alpha = coverage(band, aa, in.shape) * in.stroke.a;
+    }
+
+    // Straight-alpha "over": stroke on top of fill, matching Agg's face then
+    // stroke blit order.
+    let out_alpha = stroke_alpha + fill_alpha * (1.0 - stroke_alpha);
+    if (out_alpha <= 0.0) {
+        discard;
+    }
+    let stroke_weight = stroke_alpha / out_alpha;
+    let fill_weight = fill_alpha * (1.0 - stroke_alpha) / out_alpha;
+    let linear = in.stroke.rgb * stroke_weight + in.fill.rgb * fill_weight;
+
+    let encoded = vec3<f32>(
+        linear_to_srgb(linear.r),
+        linear_to_srgb(linear.g),
+        linear_to_srgb(linear.b),
+    );
+    return vec4<f32>(encoded * out_alpha, out_alpha);
+}

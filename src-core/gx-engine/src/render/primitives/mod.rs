@@ -12,6 +12,8 @@
 pub mod fill;
 #[cfg(feature = "gpu-image")]
 pub mod image;
+#[cfg(feature = "gpu-marker")]
+pub mod marker;
 pub mod stroke;
 #[cfg(feature = "text")]
 pub mod text;

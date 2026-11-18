@@ -2,9 +2,12 @@
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
-#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 mod scene;
-#[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+// The ordered window coordinator reports its own skip counter and target size
+// for every depth build, with or without text, so the accessors live here
+// rather than behind `gpu-text`.
+#[cfg(feature = "experimental-depth")]
 mod text;
 
 use std::time::{Duration, Instant};
@@ -125,7 +128,7 @@ pub struct OrderedSurfaceTiming {
 
 /// GPU-only window presentation. The host owns the window and event loop.
 pub struct SurfaceRenderer<'window> {
-    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     scene: Option<crate::render::backends::scene::SceneResources>,
     present_modes: Vec<wgpu::PresentMode>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
@@ -229,7 +232,7 @@ impl<'window> SurfaceRenderer<'window> {
         );
         surface.configure(&device, &surface_config);
         Ok(Self {
-            #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+            #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,
             present_modes: capabilities.present_modes,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]

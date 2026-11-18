@@ -1,10 +1,22 @@
-//! Text resource ownership for the ordered window coordinator.
+//! Text resource ownership and ordered-window diagnostics.
+//!
+//! The text preparation entry needs the CPU text service and the glyphon
+//! overlay, so it is gated on `gpu-text`. The remaining accessors describe the
+//! ordered window coordinator itself: the resident text target size, the
+//! window's physical size and the cumulative skip counter. Those exist for
+//! every depth build, so a caller can check resize and skip behaviour without
+//! pulling in the text stack.
+use crate::render::SurfaceRenderer;
+#[cfg(feature = "gpu-text")]
+use crate::render::RenderError;
+#[cfg(feature = "gpu-text")]
 use crate::render::primitives::text::{TextBatchRequest, TextBatchTransaction, TextResources};
-use crate::render::{RenderError, SurfaceRenderer};
+#[cfg(feature = "gpu-text")]
 use crate::text::TextService;
 
 impl SurfaceRenderer<'_> {
     /// Prepare text against the ordered resolve format, retaining the atlas.
+    #[cfg(feature = "gpu-text")]
     pub fn prepare_depth_text_batch(
         &mut self,
         service: &mut TextService,
@@ -33,9 +45,16 @@ impl SurfaceRenderer<'_> {
     /// A window resize must leave this equal to the window's physical size;
     /// otherwise the next overlay is prepared against a stale viewport.
     pub fn text_target_size(&self) -> Option<(u32, u32)> {
-        self.depth_text
-            .as_ref()
-            .map(|resources| (resources.width(), resources.height()))
+        #[cfg(feature = "gpu-text")]
+        {
+            self.depth_text
+                .as_ref()
+                .map(|resources| (resources.width(), resources.height()))
+        }
+        #[cfg(not(feature = "gpu-text"))]
+        {
+            None
+        }
     }
 
     /// The window's physical size, in pixels.

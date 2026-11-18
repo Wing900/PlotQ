@@ -189,7 +189,7 @@ impl LineRenderer {
     }
 
     /// Prepare strokes at ranks assigned by a mixed-primitive coordinator.
-    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     pub(crate) fn prepare_frame_depth_ranked(
         &mut self,
         device: &wgpu::Device,

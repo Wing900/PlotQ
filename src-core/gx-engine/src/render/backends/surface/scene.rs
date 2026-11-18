@@ -96,10 +96,15 @@ impl SurfaceRenderer<'_> {
             &frame,
         )?;
         let prepare = prepare_started.elapsed();
+        #[cfg(feature = "gpu-marker")]
+        let prepared_token =
+            crate::render::core::memory::upload::FrameToken::new(prepared.plan.frame_id());
         #[cfg(feature = "gpu-fill")]
         let fill = &mut resources.fill;
         #[cfg(feature = "gpu-image")]
         let image = &resources.image;
+        #[cfg(feature = "gpu-marker")]
+        let marker = &mut resources.marker;
         let encode_started = std::time::Instant::now();
         let mut encoder = self
             .device
@@ -120,6 +125,8 @@ impl SurfaceRenderer<'_> {
                 fill,
                 #[cfg(feature = "gpu-image")]
                 image,
+                #[cfg(feature = "gpu-marker")]
+                marker,
                 &mut encoder,
                 crate::render::backends::offscreen::depth::SceneEncoding {
                     plan: &prepared.plan,
@@ -134,6 +141,8 @@ impl SurfaceRenderer<'_> {
                 &mut prepared.fill,
                 #[cfg(feature = "gpu-image")]
                 &mut prepared.image,
+                #[cfg(feature = "gpu-marker")]
+                &mut prepared.marker,
             )?;
             depth.compute_calls = compute.curve_compute_calls + compute.dash_compute_calls;
             #[cfg(feature = "gpu-text")]
@@ -160,6 +169,8 @@ impl SurfaceRenderer<'_> {
                 resources.fill.abort();
                 #[cfg(feature = "gpu-image")]
                 resources.image.abort();
+                #[cfg(feature = "gpu-marker")]
+                resources.marker.abort(prepared_token);
                 self.line.abort_compute_validated(&prepared.plan);
                 return Err(e);
             }
@@ -174,7 +185,9 @@ impl SurfaceRenderer<'_> {
         #[cfg(feature = "gpu-fill")]
         resources.fill.commit();
         #[cfg(feature = "gpu-image")]
-        resources.image.commit();
+        resources.image.commit(frame.images);
+        #[cfg(feature = "gpu-marker")]
+        resources.marker.commit(prepared_token);
         #[cfg(feature = "gpu-text")]
         if let Some(t) = text {
             t.commit_after_encode()?;
@@ -191,6 +204,8 @@ impl SurfaceRenderer<'_> {
                 fill: prepared.fill,
                 #[cfg(feature = "gpu-image")]
                 image: prepared.image,
+                #[cfg(feature = "gpu-marker")]
+                marker: prepared.marker,
                 cpu: scene::SceneCpuStages {
                     prepare,
                     encode,

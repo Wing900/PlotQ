@@ -41,7 +41,7 @@ pub(crate) use crate::render::core::target::encoded_clear;
 pub(crate) use present::DepthPresent;
 pub use route::DepthFrameReport;
 pub(crate) use route::DepthRoute;
-#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 pub(crate) use route::SceneEncoding;
 pub use select::{DepthUnsupported, check_slots, check_support};
 

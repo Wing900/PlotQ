@@ -7,6 +7,8 @@ use crate::render::SceneItem;
 use crate::render::primitives::fill::{FillRenderer, FillStats};
 #[cfg(feature = "gpu-image")]
 use crate::render::primitives::image::{ImageRenderer, ImageStats};
+#[cfg(feature = "gpu-marker")]
+use crate::render::primitives::marker::{MarkerRenderer, MarkerStats};
 
 /// Everything one ordered scene needs to encode.
 pub(crate) struct SceneEncoding<'a> {
@@ -33,10 +35,12 @@ impl DepthRoute {
         line: &mut LineRenderer,
         #[cfg(feature = "gpu-fill")] fill: &FillRenderer,
         #[cfg(feature = "gpu-image")] image: &ImageRenderer,
+        #[cfg(feature = "gpu-marker")] marker: &mut MarkerRenderer,
         encoder: &mut wgpu::CommandEncoder,
         input: SceneEncoding<'_>,
         #[cfg(feature = "gpu-fill")] fill_stats: &mut FillStats,
         #[cfg(feature = "gpu-image")] image_stats: &mut ImageStats,
+        #[cfg(feature = "gpu-marker")] marker_stats: &mut MarkerStats,
     ) -> Result<DepthFrameReport, RenderError> {
         let SceneEncoding {
             plan,
@@ -86,6 +90,13 @@ impl DepthRoute {
             buffer_creations += image_stats.textures_created + image_stats.bind_groups_created;
             planned_draws += image_stats.images;
         }
+        #[cfg(feature = "gpu-marker")]
+        {
+            upload_bytes += marker_stats.upload_bytes();
+            buffer_creations +=
+                (marker_stats.buffer_creations + marker_stats.bind_group_creations) as u32;
+            planned_draws += marker_stats.collections;
+        }
         report.upload_bytes = upload_bytes;
         report.buffer_creations = buffer_creations;
         report.planned_draws = planned_draws;
@@ -134,6 +145,8 @@ impl DepthRoute {
         let mut last_fill = None;
         #[cfg(feature = "gpu-image")]
         let mut image_index = 0;
+        #[cfg(feature = "gpu-marker")]
+        let mut marker_index = 0;
         while cursor < order.len() {
             match order[cursor] {
                 #[cfg(feature = "gpu-fill")]
@@ -172,6 +185,28 @@ impl DepthRoute {
                         report.z_max = report.z_max.max(depth);
                     }
                     image_index += 1;
+                    cursor += 1;
+                }
+                #[cfg(feature = "gpu-marker")]
+                SceneItem::Marker(_) => {
+                    let _ = &marker_stats;
+                    #[cfg(feature = "gpu-fill")]
+                    {
+                        // A marker breaks the fill batch: a later fill must
+                        // start a new batch, or it would blend before this
+                        // marker instead of after it.
+                        last_fill = None;
+                    }
+                    let depth = self.depth_for(cursor)?;
+                    if marker.encode(&mut pass, marker_index)? {
+                        marker_stats.draws += 1;
+                        report.slots_drawn += 1;
+                        // The shader wrote exactly this depth, so the report
+                        // describes the value the GPU used.
+                        report.z_min = report.z_min.min(depth);
+                        report.z_max = report.z_max.max(depth);
+                    }
+                    marker_index += 1;
                     cursor += 1;
                 }
                 SceneItem::Stroke(index) => {

@@ -135,7 +135,7 @@ impl Stages<'_> {
 
 impl LineRenderer {
     /// Borrow the existing open frame transport for a sibling primitive.
-    #[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+    #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     pub(crate) fn shared_uploads(
         &self,
         plan: &LineFramePlan,

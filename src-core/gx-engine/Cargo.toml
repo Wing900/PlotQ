@@ -23,6 +23,9 @@ gpu-fill = ["experimental-depth", "dep:earcut"]
 # Resident image textures share the ordered route and its upload transaction.
 # Independent of gpu-fill: it pulls in no tessellator.
 gpu-image = ["experimental-depth"]
+# Resident marker collections share the ordered route and its upload
+# transaction. Off by default; it pulls in no tessellator and no text stack.
+gpu-marker = ["experimental-depth"]
 
 [dependencies]
 earcut = { version = "=0.4.12", optional = true }
@@ -45,6 +48,14 @@ workspace = true
 name = "fill_product"
 required-features = ["gpu-fill"]
 
+[[example]]
+name = "image_product"
+required-features = ["gpu-image"]
+
+[[example]]
+name = "image_bench"
+required-features = ["gpu-image"]
+
 [[test]]
 name = "gpu_fill_contract"
 path = "../../tests/unit/gpu_fill.rs"
@@ -54,6 +65,11 @@ required-features = ["gpu-fill"]
 name = "gpu_image_contract"
 path = "../../tests/unit/gpu_image.rs"
 required-features = ["gpu-image"]
+
+[[test]]
+name = "gpu_marker_contract"
+path = "../../tests/unit/gpu_marker.rs"
+required-features = ["gpu-marker"]
 
 [[test]]
 name = "line2d_contract"

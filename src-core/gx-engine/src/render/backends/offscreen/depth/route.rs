@@ -7,10 +7,10 @@ use crate::render::primitives::stroke::{
 use crate::render::{RenderError, RenderImage};
 
 use super::targets::DepthTargets;
-#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 #[path = "scene.rs"]
 mod scene;
-#[cfg(any(feature = "gpu-fill", feature = "gpu-image"))]
+#[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 pub(crate) use scene::SceneEncoding;
 
 /// Counters from one ordered MSAA depth frame.

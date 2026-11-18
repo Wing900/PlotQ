@@ -1,6 +1,6 @@
 //! Product fill/stroke coordinator. One upload transport, pass and submit.
 use crate::render::backends::offscreen::depth::{
-    check_slots, check_support, encoded_clear, DepthRoute,
+    DepthRoute, check_slots, check_support, encoded_clear,
 };
 use crate::render::backends::{scene, upload_recovery};
 use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, SceneFrame, SceneReport};
@@ -65,10 +65,15 @@ impl OffscreenRenderer {
             [self.width, self.height],
             &frame,
         )?;
+        #[cfg(feature = "gpu-marker")]
+        let prepared_token =
+            crate::render::core::memory::upload::FrameToken::new(prepared.plan.frame_id());
         #[cfg(feature = "gpu-fill")]
         let fill = &mut resources.fill;
         #[cfg(feature = "gpu-image")]
         let image = &resources.image;
+        #[cfg(feature = "gpu-marker")]
+        let marker = &mut resources.marker;
         let pack = started.elapsed();
         self.last_line_stats = Some(prepared.plan.stats());
         self.last_prepare_probe = Some(prepared.plan.prepare_probe());
@@ -92,6 +97,8 @@ impl OffscreenRenderer {
                 fill,
                 #[cfg(feature = "gpu-image")]
                 image,
+                #[cfg(feature = "gpu-marker")]
+                marker,
                 &mut encoder,
                 crate::render::backends::offscreen::depth::SceneEncoding {
                     plan: &prepared.plan,
@@ -106,6 +113,8 @@ impl OffscreenRenderer {
                 &mut prepared.fill,
                 #[cfg(feature = "gpu-image")]
                 &mut prepared.image,
+                #[cfg(feature = "gpu-marker")]
+                &mut prepared.marker,
             )?;
             report.compute_calls = compute.curve_compute_calls + compute.dash_compute_calls;
             #[cfg(feature = "gpu-text")]
@@ -126,6 +135,8 @@ impl OffscreenRenderer {
                 resources.fill.abort();
                 #[cfg(feature = "gpu-image")]
                 resources.image.abort();
+                #[cfg(feature = "gpu-marker")]
+                resources.marker.abort(prepared_token);
                 self.line.abort_compute_validated(&prepared.plan);
                 return Err(e);
             }
@@ -140,7 +151,9 @@ impl OffscreenRenderer {
         #[cfg(feature = "gpu-fill")]
         resources.fill.commit();
         #[cfg(feature = "gpu-image")]
-        resources.image.commit();
+        resources.image.commit(frame.images);
+        #[cfg(feature = "gpu-marker")]
+        resources.marker.commit(prepared_token);
         #[cfg(feature = "gpu-text")]
         if let Some(t) = text {
             t.commit_after_encode()?;
@@ -158,6 +171,8 @@ impl OffscreenRenderer {
             fill: prepared.fill,
             #[cfg(feature = "gpu-image")]
             image: prepared.image,
+            #[cfg(feature = "gpu-marker")]
+            marker: prepared.marker,
             cpu: scene::SceneCpuStages {
                 prepare: pack,
                 encode,

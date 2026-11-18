@@ -390,6 +390,7 @@ pub(crate) struct UploadBudget {
 /// this cannot be flushed through one slot; the collector parks it as recovery
 /// work instead. Reported so a caller can state the real threshold rather than
 /// guess it.
+#[cfg(any(feature = "gpu-image", feature = "gpu-marker"))]
 pub(crate) const fn max_staging_slot_bytes() -> u64 {
     MAX_SLOT_BYTES
 }
