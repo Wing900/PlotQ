@@ -1,0 +1,21 @@
+[package]
+name = "npv-driver"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+
+[dependencies]
+matplotlib-gx-core = { path = "../../src-core/gx-engine", features = [
+  "gpu-text",
+  "gpu-fill",
+  "gpu-image",
+  "gpu-marker",
+  "experimental-depth",
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

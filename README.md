@@ -1,6 +1,6 @@
 # Matplotlib-GX
 
-**当前执行：原生二维图元底座接入。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 连续完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
+**当前执行：原生二维图元底座已收口（STATIC_CHECKED / RUNTIME_NOT_RUN；Marker 已按静态复审 R1–R6 返工）。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。`gpu-marker` 特性与 `render/primitives/marker/` 已落地，接入 `SceneItem::Marker`、`SceneFrame`、`SceneResources`、两个后端与 `SceneReport`；静态复审判定首次交付的 Marker 不可用后已返工：索引、坐标、事务三条协议先行写入 `marker-contract.md`，`marker/resources.rs` 拆为 `layout`/`resident`/`upload`/`encode`。9 组 `cargo check` 与 4 组 `clippy -D warnings` 全部通过。按用户“未经明确要求不启动测试”的约束，测试、GPU 对照、像素与测速全部 **NOT_RUN**。见 [收口报告](reports/2026-11-17-native-primitives-closure.md) 与 [设计](docx/31-native-primitives-closure.md)。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
 
 **2026-11-17 Image 产品接入（PARTIAL）。** `gpu-image` 已接入共享 FrameUploads 纹理事务、Scene 排序与 Offscreen/Surface 出口；7 种 Feature 组合编译零警告，fmt/clippy 全绿，CPU 契约 16 项通过。产品像素（Agg 3.11.2 对照）、设备生命周期与 Release 性能矩阵 **NOT_RUN**，自检退出 1。见 [报告](reports/2026-11-17-image-product-integration.md) 与 [设计](docx/28-image-product-integration.md)。
 
@@ -67,6 +67,7 @@ GX-T 的 T1/T2 与 T3 glyphon GPU 基线均已由 A/B 交付到工作区。样�
 11. [线性坐标轴刻度](docx/11-linear-axis-ticks.md)：AutoLocator/MaxNLocator、ScalarFormatter 子集、显式 Axis 依赖与待验证边界。
 12. [GPU 折线主路线](docx/12-gpu-line-primary-route.md)：GPU-resident line、lyon 退出、精度边界与统一验收状态。
 13. [必做 C09：三维投影兼容](docx/13-native-3d-compatibility-plan.md)：Rust/GPU 路线、目标模块、阶段任务、相机/排序与完整验收。
+14. [原生二维图元底座收口](docx/31-native-primitives-closure.md)：Fill/Image/Marker 支持表、Marker 的数据坐标与视图解耦、三条独立 revision、失败边界与未执行项。
 
 完整入口：[docx/README.md](docx/README.md)。本目录存放 Markdown，名称按项目约定保留。
 

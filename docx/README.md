@@ -1,6 +1,6 @@
 # GX 开发手册
 
-**当前唯一派发入口：[原生二维图元底座执行任务书](../tmp/native-primitives-closure/task.md)。** 内含依赖图、文件边界、S0–S5 顺序与条件处理表。C07 后置，玩具停止投入；旧文档的默认运行授权不覆盖用户最新“未经要求不启动测试”的约束。
+**原生二维图元底座已收口：[31：原生二维图元底座收口](31-native-primitives-closure.md)。** 执行任务书见 [原生二维图元底座执行任务书](../tmp/native-primitives-closure/task.md)，本轮结果见 [收口报告](../reports/2026-11-17-native-primitives-closure.md)。状态为 **STATIC_CHECKED / RUNTIME_NOT_RUN**：静态复审判定首次交付的 Marker 不可用，已按 R1–R6 返工，协议文档为 `output/2026-11-17/native-primitives-closure-01/marker-contract.md`。C07 后置，玩具停止投入；旧文档的默认运行授权不覆盖用户最新“未经要求不启动测试”的约束。
 
 本目录使用 Markdown，名称 `docx/` 按项目约定保留。面向第一次接手项目的开发者，也作为每日开发入口。
 
@@ -47,6 +47,8 @@
 27. [Fill 产品共享调度接入](27-fill-product-integration.md)：共享资源、混合顺序、事务、冷/热测速端点与待验收项。
 28. [Image 产品接入](28-image-product-integration.md)：纹理事务、Scene 排序、Offscreen/Surface 出口与待验收项。
 29. [C05/C06 基础切片收尾任务书](29-c05-c06-closure-execution.md)：联合验收表、执行入口、静态检查与交接要求；本轮结果见 [收尾报告](../reports/2026-11-17-c05-c06-closure.md)。
+30. [Kernel 性能实验交接](30-kernel-performance-experiment-handoff.md)：实验候选与产品接入的边界。
+31. [原生二维图元底座收口](31-native-primitives-closure.md)：Fill/Image/Marker 三条产品链路的支持表、Marker 的数据坐标与视图解耦、三条独立 revision、失败边界与未执行项；结果见 [收口报告](../reports/2026-11-17-native-primitives-closure.md)。
 
 - `docx/`：当前有效的设计、规则、流程；随项目演进更新。
 - `reports/`：带日期的实验事实、失败结论、验收、ADR 和交接；历史结论追加修订。

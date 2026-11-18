@@ -1,5 +1,7 @@
 # 原生二维图元底座：单人执行任务书
 
+> 运行授权更新：用户已另行要求开展测试、实验和速度比较。后续验证统一按 `tmp/native-primitives-closure/validation-task.md` 执行，授权仅覆盖该任务范围。当前任务的开发历史说明保留。
+
 日期：2026-11-17。任务 ID：`native-primitives-closure`。
 
 ## 0. 接单指令
