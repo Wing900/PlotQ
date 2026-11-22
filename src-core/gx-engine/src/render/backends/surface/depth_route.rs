@@ -348,6 +348,8 @@ impl SurfaceRenderer<'_> {
             .curve_compute_calls
             .saturating_add(compute.dash_compute_calls);
         report.present_passes = 1;
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        let text_started = Instant::now();
         #[cfg(feature = "gpu-text")]
         let (text, resident) = {
             let resolved = route.resolved_view().clone();
@@ -402,6 +404,8 @@ impl SurfaceRenderer<'_> {
                 }
             }
         };
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        let text_elapsed = text_started.elapsed();
         let bridge_result = self
             .present_bridge
             .as_ref()
@@ -460,6 +464,8 @@ impl SurfaceRenderer<'_> {
             acquire,
             prepare,
             encode,
+            #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+            text: text_elapsed,
             submit,
             present,
             total: started.elapsed(),

@@ -124,6 +124,9 @@ pub struct OrderedSurfaceTiming {
     pub prepare: Duration,
     /// Compute, stroke, text and presentation-bridge command encoding.
     pub encode: Duration,
+    /// Ordered text preparation and encoding within `encode` (diagnostics).
+    #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+    pub text: Duration,
     /// Upload recovery and queue submission, excluding command encoding.
     pub submit: Duration,
     /// Queue presentation call.
