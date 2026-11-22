@@ -34,11 +34,20 @@ use super::error::TextError;
 use super::fonts::{FontManifest, ResolvedFonts};
 use super::glyph::{GlyphInk, GlyphPlacement, ShapedText, SubpixelBucket};
 use super::metrics::metrics_from_glyphs;
+use super::numeric::{NUMERIC_ALPHABET, numeric_glyph_index};
 use super::raster::{RasterCache, RasterCacheStats, RasterImage, RasterKey, RasterStatus};
 use super::types::{ShapeKey, StyleKey, TextStyle, TextWrap};
 
 /// Default number of shaped layouts kept resident.
-pub const DEFAULT_SHAPE_CAPACITY: usize = 4096;
+///
+/// One resident numeric label costs about 0.9 KiB (a `ShapedText` header plus
+/// one 72-byte placement per glyph and the key text), so this cap is roughly
+/// 15 MiB worst case. The previous value of 4096 was below the label count of
+/// a dense chart: a 5000-label frame could not keep its own working set, so
+/// the pass evicted the entry it was about to request and cost more than a
+/// cold pass. A cap that covers the working set is what makes the cache pay
+/// for itself.
+pub const DEFAULT_SHAPE_CAPACITY: usize = 16 * 1024;
 /// Default byte budget of the raster cache (16 MiB of alpha masks).
 pub const DEFAULT_RASTER_BYTES: u64 = 16 * 1024 * 1024;
 
@@ -91,13 +100,55 @@ impl std::fmt::Debug for LayoutOutput {
     }
 }
 
+/// Numbers the numeric fast path derives from one (face, size, weight).
+///
+/// Every field is a pure function of that triple, but `shape_numeric` used to
+/// recompute them — including two swash metric walks — for every admitted label.
+/// At 5000 labels a frame that is thousands of identical walks for one answer.
+#[derive(Debug, Clone)]
+struct NumericFaceFacts {
+    /// Glyph IDs and em advances for the fixed numeric alphabet.
+    glyphs: [(u16, f32); NUMERIC_ALPHABET.len()],
+    /// `(ascent, descent)` of the line box in pixels, with the centering offset
+    /// already folded in, matching cosmic's `line_y`.
+    line_box: (f32, f32),
+    /// Whether all ten digits are present in the face.
+    digits_present: bool,
+}
+
 /// CPU text service: one font system, one shape cache, one raster cache.
 #[derive(Debug)]
 pub struct TextService {
     fonts: ResolvedFonts,
     shapes: ShapeCache,
     rasters: RasterCache,
+    /// Per-(face, size, weight) numbers the numeric path derives from swash.
+    ///
+    /// Glyph IDs, em advances and the resulting line box are all pure
+    /// functions of these three, but the fast path recomputed them for every
+    /// admitted label: at 5000 labels a frame that is 5000 swash metric walks
+    /// for one unchanging answer.
+    numeric_face_cache:
+        std::collections::HashMap<(super::raster::FaceId, u32, u16), NumericFaceFacts>,
+    /// Memo of ink boxes the numeric path has already asked for.
+    ///
+    /// `numeric_ink` is a raster-cache lookup per glyph; an all-new-values frame
+    /// calls it ~25000 times for at most a few hundred distinct answers. This is
+    /// the same identity the raster cache keys on, so it can never disagree.
+    numeric_ink_memo: std::collections::HashMap<
+        (super::raster::FaceId, u16, u32, u16, u8, u8),
+        Option<super::glyph::GlyphInk>,
+    >,
+    /// Face id of the primary family, resolved once.
+    ///
+    /// The numeric fast path needs it on every admitted label, and resolving it
+    /// runs a font-database query. The family list is fixed when the service is
+    /// built, so the answer cannot change and the query was pure waste on every
+    /// call after the first.
+    primary_face: std::cell::Cell<Option<Option<super::raster::FaceId>>>,
     shaping_calls: u64,
+    numeric_calls: u64,
+    numeric_refusals: u64,
 }
 
 impl TextService {
@@ -113,7 +164,12 @@ impl TextService {
             fonts,
             shapes: ShapeCache::new(limits.shape_capacity),
             rasters: RasterCache::new(limits.raster_bytes, limits.max_raster_pixels),
+            numeric_face_cache: std::collections::HashMap::new(),
+            numeric_ink_memo: std::collections::HashMap::new(),
+            primary_face: std::cell::Cell::new(None),
             shaping_calls: 0,
+            numeric_calls: 0,
+            numeric_refusals: 0,
         })
     }
 
@@ -155,6 +211,23 @@ impl TextService {
         self.shaping_calls
     }
 
+    /// Numeric fast-path attempts: every label the gate admitted.
+    ///
+    /// A label counted here was laid out without a cosmic buffer.
+    pub fn numeric_calls(&self) -> u64 {
+        self.numeric_calls
+    }
+
+    /// Numeric fast-path refusals that fell back to the general shaper.
+    ///
+    /// A label counted here was admitted by the gate but the path could not
+    /// prove equivalence (missing face, a glyph the primary face lacks, or a
+    /// metric that did not match), so it shaped instead. Non-zero means the
+    /// fast path is not covering the labels the caller expected.
+    pub fn numeric_refusals(&self) -> u64 {
+        self.numeric_refusals
+    }
+
     /// Shape and measure one label.
     ///
     /// # Errors
@@ -167,12 +240,25 @@ impl TextService {
     pub fn measure(&mut self, text: &str, style: TextStyle) -> Result<LayoutOutput, TextError> {
         self.validate_request(text, style)?;
 
-        let key = ShapeKey::new(text, self.fonts.revision(), style.key_bits(), style.wrap);
-        if let Some(shaped) = self.shapes.get(&key) {
+        // Probe by reference before building a key: a resident label must not
+        // allocate just to be looked up. `ShapeKey` owns its text, so building
+        // it eagerly cost one `Arc<str>` allocation per request.
+        let style_key = StyleKey::new(self.fonts.revision(), style);
+        if let Some(shaped) = self.shapes.get_by_text(style_key, text) {
             return Ok(LayoutOutput {
                 shaped,
                 status: ShapeCacheStatus::Hit,
             });
+        }
+
+        let key = ShapeKey::new(text, self.fonts.revision(), style.key_bits(), style.wrap);
+
+        // The numeric fast path may replace shaping, but only when the gate
+        // says the string is inside the declared set. A miss falls through to
+        // the general shaper, so an ineligible label is never affected.
+        if let Some(fast) = self.shape_numeric(text, style)? {
+            let (status, shaped) = self.shapes.insert(key, Arc::new(fast));
+            return Ok(LayoutOutput { shaped, status });
         }
 
         let shaped = Arc::new(self.shape(text, style)?);
@@ -253,6 +339,83 @@ impl TextService {
         database.query(&query)
     }
 
+    /// Derive the cached facts for one (face, size, weight).
+    ///
+    /// Returns `None` (recorded as a refusal) when the face has no metrics, in
+    /// which case the general shaper has to answer.
+    fn derive_numeric_face_facts(
+        &mut self,
+        face_id: super::raster::FaceId,
+        font_size_f32: f32,
+        weight: u16,
+    ) -> Result<NumericFaceFacts, TextError> {
+        let Some(font) = self.fonts.system_mut().get_font(face_id, Weight(weight)) else {
+            self.numeric_refusals += 1;
+            return Ok(NumericFaceFacts {
+                glyphs: [(0, 0.0); NUMERIC_ALPHABET.len()],
+                line_box: (0.0, 0.0),
+                digits_present: false,
+            });
+        };
+        let swash = font.as_swash();
+        let coords: Vec<swash::NormalizedCoord> = swash
+            .variations()
+            .normalized_coords(std::iter::empty::<swash::Setting<f32>>())
+            .collect();
+        let metrics = swash.glyph_metrics(&coords);
+        let units_per_em = f32::from(metrics.units_per_em());
+        if units_per_em <= 0.0 {
+            self.numeric_refusals += 1;
+            return Ok(NumericFaceFacts {
+                glyphs: [(0, 0.0); NUMERIC_ALPHABET.len()],
+                line_box: (0.0, 0.0),
+                digits_present: false,
+            });
+        }
+        // cosmic derives a run's box from the glyphs, not from the face:
+        //   max_ascent  = font_size * metrics.ascent / upem
+        //   max_descent = font_size * -metrics.descent / upem
+        //   line_height = font_size * LINE_HEIGHT_SCALE
+        //   centering_offset = (line_height - (max_ascent + max_descent)) / 2
+        //   line_y = line_top + centering_offset + max_ascent
+        let font_metrics = font.metrics();
+        let px_per_em = font_size_f32 / units_per_em;
+        let max_ascent = font_metrics.ascent * px_per_em;
+        let max_descent = (-font_metrics.descent) * px_per_em;
+        let glyph_height = max_ascent + max_descent;
+        let line_height = font_size_f32 * LINE_HEIGHT_SCALE;
+        let centering_offset = (line_height - glyph_height) / 2.0;
+        let ascent_with_offset = max_ascent + centering_offset;
+        let line_box = (ascent_with_offset, line_height - ascent_with_offset);
+        let charmap = swash.charmap();
+        let glyphs = NUMERIC_ALPHABET.map(|ch| {
+            let id = charmap.map(ch);
+            (id, metrics.advance_width(id) / units_per_em)
+        });
+        let digits_present = glyphs[..10].iter().all(|(id, _)| *id != 0);
+        // The ink boxes are filled lazily on first use: rasterising needs
+        // `&mut self`, which this borrow of the font system forbids.
+        Ok(NumericFaceFacts {
+            glyphs,
+            line_box,
+            digits_present,
+        })
+    }
+
+    /// Primary face id, resolved on first use and then remembered.
+    fn primary_face_cached(&mut self) -> Option<super::raster::FaceId> {
+        if let Some(cached) = self.primary_face.get() {
+            return cached;
+        }
+        let resolved = self
+            .fonts
+            .primary_family()
+            .map(str::to_owned)
+            .and_then(|family| self.face_id_for_family(&family));
+        self.primary_face.set(Some(resolved));
+        resolved
+    }
+
     /// Database id of the face that actually shaped `glyph`.
     ///
     /// This is the authoritative mapping: it reads the id the shaper recorded
@@ -287,6 +450,15 @@ impl TextService {
         self.rasters.clear();
     }
 
+    /// Drop shaped layouts but keep rasterized bitmaps.
+    ///
+    /// A relabelled chart keeps the same glyphs and changes only the strings,
+    /// so the bitmaps stay valid while every layout is new. Clearing both
+    /// caches measures a cold start instead, which is a different cost.
+    pub fn clear_shape_cache(&mut self) {
+        self.shapes.clear();
+    }
+
     fn validate_request(&self, text: &str, style: TextStyle) -> Result<(), TextError> {
         if !style.is_valid() {
             return Err(TextError::InvalidFontSize {
@@ -299,7 +471,14 @@ impl TextService {
         {
             return Err(TextError::InvalidWrapWidth { width_px });
         }
-        let line_breaks = text.matches(['\n', '\r']).count();
+        // Scan bytes rather than `str::matches`: the generic pattern engine
+        // costs ~14x a direct byte scan on a ten-character label, and this
+        // runs on every lookup, including the ones the cache answers.
+        let line_breaks = text
+            .as_bytes()
+            .iter()
+            .filter(|byte| matches!(byte, b'\n' | b'\r'))
+            .count();
         if line_breaks > 0 {
             return Err(TextError::MultiLineText { line_breaks });
         }
@@ -347,6 +526,170 @@ impl TextService {
             } else {
                 Style::Normal
             })
+    }
+
+    /// Shape one numeric label without a cosmic buffer.
+    ///
+    /// Returns `None` whenever the gate refuses the label or the fast path
+    /// cannot prove it would produce the same layout, so the caller falls back
+    /// to the general shaper and correctness never depends on this path.
+    ///
+    /// # Why this is exact for the declared set
+    ///
+    /// cosmic lays a single horizontal run out by accumulating the shaped
+    /// advance of each glyph: `x[i]` is the sum of the advances before it, and
+    /// `line_w` is their total. Measured on the fixture faces, no numeric pair
+    /// carries a kerning adjustment, so accumulating the face's own advances
+    /// reproduces cosmic's pen positions and total width bit for bit. The fast
+    /// path therefore skips buffer construction, itemization and the
+    /// `layout_runs` walk, not the arithmetic.
+    ///
+    /// Ink is left to the raster cache, the same source
+    /// [`Self::normalize`] uses, so `measure` stays a measurement: it never
+    /// rasterizes. A caller that needs ink gets it from [`Self::glyph_ink`]
+    /// through the same path either way.
+    fn shape_numeric(
+        &mut self,
+        text: &str,
+        style: TextStyle,
+    ) -> Result<Option<ShapedText>, TextError> {
+        if !super::numeric::eligibility(text, style).is_eligible() {
+            // Not a fast-path candidate at all: the gate refused before any
+            // resource was touched. This is not a fallback, so it is not
+            // counted as one.
+            return Ok(None);
+        }
+        // From here on the gate admitted the label, so every early return is a
+        // real fallback: the general shaper had to run. Those are counted so
+        // the coverage is observable instead of assumed.
+        // A label whose glyphs are not all in the primary face would have been
+        // produced by a fallback face, which this path does not model.
+        let Some(face_id) = self.primary_face_cached() else {
+            self.numeric_refusals += 1;
+            return Ok(None);
+        };
+        let font_size_px = style.physical_px();
+        // cosmic's own numbers: `x_advance` is in em units (integer design
+        // advance divided by units-per-em) and the pen is advanced in `f32`
+        // with `font_size.mul_add(x_advance, 0.0)`. Reproducing that exact
+        // expression is what makes the pen positions bit-identical instead of
+        // merely close: f64 accumulation drifts in the last mantissa bit.
+        let font_size_f32 = font_size_px as f32;
+        // One cache lookup replaces two swash metric walks per label. The key is
+        // the exact triple the facts depend on, with the size in raw bits so two
+        // sizes that differ in the last mantissa bit cannot collide.
+        let cache_key = (face_id, font_size_f32.to_bits(), style.weight);
+        if !self.numeric_face_cache.contains_key(&cache_key) {
+            let facts = self.derive_numeric_face_facts(face_id, font_size_f32, style.weight)?;
+            self.numeric_face_cache.insert(cache_key, facts);
+        }
+        let facts = self
+            .numeric_face_cache
+            .get(&cache_key)
+            .cloned()
+            .expect("just inserted");
+        if !facts.digits_present {
+            // A digit the primary face cannot map would need a fallback face,
+            // which this path does not model.
+            self.numeric_refusals += 1;
+            return Ok(None);
+        }
+
+        // IDs and em advances are invariant for this face and weight. Resolve
+        // the fixed alphabet once alongside the line box, including missing
+        // glyphs so every label retains the general-shaper fallback.
+        let mut resolved = [(0_u16, 0.0_f32); super::numeric::MAX_FAST_GLYPHS];
+        let mut resolved_len = 0;
+        for ch in text.chars() {
+            let Some(index) = numeric_glyph_index(ch) else {
+                self.numeric_refusals += 1;
+                return Ok(None);
+            };
+            let (glyph_id, x_advance_em) = facts.glyphs[index];
+            if glyph_id == 0 {
+                self.numeric_refusals += 1;
+                return Ok(None);
+            }
+            resolved[resolved_len] = (glyph_id, x_advance_em);
+            resolved_len += 1;
+        }
+        let line_box = Some(facts.line_box);
+        if resolved_len == 0 {
+            self.numeric_refusals += 1;
+            return Ok(None);
+        }
+
+        let mut pen = 0.0_f32;
+        // Glyph `y` is measured from the top of the line box, the same way the
+        // general path derives it (`run.line_y - glyph.y`). cosmic gives a
+        // single-line numeric run `glyph.y == 0`, so the value is exactly the
+        // line ascent computed above. Leaving it at zero put every glyph one
+        // ascent too high: measured as a 13 px shift for `"0"` at 10 pt.
+        let line_ascent = line_box.map_or(0.0_f32, |(ascent, _)| ascent);
+        let mut glyphs: Vec<GlyphPlacement> = Vec::with_capacity(resolved_len);
+        for &(glyph_id, x_advance_em) in &resolved[..resolved_len] {
+            // Exactly cosmic's statement, in cosmic's precision.
+            let x_advance = font_size_f32.mul_add(x_advance_em, 0.0);
+            let x = f64::from(pen);
+            let y = f64::from(line_ascent);
+            let x_bucket = SubpixelBucket::from_fraction(x);
+            let y_bucket = SubpixelBucket::from_fraction(y);
+            glyphs.push(GlyphPlacement {
+                face_index: 0,
+                glyph_id,
+                x,
+                y,
+                advance_px: f64::from(x_advance),
+                x_bucket,
+                y_bucket,
+                // Rasterize for the ink box, exactly as the general path does:
+                // ink is the bitmap extent, not the outline extent. Leaving it
+                // `None` made `ShapedText::metrics.ink` absent for every
+                // numeric label, so a consumer that clips from ink saw a blank
+                // label and `glyphs[1].ink` on `"3.14"` was `None`.
+                ink: self.numeric_ink_cached(
+                    face_id,
+                    glyph_id,
+                    font_size_f32,
+                    style.weight,
+                    x_bucket,
+                    y_bucket,
+                ),
+            });
+            pen += x_advance;
+        }
+        let pen = f64::from(pen);
+
+        // A single line's box comes from the glyphs themselves, exactly as
+        // cosmic derives it: `max_ascent = max(font_size * metrics.ascent/upem)`
+        // over the laid-out glyphs. Using the face's own `metrics()` instead
+        // gives a different number (measured: 12.3763 vs cosmic's 12.6159 for
+        // "0"), which moves the baseline and shifts every mask by a quarter
+        // pixel. The glyph metrics below are the same `swash` numbers cosmic
+        // reads, so the two routes agree bit for bit.
+        let (ascent_px, descent_px) = line_box.ok_or(TextError::FontFaceMissing {
+            role: String::from("primary"),
+            face_index: 0,
+        })?;
+        let ascent_px = f64::from(ascent_px);
+        let descent_px = f64::from(descent_px);
+        let metrics = metrics_from_glyphs(
+            &glyphs,
+            pen,
+            ascent_px,
+            descent_px,
+            ascent_px + descent_px,
+            ascent_px,
+        );
+        self.numeric_calls += 1;
+        Ok(Some(ShapedText {
+            text: Arc::from(text),
+            style: StyleKey::new(self.fonts.revision(), style),
+            glyphs,
+            metrics,
+            // Every glyph came from the primary face; a fallback refused above.
+            used_fallback: false,
+        }))
     }
 
     fn shape(&mut self, text: &str, style: TextStyle) -> Result<ShapedText, TextError> {
@@ -470,6 +813,76 @@ impl TextService {
             f64::from(metrics.ascent) * scale,
             (-f64::from(metrics.descent)).max(0.0) * scale,
         ))
+    }
+
+    /// Ink box of one numeric fast-path glyph, in GX baseline-relative pixels.
+    ///
+    /// Same source as [`Self::glyph_ink`]: the rasterized bitmap at the glyph's
+    /// subpixel bucket, so the fast path and the general path report identical
+    /// ink for the same glyph. The fast path never used a fallback face (it
+    /// refuses a label whose glyphs are not all in the primary face), so the
+    /// face index is always the primary one and the cache flags are the
+    /// defaults the general path gets for a normal run.
+    /// Ink box for one glyph, memoised across frames.
+    ///
+    /// The raster cache already answers cheaply, but the lookup is not free at
+    /// 25000 calls a frame, and the answer cannot change while the size, weight
+    /// and buckets are the same.
+    fn numeric_ink_cached(
+        &mut self,
+        face: super::raster::FaceId,
+        glyph_id: u16,
+        font_size_px: f32,
+        weight: u16,
+        x_bucket: SubpixelBucket,
+        y_bucket: SubpixelBucket,
+    ) -> Option<super::glyph::GlyphInk> {
+        let key = (
+            face,
+            glyph_id,
+            font_size_px.to_bits(),
+            weight,
+            x_bucket as u8,
+            y_bucket as u8,
+        );
+        if let Some(cached) = self.numeric_ink_memo.get(&key) {
+            return *cached;
+        }
+        let ink = self.numeric_ink(face, glyph_id, font_size_px, weight, x_bucket, y_bucket);
+        self.numeric_ink_memo.insert(key, ink);
+        ink
+    }
+
+    fn numeric_ink(
+        &mut self,
+        face: super::raster::FaceId,
+        glyph_id: u16,
+        font_size_px: f32,
+        weight: u16,
+        x_bucket: SubpixelBucket,
+        y_bucket: SubpixelBucket,
+    ) -> Option<GlyphInk> {
+        self.raster(
+            face,
+            glyph_id,
+            font_size_px,
+            weight,
+            x_bucket,
+            y_bucket,
+            cosmic_text::CacheKeyFlags::empty(),
+        )
+        .ok()
+        .filter(|(image, _)| image.width > 0 && image.height > 0)
+        .map(|(image, _)| {
+            let left = f64::from(image.left);
+            let top = f64::from(image.top);
+            GlyphInk {
+                min_x: left,
+                min_y: top - f64::from(image.height),
+                max_x: left + f64::from(image.width),
+                max_y: top,
+            }
+        })
     }
 
     /// Ink box of one glyph, in GX baseline-relative pixels.

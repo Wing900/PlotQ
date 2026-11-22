@@ -264,6 +264,15 @@ impl OffscreenRenderer {
         &self.device
     }
 
+    /// Borrow the queue, for a caller that submits its own frame encoder.
+    ///
+    /// The resident text overlay registers its completion callback on this
+    /// queue after the caller's submit, so the coordinator needs the same queue
+    /// the renderer uses.
+    pub fn queue(&self) -> &wgpu::Queue {
+        &self.queue
+    }
+
     /// Submit one finished frame encoder and record it as the latest draw.
     ///
     /// This is the coordinator's single submit for a frame that encoded text
@@ -279,6 +288,12 @@ impl OffscreenRenderer {
     pub fn submit(&mut self, encoder: wgpu::CommandEncoder) -> Result<(), RenderError> {
         let submission = self.queue.submit([encoder.finish()]);
         self.last_draw_submission = Some(submission);
+        // The encoder really reached the queue, so a prepared resident frame may
+        // publish. Without this confirmation `finish_resident_text` treats the
+        // frame as dropped and restages it.
+        if let Some(resident) = self.resident_text.as_mut() {
+            resident.note_submitted();
+        }
         Ok(())
     }
 

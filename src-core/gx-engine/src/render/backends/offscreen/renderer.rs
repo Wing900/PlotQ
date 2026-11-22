@@ -65,6 +65,12 @@ pub struct OffscreenRenderer {
     pub(crate) last_text_stats: Option<TextRenderStats>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     pub(crate) depth_text: Option<TextResources>,
+    /// The resident (non-glyphon) text overlay, when this renderer owns one.
+    ///
+    /// Created by `init_resident_text`, reused for every frame. The backend holds
+    /// it so a caller never has to build an overlay or close its lifecycle.
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    pub(crate) resident_text: Option<crate::render::primitives::text::resident::ResidentText>,
 }
 
 impl OffscreenRenderer {

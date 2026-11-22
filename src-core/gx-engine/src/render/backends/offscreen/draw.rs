@@ -3,6 +3,8 @@ use std::time::{Duration, Instant};
 use crate::draw::frame::FrameSlot;
 use crate::model::{LineId, PathId};
 use crate::render::backends::upload_recovery;
+#[cfg(all(feature = "gpu", feature = "text"))]
+use crate::render::primitives::text::resident::ResidentFrameReceipt as ResidentReceipt;
 use crate::render::{
     DrawCpuStages, OffscreenRenderer, RenderError,
     primitives::stroke::{
@@ -10,6 +12,21 @@ use crate::render::{
         LineTargetInfo,
     },
 };
+
+/// The receipt a resident frame returns, or `()` in a build without the text
+/// stack: the alias keeps `draw_frame_body`'s signature legal everywhere.
+#[cfg(not(all(feature = "gpu", feature = "text")))]
+type ResidentReceipt = ();
+
+/// One frame's resident input: the labels to draw and the service that
+/// rasterises them. Resolves to `()` when the text stack is compiled out.
+#[cfg(all(feature = "gpu", feature = "text"))]
+type ResidentFrameInput<'a, 'b> = (
+    &'a [crate::render::primitives::text::resident::OverlayLabel],
+    &'b mut crate::text::TextService,
+);
+#[cfg(not(all(feature = "gpu", feature = "text")))]
+type ResidentFrameInput<'a, 'b> = ();
 
 impl OffscreenRenderer {
     /// Draw one GPU line into the retained offscreen target.
@@ -57,6 +74,35 @@ impl OffscreenRenderer {
     /// Number of paths with resident GPU state; no readback is performed.
     pub fn resident_path_count(&self) -> usize {
         self.line.resident_path_count()
+    }
+
+    /// Draw lines and resident text in one offscreen frame.
+    ///
+    /// This is the ordinary user path with text: the frame has one clear, one
+    /// encoder and one submission, and the renderer owns the resident
+    /// transaction from open to close. A caller never holds an encoder, never
+    /// calls `finish_resident_text` itself and cannot encode a resident draw
+    /// whose uploads were not flushed into the same command buffer.
+    ///
+    /// `labels` replaces whatever the previous frame drew; an empty slice draws
+    /// no text and stages no upload, because no transaction opens.
+    ///
+    /// Call [`Self::init_resident_text`] before submitting nonempty labels.
+    ///
+    /// # Errors
+    ///
+    /// [`RenderError`] for a failed line prepare or encode, and for a refused
+    /// resident frame (illegal turn, stale atlas reference, an atlas that cannot
+    /// place a glyph inside its pinned set).
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    pub fn draw_frame_with_resident_text(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+        labels: &[crate::render::primitives::text::resident::OverlayLabel],
+        service: &mut crate::text::TextService,
+    ) -> Result<crate::render::primitives::text::resident::ResidentFrameReceipt, RenderError>
+    {
+        self.draw_with_resident_requests(requests, &[], None, labels, service)
     }
 
     /// Draw zero or more GPU lines into one frame.
@@ -130,6 +176,61 @@ impl OffscreenRenderer {
         paths: &[CurveRenderRequest<'_>],
         slots: Option<&[FrameSlot]>,
     ) -> Result<(), RenderError> {
+        self.draw_frame_body(requests, paths, slots, None).map(|_| ())
+    }
+
+    /// One offscreen frame with the resident transaction owned by the renderer.
+    ///
+    /// The order is fixed: prepare the overlay first (it stages uploads and can
+    /// refuse the frame), then prepare the lines, then encode both into one
+    /// encoder, then submit, then close. Every failure path aborts the resident
+    /// frame instead of publishing bytes the device never received.
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    fn draw_with_resident_requests(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: Option<&[FrameSlot]>,
+        labels: &[crate::render::primitives::text::resident::OverlayLabel],
+        service: &mut crate::text::TextService,
+    ) -> Result<ResidentReceipt, RenderError> {
+        self.draw_frame_body(requests, paths, slots, Some((labels, service)))
+            .map(|receipt| receipt.unwrap_or_default())
+    }
+
+    /// Shared body of every offscreen frame.
+    ///
+    /// `resident` is `Some` only when the caller asked for text. The body returns
+    /// the receipt of the resident frame it closed, or `None` when it closed no
+    /// resident frame.
+    fn draw_frame_body(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: Option<&[FrameSlot]>,
+        #[cfg_attr(
+            not(all(feature = "gpu", feature = "text")),
+            allow(unused_variables)
+        )]
+        resident: Option<ResidentFrameInput<'_, '_>>,
+    ) -> Result<Option<ResidentReceipt>, RenderError> {
+        // Open the resident transaction before the line plan: a refused label
+        // must fail the frame before any line resource is rewritten, and an
+        // empty label list opens nothing at all.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        let mut resident_prepared = false;
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if let Some((labels, service)) = resident {
+            if !labels.is_empty() {
+                if let Err(error) = self.prepare_resident_text(service, labels) {
+                    // `prepare` opens the transaction before it validates the
+                    // labels, so abort rather than leave staged bytes behind.
+                    self.abort_resident_text();
+                    return Err(RenderError::DeviceRequest(error.to_string()));
+                }
+                resident_prepared = true;
+            }
+        }
         let target = LineTargetInfo {
             width: self.width,
             height: self.height,
@@ -144,14 +245,24 @@ impl OffscreenRenderer {
                 requests,
                 paths,
                 slots,
-            )?,
+            ),
             None => self.line.prepare_frame_with_paths(
                 &self.device,
                 &self.queue,
                 target,
                 requests,
                 paths,
-            )?,
+            ),
+        };
+        let plan = match plan {
+            Ok(plan) => plan,
+            Err(error) => {
+                #[cfg(all(feature = "gpu", feature = "text"))]
+                if resident_prepared {
+                    self.abort_resident_text();
+                }
+                return Err(error.into());
+            }
         };
         let pack = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
@@ -165,7 +276,16 @@ impl OffscreenRenderer {
         // buffers that were current when each write was recorded. Growth
         // copies must follow, so every replaced buffer's contents reach the
         // live buffer before the draws read it.
-        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let compute = match self.line.encode_compute_tracked(&mut encoder, &plan) {
+            Ok(compute) => compute,
+            Err(error) => {
+                #[cfg(all(feature = "gpu", feature = "text"))]
+                if resident_prepared {
+                    self.abort_resident_text();
+                }
+                return Err(error.into());
+            }
+        };
         // The upload flush inside `encode_compute_tracked` is what encodes the
         // `copy_buffer_to_buffer` commands, so the prepare-time count is stale.
         let copy_commands = self.line.upload_copy_count();
@@ -193,7 +313,17 @@ impl OffscreenRenderer {
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
-            self.line.encode_tracked(&mut pass, &plan)?
+            match self.line.encode_tracked(&mut pass, &plan) {
+                Ok(encoded) => encoded,
+                Err(error) => {
+                    drop(pass);
+                    #[cfg(all(feature = "gpu", feature = "text"))]
+                    if resident_prepared {
+                        self.abort_resident_text();
+                    }
+                    return Err(error.into());
+                }
+            }
         };
         let mut prepared = plan.stats();
         prepared.copy_commands = copy_commands;
@@ -202,10 +332,30 @@ impl OffscreenRenderer {
             compute,
             encoded,
         });
+        // Text composites over what the line pass wrote, so it encodes after it
+        // and before the frame's single submission. The pass loads from the
+        // resolved view either way, which is the target the line pass left.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if resident_prepared {
+            self.encode_resident_frame(&mut encoder);
+        }
         let submit_started = Instant::now();
         upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         let submission = self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
+        // The submission is real, so the resident frame may publish. The core
+        // cannot see that an encoder reached the queue, so the side that owns
+        // `queue.submit` grants the confirmation; without it `commit_uploads`
+        // treats the frame as dropped and restages it forever.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        let receipt = resident_prepared.then(|| {
+            if let Some(overlay) = self.resident_text.as_mut() {
+                overlay.note_submitted();
+            }
+            self.finish_resident_text()
+        });
+        #[cfg(not(all(feature = "gpu", feature = "text")))]
+        let receipt = None;
         let submit = submit_started.elapsed();
         self.last_draw_submission = Some(submission);
         self.last_draw_cpu = Some(DrawCpuStages {
@@ -213,7 +363,7 @@ impl OffscreenRenderer {
             write: Duration::ZERO,
             submit,
         });
-        Ok(())
+        Ok(receipt)
     }
 
     /// Diagnostic: draw one request with timestamp writes around the pass.

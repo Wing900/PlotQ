@@ -46,6 +46,7 @@ mod error;
 mod fonts;
 mod glyph;
 mod metrics;
+mod numeric;
 mod raster;
 mod service;
 mod types;
@@ -53,8 +54,12 @@ mod types;
 pub use cache::{ShapeCacheStats, ShapeCacheStatus};
 pub use error::TextError;
 pub use fonts::{FontFaceRecord, FontManifest, FontRole, ResolvedFonts};
-pub use glyph::{GlyphPlacement, ShapedText, SubpixelBucket};
+pub use glyph::{GlyphInk, GlyphPlacement, ShapedText, SubpixelBucket};
 pub use metrics::{InkBounds, TextMetrics};
+pub use numeric::{
+    MAX_FAST_GLYPHS, NumericEligibility, NumericRefusal, eligibility as numeric_eligibility,
+    is_numeric_char,
+};
 pub use raster::{
     CacheFlags, DEFAULT_MAX_RASTER_PIXELS, FaceId, RasterCacheStats, RasterImage, RasterKey,
     RasterStatus,

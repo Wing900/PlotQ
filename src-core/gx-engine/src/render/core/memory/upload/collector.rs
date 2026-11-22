@@ -23,6 +23,7 @@ impl FrameUploads {
             trace_ids: Vec::new(),
             next_trace_id: 1,
             copies: 0,
+            last_flush: FlushOutcome::Nothing,
             #[cfg(test)]
             stats: UploadCounters::default(),
         }
@@ -123,7 +124,7 @@ impl FrameUploads {
     /// A region or frame above [`MAX_TEXTURE_FRAME_BYTES`], or a frame above
     /// [`MAX_TEXTURE_OPERATIONS`], is rejected before any byte is staged, so a
     /// rejected operation cannot leave a half-recorded frame behind.
-    #[cfg(feature = "gpu-image")]
+    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
     pub(crate) fn write_texture_region(
         &mut self,
         queue: &wgpu::Queue,
@@ -202,13 +203,13 @@ impl FrameUploads {
     }
 
     /// Packed texture bytes staged for the current transaction.
-    #[cfg(feature = "gpu-image")]
+    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
     pub(crate) fn texture_byte_count(&self) -> u64 {
         self.texture_bytes
     }
 
     /// Texture operations recorded for the current transaction.
-    #[cfg(feature = "gpu-image")]
+    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
     pub(crate) fn texture_op_count(&self) -> u64 {
         self.textures.len() as u64
     }
@@ -252,13 +253,13 @@ impl FrameUploads {
     /// Known before the encoder runs, for the same reason as
     /// [`Self::copy_count`]. Texture copies are reported apart from buffer
     /// copies so "zero buffer copies" cannot be read as "zero uploads".
-    #[cfg(feature = "gpu-image")]
+    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
     pub(crate) fn texture_copy_count(&self) -> u64 {
         self.textures.len() as u64
     }
 
     /// Whether the frame recorded any upload at all.
-    fn has_uploads(&self) -> bool {
+    pub(super) fn has_uploads(&self) -> bool {
         !self.spans.is_empty() || !self.textures.is_empty()
     }
 
@@ -280,30 +281,46 @@ impl FrameUploads {
     /// staging slot to the submission for recycling.
     ///
     /// A token that does not own the open transaction is ignored, as is a
-    /// repeated flush of the same token. An empty frame marks the transaction
-    /// flushed without submitting anything. When no slot can be acquired or
-    /// filled, the staged bytes are parked as recovery work instead: Core
-    /// itself never falls back to native writes on the spot.
-    pub(crate) fn flush(&mut self, token: FrameToken, encoder: &mut wgpu::CommandEncoder) {
+    /// repeated flush of the same token. An empty frame reports
+    /// [`FlushOutcome::Nothing`] without submitting anything. When no slot can
+    /// be acquired or filled, the staged bytes are parked as recovery work and
+    /// the outcome says so: the frame's copies are **not** in the encoder, and
+    /// a caller must not publish a state that assumes they are. Core itself
+    /// never falls back to native writes on the spot.
+    pub(crate) fn flush(
+        &mut self,
+        token: FrameToken,
+        encoder: &mut wgpu::CommandEncoder,
+    ) -> FlushOutcome {
         if !self.transaction.accepts_open(token) {
-            return;
+            return FlushOutcome::ForeignToken;
         }
         if !self.has_uploads() {
             let _ = self.transaction.mark_flushed(token);
-            return;
+            return FlushOutcome::Nothing;
         }
         let used = self.staged_len();
-        match self.acquire(used) {
+        let outcome = match self.acquire(used) {
             Some(id) => {
                 if self.encode_slot(id, used, encoder) {
                     self.flushed_slot = Some(id);
+                    FlushOutcome::Encoded
                 } else {
                     self.park_recovery();
+                    FlushOutcome::Parked(FlushBlock::SlotUnfillable)
                 }
             }
-            None => self.park_recovery(),
-        }
+            None => {
+                self.park_recovery();
+                FlushOutcome::Parked(FlushBlock::NoSlot {
+                    bytes: used,
+                    budget: self.pool_budget(),
+                })
+            }
+        };
+        self.last_flush = outcome;
         let _ = self.transaction.mark_flushed(token);
+        outcome
     }
 
     /// The caller dropped the encoder without submitting it.
@@ -360,13 +377,43 @@ impl FrameUploads {
     pub(crate) fn budget(&self) -> UploadBudget {
         let mut budget = UploadBudget {
             slots: self.slots.len(),
-            total_capacity: self.total_capacity(),
+            total_capacity: self.slots.iter().map(|slot| slot.capacity).sum(),
             free: 0,
             submitted: 0,
             lost: 0,
             reissues: self.stats.reissues,
             fallbacks: self.stats.fallbacks,
             evictions: self.stats.evictions,
+        };
+        for slot in &self.slots {
+            match slot.state {
+                SlotState::Free => budget.free += 1,
+                SlotState::Submitted => budget.submitted += 1,
+                SlotState::Lost => budget.lost += 1,
+            }
+        }
+        budget
+    }
+
+    /// Device-free snapshot of the staging pool.
+    ///
+    /// The arena is what a frame stages into, so the byte fields describe it.
+    /// `total_capacity` is `slots * MAX_SLOT_BYTES`, the ceiling a single write
+    /// may not exceed; `staged_bytes` is what the open transaction holds. The
+    /// slot counters were reporting zero beside a staged frame because the
+    /// arena is not slot-allocated, so they are derived from it instead.
+    pub(crate) fn pool_budget(&mut self) -> PoolBudget {
+        self.drain();
+        let ceiling = super::MAX_SLOT_BYTES;
+        let staged = self.arena.len() as u64;
+        let slots = staged.div_ceil(ceiling).max(1) as usize;
+        let mut budget = PoolBudget {
+            slots,
+            free: 0,
+            submitted: 0,
+            lost: 0,
+            total_capacity: slots as u64 * ceiling,
+            staged_bytes: staged,
         };
         for slot in &self.slots {
             match slot.state {

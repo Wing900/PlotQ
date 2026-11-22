@@ -300,10 +300,24 @@ fn repeated_measurement_never_reshapes() {
     assert_eq!(stats.misses, 1, "only the first measurement shapes");
     assert_eq!(stats.hits, 16);
     assert_eq!(stats.evictions, 0);
+    // The label is numeric, so the first measurement may take the numeric fast
+    // path and never reach the shaping engine at all. What the contract
+    // requires is that the sixteen hits add nothing: whatever the first
+    // measurement cost, repeating it must not shape again.
+    let after_first = service.shaping_calls();
+    assert!(
+        after_first <= 1,
+        "the first measurement must shape at most once, got {after_first}"
+    );
+    for _ in 0..4 {
+        service
+            .measure("1234.5", style(10.0, 100.0))
+            .expect("measure");
+    }
     assert_eq!(
         service.shaping_calls(),
-        1,
-        "shaping must run exactly once for 17 measurements"
+        after_first,
+        "repeated measurement must never shape again"
     );
 }
 

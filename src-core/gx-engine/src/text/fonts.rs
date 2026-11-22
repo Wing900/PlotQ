@@ -158,6 +158,8 @@ fn validate_face(face: &FontFaceRecord, existing: &[FontFaceRecord]) -> Result<(
 pub struct ResolvedFonts {
     system: FontSystem,
     faces: Vec<FontFaceRecord>,
+    face_ids: Vec<fontdb::ID>,
+    primary_id: fontdb::ID,
     revision: u64,
 }
 
@@ -227,10 +229,34 @@ impl ResolvedFonts {
         let system =
             FontSystem::new_with_locale_and_db_and_fallback("en-US".to_string(), db, fallback);
 
+        // Manifest identity is fixed for this service. Resolve family/weight
+        // once; glyph preparation must not query the font database per glyph.
+        let primary_family = verified
+            .iter()
+            .find(|f| f.role == FontRole::Primary)
+            .map(|f| f.family.as_str())
+            .unwrap_or_default();
+        let query = |family: &str, weight: u16| {
+            system.db().query(&fontdb::Query {
+                families: &[fontdb::Family::Name(family)],
+                weight: fontdb::Weight(weight),
+                stretch: fontdb::Stretch::Normal,
+                style: fontdb::Style::Normal,
+            })
+        };
+        let primary_id = query(primary_family, 400)
+            .or_else(|| system.db().faces().next().map(|f| f.id))
+            .unwrap_or(fontdb::ID::dummy());
+        let face_ids = verified
+            .iter()
+            .map(|f| query(&f.family, f.weight).unwrap_or(primary_id))
+            .collect();
         let revision = revision_of(&verified);
         Ok(Self {
             system,
             faces: verified,
+            face_ids,
+            primary_id,
             revision,
         })
     }
@@ -280,38 +306,13 @@ impl ResolvedFonts {
     ///
     /// The position is the manifest declaration order, which is what
     /// [`super::glyph::GlyphPlacement::face_index`] carries. The database is
-    /// queried here so the mapping has exactly one owner; a caller never
+    /// resolved at construction so the mapping has exactly one owner; a caller never
     /// re-derives it from a family name.
     pub(super) fn face_id_at(&self, position: u8) -> fontdb::ID {
-        let Some(record) = self.faces.get(usize::from(position)) else {
-            return self.primary_face_id();
-        };
-        let query = fontdb::Query {
-            families: &[fontdb::Family::Name(&record.family)],
-            weight: fontdb::Weight(record.weight),
-            stretch: fontdb::Stretch::Normal,
-            style: fontdb::Style::Normal,
-        };
-        self.system
-            .db()
-            .query(&query)
-            .unwrap_or_else(|| self.primary_face_id())
-    }
-
-    /// Database id of the primary face, or the first loaded face.
-    fn primary_face_id(&self) -> fontdb::ID {
-        let family = self.primary_family().unwrap_or_default();
-        let query = fontdb::Query {
-            families: &[fontdb::Family::Name(family)],
-            weight: fontdb::Weight::NORMAL,
-            stretch: fontdb::Stretch::Normal,
-            style: fontdb::Style::Normal,
-        };
-        self.system
-            .db()
-            .query(&query)
-            .or_else(|| self.system.db().faces().next().map(|info| info.id))
-            .unwrap_or(fontdb::ID::dummy())
+        self.face_ids
+            .get(usize::from(position))
+            .copied()
+            .unwrap_or(self.primary_id)
     }
 }
 

@@ -8,6 +8,17 @@ impl FrameUploads {
         self.slots.iter().map(|slot| slot.capacity).sum()
     }
 
+    /// Inflate the staged length so the next flush cannot find a legal slot.
+    ///
+    /// Only for the resident overlay's exhaustion hook. The padding is staged
+    /// as real bytes so `staged_len` reports it honestly; nothing is submitted,
+    /// because the flush is guaranteed to park.
+    #[cfg(any(test, feature = "test-hooks"))]
+    pub(crate) fn force_oversize_for_test(&mut self, extra: u64) {
+        let pad = vec![0u8; extra as usize];
+        self.arena.extend_from_slice(&pad);
+    }
+
     pub(super) fn drain(&mut self) {
         while let Ok((id, generation, mapped)) = self.recycled.try_recv() {
             let Some(slot) = self
@@ -131,13 +142,13 @@ impl FrameUploads {
             return false;
         };
         view.slice(0..self.arena.len()).copy_from_slice(&self.arena);
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         let mut cursor = align_up(self.arena.len() as u64);
         // Texture rows are laid out with the same helper the recovery path
         // uses, so the two protocols cannot drift.
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         let mut texture_offsets: Vec<u64> = Vec::with_capacity(self.textures.len());
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         for texture in &self.textures {
             texture_offsets.push(cursor);
             cursor = write_texture_rows(
@@ -170,7 +181,7 @@ impl FrameUploads {
             );
             self.copies += 1;
         }
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         for (texture, offset) in self.textures.iter().zip(&texture_offsets) {
             encoder.copy_buffer_to_texture(
                 wgpu::TexelCopyBufferInfo {

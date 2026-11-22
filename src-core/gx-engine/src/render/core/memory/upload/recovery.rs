@@ -156,9 +156,9 @@ impl FrameUploads {
                 copy.len as u64,
             );
         }
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         let mut cursor = align_up(work.bytes.len() as u64);
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         for texture in &work.textures {
             encoder.copy_buffer_to_texture(
                 wgpu::TexelCopyBufferInfo {
@@ -208,9 +208,9 @@ impl FrameUploads {
             return false;
         };
         view.slice(0..work.bytes.len()).copy_from_slice(&work.bytes);
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         let mut cursor = align_up(work.bytes.len() as u64);
-        #[cfg(feature = "gpu-image")]
+        #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
         for texture in &work.textures {
             cursor = write_texture_rows(
                 &mut view,

@@ -77,21 +77,21 @@ pub(crate) const MAX_TOTAL_BYTES: u64 = 16 * 1024 * 1024;
 /// Upper bound on slot records in every state. In steady state one exists.
 pub(crate) const MAX_SLOTS: usize = 8;
 /// `copy_buffer_to_texture` requires every row to start on this boundary.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 pub(crate) const COPY_BYTES_PER_ROW_ALIGNMENT: u64 = 256;
 /// Largest packed texture payload one frame may stage.
 ///
 /// The staging pool cannot hold a single 4096^2 `R32Float` image (64 MiB), so
 /// texture traffic gets its own per-frame ceiling instead of an enlarged pool
 /// budget. A frame above this limit is rejected, never silently downgraded.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 pub(crate) const MAX_TEXTURE_FRAME_BYTES: u64 = 32 * 1024 * 1024;
 /// Largest number of texture operations one frame may record.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 pub(crate) const MAX_TEXTURE_OPERATIONS: usize = 64;
 
 /// Why a texture operation was not recorded.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum UploadRejected {
     /// The operation alone exceeds [`MAX_TEXTURE_FRAME_BYTES`].
@@ -105,7 +105,7 @@ pub(crate) enum UploadRejected {
 }
 
 /// Row pitch a `copy_buffer_to_texture` of `width` texels needs.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 pub(crate) fn texture_row_pitch(width: u32, texel_bytes: u32) -> Option<u64> {
     let raw = u64::from(width).checked_mul(u64::from(texel_bytes))?;
     if raw == 0 || raw > u64::from(u32::MAX) {
@@ -226,6 +226,77 @@ pub struct UploadTraceEntry {
 
 /// Callback payload: which hand-off finished and whether its remap succeeded.
 type SlotReturn = (u64, u64, bool);
+
+/// Why a staged flush could not reach the encoder.
+///
+/// A parked frame carries its bytes as recovery work and encodes **no** copy
+/// into the caller's encoder, so the caller must not publish a device state
+/// that assumes those bytes arrived.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FlushBlock {
+    /// No staging slot could be acquired or filled.
+    NoSlot {
+        /// Bytes the frame asked the slot to carry.
+        bytes: u64,
+        /// Pool state at the moment the request failed.
+        budget: PoolBudget,
+    },
+    /// A slot was acquired but its mapped window or size check failed.
+    SlotUnfillable,
+}
+
+/// What one staged flush did.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum FlushOutcome {
+    /// The frame's copies are in the caller's encoder.
+    Encoded,
+    /// The frame recorded no upload at all; nothing had to be encoded.
+    #[default]
+    Nothing,
+    /// The token did not own an open transaction; nothing was touched.
+    ForeignToken,
+    /// The frame was parked as recovery work and is **not** in the encoder.
+    Parked(FlushBlock),
+}
+
+impl FlushOutcome {
+    /// Whether this frame's device-visible bytes are in the caller's encoder.
+    pub const fn is_encoded(self) -> bool {
+        matches!(self, Self::Encoded | Self::Nothing)
+    }
+
+    /// Whether the frame is waiting for a recovery submit.
+    pub const fn is_parked(self) -> bool {
+        matches!(self, Self::Parked(_))
+    }
+}
+
+/// Device-free snapshot of the staging pool.
+///
+/// Reported alongside a failed acquisition so a reader can state the real
+/// condition instead of guessing from timing.
+///
+/// The byte fields describe the staging arena, which is what a frame actually
+/// stages into: `staged_bytes` is what the open transaction holds and
+/// `total_capacity` is `slots * MAX_SLOT_BYTES`, the ceiling a frame may reach
+/// before a single write must be refused. The slot counters are retained for
+/// the slot-owning path; on the arena path they report the arena's occupancy so
+/// a reader never sees a budget of zero next to a staged frame.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PoolBudget {
+    /// Slot records in every state.
+    pub slots: usize,
+    /// Free slots.
+    pub free: usize,
+    /// Slots handed to a submission that has not completed.
+    pub submitted: usize,
+    /// Slots owned by an abandoned or failed submission.
+    pub lost: usize,
+    /// Total capacity of the pool in bytes.
+    pub total_capacity: u64,
+    /// Bytes the open transaction has staged into the arena.
+    pub staged_bytes: u64,
+}
 
 /// Recovery work for one abandoned or leftover upload transaction.
 ///
@@ -357,6 +428,8 @@ pub(crate) struct FrameUploads {
     next_trace_id: u64,
     /// `copy_buffer_to_buffer` commands encoded for the current transaction.
     copies: u64,
+    /// What the most recent flush did.
+    last_flush: FlushOutcome,
     #[cfg(test)]
     stats: UploadCounters,
 }
@@ -390,8 +463,18 @@ pub(crate) struct UploadBudget {
 /// this cannot be flushed through one slot; the collector parks it as recovery
 /// work instead. Reported so a caller can state the real threshold rather than
 /// guess it.
-#[cfg(any(feature = "gpu-image", feature = "gpu-marker"))]
-pub(crate) const fn max_staging_slot_bytes() -> u64 {
+/// Largest byte count one staging slot may hold.
+///
+/// A caller that plans a frame's uploads needs this to derive the pool's total
+/// capacity (`slots * this`) and to know what single write is too large to
+/// ever be staged.
+#[cfg(any(
+    feature = "gpu-image",
+    feature = "gpu-marker",
+    feature = "gpu-text",
+    all(feature = "gpu", feature = "text")
+))]
+pub const fn max_staging_slot_bytes() -> u64 {
     MAX_SLOT_BYTES
 }
 
@@ -412,7 +495,7 @@ fn align_up(value: u64) -> u64 {
 /// `arena` holds the packed rows contiguously starting at `start`; each row is
 /// `width * texel_bytes` bytes. The destination row begins at `offset` and is
 /// padded to `pitch`. Returns the next free aligned offset.
-#[cfg(feature = "gpu-image")]
+#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
 #[allow(clippy::too_many_arguments)]
 fn write_texture_rows(
     view: &mut wgpu::BufferViewMut,

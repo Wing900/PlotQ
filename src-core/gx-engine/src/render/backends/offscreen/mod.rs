@@ -11,6 +11,11 @@ mod renderer;
 mod scene;
 #[cfg(feature = "gpu-text")]
 mod text;
+// The resident overlay needs the text primitive module, so it is gated on
+// `gpu` AND `text`. A `gpu`-only build (lines, fill, image, markers) must not
+// pull in the text stack.
+#[cfg(all(feature = "gpu", feature = "text"))]
+mod resident_text;
 #[cfg(test)]
 mod upload_tests;
 
@@ -161,6 +166,8 @@ impl OffscreenRenderer {
             last_text_stats: None,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
+            #[cfg(all(feature = "gpu", feature = "text"))]
+            resident_text: None,
         })
     }
 }

@@ -36,6 +36,7 @@ mod encode;
 mod error;
 mod identity;
 mod layout;
+pub mod resident;
 #[cfg(feature = "gpu-text")]
 mod resources;
 #[cfg(feature = "gpu-text")]
@@ -56,7 +57,7 @@ pub const fn atlas_color_mode() -> glyphon::ColorMode {
     glyphon::ColorMode::Web
 }
 
-pub use adapt::GlyphonPlacement;
+pub use adapt::{GlyphonPlacement, physical_baseline_row, physical_row, snap_gx_row};
 #[cfg(feature = "gpu-text")]
 pub use batch::TextBatchTransaction;
 pub use clip::{TextBounds, clip_to_bounds, full_target, is_empty as clip_is_empty};
@@ -69,6 +70,12 @@ pub use identity::{
     TickHorizontalAlign, TickLabelPlacement, TickVerticalAlign, resolve_pen_origin,
 };
 pub use layout::{TextAreaSpec, distinct_buffers, total_glyphs, validate_specs};
+pub use resident::{
+    AtlasError, AtlasSlot, AtlasStats, Chunk, DirtyRange, EncodeError, GlyphInstance, InFlightBatch,
+    InstanceArena, LabelEntry, LabelRequest, LabelUniform, LabelUniformGpu, ResidentAtlas,
+    ResidentGlyph, ResidentGlyphKey, ResidentGlyphRef, ResidentStore, ShelfPacker, StoreError,
+    StoreStats, StoreUpdate, glyph_ref,
+};
 #[cfg(feature = "gpu-text")]
 pub use resources::{BufferKey, TextResources};
 pub use stats::TextRenderStats;

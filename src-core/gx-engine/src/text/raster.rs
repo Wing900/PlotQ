@@ -257,12 +257,30 @@ impl RasterCache {
         let image: SwashImage = system
             .get_font(cache_key.font_id, cache_key.font_weight)
             .and_then(|font| {
+                // Mirror cosmic's own rasterisation exactly, including the
+                // variable weight axis. Without the axis the scaler uses the
+                // default instance and the bitmap differs by an edge row: 11
+                // rows here against 10 through glyphon for `I` at 10 pt, which
+                // is the whole of the T3 row offset.
+                let variable_width = font
+                    .as_swash()
+                    .variations()
+                    .find_by_tag(swash::Tag::from_be_bytes(*b"wght"));
                 let mut context = swash::scale::ScaleContext::new();
-                let mut scaler = context
+                let mut builder = context
                     .builder(font.as_swash())
                     .size(f32::from_bits(cache_key.font_size_bits))
-                    .hint(!cache_key.flags.contains(CacheKeyFlags::DISABLE_HINTING))
-                    .build();
+                    .hint(!cache_key.flags.contains(CacheKeyFlags::DISABLE_HINTING));
+                if let Some(variation) = variable_width {
+                    builder = builder.normalized_coords(
+                        font.as_swash().variations().normalized_coords([(
+                            swash::Tag::from_be_bytes(*b"wght"),
+                            f32::from(cache_key.font_weight.0)
+                                .clamp(variation.min_value(), variation.max_value()),
+                        )]),
+                    );
+                }
+                let mut scaler = builder.build();
                 let offset = swash::zeno::Vector::new(
                     cache_key.x_bin.as_float(),
                     cache_key.y_bin.as_float(),

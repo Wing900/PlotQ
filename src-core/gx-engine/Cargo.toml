@@ -26,6 +26,10 @@ gpu-image = ["experimental-depth"]
 # Resident marker collections share the ordered route and its upload
 # transaction. Off by default; it pulls in no tessellator and no text stack.
 gpu-marker = ["experimental-depth"]
+# Test-only hooks that let a contract test drive a subsystem into a state the
+# product only reaches under device pressure (for example an exhausted staging
+# pool). Never enabled by a product build: the hooks bypass frame invariants.
+test-hooks = []
 
 [dependencies]
 earcut = { version = "=0.4.12", optional = true }
@@ -99,6 +103,65 @@ path = "../../tests/unit/c06_text_transaction.rs"
 required-features = ["gpu-text"]
 
 [[test]]
+name = "gx_resident_rotation_contract"
+path = "../../tests/unit/gx_resident_rotation.rs"
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "gx_resident_overlay_contract"
+path = "../../tests/unit/gx_resident_overlay.rs"
+required-features = ["gpu", "text", "test-hooks"]
+
+[[test]]
+name = "gx_resident_parameter_frames_contract"
+path = "../../tests/unit/gx_resident_parameter_frames.rs"
+required-features = ["gpu-text", "experimental-depth", "test-hooks"]
+
+[[test]]
+name = "gx_resident_reuse_contract"
+path = "../../tests/unit/gx_resident_reuse.rs"
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "gx_bucket_census_contract"
+path = "../../tests/unit/gx_bucket_census.rs"
+required-features = ["gpu-text", "experimental-depth", "test-hooks"]
+
+[[test]]
+name = "gx_resident_pen_contract"
+path = "../../tests/unit/gx_resident_pen.rs"
+required-features = ["text"]
+
+[[test]]
+name = "gx_resident_abi_contract"
+path = "../../tests/unit/gx_resident_abi.rs"
+
+[[test]]
+name = "gx_resident_encode_contract"
+path = "../../tests/unit/gx_resident_encode.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_resident_atlas_contract"
+path = "../../tests/unit/gx_resident_atlas.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_budget_evidence"
+path = "../../tests/unit/gx_budget_evidence.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_resident_store_contract"
+path = "../../tests/unit/gx_resident_store.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_numeric_eligibility_contract"
+path = "../../tests/unit/gx_numeric_eligibility.rs"
+required-features = ["text"]
+
+[[test]]
 name = "gx_t2_layout_contract"
 path = "../../tests/unit/gx_t2_layout.rs"
 required-features = ["text"]
@@ -157,6 +220,11 @@ path = "../../tests/unit/surface_acquire.rs"
 required-features = ["experimental-depth"]
 
 [[test]]
+name = "gx_surface_resident_frame_contract"
+path = "../../tests/unit/gx_surface_resident_frame.rs"
+required-features = ["gpu", "text", "test-hooks"]
+
+[[test]]
 name = "scheduling_abi_contract"
 path = "../../tests/unit/scheduling/abi_contract.rs"
 
@@ -164,3 +232,9 @@ path = "../../tests/unit/scheduling/abi_contract.rs"
 name = "scheduling_policy_contract"
 path = "../../tests/unit/scheduling/policy_contract.rs"
 required-features = ["experimental-depth"]
+
+
+[[test]]
+name = "gx_product_benchmark"
+path = "../../tests/unit/gx_product_benchmark.rs"
+required-features = ["gpu-text", "experimental-depth"]

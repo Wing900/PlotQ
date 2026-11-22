@@ -9,6 +9,12 @@ mod scene;
 // rather than behind `gpu-text`.
 #[cfg(feature = "experimental-depth")]
 mod text;
+// The resident overlay needs the text primitive module, so it is gated on `gpu`
+// AND `text`. A `gpu`-only build must not pull in the text stack.
+#[cfg(all(feature = "gpu", feature = "text"))]
+mod resident_text;
+#[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+mod text_acceptance;
 
 use std::time::{Duration, Instant};
 
@@ -158,6 +164,27 @@ pub struct SurfaceRenderer<'window> {
     last_depth_report: Option<crate::render::backends::offscreen::depth::DepthFrameReport>,
     #[cfg(feature = "experimental-depth")]
     background_srgb8: [u8; 4],
+    /// The resident (non-glyphon) text overlay, when this renderer owns one.
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    resident_text: Option<crate::render::primitives::text::resident::ResidentText>,
+    /// Labels the next ordinary frame draws through the resident overlay.
+    ///
+    /// A caller sets this once; every later `draw_frame*` call draws them, so a
+    /// frame with text does not need a different entry point than a frame
+    /// without. An empty vector draws no text and stages no upload.
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    resident_labels: Vec<crate::render::primitives::text::resident::OverlayLabel>,
+    /// Receipt of the most recent resident frame this renderer finished.
+    ///
+    /// `PresentOutcome` says the frame was presented; it cannot say the frame's
+    /// bytes reached the device. A parked upload presents over stale content, so
+    /// the receipt is what separates a drawn frame from a dropped one.
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    last_resident_receipt: Option<crate::render::primitives::text::resident::ResidentFrameReceipt>,
+    #[cfg(all(feature = "gpu", feature = "text", feature = "test-hooks"))]
+    last_resident_frame_work: Option<(usize, u64)>,
+    #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+    text_acceptance: text_acceptance::Hooks,
 }
 
 impl<'window> SurfaceRenderer<'window> {
@@ -209,6 +236,10 @@ impl<'window> SurfaceRenderer<'window> {
                 ))
             })?;
         surface_config.usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        {
+            surface_config.usage |= capabilities.usages & wgpu::TextureUsages::COPY_SRC;
+        }
         surface_config.view_formats.clear();
         surface_config.present_mode = wgpu::PresentMode::Fifo;
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
@@ -262,6 +293,16 @@ impl<'window> SurfaceRenderer<'window> {
             last_depth_report: None,
             #[cfg(feature = "experimental-depth")]
             background_srgb8: config.background_srgb8,
+            #[cfg(all(feature = "gpu", feature = "text"))]
+            resident_text: None,
+            #[cfg(all(feature = "gpu", feature = "text"))]
+            resident_labels: Vec::new(),
+            #[cfg(all(feature = "gpu", feature = "text"))]
+            last_resident_receipt: None,
+            #[cfg(all(feature = "gpu", feature = "text", feature = "test-hooks"))]
+            last_resident_frame_work: None,
+            #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+            text_acceptance: Default::default(),
         })
     }
 
@@ -422,6 +463,12 @@ impl<'window> SurfaceRenderer<'window> {
         if let Some(text) = self.depth_text.as_mut() {
             text.resize(&self.queue, width, height);
         }
+        // The resident overlay keeps its atlas; only the target size it maps GX
+        // pixels through changes.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if let Some(overlay) = self.resident_text.as_mut() {
+            overlay.set_target_size(width, height);
+        }
         self.reconfigure = false;
         self.line.set_target(LineTargetInfo {
             width: self.config.width,
@@ -489,7 +536,7 @@ impl<'window> SurfaceRenderer<'window> {
         &mut self,
         requests: &[LineRenderRequest<'_>],
     ) -> Result<PresentOutcome, RenderError> {
-        self.draw_frame_inner(requests, &[], None, false)
+        self.draw_frame_inner(requests, &[], None, false, None)
             .map(|(outcome, _)| outcome)
     }
 
@@ -503,7 +550,43 @@ impl<'window> SurfaceRenderer<'window> {
         paths: &[crate::render::primitives::stroke::CurveRenderRequest<'_>],
         slots: &[FrameSlot],
     ) -> Result<PresentOutcome, RenderError> {
-        self.draw_frame_inner(lines, paths, Some(slots), false)
+        self.draw_frame_inner(lines, paths, Some(slots), false, None)
+            .map(|(outcome, _)| outcome)
+    }
+
+    /// Draw lines, paths and resident text in one window frame.
+    ///
+    /// This is the ordinary user path with text: the frame still has one
+    /// acquire, one clear, one encoder and one submit. `labels` replaces whatever
+    /// the previous frame drew, and an empty slice draws no text while staging no
+    /// upload. `service` is only borrowed for the frame's rasterisation.
+    ///
+    /// The resident transaction follows the same lifecycle as the line plan: it
+    /// is prepared after acquisition, encoded into the frame's single encoder,
+    /// and closed only after the submission is real. A frame the surface skips
+    /// never opens it, and a failing encode aborts it instead of publishing.
+    ///
+    /// Call [`Self::init_resident_text`] before submitting nonempty labels.
+    ///
+    /// # Errors
+    ///
+    /// [`RenderError`] for a failed acquisition, a failed line prepare or encode,
+    /// or a refused resident frame (illegal turn, stale atlas reference, an atlas
+    /// that cannot place a glyph inside its pinned set).
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    pub fn draw_frame_with_resident_text(
+        &mut self,
+        requests: &[LineRenderRequest<'_>],
+        labels: Vec<crate::render::primitives::text::resident::OverlayLabel>,
+        service: &mut crate::text::TextService,
+    ) -> Result<PresentOutcome, RenderError> {
+        self.resident_labels = labels;
+        self.last_resident_receipt = None;
+        #[cfg(feature = "test-hooks")]
+        {
+            self.last_resident_frame_work = None;
+        }
+        self.draw_frame_inner(requests, &[], None, false, Some(service))
             .map(|(outcome, _)| outcome)
     }
 
@@ -520,16 +603,24 @@ impl<'window> SurfaceRenderer<'window> {
         &mut self,
         requests: &[LineRenderRequest<'_>],
     ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
-        self.draw_frame_inner(requests, &[], None, true)
+        self.draw_frame_inner(requests, &[], None, true, None)
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn draw_frame_inner(
         &mut self,
         requests: &[LineRenderRequest<'_>],
         paths: &[CurveRenderRequest<'_>],
         slots: Option<&[FrameSlot]>,
         timed: bool,
+        service: Option<&mut FrameTextService<'_>>,
     ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
+        // A build without the text stack has no service to receive, but the
+        // parameter must still have a legal type, so the alias resolves to `()`.
+        #[cfg(not(all(feature = "gpu", feature = "text")))]
+        let _ = service;
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        let mut service = service;
         let started = timed.then(Instant::now);
         // A frame that encodes nothing must not leave the previous frame's
         // counters readable as if they described this one.
@@ -564,13 +655,54 @@ impl<'window> SurfaceRenderer<'window> {
             .texture
             .create_view(&wgpu::TextureViewDescriptor::default());
 
+        // The resident transaction opens with the frame, after acquisition: a
+        // skipped frame never opens one, and the labels are staged into the same
+        // encoder the lines use.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        let mut resident_prepared = false;
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        let mut t3_batch = match self.text_acceptance.request.take() {
+            Some(request) => Some(
+                self.prepare_t3_for_acceptance(
+                    request,
+                    service
+                        .take()
+                        .ok_or_else(|| RenderError::Surface("T3 requires a text service".into()))?,
+                )?,
+            ),
+            None => None,
+        };
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if let Some(service) = service.as_deref_mut() {
+            if !self.resident_labels.is_empty() {
+                let labels = std::mem::take(&mut self.resident_labels);
+                let prepared = self.prepare_resident_text(service, &labels);
+                self.resident_labels = labels;
+                match prepared {
+                    Ok(_state) => {
+                        #[cfg(feature = "test-hooks")]
+                        {
+                            self.last_resident_frame_work =
+                                Some((_state.glyph_rewrites, _state.descriptor_upload_bytes));
+                        }
+                    }
+                    Err(error) => {
+                        // A prepare rejection must not leave a stale receipt or an open transaction.
+                        self.abort_resident_text();
+                        return Err(RenderError::DeviceRequest(error.to_string()));
+                    }
+                }
+                resident_prepared = true;
+            }
+        }
+
         let target = LineTargetInfo {
             width: self.config.width,
             height: self.config.height,
             sample_count: self.samples,
         };
         let prepare_started = Instant::now();
-        let plan = match slots {
+        let prepared = match slots {
             Some(slots) => self.line.prepare_frame_unified(
                 &self.device,
                 &self.queue,
@@ -578,14 +710,26 @@ impl<'window> SurfaceRenderer<'window> {
                 requests,
                 paths,
                 slots,
-            )?,
+            ),
             None => self.line.prepare_frame_with_paths(
                 &self.device,
                 &self.queue,
                 target,
                 requests,
                 paths,
-            )?,
+            ),
+        };
+        let plan = match prepared {
+            Ok(plan) => plan,
+            Err(error) => {
+                // The frame will not reach the GPU, so the resident transaction
+                // must not stay open holding staged bytes.
+                #[cfg(all(feature = "gpu", feature = "text"))]
+                if resident_prepared {
+                    self.abort_resident_text();
+                }
+                return Err(error.into());
+            }
         };
         let pack = prepare_started.elapsed();
         self.last_line_stats = Some(plan.stats());
@@ -595,7 +739,16 @@ impl<'window> SurfaceRenderer<'window> {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX window line encoder"),
             });
-        let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+        let compute = match self.line.encode_compute_tracked(&mut encoder, &plan) {
+            Ok(compute) => compute,
+            Err(error) => {
+                #[cfg(all(feature = "gpu", feature = "text"))]
+                if resident_prepared {
+                    self.abort_resident_text();
+                }
+                return Err(error.into());
+            }
+        };
         let encoded = {
             let (attachment, resolve) = match self.multisampled.as_ref() {
                 Some(multisampled) => (multisampled, Some(&view)),
@@ -617,13 +770,44 @@ impl<'window> SurfaceRenderer<'window> {
                 occlusion_query_set: None,
                 multiview_mask: None,
             });
-            self.line.encode_tracked(&mut pass, &plan)?
+            match self.line.encode_tracked(&mut pass, &plan) {
+                Ok(encoded) => encoded,
+                Err(error) => {
+                    drop(pass);
+                    #[cfg(all(feature = "gpu", feature = "text"))]
+                    if resident_prepared {
+                        self.abort_resident_text();
+                    }
+                    return Err(error.into());
+                }
+            }
         };
         self.last_frame_stats = Some(LineFrameStats {
             prepared: plan.stats(),
             compute,
             encoded,
         });
+        // Text composites over what the scene passes wrote, so it encodes after
+        // the line pass and before the frame's single submit. `view` is the
+        // resolved attachment either way: with MSAA the line pass resolved into
+        // it, without MSAA it is the pass's own target.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if resident_prepared {
+            self.encode_resident_text(&view, &mut encoder);
+        }
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        if let Some(batch) = &mut t3_batch {
+            batch.encode_into(
+                self.text_acceptance
+                    .t3
+                    .as_ref()
+                    .ok_or_else(|| RenderError::Surface("T3 resources missing".into()))?,
+                &mut encoder,
+                &view,
+            )?;
+        }
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        let capture = self.capture_for_acceptance(&frame.texture, &mut encoder)?;
         let submit_started = Instant::now();
         crate::render::backends::upload_recovery::submit_upload_recovery(
             &mut self.line,
@@ -632,9 +816,24 @@ impl<'window> SurfaceRenderer<'window> {
         );
         self.queue.submit([encoder.finish()]);
         self.line.commit_submission_validated(&self.queue, &plan);
+        // The submission is real, so the resident frame may publish. A parked
+        // upload reports `published == false` and the next frame restages.
+        #[cfg(all(feature = "gpu", feature = "text"))]
+        if resident_prepared {
+            self.finish_resident_text();
+        }
         let submit = submit_started.elapsed();
         let present_started = timed.then(Instant::now);
         self.queue.present(frame);
+        #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+        {
+            if let Some(batch) = t3_batch {
+                batch.commit_after_encode()?;
+            }
+            if let Some(buffer) = capture {
+                self.read_capture_for_acceptance(buffer)?;
+            }
+        }
         let present = present_started
             .map(|time| time.elapsed())
             .unwrap_or_default();
@@ -653,6 +852,15 @@ impl<'window> SurfaceRenderer<'window> {
         ))
     }
 }
+
+/// The text service a frame borrows to rasterise resident labels.
+///
+/// A `gpu`-only build does not compile the text stack, so the alias resolves to
+/// the unit type and no call site can name a service that does not exist.
+#[cfg(all(feature = "gpu", feature = "text"))]
+type FrameTextService<'a> = crate::text::TextService;
+#[cfg(not(all(feature = "gpu", feature = "text")))]
+type FrameTextService<'a> = ();
 
 fn skipped_timing(started: Option<Instant>, acquire_started: Option<Instant>) -> SurfaceTiming {
     SurfaceTiming {
