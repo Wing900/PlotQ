@@ -212,12 +212,37 @@ pub(super) fn run(
         compare("resize-vs-cold-t3", &resized.1, &fresh.1, &mut failures);
         return;
     }
-    let mut raw =
-        std::io::BufWriter::new(std::fs::File::create(output.join("surface-paired.csv")).unwrap());
-    writeln!(raw, "scene,round,arm,frame,cpu_ns,submitted").unwrap();
-    let mut phases = (std::env::var("GX_TEXT_PHASES").as_deref() == Ok("1")).then(|| {
+    let control = std::env::var("GX_TEXT_FULL_UPDATE_CONTROL").as_deref() == Ok("1");
+    let groups: &[(&str, bool, usize)] = if control {
+        &[
+            ("ab-1", false, 0),
+            ("aa-1", true, 0),
+            ("aa-2", true, 1),
+            ("ab-2", false, 1),
+            ("aa-3", true, 0),
+            ("ab-3", false, 0),
+            ("ab-4", false, 1),
+            ("aa-4", true, 1),
+        ]
+    } else {
+        &[("", false, 0)]
+    };
+    for &(group, aa, flip) in groups {
+        let group_out = output.join(group);
+        std::fs::create_dir_all(&group_out).unwrap();
+        let arms = if aa {
+            ["t3-a", "t3-b"]
+        } else {
+            ["resident", "t3"]
+        };
+        let scenes: &[&str] = if control { &["update-100"] } else { &SCENES };
+        let mut raw = std::io::BufWriter::new(
+            std::fs::File::create(group_out.join("surface-paired.csv")).unwrap(),
+        );
+        writeln!(raw, "scene,round,arm,frame,cpu_ns,submitted").unwrap();
+        let mut phases = (std::env::var("GX_TEXT_PHASES").as_deref() == Ok("1")).then(|| {
         let mut csv = std::io::BufWriter::new(
-            std::fs::File::create(output.join("surface-phases.csv")).unwrap(),
+            std::fs::File::create(group_out.join("surface-phases.csv")).unwrap(),
         );
         writeln!(
             csv,
@@ -226,115 +251,152 @@ pub(super) fn run(
         .unwrap();
         csv
     });
-    for scene in SCENES {
-        let mut ratios = Vec::new();
-        for round in 0..3 {
-            let mut percentiles = [[0u128; 2]; 2];
-            for arm in [round % 2, 1 - round % 2] {
-                let mut samples = Vec::with_capacity(300);
-                for frame in 0..420 {
-                    let _ = el.pump_app_events(Some(Duration::ZERO), host);
-                    frame_labels(&mut labels, digits, scene, frame);
-                    let start;
-                    let timed = phases.is_some() && scene == "update-100";
-                    let (outcome, timing) = if arm == 0 {
-                        let input = labels.clone();
-                        start = Instant::now();
-                        if timed {
-                            renderer
-                                .draw_resident_timed_for_acceptance(input, &mut resident_service)
-                                .map(|(outcome, timing)| (outcome, Some(timing)))
-                        } else {
-                            renderer
-                                .draw_frame_with_resident_text(&[], input, &mut resident_service)
-                                .map(|outcome| (outcome, None))
+        for &scene in scenes {
+            let mut ratios = Vec::new();
+            for round in 0..3 {
+                let mut percentiles = [[0u128; 2]; 2];
+                let first = (round + flip) % 2;
+                for arm in [first, 1 - first] {
+                    let mut samples = Vec::with_capacity(300);
+                    for frame in 0..420 {
+                        let _ = el.pump_app_events(Some(Duration::ZERO), host);
+                        if control {
+                            assert_eq!(window.inner_size(), size);
                         }
-                    } else {
-                        let input = request(&labels, size);
-                        start = Instant::now();
-                        if timed {
-                            renderer
-                                .draw_t3_timed_for_acceptance(input, &mut t3_service)
-                                .map(|(outcome, timing)| (outcome, Some(timing)))
+                        frame_labels(&mut labels, digits, scene, frame);
+                        let start;
+                        let timed = phases.is_some() && scene == "update-100";
+                        let (outcome, timing) = if arm == 0 && !aa {
+                            let input = labels.clone();
+                            start = Instant::now();
+                            if timed {
+                                renderer
+                                    .draw_resident_timed_for_acceptance(
+                                        input,
+                                        &mut resident_service,
+                                    )
+                                    .map(|(outcome, timing)| (outcome, Some(timing)))
+                            } else {
+                                renderer
+                                    .draw_frame_with_resident_text(
+                                        &[],
+                                        input,
+                                        &mut resident_service,
+                                    )
+                                    .map(|outcome| (outcome, None))
+                            }
                         } else {
-                            renderer
-                                .draw_t3_for_acceptance(input, &mut t3_service)
-                                .map(|outcome| (outcome, None))
+                            let service = if arm == 0 {
+                                &mut resident_service
+                            } else {
+                                &mut t3_service
+                            };
+                            let input = request(&labels, size);
+                            start = Instant::now();
+                            if timed {
+                                renderer
+                                    .draw_t3_timed_for_acceptance(input, service)
+                                    .map(|(outcome, timing)| (outcome, Some(timing)))
+                            } else {
+                                renderer
+                                    .draw_t3_for_acceptance(input, service)
+                                    .map(|outcome| (outcome, None))
+                            }
                         }
-                    }
-                    .expect("paired draw");
-                    let ns = start.elapsed().as_nanos();
-                    let submitted = outcome == PresentOutcome::Submitted
-                        && (arm != 0
-                            || renderer
-                                .last_resident_receipt()
-                                .is_some_and(|r| r.published));
-                    if frame >= 120 {
-                        if let (Some(csv), Some(timing)) = (&mut phases, timing) {
+                        .expect("paired draw");
+                        let ns = start.elapsed().as_nanos();
+                        let submitted = outcome == PresentOutcome::Submitted
+                            && (aa
+                                || arm != 0
+                                || renderer
+                                    .last_resident_receipt()
+                                    .is_some_and(|r| r.published));
+                        if frame >= 120 {
+                            if let (Some(csv), Some(timing)) = (&mut phases, timing) {
+                                writeln!(
+                                    csv,
+                                    "{scene},{round},{},{frame},{},{},{},{},{},{},{},{}",
+                                    arms[arm],
+                                    timing.acquire.as_nanos(),
+                                    timing.cpu.pack.as_nanos(),
+                                    timing.cpu.submit.as_nanos(),
+                                    timing.present.as_nanos(),
+                                    timing.total.as_nanos(),
+                                    timing.text_phases[0].as_nanos(),
+                                    timing.text_phases[1].as_nanos(),
+                                    timing.text_phases[2].as_nanos()
+                                )
+                                .unwrap();
+                            }
                             writeln!(
-                                csv,
-                                "{scene},{round},{},{frame},{},{},{},{},{},{},{},{}",
-                                ["resident", "t3"][arm],
-                                timing.acquire.as_nanos(),
-                                timing.cpu.pack.as_nanos(),
-                                timing.cpu.submit.as_nanos(),
-                                timing.present.as_nanos(),
-                                timing.total.as_nanos(),
-                                timing.text_phases[0].as_nanos(),
-                                timing.text_phases[1].as_nanos(),
-                                timing.text_phases[2].as_nanos()
+                                raw,
+                                "{scene},{round},{},{frame},{ns},{submitted}",
+                                arms[arm]
                             )
                             .unwrap();
-                        }
-                        writeln!(
-                            raw,
-                            "{scene},{round},{},{frame},{ns},{submitted}",
-                            ["resident", "t3"][arm]
-                        )
-                        .unwrap();
-                        if submitted {
-                            samples.push(ns);
+                            if submitted {
+                                samples.push(ns);
+                            }
                         }
                     }
+                    raw.flush().unwrap();
+                    if let Some(csv) = &mut phases {
+                        csv.flush().unwrap();
+                    }
+                    assert_eq!(
+                        samples.len(),
+                        300,
+                        "{scene}, round {round}, arm {arm}: every sample must publish"
+                    );
+                    samples.sort_unstable();
+                    percentiles[arm] = [samples[149], samples[284]];
+                    println!(
+                        "paired {group} {scene} #{round} {}: p50={:.3} p95={:.3} ms",
+                        arms[arm],
+                        samples[149] as f64 / 1e6,
+                        samples[284] as f64 / 1e6
+                    );
                 }
-                raw.flush().unwrap();
-                if let Some(csv) = &mut phases {
-                    csv.flush().unwrap();
-                }
-                assert_eq!(
-                    samples.len(),
-                    300,
-                    "{scene}, round {round}, arm {arm}: every sample must publish"
-                );
-                samples.sort_unstable();
-                percentiles[arm] = [samples[149], samples[284]];
-                println!(
-                    "paired {scene} #{round} {}: p50={:.3} p95={:.3} ms",
-                    ["resident", "t3"][arm],
-                    samples[149] as f64 / 1e6,
-                    samples[284] as f64 / 1e6
-                );
+                ratios.push([
+                    percentiles[0][0] as f64 / percentiles[1][0] as f64,
+                    percentiles[0][1] as f64 / percentiles[1][1] as f64,
+                ]);
             }
-            ratios.push([
-                percentiles[0][0] as f64 / percentiles[1][0] as f64,
-                percentiles[0][1] as f64 / percentiles[1][1] as f64,
-            ]);
+            let median = |k: usize| {
+                let mut values = [ratios[0][k], ratios[1][k], ratios[2][k]];
+                values.sort_by(f64::total_cmp);
+                values[1]
+            };
+            let (p50, p95) = (median(0), median(1));
+            println!(
+                "paired {group} {scene}: median {}/{} p50={p50:.3} p95={p95:.3}",
+                arms[0], arms[1]
+            );
+            let limit = match scene {
+                "pan-quarter" | "pan-integer" => Some(0.80),
+                "update-100" => Some(1.10),
+                _ => None,
+            };
+            if !control && limit.is_some_and(|p50_limit| p50 > p50_limit || p95 > 1.10) {
+                failures.push(format!("performance {scene}: p50={p50:.3} p95={p95:.3}"));
+            }
         }
-        let median = |k: usize| {
-            let mut values = [ratios[0][k], ratios[1][k], ratios[2][k]];
-            values.sort_by(f64::total_cmp);
-            values[1]
-        };
-        let (p50, p95) = (median(0), median(1));
-        println!("paired {scene}: median resident/T3 p50={p50:.3} p95={p95:.3}");
-        let limit = match scene {
-            "pan-quarter" | "pan-integer" => Some(0.80),
-            "update-100" => Some(1.10),
-            _ => None,
-        };
-        if limit.is_some_and(|p50_limit| p50 > p50_limit || p95 > 1.10) {
-            failures.push(format!("performance {scene}: p50={p50:.3} p95={p95:.3}"));
+        if control {
+            frame_labels(&mut labels, digits, "update-100", 8);
+            let a = if aa {
+                snapshot_t3(renderer, &mut resident_service, &labels, size)
+            } else {
+                snapshot_resident(renderer, &mut resident_service, &labels)
+            };
+            let b = snapshot_t3(renderer, &mut t3_service, &labels, size);
+            compare(group, &a, &b, &mut failures);
+            save(&group_out, "a", &a);
+            save(&group_out, "b", &b);
         }
+    }
+    if control {
+        assert!(failures.is_empty(), "control parity failed: {failures:?}");
+        return;
     }
     for scene in SCENES {
         for frame in [1, 8, 15] {
