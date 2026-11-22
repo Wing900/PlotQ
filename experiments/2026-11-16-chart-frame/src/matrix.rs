@@ -208,7 +208,7 @@ struct Outcome {
     json: PathBuf,
 }
 
-fn render(case: &Case, folder: &Path) -> Fallible<Option<Outcome>> {
+fn render(case: &Case, folder: &Path, force_t3: bool) -> Fallible<Option<Outcome>> {
     let mut service = TextService::new(&manifest()?, TextLimits::default())?;
     let layout = solve(case, &mut service)?;
     let text_style = ChartTextStyle {
@@ -337,8 +337,6 @@ fn render(case: &Case, folder: &Path) -> Fallible<Option<Outcome>> {
 
     let mut renderer =
         OffscreenRenderer::new(RendererConfig::new(case.width, case.height, [255; 4]))?;
-    renderer.init_depth_text()?;
-    let transaction = renderer.prepare_depth_text_batch(&mut service, batch.clone())?;
 
     // The image quad is mapped in the same display-pixel space the layout
     // produced, so the transform spans the plot rect and not the data limits.
@@ -353,7 +351,23 @@ fn render(case: &Case, folder: &Path) -> Fallible<Option<Outcome>> {
     frame.images = &scene;
     frame.image_order = &handles;
     frame.image_draws = &draws;
-    let report = renderer.draw_scene_depth_with_text_batch(frame, transaction)?;
+    let (report, text_backend) = if force_t3 {
+        renderer.init_depth_text()?;
+        let transaction = renderer.prepare_depth_text_batch(&mut service, batch.clone())?;
+        (
+            renderer.draw_scene_depth_with_text_batch(frame, transaction)?,
+            "t3",
+        )
+    } else {
+        let (report, receipt) =
+            renderer.draw_scene_depth_with_text_request(frame, batch.clone(), &mut service)?;
+        let backend = match receipt {
+            Some(receipt) if receipt.published => "resident",
+            Some(_) => return Err("Resident scene text was submitted without publication".into()),
+            None => "t3-fallback",
+        };
+        (report, backend)
+    };
     let image = renderer.readback_depth()?;
 
     std::fs::create_dir_all(folder)?;
@@ -397,6 +411,7 @@ fn render(case: &Case, folder: &Path) -> Fallible<Option<Outcome>> {
             "image_draws": report.image.draws,
             "image_textures_created": report.image.textures_created,
             "submits": report.depth.submits,
+            "text_backend": text_backend,
             "labels": labels,
         }),
     )?;
@@ -482,6 +497,7 @@ fn main() -> Fallible<()> {
         .ok_or("supply an output folder for the matrix")?;
     let folder = PathBuf::from(folder);
     let cases = cases();
+    let force_t3 = std::env::args().skip(2).any(|arg| arg == "--t3");
     let mut written = Vec::new();
 
     if !gpu_enabled() {
@@ -493,7 +509,7 @@ fn main() -> Fallible<()> {
     }
 
     for case in &cases {
-        match render(case, &folder)? {
+        match render(case, &folder, force_t3)? {
             Some(outcome) => {
                 println!("{}\t{}", case.name, outcome.png.display());
                 written.push(serde_json::json!({
@@ -516,7 +532,7 @@ fn main() -> Fallible<()> {
         "baseline rendered after the shrink, for a byte comparison",
     );
     base.title = "GX product chart";
-    let _ = render(&base, &restore_folder)?;
+    let _ = render(&base, &restore_folder, force_t3)?;
     let shrink = render(
         &{
             let mut small = Case::new("12-restore-shrink", "shrink to 320x240 before the restore");
@@ -526,6 +542,7 @@ fn main() -> Fallible<()> {
             small
         },
         &restore_folder,
+        force_t3,
     )?;
     let restored = render(
         &{
@@ -534,6 +551,7 @@ fn main() -> Fallible<()> {
             back
         },
         &restore_folder,
+        force_t3,
     )?;
     let same = match (
         &restored,

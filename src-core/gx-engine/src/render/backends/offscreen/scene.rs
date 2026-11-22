@@ -6,6 +6,24 @@ use crate::render::backends::{scene, upload_recovery};
 use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, SceneFrame, SceneReport};
 use std::time::Instant;
 
+#[cfg(feature = "gpu-text")]
+use crate::render::primitives::text::{
+    TextBatchRequest, TextBatchTransaction, TextRenderError, TextResources,
+    resident::ResidentFrameReceipt,
+};
+#[cfg(feature = "gpu-text")]
+use crate::text::TextService;
+
+#[cfg(feature = "gpu-text")]
+enum SceneText<'a> {
+    Prepared(TextBatchTransaction),
+    Auto(TextBatchRequest, &'a mut TextService),
+}
+
+#[cfg(not(feature = "gpu-text"))]
+type ResidentFrameReceipt = ();
+type SceneDraw = (SceneReport, Option<ResidentFrameReceipt>);
+
 impl OffscreenRenderer {
     /// Submit a mixed fill/stroke scene with one ordered MSAA pass. Data remains
     /// GPU-resident; readback is explicit through readback_depth afterward.
@@ -15,6 +33,7 @@ impl OffscreenRenderer {
             #[cfg(feature = "gpu-text")]
             None,
         )
+        .map(|(report, _)| report)
     }
     /// Draw the same scene and an identified text overlay with one submission.
     #[cfg(feature = "gpu-text")]
@@ -23,15 +42,30 @@ impl OffscreenRenderer {
         frame: SceneFrame<'_>,
         text: crate::render::primitives::text::TextBatchTransaction,
     ) -> Result<SceneReport, RenderError> {
-        self.draw_scene_inner(frame, Some(text))
+        self.draw_scene_inner(frame, Some(SceneText::Prepared(text)))
+            .map(|(report, _)| report)
     }
+    /// Draw the same scene with Resident text when the request is eligible.
+    /// The receipt is present only when the Resident path was encoded.
+    #[cfg(feature = "gpu-text")]
+    pub fn draw_scene_depth_with_text_request(
+        &mut self,
+        frame: SceneFrame<'_>,
+        request: TextBatchRequest,
+        service: &mut TextService,
+    ) -> Result<(SceneReport, Option<ResidentFrameReceipt>), RenderError> {
+        self.draw_scene_inner(frame, Some(SceneText::Auto(request, service)))
+    }
+
     fn draw_scene_inner(
         &mut self,
         frame: SceneFrame<'_>,
-        #[cfg(feature = "gpu-text")] mut text: Option<
-            crate::render::primitives::text::TextBatchTransaction,
-        >,
-    ) -> Result<SceneReport, RenderError> {
+        #[cfg(feature = "gpu-text")] text: Option<SceneText<'_>>,
+    ) -> Result<SceneDraw, RenderError> {
+        #[cfg(feature = "gpu-text")]
+        let mut batch = None;
+        #[cfg(feature = "gpu-text")]
+        let mut resident = false;
         self.last_depth_report = None;
         self.last_frame_stats = None;
         self.depth_frame_encoded = false;
@@ -118,13 +152,57 @@ impl OffscreenRenderer {
             )?;
             report.compute_calls = compute.curve_compute_calls + compute.dash_compute_calls;
             #[cfg(feature = "gpu-text")]
-            if let Some(t) = text.as_mut() {
-                let resources = self
-                    .depth_text
-                    .as_ref()
-                    .ok_or(crate::render::primitives::text::TextRenderError::NotInitialized)?;
-                t.encode_into(resources, &mut encoder, route.resolved_view())?;
-                self.last_text_stats = t.overlay_stats();
+            if let Some(text) = text {
+                let resolved = route.resolved_view();
+                batch = match text {
+                    SceneText::Prepared(transaction) => Some(transaction),
+                    SceneText::Auto(request, service) => {
+                        resident = crate::render::backends::ordered_text::encode(
+                            &mut self.depth_resident_text,
+                            &self.device,
+                            &self.queue,
+                            resolved,
+                            &mut encoder,
+                            (self.width, self.height),
+                            &request,
+                            service,
+                        )?;
+                        if resident {
+                            self.last_text_stats = None;
+                            None
+                        } else {
+                            if self.depth_text.is_none() {
+                                self.depth_text = Some(
+                                    TextResources::new(
+                                        &self.device,
+                                        &self.queue,
+                                        crate::render::DEPTH_COLOR_FORMAT,
+                                        self.width,
+                                        self.height,
+                                    )
+                                    .map_err(|error| {
+                                        RenderError::DeviceRequest(error.to_string())
+                                    })?,
+                                );
+                            }
+                            let resources = self
+                                .depth_text
+                                .as_mut()
+                                .ok_or(TextRenderError::NotInitialized)?;
+                            let mut transaction = TextBatchTransaction::new(request);
+                            transaction.prepare(resources, service, &self.device, &self.queue)?;
+                            Some(transaction)
+                        }
+                    }
+                };
+                if let Some(transaction) = batch.as_mut() {
+                    let resources = self
+                        .depth_text
+                        .as_ref()
+                        .ok_or(TextRenderError::NotInitialized)?;
+                    transaction.encode_into(resources, &mut encoder, resolved)?;
+                    self.last_text_stats = transaction.overlay_stats();
+                }
             }
             Ok::<_, RenderError>(report)
         })();
@@ -155,7 +233,7 @@ impl OffscreenRenderer {
         #[cfg(feature = "gpu-marker")]
         resources.marker.commit(prepared_token);
         #[cfg(feature = "gpu-text")]
-        if let Some(t) = text {
+        if let Some(t) = batch {
             t.commit_after_encode()?;
         }
         depth.submits = 1;
@@ -165,19 +243,32 @@ impl OffscreenRenderer {
             write: std::time::Duration::ZERO,
             submit,
         });
-        Ok(SceneReport {
-            depth,
-            #[cfg(feature = "gpu-fill")]
-            fill: prepared.fill,
-            #[cfg(feature = "gpu-image")]
-            image: prepared.image,
-            #[cfg(feature = "gpu-marker")]
-            marker: prepared.marker,
-            cpu: scene::SceneCpuStages {
-                prepare: pack,
-                encode,
-                submit,
+        #[cfg(feature = "gpu-text")]
+        let receipt = if resident {
+            self.depth_resident_text.as_mut().map(|overlay| {
+                crate::render::backends::resident_overlay::finish(overlay, &self.queue)
+            })
+        } else {
+            None
+        };
+        #[cfg(not(feature = "gpu-text"))]
+        let receipt = None;
+        Ok((
+            SceneReport {
+                depth,
+                #[cfg(feature = "gpu-fill")]
+                fill: prepared.fill,
+                #[cfg(feature = "gpu-image")]
+                image: prepared.image,
+                #[cfg(feature = "gpu-marker")]
+                marker: prepared.marker,
+                cpu: scene::SceneCpuStages {
+                    prepare: pack,
+                    encode,
+                    submit,
+                },
             },
-        })
+            receipt,
+        ))
     }
 }

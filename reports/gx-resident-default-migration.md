@@ -6,7 +6,7 @@
 |---|---|
 | Chart Frame `src/interactive.rs` → Surface 有序线条、路径和文字 | 已切换至自动选路。 |
 | Chart Frame `src/main.rs` | 已切换自动选路；`--t3` 保留显式对照。 |
-| Chart Frame `src/matrix.rs` → Offscreen 有序混合图元 | 仍用 T3；待补混合图元、颜色与导出验收。 |
+| Chart Frame `src/matrix.rs` → Offscreen 有序混合图元 | 默认 Resident；`--t3` 保留显式对照，14 对 PNG 字节一致。 |
 | Chart Frame `src/perf.rs` 与历史 glyphon 实验 | 保留显式 T3 端点，便于对照。 |
 | 公开的 prepared batch 与 overlay API | 保持兼容；调用者仍可显式选择 T3。 |
 
@@ -97,3 +97,20 @@ cmp resident.png t3.png
 ```
 
 混合图元矩阵仍待迁移。本批未修改 5,000 标签门槛。
+
+### 第三批：Offscreen 混合图元与调用审计
+
+`matrix` 默认选择 Resident，在图像和线条合成后的 resolve 目标绘制文字，再提交同一个帧编码器。现有显式 T3 API 保持不变。Release 实跑共 14 对 PNG 字节一致，包含反向轴、反向图像范围、DPI、CJK、透明图像、裁剪和重建后的恢复。两条路线各 14 帧均记录一次帧提交，默认 14/14 发布 Resident；两条路线恢复后均与各自基线一致。`gpu-image` 不带 `gpu-text` 的 Release check 通过。
+
+从仓库根目录复跑：
+
+```bash
+cargo build --offline --release --manifest-path experiments/2026-11-16-chart-frame/Cargo.toml --bin matrix
+exe=output/build/cargo/release/matrix.exe
+GX_GPU_TESTS=1 "$exe" output/matrix-resident
+GX_GPU_TESTS=1 "$exe" output/matrix-t3 --t3
+```
+
+调用审计：交互 Chart、普通 Offscreen Chart 导出、混合矩阵三个已知默认调用已切换。`interactive/paired.rs`、`perf.rs` 保留测试/基准对照；`2026-11-15-gx-t3-glyphon` 与 `2026-11-16-pre-c05-c06-baseline` 保留历史参考。旧公开 prepared-batch/overlay API、明确的回退及测试保持兼容。未追踪实验与仓外调用不计入。证据、审计清单与对照输出：`output/text-core-mixed-matrix/`。
+
+最终 5,000 标签窗口复跑使用原协议，53 对快照零像素差异。四分之一像素平移 p50/p95 0.361/0.668、整数平移 0.352/0.705，均达标；全更新 1.140/1.098，p50 超过 1.10。原始样本与失败日志保留于同目录 `final-5000/`、`final-5000.log`。仓内迁移完成，性能签收仍待完成。
