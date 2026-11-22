@@ -1,4 +1,4 @@
-﻿//! Ordered MSAA depth route for translucent offscreen frames (experimental).
+//! Ordered MSAA depth route for translucent offscreen frames (experimental).
 //!
 //! [`OffscreenRenderer::draw_frame_depth`] is the forced entry: it checks the
 //! frame against the depth route's support matrix, prepares the frame through
@@ -430,6 +430,93 @@ impl OffscreenRenderer {
             submit,
         });
         Ok(report)
+    }
+
+    /// Draw ordered geometry and text, preferring Resident on the resolved target.
+    /// Returns the frame report and a Resident receipt when Resident was selected.
+    /// The prepared-batch entry remains an explicit T3 route.
+    #[cfg(feature = "gpu-text")]
+    pub fn draw_frame_depth_with_text_request(
+        &mut self,
+        lines: &[LineRenderRequest<'_>],
+        paths: &[CurveRenderRequest<'_>],
+        slots: &[FrameSlot],
+        request: crate::render::primitives::text::TextBatchRequest,
+        service: &mut crate::text::TextService,
+    ) -> Result<
+        (
+            DepthFrameReport,
+            Option<crate::render::primitives::text::resident::ResidentFrameReceipt>,
+        ),
+        RenderError,
+    > {
+        self.depth_capability(lines, paths, slots)
+            .map_err(RenderError::DepthUnsupported)?;
+        let prepared = self.prepare_depth_frame(lines, paths, slots)?;
+        let mut encoder = self
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("GX ordered offscreen text encoder"),
+            });
+        let mut report =
+            match self.encode_depth_into(&mut encoder, &prepared, self.background_srgb8) {
+                Ok(report) => report,
+                Err(error) => {
+                    self.abort_depth_frame(prepared);
+                    return Err(error);
+                }
+            };
+        let encoded = (|| -> Result<bool, RenderError> {
+            let view = self
+                .depth
+                .as_ref()
+                .ok_or(RenderError::NoDepthFrame)?
+                .resolved_view();
+            if crate::render::backends::ordered_text::encode(
+                &mut self.depth_resident_text,
+                &self.device,
+                &self.queue,
+                view,
+                &mut encoder,
+                (self.width, self.height),
+                &request,
+                service,
+            )? {
+                return Ok(true);
+            }
+            self.init_depth_text()?;
+            let mut batch = self.prepare_depth_text_batch(service, request)?;
+            self.encode_depth_text_batch_into(&mut batch, &mut encoder)?;
+            batch.commit_after_encode()?;
+            Ok(false)
+        })();
+        let resident = match encoded {
+            Ok(resident) => resident,
+            Err(error) => {
+                self.abort_depth_frame(prepared);
+                return Err(error);
+            }
+        };
+        let pack = prepared.pack;
+        let submit_started = Instant::now();
+        upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
+        let submission = self.queue.submit([encoder.finish()]);
+        let submit = submit_started.elapsed();
+        let receipt = if resident {
+            self.depth_resident_text.as_mut().map(|overlay| {
+                crate::render::backends::resident_overlay::finish(overlay, &self.queue)
+            })
+        } else {
+            None
+        };
+        self.commit_depth_frame(prepared, &mut report);
+        self.last_draw_submission = Some(submission);
+        self.last_draw_cpu = Some(DrawCpuStages {
+            pack,
+            write: Duration::ZERO,
+            submit,
+        });
+        Ok((report, receipt))
     }
 
     /// Draw one ordered depth frame with an identified C06 text transaction.

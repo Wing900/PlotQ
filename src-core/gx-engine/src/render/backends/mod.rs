@@ -9,3 +9,8 @@ pub use surface::{
 /// Mixed-primitive frame contract and submission preparation.
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 pub mod scene;
+
+#[cfg(all(feature = "gpu", feature = "text"))]
+mod resident_overlay;
+#[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+mod ordered_text;

@@ -166,6 +166,8 @@ impl OffscreenRenderer {
             last_text_stats: None,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
+            #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+            depth_resident_text: None,
             #[cfg(all(feature = "gpu", feature = "text"))]
             resident_text: None,
         })

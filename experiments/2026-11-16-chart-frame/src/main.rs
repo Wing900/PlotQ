@@ -145,7 +145,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "y_ticks": layout.y_axis().drawable_ticks().map(|t| serde_json::json!({"value": t.identity().value(), "label": t.label()})).collect::<Vec<_>>(),
         "points": points,
     });
-    let scene_file = File::options().write(true).create_new(true).open(PathBuf::from(&output).with_extension("json"))?;
+    let scene_file = File::options()
+        .write(true)
+        .create_new(true)
+        .open(PathBuf::from(&output).with_extension("json"))?;
     serde_json::to_writer_pretty(scene_file, &scene)?;
     let lines = points
         .into_iter()
@@ -182,25 +185,38 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })
         .collect::<Vec<_>>();
     let mut renderer = OffscreenRenderer::new(RendererConfig::new(800, 600, [255; 4]))?;
-    renderer.init_depth_text()?;
+    let force_t3 = std::env::args().any(|arg| arg == "--t3");
+    let draw = |renderer: &mut OffscreenRenderer, service: &mut TextService, text| {
+        if force_t3 {
+            renderer.init_depth_text()?;
+            let transaction = renderer.prepare_depth_text_batch(service, text)?;
+            renderer
+                .draw_frame_depth_with_text_batch(&requests, &[], &slots, transaction)
+                .map(|(report, _)| (report, false))
+        } else {
+            renderer
+                .draw_frame_depth_with_text_request(&requests, &[], &slots, text, service)
+                .map(|(report, receipt)| (report, receipt.is_some_and(|receipt| receipt.published)))
+        }
+    };
     if std::env::args().any(|arg| arg == "--bench") {
         let mut samples = Vec::new();
         for i in 0..120 {
             let start = std::time::Instant::now();
-            let transaction = renderer.prepare_depth_text_batch(&mut service, text.clone())?;
-            renderer.draw_frame_depth_with_text_batch(&requests, &[], &slots, transaction)?;
+            draw(&mut renderer, &mut service, text.clone())?;
             let cpu_ns = start.elapsed().as_nanos();
             renderer.wait_for_last_draw(std::time::Duration::from_secs(10))?;
             if i >= 20 {
                 samples.push(serde_json::json!({"cpu_ns":cpu_ns, "completion_ns":start.elapsed().as_nanos()}));
             }
         }
-        let file = File::options().write(true).create_new(true).open(PathBuf::from(&output).with_extension("bench.json"))?;
+        let file = File::options()
+            .write(true)
+            .create_new(true)
+            .open(PathBuf::from(&output).with_extension("bench.json"))?;
         serde_json::to_writer_pretty(file, &samples)?;
     }
-    let transaction = renderer.prepare_depth_text_batch(&mut service, text)?;
-    let (report, metadata) =
-        renderer.draw_frame_depth_with_text_batch(&requests, &[], &slots, transaction)?;
+    let (report, resident) = draw(&mut renderer, &mut service, text)?;
     let image = renderer.readback_depth_straight()?;
     let file = File::options().write(true).create_new(true).open(output)?;
     let mut encoder = png::Encoder::new(BufWriter::new(file), image.width, image.height);
@@ -208,8 +224,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     encoder.set_depth(png::BitDepth::Eight);
     encoder.write_header()?.write_image_data(&image.rgba)?;
     println!(
-        "submits={} labels={} glyphs={}",
-        report.submits, metadata.stats.labels, metadata.stats.glyphs
+        "submits={} text={}",
+        report.submits,
+        if resident { "resident" } else { "t3" }
     );
     Ok(())
 }

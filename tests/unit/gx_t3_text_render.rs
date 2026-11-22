@@ -876,6 +876,40 @@ fn a_depth_frame_is_one_submit_and_one_depth_pass() {
         .draw_frame_depth_with_text(&[], std::slice::from_ref(&request), &slots, &mut overlay)
         .expect("the second coordinated frame draws");
     assert_eq!(report.submits, 1);
+
+    use matplotlib_gx_core::render::primitives::text::{
+        ClipRect, GlyphonPlacement, TextBatchRequest, TextLabelId, TextLabelSpec,
+    };
+    let mut text = TextBatchRequest {
+        labels: vec![TextLabelSpec {
+            shaped,
+            id: TextLabelId::new(0, 1),
+            placement: GlyphonPlacement::from_gx_top_left(8.0, 60.0, 96),
+            color: [255, 0, 0, 128],
+            visible: true,
+            rotation_degrees: 0.0,
+            clip: Some(ClipRect { left_px: 9.0, top_px: 60.0, width_px: 60.0, height_px: 25.0 }),
+            painter_rank: 0,
+        }],
+        target_width_px: 128,
+        target_height_px: 96,
+    };
+    let paths = std::slice::from_ref(&request);
+    let (report, receipt) = renderer.draw_frame_depth_with_text_request(&[], paths, &slots, text.clone(), &mut service).unwrap();
+    assert_eq!((report.submits, report.color_passes), (1, 1));
+    assert!(receipt.unwrap().published);
+    let resident = renderer.readback_depth_straight().unwrap();
+    assert!(resident.rgba.chunks_exact(4).any(|p| p[0] > p[1]));
+    let batch = renderer.prepare_depth_text_batch(&mut service, text.clone()).unwrap();
+    renderer.draw_frame_depth_with_text_batch(&[], paths, &slots, batch).unwrap();
+    let t3 = renderer.readback_depth_straight().unwrap();
+    assert!(resident.rgba == t3.rgba);
+    text.labels[0].id = TextLabelId::new(u32::MAX, 1);
+    let (report, receipt) = renderer.draw_frame_depth_with_text_request(&[], paths, &slots, text, &mut service).unwrap();
+    assert_eq!(report.submits, 1);
+    assert!(receipt.is_none());
+    assert!(renderer.readback_depth_straight().unwrap().rgba == t3.rgba);
+
 }
 
 #[test]

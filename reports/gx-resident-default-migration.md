@@ -5,7 +5,7 @@
 | 调用链 | 状态 |
 |---|---|
 | Chart Frame `src/interactive.rs` → Surface 有序线条、路径和文字 | 已切换至自动选路。 |
-| Chart Frame `src/main.rs` | 仍显式使用 T3；待验证非交互输出和计时语义。 |
+| Chart Frame `src/main.rs` | 已切换自动选路；`--t3` 保留显式对照。 |
 | Chart Frame `src/matrix.rs` → Offscreen 有序混合图元 | 仍用 T3；待补混合图元、颜色与导出验收。 |
 | Chart Frame `src/perf.rs` 与历史 glyphon 实验 | 保留显式 T3 端点，便于对照。 |
 | 公开的 prepared batch 与 overlay API | 保持兼容；调用者仍可显式选择 T3。 |
@@ -79,3 +79,21 @@ GX_CHART_PAIRED_CSV="$out/paired.csv" cargo run --offline --release   --manifest
 每个超线轮分别取两臂整帧最慢的 15 帧，计算各阶段均值之差。Resident/T3 的 Acquire 差值范围为 +0.273 至 +6.949 ms；文字准备与编码差值为 −0.205 至 +0.173 ms。全部 18 轮的文字 p50 差值中位数（Resident − T3）为 −8.3 µs。T3/T3 的三轮中位整帧 p95 比值最高也到 2.100。结果定位到取交换链图像阶段，且无需切换文字后端即可重现；尚未区分 GPU 队列、驱动或系统调度，也不能排除后端对后续取帧等待的间接影响。此次数据仅用于 13 标签 Chart 归因，不更改原 5,000 标签门槛。
 
 原始 CSV 含各阶段 ns、日志、PNG、二进制摘要：`output/text-core-chart-attribution-fixed/`；早期无效组保留在 `output/text-core-chart-attribution/`。用上节命令复跑，设置 `GX_CHART_PAIRED_AA=1` 选择 T3/T3，设置 `GX_CHART_PAIRED_FLIP=1` 反转首臂；变量未设置时使用默认顺序和 Resident/T3。
+
+### 第二批：Offscreen 有序 Chart PNG
+
+`gx-chart-frame` 的普通导出与 `--bench` 默认使用有序文字请求；显式 `--t3` 保留对照。Surface 与 Offscreen 共用 Resident 选路和生命周期，两者都在几何 resolve 后、提交前绘制文字。
+
+Release 实跑普通轴和 `--offset` 两组：默认均发布 Resident，显式对照均使用 T3；四次各报告一次帧提交，两对 PNG 字节完全一致。36 项相关 GPU 回归通过，覆盖有序 Offscreen 透明文字、裁剪、单次帧提交以及容量触发的 T3 回退。证据：`output/text-core-ordered-export-212640/`。
+
+从仓库根目录复跑（PNG 目标须不存在）：
+
+```bash
+cargo build --offline --release --manifest-path experiments/2026-11-16-chart-frame/Cargo.toml --bin gx-chart-frame
+exe=output/build/cargo/release/gx-chart-frame.exe
+"$exe" resident.png
+"$exe" t3.png --t3
+cmp resident.png t3.png
+```
+
+混合图元矩阵仍待迁移。本批未修改 5,000 标签门槛。
