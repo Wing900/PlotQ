@@ -212,8 +212,17 @@ pub(super) fn run(
         compare("resize-vs-cold-t3", &resized.1, &fresh.1, &mut failures);
         return;
     }
-    let control = std::env::var("GX_TEXT_FULL_UPDATE_CONTROL").as_deref() == Ok("1");
-    let groups: &[(&str, bool, usize)] = if control {
+    let cache_control = std::env::var("GX_TEXT_BIND_CACHE_CONTROL").as_deref() == Ok("1");
+    let control =
+        cache_control || std::env::var("GX_TEXT_FULL_UPDATE_CONTROL").as_deref() == Ok("1");
+    let groups: &[(&str, bool, usize)] = if cache_control {
+        &[
+            ("cache-1", false, 0),
+            ("cache-2", false, 1),
+            ("cache-3", false, 0),
+            ("cache-4", false, 1),
+        ]
+    } else if control {
         &[
             ("ab-1", false, 0),
             ("aa-1", true, 0),
@@ -230,7 +239,9 @@ pub(super) fn run(
     for &(group, aa, flip) in groups {
         let group_out = output.join(group);
         std::fs::create_dir_all(&group_out).unwrap();
-        let arms = if aa {
+        let arms = if cache_control {
+            ["cached", "uncached"]
+        } else if aa {
             ["t3-a", "t3-b"]
         } else {
             ["resident", "t3"]
@@ -257,6 +268,12 @@ pub(super) fn run(
                 let mut percentiles = [[0u128; 2]; 2];
                 let first = (round + flip) % 2;
                 for arm in [first, 1 - first] {
+                    if cache_control {
+                        renderer
+                            .resident_text_mut()
+                            .unwrap()
+                            .bypass_binding_cache_for_test(arm != 0);
+                    }
                     let mut samples = Vec::with_capacity(300);
                     for frame in 0..420 {
                         let _ = el.pump_app_events(Some(Duration::ZERO), host);
@@ -266,7 +283,7 @@ pub(super) fn run(
                         frame_labels(&mut labels, digits, scene, frame);
                         let start;
                         let timed = phases.is_some() && scene == "update-100";
-                        let (outcome, timing) = if arm == 0 && !aa {
+                        let (outcome, timing) = if cache_control || (arm == 0 && !aa) {
                             let input = labels.clone();
                             start = Instant::now();
                             if timed {
@@ -307,7 +324,7 @@ pub(super) fn run(
                         let ns = start.elapsed().as_nanos();
                         let submitted = outcome == PresentOutcome::Submitted
                             && (aa
-                                || arm != 0
+                                || (!cache_control && arm != 0)
                                 || renderer
                                     .last_resident_receipt()
                                     .is_some_and(|r| r.published));
@@ -383,12 +400,26 @@ pub(super) fn run(
         }
         if control {
             frame_labels(&mut labels, digits, "update-100", 8);
+            if cache_control {
+                renderer
+                    .resident_text_mut()
+                    .unwrap()
+                    .bypass_binding_cache_for_test(false);
+            }
             let a = if aa {
                 snapshot_t3(renderer, &mut resident_service, &labels, size)
             } else {
                 snapshot_resident(renderer, &mut resident_service, &labels)
             };
-            let b = snapshot_t3(renderer, &mut t3_service, &labels, size);
+            let b = if cache_control {
+                renderer
+                    .resident_text_mut()
+                    .unwrap()
+                    .bypass_binding_cache_for_test(true);
+                snapshot_resident(renderer, &mut resident_service, &labels)
+            } else {
+                snapshot_t3(renderer, &mut t3_service, &labels, size)
+            };
             compare(group, &a, &b, &mut failures);
             save(&group_out, "a", &a);
             save(&group_out, "b", &b);

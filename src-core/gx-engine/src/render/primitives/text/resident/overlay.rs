@@ -343,6 +343,9 @@ pub struct ResidentText {
     params_buffer: wgpu::Buffer,
     /// Target size currently held by `params_buffer`.
     params_cache: [f32; 2],
+    #[cfg(feature = "test-hooks")]
+    bypass_binding_cache: bool,
+    binding_cache: Option<(wgpu::TextureView, OverlayBindings)>,
     target_size: [f32; 2],
 }
 
@@ -412,6 +415,9 @@ impl ResidentText {
             // Zero is never a valid target size, so the first `bindings` call
             // always writes the real one.
             params_cache: [0.0, 0.0],
+            #[cfg(feature = "test-hooks")]
+            bypass_binding_cache: false,
+            binding_cache: None,
             target_size: [width as f32, height as f32],
             store: ResidentStore::new(label_capacity),
             descriptors: DescriptorTable::new(instance_capacity.max(1)),
@@ -701,11 +707,31 @@ impl ResidentText {
         }
     }
 
+    #[cfg(feature = "test-hooks")]
+    #[doc(hidden)]
+    pub fn bypass_binding_cache_for_test(&mut self, bypass: bool) {
+        self.bypass_binding_cache = bypass;
+        self.binding_cache = None;
+    }
+
     /// Bind groups and draw parameters for the frame `prepare` just built.
     ///
-    /// Rebuild after a texture resize: the mask bind group names the old view.
+    /// The buffer handles are fixed for this overlay; atlas growth replaces
+    /// the texture view and invalidates its cached bind groups.
     pub fn bindings(&mut self, device: &wgpu::Device, queue: &wgpu::Queue) -> OverlayBindings {
-        OverlayBindings::new(
+        let count = self.order.len() as u32;
+        if let Some((view, bindings)) = &self.binding_cache
+            && view == self.gpu.view()
+        {
+            OverlayBindings::update_params(
+                queue,
+                &self.params_buffer,
+                &mut self.params_cache,
+                self.target_size,
+            );
+            return bindings.clone().with_instance_count(count);
+        }
+        let bindings = OverlayBindings::new(
             device,
             queue,
             self.gpu.view(),
@@ -718,10 +744,16 @@ impl ResidentText {
             &self.label_layout,
             &self.params_layout,
             self.target_size,
-            self.order.len() as u32,
+            count,
             &self.params_buffer,
             &mut self.params_cache,
-        )
+        );
+        #[cfg(feature = "test-hooks")]
+        if self.bypass_binding_cache {
+            return bindings;
+        }
+        self.binding_cache = Some((self.gpu.view().clone(), bindings.clone()));
+        bindings
     }
 
     /// Draw the prepared frame into `pass`.

@@ -135,3 +135,9 @@ GX_GPU_TESTS=1 "$exe" output/matrix-t3 --t3
 T3/T3 可单轮超线，本次未复现三轮中位超线。样本不足以宣称等价或把 Resident/T3 的组级超线归为背景噪声。对每臂取整帧最慢 15 帧：Resident 的绘制编码在 12 轮均多 0.302–0.392 ms，但在超线轮中，有的以 Acquire 增量为主，有的 Acquire 更短；文本准备的差值也有正有负。绘制编码是可测的固定成本，当前证据不能将它定为反复超线的主因。按预定止损点，保留仓内默认切换与像素验收，暂停性能签收，不改生产路径或验收线。
 
 使用此前可见窗口命令，额外设置 `GX_TEXT_FULL_UPDATE_CONTROL=1 GX_TEXT_PHASES=1` 复现；取消这两个变量恢复原验收。对照模式的测试成功仅表示提交与像素校验成功，不表示性能通过。原始 CSV、截图与日志：`output/text-core-full-update-control/`。
+
+### Bind Group 缓存：同 Surface 开关对照及原门槛复验
+
+缓存四个 bind group，atlas 纹理视图变化时重建；每帧仍更新 draw count，尺寸变化仍更新 params。`GX_TEXT_BIND_CACHE_CONTROL=1 GX_TEXT_PHASES=1` 在同一窗口/Surface、同一个二进制交替开关缓存，四组各三轮，逐臂 120 预热和 300 采样。7,200 样本全部提交，4 对截图零差异。四组三轮中位 cached/uncached p50 为 0.880、0.912、0.734、0.758，p95 为 1.210、0.994、0.593、0.603。每轮绘制编码 p50 缓存开启 0.003–0.006 ms，关闭 0.224–0.742 ms；第一组尾部 Acquire 明显波动，不能将缓存视作所有场次 p95 保证。原始 CSV/截图：`output/text-core-bind-cache-paired/`。
+
+不启用分段计时、按原协议重跑：优化后首次全更新 0.850/1.113（失败）；再次重跑全更新 0.911/0.524、四分之一像素平移 0.214/0.194、整数平移 0.197/0.144（通过）。两次均 12,600 样本、53 对快照零差异；日志分别在 `output/text-core-bind-cache-after/` 和 `output/text-core-bind-cache-recheck/`。35 项 Resident GPU 回归（包括 atlas 增长）通过，生产 feature Release check 通过。保留失败结果，不能将一次通过解释为跨运行稳定性保证。

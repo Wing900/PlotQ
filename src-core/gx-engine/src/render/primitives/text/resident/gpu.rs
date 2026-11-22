@@ -788,6 +788,7 @@ pub fn params_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
 /// Built once per prepare and reused by every pass that draws the overlay. The
 /// bind groups borrow the resources they point at, so a caller cannot keep them
 /// across a texture resize; rebuilding them is one descriptor, not a pass.
+#[derive(Clone)]
 pub struct OverlayBindings {
     mask: wgpu::BindGroup,
     labels: wgpu::BindGroup,
@@ -806,7 +807,7 @@ impl std::fmt::Debug for OverlayBindings {
 }
 
 impl OverlayBindings {
-    /// Build the five bind groups for one frame.
+    /// Build the four bind groups for one frame.
     ///
     /// `instance_count` is the **draw** count: the number of entries in the
     /// order table, not the arena's address high-water mark. `target_size` is
@@ -852,15 +853,7 @@ impl OverlayBindings {
         // per frame is a device allocation in the hot path, and the target size
         // only changes on a resize.
         let params_buffer = params_buffer.clone();
-        if *params_cache != target_size {
-            let mut bytes = Vec::with_capacity(16);
-            bytes.extend_from_slice(&target_size[0].to_ne_bytes());
-            bytes.extend_from_slice(&target_size[1].to_ne_bytes());
-            bytes.extend_from_slice(&0.0f32.to_ne_bytes());
-            bytes.extend_from_slice(&0.0f32.to_ne_bytes());
-            queue.write_buffer(&params_buffer, 0, &bytes);
-            *params_cache = target_size;
-        }
+        Self::update_params(queue, &params_buffer, params_cache, target_size);
 
         let mask = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: Some("GX resident text mask"),
@@ -900,6 +893,28 @@ impl OverlayBindings {
             params_buffer,
             instance_count,
         }
+    }
+
+    pub(super) fn update_params(
+        queue: &wgpu::Queue,
+        params_buffer: &wgpu::Buffer,
+        params_cache: &mut [f32; 2],
+        target_size: [f32; 2],
+    ) {
+        if *params_cache != target_size {
+            let mut bytes = Vec::with_capacity(16);
+            bytes.extend_from_slice(&target_size[0].to_ne_bytes());
+            bytes.extend_from_slice(&target_size[1].to_ne_bytes());
+            bytes.extend_from_slice(&0.0f32.to_ne_bytes());
+            bytes.extend_from_slice(&0.0f32.to_ne_bytes());
+            queue.write_buffer(params_buffer, 0, &bytes);
+            *params_cache = target_size;
+        }
+    }
+
+    pub(super) fn with_instance_count(mut self, instance_count: u32) -> Self {
+        self.instance_count = instance_count;
+        self
     }
 
     /// Bind the pipeline and its four groups and issue one draw.
