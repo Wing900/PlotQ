@@ -6,6 +6,9 @@ default-run = "gx-chart-frame"
 
 [workspace]
 
+[features]
+acceptance = ["matplotlib-gx-core/test-hooks"]
+
 [dependencies]
 matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth", "gpu-image"] }
 png = "0.18"

@@ -24,10 +24,31 @@ Resident 使用独立的有序 resolve 格式 overlay。编码顺序：有序几
 | 1 px 平移 | 0.436 / **1.133** | 0.372 / 0.746 |
 | 全量更新 | **1.119 / 1.188** | 1.049 / 1.087 |
 
-第一次性能未达标，第二次通过；尚无足够证据判定波动原因或稳定余量。日志、原始帧和快照分别保存在 `output/text-core-ordered-acceptance/` 与 `output/text-core-ordered-recheck/`。下一批补交互 Chart 实机运行与成对计时，再推进 Offscreen / 混合图元。
+第一次性能未达标，第二次通过；尚无足够证据判定波动原因或稳定余量。日志、原始帧和快照分别保存在 `output/text-core-ordered-acceptance/` 与 `output/text-core-ordered-recheck/`。交互 Chart 实跑见下节；Offscreen / 混合图元仍待迁移。
 
 ```bash
 GX_GPU_TESTS=1 cargo test --offline --release -p matplotlib-gx-core   --features gpu-text,experimental-depth,test-hooks   --test gx_surface_resident_frame_contract --test gx_t3_text_render_contract   --test surface_acquire_contract -- --test-threads=1
 ```
 
 原 5000 标签门槛的参数和环境变量见 [文字内核验收报告](gx-text-core-acceptance.md)。
+
+## 真实交互 Chart：可见窗口成对实跑
+
+同一窗口、Surface 和设备；客户端 1000×700，13 个标签、24 条曲线、每条 1200 点；场景静止，Immediate present。每臂 120 帧预热、300 帧采样，三轮交替顺序。计时从同一请求就绪后开始，含 T3 批准备、取帧、编码、提交和 present 调用，不含布局、读回或桌面合成。每轮两臂末尾各取一帧，所有样本和快照都检查实际提交与路由。
+
+| 运行 | 轮 | Resident p50/p95 (ms) | T3 p50/p95 (ms) | Resident/T3 p50/p95 |
+|---|---:|---:|---:|---:|
+| `text-core-chart-paired` | 1 | 1.254 / 1.904 | 1.313 / 1.927 | 0.956 / 0.988 |
+| `text-core-chart-paired` | 2 | 1.281 / 1.834 | 1.325 / 2.013 | 0.967 / 0.911 |
+| `text-core-chart-paired` | 3 | 1.373 / 2.608 | 1.315 / 1.912 | 1.044 / 1.364 |
+| `text-core-chart-paired-snapshots` | 1 | 1.487 / 2.580 | 1.080 / 1.669 | 1.377 / 1.546 |
+| `text-core-chart-paired-snapshots` | 2 | 1.958 / 5.777 | 1.765 / 3.720 | 1.110 / 1.553 |
+| `text-core-chart-paired-snapshots` | 3 | 1.035 / 1.682 | 1.215 / 2.817 | 0.852 / 0.597 |
+
+两次均提交 1,800/1,800 采样帧，3/3 对快照零像素差异。数据保存在对应的 `output/` 子目录：`paired.csv`、`paired.log`，第二次另存六张 PNG。发布版无 acceptance feature 的 Release 编译通过。这是小标签实际调用验证，不能替代 5,000 标签门槛，也未覆盖交互手势或其他平台。
+
+```bash
+out="$(pwd -W)/output/text-core-chart-paired"
+mkdir -p "$out"
+GX_CHART_PAIRED_CSV="$out/paired.csv" cargo run --offline --release   --manifest-path experiments/2026-11-16-chart-frame/Cargo.toml   --features acceptance --bin interactive
+```

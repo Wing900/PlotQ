@@ -5,6 +5,9 @@
 //! screenshot. F9 flushes the trace to disk; closing the window flushes it
 //! too.
 mod frame_profile;
+#[cfg(feature = "acceptance")]
+#[path = "interactive/paired.rs"]
+mod paired;
 mod scene;
 mod sf01;
 use matplotlib_gx_core::{
@@ -36,6 +39,9 @@ struct App {
     trace: Option<sf01::Trace>,
     profile: frame_profile::Profile,
     slots: Vec<FrameSlot>,
+    failed: bool,
+    #[cfg(feature = "acceptance")]
+    paired: Option<paired::Run>,
 }
 impl App {
     fn draw(&mut self) -> scene::Result<()> {
@@ -108,6 +114,16 @@ impl App {
                     clip: None,
                 })
                 .collect::<Vec<_>>();
+        }
+        #[cfg(feature = "acceptance")]
+        if let Some(run) = self.paired.as_mut() {
+            return run.draw(
+                renderer,
+                &requests,
+                &self.slots,
+                text,
+                &mut self.scene.service,
+            );
         }
         let (outcome, report) = renderer.draw_frame_depth_with_text_request(
             &requests,
@@ -184,6 +200,7 @@ impl ApplicationHandler for App {
         })();
         if let Err(e) = result {
             eprintln!("INIT ERROR: {e}");
+            self.failed = true;
             event_loop.exit();
         }
     }
@@ -193,6 +210,11 @@ impl ApplicationHandler for App {
             WindowEvent::RedrawRequested => {
                 if let Err(e) = self.draw() {
                     eprintln!("DRAW ERROR: {e}");
+                    self.failed = true;
+                    event_loop.exit();
+                }
+                #[cfg(feature = "acceptance")]
+                if self.paired.as_ref().is_some_and(paired::Run::done) {
                     event_loop.exit();
                 }
                 if let Some(trace) = self.trace.as_mut() {
@@ -213,6 +235,7 @@ impl ApplicationHandler for App {
                 if let Some(r) = self.renderer.as_mut() {
                     if let Err(e) = r.resize(s.width, s.height) {
                         eprintln!("RESIZE ERROR: {e}");
+                        self.failed = true;
                         event_loop.exit();
                     }
                 }
@@ -309,7 +332,17 @@ fn main() -> scene::Result<()> {
         trace: sf01::Trace::from_env(),
         profile: frame_profile::Profile::new()?,
         slots: Vec::new(),
+        failed: false,
+        #[cfg(feature = "acceptance")]
+        paired: paired::Run::from_env()?,
     };
     event_loop.run_app(&mut app)?;
+    if app.failed {
+        return Err("interactive chart failed; see stderr".into());
+    }
+    #[cfg(feature = "acceptance")]
+    if app.paired.as_ref().is_some_and(|run| !run.done()) {
+        return Err("paired chart run ended before all samples completed".into());
+    }
     Ok(())
 }
