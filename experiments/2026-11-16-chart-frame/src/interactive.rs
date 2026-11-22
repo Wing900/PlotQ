@@ -79,7 +79,6 @@ impl App {
         }
         let text_started = Instant::now();
         let text = self.scene.text.as_ref().ok_or("text missing")?.clone();
-        let text = renderer.prepare_depth_text_batch(&mut self.scene.service, text)?;
         let text_ms = text_started.elapsed().as_secs_f64() * 1000.;
         let (vl, vb, vw, vh) = self.scene.viewport;
         let view = LineView::from_ranges(
@@ -110,8 +109,13 @@ impl App {
                 })
                 .collect::<Vec<_>>();
         }
-        let (outcome, report) =
-            renderer.draw_frame_depth_with_text_batch(&requests, &[], &self.slots, text)?;
+        let (outcome, report) = renderer.draw_frame_depth_with_text_request(
+            &requests,
+            &[],
+            &self.slots,
+            text,
+            &mut self.scene.service,
+        )?;
         if outcome == PresentOutcome::Submitted {
             self.frames += 1;
             let total_ms = start.elapsed().as_secs_f64() * 1000.;
@@ -138,6 +142,7 @@ impl App {
                         "shaping_calls": self.scene.service.shaping_calls(),
                         "upload_bytes": report.as_ref().map(|report| report.upload_bytes),
                         "planned_draws": report.as_ref().map(|report| report.planned_draws),
+                        "resident_text": renderer.last_resident_receipt().is_some_and(|receipt| receipt.published),
                         "present_mode": format!("{:?}", renderer.present_mode()),
                     }),
                 )?;

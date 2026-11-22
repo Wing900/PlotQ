@@ -6,9 +6,9 @@
 //! window's physical size and the cumulative skip counter. Those exist for
 //! every depth build, so a caller can check resize and skip behaviour without
 //! pulling in the text stack.
-use crate::render::SurfaceRenderer;
 #[cfg(feature = "gpu-text")]
 use crate::render::RenderError;
+use crate::render::SurfaceRenderer;
 #[cfg(feature = "gpu-text")]
 use crate::render::primitives::text::{TextBatchRequest, TextBatchTransaction, TextResources};
 #[cfg(feature = "gpu-text")]
@@ -50,6 +50,11 @@ impl SurfaceRenderer<'_> {
             self.depth_text
                 .as_ref()
                 .map(|resources| (resources.width(), resources.height()))
+                .or_else(|| {
+                    self.depth_resident_text
+                        .as_ref()
+                        .map(|_| self.window_size())
+                })
         }
         #[cfg(not(feature = "gpu-text"))]
         {

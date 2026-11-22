@@ -443,6 +443,9 @@ fn surface_resident_frames_follow_the_line_lifecycle() {
         assert_published(renderer, "frame after a park");
     }));
 
+    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+    bodies.push(Box::new(ordered_text_matches_t3));
+
     let mut event_loop = EventLoop::builder()
         .with_any_thread(true)
         .build()
@@ -451,5 +454,59 @@ fn surface_resident_frames_follow_the_line_lifecycle() {
         visible_acceptance::run(&mut event_loop);
     } else {
         drive(&mut event_loop, bodies);
+    }
+}
+
+#[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+fn ordered_text_matches_t3(renderer: &mut SurfaceRenderer<'static>) {
+    use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
+    use matplotlib_gx_core::render::primitives::text::{
+        ClipRect, GlyphonPlacement, TextBatchRequest, TextLabelSpec,
+    };
+    let mut service = service();
+    let shaped = label(&mut service, 0, 1, "8888", 0.0, 0.0, [0; 4]).shaped;
+    let line = line();
+    let lines = [request(&line)];
+    let slots = [FrameSlot {
+        slot: 0, target: FrameTarget::Line(0), zorder: 0.0, insertion_index: 0, clip: None,
+    }];
+    for (width, height) in [(WIDTH, HEIGHT), (WIDTH - 20, HEIGHT - 20)] {
+        renderer.resize(width, height).unwrap();
+        let mut request = TextBatchRequest {
+            labels: vec![TextLabelSpec {
+                id: TextLabelId::new(0, 1), shaped: shaped.clone(),
+                placement: GlyphonPlacement::from_gx_baseline(20.25, 60.5, shaped.metrics.ascent_px, height),
+                color: [180, 0, 0, 255], rotation_degrees: 0.0, visible: true,
+                clip: Some(ClipRect { left_px: 22.0, top_px: 95.0, width_px: 18.0, height_px: 40.0 }),
+                painter_rank: 0,
+            }],
+            target_width_px: width, target_height_px: height,
+        };
+        renderer.request_snapshot_for_acceptance();
+        let (outcome, _) = renderer.draw_frame_depth_with_text_request(&lines, &[], &slots, request.clone(), &mut service).unwrap();
+        assert_eq!(outcome, PresentOutcome::Submitted);
+        assert!(renderer.last_resident_receipt().unwrap().published);
+        let resident = renderer.take_snapshot_for_acceptance().unwrap();
+        let mut count = 0;
+        for (idx, pixel) in resident.rgba.chunks_exact(4).enumerate() {
+            if pixel[0] > pixel[1] && pixel[1] == pixel[2] {
+                let x = idx as u32 % width;
+                let y = idx as u32 / width;
+                assert!((22..40).contains(&x) && (height - 95..height - 55).contains(&y));
+                count += 1;
+            }
+        }
+        assert!(count > 0, "expected visible red glyph ink inside the clip");
+        let t3 = renderer.prepare_depth_text_batch(&mut service, request.clone()).unwrap();
+        renderer.request_snapshot_for_acceptance();
+        renderer.draw_frame_depth_with_text_batch(&lines, &[], &slots, t3).unwrap();
+        let reference = renderer.take_snapshot_for_acceptance().unwrap();
+        assert_eq!(resident.rgba.iter().zip(&reference.rgba).filter(|(a,b)| a != b).count(), 0);
+        assert!(renderer.last_resident_receipt().is_none());
+        request.labels[0].id.slot = u32::MAX;
+        renderer.request_snapshot_for_acceptance();
+        renderer.draw_frame_depth_with_text_request(&lines, &[], &slots, request, &mut service).unwrap();
+        assert!(renderer.last_resident_receipt().is_none());
+        assert!(renderer.take_snapshot_for_acceptance().unwrap().rgba == reference.rgba);
     }
 }

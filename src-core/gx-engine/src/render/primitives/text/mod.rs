@@ -40,7 +40,7 @@ pub mod resident;
 #[cfg(feature = "gpu-text")]
 mod resources;
 #[cfg(feature = "gpu-text")]
-mod rotation;
+pub(crate) mod rotation;
 mod stats;
 
 /// Colour mode the atlas must use for this crate's final colour target.

@@ -139,6 +139,8 @@ pub struct SurfaceRenderer<'window> {
     present_modes: Vec<wgpu::PresentMode>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     depth_text: Option<crate::render::primitives::text::TextResources>,
+    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+    depth_resident_text: Option<crate::render::primitives::text::resident::ResidentText>,
     surface: wgpu::Surface<'window>,
     config: wgpu::SurfaceConfiguration,
     device: wgpu::Device,
@@ -268,6 +270,8 @@ impl<'window> SurfaceRenderer<'window> {
             present_modes: capabilities.present_modes,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
+            #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+            depth_resident_text: None,
             surface,
             config: surface_config,
             device,
@@ -462,6 +466,10 @@ impl<'window> SurfaceRenderer<'window> {
         #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
         if let Some(text) = self.depth_text.as_mut() {
             text.resize(&self.queue, width, height);
+        }
+        #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+        if let Some(text) = self.depth_resident_text.as_mut() {
+            text.set_target_size(width, height);
         }
         // The resident overlay keeps its atlas; only the target size it maps GX
         // pixels through changes.

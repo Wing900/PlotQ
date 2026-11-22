@@ -354,7 +354,7 @@ impl ResidentAtlas {
     /// [`AtlasError::TooManyInFlight`] when
     /// [`Self::max_in_flight`] submissions are already outstanding.
     pub fn try_submit(&mut self) -> Result<u64, AtlasError> {
-        if self.in_flight.len() >= Self::max_in_flight() {
+        if !self.has_submission_room() {
             return Err(AtlasError::TooManyInFlight {
                 outstanding: self.in_flight.len(),
                 limit: Self::max_in_flight(),
@@ -378,6 +378,10 @@ impl ResidentAtlas {
     /// call would defeat the pin.
     pub fn complete_all(&mut self) {
         self.in_flight.clear();
+    }
+
+    pub(super) fn has_submission_room(&self) -> bool {
+        self.in_flight.len() < Self::max_in_flight()
     }
 
     /// Submission ids still outstanding, oldest first.

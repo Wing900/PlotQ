@@ -733,6 +733,12 @@ impl ResidentText {
         bindings.draw(pass, &self.pipeline);
     }
 
+    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
+    pub(crate) fn has_submission_room(&mut self) -> bool {
+        self.recycle();
+        self.atlas.has_submission_room()
+    }
+
     /// Update the target size used to map GX pixels to clip space.
     pub fn set_target_size(&mut self, width: u32, height: u32) {
         if self.target_size[1] != height as f32 {
