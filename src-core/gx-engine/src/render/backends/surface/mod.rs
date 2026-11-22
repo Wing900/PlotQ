@@ -113,6 +113,10 @@ pub struct SurfaceTiming {
     pub present: Duration,
     /// Whole surface draw call.
     pub total: Duration,
+    #[cfg(feature = "test-hooks")]
+    /// CPU duration of text preparation, upload encoding, and draw encoding.
+    /// T3 owns upload staging in its prepare path.
+    pub text_phases: [Duration; 3],
 }
 
 /// CPU intervals of an ordered window frame; no interval measures GPU execution.
@@ -679,6 +683,8 @@ impl<'window> SurfaceRenderer<'window> {
             .texture
             .create_view(&wgpu::TextureViewDescriptor::default());
 
+        #[cfg(feature = "test-hooks")]
+        let text_prepare_started = timed.then(Instant::now);
         // The resident transaction opens with the frame, after acquisition: a
         // skipped frame never opens one, and the labels are staged into the same
         // encoder the lines use.
@@ -720,6 +726,12 @@ impl<'window> SurfaceRenderer<'window> {
             }
         }
 
+        #[cfg(feature = "test-hooks")]
+        let mut text_phases = [Duration::ZERO; 3];
+        #[cfg(feature = "test-hooks")]
+        if let Some(start) = text_prepare_started {
+            text_phases[0] = start.elapsed();
+        }
         let target = LineTargetInfo {
             width: self.config.width,
             height: self.config.height,
@@ -817,10 +829,29 @@ impl<'window> SurfaceRenderer<'window> {
         // it, without MSAA it is the pass's own target.
         #[cfg(all(feature = "gpu", feature = "text"))]
         if resident_prepared {
+            #[cfg(feature = "test-hooks")]
+            if timed && let Some(overlay) = self.resident_text.as_mut() {
+                let start = Instant::now();
+                super::resident_overlay::flush(overlay, &self.queue, &mut encoder);
+                text_phases[1] = start.elapsed();
+                let start = Instant::now();
+                super::resident_overlay::draw(
+                    overlay,
+                    &self.device,
+                    &self.queue,
+                    &view,
+                    &mut encoder,
+                );
+                text_phases[2] = start.elapsed();
+            } else {
+                self.encode_resident_text(&view, &mut encoder);
+            }
+            #[cfg(not(feature = "test-hooks"))]
             self.encode_resident_text(&view, &mut encoder);
         }
         #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
         if let Some(batch) = &mut t3_batch {
+            let start = timed.then(Instant::now);
             batch.encode_into(
                 self.text_acceptance
                     .t3
@@ -829,6 +860,9 @@ impl<'window> SurfaceRenderer<'window> {
                 &mut encoder,
                 &view,
             )?;
+            if let Some(start) = start {
+                text_phases[2] = start.elapsed();
+            }
         }
         #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
         let capture = self.capture_for_acceptance(&frame.texture, &mut encoder)?;
@@ -871,6 +905,8 @@ impl<'window> SurfaceRenderer<'window> {
                     submit,
                 },
                 present,
+                #[cfg(feature = "test-hooks")]
+                text_phases,
                 total: started.map(|time| time.elapsed()).unwrap_or_default(),
             },
         ))

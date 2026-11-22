@@ -221,7 +221,7 @@ pub(super) fn run(
         );
         writeln!(
             csv,
-            "scene,round,arm,frame,acquire_ns,pack_ns,submit_ns,present_ns,total_ns"
+            "scene,round,arm,frame,acquire_ns,pack_ns,submit_ns,present_ns,total_ns,text_prepare_ns,text_upload_ns,text_draw_ns"
         )
         .unwrap();
         csv
@@ -273,13 +273,16 @@ pub(super) fn run(
                         if let (Some(csv), Some(timing)) = (&mut phases, timing) {
                             writeln!(
                                 csv,
-                                "{scene},{round},{},{frame},{},{},{},{},{}",
+                                "{scene},{round},{},{frame},{},{},{},{},{},{},{},{}",
                                 ["resident", "t3"][arm],
                                 timing.acquire.as_nanos(),
                                 timing.cpu.pack.as_nanos(),
                                 timing.cpu.submit.as_nanos(),
                                 timing.present.as_nanos(),
-                                timing.total.as_nanos()
+                                timing.total.as_nanos(),
+                                timing.text_phases[0].as_nanos(),
+                                timing.text_phases[1].as_nanos(),
+                                timing.text_phases[2].as_nanos()
                             )
                             .unwrap();
                         }

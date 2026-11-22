@@ -8,16 +8,34 @@ pub(super) fn encode(
     encoder: &mut wgpu::CommandEncoder,
     require_uploads: bool,
 ) -> FlushOutcome {
+    let outcome = flush(overlay, queue, encoder);
+    if !require_uploads || outcome.is_encoded() {
+        draw(overlay, device, queue, view, encoder);
+    }
+    outcome
+}
+
+pub(super) fn flush(
+    overlay: &mut ResidentText,
+    queue: &wgpu::Queue,
+    encoder: &mut wgpu::CommandEncoder,
+) -> FlushOutcome {
     // Parked work from an earlier abandoned frame must reach the device
     // before this frame's draw reads the buffers and atlas it targets.
     // Encoding it into the same encoder puts those copies first.
     crate::render::backends::upload_recovery::encode_resident_upload_recovery(
         overlay, queue, encoder,
     );
-    let outcome = overlay.flush_uploads(encoder);
-    if require_uploads && !outcome.is_encoded() {
-        return outcome;
-    }
+    overlay.flush_uploads(encoder)
+}
+
+pub(super) fn draw(
+    overlay: &mut ResidentText,
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+    view: &wgpu::TextureView,
+    encoder: &mut wgpu::CommandEncoder,
+) {
     let bindings = overlay.bindings(device, queue);
     let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
         label: Some("GX resident text"),
@@ -36,7 +54,6 @@ pub(super) fn encode(
         multiview_mask: None,
     });
     overlay.encode(&mut pass, &bindings);
-    outcome
 }
 
 pub(super) fn finish(overlay: &mut ResidentText, queue: &wgpu::Queue) -> ResidentFrameReceipt {
