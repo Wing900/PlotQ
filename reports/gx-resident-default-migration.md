@@ -114,3 +114,9 @@ GX_GPU_TESTS=1 "$exe" output/matrix-t3 --t3
 调用审计：交互 Chart、普通 Offscreen Chart 导出、混合矩阵三个已知默认调用已切换。`interactive/paired.rs`、`perf.rs` 保留测试/基准对照；`2026-11-15-gx-t3-glyphon` 与 `2026-11-16-pre-c05-c06-baseline` 保留历史参考。旧公开 prepared-batch/overlay API、明确的回退及测试保持兼容。未追踪实验与仓外调用不计入。证据、审计清单与对照输出：`output/text-core-mixed-matrix/`。
 
 最终 5,000 标签窗口复跑使用原协议，53 对快照零像素差异。四分之一像素平移 p50/p95 0.361/0.668、整数平移 0.352/0.705，均达标；全更新 1.140/1.098，p50 超过 1.10。原始样本与失败日志保留于同目录 `final-5000/`、`final-5000.log`。仓内迁移完成，性能签收仍待完成。
+
+### 5,000 标签全更新：CPU 分段诊断
+
+上一轮三轮全更新的 p50 均为 Resident 较慢（3.557/2.973、3.456/3.036、3.324/2.937 ms，Resident/T3）。加 `GX_TEXT_PHASES=1` 按同一窗口协议复跑，仅对全更新记录分段到 `surface-phases.csv`，原始整帧 CSV 保持不变；证据见 `output/text-core-update-phases/`。分段测量用于归因，不替代原验收。
+
+全更新 p50/p95 比值 1.048/1.718；53 对快照零差。Acquire p50 两臂均为 0.021–0.024 ms。分别取每臂最慢 15 帧，前两轮 Resident 的平均整帧耗时多 9.98/8.67 ms，未细分时段（含文本准备与编码）的平均差为 +8.87/+7.20 ms，Acquire 平均差为 −1.09/−0.60 ms。第三轮 Resident 的最慢 15 帧平均耗时少 0.80 ms。Submit 区间含提交、线条提交记账与 Resident 发布；其中位耗时在三轮均为 Resident 较高（约 +0.09–0.17 ms）。这组全更新诊断不支持沿用 13 标签 Chart 的 Acquire 归因；剩余时段尚未拆分到文本准备、上传编码等具体操作。两次失败指标不同，最终签收仍未通过。

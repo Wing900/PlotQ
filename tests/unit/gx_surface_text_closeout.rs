@@ -215,6 +215,17 @@ pub(super) fn run(
     let mut raw =
         std::io::BufWriter::new(std::fs::File::create(output.join("surface-paired.csv")).unwrap());
     writeln!(raw, "scene,round,arm,frame,cpu_ns,submitted").unwrap();
+    let mut phases = (std::env::var("GX_TEXT_PHASES").as_deref() == Ok("1")).then(|| {
+        let mut csv = std::io::BufWriter::new(
+            std::fs::File::create(output.join("surface-phases.csv")).unwrap(),
+        );
+        writeln!(
+            csv,
+            "scene,round,arm,frame,acquire_ns,pack_ns,submit_ns,present_ns,total_ns"
+        )
+        .unwrap();
+        csv
+    });
     for scene in SCENES {
         let mut ratios = Vec::new();
         for round in 0..3 {
@@ -225,14 +236,31 @@ pub(super) fn run(
                     let _ = el.pump_app_events(Some(Duration::ZERO), host);
                     frame_labels(&mut labels, digits, scene, frame);
                     let start;
-                    let outcome = if arm == 0 {
+                    let timed = phases.is_some() && scene == "update-100";
+                    let (outcome, timing) = if arm == 0 {
                         let input = labels.clone();
                         start = Instant::now();
-                        renderer.draw_frame_with_resident_text(&[], input, &mut resident_service)
+                        if timed {
+                            renderer
+                                .draw_resident_timed_for_acceptance(input, &mut resident_service)
+                                .map(|(outcome, timing)| (outcome, Some(timing)))
+                        } else {
+                            renderer
+                                .draw_frame_with_resident_text(&[], input, &mut resident_service)
+                                .map(|outcome| (outcome, None))
+                        }
                     } else {
                         let input = request(&labels, size);
                         start = Instant::now();
-                        renderer.draw_t3_for_acceptance(input, &mut t3_service)
+                        if timed {
+                            renderer
+                                .draw_t3_timed_for_acceptance(input, &mut t3_service)
+                                .map(|(outcome, timing)| (outcome, Some(timing)))
+                        } else {
+                            renderer
+                                .draw_t3_for_acceptance(input, &mut t3_service)
+                                .map(|outcome| (outcome, None))
+                        }
                     }
                     .expect("paired draw");
                     let ns = start.elapsed().as_nanos();
@@ -242,6 +270,19 @@ pub(super) fn run(
                                 .last_resident_receipt()
                                 .is_some_and(|r| r.published));
                     if frame >= 120 {
+                        if let (Some(csv), Some(timing)) = (&mut phases, timing) {
+                            writeln!(
+                                csv,
+                                "{scene},{round},{},{frame},{},{},{},{},{}",
+                                ["resident", "t3"][arm],
+                                timing.acquire.as_nanos(),
+                                timing.cpu.pack.as_nanos(),
+                                timing.cpu.submit.as_nanos(),
+                                timing.present.as_nanos(),
+                                timing.total.as_nanos()
+                            )
+                            .unwrap();
+                        }
                         writeln!(
                             raw,
                             "{scene},{round},{},{frame},{ns},{submitted}",
@@ -254,6 +295,9 @@ pub(super) fn run(
                     }
                 }
                 raw.flush().unwrap();
+                if let Some(csv) = &mut phases {
+                    csv.flush().unwrap();
+                }
                 assert_eq!(
                     samples.len(),
                     300,

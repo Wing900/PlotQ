@@ -21,10 +21,29 @@ impl SurfaceRenderer<'_> {
         request: TextBatchRequest,
         service: &mut TextService,
     ) -> Result<PresentOutcome, RenderError> {
+        self.draw_t3_acceptance_inner(request, service, false)
+            .map(|(outcome, _)| outcome)
+    }
+
+    #[doc(hidden)]
+    pub fn draw_t3_timed_for_acceptance(
+        &mut self,
+        request: TextBatchRequest,
+        service: &mut TextService,
+    ) -> Result<(PresentOutcome, super::SurfaceTiming), RenderError> {
+        self.draw_t3_acceptance_inner(request, service, true)
+    }
+
+    fn draw_t3_acceptance_inner(
+        &mut self,
+        request: TextBatchRequest,
+        service: &mut TextService,
+        timed: bool,
+    ) -> Result<(PresentOutcome, super::SurfaceTiming), RenderError> {
         self.text_acceptance.request = Some(request);
-        let result = self.draw_frame_inner(&[], &[], None, false, Some(service));
+        let result = self.draw_frame_inner(&[], &[], None, timed, Some(service));
         self.text_acceptance.request = None;
-        result.map(|(outcome, _)| outcome)
+        result
     }
 
     pub(super) fn prepare_t3_for_acceptance(

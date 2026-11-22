@@ -601,6 +601,19 @@ impl<'window> SurfaceRenderer<'window> {
             .map(|(outcome, _)| outcome)
     }
 
+    #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
+    #[doc(hidden)]
+    pub fn draw_resident_timed_for_acceptance(
+        &mut self,
+        labels: Vec<crate::render::primitives::text::resident::OverlayLabel>,
+        service: &mut crate::text::TextService,
+    ) -> Result<(PresentOutcome, SurfaceTiming), RenderError> {
+        self.resident_labels = labels;
+        self.last_resident_receipt = None;
+        self.last_resident_frame_work = None;
+        self.draw_frame_inner(&[], &[], None, true, Some(service))
+    }
+
     /// Draw one line and return CPU phases for a diagnostic benchmark.
     pub fn draw_timed(
         &mut self,
