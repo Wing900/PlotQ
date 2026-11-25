@@ -2,7 +2,14 @@
 use matplotlib_gx_core::interaction::{ScreenIndex, ScreenPoint, linear_pick};
 use std::{hint::black_box, time::Instant};
 
+#[path = "c10_interaction_probe/cold.rs"]
+mod cold;
+
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--cold-overlap") {
+        cold::run();
+        return;
+    }
     let mut seed = 42_u64;
     let mut sample = || {
         seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
@@ -31,15 +38,17 @@ fn main() {
                 } else {
                     let input = points.clone();
                     let start = Instant::now();
-                    let index =
-                        ScreenIndex::build(input, [960, 720], 14., cell, 128 << 20).unwrap();
+                    let index = ScreenIndex::build(input, [960, 720], 14., cell, 128 << 20)
+                        .unwrap_or_else(|err| panic!("invalid probe fixture: {err:?}"));
                     (Some(index), start.elapsed().as_secs_f64() * 1000.)
                 };
                 let mut samples = Vec::with_capacity(120);
                 for (i, (&q, expected)) in queries.iter().zip(&expected).enumerate() {
                     let start = Instant::now();
                     let hits = match &index {
-                        Some(index) => index.query(black_box(q)).unwrap(),
+                        Some(index) => index
+                            .query(black_box(q))
+                            .unwrap_or_else(|err| panic!("invalid probe query {q:?}: {err:?}")),
                         None => linear_pick(&points, black_box(q), 14.),
                     };
                     let ms = start.elapsed().as_secs_f64() * 1000.;

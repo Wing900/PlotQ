@@ -42,6 +42,23 @@
 
 原始数据：[Release CSV](c10-data/scale-drag-release.csv)。窗口日志 `output/c10-interaction/scale-window-million-release.log`。复跑：`cargo run -p matplotlib-gx-core --offline --release --features gpu-text --example c10_drag_probe`。
 
+## 移动相机冷拾取与完全重叠（Release CPU）
+
+四档点数，960×720、14 px 命中半径，正交相机每样本转动 2°。每组 3 次预热、24 个样本，nearest-rank P95。每个视角以 `DepthOrder` 计算绘制秩，逐次验证两个网格的命中 ID 与扫描结果完全一致。`cold_sum` 为各样本的相机求解及排序（含输入快照复制）、投影、策略建表和查询之和；策略间的诊断克隆、候选构造、渲染、OS 输入均不计入。
+
+| 点数 | 扫描冷路径 P95 (ms) | 32 px 冷路径 P95 (ms) | 64 px 冷路径 P95 (ms) |
+|---:|---:|---:|---:|
+| 2 | 0.001 | 0.002 | 0.002 |
+| 10,000 | 0.589 | 1.074 | 0.988 |
+| 100,000 | 7.749 | 13.491 | 12.327 |
+| 1,000,000 | 109.168 | 181.325 | 175.767 |
+
+百万点拆分：相机与排序 P95 45.001 ms，投影 60.183 ms，32 px 建表 78.960 ms（单项 P95 不相加）。固定视图的热查询可受益于网格；本组移动相机场景冷路径中扫描更快，保留现有扫描默认及显式网格选项。
+
+**百万完全重叠**：输入按反向秩放置，逐样本核对全部 1,000,000 个 ID、默认选中与下一候选。扫描／32 px 网格热查询 P95 分别 12.351／11.714 ms；随后构造换选集合 P95 分别 43.824／43.539 ms。此处为预投影 CPU 极端工况，未做百万重叠窗口 GPU 绘制。
+
+[原始数据](c10-data/scale-cold-overlap.csv)。复跑：`cargo run -p matplotlib-gx-core --offline --release --example c10_interaction_probe -- --cold-overlap`。
+
 ## 未关闭
 
-真实 OS 输入到提交的 P95、移动相机下的冷拾取、百万完全重叠压力、通用场景替换与预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
+真实 OS 输入到提交的 P95、通用场景替换与预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
