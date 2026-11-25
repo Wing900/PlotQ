@@ -149,6 +149,16 @@ fn sparse_updates_are_transactional_and_keep_resources() {
 #[test]
 #[ignore = "DX12 100k single-record update accounting"]
 fn hundred_thousand_points_update_one_record() {
+    check_one_record(100_000);
+}
+
+#[test]
+#[ignore = "DX12 million-point single-record update accounting"]
+fn million_points_update_one_record() {
+    check_one_record(1_000_000);
+}
+
+fn check_one_record(n: usize) {
     let mut gx = renderer(128, Antialiasing::None);
     let view = camera(0., 0.);
     let mut points = vec![
@@ -156,19 +166,19 @@ fn hundred_thousand_points_update_one_record() {
             xyz: [0.; 3],
             rgba: [1., 0., 0., 1.]
         };
-        100_000
+        n
     ];
     gx.set_scatter3d(&points, 2.).unwrap();
     gx.draw_scatter3d(view).unwrap();
     let before = gx.scatter3d_transfer_stats();
-    points[50_000].xyz = [-0.25, 0., 0.];
-    gx.update_scatter3d_points(&[(50_000, points[50_000])])
+    points[n / 2].xyz = [-0.25, 0., 0.];
+    gx.update_scatter3d_points(&[(n / 2, points[n / 2])])
         .unwrap();
     gx.draw_scatter3d(view).unwrap();
     let delta = gx.scatter3d_transfer_stats().delta_since(before).unwrap();
     assert_eq!(
         (delta.source_bytes, delta.index_bytes, delta.uniform_bytes),
-        (32, 400_000, 80)
+        (32, 4 * n as u64, 80)
     );
     assert_eq!(
         (
@@ -178,7 +188,27 @@ fn hundred_thousand_points_update_one_record() {
         ),
         (0, 0, 1)
     );
-    eprintln!("100k one-record update: {delta:?}");
+    gx.update_scatter3d_points(&[(n / 2, points[n / 2])])
+        .unwrap();
+    assert!(
+        gx.update_scatter3d_points(&[(0, points[n / 2]), (n, points[0])])
+            .is_err()
+    );
+    assert_eq!(gx.scatter3d_transfer_stats(), before + delta);
+    gx.draw_scatter3d(view).unwrap();
+    let redraw = gx
+        .scatter3d_transfer_stats()
+        .delta_since(before + delta)
+        .unwrap();
+    assert_eq!(
+        redraw,
+        matplotlib_gx_core::render::Transfer3dStats {
+            uniform_bytes: 80,
+            uniform_writes: 1,
+            ..Default::default()
+        }
+    );
+    eprintln!("{n} one-record update: {delta:?}");
 }
 
 #[test]

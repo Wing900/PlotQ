@@ -21,6 +21,27 @@
 
 日志 `output/c10-interaction/scale-drag-{2,10000,100000,million-verified}.log` 与 `scale-small-final.log`。核心 22、窗口 26、相机 5、真实 GPU 10；all-features check 及无 GPU core strict Clippy 通过。
 
+## Release 拖动与转动对照
+
+960×720，1×采样，22 px 散点，实际 GX 离屏绘制。每行 3 批，每批 12 热身 + 120 样本；各帧等队列完成后开始下一帧。下表为三批 P95 的最小–最大范围（ms）。Drag 从单点补丁前开始计时，Orbit 从相机参数更新前开始计时；不含 OS 输入事件、拾取、高亮、窗口呈现或 readback。Queue completion 含 CPU 更新、提交及等待，不能代替 GPU 时间。
+
+| 点数 | 工况 | 更新到提交 P95 | 更新到完成 P95 |
+|---:|---|---:|---:|
+| 2 | drag | 0.302–0.436 | 0.636–0.910 |
+| 2 | orbit | 0.254–0.355 | 0.607–0.697 |
+| 10,000 | drag | 0.705–1.062 | 1.430–2.389 |
+| 10,000 | orbit | 0.524–0.985 | 1.144–2.887 |
+| 100,000 | drag | 4.692–5.754 | 12.003–12.634 |
+| 100,000 | orbit | 5.343–10.843 | 12.106–18.210 |
+| 1,000,000 | drag | 45.887–108.531 | 82.991–149.121 |
+| 1,000,000 | orbit | 45.168–106.849 | 77.526–144.383 |
+
+每个采样帧断言一次排序、4N 字节 index、80 字节 uniform、零 buffer/binding 创建；拖动 32 字节 source，转动 0 字节。百万点完成时间批间差异显著；未控制后台负载，不把单批最低值当作稳定成绩。
+
+真实 Release DX12 百万点窗口单次冷按下处理 **222.934 ms**，注入移动到提交 **47.973 ms**，确认后空闲 350 ms 零提交、零应用重绘、零传输。该窗口读数是单次样本，未形成窗口 P95。百万点和十万点 GPU 合同另证实 no-op/非法补丁不写入，随后主动重绘只写相机 uniform，不重复排序及索引上传；Release 局部上传合同 4/4 通过。
+
+原始数据：[Release CSV](c10-data/scale-drag-release.csv)。窗口日志 `output/c10-interaction/scale-window-million-release.log`。复跑：`cargo run -p matplotlib-gx-core --offline --release --features gpu-text --example c10_drag_probe`。
+
 ## 未关闭
 
-Release 全链路 P95／queue-complete、移动相机和百万重叠压力、通用场景替换与预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。不能将单点 source 写入外推为整帧 O(1)，也不能据此承诺百万点流畅交互。
+真实 OS 输入到提交的 P95、移动相机下的冷拾取、百万完全重叠压力、通用场景替换与预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
