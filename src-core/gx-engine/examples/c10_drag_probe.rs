@@ -5,7 +5,13 @@ use matplotlib_gx_core::{
 };
 use std::time::{Duration, Instant};
 
+#[path = "c10_drag_probe/lifecycle.rs"]
+mod lifecycle;
+
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    if std::env::args().nth(1).as_deref() == Some("--lifecycle") {
+        return lifecycle::run();
+    }
     let mut gx = OffscreenRenderer::new(RendererConfig {
         antialiasing: Antialiasing::None,
         ..RendererConfig::new(960, 720, [13, 20, 34, 255])
