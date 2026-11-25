@@ -34,11 +34,11 @@
 
 **Interfaces:** `PointRef { primitive:u64, kind:PointRefKind, slot:usize }`, `PointRefKind::{Line3d,Scatter3d}`. `PointRefs::new(max_links:usize)`, `replace(id:u64, refs:&[PointRef])->Result<(),PointRefError>`, `get(id:u64)->&[PointRef]`, `remove(id:u64)`, `clear()`, `link_count()->usize`. Primitive IDs are host identities, not GPU handles. `PointRefError::{Duplicate,Claimed,Budget}`. Empty replacement removes links. Registration replaces one ID's complete reference set transactionally. Renderer validates geometry bounds; registry validates ownership, uniqueness and total links.
 
-- [ ] Write tests: unregistered ID returns empty; one ID fans out to two primitives; duplicate, claimed slot and max_links+1 reject unchanged; replacement frees old claims; remove is idempotent; clear releases all claims; identical coordinates are outside this API.
-- [ ] Run `cargo test -p matplotlib-gx-core --offline --lib point_refs`; verify expected compile failure.
-- [ ] Implement the registry with sparse ordered maps and admission checking before installation.
-- [ ] Run registry tests and no-GPU core strict Clippy; verify PASS.
-- [ ] Commit only registry files and this plan's progress.
+- [x] Write tests: unregistered ID returns empty; one ID fans out to two primitives; duplicate, claimed slot and max_links+1 reject unchanged; replacement frees old claims; remove is idempotent; clear releases all claims; identical coordinates are outside this API.
+- [x] Run `cargo test -p matplotlib-gx-core --offline --lib point_refs`; verify expected compile failure.
+- [x] Implement the registry with sparse ordered maps and admission checking before installation.
+- [x] Run registry tests and no-GPU core strict Clippy; verify PASS.
+- [x] Commit only registry files and this plan's progress.
 
 ### Task 2: Replace demo endpoint coupling
 
