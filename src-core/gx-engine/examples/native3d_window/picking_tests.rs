@@ -12,7 +12,7 @@ fn start(d: &mut Demo, pixel_delta: Pixel) -> Pixel {
 fn release_consumes_latest_motion_before_proposal() {
     let mut d = Demo::new();
     let [x, y] = start(&mut d, [0., 0.]);
-    let owner = d.owner;
+    let owner = d.owner.clone();
     for i in 1..=1000 {
         assert!(d.queue_motion([x + f64::from(i) * 0.05, y - 20.]));
     }
@@ -96,7 +96,7 @@ fn deadline_order_is_safe_for_injected_nonmonotonic_times() {
 fn delayed_corrected_ack_preserves_owner_until_due() {
     let mut d = Demo::new();
     d.mode = OwnerMode::Correct;
-    let old = d.owner;
+    let old = d.owner.clone();
     start(&mut d, [40., -50.]);
     let now = Instant::now();
     d.release_at(now);
@@ -113,7 +113,7 @@ fn delayed_corrected_ack_preserves_owner_until_due() {
 #[test]
 fn delayed_reject_restores_display() {
     let mut d = Demo::new();
-    let old = d.owner;
+    let old = d.owner.clone();
     d.mode = OwnerMode::Reject;
     start(&mut d, [50., 60.]);
     let now = Instant::now();
@@ -121,7 +121,7 @@ fn delayed_reject_restores_display() {
     assert!(d.tick(now + DELAY));
     assert_eq!(d.status, "Rejected");
     assert_eq!(d.owner, old);
-    assert_eq!(d.display(), old.map(|s| s.xyz));
+    assert_eq!(d.display(), old.iter().map(|s| s.xyz).collect::<Vec<_>>());
 }
 #[test]
 fn late_reply_cannot_clear_new_pending_edit() {
@@ -147,7 +147,7 @@ fn external_owner_update_cancels_preview_and_ignores_late_result() {
     start(&mut d, [20., 30.]);
     d.release_at(now);
     d.external_update();
-    let expected = d.owner;
+    let expected = d.owner.clone();
     assert!(!d.active());
     assert!(!d.tick(now + DELAY));
     assert_eq!(d.owner, expected);
@@ -164,7 +164,7 @@ fn projected_overlap_uses_renderer_order_and_cycles() {
     assert!((x - cx).abs() < 1e-8 && (y - cy).abs() < 1e-8);
     d.hover(request, size, [x, y]);
     let first = d.candidates.selected().unwrap();
-    let mut order = DepthOrder::new(d.owner.map(|s| s.xyz).to_vec()).unwrap();
+    let mut order = DepthOrder::new(d.owner.iter().map(|s| s.xyz).collect()).unwrap();
     order.update(&camera).unwrap();
     let expected = order
         .indices()
@@ -179,7 +179,7 @@ fn projected_overlap_uses_renderer_order_and_cycles() {
     assert_ne!(next, first);
     d.press(request, size, [x, y]).unwrap();
     assert_eq!(d.editor.preview().unwrap().base.id, next);
-    let owner = d.owner;
+    let owner = d.owner.clone();
     d.motion([x + 50., y]);
     assert_eq!(d.owner, owner);
     let selected = d.owner.iter().position(|s| s.id == next).unwrap();
@@ -218,12 +218,15 @@ fn overlap_order_across_rotated_views_and_equal_depths() {
         let camera = solve_camera3d(request).unwrap();
         for equal_depth in [false, true] {
             if equal_depth {
-                d.owner[2].xyz = d.owner[0].xyz;
-                d.owner[2].revision += 1;
+                d.install_owner(Snapshot {
+                    xyz: d.owner[0].xyz,
+                    revision: d.owner[2].revision + 1,
+                    ..d.owner[2]
+                });
             }
             let [x, y, _] = Demo::project(&camera, size, d.owner[0].xyz).unwrap();
             d.hover(request, size, [x, y]);
-            let mut order = DepthOrder::new(d.owner.map(|s| s.xyz).to_vec()).unwrap();
+            let mut order = DepthOrder::new(d.owner.iter().map(|s| s.xyz).collect()).unwrap();
             order.update(&camera).unwrap();
             let expected = order
                 .indices()
@@ -258,17 +261,16 @@ fn pending_capture_blocks_repick_and_motion() {
 #[test]
 fn skipped_frame_does_not_restart_timed_smoke() {
     let mut d = Demo::new();
-    let now = Instant::now();
     let request = Demo::camera();
     let size = PhysicalSize::new(960, 720);
-    d.begin_timed_smoke(request, size, now);
+    d.begin_timed_smoke(request, size);
     let p = d.editor.preview();
-    d.begin_timed_smoke(request, size, now + Duration::from_millis(10));
+    d.begin_timed_smoke(request, size);
     assert_eq!(d.editor.preview(), p);
     assert_eq!(d.replies.len(), 1);
-    assert!(d.tick(now + DELAY));
+    assert!(d.tick(d.next_deadline().unwrap()));
     assert!(d.timed_finished());
-    d.begin_timed_smoke(request, size, now + DELAY);
+    d.begin_timed_smoke(request, size);
     assert!(!d.active());
 }
 #[test]
@@ -284,7 +286,10 @@ fn host_cancellation_clears_capture_and_candidates() {
         assert!(!d.dragging());
         assert!(d.hover_stamp.is_none());
         assert_eq!(d.selected(), None);
-        assert_eq!(d.display(), d.owner.map(|s| s.xyz));
+        assert_eq!(
+            d.display(),
+            d.owner.iter().map(|s| s.xyz).collect::<Vec<_>>()
+        );
     }
 }
 #[test]
@@ -361,4 +366,19 @@ fn external_owner_snapshot_updates_registered_baseline() {
     let fixed = d.line_base[1];
     d.external_update();
     assert_eq!(d.display_line(), [d.owner[0].xyz, fixed]);
+}
+
+#[test]
+fn pointer_changes_reuse_projection_and_owner_update_invalidates() {
+    let mut d = Demo::with_count(10_000, Picker::Tiles(32));
+    let size = PhysicalSize::new(960, 720);
+    d.hover(Demo::camera(), size, [400., 300.]);
+    assert_eq!(d.projection_builds, 1);
+    d.hover(Demo::camera(), size, [420., 300.]);
+    assert_eq!(d.projection_builds, 1);
+    d.external_update();
+    d.hover(Demo::camera(), size, [420., 300.]);
+    assert_eq!(d.projection_builds, 2);
+    d.hover(Demo::camera(), PhysicalSize::new(961, 720), [420., 300.]);
+    assert_eq!(d.projection_builds, 3);
 }

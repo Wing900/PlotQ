@@ -2,7 +2,8 @@
 use super::*;
 use matplotlib_gx_core::{
     interaction::{
-        Candidates, Editor, MotionMailbox, Phase, Proposal, Reply, Resolution, Snapshot,
+        Candidates, Editor, MotionMailbox, Phase, Proposal, Reply, Resolution, ScreenIndex,
+        ScreenPoint, Snapshot, linear_pick,
     },
     model::{PointRef, PointRefKind, PointRefs},
     solve::{
@@ -10,7 +11,11 @@ use matplotlib_gx_core::{
         scatter3d::DepthOrder,
     },
 };
-use std::{cell::Cell, collections::VecDeque, time::Duration};
+use std::{
+    cell::{Cell, RefCell},
+    collections::{BTreeSet, HashMap, VecDeque},
+    time::Duration,
+};
 #[cfg(test)]
 #[path = "picking_tests.rs"]
 mod protocol_tests;
@@ -44,16 +49,32 @@ struct Scheduled {
     proposal: Proposal,
     mode: OwnerMode,
 }
-#[derive(PartialEq)]
+#[derive(Clone, PartialEq)]
 struct HoverStamp {
     matrix: [[f64; 4]; 4],
     origin: Xyz,
     size: [u32; 2],
-    pixel: Pixel,
-    data: [Snapshot; 3],
+    generation: u64,
+}
+#[derive(Clone, Copy)]
+pub(super) enum Picker {
+    Scan,
+    Tiles(u32),
+}
+enum Projected {
+    Scan(Vec<ScreenPoint>),
+    Tiles(ScreenIndex),
 }
 pub(super) struct Demo {
-    owner: [Snapshot; 3],
+    owner: Vec<Snapshot>,
+    slots: HashMap<u64, usize>,
+    generation: u64,
+    picker: Picker,
+    projection: Option<(HoverStamp, Projected)>,
+    projection_builds: u64,
+    hover_pixel: Option<Pixel>,
+    dirty: RefCell<BTreeSet<usize>>,
+    overlay: Cell<Option<(Option<u64>, Option<Proposal>)>>,
     refs: PointRefs,
     line_base: [Xyz; 2],
     editor: Editor,
@@ -68,7 +89,6 @@ pub(super) struct Demo {
     timed_smoke: Option<(Instant, u64)>,
     timed_complete: bool,
     line_shadow: Cell<Option<[Xyz; 2]>>,
-    scatter_shadow: Cell<Option<[Scatter3dPoint; 3]>>,
     pub(super) status: &'static str,
 }
 fn dot(a: Xyz, b: Xyz) -> f64 {
@@ -78,19 +98,47 @@ fn cross(a: Xyz, b: Xyz) -> Xyz {
     std::array::from_fn(|i| a[(i + 1) % 3] * b[(i + 2) % 3] - a[(i + 2) % 3] * b[(i + 1) % 3])
 }
 impl Demo {
+    #[cfg(test)]
     pub(super) fn new() -> Self {
+        Self::with_count(3, Picker::Scan)
+    }
+    pub(super) fn with_count(count: usize, picker: Picker) -> Self {
         let positions = [[-0.65, -0.25, 0.], [0.65, 0.25, 0.], [0.25, -0.6, 0.4]];
         let mut refs = PointRefs::new(1024);
         refs.replace(41, &[line_ref(0)]).unwrap();
         refs.replace(42, &[line_ref(1)]).unwrap();
+        let mut seed = 0x512a_99cd_0103_7231_u64;
+        let mut sample = || {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+            (seed >> 32) as f64 / f64::from(u32::MAX) * 1.6 - 0.8
+        };
+        let owner: Vec<_> = (0..count)
+            .map(|i| Snapshot {
+                id: if i < 3 {
+                    41 + i as u64
+                } else {
+                    1000 + 3 * i as u64
+                },
+                revision: 0,
+                xyz: positions
+                    .get(i)
+                    .copied()
+                    .unwrap_or_else(|| [sample(), sample(), sample()]),
+            })
+            .collect();
+        let slots = owner.iter().enumerate().map(|(i, s)| (s.id, i)).collect();
         Self {
             refs,
             line_base: [positions[0], positions[1]],
-            owner: std::array::from_fn(|i| Snapshot {
-                id: 41 + i as u64,
-                revision: 0,
-                xyz: positions[i],
-            }),
+            owner,
+            slots,
+            generation: 0,
+            picker,
+            projection: None,
+            projection_builds: 0,
+            hover_pixel: None,
+            dirty: RefCell::default(),
+            overlay: Cell::new(None),
             editor: Editor::default(),
             drag: None,
             motion: MotionMailbox::default(),
@@ -103,7 +151,6 @@ impl Demo {
             timed_smoke: None,
             timed_complete: false,
             line_shadow: Cell::new(None),
-            scatter_shadow: Cell::new(None),
             status: "A accept / D reject / C correct; 600 ms owner",
         }
     }
@@ -145,6 +192,7 @@ impl Demo {
     }
     pub(super) fn invalidate_selection(&mut self) {
         self.hover_stamp = None;
+        self.hover_pixel = None;
         self.candidates = Candidates::default();
     }
     fn project(
@@ -180,29 +228,66 @@ impl Demo {
             matrix: camera.local_to_clip_matrix(),
             origin: camera.data_origin(),
             size: [size.width, size.height],
-            pixel,
-            data: self.owner,
+            generation: self.generation,
         };
-        if self.hover_stamp.as_ref() == Some(&stamp) {
+        if self.hover_stamp.as_ref() == Some(&stamp) && self.hover_pixel == Some(pixel) {
             return;
         }
         self.invalidate_selection();
-        let mut order = DepthOrder::new(self.owner.map(|s| s.xyz).to_vec()).unwrap();
-        if order.update(&camera).is_none() {
-            return;
+        let radius = f64::from(DIAMETER) / 2. + 3.;
+        if self
+            .projection
+            .as_ref()
+            .is_none_or(|(key, _)| *key != stamp)
+        {
+            self.projection = None;
+            let Some(mut order) = DepthOrder::new(self.owner.iter().map(|s| s.xyz).collect())
+            else {
+                return;
+            };
+            if order.update(&camera).is_none() {
+                return;
+            }
+            let points = order
+                .indices()
+                .iter()
+                .enumerate()
+                .filter_map(|(rank, &i)| {
+                    let s = self.owner[i as usize];
+                    let [x, y, _] = Self::project(&camera, size, s.xyz)?;
+                    Some(ScreenPoint {
+                        id: s.id,
+                        pixel: [x, y],
+                        rank: rank as u32,
+                    })
+                })
+                .collect();
+            let cache = match self.picker {
+                Picker::Scan => Projected::Scan(points),
+                Picker::Tiles(cell) => {
+                    match ScreenIndex::build(points, stamp.size, radius, cell, 128 << 20) {
+                        Ok(index) => Projected::Tiles(index),
+                        Err(error) => {
+                            eprintln!("C10 index rejected: {error:?}");
+                            self.status = "Picking index rejected";
+                            return;
+                        }
+                    }
+                }
+            };
+            self.projection_builds += 1;
+            self.projection = Some((stamp.clone(), cache));
         }
-        let ids: Vec<_> = order
-            .indices()
-            .iter()
-            .filter_map(|&i| {
-                let s = self.owner[i as usize];
-                let [x, y, _] = Self::project(&camera, size, s.xyz)?;
-                ((x - pixel[0]).hypot(y - pixel[1]) <= f64::from(DIAMETER) / 2. + 3.)
-                    .then_some(s.id)
-            })
-            .collect();
+        let Some((_, cache)) = &self.projection else {
+            return;
+        };
+        let ids = match cache {
+            Projected::Scan(points) => linear_pick(points, pixel, radius),
+            Projected::Tiles(index) => index.query(pixel).unwrap_or_default(),
+        };
         self.candidates = Candidates::new(&ids);
         self.hover_stamp = Some(stamp);
+        self.hover_pixel = Some(pixel);
     }
     pub(super) fn cycle(&mut self) {
         if !self.active() {
@@ -221,7 +306,7 @@ impl Demo {
         }
         self.hover(request, size, press);
         let id = self.candidates.selected()?;
-        let base = *self.owner.iter().find(|s| s.id == id)?;
+        let base = self.owner[*self.slots.get(&id)?];
         let camera = solve_camera3d(request).ok()?;
         // Screen-plane inverse is validated for this orthographic demo only.
         if !matches!(request.projection, Projection3d::Orthographic) {
@@ -323,12 +408,7 @@ impl Demo {
             self.status = "Pending owner (600 ms); Esc cancels";
         }
     }
-    pub(super) fn begin_timed_smoke(
-        &mut self,
-        request: Camera3dRequest,
-        size: PhysicalSize<u32>,
-        now: Instant,
-    ) {
+    pub(super) fn begin_timed_smoke(&mut self, request: Camera3dRequest, size: PhysicalSize<u32>) {
         // Acquisition may skip while the window's submitted-frame count stays 30.
         if self.timed_smoke.is_some() || self.timed_complete {
             return;
@@ -338,8 +418,11 @@ impl Demo {
         let camera = solve_camera3d(request).unwrap();
         let [x, y, _] = Self::project(&camera, size, self.owner[1].xyz).unwrap();
         self.press(request, size, [x, y]).unwrap();
-        assert_eq!(self.editor.preview().unwrap().base.id, 42);
+        if self.owner.len() == 3 {
+            assert_eq!(self.editor.preview().unwrap().base.id, 42);
+        }
         self.motion([x + 25., y - 20.]);
+        let now = Instant::now();
         self.release_at(now);
         self.timed_smoke = Some((now, self.editor.preview().unwrap().request));
     }
@@ -370,7 +453,7 @@ impl Demo {
                     None => Reply::Reject,
                 }
             };
-            let current = self.owner.iter().find(|s| s.id == p.base.id).copied();
+            let current = self.slots.get(&p.base.id).map(|&i| self.owner[i]);
             let result = self.editor.resolve(p.request, current, reply);
             if let Some((start, request)) = self
                 .timed_smoke
@@ -378,9 +461,17 @@ impl Demo {
             {
                 assert_eq!(request, p.request);
                 assert!(now.duration_since(start) >= DELAY);
-                assert!(matches!(result,Resolution::Accepted(s) if s.xyz[2]==0.));
-                self.timed_complete = true;
                 self.timed_smoke = None;
+                if result == Resolution::Ignored {
+                    println!("C10 timed smoke capture cancelled by host; retrying within watchdog");
+                    changed = true;
+                    continue;
+                }
+                assert!(
+                    matches!(result,Resolution::Accepted(s) if s.xyz[2]==0.),
+                    "unexpected timed result: {result:?}"
+                );
+                self.timed_complete = true;
                 println!(
                     "C10 live event-loop owner confirmation after {:.1} ms (timer observation, not display latency)",
                     now.duration_since(start).as_secs_f64() * 1000.
@@ -424,7 +515,7 @@ impl Demo {
         let current = self
             .editor
             .preview()
-            .and_then(|p| self.owner.iter().find(|s| s.id == p.base.id).copied());
+            .and_then(|p| self.slots.get(&p.base.id).map(|&i| self.owner[i]));
         if self.editor.invalidate(current) {
             self.drag = None;
             self.motion.discard();
@@ -445,7 +536,9 @@ impl Demo {
         if !length.is_finite() || length == 0. {
             return;
         }
-        let mut s = self.owner[2];
+        let Some(mut s) = self.owner.get(2).copied() else {
+            return;
+        };
         let Some(revision) = s.revision.checked_add(1) else {
             return;
         };
@@ -464,7 +557,15 @@ impl Demo {
         }
     }
     fn install_owner(&mut self, snapshot: Snapshot) {
-        *self.owner.iter_mut().find(|s| s.id == snapshot.id).unwrap() = snapshot;
+        let i = self.slots[&snapshot.id];
+        if self.owner[i] != snapshot {
+            self.generation = self
+                .generation
+                .checked_add(1)
+                .expect("demo generation exhausted");
+            self.owner[i] = snapshot;
+            self.dirty.get_mut().insert(i);
+        }
         Self::apply_line_refs(&self.refs, &mut self.line_base, snapshot.id, snapshot.xyz);
     }
     fn display_line(&self) -> [Xyz; 2] {
@@ -474,17 +575,18 @@ impl Demo {
         }
         line
     }
-    fn display(&self) -> [Xyz; 3] {
-        let mut points = self.owner.map(|s| s.xyz);
-        if let Some(p) = self.editor.preview() {
-            if let Some(i) = self.owner.iter().position(|s| s.id == p.base.id) {
-                points[i] = p.xyz;
-            }
-        }
-        points
+    fn display_xyz(&self, i: usize) -> Xyz {
+        let s = self.owner[i];
+        self.editor
+            .preview()
+            .filter(|p| p.base.id == s.id)
+            .map_or(s.xyz, |p| p.xyz)
+    }
+    #[cfg(test)]
+    fn display(&self) -> Vec<Xyz> {
+        (0..self.owner.len()).map(|i| self.display_xyz(i)).collect()
     }
     pub(super) fn upload(&self, gx: &mut SurfaceRenderer<'_>) -> Result<(), RenderError> {
-        let points = self.display();
         let endpoints = self.display_line();
         if let Some(previous) = self.line_shadow.get() {
             let patches: Vec<_> = endpoints
@@ -508,13 +610,12 @@ impl Demo {
             )?;
         }
         self.line_shadow.set(Some(endpoints));
-        let selected = self
-            .editor
-            .preview()
+        let preview = self.editor.preview();
+        let selected = preview
             .map(|p| p.base.id)
             .or_else(|| self.candidates.selected());
-        let scatter = std::array::from_fn::<_, 3, _>(|i| Scatter3dPoint {
-            xyz: points[i],
+        let scatter = |i: usize| Scatter3dPoint {
+            xyz: self.display_xyz(i),
             rgba: if selected == Some(self.owner[i].id) {
                 [1.; 4]
             } else {
@@ -522,24 +623,86 @@ impl Demo {
                     [1., 0.62, 0.2, 1.],
                     [0.32, 0.82, 1., 1.],
                     [0.35, 1., 0.5, 1.],
-                ][i]
+                ][i % 3]
             },
-        });
-        if let Some(previous) = self.scatter_shadow.get() {
-            let patches: Vec<_> = scatter
-                .iter()
-                .enumerate()
-                .filter(|(i, p)| **p != previous[*i])
-                .map(|(i, &p)| (i, p))
-                .collect();
-            if !patches.is_empty() {
-                gx.update_scatter3d_points(&patches)?;
+        };
+        let mut dirty = self.dirty.borrow_mut();
+        if let Some((old_selected, old_preview)) = self.overlay.get() {
+            if old_selected != selected {
+                dirty.extend(
+                    [old_selected, selected]
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|id| self.slots.get(&id).copied()),
+                );
+            }
+            if old_preview != preview {
+                dirty.extend(
+                    [old_preview, preview]
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|p| self.slots.get(&p.base.id).copied()),
+                );
+            }
+            if !dirty.is_empty() {
+                gx.update_scatter3d_points(
+                    &dirty.iter().map(|&i| (i, scatter(i))).collect::<Vec<_>>(),
+                )?;
             }
         } else {
-            gx.set_scatter3d(&scatter, DIAMETER)?;
+            gx.set_scatter3d(
+                &(0..self.owner.len()).map(scatter).collect::<Vec<_>>(),
+                DIAMETER,
+            )?;
         }
-        self.scatter_shadow.set(Some(scatter));
+        dirty.clear();
+        self.overlay.set(Some((selected, preview)));
         Ok(())
+    }
+    pub(super) fn fixture_len(&self) -> usize {
+        self.owner.len()
+    }
+    pub(super) fn exercise_dense(
+        &mut self,
+        request: Camera3dRequest,
+        size: PhysicalSize<u32>,
+        mut frame: impl FnMut(&Self) -> matplotlib_gx_core::render::Transfer3dStats,
+    ) {
+        let camera = solve_camera3d(request).unwrap();
+        let [x, y, _] = Self::project(&camera, size, self.owner[0].xyz).unwrap();
+        let start = Instant::now();
+        self.press(request, size, [x, y]).unwrap();
+        let pick_ms = start.elapsed().as_secs_f64() * 1000.;
+        let base = self.editor.preview().unwrap().base;
+        let before = frame(self);
+        let start = Instant::now();
+        assert!(self.queue_motion([x + 12., y - 7.]));
+        assert!(self.flush_motion());
+        let delta = frame(self).delta_since(before).unwrap();
+        let submit_ms = start.elapsed().as_secs_f64() * 1000.;
+        assert_eq!(
+            (delta.source_bytes, delta.index_bytes),
+            (32, self.owner.len() as u64 * 4)
+        );
+        assert_eq!(
+            (
+                delta.buffer_creations,
+                delta.bind_group_creations,
+                delta.sort_rebuilds
+            ),
+            (0, 0, 1)
+        );
+        let now = Instant::now();
+        self.release_at(now);
+        let proposed = self.editor.preview().unwrap();
+        assert_eq!(proposed.base, base);
+        assert!(self.tick(now + DELAY));
+        assert_eq!(self.owner[self.slots[&base.id]].xyz, proposed.xyz);
+        frame(self);
+        println!(
+            "C10 dense drag points={} pick_handler_ms={pick_ms:.3} input_to_submit_ms={submit_ms:.3} {delta:?}",
+            self.owner.len()
+        );
     }
     pub(super) fn exercise(
         &mut self,
@@ -553,7 +716,7 @@ impl Demo {
         ),
     ) {
         let now = Instant::now();
-        let start = self.owner;
+        let start = self.owner.clone();
         let camera = solve_camera3d(request).unwrap();
         let [x, y, z] = Self::project(&camera, size, start[0].xyz).unwrap();
         assert!(self.press(request, size, [0., 0.]).is_none());
@@ -575,12 +738,12 @@ impl Demo {
             (1000, 999, 1)
         );
         println!("C10 synthetic motion burst: 1000 inputs, 999 coalesced, 1 consumed");
-        let [px, py, pz] = Self::project(&camera, size, self.display()[0]).unwrap();
+        let [px, py, pz] = Self::project(&camera, size, self.display_xyz(0)).unwrap();
         assert!(
             (px - x - 60.).abs() < 1e-8 && (py - y + 40.).abs() < 1e-8 && (pz - z).abs() < 1e-8
         );
         assert_eq!(self.owner, start);
-        assert_eq!(self.display()[1], start[1].xyz);
+        assert_eq!(self.display_xyz(1), start[1].xyz);
         let (scatter, line) = frame(self);
         let sd = scatter.delta_since(before_scatter).unwrap();
         let ld = line.delta_since(before_line).unwrap();
@@ -609,7 +772,7 @@ impl Demo {
         assert!(self.tick(now + DELAY));
         assert_ne!(self.owner[0], start[0]);
         frame(self);
-        let accepted = self.owner;
+        let accepted = self.owner.clone();
         for mode in [OwnerMode::Reject, OwnerMode::Correct] {
             self.mode = mode;
             let [x, y, _] = Self::project(&camera, size, self.owner[0].xyz).unwrap();
@@ -631,7 +794,7 @@ impl Demo {
         self.motion([x + 15., y]);
         self.release_at(now);
         self.external_update();
-        let external = self.owner;
+        let external = self.owner.clone();
         assert!(!self.tick(now + DELAY));
         assert_eq!(self.owner, external);
         frame(self);

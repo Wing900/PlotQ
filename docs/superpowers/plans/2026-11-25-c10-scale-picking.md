@@ -35,11 +35,11 @@
 
 **Interfaces:** `ScreenPoint { id:u64,pixel:[f64;2],rank:u32 }`; radius is a shared finite physical-pixel value per index. `ScreenIndex::build(points:Vec<ScreenPoint>, viewport:[u32;2], radius:f64, cell_pixels:u32, max_bytes:usize)->Result<Self,PickError>` owns its projected cache. `query(pixel:[f64;2])->Result<Vec<u64>,PickError>` returns back-to-front IDs. `linear_pick(points:&[ScreenPoint],pixel:[f64;2],radius:f64)->Vec<u64>` is the independent scan oracle for valid inputs. `PickError::{Invalid,DuplicateId,Budget}`. Admission includes tile entries, cache and worst-case result storage; budget checked before allocation. Overflow or invalid inputs never install a partial index.
 
-- [ ] Write failing tests for exact radius/tile/viewport boundaries, nonfinite coordinates, duplicate IDs, zero viewport/cell size, budget rejection, draw rank unrelated to ID/slot and seeded oracle equivalence.
-- [ ] Run new tests to confirm missing-interface failure.
-- [ ] Implement index with uniform cells and radius-correct neighboring-cell queries; order all hits by draw rank. Replace quadratic Candidates membership checking with order-preserving set membership; retain its public interface.
-- [ ] Run unit tests including dense-overlap fixtures and existing selection/owner tests; verify complete candidate lists, no silent truncation.
-- [ ] Commit pure picker and tests independently.
+- [x] Write failing tests for exact radius/tile/viewport boundaries, nonfinite coordinates, duplicate IDs, zero viewport/cell size, budget rejection, draw rank unrelated to ID/slot and seeded oracle equivalence.
+- [x] Run new tests to confirm missing-interface failure.
+- [x] Implement index with uniform cells and radius-correct neighboring-cell queries; order all hits by draw rank. Replace quadratic Candidates membership checking with order-preserving set membership; retain its public interface.
+- [x] Run unit tests including dense-overlap fixtures and existing selection/owner tests; verify complete candidate lists, no silent truncation.
+- [x] Commit pure picker and tests independently.
 
 ### Task 2: Scalable window data and sparse dirty slots
 

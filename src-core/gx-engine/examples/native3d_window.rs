@@ -148,6 +148,7 @@ struct App {
     gate: scheduling::FrameGate,
     idle_probe: Option<IdleProbe>,
     smoke_deadline: Instant,
+    smoke_exercised: bool,
     last_title: String,
     occluded: bool,
 }
@@ -157,6 +158,20 @@ struct IdleProbe {
     requests: u64,
     scatter: matplotlib_gx_core::render::Transfer3dStats,
     line: matplotlib_gx_core::render::Transfer3dStats,
+}
+impl App {
+    fn smoke_frame_limits(&self) -> (u32, u32) {
+        // Smoke verifies state transitions, not sustained throughput.
+        if self
+            .picking
+            .as_ref()
+            .is_some_and(|d| d.fixture_len() >= 100_000)
+        {
+            (2, 4)
+        } else {
+            (12, 30)
+        }
+    }
 }
 impl ApplicationHandler for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
@@ -211,6 +226,7 @@ impl ApplicationHandler for App {
         self.last = self.start;
     }
     fn window_event(&mut self, el: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
+        let (exercise_frame, timed_frame) = self.smoke_frame_limits();
         let Some((w, gx, camera)) = &mut self.state else {
             return;
         };
@@ -376,6 +392,18 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::RedrawRequested => {
+                // An OS redraw interrupts the controlled idle interval. It does
+                // not excuse an application-requested frame during that interval.
+                if let Some(probe) = self.idle_probe.take() {
+                    assert_eq!(
+                        self.gate.requests(),
+                        probe.requests,
+                        "idle interval requested redraw"
+                    );
+                    println!(
+                        "C10 unsolicited redraw interrupted idle probe; restarting after frame"
+                    );
+                }
                 self.gate.frame_started();
                 let size = w.inner_size();
                 if self.occluded || size.width == 0 || size.height == 0 {
@@ -390,8 +418,8 @@ impl ApplicationHandler for App {
                     camera.azim_deg += now.duration_since(self.last).as_secs_f64().min(0.05) * 35.;
                 }
                 if let Some(demo) = &mut self.picking {
-                    if self.smoke && self.total == 30 {
-                        demo.begin_timed_smoke(*camera, size, now);
+                    if self.smoke && self.total >= timed_frame {
+                        demo.begin_timed_smoke(*camera, size);
                     }
                     demo.flush_motion();
                     if let Some((x, y)) = self.cursor {
@@ -426,12 +454,24 @@ impl ApplicationHandler for App {
                 if submitted {
                     self.frames += 1;
                     self.total += 1;
-                    if self.smoke && self.total == 12 {
-                        if let Some(demo) = &mut self.picking {
+                    if self.smoke && !self.smoke_exercised && self.total >= exercise_frame {
+                        self.smoke_exercised = true;
+                        if let Some(demo) = &mut self.picking
+                            && demo.fixture_len() == 3
+                        {
                             demo.exercise(*camera, w.inner_size(), |state| {
                                 state.upload(gx).unwrap();
                                 assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
                                 (gx.scatter3d_transfer_stats(), gx.line3d_transfer_stats())
+                            });
+                        }
+                        if let Some(demo) = &mut self.picking
+                            && demo.fixture_len() != 3
+                        {
+                            demo.exercise_dense(*camera, w.inner_size(), |state| {
+                                state.upload(gx).unwrap();
+                                assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                                gx.scatter3d_transfer_stats()
                             });
                         }
                         if let Some(path) = &self.smoke_update {
@@ -553,6 +593,7 @@ impl ApplicationHandler for App {
         if self.smoke {
             assert!(now < self.smoke_deadline, "smoke watchdog expired");
         }
+        let (_, timed_frame) = self.smoke_frame_limits();
         let Some((w, gx, _)) = &mut self.state else {
             el.set_control_flow(ControlFlow::Wait);
             return;
@@ -565,13 +606,13 @@ impl ApplicationHandler for App {
         let animation =
             (self.spin && !self.drag && !self.picking.as_ref().is_some_and(picking::Demo::active))
                 || self.soak_seconds.is_some()
-                || (self.smoke && (self.picking.is_none() || self.total <= 30));
+                || (self.smoke && (self.picking.is_none() || self.total <= timed_frame));
         if self.smoke
             && self
                 .picking
                 .as_ref()
                 .is_some_and(picking::Demo::timed_finished)
-            && self.total > 30
+            && self.total > timed_frame
             && !animation
             && self.gate.clean()
             && self.idle_probe.is_none()
@@ -640,9 +681,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut soak_seconds = None;
     let mut celebrate = false;
     let mut picking = false;
+    let mut count = 3;
+    let mut picker = picking::Picker::Scan;
     while let Some(arg) = args.next() {
         match arg.to_str() {
             Some("--picking") => picking = true,
+            Some("--picking-points") => {
+                picking = true;
+                count = args
+                    .next()
+                    .ok_or("missing point count")?
+                    .to_str()
+                    .ok_or("invalid point count")?
+                    .parse()?;
+                if !(2..=1_000_000).contains(&count) {
+                    return Err("point count must be 2..=1000000".into());
+                }
+            }
+            Some("--picker") => {
+                picker = match args.next().as_deref().and_then(|s| s.to_str()) {
+                    Some("scan") => picking::Picker::Scan,
+                    Some("tiles32") => picking::Picker::Tiles(32),
+                    Some("tiles64") => picking::Picker::Tiles(64),
+                    _ => return Err("expected scan, tiles32 or tiles64".into()),
+                };
+            }
             Some("--celebrate") => celebrate = true,
             Some("--smoke") => smoke = true,
             Some("--soak-seconds") => {
@@ -684,7 +747,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         spin: !picking,
         smoke,
         celebrate,
-        picking: picking.then(picking::Demo::new),
+        picking: picking.then(|| picking::Demo::with_count(count, picker)),
         soak_seconds,
         soak_started: None,
         updates: 0,
@@ -698,7 +761,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         last: now,
         gate: scheduling::FrameGate::default(),
         idle_probe: None,
-        smoke_deadline: now + scheduling::smoke_budget(soak_seconds),
+        smoke_deadline: now
+            + if picking && count >= 100_000 {
+                Duration::from_secs(60)
+            } else {
+                scheduling::smoke_budget(soak_seconds)
+            },
+        smoke_exercised: false,
         last_title: String::new(),
         occluded: false,
     };
