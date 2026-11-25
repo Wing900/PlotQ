@@ -9,6 +9,90 @@ fn start(d: &mut Demo, pixel_delta: Pixel) -> Pixel {
     [x, y]
 }
 #[test]
+fn release_consumes_latest_motion_before_proposal() {
+    let mut d = Demo::new();
+    let [x, y] = start(&mut d, [0., 0.]);
+    let owner = d.owner;
+    for i in 1..=1000 {
+        assert!(d.queue_motion([x + f64::from(i) * 0.05, y - 20.]));
+    }
+    assert_eq!(d.editor.preview().unwrap().xyz, owner[0].xyz);
+    d.release_at(Instant::now());
+    let p = d.editor.preview().unwrap();
+    let camera = solve_camera3d(Demo::camera()).unwrap();
+    let [px, py, _] = Demo::project(&camera, PhysicalSize::new(960, 720), p.xyz).unwrap();
+    assert!((px - x - 50.).abs() < 1e-8 && (py - y + 20.).abs() < 1e-8);
+    assert_eq!(d.owner, owner);
+    let s = d.motion.stats();
+    assert_eq!((s.inputs, s.coalesced, s.consumed), (1000, 999, 1));
+    assert!(!d.flush_motion());
+}
+#[test]
+fn cancelled_motion_is_not_replayed_into_new_drag() {
+    let mut d = Demo::new();
+    start(&mut d, [0., 0.]);
+    d.queue_motion([0., 0.]);
+    d.cancel();
+    start(&mut d, [0., 0.]);
+    assert!(!d.flush_motion());
+    assert_eq!(d.editor.preview().unwrap().xyz, d.owner[0].xyz);
+    assert_eq!(d.motion.stats().discarded, 1);
+}
+#[test]
+fn bounded_owner_queue_rejects_ninth_and_recovers_after_drain() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    for _ in 0..REPLY_CAPACITY {
+        start(&mut d, [10., 20.]);
+        d.release_at(now);
+        d.cancel();
+    }
+    assert_eq!(d.replies.len(), REPLY_CAPACITY);
+    start(&mut d, [30., 40.]);
+    d.release_at(now);
+    assert!(!d.active());
+    assert_eq!(d.replies.len(), REPLY_CAPACITY);
+    assert_eq!((d.queue_peak, d.queue_rejected), (REPLY_CAPACITY, 1));
+    assert!(!d.tick(now + DELAY));
+    assert_eq!(d.next_deadline(), None);
+    start(&mut d, [10., 20.]);
+    d.release_at(now + DELAY);
+    assert!(d.tick(now + DELAY + DELAY));
+    assert_eq!(d.status, "Accepted");
+}
+#[test]
+fn ignored_reply_does_not_request_a_frame() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    start(&mut d, [10., 20.]);
+    d.release_at(now);
+    d.cancel();
+    let mut gate = crate::scheduling::FrameGate::default();
+    gate.frame_started();
+    gate.frame_finished(now, true);
+    if d.tick(now + DELAY) {
+        gate.mark_dirty();
+    }
+    let plan = gate.plan(now + DELAY, false, d.next_deadline());
+    assert!(!plan.request_redraw);
+    assert_eq!(plan.wake_at, None);
+}
+#[test]
+fn deadline_order_is_safe_for_injected_nonmonotonic_times() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    start(&mut d, [10., 20.]);
+    d.release_at(now + Duration::from_secs(1));
+    d.cancel();
+    start(&mut d, [30., 40.]);
+    d.release_at(now);
+    assert_eq!(d.next_deadline(), Some(now + DELAY));
+    assert!(d.tick(now + DELAY));
+    assert_eq!(d.status, "Accepted");
+    assert!(!d.tick(now + Duration::from_secs(1) + DELAY));
+    assert_eq!(d.next_deadline(), None);
+}
+#[test]
 fn delayed_corrected_ack_preserves_owner_until_due() {
     let mut d = Demo::new();
     d.mode = OwnerMode::Correct;

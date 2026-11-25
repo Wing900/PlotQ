@@ -1,7 +1,9 @@
 //! Window adapter and simulated asynchronous owner, not a Python data source.
 use super::*;
 use matplotlib_gx_core::{
-    interaction::{Candidates, Editor, Phase, Proposal, Reply, Resolution, Snapshot},
+    interaction::{
+        Candidates, Editor, MotionMailbox, Phase, Proposal, Reply, Resolution, Snapshot,
+    },
     solve::{
         camera3d::{divide_clip, solve_camera3d},
         scatter3d::DepthOrder,
@@ -16,6 +18,7 @@ type Xyz = [f64; 3];
 type Pixel = [f64; 2];
 const DIAMETER: f32 = 22.;
 const DELAY: Duration = Duration::from_millis(600);
+const REPLY_CAPACITY: usize = 8;
 #[derive(Clone, Copy)]
 enum OwnerMode {
     Accept,
@@ -44,7 +47,10 @@ pub(super) struct Demo {
     owner: [Snapshot; 3],
     editor: Editor,
     drag: Option<Drag>,
+    motion: MotionMailbox,
     replies: VecDeque<Scheduled>,
+    queue_peak: usize,
+    queue_rejected: u64,
     mode: OwnerMode,
     candidates: Candidates,
     hover_stamp: Option<HoverStamp>,
@@ -71,7 +77,10 @@ impl Demo {
             }),
             editor: Editor::default(),
             drag: None,
-            replies: VecDeque::new(),
+            motion: MotionMailbox::default(),
+            replies: VecDeque::with_capacity(REPLY_CAPACITY),
+            queue_peak: 0,
+            queue_rejected: 0,
             mode: OwnerMode::Accept,
             candidates: Candidates::default(),
             hover_stamp: None,
@@ -218,6 +227,7 @@ impl Demo {
         if !self.editor.begin(base) {
             return None;
         }
+        self.motion.discard();
         self.drag = Some(Drag {
             anchor: base.xyz,
             press,
@@ -225,6 +235,29 @@ impl Demo {
         });
         self.status = "Preview";
         Some(())
+    }
+    pub(super) fn queue_motion(&mut self, pixel: Pixel) -> bool {
+        self.dragging() && self.motion.push(pixel)
+    }
+    pub(super) fn flush_motion(&mut self) -> bool {
+        if !self.dragging() {
+            self.motion.discard();
+            return false;
+        }
+        let Some(pixel) = self.motion.take() else {
+            return false;
+        };
+        let before = self.editor.preview();
+        self.motion(pixel);
+        self.editor.preview() != before
+    }
+    pub(super) fn next_deadline(&self) -> Option<Instant> {
+        self.replies.front().map(|r| r.due)
+    }
+    pub(super) fn scheduling_stats(
+        &self,
+    ) -> (matplotlib_gx_core::interaction::MotionStats, usize, u64) {
+        (self.motion.stats(), self.queue_peak, self.queue_rejected)
     }
     pub(super) fn motion(&mut self, pixel: Pixel) {
         let Some(p) = &self.drag else {
@@ -238,6 +271,7 @@ impl Demo {
     pub(super) fn cancel(&mut self) {
         self.editor.cancel();
         self.drag = None;
+        self.motion.discard();
         self.invalidate_selection();
         self.status = "Cancelled";
         // Keep scheduled replies so the harness can demonstrate late-result safety.
@@ -246,13 +280,30 @@ impl Demo {
         self.release_at(Instant::now());
     }
     fn release_at(&mut self, now: Instant) {
+        if !self.dragging() {
+            return;
+        }
+        self.flush_motion();
+        if self.replies.len() >= REPLY_CAPACITY {
+            self.cancel();
+            self.queue_rejected += 1;
+            self.status = "Owner queue full; edit cancelled";
+            return;
+        }
         if let Some(proposal) = self.editor.release() {
             self.drag = None;
-            self.replies.push_back(Scheduled {
+            let scheduled = Scheduled {
                 due: now + DELAY,
                 proposal,
                 mode: self.mode,
-            });
+            };
+            let index = self
+                .replies
+                .iter()
+                .position(|r| r.due > scheduled.due)
+                .unwrap_or(self.replies.len());
+            self.replies.insert(index, scheduled);
+            self.queue_peak = self.queue_peak.max(self.replies.len());
             self.status = "Pending owner (600 ms); Esc cancels";
         }
     }
@@ -359,6 +410,7 @@ impl Demo {
             .and_then(|p| self.owner.iter().find(|s| s.id == p.base.id).copied());
         if self.editor.invalidate(current) {
             self.drag = None;
+            self.motion.discard();
         }
         self.invalidate_selection();
         self.status = "External owner update";
@@ -468,7 +520,22 @@ impl Demo {
         assert!(self.press(request, size, [0., 0.]).is_none());
         self.press(request, size, [x, y]).unwrap();
         let (before_scatter, before_line) = frame(self);
-        self.motion([x + 60., y - 40.]);
+        let motion_before = self.motion.stats();
+        for i in 1..=1000 {
+            let t = f64::from(i) / 1000.;
+            self.queue_motion([x + 60. * t, y - 40. * t]);
+        }
+        assert!(self.flush_motion());
+        let motion_after = self.motion.stats();
+        assert_eq!(
+            (
+                motion_after.inputs - motion_before.inputs,
+                motion_after.coalesced - motion_before.coalesced,
+                motion_after.consumed - motion_before.consumed
+            ),
+            (1000, 999, 1)
+        );
+        println!("C10 synthetic motion burst: 1000 inputs, 999 coalesced, 1 consumed");
         let [px, py, pz] = Self::project(&camera, size, self.display()[0]).unwrap();
         assert!(
             (px - x - 60.).abs() < 1e-8 && (py - y + 40.).abs() < 1e-8 && (pz - z).abs() < 1e-8

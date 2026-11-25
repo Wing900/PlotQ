@@ -7,12 +7,15 @@ use matplotlib_gx_core::{
     },
     solve::camera3d::{Camera3dRequest, Projection3d},
 };
-use std::{sync::Arc, time::Instant};
+use std::{
+    sync::Arc,
+    time::{Duration, Instant},
+};
 use winit::{
     application::ApplicationHandler,
     dpi::PhysicalSize,
     event::{ElementState, MouseButton, MouseScrollDelta, WindowEvent},
-    event_loop::{ActiveEventLoop, EventLoop},
+    event_loop::{ActiveEventLoop, ControlFlow, EventLoop},
     keyboard::{KeyCode, PhysicalKey},
     window::{Window, WindowId},
 };
@@ -22,6 +25,8 @@ mod celebrate;
 mod ingress;
 #[path = "native3d_window/picking.rs"]
 mod picking;
+#[path = "native3d_window/scheduling.rs"]
+mod scheduling;
 
 fn wave(x: f64, y: f64) -> f64 {
     0.30 * (12. * x.hypot(y)).cos() * (-0.8 * x.hypot(y)).exp()
@@ -140,6 +145,18 @@ struct App {
     total: u32,
     start: Instant,
     last: Instant,
+    gate: scheduling::FrameGate,
+    idle_probe: Option<IdleProbe>,
+    smoke_deadline: Instant,
+    last_title: String,
+    occluded: bool,
+}
+struct IdleProbe {
+    deadline: Instant,
+    total: u32,
+    requests: u64,
+    scatter: matplotlib_gx_core::render::Transfer3dStats,
+    line: matplotlib_gx_core::render::Transfer3dStats,
 }
 impl ApplicationHandler for App {
     fn resumed(&mut self, el: &ActiveEventLoop) {
@@ -188,6 +205,7 @@ impl ApplicationHandler for App {
                 }
             }
         }
+        self.gate.set_drawable(size.width > 0 && size.height > 0);
         self.state = Some((w, gx, camera));
         self.start = Instant::now();
         self.last = self.start;
@@ -210,16 +228,38 @@ impl ApplicationHandler for App {
                 self.drag = false;
                 if let Some(demo) = &mut self.picking {
                     demo.cancel();
-                    demo.upload(gx).unwrap();
                 }
                 gx.resize(s.width, s.height).unwrap();
+                self.gate
+                    .set_drawable(!self.occluded && s.width > 0 && s.height > 0);
             }
             WindowEvent::Focused(false) | WindowEvent::ScaleFactorChanged { .. } => {
                 self.drag = false;
                 self.cursor = None;
                 if let Some(demo) = &mut self.picking {
                     demo.cancel();
-                    demo.upload(gx).unwrap();
+                }
+                self.gate.mark_dirty();
+            }
+            WindowEvent::Focused(true) => self.gate.mark_dirty(),
+            WindowEvent::Occluded(occluded) => {
+                self.occluded = occluded;
+                if occluded {
+                    self.drag = false;
+                    self.cursor = None;
+                    if let Some(demo) = &mut self.picking {
+                        demo.cancel();
+                    }
+                }
+                let s = w.inner_size();
+                self.gate
+                    .set_drawable(!occluded && s.width > 0 && s.height > 0);
+            }
+            WindowEvent::CursorLeft { .. } if !self.drag => {
+                self.cursor = None;
+                if let Some(demo) = &mut self.picking {
+                    demo.invalidate_selection();
+                    self.gate.mark_dirty();
                 }
             }
             WindowEvent::MouseInput {
@@ -230,27 +270,32 @@ impl ApplicationHandler for App {
                 self.drag = state == ElementState::Pressed;
                 if let Some(demo) = &mut self.picking {
                     if self.drag {
-                        if let Some((x, y)) = self.cursor {
-                            if demo.press(*camera, w.inner_size(), [x, y]).is_some() {
-                                self.spin = false;
-                                demo.upload(gx).unwrap();
+                        let size = w.inner_size();
+                        if !self.occluded && size.width > 0 && size.height > 0 {
+                            if let Some((x, y)) = self.cursor {
+                                if demo.press(*camera, size, [x, y]).is_some() {
+                                    self.spin = false;
+                                }
                             }
                         }
                     } else if demo.active() {
                         demo.release();
-                        demo.upload(gx).unwrap();
                     }
                 }
+                self.gate.mark_dirty();
             }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
-                    if demo.dragging() {
-                        demo.motion([position.x, position.y]);
-                        demo.upload(gx).unwrap();
+                    if demo.queue_motion([position.x, position.y]) {
+                        self.gate.mark_dirty();
                     }
-                } else if let Some((x, y)) = self.cursor.filter(|_| self.drag) {
-                    camera.azim_deg += (position.x - x) * 0.35;
-                    camera.elev_deg = (camera.elev_deg + (position.y - y) * 0.3).clamp(-89., 89.);
+                } else {
+                    if let Some((x, y)) = self.cursor.filter(|_| self.drag) {
+                        camera.azim_deg += (position.x - x) * 0.35;
+                        camera.elev_deg =
+                            (camera.elev_deg + (position.y - y) * 0.3).clamp(-89., 89.);
+                    }
+                    self.gate.mark_dirty();
                 }
                 self.cursor = Some((position.x, position.y));
             }
@@ -262,10 +307,12 @@ impl ApplicationHandler for App {
                     MouseScrollDelta::PixelDelta(p) => p.y / 60.,
                 };
                 camera.zoom = (camera.zoom * (step * 0.12).exp()).clamp(0.35, 4.);
+                self.gate.mark_dirty();
             }
             WindowEvent::KeyboardInput { event, .. }
                 if event.state == ElementState::Pressed && !event.repeat =>
             {
+                self.gate.mark_dirty();
                 match event.physical_key {
                     PhysicalKey::Code(KeyCode::Space) => {
                         if !self.picking.as_ref().is_some_and(picking::Demo::active) {
@@ -299,13 +346,14 @@ impl ApplicationHandler for App {
                         if let Some(demo) = &mut self.picking {
                             demo.external_update();
                             self.drag = false;
-                            demo.upload(gx).unwrap();
                         }
                     }
                     PhysicalKey::Code(KeyCode::KeyO) => {
                         if let Some(demo) = &mut self.picking {
-                            demo.overlap(*camera);
-                            demo.upload(gx).unwrap();
+                            if !demo.active() {
+                                self.spin = false;
+                                demo.overlap(*camera);
+                            }
                         }
                     }
                     PhysicalKey::Code(KeyCode::Tab) => {
@@ -314,14 +362,12 @@ impl ApplicationHandler for App {
                                 demo.hover(*camera, w.inner_size(), [x, y]);
                             }
                             demo.cycle();
-                            demo.upload(gx).unwrap();
                         }
                     }
                     PhysicalKey::Code(KeyCode::Escape) => {
                         if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
                             demo.cancel();
                             self.drag = false;
-                            demo.upload(gx).unwrap();
                         } else {
                             el.exit();
                         }
@@ -330,6 +376,12 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::RedrawRequested => {
+                self.gate.frame_started();
+                let size = w.inner_size();
+                if self.occluded || size.width == 0 || size.height == 0 {
+                    self.gate.set_drawable(false);
+                    return;
+                }
                 let now = Instant::now();
                 if self.spin
                     && !self.drag
@@ -339,19 +391,22 @@ impl ApplicationHandler for App {
                 }
                 if let Some(demo) = &mut self.picking {
                     if self.smoke && self.total == 30 {
-                        demo.begin_timed_smoke(*camera, w.inner_size(), now);
-                        demo.upload(gx).unwrap();
+                        demo.begin_timed_smoke(*camera, size, now);
                     }
-                    let mut changed = demo.tick(now);
-                    let previous = demo.selected();
+                    demo.flush_motion();
                     if let Some((x, y)) = self.cursor {
-                        demo.hover(*camera, w.inner_size(), [x, y]);
+                        demo.hover(*camera, size, [x, y]);
                     }
-                    changed |= demo.selected() != previous;
-                    if changed {
-                        demo.upload(gx).unwrap();
+                    demo.upload(gx).unwrap();
+                    let title = format!(
+                        "GX C10 | {} | selected {:?} | A/D/C owner | O overlap | Tab cycle | V update | Esc cancel",
+                        demo.status,
+                        demo.selected()
+                    );
+                    if title != self.last_title {
+                        w.set_title(&title);
+                        self.last_title = title;
                     }
-                    w.set_title(&format!("GX C10 | {} | selected {:?} | A/D/C owner | O overlap | Tab cycle | V update | Esc cancel", demo.status, demo.selected()));
                 }
                 self.last = now;
                 #[allow(unused_mut)]
@@ -366,7 +421,9 @@ impl ApplicationHandler for App {
                     #[cfg(not(feature = "gpu-text"))]
                     gx.draw_scene3d(camera)
                 };
-                if draw(gx, *camera).unwrap() == PresentOutcome::Submitted {
+                let submitted = draw(gx, *camera).unwrap() == PresentOutcome::Submitted;
+                self.gate.frame_finished(Instant::now(), submitted);
+                if submitted {
                     self.frames += 1;
                     self.total += 1;
                     if self.smoke && self.total == 12 {
@@ -446,7 +503,7 @@ impl ApplicationHandler for App {
                     }
                 }
                 let elapsed = self.start.elapsed().as_secs_f64();
-                if elapsed >= 2. && (!self.smoke || self.total > 12) {
+                if self.picking.is_none() && elapsed >= 2. && (!self.smoke || self.total > 12) {
                     let size = w.inner_size();
                     let status = format!(
                         "{} | {:.1} submitted FPS | {}x{} {:?} | Drag / Wheel / Space / R reload / Esc",
@@ -488,10 +545,92 @@ impl ApplicationHandler for App {
             _ => {}
         }
     }
-    fn about_to_wait(&mut self, _: &ActiveEventLoop) {
-        if let Some((w, _, _)) = &self.state {
+    fn about_to_wait(&mut self, el: &ActiveEventLoop) {
+        if el.exiting() {
+            return;
+        }
+        let now = Instant::now();
+        if self.smoke {
+            assert!(now < self.smoke_deadline, "smoke watchdog expired");
+        }
+        let Some((w, gx, _)) = &mut self.state else {
+            el.set_control_flow(ControlFlow::Wait);
+            return;
+        };
+        if let Some(demo) = &mut self.picking {
+            if demo.tick(now) {
+                self.gate.mark_dirty();
+            }
+        }
+        let animation =
+            (self.spin && !self.drag && !self.picking.as_ref().is_some_and(picking::Demo::active))
+                || self.soak_seconds.is_some()
+                || (self.smoke && (self.picking.is_none() || self.total <= 30));
+        if self.smoke
+            && self
+                .picking
+                .as_ref()
+                .is_some_and(picking::Demo::timed_finished)
+            && self.total > 30
+            && !animation
+            && self.gate.clean()
+            && self.idle_probe.is_none()
+        {
+            self.idle_probe = Some(IdleProbe {
+                deadline: now + Duration::from_millis(350),
+                total: self.total,
+                requests: self.gate.requests(),
+                scatter: gx.scatter3d_transfer_stats(),
+                line: gx.line3d_transfer_stats(),
+            });
+        }
+        if let Some(probe) = self.idle_probe.as_ref().filter(|p| p.deadline <= now) {
+            assert_eq!(self.total, probe.total, "idle interval submitted a frame");
+            assert_eq!(
+                self.gate.requests(),
+                probe.requests,
+                "idle interval requested redraw"
+            );
+            assert_eq!(
+                gx.scatter3d_transfer_stats(),
+                probe.scatter,
+                "idle scatter transfers changed"
+            );
+            assert_eq!(
+                gx.line3d_transfer_stats(),
+                probe.line,
+                "idle line transfers changed"
+            );
+            assert_eq!((w.inner_size().width, w.inner_size().height), (800, 600));
+            println!(
+                "C10 idle probe >=350 ms: 0 submissions, 0 application redraw requests, 0 data-line/scatter transfers"
+            );
+            if let Some(demo) = &self.picking {
+                println!(
+                    "C10 motion / queue peak / rejected: {:?}",
+                    demo.scheduling_stats()
+                );
+            }
+            el.exit();
+            return;
+        }
+        let deadline = [
+            self.picking.as_ref().and_then(picking::Demo::next_deadline),
+            self.idle_probe.as_ref().map(|p| p.deadline),
+            self.smoke.then_some(self.smoke_deadline),
+        ]
+        .into_iter()
+        .flatten()
+        .min();
+        let schedule = self.gate.plan(now, animation, deadline);
+        if schedule.request_redraw {
             w.request_redraw();
         }
+        el.set_control_flow(
+            schedule
+                .wake_at
+                .map_or(ControlFlow::Wait, ControlFlow::WaitUntil),
+        );
     }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -557,6 +696,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         total: 0,
         start: now,
         last: now,
+        gate: scheduling::FrameGate::default(),
+        idle_probe: None,
+        smoke_deadline: now + scheduling::smoke_budget(soak_seconds),
+        last_title: String::new(),
+        occluded: false,
     };
     EventLoop::new()?.run_app(&mut app)?;
     if let Some(error) = app.startup_error {
