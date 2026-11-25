@@ -159,10 +159,6 @@ fn vs_main(
     return out;
 }
 
-fn circle_distance(p: vec2<f32>, size_px: f32) -> f32 {
-    return length(p) - size_px * 0.5;
-}
-
 fn square_distance(p: vec2<f32>, size_px: f32) -> f32 {
     return max(abs(p.x), abs(p.y)) - size_px * 0.5;
 }

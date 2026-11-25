@@ -1,12 +1,18 @@
 #[cfg(all(test, feature = "gpu"))]
 mod arena_protocol_tests;
+pub(crate) mod axes3d;
 #[cfg(feature = "experimental-depth")]
 pub mod depth;
 #[cfg(feature = "experimental-depth")]
 mod depth_frame;
 pub(crate) mod diagnostics;
 mod draw;
+mod line3d;
 mod renderer;
+mod scatter3d;
+mod scene3d;
+pub use axes3d::Axis3dLabel;
+pub use scene3d::Scene3dFrameReceipt;
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 mod scene;
 #[cfg(feature = "gpu-text")]
@@ -20,7 +26,9 @@ mod resident_text;
 mod upload_tests;
 
 pub use diagnostics::{CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming};
+pub use line3d::Line3dFrameReceipt;
 pub use renderer::OffscreenRenderer;
+pub use scatter3d::{Scatter3dBlend, Scatter3dFrameReceipt};
 
 use crate::render::{
     Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT, multisample_view,
@@ -104,7 +112,7 @@ impl OffscreenRenderer {
             dimension: wgpu::TextureDimension::D2,
             format: TARGET_FORMAT,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
-            view_formats: &[],
+            view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
         });
         let resolved_view = resolved.create_view(&wgpu::TextureViewDescriptor::default());
         let multisampled = multisample_view(
@@ -137,13 +145,16 @@ impl OffscreenRenderer {
             device,
             queue,
             line,
+            line3d: Default::default(),
+            scatter3d: Default::default(),
+            mesh3d: Default::default(),
+            axes3d: None,
             multisampled,
             resolved,
             resolved_view,
             width: config.width,
             height: config.height,
             background: srgb8_to_linear(config.background_srgb8),
-            #[cfg(feature = "experimental-depth")]
             background_srgb8: config.background_srgb8,
             readback_staging: None,
             last_draw_submission: None,

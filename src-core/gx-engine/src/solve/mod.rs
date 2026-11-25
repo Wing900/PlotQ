@@ -10,3 +10,7 @@ pub use axis::{
     ScalarFormatter,
 };
 pub use transform::{LinearTransform, TransformError};
+
+pub mod camera3d;
+
+pub mod scatter3d;

@@ -1,0 +1,483 @@
+//! Native GX mixed scene window and presentation smoke test.
+use matplotlib_gx_core::{
+    render::{
+        Antialiasing, Mesh3dVertex, PresentOutcome, RenderError, RendererConfig, Scatter3dPoint,
+        SurfaceRenderer,
+        primitives::stroke::{LineAppearance, projected3d::Stroke3dStyle},
+    },
+    solve::camera3d::{Camera3dRequest, Projection3d},
+};
+use std::{sync::Arc, time::Instant};
+use winit::{
+    application::ApplicationHandler,
+    dpi::PhysicalSize,
+    event::{ElementState, MouseButton, MouseScrollDelta, WindowEvent},
+    event_loop::{ActiveEventLoop, EventLoop},
+    keyboard::{KeyCode, PhysicalKey},
+    window::{Window, WindowId},
+};
+#[path = "native3d_window/celebrate.rs"]
+mod celebrate;
+#[path = "native3d_window/ingress.rs"]
+mod ingress;
+#[path = "native3d_window/picking.rs"]
+mod picking;
+
+fn wave(x: f64, y: f64) -> f64 {
+    0.30 * (12. * x.hypot(y)).cos() * (-0.8 * x.hypot(y)).exp()
+}
+
+fn install(gx: &mut SurfaceRenderer<'_>) -> Result<Camera3dRequest, RenderError> {
+    let n = 129u32;
+    let mut vertices = Vec::new();
+    let mut indices = Vec::new();
+    for j in 0..n {
+        for i in 0..n {
+            let x = 2. * f64::from(i) / f64::from(n - 1) - 1.;
+            let y = 2. * f64::from(j) / f64::from(n - 1) - 1.;
+            let z = wave(x, y);
+            let t = (z + 0.3) as f32 / 0.6;
+            vertices.push(Mesh3dVertex {
+                xyz: [x, y, z],
+                rgb: [0.10 + t * 0.63, 0.33 + t * 0.5, 0.80 + t * 0.12],
+            });
+            if i + 1 < n && j + 1 < n {
+                let a = j * n + i;
+                indices.extend([a, a + 1, a + n, a + n, a + 1, a + n + 1]);
+            }
+        }
+    }
+    gx.set_mesh3d(&vertices, &indices)?;
+    let slice: Vec<_> = (0..n)
+        .map(|i| {
+            let x = 2. * f64::from(i) / f64::from(n - 1) - 1.;
+            [x, 0., wave(x, 0.) + 0.025]
+        })
+        .collect();
+    gx.set_line3d(
+        &slice,
+        Stroke3dStyle {
+            width_px: 3.,
+            rgb_srgb: [1., 0.77, 0.26],
+            appearance: LineAppearance::default(),
+            projected_bounds: [[-0.125, 0.125]; 2],
+        },
+    )?;
+    let points: Vec<_> = slice
+        .iter()
+        .step_by(8)
+        .map(|&xyz| Scatter3dPoint {
+            xyz,
+            rgba: [1., 0.95, 0.77, 1.],
+        })
+        .collect();
+    gx.set_scatter3d(&points, 6.)?;
+    let camera = Camera3dRequest {
+        limits: [[-1.2, 1.2], [-1.2, 1.2], [-0.6, 0.6]],
+        box_aspect: [4., 4., 2.],
+        zoom: 1.,
+        elev_deg: 36.,
+        azim_deg: -56.,
+        roll_deg: 0.,
+        distance: 10.,
+        projection: Projection3d::Orthographic,
+    };
+    gx.set_axes3d(camera.limits, 5, [0.65, 0.74, 0.88])?;
+    Ok(camera)
+}
+#[cfg(feature = "gpu-text")]
+#[allow(dead_code)]
+#[path = "../../../tests/fixtures/gx-t1-text/manifest.rs"]
+mod manifest;
+
+#[cfg(feature = "gpu-text")]
+struct Labels {
+    service: matplotlib_gx_core::text::TextService,
+    titles: [Arc<matplotlib_gx_core::text::ShapedText>; 3],
+}
+#[cfg(feature = "gpu-text")]
+impl Labels {
+    fn new() -> Self {
+        use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+        let mut service = TextService::new(&manifest::latin_only(), TextLimits::default()).unwrap();
+        let titles = ["X", "Y", "Z"].map(|title| {
+            service
+                .measure_handle(
+                    title,
+                    TextStyle {
+                        font_size_pt: 15.,
+                        dpi: 96.,
+                        weight: 400,
+                        italic: false,
+                        wrap: TextWrap::None,
+                    },
+                )
+                .unwrap()
+                .0
+        });
+        Self { service, titles }
+    }
+}
+
+struct App {
+    #[cfg(feature = "gpu-text")]
+    labels: Labels,
+    state: Option<(Arc<Window>, SurfaceRenderer<'static>, Camera3dRequest)>,
+    cursor: Option<(f64, f64)>,
+    drag: bool,
+    spin: bool,
+    smoke: bool,
+    celebrate: bool,
+    picking: Option<picking::Demo>,
+    soak_seconds: Option<u64>,
+    soak_started: Option<Instant>,
+    updates: u32,
+    data: Option<std::path::PathBuf>,
+    smoke_update: Option<std::path::PathBuf>,
+    point_count: Option<usize>,
+    startup_error: Option<String>,
+    frames: u32,
+    total: u32,
+    start: Instant,
+    last: Instant,
+}
+impl ApplicationHandler for App {
+    fn resumed(&mut self, el: &ActiveEventLoop) {
+        if self.state.is_some() {
+            return;
+        }
+        let w = Arc::new(
+            el.create_window(
+                Window::default_attributes()
+                    .with_title(if self.picking.is_some() {
+                        "GX Picking | Drag a dot | A accept / D reject"
+                    } else {
+                        "GX native 3D"
+                    })
+                    .with_inner_size(PhysicalSize::new(960, 720)),
+            )
+            .unwrap(),
+        );
+        let size = w.inner_size();
+        let mut gx = SurfaceRenderer::new(
+            w.clone(),
+            RendererConfig {
+                antialiasing: Antialiasing::Msaa4,
+                ..RendererConfig::new(size.width, size.height, [13, 20, 34, 255])
+            },
+        )
+        .unwrap();
+        let camera = if let Some(demo) = &self.picking {
+            demo.upload(&mut gx).map(|()| picking::Demo::camera())
+        } else if self.celebrate {
+            celebrate::install(&mut gx)
+        } else {
+            install(&mut gx)
+        }
+        .unwrap();
+        if let Some(path) = &self.data {
+            match ingress::install(&mut gx, path) {
+                Ok(n) => {
+                    self.point_count = Some(n);
+                    println!("loaded {n} points");
+                }
+                Err(e) => {
+                    self.startup_error = Some(format!("{}: {e}", path.display()));
+                    el.exit();
+                    return;
+                }
+            }
+        }
+        self.state = Some((w, gx, camera));
+        self.start = Instant::now();
+        self.last = self.start;
+    }
+    fn window_event(&mut self, el: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
+        let Some((w, gx, camera)) = &mut self.state else {
+            return;
+        };
+        if w.id() != id {
+            return;
+        }
+        match event {
+            WindowEvent::CloseRequested => el.exit(),
+            WindowEvent::Resized(s) => {
+                if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+                    demo.cancel();
+                    self.drag = false;
+                    demo.upload(gx).unwrap();
+                }
+                gx.resize(s.width, s.height).unwrap();
+            }
+            WindowEvent::Focused(false) => {
+                self.drag = false;
+                self.cursor = None;
+                if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+                    demo.cancel();
+                    demo.upload(gx).unwrap();
+                }
+            }
+            WindowEvent::MouseInput {
+                state,
+                button: MouseButton::Left,
+                ..
+            } => {
+                self.drag = state == ElementState::Pressed;
+                if let Some(demo) = &mut self.picking {
+                    if self.drag {
+                        if let Some((x, y)) = self.cursor {
+                            if demo.press(*camera, w.inner_size(), [x, y]).is_some() {
+                                demo.upload(gx).unwrap();
+                            }
+                        }
+                    } else if demo.active() {
+                        demo.release();
+                        demo.upload(gx).unwrap();
+                    }
+                }
+            }
+            WindowEvent::CursorMoved { position, .. } => {
+                if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+                    demo.motion([position.x, position.y]);
+                    demo.upload(gx).unwrap();
+                } else if let Some((x, y)) = self.cursor.filter(|_| self.drag) {
+                    camera.azim_deg += (position.x - x) * 0.35;
+                    camera.elev_deg = (camera.elev_deg + (position.y - y) * 0.3).clamp(-89., 89.);
+                }
+                self.cursor = Some((position.x, position.y));
+            }
+            WindowEvent::MouseWheel { delta, .. }
+                if !self.picking.as_ref().is_some_and(picking::Demo::active) =>
+            {
+                let step = match delta {
+                    MouseScrollDelta::LineDelta(_, y) => f64::from(y),
+                    MouseScrollDelta::PixelDelta(p) => p.y / 60.,
+                };
+                camera.zoom = (camera.zoom * (step * 0.12).exp()).clamp(0.35, 4.);
+            }
+            WindowEvent::KeyboardInput { event, .. }
+                if event.state == ElementState::Pressed && !event.repeat =>
+            {
+                match event.physical_key {
+                    PhysicalKey::Code(KeyCode::Space) => self.spin = !self.spin,
+                    PhysicalKey::Code(KeyCode::KeyR) => {
+                        if let Some(path) = &self.data {
+                            match ingress::install(gx, path) {
+                                Ok(n) => {
+                                    self.point_count = Some(n);
+                                    println!("reloaded {n} points");
+                                }
+                                Err(e) => {
+                                    eprintln!("{}: {e}; previous points retained", path.display())
+                                }
+                            }
+                        }
+                    }
+                    PhysicalKey::Code(key @ (KeyCode::KeyA | KeyCode::KeyD)) => {
+                        if let Some(demo) = &mut self.picking {
+                            demo.mode(key == KeyCode::KeyA);
+                        }
+                    }
+                    PhysicalKey::Code(KeyCode::Escape) => {
+                        if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+                            demo.cancel();
+                            self.drag = false;
+                            demo.upload(gx).unwrap();
+                        } else {
+                            el.exit();
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            WindowEvent::RedrawRequested => {
+                let now = Instant::now();
+                if self.spin && !self.drag {
+                    camera.azim_deg += now.duration_since(self.last).as_secs_f64().min(0.05) * 35.;
+                }
+                self.last = now;
+                #[allow(unused_mut)]
+                let mut draw = |gx: &mut SurfaceRenderer<'static>, camera| {
+                    #[cfg(feature = "gpu-text")]
+                    return gx.draw_scene3d_with_labels(
+                        camera,
+                        &mut self.labels.service,
+                        &self.labels.titles,
+                        [217, 231, 250, 255],
+                    );
+                    #[cfg(not(feature = "gpu-text"))]
+                    gx.draw_scene3d(camera)
+                };
+                if draw(gx, *camera).unwrap() == PresentOutcome::Submitted {
+                    self.frames += 1;
+                    self.total += 1;
+                    if self.smoke && self.total == 12 {
+                        if let Some(demo) = &mut self.picking {
+                            demo.exercise(*camera, w.inner_size(), |state| {
+                                state.upload(gx).unwrap();
+                                assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                            });
+                        }
+                        if let Some(path) = &self.smoke_update {
+                            let n = ingress::install(gx, path).unwrap();
+                            assert_ne!(
+                                Some(n),
+                                self.point_count,
+                                "smoke snapshots must have different counts"
+                            );
+                            self.point_count = Some(n);
+                            assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                            println!("updated to {n} points and submitted in the same window");
+                        }
+                        self.soak_started = Some(Instant::now());
+                        gx.resize(0, 0).unwrap();
+                        assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Skipped);
+                        let s = w
+                            .request_inner_size(PhysicalSize::new(800, 600))
+                            .unwrap_or(PhysicalSize::new(800, 600));
+                        gx.resize(s.width, s.height).unwrap();
+                        camera.zoom = 1.2;
+                        assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                        println!("suspend, resize and zoom passed");
+                        self.frames = 0;
+                        self.start = Instant::now();
+                    }
+                }
+                if let (Some(seconds), Some(start)) = (self.soak_seconds, self.soak_started) {
+                    if self.total > 12 && self.total.is_multiple_of(120) && self.frames > 0 {
+                        let next = if self.updates.is_multiple_of(2) {
+                            &self.data
+                        } else {
+                            &self.smoke_update
+                        };
+                        let n = ingress::install(gx, next.as_ref().unwrap()).unwrap();
+                        assert_ne!(Some(n), self.point_count);
+                        self.point_count = Some(n);
+                        self.updates += 1;
+                        // Mark this frame count as handled, even if acquisition next skips.
+                        assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                        self.total += 1;
+                    }
+                    if start.elapsed().as_secs() >= seconds {
+                        assert!(self.updates >= 2, "too few updates");
+                        println!(
+                            "soak complete: {}s, {} submitted frames, {} repeated replacements",
+                            seconds, self.total, self.updates
+                        );
+                        el.exit();
+                        return;
+                    }
+                }
+                let elapsed = self.start.elapsed().as_secs_f64();
+                if elapsed >= 2. && (!self.smoke || self.total > 12) {
+                    let size = w.inner_size();
+                    let status = format!(
+                        "{} | {:.1} submitted FPS | {}x{} {:?} | Drag / Wheel / Space / R reload / Esc",
+                        if self.celebrate {
+                            "GX C09 / Starlight Ring"
+                        } else {
+                            "GX native 3D"
+                        },
+                        f64::from(self.frames) / elapsed,
+                        size.width,
+                        size.height,
+                        gx.present_mode()
+                    );
+                    let status = if let Some(demo) = &self.picking {
+                        format!(
+                            "GX Picking | {} | A accept / D reject | Esc cancel / exit",
+                            demo.status
+                        )
+                    } else {
+                        status
+                    };
+                    w.set_title(&status);
+                    println!("{status}");
+                    if self.smoke && self.soak_seconds.is_none() {
+                        assert_eq!((size.width, size.height), (800, 600));
+                        assert!(self.frames > 0);
+                        el.exit();
+                    }
+                    self.frames = 0;
+                    self.start = Instant::now();
+                }
+            }
+            _ => {}
+        }
+    }
+    fn about_to_wait(&mut self, _: &ActiveEventLoop) {
+        if let Some((w, _, _)) = &self.state {
+            w.request_redraw();
+        }
+    }
+}
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let now = Instant::now();
+    let mut args = std::env::args_os().skip(1);
+    let (mut smoke, mut data, mut smoke_update) = (false, None, None);
+    let mut soak_seconds = None;
+    let mut celebrate = false;
+    let mut picking = false;
+    while let Some(arg) = args.next() {
+        match arg.to_str() {
+            Some("--picking") => picking = true,
+            Some("--celebrate") => celebrate = true,
+            Some("--smoke") => smoke = true,
+            Some("--soak-seconds") => {
+                let seconds = args
+                    .next()
+                    .ok_or("missing soak duration")?
+                    .to_str()
+                    .ok_or("invalid soak duration")?
+                    .parse::<u64>()?;
+                if !(10..=3600).contains(&seconds) {
+                    return Err("soak duration must be 10-3600 seconds".into());
+                }
+                soak_seconds = Some(seconds);
+            }
+            Some("--data") => data = Some(args.next().ok_or("--data needs a CSV path")?.into()),
+            Some("--smoke-update") => {
+                smoke_update = Some(args.next().ok_or("--smoke-update needs a CSV path")?.into())
+            }
+            _ => return Err(format!("unknown option: {arg:?}").into()),
+        }
+    }
+    if smoke_update.is_some() && (!smoke || data.is_none()) {
+        return Err("--smoke-update requires --smoke and --data".into());
+    }
+    if soak_seconds.is_some() && smoke_update.is_none() {
+        return Err("--soak-seconds requires --smoke-update, --smoke and --data".into());
+    }
+    if picking && (celebrate || data.is_some()) {
+        return Err(
+            "--picking uses its own scene; cannot combine with --celebrate or --data".into(),
+        );
+    }
+    let mut app = App {
+        #[cfg(feature = "gpu-text")]
+        labels: Labels::new(),
+        state: None,
+        cursor: None,
+        drag: false,
+        spin: !picking,
+        smoke,
+        celebrate,
+        picking: picking.then(picking::Demo::new),
+        soak_seconds,
+        soak_started: None,
+        updates: 0,
+        data,
+        smoke_update,
+        point_count: None,
+        startup_error: None,
+        frames: 0,
+        total: 0,
+        start: now,
+        last: now,
+    };
+    EventLoop::new()?.run_app(&mut app)?;
+    if let Some(error) = app.startup_error {
+        return Err(error.into());
+    }
+    Ok(())
+}

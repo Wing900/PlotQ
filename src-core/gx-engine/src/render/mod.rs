@@ -32,6 +32,9 @@ use std::fmt;
 /// the pass a backend hands it.
 pub mod primitives;
 
+/// Experimental resident 3D projection, prior to stroke integration.
+pub mod projection3d;
+
 /// Device-independent assembly from solved chart products to primitive
 /// requests. It owns no target, encoder or queue submission.
 #[cfg(feature = "text")]
@@ -57,10 +60,13 @@ pub mod backends;
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 pub use backends::scene::{SceneCpuStages, SceneFrame, SceneItem, SceneReport};
 
-pub use backends::offscreen::OffscreenRenderer;
 #[cfg(feature = "experimental-depth")]
 pub use backends::offscreen::depth::{
     DEPTH_COLOR_FORMAT, DEPTH_COLOR_REPRESENTATION, DepthFrameReport, DepthUnsupported,
+};
+pub use backends::offscreen::{
+    Axis3dLabel, Line3dFrameReceipt, OffscreenRenderer, Scatter3dBlend, Scatter3dFrameReceipt,
+    Scene3dFrameReceipt,
 };
 pub use backends::offscreen::{
     CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
@@ -69,6 +75,8 @@ pub use backends::readback::ReadbackTiming;
 pub use backends::surface::{
     OrderedSurfaceTiming, PresentOutcome, SurfaceAcquire, SurfaceRenderer, SurfaceTiming,
 };
+pub use primitives::mesh3d::Mesh3dVertex;
+pub use primitives::scatter3d::Scatter3dPoint;
 pub use primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance, LineComputeStats,
     LineDrawStats, LineEncodeStats, LineError, LineFramePlan, LineFrameStats, LineInstancing,
@@ -117,6 +125,12 @@ pub enum RenderError {
     },
     /// The GPU line route rejected the request or failed validation.
     Line(LineError),
+    /// Resident 3D line setup or frame validation failed.
+    Line3d(String),
+    /// Experimental scatter setup or frame validation failed.
+    Scatter3d(String),
+    /// Resident mesh or native 3D frame validation failed.
+    Mesh3d(String),
     /// Fill geometry, precision or resource validation failed.
     #[cfg(feature = "gpu-fill")]
     Fill(primitives::fill::FillError),
@@ -166,6 +180,9 @@ impl fmt::Display for RenderError {
                 "requested {requested}x MSAA is unsupported by this format: {supported}"
             ),
             Self::Line(error) => write!(f, "GPU line: {error}"),
+            Self::Line3d(message) => write!(f, "GPU 3D line: {message}"),
+            Self::Mesh3d(message) => write!(f, "GPU 3D mesh: {message}"),
+            Self::Scatter3d(message) => write!(f, "GPU 3D scatter: {message}"),
             #[cfg(feature = "gpu-fill")]
             Self::Fill(error) => write!(f, "GPU {error}"),
             #[cfg(feature = "gpu-image")]

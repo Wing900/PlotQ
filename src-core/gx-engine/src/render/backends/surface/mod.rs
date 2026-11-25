@@ -2,6 +2,8 @@
 mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
+mod scatter3d;
+mod scene3d;
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 mod scene;
 // The ordered window coordinator reports its own skip counter and target size
@@ -144,6 +146,8 @@ pub struct SurfaceRenderer<'window> {
     #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     scene: Option<crate::render::backends::scene::SceneResources>,
     present_modes: Vec<wgpu::PresentMode>,
+    scatter3d: scatter3d::ScatterState,
+    native3d: scene3d::Native3d,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     depth_text: Option<crate::render::primitives::text::TextResources>,
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
@@ -275,6 +279,8 @@ impl<'window> SurfaceRenderer<'window> {
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,
             present_modes: capabilities.present_modes,
+            scatter3d: Default::default(),
+            native3d: Default::default(),
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
             depth_text: None,
             #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]

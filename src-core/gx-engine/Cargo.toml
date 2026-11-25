@@ -238,3 +238,42 @@ required-features = ["experimental-depth"]
 name = "gx_product_benchmark"
 path = "../../tests/unit/gx_product_benchmark.rs"
 required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "c09_camera3d_contract"
+path = "../../tests/unit/c09_camera3d.rs"
+
+[[test]]
+name = "gpu_projection3d_contract"
+path = "../../tests/unit/gpu_projection3d.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "stroke3d_probe"
+required-features = ["gpu"]
+
+[[example]]
+name = "stroke3d_ab"
+required-features = ["gpu", "test-hooks"]
+
+[[test]]
+name = "gpu_sort3d_keys"
+path = "../../tests/unit/gpu_sort3d_keys.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "scatter3d_probe"
+required-features = ["gpu"]
+
+[[test]]
+name = "gpu_scatter3d_contract"
+path = "../../tests/unit/gpu_scatter3d.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "native3d_ripple"
+required-features = ["gpu"]
+
+[[example]]
+name = "native3d_window"
+required-features = ["gpu"]

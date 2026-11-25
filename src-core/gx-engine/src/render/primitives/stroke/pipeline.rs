@@ -15,6 +15,7 @@ pub struct LineTargetInfo {
     pub sample_count: u32,
 }
 
+#[derive(Clone)]
 pub(crate) struct LinePipelines {
     pub(crate) bind_group_layout: wgpu::BindGroupLayout,
     pub(crate) segment: wgpu::RenderPipeline,

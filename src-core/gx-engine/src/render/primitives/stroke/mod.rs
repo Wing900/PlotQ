@@ -21,6 +21,8 @@ mod error;
 mod frame;
 mod instanced;
 mod pipeline;
+/// Experimental GPU-resident 3D input adapter for the solid stroke route.
+pub mod projected3d;
 mod prepare;
 mod renderer;
 pub(crate) mod resources;

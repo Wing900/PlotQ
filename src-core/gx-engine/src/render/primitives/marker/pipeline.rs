@@ -71,7 +71,14 @@ pub fn create_pipeline(
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX marker WGSL"),
-        source: wgpu::ShaderSource::Wgsl(include_str!("marker.wgsl").into()),
+        source: wgpu::ShaderSource::Wgsl(
+            format!(
+                "{}{}",
+                include_str!("marker.wgsl"),
+                include_str!("circle.wgsl")
+            )
+            .into(),
+        ),
     });
     let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
         label: Some("GX marker pipeline layout"),
