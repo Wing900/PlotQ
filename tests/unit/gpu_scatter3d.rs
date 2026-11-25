@@ -1,4 +1,6 @@
 //! Explicit hardware validation of the experimental offscreen scatter route.
+#[path = "c10_local_upload.rs"]
+mod c10_local_upload;
 use std::time::{Duration, Instant};
 
 use matplotlib_gx_core::{

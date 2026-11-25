@@ -115,6 +115,7 @@ pub struct ProjectedStroke3d {
     args: wgpu::Buffer,
     blocks: u32,
     buffer_bytes: u64,
+    init_uniform_bytes: u64,
     #[cfg(feature = "test-hooks")]
     edges: u32,
 }
@@ -239,9 +240,21 @@ impl ProjectedStroke3d {
             args,
             blocks,
             buffer_bytes,
+            init_uniform_bytes: uniform.size(),
             #[cfg(feature = "test-hooks")]
             edges: edges as u32,
         })
+    }
+
+    /// Explicit adapter construction and initialized style-uniform uploads.
+    pub fn transfer_stats(&self) -> crate::render::Transfer3dStats {
+        crate::render::Transfer3dStats {
+            uniform_bytes: self.init_uniform_bytes,
+            uniform_writes: 1,
+            buffer_creations: 6,
+            bind_group_creations: 2,
+            ..Default::default()
+        }
     }
 
     /// Requested resident adapter buffer bytes, excluding projection and driver allocation overhead.

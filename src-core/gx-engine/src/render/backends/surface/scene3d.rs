@@ -20,6 +20,7 @@ struct Stroke {
     source: ResidentSegments,
     draw: ProjectedStroke3d,
     style: Stroke3dStyle,
+    retired_draw: crate::render::Transfer3dStats,
 }
 #[derive(Default)]
 pub(super) struct Native3d {
@@ -27,6 +28,7 @@ pub(super) struct Native3d {
     mesh_pipeline: Option<wgpu::RenderPipeline>,
     strokes: Option<(ProjectionPipeline, Stroke3dPipeline)>,
     line: Option<Stroke>,
+    line_history: crate::render::Transfer3dStats,
     axes: Option<Stroke>,
     grid: Option<Stroke>,
     #[cfg(feature = "gpu-text")]
@@ -96,6 +98,7 @@ impl SurfaceRenderer<'_> {
             source,
             draw,
             style,
+            retired_draw: Default::default(),
         })
     }
 
@@ -105,8 +108,38 @@ impl SurfaceRenderer<'_> {
         points: &[[f64; 3]],
         style: Stroke3dStyle,
     ) -> Result<(), RenderError> {
-        self.native3d.line = Some(self.build_stroke3d(points, style)?);
+        let replacement = self.build_stroke3d(points, style)?;
+        if let Some(old) = self.native3d.line.replace(replacement) {
+            self.native3d.line_history = self.native3d.line_history
+                + old.source.transfer_stats()
+                + old.draw.transfer_stats()
+                + old.retired_draw;
+        }
         Ok(())
+    }
+
+    /// Patch fixed finite data-line vertices transactionally, retaining source and draw bindings.
+    /// Slots are current resident indices; topology, style and anchor cannot change.
+    pub fn update_line3d_points(
+        &mut self,
+        patches: &[(usize, [f64; 3])],
+    ) -> Result<(), RenderError> {
+        self.native3d
+            .line
+            .as_mut()
+            .ok_or_else(|| RenderError::Line3d("no resident line".into()))?
+            .source
+            .update_points(&self.queue, patches)
+            .map_err(|e| RenderError::Line3d(format!("point patch: {e:?}")))
+    }
+
+    /// Lifetime data-line payloads/resources, including replaced and resize adapters.
+    /// Excludes axes/grid/mesh/text and target/driver resources.
+    pub fn line3d_transfer_stats(&self) -> crate::render::Transfer3dStats {
+        self.native3d.line_history
+            + self.native3d.line.as_ref().map_or(Default::default(), |s| {
+                s.source.transfer_stats() + s.draw.transfer_stats() + s.retired_draw
+            })
     }
 
     /// Install a fixed-corner XYZ triad with tick marks.
@@ -195,13 +228,15 @@ impl SurfaceRenderer<'_> {
                 .chain(self.native3d.line.iter_mut())
                 .chain(self.native3d.grid.iter_mut())
             {
-                stroke.draw = ProjectedStroke3d::new(
+                let replacement = ProjectedStroke3d::new(
                     &self.device,
                     &self.native3d.strokes.as_ref().unwrap().1,
                     &stroke.source,
                     target,
                     stroke.style,
                 )?;
+                stroke.retired_draw = stroke.retired_draw + stroke.draw.transfer_stats();
+                stroke.draw = replacement;
             }
             self.native3d.depth = None;
             self.native3d.target_size = Some(size);

@@ -16,6 +16,7 @@ use crate::{
 pub(super) struct Line3dState {
     pub(super) pipelines: Option<(ProjectionPipeline, Stroke3dPipeline)>,
     pub(super) active: Option<(ResidentSegments, ProjectedStroke3d)>,
+    history: crate::render::Transfer3dStats,
 }
 
 /// Work submitted by an offscreen 3D line frame.
@@ -37,7 +38,11 @@ impl OffscreenRenderer {
         points: &[[f64; 3]],
         style: Stroke3dStyle,
     ) -> Result<(), RenderError> {
-        self.line3d.active = Some(self.build_stroke3d(points, style)?);
+        let replacement = self.build_stroke3d(points, style)?;
+        if let Some((source, draw)) = self.line3d.active.replace(replacement) {
+            self.line3d.history =
+                self.line3d.history + source.transfer_stats() + draw.transfer_stats();
+        }
         Ok(())
     }
 
@@ -80,9 +85,41 @@ impl OffscreenRenderer {
         Ok((source, draw))
     }
 
-    /// Release the resident geometry and scratch. The last image is unchanged.
+    /// Patch finite vertices at fixed resident slots, validating the entire patch first.
+    /// Topology, fixed anchor, style, buffers and bindings remain unchanged.
+    pub fn update_line3d_points(
+        &mut self,
+        patches: &[(usize, [f64; 3])],
+    ) -> Result<(), RenderError> {
+        self.line3d
+            .active
+            .as_mut()
+            .ok_or_else(|| RenderError::Line3d("no resident line".into()))?
+            .0
+            .update_points(&self.queue, patches)
+            .map_err(|e| RenderError::Line3d(format!("point patch: {e:?}")))
+    }
+
+    /// Lifetime data-line uploads/resources, excluding axes and other primitives.
+    pub fn line3d_transfer_stats(&self) -> crate::render::Transfer3dStats {
+        self.line3d.history
+            + self
+                .line3d
+                .active
+                .as_ref()
+                .map_or(Default::default(), |(s, d)| {
+                    s.transfer_stats() + d.transfer_stats()
+                })
+    }
+
+    /// Release resident geometry/scratch, preserving last image and counters.
     pub fn remove_line3d(&mut self) -> bool {
-        self.line3d.active.take().is_some()
+        if let Some((s, d)) = self.line3d.active.take() {
+            self.line3d.history = self.line3d.history + s.transfer_stats() + d.transfer_stats();
+            true
+        } else {
+            false
+        }
     }
 
     /// Submit one camera-only frame to the shared target with one clear and

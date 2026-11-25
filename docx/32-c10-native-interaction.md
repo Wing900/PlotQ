@@ -2,7 +2,7 @@
 
 ## 1. 状态与排程
 
-状态：**EXPERIMENTING / WINDOW_PROTOCOL_INTEGRATED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。C10.4–C10.7 的局部更新、按需重绘、规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
+状态：**EXPERIMENTING / LOCAL_UPLOAD_VERIFIED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。固定拓扑的 scatter/line 局部写入、共享端点示例联动及实际上传计数已通过 GPU/窗口验证，见 [局部上传报告](../reports/c10-local-upload.md)。C10.4–C10.7 的按需重绘、通用共享关系、规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
 
 设计输入为用户提供的交互技术调研，持久副本见 [参考资料](../reports/c10-interaction-design-input.md)。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
 

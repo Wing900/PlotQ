@@ -1,7 +1,8 @@
 //! Resident segment projection. The output is an intermediate storage ABI,
 //! pending integration with Stroke's point/run and cap/join contracts.
 
-use crate::solve::camera3d::Camera3d;
+use crate::{render::Transfer3dStats, solve::camera3d::Camera3d};
+use std::sync::atomic::{AtomicU64, Ordering};
 use wgpu::util::DeviceExt;
 
 const WORKGROUP: u32 = 64;
@@ -15,6 +16,8 @@ pub const EDGE_VISIBLE: u32 = 1;
 pub enum ProjectionError {
     /// Fewer than two points or the buffers/dispatch exceed device limits.
     Capacity,
+    /// Sparse update contains an invalid or duplicate source slot.
+    InvalidPatch,
     /// A finite local point or camera coefficient cannot be encoded.
     Precision,
     /// The w guard must be positive, normal and finite in f32.
@@ -53,6 +56,10 @@ impl ProjectionPipeline {
 pub struct ResidentSegments {
     anchor: [f64; 3],
     edge_count: u32,
+    source: wgpu::Buffer,
+    source_data: Vec<u8>,
+    stats: Transfer3dStats,
+    camera_writes: AtomicU64,
     uniform: wgpu::Buffer,
     output: wgpu::Buffer,
     bindings: wgpu::BindGroup,
@@ -69,7 +76,7 @@ impl ResidentSegments {
         let limits = device.limits();
         let cap = limits
             .max_buffer_size
-            .min(limits.max_storage_buffer_binding_size.into());
+            .min(limits.max_storage_buffer_binding_size);
         if count < 2
             || u64::from(count) * 16 > cap
             || u64::from(count - 1) * EDGE_BYTES > cap
@@ -93,7 +100,7 @@ impl ResidentSegments {
         let source = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("GX 3D anchored positions"),
             contents: &bytes,
-            usage: wgpu::BufferUsages::STORAGE,
+            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
         });
         let uniform = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("GX 3D camera uniform"),
@@ -128,10 +135,68 @@ impl ResidentSegments {
         Ok(Self {
             anchor,
             edge_count: count - 1,
+            source,
+            stats: Transfer3dStats {
+                source_bytes: bytes.len() as u64,
+                source_writes: 1,
+                buffer_creations: 3,
+                bind_group_creations: 1,
+                ..Default::default()
+            },
+            source_data: bytes,
+            camera_writes: AtomicU64::new(0),
             uniform,
             output,
             bindings,
         })
+    }
+
+    /// Cumulative explicit source/camera writes and projection resources.
+    pub fn transfer_stats(&self) -> Transfer3dStats {
+        let writes = self.camera_writes.load(Ordering::Relaxed);
+        self.stats
+            + Transfer3dStats {
+                uniform_bytes: writes * 80,
+                uniform_writes: writes,
+                ..Default::default()
+            }
+    }
+
+    /// Update finite point records at fixed source slots, without rebasing.
+    /// Validate the whole patch first. Nonfinite edits, unrepresentable local
+    /// coordinates, duplicate/out-of-range slots leave data and counters intact.
+    /// Existing breaks are preserved unless overwritten by a finite point.
+    pub fn update_points(
+        &mut self,
+        queue: &wgpu::Queue,
+        patches: &[(usize, [f64; 3])],
+    ) -> Result<(), ProjectionError> {
+        let mut encoded = Vec::with_capacity(patches.len());
+        for (index, xyz) in patches {
+            if *index > self.edge_count as usize || encoded.iter().any(|(i, _)| i == index) {
+                return Err(ProjectionError::InvalidPatch);
+            }
+            if !xyz.iter().all(|v| v.is_finite()) {
+                return Err(ProjectionError::Precision);
+            }
+            let mut bytes = [0; 16];
+            for i in 0..3 {
+                bytes[i * 4..i * 4 + 4]
+                    .copy_from_slice(&narrow(xyz[i] - self.anchor[i])?.to_le_bytes());
+            }
+            bytes[12..16].copy_from_slice(&1f32.to_le_bytes());
+            encoded.push((*index, bytes));
+        }
+        for (index, bytes) in encoded {
+            let record = &mut self.source_data[index * 16..(index + 1) * 16];
+            if record != bytes {
+                queue.write_buffer(&self.source, (index * 16) as u64, &bytes);
+                record.copy_from_slice(&bytes);
+                self.stats.source_bytes += 16;
+                self.stats.source_writes += 1;
+            }
+        }
+        Ok(())
     }
 
     /// Update only the 80-byte camera uniform. Submit all work for this camera
@@ -160,6 +225,7 @@ impl ResidentSegments {
         bytes[64..68].copy_from_slice(&min_w.to_le_bytes());
         bytes[68..72].copy_from_slice(&self.edge_count.to_le_bytes());
         queue.write_buffer(&self.uniform, 0, &bytes);
+        self.camera_writes.fetch_add(1, Ordering::Relaxed);
         Ok(())
     }
 

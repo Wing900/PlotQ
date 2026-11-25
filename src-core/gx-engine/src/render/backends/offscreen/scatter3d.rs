@@ -13,6 +13,7 @@ pub(super) struct ScatterState {
     encoded_view: Option<wgpu::TextureView>,
     pub(super) blend: Scatter3dBlend,
     pub(super) active: Option<ResidentScatter>,
+    history: crate::render::Transfer3dStats,
 }
 
 /// Color space for offscreen scatter source-over blending.
@@ -93,14 +94,45 @@ impl OffscreenRenderer {
                     ..Default::default()
                 }));
         }
-        self.scatter3d.active = Some(replacement);
+        if let Some(old) = self.scatter3d.active.replace(replacement) {
+            self.scatter3d.history = self.scatter3d.history + old.stats();
+        }
         self.scatter3d.blend = blend;
         Ok(())
     }
 
-    /// Remove the collection without changing the last rendered image.
+    /// Patch fixed resident slots transactionally, preserving anchor/diameter/blend.
+    /// Slots are storage indices, not stable owner IDs. Changed positions invalidate sort.
+    pub fn update_scatter3d_points(
+        &mut self,
+        patches: &[(usize, Scatter3dPoint)],
+    ) -> Result<(), RenderError> {
+        self.scatter3d
+            .active
+            .as_mut()
+            .ok_or_else(|| RenderError::Scatter3d("no scatter installed".into()))?
+            .update_points(&self.queue, patches)
+            .map_err(RenderError::Scatter3d)
+    }
+
+    /// Lifetime scatter API payloads and creations, including retired collections.
+    pub fn scatter3d_transfer_stats(&self) -> crate::render::Transfer3dStats {
+        self.scatter3d.history
+            + self
+                .scatter3d
+                .active
+                .as_ref()
+                .map_or(Default::default(), |s| s.stats())
+    }
+
+    /// Remove the collection without changing the last rendered image or counters.
     pub fn remove_scatter3d(&mut self) -> bool {
-        self.scatter3d.active.take().is_some()
+        if let Some(old) = self.scatter3d.active.take() {
+            self.scatter3d.history = self.scatter3d.history + old.stats();
+            true
+        } else {
+            false
+        }
     }
 
     /// Draw one experimental scatter frame. Projection uses fixed ±0.125

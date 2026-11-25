@@ -55,6 +55,22 @@ impl DepthOrder {
         Some(true)
     }
 
+    /// Replace one source position without changing its storage identity.
+    /// Reject invalid slots/nonfinite values without changing the cache.
+    /// Returns whether the f64 source changed; changed positions invalidate sort.
+    pub fn set_point(&mut self, index: usize, xyz: [f64; 3]) -> Option<bool> {
+        if !xyz.iter().all(|v| v.is_finite()) {
+            return None;
+        }
+        let point = self.points.get_mut(index)?;
+        if *point == xyz {
+            return Some(false);
+        }
+        *point = xyz;
+        self.stamp = None;
+        Some(true)
+    }
+
     /// Most recent successful ordering.
     pub fn indices(&self) -> &[u32] {
         &self.indices
@@ -65,6 +81,17 @@ impl DepthOrder {
 mod tests {
     use super::*;
     use crate::solve::camera3d::{Camera3dRequest, Projection3d, solve_camera3d};
+
+    #[test]
+    fn position_patch_preserves_identity_and_invalidates_only_changes() {
+        let mut order = DepthOrder::new(vec![[0.; 3], [1.; 3]]).unwrap();
+        assert_eq!(order.set_point(0, [0.; 3]), Some(false));
+        assert_eq!(order.set_point(2, [0.; 3]), None);
+        assert_eq!(order.set_point(0, [f64::NAN; 3]), None);
+        assert_eq!(order.points, vec![[0.; 3], [1.; 3]]);
+        assert_eq!(order.set_point(1, [2.; 3]), Some(true));
+        assert_eq!(order.points, vec![[0.; 3], [2.; 3]]);
+    }
 
     #[test]
     fn near_ties_cache_and_invalid_w() {

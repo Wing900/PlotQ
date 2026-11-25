@@ -48,6 +48,7 @@ pub mod chart;
 pub mod core;
 
 pub use config::{RendererConfig, StorageStrategy};
+pub use core::diagnostics::transfer3d::Transfer3dStats;
 
 mod config;
 

@@ -374,6 +374,7 @@ impl ApplicationHandler for App {
                             demo.exercise(*camera, w.inner_size(), |state| {
                                 state.upload(gx).unwrap();
                                 assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                                (gx.scatter3d_transfer_stats(), gx.line3d_transfer_stats())
                             });
                         }
                         if let Some(path) = &self.smoke_update {
@@ -388,6 +389,8 @@ impl ApplicationHandler for App {
                             println!("updated to {n} points and submitted in the same window");
                         }
                         self.soak_started = Some(Instant::now());
+                        let transfer_before =
+                            (gx.scatter3d_transfer_stats(), gx.line3d_transfer_stats());
                         gx.resize(0, 0).unwrap();
                         assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Skipped);
                         let s = w
@@ -396,6 +399,22 @@ impl ApplicationHandler for App {
                         gx.resize(s.width, s.height).unwrap();
                         camera.zoom = 1.2;
                         assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
+                        if self.picking.is_some() {
+                            let sd = gx
+                                .scatter3d_transfer_stats()
+                                .delta_since(transfer_before.0)
+                                .unwrap();
+                            let ld = gx
+                                .line3d_transfer_stats()
+                                .delta_since(transfer_before.1)
+                                .unwrap();
+                            assert_eq!(
+                                (sd.source_bytes, ld.source_bytes, sd.buffer_creations),
+                                (0, 0, 0)
+                            );
+                            assert_eq!((ld.buffer_creations, ld.bind_group_creations), (6, 2));
+                            println!("C10 resize actual scatter={sd:?}; line={ld:?}");
+                        }
                         println!("suspend, resize and zoom passed");
                         self.frames = 0;
                         self.start = Instant::now();

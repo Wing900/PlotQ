@@ -7,7 +7,7 @@ use matplotlib_gx_core::{
         scatter3d::DepthOrder,
     },
 };
-use std::{collections::VecDeque, time::Duration};
+use std::{cell::Cell, collections::VecDeque, time::Duration};
 #[cfg(test)]
 #[path = "picking_tests.rs"]
 mod protocol_tests;
@@ -50,6 +50,8 @@ pub(super) struct Demo {
     hover_stamp: Option<HoverStamp>,
     timed_smoke: Option<(Instant, u64)>,
     timed_complete: bool,
+    line_shadow: Cell<Option<[Xyz; 2]>>,
+    scatter_shadow: Cell<Option<[Scatter3dPoint; 3]>>,
     pub(super) status: &'static str,
 }
 fn dot(a: Xyz, b: Xyz) -> f64 {
@@ -75,6 +77,8 @@ impl Demo {
             hover_stamp: None,
             timed_smoke: None,
             timed_complete: false,
+            line_shadow: Cell::new(None),
+            scatter_shadow: Cell::new(None),
             status: "A accept / D reject / C correct; 600 ms owner",
         }
     }
@@ -391,41 +395,71 @@ impl Demo {
         // Explicit shared endpoint mapping: the line references data IDs 41 and 42.
         let endpoints =
             [41, 42].map(|id| points[self.owner.iter().position(|s| s.id == id).unwrap()]);
-        gx.set_line3d(
-            &endpoints,
-            Stroke3dStyle {
-                width_px: 3.,
-                rgb_srgb: [0.72, 0.83, 1.],
-                appearance: LineAppearance::default(),
-                projected_bounds: [[-0.125, 0.125]; 2],
-            },
-        )?;
+        if let Some(previous) = self.line_shadow.get() {
+            let patches: Vec<_> = endpoints
+                .iter()
+                .enumerate()
+                .filter(|(i, p)| **p != previous[*i])
+                .map(|(i, &p)| (i, p))
+                .collect();
+            if !patches.is_empty() {
+                gx.update_line3d_points(&patches)?;
+            }
+        } else {
+            gx.set_line3d(
+                &endpoints,
+                Stroke3dStyle {
+                    width_px: 3.,
+                    rgb_srgb: [0.72, 0.83, 1.],
+                    appearance: LineAppearance::default(),
+                    projected_bounds: [[-0.125, 0.125]; 2],
+                },
+            )?;
+        }
+        self.line_shadow.set(Some(endpoints));
         let selected = self
             .editor
             .preview()
             .map(|p| p.base.id)
             .or_else(|| self.candidates.selected());
-        gx.set_scatter3d(
-            &std::array::from_fn::<_, 3, _>(|i| Scatter3dPoint {
-                xyz: points[i],
-                rgba: if selected == Some(self.owner[i].id) {
-                    [1.; 4]
-                } else {
-                    [
-                        [1., 0.62, 0.2, 1.],
-                        [0.32, 0.82, 1., 1.],
-                        [0.35, 1., 0.5, 1.],
-                    ][i]
-                },
-            }),
-            DIAMETER,
-        )
+        let scatter = std::array::from_fn::<_, 3, _>(|i| Scatter3dPoint {
+            xyz: points[i],
+            rgba: if selected == Some(self.owner[i].id) {
+                [1.; 4]
+            } else {
+                [
+                    [1., 0.62, 0.2, 1.],
+                    [0.32, 0.82, 1., 1.],
+                    [0.35, 1., 0.5, 1.],
+                ][i]
+            },
+        });
+        if let Some(previous) = self.scatter_shadow.get() {
+            let patches: Vec<_> = scatter
+                .iter()
+                .enumerate()
+                .filter(|(i, p)| **p != previous[*i])
+                .map(|(i, &p)| (i, p))
+                .collect();
+            if !patches.is_empty() {
+                gx.update_scatter3d_points(&patches)?;
+            }
+        } else {
+            gx.set_scatter3d(&scatter, DIAMETER)?;
+        }
+        self.scatter_shadow.set(Some(scatter));
+        Ok(())
     }
     pub(super) fn exercise(
         &mut self,
         request: Camera3dRequest,
         size: PhysicalSize<u32>,
-        mut frame: impl FnMut(&Self),
+        mut frame: impl FnMut(
+            &Self,
+        ) -> (
+            matplotlib_gx_core::render::Transfer3dStats,
+            matplotlib_gx_core::render::Transfer3dStats,
+        ),
     ) {
         let now = Instant::now();
         let start = self.owner;
@@ -433,6 +467,7 @@ impl Demo {
         let [x, y, z] = Self::project(&camera, size, start[0].xyz).unwrap();
         assert!(self.press(request, size, [0., 0.]).is_none());
         self.press(request, size, [x, y]).unwrap();
+        let (before_scatter, before_line) = frame(self);
         self.motion([x + 60., y - 40.]);
         let [px, py, pz] = Self::project(&camera, size, self.display()[0]).unwrap();
         assert!(
@@ -440,7 +475,28 @@ impl Demo {
         );
         assert_eq!(self.owner, start);
         assert_eq!(self.display()[1], start[1].xyz);
-        frame(self);
+        let (scatter, line) = frame(self);
+        let sd = scatter.delta_since(before_scatter).unwrap();
+        let ld = line.delta_since(before_line).unwrap();
+        assert_eq!(
+            (
+                sd.source_bytes,
+                sd.source_writes,
+                ld.source_bytes,
+                ld.source_writes
+            ),
+            (32, 1, 16, 1)
+        );
+        assert_eq!(
+            (
+                sd.buffer_creations,
+                sd.bind_group_creations,
+                ld.buffer_creations,
+                ld.bind_group_creations
+            ),
+            (0, 0, 0, 0)
+        );
+        println!("C10 endpoint drag actual scatter={sd:?}; line={ld:?}");
         self.release_at(now);
         assert_eq!(self.editor.phase(), Phase::Pending);
         frame(self);

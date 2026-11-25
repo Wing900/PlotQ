@@ -1,9 +1,12 @@
 //! Resident circle positions, colors and CPU-ordered GPU indices.
-use crate::solve::{camera3d::Camera3d, scatter3d::DepthOrder};
+use crate::{
+    render::Transfer3dStats,
+    solve::{camera3d::Camera3d, scatter3d::DepthOrder},
+};
 use wgpu::util::DeviceExt;
 
 /// One circle in data coordinates, with straight sRGB and linear alpha.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Scatter3dPoint {
     /// Data position.
     pub xyz: [f64; 3],
@@ -18,6 +21,10 @@ pub(crate) struct ResidentScatter {
     encoded: Vec<u8>,
     external: bool,
     seen: Vec<bool>,
+    source: wgpu::Buffer,
+    source_data: Vec<u8>,
+    linear_light: bool,
+    stats: Transfer3dStats,
     indices: wgpu::Buffer,
     frame: wgpu::Buffer,
     bindings: wgpu::BindGroup,
@@ -86,8 +93,10 @@ impl ResidentScatter {
         linear_light: bool,
     ) -> Result<Self, String> {
         let limits = device.limits();
-        let max =
-            u64::from(limits.max_storage_buffer_binding_size).min(limits.max_buffer_size) / 32;
+        let max = limits
+            .max_storage_buffer_binding_size
+            .min(limits.max_buffer_size)
+            / 32;
         if points.is_empty() || points.len() as u64 > max || !diameter.is_finite() || diameter <= 0.
         {
             return Err("invalid scatter length or diameter".into());
@@ -95,40 +104,14 @@ impl ResidentScatter {
         let anchor = points[0].xyz;
         let mut data = Vec::with_capacity(points.len() * 32);
         for p in points {
-            let local: [f32; 3] = std::array::from_fn(|i| (p.xyz[i] - anchor[i]) as f32);
-            if !local.iter().all(|x| x.is_finite())
-                || !p.rgba.iter().all(|c| (0.0..=1.0).contains(c))
-            {
-                return Err("invalid local position or color".into());
-            }
-            let linear = |c: f32| {
-                if !linear_light {
-                    c
-                } else if c <= 0.04045 {
-                    c / 12.92
-                } else {
-                    ((c + 0.055) / 1.055).powf(2.4)
-                }
-            };
-            data.extend(
-                local
-                    .into_iter()
-                    .chain([
-                        1.,
-                        linear(p.rgba[0]),
-                        linear(p.rgba[1]),
-                        linear(p.rgba[2]),
-                        p.rgba[3],
-                    ])
-                    .flat_map(f32::to_le_bytes),
-            );
+            data.extend_from_slice(&encode_point(p, anchor, linear_light)?);
         }
         let ordering = DepthOrder::new(points.iter().map(|p| p.xyz).collect())
             .ok_or("invalid source positions")?;
         let source = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
             label: Some("GX 3D circle positions and colors"),
             contents: &data,
-            usage: wgpu::BufferUsages::STORAGE,
+            usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
         });
         let buffer = |size, usage| {
             device.create_buffer(&wgpu::BufferDescriptor {
@@ -160,11 +143,52 @@ impl ResidentScatter {
             encoded: Vec::with_capacity(points.len() * 4),
             external: false,
             seen: Vec::new(),
+            source,
+            stats: Transfer3dStats {
+                source_bytes: data.len() as u64,
+                source_writes: 1,
+                buffer_creations: 3,
+                bind_group_creations: 1,
+                ..Default::default()
+            },
+            source_data: data,
+            linear_light,
             indices,
             frame,
             bindings,
             len: points.len() as u32,
         })
+    }
+
+    pub(crate) fn stats(&self) -> Transfer3dStats {
+        self.stats
+    }
+
+    pub(crate) fn update_points(
+        &mut self,
+        queue: &wgpu::Queue,
+        patches: &[(usize, Scatter3dPoint)],
+    ) -> Result<(), String> {
+        let mut encoded = Vec::with_capacity(patches.len());
+        for (index, point) in patches {
+            if *index >= self.len as usize || encoded.iter().any(|(i, _)| i == index) {
+                return Err("invalid or duplicate scatter patch index".into());
+            }
+            encoded.push((*index, encode_point(point, self.anchor, self.linear_light)?));
+        }
+        // Every patch is valid before any GPU write or CPU sort mutation.
+        for ((index, bytes), (_, point)) in encoded.into_iter().zip(patches) {
+            let changed = self.ordering.set_point(index, point.xyz);
+            debug_assert!(changed.is_some(), "prevalidated position");
+            let record = &mut self.source_data[index * 32..(index + 1) * 32];
+            if record != bytes {
+                queue.write_buffer(&self.source, (index * 32) as u64, &bytes);
+                record.copy_from_slice(&bytes);
+                self.stats.source_bytes += 32;
+                self.stats.source_writes += 1;
+            }
+        }
+        Ok(())
     }
 
     pub(crate) fn prepare(
@@ -200,9 +224,11 @@ impl ResidentScatter {
             let same = self.encoded.len() == ids.len() * 4
                 && self
                     .encoded
-                    .chunks_exact(4)
+                    .as_chunks::<4>()
+                    .0
+                    .iter()
                     .zip(ids)
-                    .all(|(bytes, id)| bytes == id.to_le_bytes());
+                    .all(|(bytes, id)| *bytes == id.to_le_bytes());
             if !same {
                 self.seen.resize(ids.len(), false);
                 self.seen.fill(false);
@@ -226,6 +252,9 @@ impl ResidentScatter {
                 .ordering
                 .update(camera)
                 .ok_or("scatter requires finite depths with positive w")?;
+            if rebuilt {
+                self.stats.sort_rebuilds += 1;
+            }
             let changed = rebuilt || self.external;
             if changed {
                 self.encoded.clear();
@@ -241,8 +270,12 @@ impl ResidentScatter {
         };
         if changed {
             queue.write_buffer(&self.indices, 0, &self.encoded);
+            self.stats.index_bytes += self.encoded.len() as u64;
+            self.stats.index_writes += 1;
         }
         queue.write_buffer(&self.frame, 0, &uniform);
+        self.stats.uniform_bytes += uniform.len() as u64;
+        self.stats.uniform_writes += 1;
         Ok(changed)
     }
 
@@ -255,4 +288,42 @@ impl ResidentScatter {
     pub(crate) fn len(&self) -> u32 {
         self.len
     }
+}
+
+fn encode_point(
+    p: &Scatter3dPoint,
+    anchor: [f64; 3],
+    linear_light: bool,
+) -> Result<[u8; 32], String> {
+    let local: [f32; 3] = std::array::from_fn(|i| (p.xyz[i] - anchor[i]) as f32);
+    if !p.xyz.iter().all(|v| v.is_finite())
+        || !local.iter().all(|v| v.is_finite())
+        || !p.rgba.iter().all(|c| (0.0..=1.0).contains(c))
+    {
+        return Err("invalid local position or color".into());
+    }
+    let linear = |c: f32| {
+        if !linear_light {
+            c
+        } else if c <= 0.04045 {
+            c / 12.92
+        } else {
+            ((c + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    let values = [
+        local[0],
+        local[1],
+        local[2],
+        1.,
+        linear(p.rgba[0]),
+        linear(p.rgba[1]),
+        linear(p.rgba[2]),
+        p.rgba[3],
+    ];
+    let mut bytes = [0; 32];
+    for (out, value) in bytes.as_chunks_mut::<4>().0.iter_mut().zip(values) {
+        out.copy_from_slice(&value.to_le_bytes());
+    }
+    Ok(bytes)
 }

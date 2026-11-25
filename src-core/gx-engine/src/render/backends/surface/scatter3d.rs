@@ -9,6 +9,7 @@ use crate::{
 pub(super) struct ScatterState {
     pub(super) active: Option<ResidentScatter>,
     pub(super) pipeline: Option<wgpu::RenderPipeline>,
+    history: crate::render::Transfer3dStats,
 }
 
 impl SurfaceRenderer<'_> {
@@ -24,17 +25,37 @@ impl SurfaceRenderer<'_> {
                     .map_err(RenderError::Scatter3d)?,
             );
         }
-        self.scatter3d.active = Some(
-            ResidentScatter::new(
-                &self.device,
-                self.scatter3d.pipeline.as_ref().unwrap(),
-                points,
-                diameter_px,
-                true,
-            )
-            .map_err(RenderError::Scatter3d)?,
-        );
+        let replacement = ResidentScatter::new(
+            &self.device,
+            self.scatter3d.pipeline.as_ref().unwrap(),
+            points,
+            diameter_px,
+            true,
+        )
+        .map_err(RenderError::Scatter3d)?;
+        if let Some(old) = self.scatter3d.active.replace(replacement) {
+            self.scatter3d.history = self.scatter3d.history + old.stats();
+        }
         Ok(())
+    }
+
+    /// Patch fixed resident scatter slots transactionally; no buffer/binding recreation.
+    /// Slots are storage indices, not owner IDs. Fixed anchor and diameter remain unchanged.
+    pub fn update_scatter3d_points(
+        &mut self,
+        patches: &[(usize, Scatter3dPoint)],
+    ) -> Result<(), RenderError> {
+        self.scatter3d
+            .active
+            .as_mut()
+            .ok_or_else(|| RenderError::Scatter3d("no scatter installed".into()))?
+            .update_points(&self.queue, patches)
+            .map_err(RenderError::Scatter3d)
+    }
+
+    /// Lifetime scatter uploads and explicit resource creations, including replacements.
+    pub fn scatter3d_transfer_stats(&self) -> crate::render::Transfer3dStats {
+        self.scatter3d.history + self.scatter3d.active.as_ref().map_or_default(|s| s.stats())
     }
 
     /// Draw and present one experimental scatter frame without readback.
