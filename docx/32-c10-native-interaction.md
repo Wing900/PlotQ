@@ -2,11 +2,11 @@
 
 ## 1. 状态与排程
 
-状态：**EXPERIMENTING / DEMAND_SCHEDULING_VERIFIED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。固定拓扑的 scatter/line 局部写入、共享端点示例联动及实际上传计数已通过 GPU/窗口验证，见 [局部上传报告](../reports/c10-local-upload.md)。按需重绘、拖点单槽移动合并和 8 项模拟确认队列已通过受控窗口/策略测试，见 [调度报告](../reports/c10-demand-scheduling.md)。C10.4–C10.7 的通用共享关系、规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
+状态：**EXPERIMENTING / SHARED_REFERENCES_VERIFIED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。固定拓扑的 scatter/line 局部写入、共享端点示例联动及实际上传计数已通过 GPU/窗口验证，见 [局部上传报告](../reports/c10-local-upload.md)。按需重绘、拖点单槽移动合并和 8 项模拟确认队列已通过受控窗口/策略测试，见 [调度报告](../reports/c10-demand-scheduling.md)。显式共享引用 Registry 已接入固定拓扑示例，见 [共享引用报告](../reports/c10-shared-references.md)；规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
 
 设计输入为用户提供的交互技术调研，持久副本见 [参考资料](../reports/c10-interaction-design-input.md)。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
 
-**收尾计划待复核：** [验收账本与三个独立执行计划](../reports/c10-closure-readiness.md) 已记录 C10.1–C10.7 缺口；依次补显式引用、百万点拾取/拖动、窗口输入/资源验收。计划准备不构成实现通过或提前结项。
+**收尾进度：** [验收账本与三个独立执行计划](../reports/c10-closure-readiness.md) 已记录 C10.1–C10.7 缺口；依次补显式引用、百万点拾取/拖动、窗口输入/资源验收。计划准备不构成实现通过或提前结项。
 
 ## 2. 核心契约
 

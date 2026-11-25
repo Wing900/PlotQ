@@ -4,6 +4,7 @@ use matplotlib_gx_core::{
     interaction::{
         Candidates, Editor, MotionMailbox, Phase, Proposal, Reply, Resolution, Snapshot,
     },
+    model::{PointRef, PointRefKind, PointRefs},
     solve::{
         camera3d::{divide_clip, solve_camera3d},
         scatter3d::DepthOrder,
@@ -19,6 +20,14 @@ type Pixel = [f64; 2];
 const DIAMETER: f32 = 22.;
 const DELAY: Duration = Duration::from_millis(600);
 const REPLY_CAPACITY: usize = 8;
+const LINE_ID: u64 = 1;
+const fn line_ref(slot: usize) -> PointRef {
+    PointRef {
+        primitive: LINE_ID,
+        kind: PointRefKind::Line3d,
+        slot,
+    }
+}
 #[derive(Clone, Copy)]
 enum OwnerMode {
     Accept,
@@ -45,6 +54,8 @@ struct HoverStamp {
 }
 pub(super) struct Demo {
     owner: [Snapshot; 3],
+    refs: PointRefs,
+    line_base: [Xyz; 2],
     editor: Editor,
     drag: Option<Drag>,
     motion: MotionMailbox,
@@ -69,7 +80,12 @@ fn cross(a: Xyz, b: Xyz) -> Xyz {
 impl Demo {
     pub(super) fn new() -> Self {
         let positions = [[-0.65, -0.25, 0.], [0.65, 0.25, 0.], [0.25, -0.6, 0.4]];
+        let mut refs = PointRefs::new(1024);
+        refs.replace(41, &[line_ref(0)]).unwrap();
+        refs.replace(42, &[line_ref(1)]).unwrap();
         Self {
+            refs,
+            line_base: [positions[0], positions[1]],
             owner: std::array::from_fn(|i| Snapshot {
                 id: 41 + i as u64,
                 revision: 0,
@@ -372,7 +388,7 @@ impl Demo {
             }
             match result {
                 Resolution::Accepted(s) => {
-                    *self.owner.iter_mut().find(|o| o.id == s.id).unwrap() = s;
+                    self.install_owner(s);
                     self.status = if matches!(mode, OwnerMode::Correct) {
                         "Corrected"
                     } else {
@@ -399,10 +415,11 @@ impl Demo {
     }
     pub(super) fn external_update(&mut self) {
         // Simulated source update; cancel immediately rather than waiting for reply.
-        let s = &mut self.owner[0];
+        let mut s = self.owner[0];
         if let Some(revision) = s.revision.checked_add(1) {
             s.revision = revision;
             s.xyz[2] += 0.1;
+            self.install_owner(s);
         }
         let current = self
             .editor
@@ -428,10 +445,34 @@ impl Demo {
         if !length.is_finite() || length == 0. {
             return;
         }
-        self.owner[2].xyz = std::array::from_fn(|i| self.owner[0].xyz[i] + 0.45 * ray[i] / length);
-        self.owner[2].revision += 1;
+        let mut s = self.owner[2];
+        let Some(revision) = s.revision.checked_add(1) else {
+            return;
+        };
+        s.revision = revision;
+        s.xyz = std::array::from_fn(|i| self.owner[0].xyz[i] + 0.45 * ray[i] / length);
+        self.install_owner(s);
         self.invalidate_selection();
         self.status = "A/C overlap: hover then Tab to cycle";
+    }
+    fn apply_line_refs(refs: &PointRefs, line: &mut [Xyz; 2], id: u64, xyz: Xyz) {
+        for link in refs.get(id) {
+            if link.kind == PointRefKind::Line3d && link.primitive == LINE_ID {
+                // Only this fixed fixture registers its two valid source slots.
+                line[link.slot] = xyz;
+            }
+        }
+    }
+    fn install_owner(&mut self, snapshot: Snapshot) {
+        *self.owner.iter_mut().find(|s| s.id == snapshot.id).unwrap() = snapshot;
+        Self::apply_line_refs(&self.refs, &mut self.line_base, snapshot.id, snapshot.xyz);
+    }
+    fn display_line(&self) -> [Xyz; 2] {
+        let mut line = self.line_base;
+        if let Some(p) = self.editor.preview() {
+            Self::apply_line_refs(&self.refs, &mut line, p.base.id, p.xyz);
+        }
+        line
     }
     fn display(&self) -> [Xyz; 3] {
         let mut points = self.owner.map(|s| s.xyz);
@@ -444,9 +485,7 @@ impl Demo {
     }
     pub(super) fn upload(&self, gx: &mut SurfaceRenderer<'_>) -> Result<(), RenderError> {
         let points = self.display();
-        // Explicit shared endpoint mapping: the line references data IDs 41 and 42.
-        let endpoints =
-            [41, 42].map(|id| points[self.owner.iter().position(|s| s.id == id).unwrap()]);
+        let endpoints = self.display_line();
         if let Some(previous) = self.line_shadow.get() {
             let patches: Vec<_> = endpoints
                 .iter()

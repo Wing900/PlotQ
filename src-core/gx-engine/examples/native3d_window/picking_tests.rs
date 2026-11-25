@@ -305,3 +305,60 @@ fn moving_mouse_up_moves_rendered_point_up() {
     let [px, py] = rendered(d.display()[0]);
     assert!((px - x).abs() < 1e-8 && (py - y + 50.).abs() < 1e-8);
 }
+
+#[test]
+fn shared_line_slots_follow_only_registered_identity() {
+    let mut d = Demo::new();
+    d.owner[2].xyz = d.owner[0].xyz;
+    let moved = [0.1, 0.2, 0.3];
+    assert!(d.editor.begin(d.owner[2]));
+    assert!(d.editor.motion(moved));
+    assert_eq!(d.display_line(), d.line_base);
+    d.cancel();
+
+    d.refs.remove(42);
+    d.refs.replace(41, &[line_ref(0), line_ref(1)]).unwrap();
+    d.install_owner(d.owner[0]);
+    let baseline = d.line_base;
+    assert!(d.editor.begin(d.owner[0]));
+    assert!(d.editor.motion(moved));
+    assert_eq!(d.display_line(), [moved; 2]);
+    assert_eq!(d.line_base, baseline);
+    assert_eq!(d.display()[2], d.owner[2].xyz);
+
+    let now = Instant::now();
+    d.mode(false);
+    d.release_at(now);
+    assert_eq!(d.display_line(), [moved; 2]);
+    assert!(d.tick(now + DELAY));
+    assert_eq!(d.display_line(), baseline);
+
+    d.mode(true);
+    assert!(d.editor.begin(d.owner[0]));
+    assert!(d.editor.motion(moved));
+    d.release_at(now + DELAY);
+    assert!(d.tick(now + DELAY * 2));
+    assert_eq!(d.line_base, [moved; 2]);
+
+    assert!(d.editor.begin(d.owner[0]));
+    assert!(d.editor.motion([0.4; 3]));
+    d.release_at(now + DELAY * 2);
+    d.cancel();
+    assert!(!d.tick(now + DELAY * 3));
+    assert_eq!(d.display_line(), [moved; 2]);
+
+    d.refs.remove(41);
+    d.external_update();
+    assert_ne!(d.owner[0].xyz, moved);
+    assert!(d.editor.begin(d.owner[0]));
+    assert!(d.editor.motion([0.5; 3]));
+    assert_eq!(d.display_line(), [moved; 2]);
+}
+
+#[test]
+fn external_owner_snapshot_updates_registered_baseline() {
+    let mut d = Demo::new();
+    let fixed = d.line_base[1];
+    d.external_update();
+    assert_eq!(d.display_line(), [d.owner[0].xyz, fixed]);
+}

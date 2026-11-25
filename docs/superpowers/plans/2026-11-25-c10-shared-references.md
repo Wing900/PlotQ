@@ -46,7 +46,7 @@
 
 **Interfaces:** Demo retains owner IDs 41/42/43. Its direct scatter identity lookup is separate from extra shared references. Explicitly register line primitive identity 1 slots 0/1 to IDs 41/42. Derive line preview values and dirty slots by registry lookup rather than position equality or two hardcoded identity comparisons. Keep owner-side line baseline coordinates so detach freezes the authoritative endpoint and cancel restores it. Update linked baselines when installing an authoritative owner snapshot, from either acknowledgment or external update; previews do not mutate baselines. Demo admission is 1,024 registered links.
 
-- [ ] Write tests: one point drives two registered line slots (multi-primitive fanout is covered by the pure registry test); an equal-coordinate unlinked point stays unchanged; unregister prevents later previews; accept/reject/cancel restore correct references. Verify failures against the old hardcoded mapping.
-- [ ] Wire registry lookups into display/patch construction; retain the three-point fixture and existing owner protocol.
-- [ ] Run core, window and real GPU local-upload tests plus picking smoke; preserve 32+16 source bytes for the existing single-endpoint example and zero buffer/binding creation.
-- [ ] Record scope, registry budget, fanout costs and lack of cross-primitive GPU transaction guarantee; commit scoped changes.
+- [x] Write tests: one point drives two registered line slots (multi-primitive fanout is covered by the pure registry test); an equal-coordinate unlinked point stays unchanged; unregister prevents later previews; accept/reject/cancel restore correct references. Verify failures against the old hardcoded mapping.
+- [x] Wire registry lookups into display/patch construction; retain the three-point fixture and existing owner protocol.
+- [x] Run core, window and real GPU local-upload tests plus picking smoke; preserve 32+16 source bytes for the existing single-endpoint example and zero buffer/binding creation.
+- [x] Record scope, registry budget, fanout costs and lack of cross-primitive GPU transaction guarantee; commit scoped changes.
