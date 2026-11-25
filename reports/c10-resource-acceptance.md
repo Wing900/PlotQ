@@ -21,7 +21,7 @@ Windows DX12，100,000 点，32 px 拾取网格。场景原生显示，操作由
 - 窗口运行 60,000 ms，87 次提交、87 次应用重绘请求；13 次相机更新、13 次释放、12 次取消、12 次重排。移动缓冲消费 25 次，队列峰值 1、拒绝 0。
 - Scatter 累计 39 个 buffer、13 个 bind group（初装加 12 次重排，每次 3/1）；41,601,568 字节 source、24,800,000 字节 index、62 次排序。Line 累计 15 个 buffer／5 个 bind group，32 字节 source。以上为应用计数，不等同显存。
 - 外部进程采样 31 次。31.0 s 与 61.4 s 的 Private Bytes 为 146.9／151.7 MiB，Working Set 为 156.6／160.7 MiB；峰值 175.9／185.1 MiB。负载含周期重排；采样没有固定在同一阶段，不给出长期内存稳定或无泄漏结论。
-- 6 次 Windows GPU 内存查询，每次返回两个实例；Dedicated Usage 均为 0。一个实例 Shared Usage 始终为 0，另一实例末值与峰值均为 100.62 MiB。未将 LUID 对应到具体物理适配器，也未把 Windows 用量解释成 GX 独占驻留。
+- 6 次 Windows GPU 内存查询，每次返回两个实例；Dedicated Usage 均为 0。一个实例 Shared Usage 始终为 0，另一实例末值为 100.617 MiB、峰值为 100.621 MiB。未将 LUID 对应到具体物理适配器，也未把 Windows 用量解释成 GX 独占驻留。
 - 随后复跑普通 Release picking smoke：600.3 ms 定时确认观察，受控 350 ms 内零提交、零应用请求、零数据传输。28 项窗口单测通过。
 
 [进程内存 CSV](c10-data/interaction-soak-memory.csv) · [GPU 内存 CSV](c10-data/interaction-soak-gpu.csv)。窗口日志 `output/c10-interaction/interaction-soak.log`。
