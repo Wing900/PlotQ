@@ -631,6 +631,52 @@ impl Demo {
         );
         Ok(())
     }
+    pub(super) fn soak_step(
+        &mut self,
+        step: u64,
+        camera: &mut Camera3dRequest,
+        size: PhysicalSize<u32>,
+        gx: &mut SurfaceRenderer<'_>,
+    ) -> Result<bool, RenderError> {
+        match step % 6 {
+            0 => {
+                camera.azim_deg += 1.;
+                self.invalidate_selection();
+            }
+            1 | 3 => {
+                if self.active() {
+                    return Ok(false);
+                }
+                let view = solve_camera3d(*camera).unwrap();
+                let Some([x, y, _]) = Self::project(&view, size, self.owner[0].xyz) else {
+                    return Ok(false);
+                };
+                if self.press(*camera, size, [x, y]).is_none() {
+                    return Ok(false);
+                }
+                self.mode(true);
+                self.queue_motion([x + 4., y - 3.]);
+            }
+            2 => {
+                if !self.dragging() {
+                    return Ok(false);
+                }
+                self.release();
+            }
+            4 => {
+                if !self.dragging() {
+                    return Ok(false);
+                }
+                self.cancel();
+            }
+            _ => {
+                let mut next = self.owner.clone();
+                next.swap(0, 1);
+                self.replace_scene(next, |points| gx.set_scatter3d(points, DIAMETER))?;
+            }
+        }
+        Ok(true)
+    }
     fn point_color(i: usize) -> [f32; 4] {
         [
             [1., 0.62, 0.2, 1.],

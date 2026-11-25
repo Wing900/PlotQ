@@ -135,6 +135,7 @@ struct App {
     celebrate: bool,
     picking: Option<picking::Demo>,
     soak_seconds: Option<u64>,
+    interaction_soak: Option<InteractionSoak>,
     soak_started: Option<Instant>,
     updates: u32,
     data: Option<std::path::PathBuf>,
@@ -151,6 +152,13 @@ struct App {
     smoke_exercised: bool,
     last_title: String,
     occluded: bool,
+}
+struct InteractionSoak {
+    duration: Duration,
+    started: Option<Instant>,
+    next: Instant,
+    step: u64,
+    executed: [u64; 6],
 }
 struct IdleProbe {
     deadline: Instant,
@@ -595,13 +603,60 @@ impl ApplicationHandler for App {
             assert!(now < self.smoke_deadline, "smoke watchdog expired");
         }
         let (_, timed_frame) = self.smoke_frame_limits();
-        let Some((w, gx, _)) = &mut self.state else {
+        let Some((w, gx, camera)) = &mut self.state else {
             el.set_control_flow(ControlFlow::Wait);
             return;
         };
         if let Some(demo) = &mut self.picking {
             if demo.tick(now) {
                 self.gate.mark_dirty();
+            }
+        }
+        if let Some(soak) = &mut self.interaction_soak {
+            let start = *soak.started.get_or_insert(now);
+            let elapsed = now.duration_since(start);
+            if elapsed >= soak.duration {
+                let demo = self.picking.as_ref().unwrap();
+                let (_, peak, rejected) = demo.scheduling_stats();
+                assert!(peak <= 8);
+                assert!(
+                    soak.executed.iter().all(|&count| count > 0),
+                    "incomplete mixed workload"
+                );
+                println!(
+                    "C10 interaction soak complete: elapsed_ms={} submissions={} redraw_requests={} steps={:?} motion_queue={:?} rejected={}",
+                    elapsed.as_millis(),
+                    self.total,
+                    self.gate.requests(),
+                    soak.executed,
+                    demo.scheduling_stats(),
+                    rejected
+                );
+                println!(
+                    "C10 lifetime scatter={:?}; line={:?}",
+                    gx.scatter3d_transfer_stats(),
+                    gx.line3d_transfer_stats()
+                );
+                el.exit();
+                return;
+            }
+            if now >= soak.next {
+                let size = w.inner_size();
+                if !self.occluded
+                    && size.width > 0
+                    && size.height > 0
+                    && self
+                        .picking
+                        .as_mut()
+                        .unwrap()
+                        .soak_step(soak.step, camera, size, gx)
+                        .unwrap()
+                {
+                    soak.executed[soak.step as usize % 6] += 1;
+                    self.gate.mark_dirty();
+                }
+                soak.step += 1;
+                soak.next = Instant::now() + Duration::from_millis(800);
             }
         }
         let animation =
@@ -657,6 +712,9 @@ impl ApplicationHandler for App {
             return;
         }
         let deadline = [
+            self.interaction_soak
+                .as_ref()
+                .map(|s| s.next.min(s.started.unwrap_or(now) + s.duration)),
             self.picking.as_ref().and_then(picking::Demo::next_deadline),
             self.idle_probe.as_ref().map(|p| p.deadline),
             self.smoke.then_some(self.smoke_deadline),
@@ -680,6 +738,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut args = std::env::args_os().skip(1);
     let (mut smoke, mut data, mut smoke_update) = (false, None, None);
     let mut soak_seconds = None;
+    let mut interaction_seconds = None;
     let mut celebrate = false;
     let mut picking = false;
     let mut count = 3;
@@ -709,6 +768,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
             Some("--celebrate") => celebrate = true,
             Some("--smoke") => smoke = true,
+            Some("--interaction-soak-seconds") => {
+                let seconds = args
+                    .next()
+                    .ok_or("missing interaction soak duration")?
+                    .to_str()
+                    .ok_or("invalid duration")?
+                    .parse::<u64>()?;
+                if !(10..=3600).contains(&seconds) {
+                    return Err("interaction soak duration must be 10..=3600 seconds".into());
+                }
+                interaction_seconds = Some(seconds);
+            }
             Some("--soak-seconds") => {
                 let seconds = args
                     .next()
@@ -739,6 +810,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "--picking uses its own scene; cannot combine with --celebrate or --data".into(),
         );
     }
+    if interaction_seconds.is_some() && (!picking || smoke || soak_seconds.is_some()) {
+        return Err("interaction soak requires picking and excludes other smoke/soak modes".into());
+    }
     let mut app = App {
         #[cfg(feature = "gpu-text")]
         labels: Labels::new(),
@@ -751,6 +825,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         picking: picking.then(|| picking::Demo::with_count(count, picker)),
         soak_seconds,
         soak_started: None,
+        interaction_soak: interaction_seconds.map(|seconds| InteractionSoak {
+            duration: Duration::from_secs(seconds),
+            started: None,
+            next: now,
+            step: 0,
+            executed: [0; 6],
+        }),
         updates: 0,
         data,
         smoke_update,
