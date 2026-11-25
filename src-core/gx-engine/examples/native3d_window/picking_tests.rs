@@ -382,3 +382,63 @@ fn pointer_changes_reuse_projection_and_owner_update_invalidates() {
     d.hover(Demo::camera(), PhysicalSize::new(961, 720), [420., 300.]);
     assert_eq!(d.projection_builds, 3);
 }
+
+#[test]
+fn replacement_is_transactional_and_old_reply_cannot_mutate_reordered_scene() {
+    let mut d = Demo::new();
+    start(&mut d, [10., 20.]);
+    let now = Instant::now();
+    d.release_at(now);
+    let pending = d.editor.preview();
+    let old = d.owner.clone();
+    let mut invalid = old.clone();
+    invalid[1] = invalid[0];
+    assert!(
+        d.replace_scene(invalid, |_| panic!("invalid input reached renderer"))
+            .is_err()
+    );
+    let mut nonfinite = old.clone();
+    nonfinite[0].xyz[0] = f64::NAN;
+    assert!(
+        d.replace_scene(nonfinite, |_| panic!("nonfinite input reached renderer"))
+            .is_err()
+    );
+    let mut next = old.clone();
+    next.swap(0, 2);
+    assert!(
+        d.replace_scene(next.clone(), |_| Err(RenderError::InvalidSize))
+            .is_err()
+    );
+    assert_eq!(d.owner, old);
+    assert_eq!(d.editor.preview(), pending);
+    assert_eq!(d.refs.link_count(), 2);
+    let baseline = d.line_base;
+    d.replace_scene(next.clone(), |points| {
+        assert_eq!(points[0].xyz, old[2].xyz);
+        Ok(())
+    })
+    .unwrap();
+    assert_eq!(d.slots[&41], 2);
+    assert!(!d.active());
+    assert!(d.projection.is_none());
+    assert_eq!(d.refs.link_count(), 0);
+    assert_eq!(d.line_base, baseline);
+    assert!(d.editor.begin(next[2]));
+    let new_edit = d.editor.preview();
+    assert!(!d.tick(now + DELAY));
+    assert_eq!(d.editor.preview(), new_edit);
+    assert_eq!(d.owner, next);
+}
+
+#[test]
+fn replacement_does_not_readmit_retired_ids() {
+    let mut d = Demo::new();
+    let old = d.owner.clone();
+    let next = vec![old[0], Snapshot { id: 100, ..old[1] }];
+    d.replace_scene(next.clone(), |_| Ok(())).unwrap();
+    assert!(
+        d.replace_scene(old, |_| panic!("retired ID reached renderer"))
+            .is_err()
+    );
+    assert_eq!(d.owner, next);
+}

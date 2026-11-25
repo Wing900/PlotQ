@@ -464,6 +464,7 @@ impl ApplicationHandler for App {
                                 assert_eq!(draw(gx, *camera).unwrap(), PresentOutcome::Submitted);
                                 (gx.scatter3d_transfer_stats(), gx.line3d_transfer_stats())
                             });
+                            demo.smoke_replace_scene(gx).unwrap();
                         }
                         if let Some(demo) = &mut self.picking
                             && demo.fixture_len() != 3

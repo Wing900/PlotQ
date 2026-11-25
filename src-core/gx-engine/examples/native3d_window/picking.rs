@@ -13,7 +13,7 @@ use matplotlib_gx_core::{
 };
 use std::{
     cell::{Cell, RefCell},
-    collections::{BTreeSet, HashMap, VecDeque},
+    collections::{BTreeSet, HashMap, HashSet, VecDeque},
     time::Duration,
 };
 #[cfg(test)]
@@ -68,6 +68,7 @@ enum Projected {
 pub(super) struct Demo {
     owner: Vec<Snapshot>,
     slots: HashMap<u64, usize>,
+    retired: HashSet<u64>,
     generation: u64,
     picker: Picker,
     projection: Option<(HoverStamp, Projected)>,
@@ -132,6 +133,7 @@ impl Demo {
             line_base: [positions[0], positions[1]],
             owner,
             slots,
+            retired: HashSet::new(),
             generation: 0,
             picker,
             projection: None,
@@ -556,6 +558,86 @@ impl Demo {
             }
         }
     }
+    // The renderer callback must atomically install the prepared scatter or
+    // leave the old resident object intact. Line topology is unchanged.
+    fn replace_scene(
+        &mut self,
+        owner: Vec<Snapshot>,
+        install: impl FnOnce(&[Scatter3dPoint]) -> Result<(), RenderError>,
+    ) -> Result<(), RenderError> {
+        const MAX_POINTS: usize = 1_000_000;
+        const MAX_RETIRED: usize = 2_000_000;
+        let reject = |msg: &str| RenderError::Scatter3d(msg.into());
+        if !(2..=MAX_POINTS).contains(&owner.len()) {
+            return Err(reject("scene requires 2..=1000000 points"));
+        }
+        let generation = self
+            .generation
+            .checked_add(1)
+            .ok_or_else(|| reject("scene generation exhausted"))?;
+        let mut slots = HashMap::with_capacity(owner.len());
+        for (i, s) in owner.iter().enumerate() {
+            if !s.xyz.iter().all(|v| v.is_finite())
+                || self.retired.contains(&s.id)
+                || slots.insert(s.id, i).is_some()
+            {
+                return Err(reject("nonfinite coordinate, retired ID or duplicate ID"));
+            }
+        }
+        let retired_now = || {
+            self.slots
+                .keys()
+                .copied()
+                .filter(|id| !slots.contains_key(id))
+        };
+        if retired_now().count() > MAX_RETIRED - self.retired.len() {
+            return Err(reject("retired point ID budget exhausted"));
+        }
+        let points: Vec<_> = owner
+            .iter()
+            .enumerate()
+            .map(|(i, s)| Scatter3dPoint {
+                xyz: s.xyz,
+                rgba: Self::point_color(i),
+            })
+            .collect();
+        install(&points)?;
+        self.retired.extend(retired_now());
+        self.cancel();
+        self.timed_smoke = None;
+        self.refs.clear();
+        self.projection = None;
+        self.owner = owner;
+        self.slots = slots;
+        self.generation = generation;
+        self.dirty.get_mut().clear();
+        self.overlay.set(Some((None, None)));
+        self.status = "Scene replaced";
+        Ok(())
+    }
+    pub(super) fn smoke_replace_scene(
+        &mut self,
+        gx: &mut SurfaceRenderer<'_>,
+    ) -> Result<(), RenderError> {
+        let mut next = self.owner.clone();
+        next.swap(0, 2);
+        let before = gx.scatter3d_transfer_stats();
+        self.replace_scene(next, |points| gx.set_scatter3d(points, DIAMETER))?;
+        let delta = gx.scatter3d_transfer_stats().delta_since(before);
+        assert_eq!(delta.map(|d| d.source_bytes), Some(96));
+        assert_eq!(self.slots[&41], 2);
+        println!(
+            "C10 resident scene replacement: reordered IDs, 96 source bytes, detached references"
+        );
+        Ok(())
+    }
+    fn point_color(i: usize) -> [f32; 4] {
+        [
+            [1., 0.62, 0.2, 1.],
+            [0.32, 0.82, 1., 1.],
+            [0.35, 1., 0.5, 1.],
+        ][i % 3]
+    }
     fn install_owner(&mut self, snapshot: Snapshot) {
         let i = self.slots[&snapshot.id];
         if self.owner[i] != snapshot {
@@ -619,11 +701,7 @@ impl Demo {
             rgba: if selected == Some(self.owner[i].id) {
                 [1.; 4]
             } else {
-                [
-                    [1., 0.62, 0.2, 1.],
-                    [0.32, 0.82, 1., 1.],
-                    [0.35, 1., 0.5, 1.],
-                ][i % 3]
+                Self::point_color(i)
             },
         };
         let mut dirty = self.dirty.borrow_mut();

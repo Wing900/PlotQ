@@ -59,6 +59,12 @@
 
 [原始数据](c10-data/scale-cold-overlap.csv)。复跑：`cargo run -p matplotlib-gx-core --offline --release --example c10_interaction_probe -- --cold-overlap`。
 
+## 场景替换
+
+窗口适配层先校验快照及 ID，再安装 resident scatter；成功后才取消旧编辑、丢弃待处理移动/候选/投影缓存，并解除线槽引用。保留仍在场景中的稳定 ID，禁止重新接纳已退役 ID（会话上限 200 万退役 ID，超过即拒绝替换）。拒绝重复 ID、非有限坐标和渲染器安装错误时保留原状态。旧确认仍走原请求验证，无法覆盖换场后的新编辑。线拓扑及最后权威坐标保持不变；此接口未扩展到 Python 或 CSV。
+
+窗口控制器回归覆盖重复 ID、非有限坐标、注入安装失败、重排、解绑、迟到确认及退役 ID；DX12 三点重排真实安装写入 96 字节 scatter source，随后完成延迟确认和受控空闲。见 `output/c10-interaction/scene-replace-{red,window}.log`。
+
 ## 未关闭
 
-真实 OS 输入到提交的 P95、通用场景替换与预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
+真实 OS 输入到提交的 P95、资源预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
