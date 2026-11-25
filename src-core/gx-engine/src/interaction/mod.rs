@@ -16,3 +16,8 @@ mod motion_tests;
 pub use selection::Candidates;
 #[cfg(test)]
 mod tests;
+
+mod screen_index;
+pub use screen_index::{PickError, ScreenIndex, ScreenPoint, linear_pick};
+#[cfg(test)]
+mod screen_index_tests;

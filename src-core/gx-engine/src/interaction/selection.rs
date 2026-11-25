@@ -1,9 +1,10 @@
-/// Small hit-candidate set in front-to-back selection order.
+use std::collections::HashSet;
+
+/// Hit-candidate set in front-to-back selection order.
 ///
 /// Input IDs must already be hit-filtered and ordered exactly like drawing
 /// (back-to-front). This is a policy layer, not a projection/spatial index.
 /// Hosts discard this set on pointer, camera, viewport or data changes.
-/// Linear de-duplication is intended for small overlap sets, not full datasets.
 #[derive(Default, Debug)]
 pub struct Candidates {
     ids: Vec<u64>,
@@ -13,8 +14,9 @@ impl Candidates {
     /// Reverse actual draw order and remove duplicate identities.
     pub fn new(back_to_front: &[u64]) -> Self {
         let mut ids = Vec::new();
+        let mut seen = HashSet::new();
         for &id in back_to_front.iter().rev() {
-            if !ids.contains(&id) {
+            if seen.insert(id) {
                 ids.push(id);
             }
         }
