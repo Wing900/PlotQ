@@ -1,5 +1,7 @@
 # 一个月实施计划与 70% 完成度口径
 
+> **当前排程更新：C09 原生桌面 3D 首版已结项 → C10 原生交互模块（实验中）→ C07 Python 产品接入。** C10 范围、阶段和验收见 [32：原生交互模块与数据编辑协议](32-c10-native-interaction.md)，首轮执行见 [C10 实验计划](../docs/superpowers/plans/2026-11-25-c10-interaction-experiments.md)。用户已授权本轮相关 Rust/GPU 实验。C09 已退出 Agg 像素与严格 Painter 兼容，完成范围以 [C09 结项报告](../reports/c09-native3d-closure.md) 为准；CSV 散点入口不等于完整 Python 产品接入。以下旧排程及 C09 兼容条款保留为历史，冲突时以此更新及 C10 专项计划为准。新增 C10 不沿用历史权重推算完成百分比。
+
 > 2026-11-14 用户最新排程：重新优先极限速度，C05/C06暂缓；执行 [GX-E6 CPU Prepare计划](18-cached-dense-batch-prepare-plan.md)，由一位新助手实验连续索引、逻辑batch缓存和融合准备，目标prepare≤1 ms。C04边界与验收继续必做，2 ms完整帧目标独立跟踪，C01–C09范围不变。
 
 2026-11-13 下一项性能任务按 [15：单人短线 instancing 实验](15-short-line-instancing-experiment.md) 执行：只安排一位负责人，产品冻结；比较逐Artist与连续实例化提交，定位CPU/GPU成本，交付可视化。实验有效后再审查产品化；计划本身不授权运行测试，不改变C03/C04/C09完成度。

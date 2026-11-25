@@ -1,5 +1,7 @@
 # GX 开发手册
 
+**当前入口：C09 原生桌面 3D 首版已结项，开始 [C10 原生交互模块实验](32-c10-native-interaction.md)，C07 Python 产品接入后移。** 参考 [C09 结项报告](../reports/c09-native3d-closure.md)、[C10 首轮执行计划](../docs/superpowers/plans/2026-11-25-c10-interaction-experiments.md)。本轮用户已明确授权相关实验和回归；下方保留历史阶段记录。
+
 **原生二维图元底座已收口：[31：原生二维图元底座收口](31-native-primitives-closure.md)。** 执行任务书见 [原生二维图元底座执行任务书](../tmp/native-primitives-closure/task.md)，本轮结果见 [收口报告](../reports/2026-11-17-native-primitives-closure.md)。状态为 **STATIC_CHECKED / RUNTIME_NOT_RUN**：静态复审判定首次交付的 Marker 不可用，已按 R1–R6 返工，协议文档为 `output/2026-11-17/native-primitives-closure-01/marker-contract.md`。C07 后置，玩具停止投入；旧文档的默认运行授权不覆盖用户最新“未经要求不启动测试”的约束。
 
 本目录使用 Markdown，名称 `docx/` 按项目约定保留。面向第一次接手项目的开发者，也作为每日开发入口。
