@@ -1,46 +1,81 @@
-//! Example-only preview and commit boundary. The renderer never owns the source edit.
+//! Window adapter and simulated asynchronous owner, not a Python data source.
 use super::*;
-use matplotlib_gx_core::solve::camera3d::{divide_clip, solve_camera3d};
+use matplotlib_gx_core::{
+    interaction::{Candidates, Editor, Phase, Proposal, Reply, Resolution, Snapshot},
+    solve::{
+        camera3d::{divide_clip, solve_camera3d},
+        scatter3d::DepthOrder,
+    },
+};
+use std::{collections::VecDeque, time::Duration};
+#[cfg(test)]
+#[path = "picking_tests.rs"]
+mod protocol_tests;
 
 type Xyz = [f64; 3];
 type Pixel = [f64; 2];
 const DIAMETER: f32 = 22.;
-
+const DELAY: Duration = Duration::from_millis(600);
 #[derive(Clone, Copy)]
-struct Proposal {
-    id: usize,
-    base: u64,
-    xyz: Xyz,
+enum OwnerMode {
+    Accept,
+    Reject,
+    Correct,
 }
-struct Preview {
-    proposal: Proposal,
+struct Drag {
     anchor: Xyz,
     press: Pixel,
     basis: [Xyz; 2],
 }
+struct Scheduled {
+    due: Instant,
+    proposal: Proposal,
+    mode: OwnerMode,
+}
+#[derive(PartialEq)]
+struct HoverStamp {
+    matrix: [[f64; 4]; 4],
+    origin: Xyz,
+    size: [u32; 2],
+    pixel: Pixel,
+    data: [Snapshot; 3],
+}
 pub(super) struct Demo {
-    committed: [Xyz; 2],
-    revision: u64,
-    preview: Option<Preview>,
-    accept: bool,
+    owner: [Snapshot; 3],
+    editor: Editor,
+    drag: Option<Drag>,
+    replies: VecDeque<Scheduled>,
+    mode: OwnerMode,
+    candidates: Candidates,
+    hover_stamp: Option<HoverStamp>,
+    timed_smoke: Option<(Instant, u64)>,
+    timed_complete: bool,
     pub(super) status: &'static str,
 }
-
 fn dot(a: Xyz, b: Xyz) -> f64 {
     (0..3).map(|i| a[i] * b[i]).sum()
 }
 fn cross(a: Xyz, b: Xyz) -> Xyz {
     std::array::from_fn(|i| a[(i + 1) % 3] * b[(i + 2) % 3] - a[(i + 2) % 3] * b[(i + 1) % 3])
 }
-
 impl Demo {
     pub(super) fn new() -> Self {
+        let positions = [[-0.65, -0.25, 0.], [0.65, 0.25, 0.], [0.25, -0.6, 0.4]];
         Self {
-            committed: [[-0.65, -0.25, 0.], [0.65, 0.25, 0.]],
-            revision: 0,
-            preview: None,
-            accept: true,
-            status: "Accept mode",
+            owner: std::array::from_fn(|i| Snapshot {
+                id: 41 + i as u64,
+                revision: 0,
+                xyz: positions[i],
+            }),
+            editor: Editor::default(),
+            drag: None,
+            replies: VecDeque::new(),
+            mode: OwnerMode::Accept,
+            candidates: Candidates::default(),
+            hover_stamp: None,
+            timed_smoke: None,
+            timed_complete: false,
+            status: "A accept / D reject / C correct; 600 ms owner",
         }
     }
     pub(super) fn camera() -> Camera3dRequest {
@@ -56,11 +91,32 @@ impl Demo {
         }
     }
     pub(super) fn active(&self) -> bool {
-        self.preview.is_some()
+        self.editor.phase() != Phase::Idle
+    }
+    pub(super) fn dragging(&self) -> bool {
+        self.editor.phase() == Phase::Dragging
+    }
+    pub(super) fn selected(&self) -> Option<u64> {
+        self.editor
+            .preview()
+            .map(|p| p.base.id)
+            .or_else(|| self.candidates.selected())
     }
     pub(super) fn mode(&mut self, accept: bool) {
-        self.accept = accept;
+        self.mode = if accept {
+            OwnerMode::Accept
+        } else {
+            OwnerMode::Reject
+        };
         self.status = if accept { "Accept mode" } else { "Reject mode" };
+    }
+    pub(super) fn correct(&mut self) {
+        self.mode = OwnerMode::Correct;
+        self.status = "Correct mode: owner clamps Z=0";
+    }
+    pub(super) fn invalidate_selection(&mut self) {
+        self.hover_stamp = None;
+        self.candidates = Candidates::default();
     }
     fn project(
         camera: &matplotlib_gx_core::solve::camera3d::Camera3d,
@@ -74,29 +130,76 @@ impl Demo {
             z,
         ])
     }
+    pub(super) fn hover(
+        &mut self,
+        request: Camera3dRequest,
+        size: PhysicalSize<u32>,
+        pixel: Pixel,
+    ) {
+        if self.active() {
+            return;
+        }
+        if size.width == 0 || size.height == 0 || pixel.iter().any(|v| !v.is_finite()) {
+            self.invalidate_selection();
+            return;
+        }
+        let Ok(camera) = solve_camera3d(request) else {
+            self.invalidate_selection();
+            return;
+        };
+        let stamp = HoverStamp {
+            matrix: camera.local_to_clip_matrix(),
+            origin: camera.data_origin(),
+            size: [size.width, size.height],
+            pixel,
+            data: self.owner,
+        };
+        if self.hover_stamp.as_ref() == Some(&stamp) {
+            return;
+        }
+        self.invalidate_selection();
+        let mut order = DepthOrder::new(self.owner.map(|s| s.xyz).to_vec()).unwrap();
+        if order.update(&camera).is_none() {
+            return;
+        }
+        let ids: Vec<_> = order
+            .indices()
+            .iter()
+            .filter_map(|&i| {
+                let s = self.owner[i as usize];
+                let [x, y, _] = Self::project(&camera, size, s.xyz)?;
+                ((x - pixel[0]).hypot(y - pixel[1]) <= f64::from(DIAMETER) / 2. + 3.)
+                    .then_some(s.id)
+            })
+            .collect();
+        self.candidates = Candidates::new(&ids);
+        self.hover_stamp = Some(stamp);
+    }
+    pub(super) fn cycle(&mut self) {
+        if !self.active() {
+            self.candidates.cycle();
+            self.status = "Candidate cycled; click to drag highlighted point";
+        }
+    }
     pub(super) fn press(
         &mut self,
         request: Camera3dRequest,
         size: PhysicalSize<u32>,
         press: Pixel,
     ) -> Option<()> {
-        if size.width == 0 || size.height == 0 {
+        if self.active() {
             return None;
         }
+        self.hover(request, size, press);
+        let id = self.candidates.selected()?;
+        let base = *self.owner.iter().find(|s| s.id == id)?;
         let camera = solve_camera3d(request).ok()?;
-        let (id, _) = self
-            .committed
-            .iter()
-            .enumerate()
-            .filter_map(|(id, &xyz)| {
-                let [x, y, z] = Self::project(&camera, size, xyz)?;
-                ((x - press[0]).hypot(y - press[1]) <= f64::from(DIAMETER) / 2. + 3.)
-                    .then_some((id, z))
-            })
-            .min_by(|a, b| a.1.total_cmp(&b.1).then(a.0.cmp(&b.0)))?;
-        let anchor = self.committed[id];
+        // Screen-plane inverse is validated for this orthographic demo only.
+        if !matches!(request.projection, Projection3d::Orthographic) {
+            return None;
+        }
         let m = camera.local_to_clip_matrix();
-        let w = camera.project_homogeneous(anchor)?[3];
+        let w = camera.project_homogeneous(base.xyz)?[3];
         let [x, y, z] = [0, 1, 2].map(|r| [m[r][0], m[r][1], m[r][2]]);
         let bx = cross(y, z);
         let by = cross(z, x);
@@ -108,13 +211,11 @@ impl Demo {
             bx.map(|v| v / det * w / (4. * f64::from(size.width))),
             by.map(|v| -v / det * w / (4. * f64::from(size.height))),
         ];
-        self.preview = Some(Preview {
-            proposal: Proposal {
-                id,
-                base: self.revision,
-                xyz: anchor,
-            },
-            anchor,
+        if !self.editor.begin(base) {
+            return None;
+        }
+        self.drag = Some(Drag {
+            anchor: base.xyz,
             press,
             basis,
         });
@@ -122,51 +223,176 @@ impl Demo {
         Some(())
     }
     pub(super) fn motion(&mut self, pixel: Pixel) {
-        if let Some(p) = &mut self.preview {
-            let [dx, dy] = std::array::from_fn(|i| pixel[i] - p.press[i]);
-            p.proposal.xyz =
-                std::array::from_fn(|i| p.anchor[i] + dx * p.basis[0][i] + dy * p.basis[1][i]);
-        }
+        let Some(p) = &self.drag else {
+            return;
+        };
+        let [dx, dy] = std::array::from_fn(|i| pixel[i] - p.press[i]);
+        self.editor.motion(std::array::from_fn(|i| {
+            p.anchor[i] + dx * p.basis[0][i] + dy * p.basis[1][i]
+        }));
     }
     pub(super) fn cancel(&mut self) {
-        self.preview = None;
+        self.editor.cancel();
+        self.drag = None;
+        self.invalidate_selection();
         self.status = "Cancelled";
+        // Keep scheduled replies so the harness can demonstrate late-result safety.
     }
     pub(super) fn release(&mut self) {
-        if let Some(p) = self.preview.take() {
-            let proposal = p.proposal;
-            self.status = self.submit(proposal);
+        self.release_at(Instant::now());
+    }
+    fn release_at(&mut self, now: Instant) {
+        if let Some(proposal) = self.editor.release() {
+            self.drag = None;
+            self.replies.push_back(Scheduled {
+                due: now + DELAY,
+                proposal,
+                mode: self.mode,
+            });
+            self.status = "Pending owner (600 ms); Esc cancels";
+        }
+    }
+    pub(super) fn begin_timed_smoke(
+        &mut self,
+        request: Camera3dRequest,
+        size: PhysicalSize<u32>,
+        now: Instant,
+    ) {
+        // Acquisition may skip while the window's submitted-frame count stays 30.
+        if self.timed_smoke.is_some() || self.timed_complete {
+            return;
+        }
+        assert!(!self.active());
+        self.mode = OwnerMode::Correct;
+        let camera = solve_camera3d(request).unwrap();
+        let [x, y, _] = Self::project(&camera, size, self.owner[1].xyz).unwrap();
+        self.press(request, size, [x, y]).unwrap();
+        assert_eq!(self.editor.preview().unwrap().base.id, 42);
+        self.motion([x + 25., y - 20.]);
+        self.release_at(now);
+        self.timed_smoke = Some((now, self.editor.preview().unwrap().request));
+    }
+    pub(super) fn timed_finished(&self) -> bool {
+        self.timed_complete
+    }
+    pub(super) fn tick(&mut self, now: Instant) -> bool {
+        let mut changed = false;
+        while self.replies.front().is_some_and(|r| r.due <= now) {
+            let Scheduled {
+                proposal: p, mode, ..
+            } = self.replies.pop_front().unwrap();
+            // Simulated owner policy creates an authoritative reply; core only validates.
+            let reply = if matches!(mode, OwnerMode::Reject) {
+                Reply::Reject
+            } else {
+                let xyz = if matches!(mode, OwnerMode::Correct) {
+                    [p.xyz[0], p.xyz[1], 0.]
+                } else {
+                    p.xyz
+                };
+                match p.base.revision.checked_add(1) {
+                    Some(revision) => Reply::Accept(Snapshot {
+                        revision,
+                        xyz,
+                        ..p.base
+                    }),
+                    None => Reply::Reject,
+                }
+            };
+            let current = self.owner.iter().find(|s| s.id == p.base.id).copied();
+            let result = self.editor.resolve(p.request, current, reply);
+            if let Some((start, request)) = self
+                .timed_smoke
+                .filter(|(_, request)| *request == p.request)
+            {
+                assert_eq!(request, p.request);
+                assert!(now.duration_since(start) >= DELAY);
+                assert!(matches!(result,Resolution::Accepted(s) if s.xyz[2]==0.));
+                self.timed_complete = true;
+                self.timed_smoke = None;
+                println!(
+                    "C10 live event-loop owner confirmation after {:.1} ms (timer observation, not display latency)",
+                    now.duration_since(start).as_secs_f64() * 1000.
+                );
+            }
+            match result {
+                Resolution::Accepted(s) => {
+                    *self.owner.iter_mut().find(|o| o.id == s.id).unwrap() = s;
+                    self.status = if matches!(mode, OwnerMode::Correct) {
+                        "Corrected"
+                    } else {
+                        "Accepted"
+                    };
+                }
+                Resolution::Ignored => {
+                    println!("ignored late/unknown owner reply {}", p.request);
+                    continue;
+                }
+                Resolution::Rejected => self.status = "Rejected",
+                Resolution::Stale => self.status = "Stale",
+                Resolution::Deleted => self.status = "Deleted",
+                Resolution::Invalid => self.status = "Invalid owner reply",
+            }
+            changed = true;
+            self.invalidate_selection();
             println!(
-                "{}: point {} @ rev {}, proposed {:?}, committed {:?}",
-                self.status, proposal.id, proposal.base, proposal.xyz, self.committed[proposal.id]
+                "C10 request {} point {}: {:?}",
+                p.request, p.base.id, result
             );
         }
+        changed
     }
-    fn submit(&mut self, p: Proposal) -> &'static str {
-        if p.base != self.revision {
-            return "Stale";
+    pub(super) fn external_update(&mut self) {
+        // Simulated source update; cancel immediately rather than waiting for reply.
+        let s = &mut self.owner[0];
+        if let Some(revision) = s.revision.checked_add(1) {
+            s.revision = revision;
+            s.xyz[2] += 0.1;
         }
-        if !self.accept || p.xyz.iter().any(|v| !v.is_finite()) {
-            return "Rejected";
+        let current = self
+            .editor
+            .preview()
+            .and_then(|p| self.owner.iter().find(|s| s.id == p.base.id).copied());
+        if self.editor.invalidate(current) {
+            self.drag = None;
         }
-        if p.xyz == self.committed[p.id] {
-            return "Unchanged";
-        }
-        self.committed[p.id] = p.xyz;
-        self.revision += 1;
-        "Accepted"
+        self.invalidate_selection();
+        self.status = "External owner update";
     }
-    fn display(&self) -> [Xyz; 2] {
-        let mut points = self.committed;
-        if let Some(p) = &self.preview {
-            points[p.proposal.id] = p.proposal.xyz;
+    pub(super) fn overlap(&mut self, request: Camera3dRequest) {
+        if self.active() {
+            return;
+        }
+        let Ok(camera) = solve_camera3d(request) else {
+            return;
+        };
+        let m = camera.local_to_clip_matrix();
+        let ray = cross([m[0][0], m[0][1], m[0][2]], [m[1][0], m[1][1], m[1][2]]);
+        let length = dot(ray, ray).sqrt();
+        if !length.is_finite() || length == 0. {
+            return;
+        }
+        self.owner[2].xyz = std::array::from_fn(|i| self.owner[0].xyz[i] + 0.45 * ray[i] / length);
+        self.owner[2].revision += 1;
+        self.invalidate_selection();
+        self.status = "A/C overlap: hover then Tab to cycle";
+    }
+    fn display(&self) -> [Xyz; 3] {
+        let mut points = self.owner.map(|s| s.xyz);
+        if let Some(p) = self.editor.preview() {
+            if let Some(i) = self.owner.iter().position(|s| s.id == p.base.id) {
+                points[i] = p.xyz;
+            }
         }
         points
     }
     pub(super) fn upload(&self, gx: &mut SurfaceRenderer<'_>) -> Result<(), RenderError> {
         let points = self.display();
+        // Explicit shared endpoint mapping: the line references data IDs 41 and 42.
+        let endpoints =
+            [41, 42].map(|id| points[self.owner.iter().position(|s| s.id == id).unwrap()]);
         gx.set_line3d(
-            &points,
+            &endpoints,
             Stroke3dStyle {
                 width_px: 3.,
                 rgb_srgb: [0.72, 0.83, 1.],
@@ -174,15 +400,22 @@ impl Demo {
                 projected_bounds: [[-0.125, 0.125]; 2],
             },
         )?;
+        let selected = self
+            .editor
+            .preview()
+            .map(|p| p.base.id)
+            .or_else(|| self.candidates.selected());
         gx.set_scatter3d(
-            &std::array::from_fn::<_, 2, _>(|id| Scatter3dPoint {
-                xyz: points[id],
-                rgba: if self.preview.as_ref().is_some_and(|p| p.proposal.id == id) {
-                    [1., 1., 1., 1.]
-                } else if id == 0 {
-                    [1., 0.62, 0.2, 1.]
+            &std::array::from_fn::<_, 3, _>(|i| Scatter3dPoint {
+                xyz: points[i],
+                rgba: if selected == Some(self.owner[i].id) {
+                    [1.; 4]
                 } else {
-                    [0.32, 0.82, 1., 1.]
+                    [
+                        [1., 0.62, 0.2, 1.],
+                        [0.32, 0.82, 1., 1.],
+                        [0.35, 1., 0.5, 1.],
+                    ][i]
                 },
             }),
             DIAMETER,
@@ -194,73 +427,74 @@ impl Demo {
         size: PhysicalSize<u32>,
         mut frame: impl FnMut(&Self),
     ) {
-        let start = self.committed;
+        let now = Instant::now();
+        let start = self.owner;
         let camera = solve_camera3d(request).unwrap();
-        let [x, y, z] = Self::project(&camera, size, start[0]).unwrap();
+        let [x, y, z] = Self::project(&camera, size, start[0].xyz).unwrap();
         assert!(self.press(request, size, [0., 0.]).is_none());
         self.press(request, size, [x, y]).unwrap();
         self.motion([x + 60., y - 40.]);
-        assert_eq!(self.committed, start);
         let [px, py, pz] = Self::project(&camera, size, self.display()[0]).unwrap();
         assert!(
             (px - x - 60.).abs() < 1e-8 && (py - y + 40.).abs() < 1e-8 && (pz - z).abs() < 1e-8
         );
-        assert_eq!(self.display()[1], start[1]);
+        assert_eq!(self.owner, start);
+        assert_eq!(self.display()[1], start[1].xyz);
         frame(self);
-        self.release();
-        assert_eq!(self.status, "Accepted");
-        assert_ne!(self.committed[0], start[0]);
-        assert_eq!(self.committed[1], start[1]);
+        self.release_at(now);
+        assert_eq!(self.editor.phase(), Phase::Pending);
         frame(self);
-        let [x, y, _] = Self::project(&camera, size, self.committed[0]).unwrap();
-        self.press(request, size, [x, y]).unwrap();
-        self.motion([x - 40., y + 90.]);
-        self.mode(false);
-        let accepted = self.committed;
-        self.release();
-        assert_eq!(self.status, "Rejected");
-        assert_eq!(self.display(), accepted);
+        assert!(self.tick(now + DELAY));
+        assert_ne!(self.owner[0], start[0]);
         frame(self);
-        self.mode(true);
+        let accepted = self.owner;
+        for mode in [OwnerMode::Reject, OwnerMode::Correct] {
+            self.mode = mode;
+            let [x, y, _] = Self::project(&camera, size, self.owner[0].xyz).unwrap();
+            self.press(request, size, [x, y]).unwrap();
+            self.motion([x - 35., y + 25.]);
+            self.release_at(now);
+            frame(self);
+            self.tick(now + DELAY);
+            frame(self);
+            if matches!(mode, OwnerMode::Reject) {
+                assert_eq!(self.owner, accepted);
+            } else {
+                assert_eq!(self.owner[0].xyz[2], 0.);
+            }
+        }
+        self.mode = OwnerMode::Accept;
+        let [x, y, _] = Self::project(&camera, size, self.owner[0].xyz).unwrap();
         self.press(request, size, [x, y]).unwrap();
-        self.motion([x - 40., y + 90.]);
-        self.revision += 1; // Simulate a newer owner snapshot arriving mid-drag.
-        self.release();
-        assert_eq!(self.status, "Stale");
-        assert_eq!(self.display(), accepted);
-        self.press(request, size, [x, y]).unwrap();
-        self.motion([x - 40., y + 90.]);
+        self.motion([x + 15., y]);
+        self.release_at(now);
+        self.external_update();
+        let external = self.owner;
+        assert!(!self.tick(now + DELAY));
+        assert_eq!(self.owner, external);
+        frame(self);
+        self.press(
+            request,
+            size,
+            Self::project(&camera, size, self.owner[0].xyz).unwrap()[..2]
+                .try_into()
+                .unwrap(),
+        )
+        .unwrap();
+        self.release_at(now);
         self.cancel();
-        assert_eq!(self.display(), accepted);
+        assert!(!self.tick(now + DELAY));
         frame(self);
+        self.overlap(request);
+        let [x, y, _] = Self::project(&camera, size, self.owner[0].xyz).unwrap();
+        self.hover(request, size, [x, y]);
+        let top = self.candidates.selected();
+        frame(self);
+        self.cycle();
+        assert_ne!(self.candidates.selected(), top);
+        frame(self);
+        println!(
+            "C10 delayed accept/reject/correct/cancel/external-update and overlap cycling smoke passed"
+        );
     }
-}
-
-#[cfg(test)]
-#[test]
-fn preview_accept_reject_stale_cancel() {
-    Demo::new().exercise(Demo::camera(), PhysicalSize::new(960, 720), |_| {});
-}
-
-#[cfg(test)]
-#[test]
-fn moving_mouse_up_moves_rendered_point_up() {
-    let request = Demo::camera();
-    let camera = solve_camera3d(request).unwrap();
-    let size = PhysicalSize::new(960, 720);
-    // Match points.wgsl followed by the GPU's top-left viewport transform.
-    let rendered_pixel = |xyz| {
-        let [x, y, _, w] = camera.project_homogeneous(xyz).unwrap();
-        [(8. * x / w + 1.) * 480., (1. - 8. * y / w) * 360.]
-    };
-    let mut demo = Demo::new();
-    // Use a clearly off-center point so a mirrored hit test also fails.
-    demo.committed[0][2] = 0.8;
-    let [x, y] = rendered_pixel(demo.committed[0]);
-    assert!((y - 360.).abs() > 14.);
-    demo.press(request, size, [x, y]).unwrap();
-    demo.motion([x, y - 50.]);
-    let [px, py] = rendered_pixel(demo.display()[0]);
-    assert!((px - x).abs() < 1e-8);
-    assert!((py - (y - 50.)).abs() < 1e-8);
 }

@@ -2,7 +2,7 @@
 
 ## 1. 状态与排程
 
-状态：**EXPERIMENTING**。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
+状态：**EXPERIMENTING / WINDOW_PROTOCOL_INTEGRATED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。C10.4–C10.7 的局部更新、按需重绘、规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
 
 设计输入为用户提供的交互技术调研，持久副本见 [参考资料](../reports/c10-interaction-design-input.md)。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
 
@@ -19,7 +19,7 @@
 - 当前原生层叠规则沿用 C09：曲面内部深度，线/点作为叠层。不得将此规则宣称为完整 Matplotlib Painter 或跨图元深度兼容。
 - Rust 核心不依赖 winit、Python 或同步 GPU 回读。宿主转发物理像素输入，渲染负责显示，拥有者负责业务确认。
 
-## 3. 目标模块边界（实验确认后建立）
+## 3. 模块边界（交互协议已建立，其余按阶段接入）
 
 | 位置 | 负责 | 禁止 |
 |---|---|---|

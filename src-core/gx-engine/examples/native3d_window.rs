@@ -200,19 +200,24 @@ impl ApplicationHandler for App {
             return;
         }
         match event {
-            WindowEvent::CloseRequested => el.exit(),
-            WindowEvent::Resized(s) => {
-                if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+            WindowEvent::CloseRequested => {
+                if let Some(demo) = &mut self.picking {
                     demo.cancel();
-                    self.drag = false;
+                }
+                el.exit();
+            }
+            WindowEvent::Resized(s) => {
+                self.drag = false;
+                if let Some(demo) = &mut self.picking {
+                    demo.cancel();
                     demo.upload(gx).unwrap();
                 }
                 gx.resize(s.width, s.height).unwrap();
             }
-            WindowEvent::Focused(false) => {
+            WindowEvent::Focused(false) | WindowEvent::ScaleFactorChanged { .. } => {
                 self.drag = false;
                 self.cursor = None;
-                if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
+                if let Some(demo) = &mut self.picking {
                     demo.cancel();
                     demo.upload(gx).unwrap();
                 }
@@ -227,6 +232,7 @@ impl ApplicationHandler for App {
                     if self.drag {
                         if let Some((x, y)) = self.cursor {
                             if demo.press(*camera, w.inner_size(), [x, y]).is_some() {
+                                self.spin = false;
                                 demo.upload(gx).unwrap();
                             }
                         }
@@ -238,8 +244,10 @@ impl ApplicationHandler for App {
             }
             WindowEvent::CursorMoved { position, .. } => {
                 if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
-                    demo.motion([position.x, position.y]);
-                    demo.upload(gx).unwrap();
+                    if demo.dragging() {
+                        demo.motion([position.x, position.y]);
+                        demo.upload(gx).unwrap();
+                    }
                 } else if let Some((x, y)) = self.cursor.filter(|_| self.drag) {
                     camera.azim_deg += (position.x - x) * 0.35;
                     camera.elev_deg = (camera.elev_deg + (position.y - y) * 0.3).clamp(-89., 89.);
@@ -259,7 +267,11 @@ impl ApplicationHandler for App {
                 if event.state == ElementState::Pressed && !event.repeat =>
             {
                 match event.physical_key {
-                    PhysicalKey::Code(KeyCode::Space) => self.spin = !self.spin,
+                    PhysicalKey::Code(KeyCode::Space) => {
+                        if !self.picking.as_ref().is_some_and(picking::Demo::active) {
+                            self.spin = !self.spin;
+                        }
+                    }
                     PhysicalKey::Code(KeyCode::KeyR) => {
                         if let Some(path) = &self.data {
                             match ingress::install(gx, path) {
@@ -278,6 +290,33 @@ impl ApplicationHandler for App {
                             demo.mode(key == KeyCode::KeyA);
                         }
                     }
+                    PhysicalKey::Code(KeyCode::KeyC) => {
+                        if let Some(demo) = &mut self.picking {
+                            demo.correct();
+                        }
+                    }
+                    PhysicalKey::Code(KeyCode::KeyV) => {
+                        if let Some(demo) = &mut self.picking {
+                            demo.external_update();
+                            self.drag = false;
+                            demo.upload(gx).unwrap();
+                        }
+                    }
+                    PhysicalKey::Code(KeyCode::KeyO) => {
+                        if let Some(demo) = &mut self.picking {
+                            demo.overlap(*camera);
+                            demo.upload(gx).unwrap();
+                        }
+                    }
+                    PhysicalKey::Code(KeyCode::Tab) => {
+                        if let Some(demo) = &mut self.picking {
+                            if let Some((x, y)) = self.cursor {
+                                demo.hover(*camera, w.inner_size(), [x, y]);
+                            }
+                            demo.cycle();
+                            demo.upload(gx).unwrap();
+                        }
+                    }
                     PhysicalKey::Code(KeyCode::Escape) => {
                         if let Some(demo) = self.picking.as_mut().filter(|d| d.active()) {
                             demo.cancel();
@@ -292,8 +331,27 @@ impl ApplicationHandler for App {
             }
             WindowEvent::RedrawRequested => {
                 let now = Instant::now();
-                if self.spin && !self.drag {
+                if self.spin
+                    && !self.drag
+                    && !self.picking.as_ref().is_some_and(picking::Demo::active)
+                {
                     camera.azim_deg += now.duration_since(self.last).as_secs_f64().min(0.05) * 35.;
+                }
+                if let Some(demo) = &mut self.picking {
+                    if self.smoke && self.total == 30 {
+                        demo.begin_timed_smoke(*camera, w.inner_size(), now);
+                        demo.upload(gx).unwrap();
+                    }
+                    let mut changed = demo.tick(now);
+                    let previous = demo.selected();
+                    if let Some((x, y)) = self.cursor {
+                        demo.hover(*camera, w.inner_size(), [x, y]);
+                    }
+                    changed |= demo.selected() != previous;
+                    if changed {
+                        demo.upload(gx).unwrap();
+                    }
+                    w.set_title(&format!("GX C10 | {} | selected {:?} | A/D/C owner | O overlap | Tab cycle | V update | Esc cancel", demo.status, demo.selected()));
                 }
                 self.last = now;
                 #[allow(unused_mut)]
@@ -385,7 +443,7 @@ impl ApplicationHandler for App {
                     );
                     let status = if let Some(demo) = &self.picking {
                         format!(
-                            "GX Picking | {} | A accept / D reject | Esc cancel / exit",
+                            "GX C10 | {} | A/D/C owner | O overlap | Tab cycle | V source update | Esc cancel / exit",
                             demo.status
                         )
                     } else {
@@ -394,6 +452,12 @@ impl ApplicationHandler for App {
                     w.set_title(&status);
                     println!("{status}");
                     if self.smoke && self.soak_seconds.is_none() {
+                        if let Some(demo) = &self.picking {
+                            assert!(
+                                demo.timed_finished(),
+                                "live delayed owner confirmation did not finish"
+                            );
+                        }
                         assert_eq!((size.width, size.height), (800, 600));
                         assert!(self.frames > 0);
                         el.exit();

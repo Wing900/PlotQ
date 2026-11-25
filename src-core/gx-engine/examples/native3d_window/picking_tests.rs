@@ -1,0 +1,223 @@
+use super::*;
+fn start(d: &mut Demo, pixel_delta: Pixel) -> Pixel {
+    let request = Demo::camera();
+    let size = PhysicalSize::new(960, 720);
+    let camera = solve_camera3d(request).unwrap();
+    let [x, y, _] = Demo::project(&camera, size, d.owner[0].xyz).unwrap();
+    d.press(request, size, [x, y]).unwrap();
+    d.motion([x + pixel_delta[0], y + pixel_delta[1]]);
+    [x, y]
+}
+#[test]
+fn delayed_corrected_ack_preserves_owner_until_due() {
+    let mut d = Demo::new();
+    d.mode = OwnerMode::Correct;
+    let old = d.owner;
+    start(&mut d, [40., -50.]);
+    let now = Instant::now();
+    d.release_at(now);
+    assert_eq!(d.editor.phase(), Phase::Pending);
+    assert_eq!(d.owner, old);
+    assert!(!d.tick(now + DELAY - Duration::from_nanos(1)));
+    assert_eq!(d.owner, old);
+    assert!(d.tick(now + DELAY));
+    assert_eq!(d.status, "Corrected");
+    assert_eq!(d.owner[0].xyz[2], 0.);
+    assert_ne!(d.owner[0].xyz, old[0].xyz);
+    assert_eq!(d.owner[1..], old[1..]);
+}
+#[test]
+fn delayed_reject_restores_display() {
+    let mut d = Demo::new();
+    let old = d.owner;
+    d.mode = OwnerMode::Reject;
+    start(&mut d, [50., 60.]);
+    let now = Instant::now();
+    d.release_at(now);
+    assert!(d.tick(now + DELAY));
+    assert_eq!(d.status, "Rejected");
+    assert_eq!(d.owner, old);
+    assert_eq!(d.display(), old.map(|s| s.xyz));
+}
+#[test]
+fn late_reply_cannot_clear_new_pending_edit() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    start(&mut d, [20., 30.]);
+    d.release_at(now);
+    let old_request = d.editor.preview().unwrap().request;
+    d.cancel();
+    start(&mut d, [40., 50.]);
+    d.release_at(now + Duration::from_millis(100));
+    let new = d.editor.preview().unwrap();
+    assert_ne!(old_request, new.request);
+    assert!(!d.tick(now + DELAY));
+    assert_eq!(d.editor.preview(), Some(new));
+    assert!(d.tick(now + DELAY + Duration::from_millis(100)));
+    assert_eq!(d.status, "Accepted");
+}
+#[test]
+fn external_owner_update_cancels_preview_and_ignores_late_result() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    start(&mut d, [20., 30.]);
+    d.release_at(now);
+    d.external_update();
+    let expected = d.owner;
+    assert!(!d.active());
+    assert!(!d.tick(now + DELAY));
+    assert_eq!(d.owner, expected);
+}
+#[test]
+fn projected_overlap_uses_renderer_order_and_cycles() {
+    let mut d = Demo::new();
+    let request = Demo::camera();
+    let size = PhysicalSize::new(960, 720);
+    d.overlap(request);
+    let camera = solve_camera3d(request).unwrap();
+    let [x, y, _] = Demo::project(&camera, size, d.owner[0].xyz).unwrap();
+    let [cx, cy, _] = Demo::project(&camera, size, d.owner[2].xyz).unwrap();
+    assert!((x - cx).abs() < 1e-8 && (y - cy).abs() < 1e-8);
+    d.hover(request, size, [x, y]);
+    let first = d.candidates.selected().unwrap();
+    let mut order = DepthOrder::new(d.owner.map(|s| s.xyz).to_vec()).unwrap();
+    order.update(&camera).unwrap();
+    let expected = order
+        .indices()
+        .iter()
+        .rev()
+        .map(|&i| d.owner[i as usize].id)
+        .find(|id| [41, 43].contains(id))
+        .unwrap();
+    assert_eq!(first, expected);
+    d.cycle();
+    let next = d.candidates.selected().unwrap();
+    assert_ne!(next, first);
+    d.press(request, size, [x, y]).unwrap();
+    assert_eq!(d.editor.preview().unwrap().base.id, next);
+    let owner = d.owner;
+    d.motion([x + 50., y]);
+    assert_eq!(d.owner, owner);
+    let selected = d.owner.iter().position(|s| s.id == next).unwrap();
+    assert_ne!(d.display()[selected], owner[selected].xyz);
+    for i in 0..3 {
+        if i != selected {
+            assert_eq!(d.display()[i], owner[i].xyz);
+        }
+    }
+}
+#[test]
+fn view_change_invalidates_cycled_selection() {
+    let mut d = Demo::new();
+    let request = Demo::camera();
+    let size = PhysicalSize::new(960, 720);
+    d.overlap(request);
+    let camera = solve_camera3d(request).unwrap();
+    let [x, y, _] = Demo::project(&camera, size, d.owner[0].xyz).unwrap();
+    d.hover(request, size, [x, y]);
+    let top = d.candidates.selected();
+    d.cycle();
+    assert_ne!(d.candidates.selected(), top);
+    // New physical viewport rebuilds candidates, even with an unchanged pointer.
+    d.hover(request, PhysicalSize::new(961, 720), [x, y]);
+    assert_eq!(d.candidates.selected(), top);
+}
+#[test]
+fn overlap_order_across_rotated_views_and_equal_depths() {
+    for (azim, elev) in [(-65., 26.), (35., -20.), (170., 70.)] {
+        let mut d = Demo::new();
+        let mut request = Demo::camera();
+        request.azim_deg = azim;
+        request.elev_deg = elev;
+        let size = PhysicalSize::new(960, 720);
+        d.overlap(request);
+        let camera = solve_camera3d(request).unwrap();
+        for equal_depth in [false, true] {
+            if equal_depth {
+                d.owner[2].xyz = d.owner[0].xyz;
+                d.owner[2].revision += 1;
+            }
+            let [x, y, _] = Demo::project(&camera, size, d.owner[0].xyz).unwrap();
+            d.hover(request, size, [x, y]);
+            let mut order = DepthOrder::new(d.owner.map(|s| s.xyz).to_vec()).unwrap();
+            order.update(&camera).unwrap();
+            let expected = order
+                .indices()
+                .iter()
+                .rev()
+                .map(|&i| d.owner[i as usize].id)
+                .find(|id| [41, 43].contains(id))
+                .unwrap();
+            assert_eq!(d.selected(), Some(expected));
+            if equal_depth {
+                assert_eq!(expected, 41);
+            }
+        }
+    }
+}
+#[test]
+fn pending_capture_blocks_repick_and_motion() {
+    let mut d = Demo::new();
+    start(&mut d, [20., 30.]);
+    let now = Instant::now();
+    d.release_at(now);
+    let preview = d.editor.preview();
+    assert!(d.active());
+    assert!(!d.dragging());
+    d.motion([0., 0.]);
+    assert!(
+        d.press(Demo::camera(), PhysicalSize::new(960, 720), [0., 0.])
+            .is_none()
+    );
+    assert_eq!(d.editor.preview(), preview);
+}
+#[test]
+fn skipped_frame_does_not_restart_timed_smoke() {
+    let mut d = Demo::new();
+    let now = Instant::now();
+    let request = Demo::camera();
+    let size = PhysicalSize::new(960, 720);
+    d.begin_timed_smoke(request, size, now);
+    let p = d.editor.preview();
+    d.begin_timed_smoke(request, size, now + Duration::from_millis(10));
+    assert_eq!(d.editor.preview(), p);
+    assert_eq!(d.replies.len(), 1);
+    assert!(d.tick(now + DELAY));
+    assert!(d.timed_finished());
+    d.begin_timed_smoke(request, size, now + DELAY);
+    assert!(!d.active());
+}
+#[test]
+fn host_cancellation_clears_capture_and_candidates() {
+    for pending in [false, true] {
+        let mut d = Demo::new();
+        start(&mut d, [20., 30.]);
+        if pending {
+            d.release_at(Instant::now());
+        }
+        d.cancel();
+        assert!(!d.active());
+        assert!(!d.dragging());
+        assert!(d.hover_stamp.is_none());
+        assert_eq!(d.selected(), None);
+        assert_eq!(d.display(), d.owner.map(|s| s.xyz));
+    }
+}
+#[test]
+fn moving_mouse_up_moves_rendered_point_up() {
+    let request = Demo::camera();
+    let camera = solve_camera3d(request).unwrap();
+    let size = PhysicalSize::new(960, 720);
+    let rendered = |xyz| {
+        let [x, y, _, w] = camera.project_homogeneous(xyz).unwrap();
+        [(8. * x / w + 1.) * 480., (1. - 8. * y / w) * 360.]
+    };
+    let mut d = Demo::new();
+    d.owner[0].xyz[2] = 0.8;
+    let [x, y] = rendered(d.owner[0].xyz);
+    assert!((y - 360.).abs() > 14.);
+    d.press(request, size, [x, y]).unwrap();
+    d.motion([x, y - 50.]);
+    let [px, py] = rendered(d.display()[0]);
+    assert!((px - x).abs() < 1e-8 && (py - y + 50.).abs() < 1e-8);
+}
