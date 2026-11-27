@@ -66,8 +66,7 @@ def agg_figure(**kwargs):
     from matplotlib.backends.backend_agg import FigureCanvasAgg
     from matplotlib.figure import Figure
 
-    defaults = mpl.rcParamsDefault.copy()
-    defaults.pop("backend", None)
+    defaults = {key: value for key, value in mpl.rcParamsDefault.items() if key != "backend"}
     with mpl.rc_context(rc=defaults):
         figure = Figure(**kwargs)
         canvas = FigureCanvasAgg(figure)

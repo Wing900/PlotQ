@@ -85,13 +85,13 @@ MPLBACKEND=Agg MPLCONFIGDIR=output/c07-semantics/test-config PYTHONNOUSERSITE=1 
 
 **Produces:** `collect_axes()` with exactly40 unique cases:8 shape cases,25 share-mode pairs and7 lifecycle/layout cases.
 
-- [ ] Write failing tests for shape cases from (1,1), (1,3), (3,1), (2,2), each with squeeze True/False. Expected squeezed shapes are scalar,[3],[3],[2,2]; False always[nrows,ncols]. Assert actual Figure/Axes identity and ownership.
-- [ ] Write failing tests for all25 pairs from sharex/sharey in `none/all/row/col/True`: check shared-group sibling sets, shared major/minor Ticker identity, programmatic limit propagation and expected outer tick-label visibility after draw. Use fixed finite limits to distinguish each sharing group.
-- [ ] Write seven failing cases: ratios2:1; overlapping add_axes preserves distinct identities/bboxes and zorder; resize changes pixel bbox but not normalized position; delete/recreate retires membership; Figure.clear removes all Axes; independent second Figure survives first-Figure mutation/clear; partly outside add_axes remains outside without silent repositioning. In the shared-limit cases also observe equal-limit warning plus finite expanded range.
-- [ ] Run `... -m unittest discover -s tests/python -p test_c07_axes.py -v`; expect missing collect_axes failure.
-- [ ] Implement collect_axes using public Figure/GridSpec/Axes observations, deterministic defaults and per-case close cleanup. Record bbox values and finite-range predicates; use math.isclose for geometric expectations, not raw equality of independently calculated floats.
-- [ ] Run both Task1 and Task2 suites with `... -m unittest discover -s tests/python -p 'test_c07_*.py' -v`; require49 unique case results with asserted observations, no skipped sharing combinations and no leaked figures/observers.
-- [ ] Commit Task2 with message `test: pin C07 multi axes and shared range semantics`.
+- [x] Write failing tests for shape cases from (1,1), (1,3), (3,1), (2,2), each with squeeze True/False. Expected squeezed shapes are scalar,[3],[3],[2,2]; False always[nrows,ncols]. Assert actual Figure/Axes identity and ownership.
+- [x] Write failing tests for all25 pairs from sharex/sharey in `none/all/row/col/True`: check shared-group sibling sets, shared major/minor Ticker identity, programmatic limit propagation and expected outer tick-label visibility after draw. Use fixed finite limits to distinguish each sharing group.
+- [x] Write seven failing cases: ratios2:1; overlapping add_axes preserves distinct identities/bboxes and zorder; resize changes pixel bbox but not normalized position; delete/recreate retires membership; Figure.clear removes all Axes; independent second Figure survives first-Figure mutation/clear; partly outside add_axes remains outside without silent repositioning. In the shared-limit cases also observe equal-limit warning plus finite expanded range.
+- [x] Run `... -m unittest discover -s tests/python -p test_c07_axes.py -v`; expect missing collect_axes failure.
+- [x] Implement collect_axes using public Figure/GridSpec/Axes observations, deterministic defaults and per-case close cleanup. Record bbox values and finite-range predicates; use math.isclose for geometric expectations, not raw equality of independently calculated floats.
+- [x] Run both Task1 and Task2 suites with `... -m unittest discover -s tests/python -p 'test_c07_*.py' -v`; require49 unique case results with asserted observations, no skipped sharing combinations and no leaked figures/observers.
+- [x] Commit Task2 with message `test: pin C07 multi axes and shared range semantics`.
 
 ### Task 3: Draw semantics, evidence runner and protocol decision
 
@@ -113,6 +113,6 @@ MPLBACKEND=Agg MPLCONFIGDIR=output/c07-semantics/test-config PYTHONNOUSERSITE=1 
 
 Self-review: the three probes in the investigation each have an owned task and exact outputs; all five Review Focus items have assertions. Shared types and collectors are consistent across tasks; no new native API or GUI work is hidden in this plan. Counts9+40+7 are reference observations, distinct from unittest test counts and from GX acceptance counts.
 
-**Status: NATIVE_EXECUTION_APPROVED / TASK1_COMPLETE.** Recommended execution: Native, sequential Tasks1–3 in this session, retaining separate red/green evidence and commits. The current tool set has no subagent delegation interface; self-review is not presented as independent review. An independent reviewer/session must be arranged separately if required before merging the future binding implementation.
+**Status: NATIVE_EXECUTION_APPROVED / TASK2_COMPLETE.** Recommended execution: Native, sequential Tasks1–3 in this session, retaining separate red/green evidence and commits. The current tool set has no subagent delegation interface; self-review is not presented as independent review. An independent reviewer/session must be arranged separately if required before merging the future binding implementation.
 
 After approval, execute these tasks continuously; ask again only on a dependency/install request, a scope/contract decision, or the five-failed-attempt stop rule. At completion propose the smallest standard Figure/Axes/Line2D binding plan that consumes the measured facts; do not jump to editing APIs.
