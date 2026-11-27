@@ -65,17 +65,17 @@ MPLBACKEND=Agg MPLCONFIGDIR=output/c07-semantics/test-config PYTHONNOUSERSITE=1 
 
 **Produces:** Common interfaces above and `collect_updates()`.
 
-- [ ] Write failing unittest imports and assertions for these nine case IDs: `updates.copy_input`, `updates.getter_identity`, `updates.cached_original_mutation`, `updates.strided_input`, `updates.empty_nonfinite`, `updates.style_preserves_data`, `updates.callbacks`, `updates.animated`, `updates.deferred_shape_error`.
+- [x] Write failing unittest imports and assertions for these nine case IDs: `updates.copy_input`, `updates.getter_identity`, `updates.cached_original_mutation`, `updates.strided_input`, `updates.empty_nonfinite`, `updates.style_preserves_data`, `updates.callbacks`, `updates.animated`, `updates.deferred_shape_error`.
   - Input mutation after set_data does not change stored original; repeated orig Getter returns the same stored object. Mutating that object changes original data but leaves a previously recached processed array unchanged until recache_always.
   - A six-element float64 strided view is not shared with stored original; empty xy has shape [0,2]; NaN/Inf are recorded by finite-mask facts, without invalid JSON.
   - set_color, set_linewidth and set_visible preserve original x/y identity; set_data replaces originals. Style and data mark stale; record repeated Setter behavior without assuming no-op suppression.
   - add_callback alone yields zero notifications for set_color/set_xdata; a temporary stale_callback observes nonanimated changes, not animated propagation. Restore observers and animation state.
   - Mismatched x/y lengths can survive set_data and fail during get_xydata; record exception type and changed Python originals, without claiming rollback.
   - Pin exact case IDs, true computed equality and strict JSON roundtrip; test wrong environment version rejection without executing any cases.
-- [ ] Run `... -m unittest discover -s tests/python -p test_c07_updates.py -v`; expect missing-module/interface failure before implementation. Save the red result to ignored output.
-- [ ] Implement common interfaces and the nine observations using explicit small fixtures, rc_context and scoped observer cleanup. Validate the runtime baseline before collecting evidence.
-- [ ] Run the same unittest command; require all assertions PASS, nine unique passing case results and strict JSON serialization. Use assertions on observed facts, not a literal success label.
-- [ ] Commit Task1 files only, with message `test: pin C07 standard update and getter semantics`.
+- [x] Run `... -m unittest discover -s tests/python -p test_c07_updates.py -v`; expect missing-module/interface failure before implementation. Save the red result to ignored output.
+- [x] Implement common interfaces and the nine observations using explicit small fixtures, rc_context and scoped observer cleanup. Validate the runtime baseline before collecting evidence.
+- [x] Run the same unittest command; require all assertions PASS, nine unique passing case results and strict JSON serialization. Use assertions on observed facts, not a literal success label.
+- [x] Commit Task1 files only, with message `test: pin C07 standard update and getter semantics`.
 
 ### Task 2: Multi-Axes and shared-axis facts
 
@@ -113,6 +113,6 @@ MPLBACKEND=Agg MPLCONFIGDIR=output/c07-semantics/test-config PYTHONNOUSERSITE=1 
 
 Self-review: the three probes in the investigation each have an owned task and exact outputs; all five Review Focus items have assertions. Shared types and collectors are consistent across tasks; no new native API or GUI work is hidden in this plan. Counts9+40+7 are reference observations, distinct from unittest test counts and from GX acceptance counts.
 
-**Status: AWAITING_PLAN_REVIEW.** Recommended execution: Native, sequential Tasks1–3 in this session, retaining separate red/green evidence and commits. The current tool set has no subagent delegation interface; self-review is not presented as independent review. An independent reviewer/session must be arranged separately if required before merging the future binding implementation.
+**Status: NATIVE_EXECUTION_APPROVED / TASK1_COMPLETE.** Recommended execution: Native, sequential Tasks1–3 in this session, retaining separate red/green evidence and commits. The current tool set has no subagent delegation interface; self-review is not presented as independent review. An independent reviewer/session must be arranged separately if required before merging the future binding implementation.
 
 After approval, execute these tasks continuously; ask again only on a dependency/install request, a scope/contract decision, or the five-failed-attempt stop rule. At completion propose the smallest standard Figure/Axes/Line2D binding plan that consumes the measured facts; do not jump to editing APIs.
