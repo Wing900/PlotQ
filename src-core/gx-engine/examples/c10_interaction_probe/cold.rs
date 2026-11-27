@@ -10,8 +10,8 @@ use std::time::Instant;
 
 const SIZE: [u32; 2] = [960, 720];
 const RADIUS: f64 = 14.;
-const WARMUP: usize = 3;
-const SAMPLES: usize = 24;
+const WARMUP: usize = 12;
+const SAMPLES: usize = 120;
 
 fn ms(start: Instant) -> f64 {
     start.elapsed().as_secs_f64() * 1000.
