@@ -339,6 +339,31 @@ impl Demo {
         self.status = "Preview";
         Some(())
     }
+    pub(super) fn first_point(
+        &self,
+        request: Camera3dRequest,
+        size: PhysicalSize<u32>,
+    ) -> Option<Pixel> {
+        let camera = solve_camera3d(request).ok()?;
+        let [x, y, _] = Self::project(&camera, size, self.display_xyz(0))?;
+        Some([x, y])
+    }
+    pub(super) fn trace_view(
+        &self,
+        request: Camera3dRequest,
+        size: PhysicalSize<u32>,
+    ) -> super::trace::View {
+        let p = self.editor.preview();
+        super::trace::View {
+            phase: self.editor.phase(),
+            selected: self.selected(),
+            request: p.map(|p| p.request),
+            target: p.map(|p| p.base.id),
+            point: self.first_point(request, size),
+            xyz: Some(p.map_or(self.owner[0].xyz, |p| p.xyz)),
+            status: self.status,
+        }
+    }
     pub(super) fn queue_motion(&mut self, pixel: Pixel) -> bool {
         self.dragging() && self.motion.push(pixel)
     }

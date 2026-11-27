@@ -1,0 +1,126 @@
+{
+  "pid": 77556,
+  "dpi": 144,
+  "scale": "1.5",
+  "monitors": [
+    {
+      "Handle": 65537,
+      "Left": 0,
+      "Top": 0,
+      "Right": 2560,
+      "Bottom": 1600,
+      "DpiX": 144,
+      "DpiY": 144
+    }
+  ],
+  "dpi_coverage": "Current monitor only; no distinct-DPI monitor available. Numeric scale 1/1.5/2 is a Rust adapter test.",
+  "injection": "SetCursorPos + SendInput buttons/keys/wheel; WM_CLOSE and window management",
+  "latency_endpoint": "latest received winit move to submitted frame, tracing enabled",
+  "points": 1000000,
+  "picker": "tiles32",
+  "move_pause_ms": 300,
+  "available_drag_frames": 160,
+  "warmups": 12,
+  "measured": 120,
+  "p50_ms": 41.34,
+  "p95_ms": 47.0234,
+  "max_ms": 52.0011,
+  "checks": [
+    {
+      "case": "ready",
+      "seq": "1",
+      "kind": "ready",
+      "phase": "Idle",
+      "status": "A accept / D reject / C correct; 600 ms owner",
+      "passed": true
+    },
+    {
+      "case": "paced drag accepted",
+      "seq": "335",
+      "kind": "exposure",
+      "phase": "Idle",
+      "status": "Accepted",
+      "passed": true
+    },
+    {
+      "case": "outside release captured and rejected",
+      "seq": "348",
+      "kind": "exposure",
+      "phase": "Idle",
+      "status": "Rejected",
+      "passed": true
+    },
+    {
+      "case": "focus loss cancels capture",
+      "seq": "357",
+      "kind": "focus_off",
+      "phase": "Idle",
+      "status": "Cancelled",
+      "passed": true
+    },
+    {
+      "case": "resize cancels capture",
+      "seq": "364",
+      "kind": "resize",
+      "phase": "Idle",
+      "status": "Cancelled",
+      "passed": true
+    },
+    {
+      "case": "minimize cancels capture",
+      "seq": "373",
+      "kind": "focus_off",
+      "phase": "Idle",
+      "status": "Cancelled",
+      "passed": true
+    },
+    {
+      "case": "pending wheel locked",
+      "seq": "381",
+      "kind": "wheel",
+      "phase": "Pending",
+      "status": "Pending owner (600 ms); Esc cancels",
+      "passed": true
+    },
+    {
+      "case": "Esc cancels pending",
+      "seq": "384",
+      "kind": "key",
+      "phase": "Idle",
+      "status": "Cancelled",
+      "passed": true
+    },
+    {
+      "case": "late reply preserves new drag",
+      "seq": "387",
+      "kind": "move",
+      "phase": "Dragging",
+      "status": "Preview",
+      "passed": true
+    },
+    {
+      "case": "idle wheel received",
+      "seq": "392",
+      "kind": "wheel",
+      "phase": "Idle",
+      "status": "Accepted",
+      "passed": true
+    },
+    {
+      "case": "overlap Tab cycles stable ID",
+      "seq": "400",
+      "kind": "key",
+      "phase": "Idle",
+      "status": "Candidate cycled; click to drag highlighted point",
+      "passed": true
+    },
+    {
+      "case": "close cancels capture and exits",
+      "seq": "403",
+      "kind": "close",
+      "phase": "Idle",
+      "status": "Cancelled",
+      "passed": true
+    }
+  ]
+}

@@ -23,10 +23,14 @@ use winit::{
 mod celebrate;
 #[path = "native3d_window/ingress.rs"]
 mod ingress;
+#[path = "native3d_window/input.rs"]
+mod input;
 #[path = "native3d_window/picking.rs"]
 mod picking;
 #[path = "native3d_window/scheduling.rs"]
 mod scheduling;
+#[path = "native3d_window/trace.rs"]
+mod trace;
 
 fn wave(x: f64, y: f64) -> f64 {
     0.30 * (12. * x.hypot(y)).cos() * (-0.8 * x.hypot(y)).exp()
@@ -129,6 +133,7 @@ struct App {
     labels: Labels,
     state: Option<(Arc<Window>, SurfaceRenderer<'static>, Camera3dRequest)>,
     cursor: Option<(f64, f64)>,
+    pointer_hint: Option<input::PointerHint>,
     drag: bool,
     spin: bool,
     smoke: bool,
@@ -152,6 +157,7 @@ struct App {
     smoke_exercised: bool,
     last_title: String,
     occluded: bool,
+    trace: Option<trace::Trace>,
 }
 struct InteractionSoak {
     duration: Duration,
@@ -229,11 +235,21 @@ impl ApplicationHandler for App {
             }
         }
         self.gate.set_drawable(size.width > 0 && size.height > 0);
+        if let (Some(trace), Some(demo)) = (&mut self.trace, &self.picking) {
+            trace
+                .ready(
+                    demo.trace_view(camera, size),
+                    [size.width, size.height],
+                    w.scale_factor(),
+                )
+                .unwrap_or_else(|e| panic!("acceptance trace failed: {e}"));
+        }
         self.state = Some((w, gx, camera));
         self.start = Instant::now();
         self.last = self.start;
     }
     fn window_event(&mut self, el: &ActiveEventLoop, id: WindowId, event: WindowEvent) {
+        let received = Instant::now();
         let (exercise_frame, timed_frame) = self.smoke_frame_limits();
         let Some((w, gx, camera)) = &mut self.state else {
             return;
@@ -241,39 +257,62 @@ impl ApplicationHandler for App {
         if w.id() != id {
             return;
         }
+        let traced = self
+            .trace
+            .as_mut()
+            .and_then(|trace| trace::kind(&event).map(|kind| trace.begin(kind, received)));
         match event {
             WindowEvent::CloseRequested => {
-                if let Some(demo) = &mut self.picking {
-                    demo.cancel();
-                }
+                input::cancel_capture(
+                    input::Boundary::Close,
+                    self.picking.as_mut(),
+                    &mut self.drag,
+                    &mut self.cursor,
+                );
                 el.exit();
             }
             WindowEvent::Resized(s) => {
-                self.drag = false;
-                if let Some(demo) = &mut self.picking {
-                    demo.cancel();
-                }
+                input::cancel_capture(
+                    input::Boundary::Resize,
+                    self.picking.as_mut(),
+                    &mut self.drag,
+                    &mut self.cursor,
+                );
                 gx.resize(s.width, s.height).unwrap();
                 self.gate
                     .set_drawable(!self.occluded && s.width > 0 && s.height > 0);
             }
-            WindowEvent::Focused(false) | WindowEvent::ScaleFactorChanged { .. } => {
-                self.drag = false;
-                self.cursor = None;
-                if let Some(demo) = &mut self.picking {
-                    demo.cancel();
-                }
+            WindowEvent::Focused(false) => {
+                input::cancel_capture(
+                    input::Boundary::Focus,
+                    self.picking.as_mut(),
+                    &mut self.drag,
+                    &mut self.cursor,
+                );
                 self.gate.mark_dirty();
             }
-            WindowEvent::Focused(true) => self.gate.mark_dirty(),
+            WindowEvent::ScaleFactorChanged { .. } => {
+                input::cancel_capture(
+                    input::Boundary::Scale,
+                    self.picking.as_mut(),
+                    &mut self.drag,
+                    &mut self.cursor,
+                );
+                self.gate.mark_dirty();
+            }
+            WindowEvent::Focused(true) => {
+                self.cursor = input::current_cursor(w, self.pointer_hint);
+                self.gate.mark_dirty();
+            }
             WindowEvent::Occluded(occluded) => {
                 self.occluded = occluded;
                 if occluded {
-                    self.drag = false;
-                    self.cursor = None;
-                    if let Some(demo) = &mut self.picking {
-                        demo.cancel();
-                    }
+                    input::cancel_capture(
+                        input::Boundary::Occluded,
+                        self.picking.as_mut(),
+                        &mut self.drag,
+                        &mut self.cursor,
+                    );
                 }
                 let s = w.inner_size();
                 self.gate
@@ -292,6 +331,9 @@ impl ApplicationHandler for App {
                 ..
             } => {
                 self.drag = state == ElementState::Pressed;
+                if self.drag && self.cursor.is_none() {
+                    self.cursor = input::current_cursor(w, self.pointer_hint);
+                }
                 if let Some(demo) = &mut self.picking {
                     if self.drag {
                         let size = w.inner_size();
@@ -322,6 +364,12 @@ impl ApplicationHandler for App {
                     self.gate.mark_dirty();
                 }
                 self.cursor = Some((position.x, position.y));
+                self.pointer_hint = w.inner_position().ok().map(|origin| input::PointerHint {
+                    pixel: (position.x, position.y),
+                    origin,
+                    size: w.inner_size(),
+                    scale: w.scale_factor(),
+                });
             }
             WindowEvent::MouseWheel { delta, .. }
                 if !self.picking.as_ref().is_some_and(picking::Demo::active) =>
@@ -460,6 +508,15 @@ impl ApplicationHandler for App {
                 let submitted = draw(gx, *camera).unwrap() == PresentOutcome::Submitted;
                 self.gate.frame_finished(Instant::now(), submitted);
                 if submitted {
+                    if let (Some(trace), Some(demo)) = (&mut self.trace, &self.picking) {
+                        trace
+                            .submitted(
+                                demo.trace_view(*camera, size),
+                                [size.width, size.height],
+                                w.scale_factor(),
+                            )
+                            .unwrap_or_else(|e| panic!("acceptance trace failed: {e}"));
+                    }
                     self.frames += 1;
                     self.total += 1;
                     if self.smoke && !self.smoke_exercised && self.total >= exercise_frame {
@@ -592,6 +649,17 @@ impl ApplicationHandler for App {
                 }
             }
             _ => {}
+        }
+        if let (Some(trace), Some(event), Some(demo)) = (&mut self.trace, traced, &self.picking) {
+            let size = w.inner_size();
+            trace
+                .event(
+                    event,
+                    demo.trace_view(*camera, size),
+                    [size.width, size.height],
+                    w.scale_factor(),
+                )
+                .unwrap_or_else(|e| panic!("acceptance trace failed: {e}"));
         }
     }
     fn about_to_wait(&mut self, el: &ActiveEventLoop) {
@@ -739,6 +807,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (mut smoke, mut data, mut smoke_update) = (false, None, None);
     let mut soak_seconds = None;
     let mut interaction_seconds = None;
+    let mut trace_path = None;
     let mut celebrate = false;
     let mut picking = false;
     let mut count = 3;
@@ -767,6 +836,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 };
             }
             Some("--celebrate") => celebrate = true,
+            Some("--trace-input") => {
+                trace_path = Some(std::path::PathBuf::from(
+                    args.next().ok_or("missing trace file path")?,
+                ));
+            }
             Some("--smoke") => smoke = true,
             Some("--interaction-soak-seconds") => {
                 let seconds = args
@@ -818,6 +892,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         labels: Labels::new(),
         state: None,
         cursor: None,
+        pointer_hint: None,
         drag: false,
         spin: !picking,
         smoke,
@@ -852,6 +927,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         smoke_exercised: false,
         last_title: String::new(),
         occluded: false,
+        trace: trace_path.as_deref().map(trace::Trace::new).transpose()?,
     };
     EventLoop::new()?.run_app(&mut app)?;
     if let Some(error) = app.startup_error {
