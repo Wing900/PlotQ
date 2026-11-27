@@ -2,24 +2,25 @@ param(
     [string]$Executable='output/build/cargo/release/examples/native3d_window.exe',
     [string]$OutputDir='output/c10-interaction/os-input',
     [ValidateRange(2,1000000)][int]$PointCount=3,
-    [ValidateRange(20,2000)][int]$MovePauseMs=35
+    [ValidateRange(20,2000)][int]$MovePauseMs=35,
+    [switch]$ChecksOnly
 )
 $ErrorActionPreference='Stop'
 Add-Type -Path (Join-Path $PSScriptRoot 'c10_window_input.cs')
+. (Join-Path $PSScriptRoot 'c10_trace_reader.ps1')
 $out=(New-Item -Force -ItemType Directory $OutputDir).FullName
 $tracePath=Join-Path $out 'events.csv'
+if (Test-Path $tracePath) {throw 'Trace already exists; choose an unused OutputDir to preserve evidence'}
 $exe=(Resolve-Path $Executable).Path
 $oldFocus=[C10Input]::GetForegroundWindow()
-$oldPointer=[C10Input]::Cursor()
 $oldDpi=[C10Input]::SetThreadDpiAwarenessContext([IntPtr](-4))
+$oldPointer=[C10Input]::Cursor()
 $checks=[Collections.Generic.List[object]]::new()
 $held=$false
 $helper=[IntPtr]::Zero
 $p=$null
 $hwnd=[IntPtr]::Zero
-function Rows {
-    if (Test-Path $tracePath) { @(Import-Csv $tracePath | Where-Object { $_.phase -and $_.seq }) }
-}
+function Rows { Read-C10TraceRows $tracePath }
 function Last-Seq { $r=@(Rows); if ($r.Count) {[int]$r[-1].seq} else {0} }
 function Wait-Row([scriptblock]$Condition,[int]$After=0,[int]$Timeout=5000) {
     $timer=[Diagnostics.Stopwatch]::StartNew()
@@ -56,13 +57,41 @@ function Begin-Drag {
     $position=Move-First
     $after=Last-Seq
     Guard
+    [C10Input]::GuardPointer($hwnd,[uint32]$p.Id)
     [C10Input]::Button($true); $script:held=$true
     $row=Wait-Row { $_.record -eq 'event' -and $_.kind -eq 'press' -and $_.phase -eq 'Dragging' } $after
     if ([C10Input]::Capture($hwnd) -ne $hwnd) {throw 'winit window did not hold Win32 mouse capture'}
     return [pscustomobject]@{X=$position.X;Y=$position.Y;Row=$row}
 }
+# Mouse-up cleanup must still have an owned destination after minimize/close.
+function Release-Safely {
+    if (!$script:held) {return}
+    $captured=$false
+    if ($p -and [C10Input]::IsWindow($hwnd)) {
+        try {Guard $false; $captured=([C10Input]::Capture($hwnd) -eq $hwnd)} catch {$captured=$false}
+    }
+    if ($captured) {
+        [C10Input]::Button($false); $script:held=$false
+        return
+    }
+    $created=$false; $captureTaken=$false
+    try {
+        if ($script:helper -eq [IntPtr]::Zero) {$script:helper=[C10Input]::FocusHelper();$created=$true}
+        [C10Input]::Activate($helper,[uint32]$PID)
+        [C10Input]::Guard($helper,[uint32]$PID,$true)
+        [C10Input]::SetCapture($helper) | Out-Null; $captureTaken=$true
+        if ([C10Input]::Capture($helper) -ne $helper) {throw 'Cleanup helper failed to capture mouse'}
+        $origin=[C10Input]::Origin($helper); $rect=[C10Input]::Client($helper)
+        [C10Input]::SetCursorPos($origin.X+[int]($rect.Right/2),$origin.Y+[int]($rect.Bottom/2)) | Out-Null
+        [C10Input]::Button($false); $script:held=$false
+    } finally {
+        if ($captureTaken) {[C10Input]::ReleaseCapture() | Out-Null}
+        if ($created) {[C10Input]::DestroyWindow($helper) | Out-Null;$script:helper=[IntPtr]::Zero}
+    }
+}
 function Release-Drag {
     Guard
+    if ([C10Input]::Capture($hwnd) -ne $hwnd) {throw 'Test window lost capture before release'}
     $after=Last-Seq
     [C10Input]::Button($false); $script:held=$false
     Wait-Row { $_.record -eq 'event' -and $_.kind -eq 'release' -and $_.phase -eq 'Pending' } $after
@@ -82,7 +111,8 @@ try {
     # Latency: actual winit move events through Win32, paced to produce separate frames.
     $drag=Begin-Drag
     $measureStart=Last-Seq
-    for ($i=1;$i -le 160;$i++) {
+    $moveCount=if ($ChecksOnly) {4} else {160}
+    for ($i=1;$i -le $moveCount;$i++) {
         Guard
         [C10Input]::SetCursorPos($drag.X+($i%17),$drag.Y+($i%3)-1) | Out-Null
         Start-Sleep -Milliseconds $MovePauseMs
@@ -93,10 +123,13 @@ try {
     $accepted=Wait-Row { $_.record -eq 'frame' -and $_.phase -eq 'Idle' -and $_.status -eq 'Accepted' } ([int]$release.seq)
     Mark 'paced drag accepted' $accepted
     $latency=@(Rows | Where-Object { $_.record -eq 'frame' -and $_.kind -eq 'move' -and $_.phase -eq 'Dragging' -and [int]$_.seq -gt $measureStart -and [int]$_.seq -le $measureEnd })
-    if ($latency.Count -lt 132) {throw "Only $($latency.Count) paced drag frames, need 132"}
-    $measured=@($latency | Select-Object -Skip 12 -First 120)
-    $measured | Export-Csv "$out/latency.csv" -NoTypeInformation
-    $values=@($measured | ForEach-Object {Number $_.latency_ms} | Sort-Object)
+    $values=@()
+    if (!$ChecksOnly) {
+        if ($latency.Count -lt 132) {throw "Only $($latency.Count) paced drag frames, need 132"}
+        $measured=@($latency | Select-Object -Skip 12 -First 120)
+        $measured | Export-Csv "$out/latency.csv" -NoTypeInformation
+        $values=@($measured | ForEach-Object {Number $_.latency_ms} | Sort-Object)
+    }
 
     # Release outside client uses owner Reject so later test points stay visible.
     Key 0x44
@@ -117,7 +150,7 @@ try {
     $helper=[C10Input]::FocusHelper()
     [C10Input]::SetForegroundWindow($helper) | Out-Null
     $focus=Wait-Row { $_.kind -eq 'focus_off' -and $_.phase -eq 'Idle' } $after
-    [C10Input]::Button($false); $held=$false
+    Release-Safely
     Mark 'focus loss cancels capture' $focus
     Activate
     [C10Input]::DestroyWindow($helper) | Out-Null; $helper=[IntPtr]::Zero
@@ -126,14 +159,14 @@ try {
     $after=Last-Seq
     [C10Input]::SetWindowPos($hwnd,[IntPtr]::Zero,0,0,$bounds.Right-$bounds.Left+40,$bounds.Bottom-$bounds.Top+20,0x16) | Out-Null
     $resized=Wait-Row { $_.kind -eq 'resize' -and $_.phase -eq 'Idle' } $after
-    [C10Input]::Button($false); $held=$false
+    Release-Safely
     Mark 'resize cancels capture' $resized
 
     $drag=Begin-Drag
     $after=Last-Seq
     [C10Input]::ShowWindow($hwnd,6) | Out-Null
     $minimized=Wait-Row { $_.phase -eq 'Idle' -and ($_.kind -eq 'focus_off' -or $_.kind -eq 'occluded' -or ($_.kind -eq 'resize' -and [int]$_.width -eq 0)) } $after
-    [C10Input]::Button($false); $held=$false
+    Release-Safely
     Mark 'minimize cancels capture' $minimized
     Activate
     Wait-Row { $_.record -eq 'frame' -and [int]$_.width -gt 0 -and $_.phase -eq 'Idle' } ([int]$minimized.seq) | Out-Null
@@ -142,7 +175,7 @@ try {
     $drag=Begin-Drag
     $release=Release-Drag
     $after=Last-Seq
-    Guard; [C10Input]::Wheel(120)
+    [C10Input]::GuardPointer($hwnd,[uint32]$p.Id); [C10Input]::Wheel(120)
     $wheel=Wait-Row { $_.kind -eq 'wheel' -and $_.phase -eq 'Pending' } $after
     if ($wheel.point_x -ne $release.point_x -or $wheel.point_y -ne $release.point_y) {throw 'Pending wheel changed camera'}
     Mark 'pending wheel locked' $wheel
@@ -160,8 +193,9 @@ try {
     $release=Release-Drag
     Wait-Row { $_.record -eq 'frame' -and $_.phase -eq 'Idle' -and $_.status -eq 'Accepted' } ([int]$release.seq) | Out-Null
 
-    # Verify actual idle wheel and overlap-cycle events.
-    $after=Last-Seq; Guard; [C10Input]::Wheel(120)
+    # Wheel may route to the hovered window even if another window is active.
+    Move-First | Out-Null
+    $after=Last-Seq; [C10Input]::GuardPointer($hwnd,[uint32]$p.Id); [C10Input]::Wheel(120)
     $wheel=Wait-Row { $_.kind -eq 'wheel' -and $_.phase -eq 'Idle' } $after
     Mark 'idle wheel received' $wheel
     Move-First | Out-Null
@@ -179,7 +213,7 @@ try {
         $drag=Begin-Drag; $after=Last-Seq; $dest=$different[0]
         [C10Input]::SetWindowPos($hwnd,[IntPtr]::Zero,$dest.Left+30,$dest.Top+30,0,0,0x15) | Out-Null
         $scaled=Wait-Row { $_.kind -eq 'dpi' -and $_.phase -eq 'Idle' } $after
-        [C10Input]::Button($false); $held=$false
+        Release-Safely
         Mark 'actual cross-monitor DPI cancels capture' $scaled
         $dpiCoverage='Actual cross-monitor DPI event received and cancelled capture.'
         Activate
@@ -191,30 +225,33 @@ try {
     $closed=@(Rows | Where-Object { [int]$_.seq -gt $after -and $_.kind -eq 'close' -and $_.phase -eq 'Idle' })
     if (!$closed.Count) {throw 'Close did not trace capture cancellation'}
     Mark 'close cancels capture and exits' $closed[-1]
-    [C10Input]::Button($false); $held=$false
+    Release-Safely
     if ($p.ExitCode -ne 0) {throw "Window failed with $($p.ExitCode)"}
     [pscustomobject]@{
         pid=$p.Id; dpi=$dpi; scale=$ready.scale; monitors=$monitors; dpi_coverage=$dpiCoverage;
         injection='SetCursorPos + SendInput buttons/keys/wheel; WM_CLOSE and window management';
         latency_endpoint='latest received winit move to submitted frame, tracing enabled';
         points=$PointCount; picker='tiles32'; move_pause_ms=$MovePauseMs;
-        available_drag_frames=$latency.Count; warmups=12; measured=120;
-        p50_ms=$values[59]; p95_ms=$values[113]; max_ms=$values[-1]; checks=$checks
+        checks_only=[bool]$ChecksOnly;
+        available_drag_frames=$latency.Count; warmups=$(if ($ChecksOnly) {0} else {12}); measured=$(if ($ChecksOnly) {0} else {120});
+        p50_ms=$(if (!$ChecksOnly) {$values[59]}); p95_ms=$(if (!$ChecksOnly) {$values[113]}); max_ms=$(if (!$ChecksOnly) {$values[-1]}); checks=$checks
     } | ConvertTo-Json -Depth 6 | Set-Content "$out/summary.json" -Encoding utf8
     $checks | Export-Csv "$out/checks.csv" -NoTypeInformation
-    "OS checks=$($checks.Count); DPI=$dpi; drag P50=$($values[59]) ms P95=$($values[113]) ms; $dpiCoverage"
+    $timing=if ($ChecksOnly) {'latency not measured (checks only)'} else {"drag P50=$($values[59]) ms P95=$($values[113]) ms"}
+    "OS checks=$($checks.Count); DPI=$dpi; $timing; $dpiCoverage"
 } finally {
-    if ($held) {[C10Input]::Button($false)}
-    if ($helper -ne [IntPtr]::Zero) {[C10Input]::DestroyWindow($helper) | Out-Null}
-    if ($p) {
-        $p.Refresh()
-        if (!$p.HasExited) {
-            if ($hwnd -ne [IntPtr]::Zero) {[C10Input]::PostMessage($hwnd,0x10,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null}
-            if (!$p.WaitForExit(3000)) {$p.Kill();$p.WaitForExit()}
+    try {Release-Safely} finally {
+        if ($helper -ne [IntPtr]::Zero) {[C10Input]::DestroyWindow($helper) | Out-Null}
+        if ($p) {
+            $p.Refresh()
+            if (!$p.HasExited) {
+                if ($hwnd -ne [IntPtr]::Zero) {[C10Input]::PostMessage($hwnd,0x10,[IntPtr]::Zero,[IntPtr]::Zero) | Out-Null}
+                if (!$p.WaitForExit(3000)) {$p.Kill();$p.WaitForExit()}
+            }
         }
+        [C10Input]::SetCursorPos($oldPointer.X,$oldPointer.Y) | Out-Null
+        if ([C10Input]::IsWindow($oldFocus)) {[C10Input]::SetForegroundWindow($oldFocus) | Out-Null}
+        if ($oldDpi -ne [IntPtr]::Zero) {[C10Input]::SetThreadDpiAwarenessContext($oldDpi) | Out-Null}
+        $checks | Export-Csv "$out/checks.csv" -NoTypeInformation
     }
-    [C10Input]::SetCursorPos($oldPointer.X,$oldPointer.Y) | Out-Null
-    if ([C10Input]::IsWindow($oldFocus)) {[C10Input]::SetForegroundWindow($oldFocus) | Out-Null}
-    if ($oldDpi -ne [IntPtr]::Zero) {[C10Input]::SetThreadDpiAwarenessContext($oldDpi) | Out-Null}
-    $checks | Export-Csv "$out/checks.csv" -NoTypeInformation
 }

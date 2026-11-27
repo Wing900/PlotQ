@@ -42,6 +42,17 @@
 - [ ] Record current monitor DPI and distinguish unit/injected ScaleFactorChanged coverage from actual multi-DPI hardware traversal. Unsupported or unavailable conditions stay visible; do not claim a full hardware matrix from synthetic messages.
 - [ ] Commit adapter fixes, tests, harness and matrix evidence.
 
+### Task 1 recovery: live CSV snapshot reader
+
+**Files:** Create `tools/c10_trace_reader.ps1` and `tools/c10_trace_reader_tests.ps1`; replace harness `Rows` implementation in `tools/c10_window_input.ps1`.
+
+**Interfaces:** `Read-C10TraceRows([string]$Path)` returns complete trace rows. Missing file/unfinished header returns no rows. Read a shared file into one text snapshot; discard only its final non-newline-terminated record. Require the exact 19-column trace header, valid record/phase and UInt64 sequence; complete malformed rows fail loudly. No GUI, downloads or Rust core dependencies.
+
+- [x] Red: test every byte prefix of a header plus two records, including quoted comma/quote and UTF-8 status; expect only newline-complete rows. Test missing file and rejection of complete invalid sequence/header.
+- [x] Implement snapshot reader and run the pure PowerShell tests to green.
+- [x] Bind harness Rows to the reader; repeat final million-point ChecksOnly matrix under authorized desktop exclusivity, preserving all failed runs.
+- [ ] Archive final script evidence, rerun scope regressions/idle and audit C10.1–C10.7 before CLOSED.
+
 ### Task 2: Resource and scheduling acceptance
 
 **Files:** Extend `examples/c10_interaction_probe.rs` and `tools/c10_window_input.ps1`; create `reports/c10-resource-acceptance.md`.

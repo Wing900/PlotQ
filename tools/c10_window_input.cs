@@ -33,9 +33,13 @@ public static class C10Input {
     [DllImport("user32.dll")] public static extern bool SetCursorPos(int x,int y);
     [DllImport("user32.dll")] static extern bool GetCursorPos(out POINT p);
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr h,ref POINT p);
+    [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(POINT p);
+    [DllImport("user32.dll")] static extern IntPtr GetAncestor(IntPtr h,uint flags);
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h,out RECT r);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h,out RECT r);
     [DllImport("user32.dll")] public static extern bool IsWindow(IntPtr h);
+    [DllImport("user32.dll")] public static extern IntPtr SetCapture(IntPtr h);
+    [DllImport("user32.dll")] public static extern bool ReleaseCapture();
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint pid);
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
@@ -77,6 +81,11 @@ public static class C10Input {
         uint pid; GetWindowThreadProcessId(h,out pid);
         if (!IsWindow(h)||pid!=expected) throw new Exception("Test HWND no longer belongs to target PID");
         if (foreground&&GetForegroundWindow()!=h) throw new Exception("Test HWND lost foreground; refusing input");
+    }
+    public static void GuardPointer(IntPtr h,uint expected) {
+        Guard(h,expected,true);
+        if (GetAncestor(WindowFromPoint(Cursor()),2)!=h)
+            throw new Exception("Pointer is not over test HWND; refusing input");
     }
     public static void Activate(IntPtr h,uint expected) {
         Guard(h,expected,false);
