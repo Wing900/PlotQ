@@ -1,6 +1,6 @@
 # 目录、模块与接口边界
 
-> **C10 架构增量（实验中）：** 设备无关的 `interaction/` 协议模块已建立并接入原生窗口，覆盖稳定数据身份、单次在途编辑、稀疏预览、延迟确认/修正及候选换选；见 [32：原生交互模块与数据编辑协议](32-c10-native-interaction.md) 和 [首切片报告](../reports/c10-window-protocol.md)。固定拓扑局部上传和 source/index/uniform 及资源创建计数已通过验证，见 [局部上传报告](../reports/c10-local-upload.md)；单槽移动合并、窗口按需重绘和 8 项模拟确认队列已验证，见 [调度报告](../reports/c10-demand-scheduling.md)；规模、完整 OS 输入及完整资源验收尚未关闭。`model` 保存数据身份/版本与权威状态；`interaction` 负责命中候选、捕获、稀疏预览和编辑提案；`solve/camera3d` 提供坐标求解；`render` 消费预览及局部更新；宿主/未来 Python 适配层路由拥有者确认。核心不回调 Python，不依赖窗口，数据拥有者决定接受、修正或拒绝。C09 已按原生桌面首版结项，以下历史三维 Painter 兼容路线不作为当前验收要求，见 [C09 结项报告](../reports/c09-native3d-closure.md)。
+> **C10 架构增量（原生首版CLOSED）：** `interaction/` 的稳定身份、候选、capture、MotionMailbox、ScreenIndex、预览/提案，以及 `model::PointRefs` 已接入窗口。百万点、最终OS矩阵、资源和69项范围内回归见 [结项审计](../reports/c10-native-interaction-closure.md)，契约见 [32](32-c10-native-interaction.md)。拥有者持权威坐标/revision；核心不回调Python、不持窗口，不作同步GPU回读。宿主路由拥有者确认，render消费预览/局部更新。C09保持已结项；跨DPI硬件、GPU时间缺测及35条GPU lint旧债见审计边界，以下历史Painter兼容路线不作为当前验收要求。
 
 ## 1. 目录负责存放，模块负责语义
 

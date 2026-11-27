@@ -1,6 +1,6 @@
 # C10.6 规模拾取与拖动进度
 
-**窗口规模功能已验证，完整性能及结项仍开放。** `native3d_window --picking-points N --picker scan|tiles32|tiles64` 接受 2–1,000,000 个确定性点。相机矩阵、原点、视口和权威数据 generation 决定何时重建投影；仅指针变化不重建。命中沿 `DepthOrder` 排列，移动补丁由稳定 ID 映射到源槽，覆盖预览、高亮和权威点更新。
+**C10.6声明域验收通过，C10原生首版已结项。** [最终审计](c10-native-interaction-closure.md) 和 [最终Windows矩阵](c10-window-acceptance.md) 已补齐；以下分轮数据及旧测试计数保留测量历史。
 
 ## CPU Release 对照
 
@@ -13,7 +13,7 @@
 | 100,000 | 0.461900 | 0.014600 | 0.044100 |
 | 1,000,000 | 6.093500 | 0.149700 | 0.460500 |
 
-百万点下 32 px 网格构建 46.38–50.48 ms（不含输入克隆），热查询 P95 0.148–0.192 ms；扫描同三批 5.621–6.825 ms。原始数据 `output/c10-interaction/scale-cpu-release.csv`；复跑 `cargo run -p matplotlib-gx-core --offline --release --example c10_interaction_probe`。暂保留扫描默认，网格显式选择；此对照没有测相机变化的全链路成本。
+百万点下 32 px 网格构建 46.38–50.48 ms（不含输入克隆），热查询 P95 0.148–0.192 ms；扫描同三批 5.621–6.825 ms。原始数据 [热查询CSV](c10-data/scale-warm-release.csv)；复跑 `cargo run -p matplotlib-gx-core --offline --release --example c10_interaction_probe`。暂保留扫描默认，网格显式选择；此对照没有测相机变化的全链路成本。
 
 ## DX12 窗口
 
@@ -44,7 +44,7 @@
 
 ## 移动相机冷拾取与完全重叠（Release CPU）
 
-四档点数，960×720、14 px 命中半径，正交相机每样本转动 2°。每组 3 次预热、24 个样本，nearest-rank P95。每个视角以 `DepthOrder` 计算绘制秩，逐次验证两个网格的命中 ID 与扫描结果完全一致。`cold_sum` 为各样本的相机求解及排序（含输入快照复制）、投影、策略建表和查询之和；策略间的诊断克隆、候选构造、渲染、OS 输入均不计入。
+初轮诊断：四档点数，960×720、14 px 命中半径，正交相机每样本转动 2°。每组 3 次预热、24 个样本，nearest-rank P95。每个视角以 `DepthOrder` 计算绘制秩，逐次验证两个网格的命中 ID 与扫描结果完全一致。`cold_sum` 为各样本的相机求解及排序（含输入快照复制）、投影、策略建表和查询之和；策略间的诊断克隆、候选构造、渲染、OS 输入均不计入。
 
 | 点数 | 扫描冷路径 P95 (ms) | 32 px 冷路径 P95 (ms) | 64 px 冷路径 P95 (ms) |
 |---:|---:|---:|---:|
@@ -65,6 +65,14 @@
 
 窗口控制器回归覆盖重复 ID、非有限坐标、注入安装失败、重排、解绑、迟到确认及退役 ID；DX12 三点重排真实安装写入 96 字节 scatter source，随后完成延迟确认和受控空闲。见 `output/c10-interaction/scene-replace-{red,window}.log`。
 
-## 未关闭
+## 最终复核与支持边界
 
-真实 OS 输入到提交的 P95、资源预算遥测、OS/DPI 输入矩阵及 60 秒资源验收尚缺。`ScreenIndex` 的 128 MiB 准入只覆盖索引和单查询 payload，不包含 host 快照、排序临时量、候选集合或驱动内存。百万点未达到可承诺的流畅拖动；C10 继续开放。
+最终移动相机/完全重叠均为3批×12预热+120样本，[最终CSV](c10-data/scale-cold-overlap-final.csv)。当前`--cold-overlap`使用此样本量，前节24样本保留为初诊。百万冷路径P95：scan101.885–107.710ms、tiles32 172.450–174.822ms、tiles64 166.627–170.381ms。百万完全重叠query P95：scan11.813–13.376ms、tiles32 11.238–12.359ms；Candidates另为scan40.804–43.461ms、tiles32 41.926–44.967ms。未做百万全重叠GPU overdraw。
+
+固定视图热查询建议2点并列留scan、10k/100k/1M用tiles32。移动相机冷成本更高，实际窗口仍默认scan，网格显式选择，未宣称全局最优。
+
+初轮OS窗口12+120样本P95为8.310/11.373/47.023ms，picker为scan/tiles32/tiles32，注入间隔35/100/300ms。后续十万批次17.2545ms说明数值不构成稳定保证。最终脚本三档各12项功能矩阵另以ChecksOnly通过，无新增P95；[完整输入报告](c10-window-acceptance.md)。
+
+核心22、窗口31、相机5、GPU11共69项最终测试通过；all-features check、无GPU核心/CPU探针严格Clippy通过。最终百万scan/grid烟测均重验受控350ms零提交/请求/数据传输。资源生命周期/60秒内部长测见 [资源报告](c10-resource-acceptance.md)。
+
+ScreenIndex的128MiB只覆盖索引和单查询payload，host快照、排序、Candidates、allocator与驱动在外。跨多DPI硬件、GPU timestamp与scanout缺测；全GPU严格Clippy35条旧诊断保留。百万点无60Hz或流畅拖动承诺。

@@ -1,6 +1,6 @@
 # 一个月实施计划与 70% 完成度口径
 
-> **当前排程更新：C09 原生桌面 3D 首版已结项 → C10 原生交互模块（实验中）→ C07 Python 产品接入。** C10 范围、阶段和验收见 [32：原生交互模块与数据编辑协议](32-c10-native-interaction.md)，首轮执行见 [C10 实验计划](../docs/superpowers/plans/2026-11-25-c10-interaction-experiments.md)。用户已授权本轮相关 Rust/GPU 实验。C09 已退出 Agg 像素与严格 Painter 兼容，完成范围以 [C09 结项报告](../reports/c09-native3d-closure.md) 为准；CSV 散点入口不等于完整 Python 产品接入。以下旧排程及 C09 兼容条款保留为历史，冲突时以此更新及 C10 专项计划为准。新增 C10 不沿用历史权重推算完成百分比。
+> **当前排程：C09原生桌面3D首版CLOSED → C10原生交互首版CLOSED → C07 Python产品接入。** C10声明域、69项范围内最终测试及三档最终OS矩阵见 [结项审计](../reports/c10-native-interaction-closure.md)，契约见 [32](32-c10-native-interaction.md)。C07复用已有拥有者协议；当前Rust模拟拥有者/CSV入口不等于Python产品接入完成。C09以 [原结项报告](../reports/c09-native3d-closure.md) 为准，不重开Agg/Painter兼容。以下旧排程保留历史，冲突时以本更新为准；新增C10不沿用旧权重推算百分比。
 
 > 2026-11-14 用户最新排程：重新优先极限速度，C05/C06暂缓；执行 [GX-E6 CPU Prepare计划](18-cached-dense-batch-prepare-plan.md)，由一位新助手实验连续索引、逻辑batch缓存和融合准备，目标prepare≤1 ms。C04边界与验收继续必做，2 ms完整帧目标独立跟踪，C01–C09范围不变。
 

@@ -1,6 +1,6 @@
 # C10.7 资源验收：离屏生命周期
 
-**离屏短循环及 60 秒窗口混合操作通过；C10.7 仍开放。** Windows DX12 Release，960×720、单采样、8 px 散点。5 个独立 renderer，每个交替运行 10k/100k 场景各 4 轮；合计 8 轮预热、32 轮测量。每轮安装并绘制，等 queue completion，再改一条记录并绘制、等待，最后移除。批末销毁 renderer。探针退出 0。
+**资源验收通过，完整C10声明域结项见 [审计报告](c10-native-interaction-closure.md)。** Windows DX12 Release，离屏生命周期为960×720、单采样、8px散点；5个renderer各8轮10k/100k交替，共8预热+32测量。每轮install/draw/wait/patch/draw/wait/remove，批末drop，退出0。
 
 - 40 轮逐次验证：安装加编辑共 3 个 buffer、1 个 bind group、2 次排序；编辑阶段单独写 32 字节 source、4N 字节 index、80 字节 uniform，无新增 buffer/binding。移除幂等，移除后补丁拒绝，累计计数保留。
 - 10k 循环 16 个样本：中位数 4.130 ms、nearest-rank P95 16.474 ms；100k：18.982／22.961 ms。P95 在此样本量等于最大值。含点集构造、安装、两次绘制及等待与移除，不含 renderer 创建和销毁。
@@ -31,4 +31,4 @@ cargo build -p matplotlib-gx-core --offline --release --features gpu-text --exam
 & ./output/build/cargo/release/examples/native3d_window.exe --picking-points 100000 --picker tiles32 --interaction-soak-seconds 60
 ```
 
-真实 OS 输入及 DPI 矩阵、窗口输入到提交 P95 与最终总回归仍待验收。
+[最终真实OS矩阵及初轮窗口P95](c10-window-acceptance.md) 已补齐：最终三档各12项ChecksOnly通过，性能另保留120样本基线。最终69项不同测试、all-features和无GPU严格Clippy通过；脚本后复跑三点/百万scan/grid，受控350ms零提交、零应用请求、零data-line/scatter传输。31项最终窗口测试覆盖新增边界，前文28项是长测当时计数。跨DPI硬件、长期泄漏、百万点内存峰值及GPU时间/scanout未补测，未据短时观测外推。

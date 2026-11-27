@@ -2,11 +2,11 @@
 
 ## 1. 状态与排程
 
-状态：**EXPERIMENTING / SHARED_REFERENCES_VERIFIED**。设备无关 `interaction/` 已建立，延迟拥有者确认、修正及重叠换选已接入原生窗口；见 [首切片报告](../reports/c10-window-protocol.md)。固定拓扑的 scatter/line 局部写入、共享端点示例联动及实际上传计数已通过 GPU/窗口验证，见 [局部上传报告](../reports/c10-local-upload.md)。按需重绘、拖点单槽移动合并和 8 项模拟确认队列已通过受控窗口/策略测试，见 [调度报告](../reports/c10-demand-scheduling.md)。显式共享引用 Registry 已接入固定拓扑示例，见 [共享引用报告](../reports/c10-shared-references.md)；规模/资源/完整输入验收仍未关闭。用户授权本阶段计划修改、Rust 实验及相关回归。C09 原生桌面 3D 首版保持已结项，见 [结项报告](../reports/c09-native3d-closure.md)。执行顺序为 **C10 交互实验与模块集成 → C07 Python 产品接入**；C10 不创建公开 Python 绘图 API。
+状态：**CLOSED / NATIVE_V1_DECLARED_DOMAIN**。C10.1–C10.7 已通过声明域验收，见 [结项审计](../reports/c10-native-interaction-closure.md)：69项范围内最终测试、三点/十万/百万各12项最终OS检查、显式引用、局部上传及资源证据齐全。原实时CSV读取阻塞已修复；跨DPI硬件、GPU时间/scanout缺测及35条GPU lint旧债明确保留。C09保持已结项，当前排程为 **C09 CLOSED → C10 CLOSED → C07 Python产品接入**；C10不创建新Python绘图API。
 
 设计输入为用户提供的交互技术调研，持久副本见 [参考资料](../reports/c10-interaction-design-input.md)。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
 
-**收尾进度：** [验收账本与三个独立执行计划](../reports/c10-closure-readiness.md) 已记录 C10.1–C10.7 缺口；依次补显式引用、百万点拾取/拖动、窗口输入/资源验收。计划准备不构成实现通过或提前结项。
+**收尾完成：** [验收账本及三个计划](../reports/c10-closure-readiness.md) 已同步；分项见 [共享引用](../reports/c10-shared-references.md)、[规模性能](../reports/c10-scale-picking.md)、[Windows输入](../reports/c10-window-acceptance.md)、[资源](../reports/c10-resource-acceptance.md)。百万点无60Hz承诺，最终短矩阵与120样本性能分开。
 
 ## 2. 核心契约
 
@@ -21,7 +21,7 @@
 - 当前原生层叠规则沿用 C09：曲面内部深度，线/点作为叠层。不得将此规则宣称为完整 Matplotlib Painter 或跨图元深度兼容。
 - Rust 核心不依赖 winit、Python 或同步 GPU 回读。宿主转发物理像素输入，渲染负责显示，拥有者负责业务确认。
 
-## 3. 模块边界（交互协议已建立，其余按阶段接入）
+## 3. 模块边界（Rust原生首版已接入，Python后续）
 
 | 位置 | 负责 | 禁止 |
 |---|---|---|

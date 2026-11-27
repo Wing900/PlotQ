@@ -43,24 +43,32 @@
 
 ### Task 2: Scalable window data and sparse dirty slots
 
-**Files:** Modify `examples/native3d_window.rs`, `native3d_window/{picking,picking_tests}.rs`; create `native3d_window/point_scene.rs` and tests beside it.
+**Files:** Modify `examples/native3d_window.rs`, `native3d_window/{picking,picking_tests}.rs`; keep the scene adapter and tests in the existing picking modules.
+
+**Implementation adjustment:** PointScene/SceneError below were proposed private interfaces. Their responsibilities are implemented inside existing Demo (snapshots/map/generation/dirty slots/transactional replacement); no same-named file or exported API is claimed.
 
 **Interfaces:** Add `--picking-points N` for exactly N synthetic owner snapshots, 2..=1,000,000, mutually exclusive with CSV/celebrate. Default `--picking` retains the existing three-point smoke. Host `PointScene` owns snapshots, ID-to-source-slot mapping and scene generation. Interfaces: `new(Vec<Snapshot>)->Result<Self,SceneError>`, `snapshot(id:u64)->Option<Snapshot>`, `install(Snapshot)->Result<(),SceneError>`, `replace(Vec<Snapshot>)->Result<(),SceneError>`, `dirty_slots()->&[usize]`, `clear_dirty()`, `generation()->u64`. `SceneError::{DuplicateId,NonFinite,UnknownId,Budget,GenerationExhausted}` rejects invalid installation before mutation. Business revisions come from the owner; generation is a separate checked host cache counter. Clear dirty slots only after successful upload. It records only changed scatter slots and registered dependent slots. Hover stamps use generation plus camera/order/viewport, without cloning source arrays. Source replacement reconstructs mappings, clears old explicit references and cancels capture. Retain one Editor and one MotionMailbox per scene. Index admission budget is 128 MiB, including documented query scratch/result storage; report other scene storage separately.
 
-- [ ] Write failing tests: noncontiguous/reordered IDs remain correct; unchanged cursor plus camera/data/order changes rebuild; pointer-only changes reuse projection; external replacement cancels; sparse patch lists contain only changed slots; perspective capture rejects.
-- [ ] Generalize array-specific fixture code into PointScene; keep full clones only in small test fixtures, never in scale drag paths. Preserve current protocol and default smoke assertions.
-- [ ] Integrate actual renderer DepthOrder and explicit diagnostic strategy options `scan`, `tiles32`, `tiles64`. Keep the scan default until Task 3 measurements; no strategy is declared faster before measurement.
-- [ ] Run core/window/GPU regressions and real small-scene smoke before enabling larger data.
-- [ ] Commit integrated scalable input path.
+- [x] Write failing tests: noncontiguous/reordered IDs remain correct; unchanged cursor plus camera/data/order changes rebuild; pointer-only changes reuse projection; external replacement cancels; sparse patch lists contain only changed slots; perspective capture rejects.
+- [x] Generalize the array fixture to dynamic Demo scene storage (PointScene responsibilities); no full clones in scale drag paths, bulk replacement remains explicitly O(N). Preserve protocol and default smoke.
+- [x] Integrate actual renderer DepthOrder and explicit diagnostic strategy options `scan`, `tiles32`, `tiles64`. Keep the scan default until Task 3 measurements; no strategy is declared faster before measurement.
+- [x] Run core/window/GPU regressions and real small-scene smoke before enabling larger data.
+- [x] Commit integrated scalable input path.
 
 ### Task 3: Serial performance and real GPU evidence
 
-**Files:** Create `examples/c10_interaction_probe.rs`, `examples/c10_interaction_probe/{fixtures,metrics}.rs`, `reports/c10-scale-picking.md`; add tests to `tests/unit/c10_local_upload.rs` for million-point source accounting.
+**Files (implementation result):** CPU fixture/metrics helpers stay in `examples/c10_interaction_probe.rs`, moving/overlap in `c10_interaction_probe/cold.rs`; GPU update/completion uses `examples/c10_drag_probe.rs`. Actual OS trace is separate in the window plan. Report in `reports/c10-scale-picking.md`, accounting tests in `tests/unit/c10_local_upload.rs`.
 
-**Interfaces:** Probe emits machine-readable CSV per size/strategy/workload: cold projection/build and warm pick p50/p95, sampled input-to-submit and input-to-queue-complete p50/p95, sorts, picks, consumed motions, API bytes/writes, buffer/binding creations and retained CPU storage estimates. Use deterministic dispersed/overlap scenes, a fixed 960x720 viewport and a declared diameter held constant across scale comparisons. Use three serial batches of 12 warmups +120 measured samples per comparison. Compute nearest-rank P50/P95 from sorted samples. Run one benchmark at a time, no concurrent compilation. Preserve user processes and disclose background contention.
+**Interfaces:** Probe emits machine-readable CSV per size/strategy/workload: cold projection/build and warm pick p50/p95, sampled input-to-submit and input-to-queue-complete p50/p95, sorts, picks, consumed motions, API bytes/writes, buffer/binding creations and retained CPU storage estimates. Use deterministic dispersed/overlap scenes, a fixed 960x720 viewport and a declared diameter held constant across scale comparisons. CPU and offscreen comparisons use three serial batches of 12 warmups +120 measured samples. OS trace has separately declared one-batch 12+120 baselines and final ChecksOnly matrices in the window plan. Compute nearest-rank P50/P95 from sorted samples. Run one benchmark at a time, no concurrent compilation. Preserve user processes and disclose background contention.
 
-- [ ] Add failing regression for 1,000,000 points: updating one point writes 32 source bytes and 4,000,000 index bytes after sorting, creates zero buffers/bindings; no-op/invalid patches preserve state.
-- [ ] Implement bounded probe and run all four sizes for scan/grid, static/camera-changing views and single-point drag. Account for first-press projection/build and worst-case overlap separately; reject over-budget cases explicitly.
-- [ ] Run real dense GX window interaction smoke, including capture/move/release/owner acceptance and idle stop; label injected coordinates and measured timing endpoints. GPU timestamps or physical-display latency absent from instrumentation stay marked missing.
-- [ ] Select the per-size stable-view default with the lowest median warm-query P95 across the three batches (ties retain scan), and publish cold build/camera-changing costs alongside it; do not call this a global latency optimum. Write measurements, memory estimates, actual supported scales and limitations. If million stage fails, preserve failure logs and leave C10 blocked; do not close by removing the row.
-- [ ] Commit evidence/report and update closure readiness, without marking all C10 complete.
+- [x] Add failing regression for 1,000,000 points: updating one point writes 32 source bytes and 4,000,000 index bytes after sorting, creates zero buffers/bindings; no-op/invalid patches preserve state.
+- [x] Implement bounded probe and run all four sizes for scan/grid, static/camera-changing views and single-point drag. Account for first-press projection/build and worst-case overlap separately; reject over-budget cases explicitly.
+- [x] Run real dense GX window interaction smoke, including capture/move/release/owner acceptance and idle stop; label injected coordinates and measured timing endpoints. GPU timestamps or physical-display latency absent from instrumentation stay marked missing.
+- [x] Record per-size stable-view recommendations from median warm-query P95 (ties retain scan). Measured adjustment: recommend tiles32 for warm 10k/100k/1M but retain window scan default because moving-camera cold rebuilding is slower; publish both, without a global-optimum claim. Write measurements, memory estimates, actual supported scales and limitations. If million stage fails, preserve failure logs and leave C10 blocked; do not close by removing the row.
+- [x] Commit evidence/report and update closure readiness, without marking all C10 complete.
+
+## Completion review
+
+**COMPLETE / declared native v1 domain.** Final 69 scope tests, three scales each with 12 final OS checks, reader prefix tests, lifecycle and soak evidence reviewed. Scene/module placement and strategy adjustments are documented, not represented as exported APIs. Actual OS DPI144, numerical1/1.5/2, unavailable cross-monitor hardware, GPU time/scanout and 35 full-GPU lint diagnostics remain separate.
+
+Final gate: [C10 closure report](../../../reports/c10-native-interaction-closure.md). C09 stays closed; next is C07 using the existing owner protocol.

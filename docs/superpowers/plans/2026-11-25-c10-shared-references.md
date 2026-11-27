@@ -50,3 +50,9 @@
 - [x] Wire registry lookups into display/patch construction; retain the three-point fixture and existing owner protocol.
 - [x] Run core, window and real GPU local-upload tests plus picking smoke; preserve 32+16 source bytes for the existing single-endpoint example and zero buffer/binding creation.
 - [x] Record scope, registry budget, fanout costs and lack of cross-primitive GPU transaction guarantee; commit scoped changes.
+
+## Completion review
+
+**COMPLETE / declared native v1 domain.** Final 69 scope tests, three scales each with 12 final OS checks, reader prefix tests, lifecycle and soak evidence reviewed. Scene/module placement and strategy adjustments are documented, not represented as exported APIs. Actual OS DPI144, numerical1/1.5/2, unavailable cross-monitor hardware, GPU time/scanout and 35 full-GPU lint diagnostics remain separate.
+
+Final gate: [C10 closure report](../../../reports/c10-native-interaction-closure.md). C09 stays closed; next is C07 using the existing owner protocol.

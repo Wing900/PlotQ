@@ -1,0 +1,36 @@
+file	line	code	message
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs	554	clippy::empty_line_after_doc_comments	empty line after doc comment
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\descriptor.rs	195	clippy::expect_used	used `expect()` on an `Option` value
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\encode.rs	515	clippy::manual_slice_fill	manually filling a slice
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay_glyphs.rs	157	clippy::collapsible_if	this `if` statement can be collapsed
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs	939	clippy::expect_used	used `expect()` on an `Option` value
+src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\rotate.rs	100	clippy::too_many_arguments	this function has too many arguments (8/7)
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\draw.rs	223	clippy::collapsible_if	this `if` statement can be collapsed
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	67	clippy::expect_used	used `expect()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	163	clippy::expect_used	used `expect()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	84	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	189	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	216	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	47	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	165	clippy::collapsible_if	this `if` statement can be collapsed
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	175	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	193	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	202	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	226	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\offscreen\\resident_text.rs	348	clippy::question_mark	this `let...else` may be rewritten with the `?` operator
+src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	30	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	88	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	114	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	59	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	93	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	233	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	293	clippy::type_complexity	very complex type used. Consider factoring parts into `type` definitions
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	351	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	389	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	398	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	422	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	514	clippy::unwrap_used	used `unwrap()` on an `Option` value
+src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs	712	clippy::collapsible_if	this `if` statement can be collapsed
+src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs	712	clippy::needless_option_as_deref	derefed type is same as origin
+src-core\\gx-engine\\src\\text\\service.rs	138	clippy::type_complexity	very complex type used. Consider factoring parts into `type` definitions
+src-core\\gx-engine\\src\\text\\service.rs	586	clippy::expect_used	used `expect()` on an `Option` value
