@@ -1,0 +1,3 @@
+# Isolated C07 build tool, Windows x64; official PyPI wheel and SHA256.
+# Do not install this into .venv-baseline or system Python.
+maturin @ https://files.pythonhosted.org/packages/63/b8/c25ce706c4797ee1663bcf1f386ffe91d8a3b3589700a135a204b49bc4b0/maturin-1.16.0-py3-none-win_amd64.whl --hash=sha256:9d43a2adf51a2794e907a8f7dbad06eb114d5edb0909c73c1fa9040f15e584e9

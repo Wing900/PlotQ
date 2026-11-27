@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "status": "VERSIONS_REVIEWED_BUILD_TOOL_INSTALLED",
+  "pyo3": {
+    "version": "0.30.1",
+    "rust_version": "1.85",
+    "crate_sha256": "229ca13b8a15bb0d1487b81ab975bfcd97513416499a8312011b6036e42e0de4",
+    "source": "https://index.crates.io/py/o3/pyo3",
+    "api": "https://docs.rs/pyo3/0.30.1/pyo3/"
+  },
+  "rust_numpy": {
+    "version": "0.30.0",
+    "rust_version": "1.85",
+    "crate_sha256": "aa0b9111761885449e894981fa8051dcf69e0bd114aecbd4bcdd830b6be4ed92",
+    "pyo3_requirement": "^0.30.0",
+    "source": "https://index.crates.io/nu/mp/numpy",
+    "api": "https://docs.rs/numpy/0.30.0/numpy/"
+  },
+  "maturin": {
+    "version": "1.16.0",
+    "requires_python": ">=3.7",
+    "wheel": {
+      "filename": "maturin-1.16.0-py3-none-win_amd64.whl",
+      "url": "https://files.pythonhosted.org/packages/63/b8/c25ce706c4797ee1663bcf1f386ffe91d8a3b3589700a135a204b49bc4b0/maturin-1.16.0-py3-none-win_amd64.whl",
+      "sha256": "9d43a2adf51a2794e907a8f7dbad06eb114d5edb0909c73c1fa9040f15e584e9"
+    },
+    "source": "https://pypi.org/pypi/maturin/json",
+    "installed_environment": ".venv-gx-build",
+    "hash_verification": "uv --require-hashes"
+  },
+  "baseline_inventory_unchanged": true,
+  "cargo_dependency_resolution": "NOT_RUN",
+  "native_binding": "NOT_IMPLEMENTED"
+}
