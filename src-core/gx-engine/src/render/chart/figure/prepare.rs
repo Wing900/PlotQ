@@ -1,0 +1,68 @@
+//! Validate all typed references and scissors before opening any GPU transaction.
+use super::{FigureFrame, FigurePrimitive};
+use crate::draw::{
+    clip::{ClipRequest, ClipTarget, ScissorAction, resolve_clip},
+    frame::{FrameSlot, FrameTarget},
+};
+use crate::render::RenderError;
+use std::collections::HashSet;
+
+pub(crate) struct PreparedFigure {
+    pub slots: Vec<FrameSlot>,
+    pub actions: Vec<ScissorAction>,
+}
+impl FigureFrame<'_> {
+    pub(crate) fn prepare(&self, width: u32, height: u32) -> Result<PreparedFigure, RenderError> {
+        let error = |message: &str| RenderError::Figure(message.to_owned());
+        let target = ClipTarget::new(width, height).map_err(|e| error(&e.to_string()))?;
+        let mut labels = HashSet::with_capacity(self.labels.len());
+        for label in self.labels {
+            if !labels.insert(label.id) {
+                return Err(error("duplicate full text label id"));
+            }
+        }
+        let mut used = vec![false; self.strokes.len()];
+        let mut slots = Vec::with_capacity(self.strokes.len());
+        let mut requests = Vec::with_capacity(self.items.len());
+        let mut order = Vec::with_capacity(self.items.len());
+        for (index, item) in self.items.iter().enumerate() {
+            let slot = u32::try_from(index).map_err(|_| error("figure item count exceeds u32"))?;
+            order.push(slot);
+            requests.push(ClipRequest {
+                slot,
+                rect: item.clip,
+            });
+            match item.primitive {
+                FigurePrimitive::Stroke(stroke) => {
+                    let visited = used
+                        .get_mut(stroke as usize)
+                        .ok_or_else(|| error("unknown stroke index"))?;
+                    if *visited {
+                        return Err(error("a stroke request must occur exactly once"));
+                    }
+                    *visited = true;
+                    slots.push(FrameSlot {
+                        slot: stroke,
+                        target: FrameTarget::Line(stroke),
+                        zorder: 0.,
+                        insertion_index: u64::from(slot),
+                        clip: item.clip,
+                    });
+                }
+                FigurePrimitive::Text(id) => {
+                    if !labels.contains(&id) {
+                        return Err(error("unknown or stale text label id"));
+                    }
+                }
+            }
+        }
+        if used.iter().any(|used| !used) {
+            return Err(error("unreferenced stroke request"));
+        }
+        let clips = resolve_clip(target, &order, &requests).map_err(|e| error(&e.to_string()))?;
+        let actions = (0..self.items.len())
+            .map(|i| clips.action(i, target).map_err(|e| error(&e.to_string())))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(PreparedFigure { slots, actions })
+    }
+}

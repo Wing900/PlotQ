@@ -310,7 +310,6 @@ impl LineRenderer {
     /// Internal frame entries call this on their error paths after
     /// [`Self::encode_compute_tracked`] accepted the same plan, so the owner
     /// check is a decision they already made.
-    #[cfg(feature = "experimental-depth")]
     pub(crate) fn abort_compute_validated(&mut self, plan: &LineFramePlan) {
         self.abort_frame_resources(plan.frame_id());
         if let Some(pending) = self.submission.abort_validated(plan.frame_id()) {

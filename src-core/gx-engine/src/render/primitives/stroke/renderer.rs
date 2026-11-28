@@ -430,6 +430,33 @@ impl LineRenderer {
         self.encode_with_stages(pass, plan, &stages)
     }
 
+    /// Encode one ordered slot without clearing, submitting, or drawing siblings.
+    ///
+    /// Index refers to this plan's sorted slot sequence. Every invocation
+    /// revalidates plan owner/generation/target and preserves the same clip and
+    /// alpha rules as encode-all. Figure coordinators use it to interleave text.
+    pub fn encode_slot_tracked(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        draw_index: usize,
+    ) -> Result<LineEncodeStats, LineError> {
+        self.validate_plan(plan)?;
+        if plan.alpha_mode() == FrameAlphaMode::Experimental {
+            return Err(LineError::ExperimentalFrameRequiresCoverage);
+        }
+        let stages = Stages::Color {
+            line: &self.pipelines,
+            dash: self.dash_pipelines.as_ref(),
+        };
+        let mut stats = LineEncodeStats {
+            slots_total: 1,
+            ..LineEncodeStats::default()
+        };
+        stats.record(self.encode_slot_with_stages(pass, plan, draw_index, &stages)?);
+        Ok(stats)
+    }
+
     fn encode_with_stages(
         &self,
         pass: &mut wgpu::RenderPass<'_>,

@@ -1,0 +1,47 @@
+//! Borrowed descriptors in explicit painter order (the frontend resolves zorder).
+use crate::draw::clip::ClipRect;
+use crate::render::primitives::text::{
+    TextLabelId,
+    resident::{OverlayLabel, ResidentFrameReceipt},
+};
+use crate::render::{LineFrameStats, LineRenderRequest};
+
+/// Primitive referenced by an ordered Figure item. Rect/fill is pending.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FigurePrimitive {
+    /// Index in FigureFrame::strokes; every stroke must occur exactly once.
+    Stroke(u32),
+    /// Exact slot and generation from FigureFrame::labels; may repeat.
+    Text(TextLabelId),
+}
+/// One ordered draw with its independent physical-pixel scissor.
+#[derive(Debug, Clone, Copy)]
+pub struct FigureItem {
+    /// Typed primitive reference; decorations never borrow a LineId.
+    pub primitive: FigurePrimitive,
+    /// None restores the full target. Intersects a label's own glyph clip.
+    pub clip: Option<ClipRect>,
+}
+/// Immutable frame input. No user callback runs during preparation or encoding.
+pub struct FigureFrame<'a> {
+    /// Authoritative stroke requests, each with its independent transform.
+    pub strokes: &'a [LineRenderRequest<'a>],
+    /// All labels prepared for this frame, including omitted labels.
+    pub labels: &'a [OverlayLabel],
+    /// Painter order, not grouped by primitive kind.
+    pub items: &'a [FigureItem],
+}
+/// CPU encoding/submission receipt, not GPU completion, readback or scanout.
+#[derive(Debug, Clone)]
+pub struct FigureFrameReceipt {
+    /// Number of explicit attachment clears in this frame.
+    pub clear_count: u64,
+    /// Number of color render passes encoded by the coordinator.
+    pub render_passes: u64,
+    /// Draw-bearing frame submissions; excludes parked stroke-upload recovery.
+    pub frame_submissions: u64,
+    /// Actual stroke preparation/compute/encoding counters.
+    pub strokes: LineFrameStats,
+    /// Resident upload publication diagnostics when labels were prepared.
+    pub resident: Option<ResidentFrameReceipt>,
+}

@@ -1,0 +1,189 @@
+//! Offscreen owner of one typed stroke/text Figure transaction.
+//! Rectangle composition, multisampled Figure passes and target resize are pending.
+use super::super::upload_recovery;
+use crate::draw::clip::ScissorAction;
+use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt, FigurePrimitive};
+use crate::render::{
+    LineEncodeStats, LineFrameStats, LineTargetInfo, OffscreenRenderer, RenderError,
+};
+use crate::text::TextService;
+
+impl OffscreenRenderer {
+    /// Prepare every item, then interleave strokes and resident labels in one pass.
+    ///
+    /// Explicit painter order and independent stroke transforms are retained.
+    /// No wait/readback occurs. A refusal before submit leaves previous pixels
+    /// intact; staged text/stroke uploads are aborted through their native owners.
+    /// This initial slice requires sample_count1 and an initialized resident
+    /// overlay when labels are supplied. It does not support Rect/fill yet.
+    pub fn draw_figure(
+        &mut self,
+        frame: FigureFrame<'_>,
+        service: &mut TextService,
+    ) -> Result<FigureFrameReceipt, RenderError> {
+        if self.info.sample_count != 1 {
+            return Err(RenderError::Figure(
+                "ordered Figure currently requires sample_count1".into(),
+            ));
+        }
+        let metadata = frame.prepare(self.width, self.height)?;
+        let text_prepared = !frame.labels.is_empty();
+        if text_prepared
+            && let Err(error) = self.prepare_resident_text(service, frame.labels)
+        {
+            self.abort_resident_text();
+            return Err(RenderError::Figure(error.to_string()));
+        }
+        let plan = match self.line.prepare_frame_unified(
+            &self.device,
+            &self.queue,
+            LineTargetInfo {
+                width: self.width,
+                height: self.height,
+                sample_count: 1,
+            },
+            frame.strokes,
+            &[],
+            &metadata.slots,
+        ) {
+            Ok(plan) => plan,
+            Err(error) => {
+                if text_prepared {
+                    self.abort_resident_text();
+                }
+                return Err(error.into());
+            }
+        };
+        let result = (|| {
+            // Validate the native generation/selection before any pass begins.
+            self.line.validate_plan(&plan)?;
+            if text_prepared {
+                let overlay = self.resident_text.as_ref().ok_or_else(|| {
+                    RenderError::Figure("resident text is not initialized".into())
+                })?;
+                for item in frame.items {
+                    if let FigurePrimitive::Text(id) = item.primitive {
+                        overlay
+                            .validate_selection(&[id])
+                            .map_err(|e| RenderError::Figure(e.to_string()))?;
+                    }
+                }
+            }
+            let mut encoder = self
+                .device
+                .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                    label: Some("GX ordered Figure"),
+                });
+            let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+            let mut prepared = plan.stats();
+            prepared.copy_commands = self.line.upload_copy_count();
+            let bindings = if text_prepared {
+                let overlay = self
+                    .resident_text
+                    .as_mut()
+                    .ok_or_else(|| RenderError::Figure("resident text disappeared".into()))?;
+                upload_recovery::encode_resident_upload_recovery(
+                    overlay,
+                    &self.queue,
+                    &mut encoder,
+                );
+                let flush = overlay.flush_uploads(&mut encoder);
+                if !flush.is_encoded() {
+                    return Err(RenderError::Figure(format!(
+                        "resident uploads refused: {flush:?}"
+                    )));
+                }
+                Some(overlay.bindings(&self.device, &self.queue))
+            } else {
+                None
+            };
+            let encoded = {
+                let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                    label: Some("GX ordered Figure pass"),
+                    color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                        view: &self.resolved_view,
+                        depth_slice: None,
+                        resolve_target: None,
+                        ops: wgpu::Operations {
+                            load: wgpu::LoadOp::Clear(self.background),
+                            store: wgpu::StoreOp::Store,
+                        },
+                    })],
+                    depth_stencil_attachment: None,
+                    timestamp_writes: None,
+                    occlusion_query_set: None,
+                    multiview_mask: None,
+                });
+                let mut encoded = LineEncodeStats::default();
+                let mut stroke_draw_index = 0;
+                for (item, action) in frame.items.iter().zip(&metadata.actions) {
+                    match item.primitive {
+                        FigurePrimitive::Stroke(_) => {
+                            let stats = self.line.encode_slot_tracked(
+                                &mut pass,
+                                &plan,
+                                stroke_draw_index,
+                            )?;
+                            encoded.add(&stats);
+                            stroke_draw_index += 1;
+                        }
+                        FigurePrimitive::Text(id) => {
+                            if let ScissorAction::Set(rect) = action {
+                                let (x, y, width, height) = rect.as_wgpu_tuple();
+                                pass.set_scissor_rect(x, y, width, height);
+                                let overlay = self.resident_text.as_ref().ok_or_else(|| {
+                                    RenderError::Figure("missing prepared text".into())
+                                })?;
+                                let bindings = bindings.as_ref().ok_or_else(|| {
+                                    RenderError::Figure("missing text bindings".into())
+                                })?;
+                                overlay
+                                    .encode_selected(&mut pass, bindings, &[id])
+                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                            }
+                        }
+                    }
+                }
+                encoded
+            };
+            // Keep historical parked stroke recovery at its designated submit
+            // site. It can add an upload-only submission; receipt counts the
+            // one draw-bearing frame submission, not that recovery submission.
+            upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
+            let submission = self.queue.submit([encoder.finish()]);
+            self.line.commit_submission_validated(&self.queue, &plan);
+            self.last_draw_submission = Some(submission);
+            // Do not expose stale CPU stage timings from a previous entry.
+            self.last_draw_cpu = None;
+            let resident = if text_prepared {
+                if let Some(overlay) = self.resident_text.as_mut() {
+                    overlay.note_submitted();
+                }
+                Some(self.finish_resident_text())
+            } else {
+                None
+            };
+            let strokes = LineFrameStats {
+                prepared,
+                compute,
+                encoded,
+            };
+            self.last_line_stats = Some(prepared);
+            self.last_frame_stats = Some(strokes);
+            Ok(FigureFrameReceipt {
+                clear_count: 1,
+                render_passes: 1,
+                frame_submissions: 1,
+                strokes,
+                resident,
+            })
+        })();
+        if result.is_err() {
+            self.line.abort_compute_validated(&plan);
+            if text_prepared {
+                self.abort_resident_text();
+            }
+        }
+        result
+    }
+}

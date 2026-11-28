@@ -126,6 +126,8 @@ pub enum RenderError {
     },
     /// The GPU line route rejected the request or failed validation.
     Line(LineError),
+    /// Figure descriptor, text transaction or ordered-frame encoding failed.
+    Figure(String),
     /// Resident 3D line setup or frame validation failed.
     Line3d(String),
     /// Experimental scatter setup or frame validation failed.
@@ -181,6 +183,7 @@ impl fmt::Display for RenderError {
                 "requested {requested}x MSAA is unsupported by this format: {supported}"
             ),
             Self::Line(error) => write!(f, "GPU line: {error}"),
+            Self::Figure(message) => write!(f, "GPU Figure: {message}"),
             Self::Line3d(message) => write!(f, "GPU 3D line: {message}"),
             Self::Mesh3d(message) => write!(f, "GPU 3D mesh: {message}"),
             Self::Scatter3d(message) => write!(f, "GPU 3D scatter: {message}"),

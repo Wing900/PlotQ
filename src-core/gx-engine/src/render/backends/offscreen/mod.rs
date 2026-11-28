@@ -7,6 +7,8 @@ pub mod depth;
 mod depth_frame;
 pub(crate) mod diagnostics;
 mod draw;
+#[cfg(all(feature = "gpu", feature = "text"))]
+mod figure;
 mod line3d;
 mod renderer;
 mod scatter3d;
