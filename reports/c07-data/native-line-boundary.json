@@ -1,8 +1,8 @@
 {
-  "wheel_sha256": "5a13c82b901c23193fea14ac3ac95d4f7768b00a6471c3c0043fad9e646fb93f",
+  "wheel_sha256": "0f3c9db98aa436b4644459328ec31b6d66d9c7f86b8b2ac1195901e0dfaa345f",
   "native_sha256": "cf636259bc149db4534b06a450b220bb780454cadcc1a5e18735cb2c990a1ad0",
   "tag": "cp312-cp312-win_amd64",
-  "test_count": 21,
+  "test_count": 35,
   "returncode": 0,
   "skipped": false,
   "native_essentials_complete": true,
