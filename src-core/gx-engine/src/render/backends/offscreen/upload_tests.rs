@@ -161,6 +161,18 @@ impl Scene {
         })
     }
 
+    fn update_from(&mut self, next: &Self) -> Result<(), Box<dyn std::error::Error>> {
+        self.solid.commit(LineUpdate::new(self.solid.revisions().commit)
+            .with_data(LineData::from_points(next.solid.data().points().to_vec())))?;
+        self.dashed.commit(LineUpdate::new(self.dashed.revisions().commit)
+            .with_data(LineData::from_points(next.dashed.data().points().to_vec())))?;
+        self.curve.commit(crate::model::PathUpdate::new(self.curve.revisions().commit)
+            .with_data(next.curve.data().clone()))?;
+        self.dash = next.dash;
+        self.view = next.view;
+        Ok(())
+    }
+
     fn line_requests(&self) -> [LineRenderRequest<'_>; 2] {
         [
             LineRenderRequest {
@@ -400,7 +412,7 @@ fn upload_abort_then_product_draw_does_not_alias_recovery_slot_arena()
 }
 
 fn abort_then_product_draw_body(use_arena: bool) -> Result<(), Box<dyn std::error::Error>> {
-    let abandoned = Scene::new(
+    let mut abandoned = Scene::new(
         &[[12.0, 18.0], [148.0, 22.0]],
         &[7.0, 2.0],
         0.75,
@@ -431,9 +443,13 @@ fn abort_then_product_draw_body(use_arena: bool) -> Result<(), Box<dyn std::erro
     drop(abandoned_encoder);
     subject.line.abort_compute(&abandoned_plan)?;
 
-    // Use the public product ordering. It prepares and encodes the visible
-    // frame before claiming the abandoned frame's recovery.
-    draw(&mut subject, &visible)?;
+    // Use the public product ordering. IDs name persistent models: update
+    // their committed revisions rather than inventing replacement revision0
+    // models with the same IDs and different geometry.
+    abandoned.update_from(&visible)?;
+    assert_eq!(abandoned.solid.revisions().data.value(), 1);
+    assert_eq!(abandoned.curve.revisions().data.value(), 1);
+    draw(&mut subject, &abandoned)?;
     let actual = read(&mut subject)?;
     assert_same(&actual, &expected, "abort A then product draw B");
     Ok(())

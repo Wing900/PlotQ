@@ -1417,8 +1417,16 @@ fn measure_batch(
     let outcome = renderer.encode_resident_frame(&mut encoder);
     assert!(outcome.is_encoded(), "a cost frame must encode: {outcome:?}");
     renderer.submit(encoder).expect("submit");
+    // This helper measures serial incremental uploads, not an in-flight stress
+    // test. Establish actual completion explicitly before recording the next
+    // batch; Queue::submit itself promises no completion.
+    device.poll(wgpu::PollType::Wait {
+        submission_index: None,
+        timeout: None,
+    }).expect("cost-frame completion");
     let receipt = renderer.finish_resident_text();
-    assert!(receipt.published, "a cost frame publishes: {:?}", receipt.flush);
+    assert!(receipt.published, "a cost frame publishes: {:?}; overlay={:?}", receipt.flush,
+            renderer.resident_text().expect("overlay").stats());
     CostCase {
         name: "",
         labels: labels.len(),
