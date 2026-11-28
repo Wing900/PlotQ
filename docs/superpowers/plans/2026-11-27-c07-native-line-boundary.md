@@ -8,7 +8,9 @@
 
 **Tech Stack:** Existing Rust1.99 / Windows x64 / CPython3.12.1; exact PyO30.30.1, rust-numpy0.30.0 and maturin1.16.0. Reference runtime Matplotlib3.11.2 / NumPy2.5.4.
 
-**Spec:** `reports/c07-binding-readiness.md` (B1 contract), `reports/c07-semantic-gates.md`, `reports/c07-api-integration-investigation.md`. B1 is an independently testable internal prerequisite, not the complete C07 P1 drawing slice.
+**Spec:** `reports/c07-binding-readiness.md` (internal contract), `reports/c07-semantic-gates.md`, `reports/c07-api-integration-investigation.md`.
+
+**Parent plan:** [Python drawing integration](2026-11-27-c07-python-drawing-integration.md). These three tasks are internal steps of its first task; completion is not a user-facing plotting milestone. The parent plan owns Canvas, GPU output, updating and closing. The quantity caps in the original revision are withdrawn.
 
 ## Global Constraints
 
@@ -17,7 +19,7 @@
 - Pin PyO3=0.30.1 and numpy Rust crate=0.30.0. Maturin1.16.0 already installed in `.venv-gx-build`. Necessary Cargo downloads are approved; do not run broad cargo update or upgrade unrelated packages.
 - Never install GX/build tools into `.venv-baseline` or system Python. Build a wheel and test its extracted contents through process-scoped PYTHONPATH.
 - Initial artifact: Windows x64 cp312, non-abi3. Product support on other Python/platform versions is NOT_RUN, not inferred from upstream support.
-- Private defaults:1024 live lines and1,000,000 live points, configurable to smaller positive budgets for tests, never above those caps. No ID reuse per session. Default Python version metadata for this initial artifact is >=3.12,<3.13; future support is a separate compatibility decision.
+- No binding-defined default line/point count ceiling. Optional max_lines/max_points default to None; explicitly configured nonnegative budgets are validated with checked arithmetic (zero is valid). Fallible allocations and actual native/device limits remain enforced and reported, never bypassed. Test counts are fixtures, not product limits. No ID reuse per session. Default Python version metadata for this initial artifact is >=3.12,<3.13; future support is a separate compatibility decision.
 - Native-endian float64 shape(N,2), including readonly/strided/negative-stride input; hold the GIL while copying. No pointer retained, no detach while borrowed, no zero-copy promise. Caller must not mutate the same array concurrently via external native threads.
 - NaN/Inf preserved as breaks, empty input allowed. Validate shape, style, budget and expected revision before copying. Allocation failures map to MemoryError.
 - Standard Matplotlib objects, Setter and Getter semantics remain unchanged. Private snapshots are detached copies, distinct from public Getter contracts.
@@ -44,7 +46,7 @@
 
 ### Task 1: Bounded CPU LineStore consuming core models
 
-**Interfaces (crate-private):** `LineStore::new(max_lines: usize, max_points: usize) -> Result<Self, StoreError>`; `preflight_create(n: usize, style: LineStyle)`; `create(points: Vec<[f64;2]>, style: LineStyle) -> Result<u64, StoreError>`; `preflight_update(id: u64, expected: u64, n: Option<usize>, style: Option<LineStyle>)`; `update(id, expected, points: Option<Vec<[f64;2]>>, style: Option<LineStyle>) -> Result<LineRevisions, StoreError>`; `get(id) -> Result<&core::model::Line2D, StoreError>`; `remove(id) -> Result<bool, StoreError>`; `close()`; `stats() -> StoreStats`.
+**Interfaces (crate-private):** `LineStore::new(max_lines: Option<usize>, max_points: Option<usize>) -> Result<Self, StoreError>`; `preflight_create(n: usize, style: LineStyle)`; `create(points: Vec<[f64;2]>, style: LineStyle) -> Result<u64, StoreError>`; `preflight_update(id: u64, expected: u64, n: Option<usize>, style: Option<LineStyle>)`; `update(id, expected, points: Option<Vec<[f64;2]>>, style: Option<LineStyle>) -> Result<LineRevisions, StoreError>`; `get(id) -> Result<&core::model::Line2D, StoreError>`; `remove(id) -> Result<bool, StoreError>`; `close()`; `stats() -> StoreStats`.
 
 All preflight methods return `Result<(), StoreError>`. StoreStats is `{closed: bool, live_lines: usize, live_points: usize, accepted_data_bytes: u64}`. Counts refer to CPU registry/payload, not process RSS or GPU resources. Validate style through the existing core validator using empty temporary LineData; do not duplicate numeric rules. StoreError distinguishes closed/unknown/conflict/quota/exhaustion/invalid-model-input/allocation. Wrong expected revision is checked against the model before constructing LineUpdate with its actual Revision token.
 
@@ -58,7 +60,7 @@ All preflight methods return `Result<(), StoreError>`. StoreStats is `{closed: b
 
 **Consumes:** Task1 LineStore and fixed dependency identities.
 
-**Private Python interface:** `_native.LineSession(max_lines=1024,max_points=1000000)` exposes `create_line(xy, color=(0.,0.,0.,1.), width_points=1., visible=True)->int`; `update_line(line_id, expected_revision, xy=None, color=None, width_points=None, visible=None)->dict`; `info(line_id)->dict`; `snapshot(line_id)->ndarray[float64,(N,2)]`; `remove_line(line_id)->bool`; `close()->None`; `stats()->dict`.
+**Private Python interface:** `_native.LineSession(max_lines=None,max_points=None)` exposes `create_line(xy, color=(0.,0.,0.,1.), width_points=1., visible=True)->int`; `update_line(line_id, expected_revision, xy=None, color=None, width_points=None, visible=None)->dict`; `info(line_id)->dict`; `snapshot(line_id)->ndarray[float64,(N,2)]`; `remove_line(line_id)->bool`; `close()->None`; `stats()->dict`.
 
 `info` and update return keys `id,revision,data_revision,style_revision,point_count,color,width_points,visible`. Stats keys match StoreStats. Optional style fields merge with current style. RGBA validates finite [0,1] in f64 before f32 conversion, avoiding out-of-range values rounding into the allowed range. Exceptions follow the readiness spec. After close only stats/close remain valid; stats shows closed=true and live counts0. Python integers outside u64 raise OverflowError.
 
@@ -87,4 +89,4 @@ Use standard get_path/Getters without replacing them. Keep prior Path strongly r
 
 Scope is the B1 internal boundary, not full P1 drawing. All five review risks have owned tests. Types/counters/errors are shared explicitly; packaging never installs into the official baseline. Tests exercise actual compiled artifacts, no Python fallback. The missing-NumPy path is tested without modifying either environment. Follow-on Canvas/multiAxes plan must consume these contracts and keep the remaining mandatory API work visible.
 
-**Status: AWAITING_PLAN_REVIEW.** Native method and necessary dependency downloads are already approved. Please review this B1 scope and proposed private budgets; after confirmation execute Tasks1–3 continuously, stopping only for a new contract/ABI decision or the five-failed-attempt rule. No repeated download approval for this fixed necessary dependency set. Independent review requires a separately arranged reviewer; current tools provide no delegation interface.
+**Status: SUBORDINATE_TO_DRAWING_PLAN.** Native method and necessary dependency downloads remain approved. Execute these internal tasks under parent Task1 after the complete drawing plan is reviewed; no separate B1 quantity-budget approval. Test explicitly that defaults are None and that a small opt-in budget refuses transactionally. The previously proposed 1024-line/1,000,000-point ceilings are withdrawn, not retained as hidden defaults. Stop for a new contract/ABI decision or the five-failed-attempt rule. Independent review requires a separately arranged reviewer; current tools provide no delegation interface.
