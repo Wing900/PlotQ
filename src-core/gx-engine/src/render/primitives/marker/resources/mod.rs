@@ -119,11 +119,21 @@ impl MarkerStats {
 }
 
 /// One collection the frame will draw, in painter order.
-#[derive(Debug, Clone, Copy, PartialEq)]
-struct FrameEntry {
-    handle: MarkerHandle,
-    draw: MarkerDraw,
-    depth: f32,
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct MarkerFrameRequest {
+    pub handle: MarkerHandle,
+    pub draw: MarkerDraw,
+    pub depth: f32,
+    pub transform: LinearTransform,
+}
+
+pub(crate) struct MarkerPrepareContext<'a> {
+    pub device: &'a wgpu::Device,
+    pub queue: &'a wgpu::Queue,
+    pub uploads: &'a mut FrameUploads,
+    pub token: FrameToken,
+    pub scene: &'a MarkerScene,
+    pub size: [u32; 2],
 }
 
 /// Resident marker primitive for one scene.
@@ -136,7 +146,7 @@ pub struct MarkerRenderer {
     /// Reused point-packing scratch, so a steady frame allocates nothing.
     point_scratch: Vec<u8>,
     /// Collections the frame will draw, in painter order.
-    entries: Vec<FrameEntry>,
+    entries: Vec<MarkerFrameRequest>,
     /// Slot indices seen this frame, for duplicate detection.
     seen: Vec<bool>,
     pending_token: Option<FrameToken>,
@@ -157,6 +167,29 @@ impl MarkerRenderer {
             wgpu::TextureFormat::Depth32Float,
             crate::render::core::target::SAMPLE_COUNT,
         )?;
+        Self::with_pipeline(layout, pipeline)
+    }
+
+    /// Create a pipeline matching an explicit color/sample/depth target.
+    ///
+    /// # Errors
+    /// [`MarkerError::Pipeline`] when the target is incompatible with the GPU.
+    pub fn new_for_target(
+        device: &wgpu::Device,
+        color: wgpu::TextureFormat,
+        depth: Option<wgpu::TextureFormat>,
+        samples: u32,
+    ) -> Result<Self, MarkerError> {
+        let layout = create_bind_group_layout(device);
+        let pipeline =
+            super::pipeline::create_pipeline_for_target(device, &layout, color, depth, samples)?;
+        Self::with_pipeline(layout, pipeline)
+    }
+
+    fn with_pipeline(
+        layout: wgpu::BindGroupLayout,
+        pipeline: wgpu::RenderPipeline,
+    ) -> Result<Self, MarkerError> {
         Ok(Self {
             layout,
             pipeline,
@@ -193,6 +226,47 @@ impl MarkerRenderer {
         transform: LinearTransform,
         size: [u32; 2],
     ) -> Result<MarkerStats, MarkerError> {
+        self.prepare_entries(
+            MarkerPrepareContext {
+                device,
+                queue,
+                uploads,
+                token,
+                scene,
+                size,
+            },
+            items
+                .iter()
+                .map(|&(handle, draw, depth)| MarkerFrameRequest {
+                    handle,
+                    draw,
+                    depth,
+                    transform,
+                }),
+        )
+    }
+
+    pub(crate) fn prepare_transformed(
+        &mut self,
+        context: MarkerPrepareContext<'_>,
+        items: &[MarkerFrameRequest],
+    ) -> Result<MarkerStats, MarkerError> {
+        self.prepare_entries(context, items.iter().copied())
+    }
+
+    fn prepare_entries(
+        &mut self,
+        context: MarkerPrepareContext<'_>,
+        items: impl ExactSizeIterator<Item = MarkerFrameRequest>,
+    ) -> Result<MarkerStats, MarkerError> {
+        let MarkerPrepareContext {
+            device,
+            queue,
+            uploads,
+            token,
+            scene,
+            size,
+        } = context;
         if self.pending_token.is_some() {
             return Err(MarkerError::Pipeline("marker frame already pending".into()));
         }
@@ -203,18 +277,14 @@ impl MarkerRenderer {
         self.seen.clear();
         self.seen.resize(scene.slot_count(), false);
 
-        for (handle, draw, depth) in items {
-            let index = handle.slot() as usize;
+        for entry in items {
+            let index = entry.handle.slot() as usize;
             match self.seen.get_mut(index) {
                 Some(seen) if !*seen => *seen = true,
                 Some(_) => return Err(MarkerError::DuplicateHandle),
                 None => return Err(MarkerError::StaleHandle),
             }
-            self.entries.push(FrameEntry {
-                handle: *handle,
-                draw: *draw,
-                depth: *depth,
-            });
+            self.entries.push(entry);
         }
         self.ledger.retain_visible(scene.owner_id(), &self.seen);
 
@@ -227,14 +297,6 @@ impl MarkerRenderer {
             return Ok(stats);
         }
 
-        let viewport = transform.viewport();
-        let span = transform.data_span();
-        if !(span[0].is_finite() && span[1].is_finite() && span[0] != 0.0 && span[1] != 0.0) {
-            return Err(MarkerError::InvalidStyle {
-                reason: "transform span is zero or not finite",
-            });
-        }
-        let scale = [viewport[0] / span[0], viewport[1] / span[1]];
         let target = ClipTarget::new(size[0], size[1]).map_err(|_| MarkerError::Empty)?;
 
         // One layout for the whole frame, from the real point counts.
@@ -290,6 +352,15 @@ impl MarkerRenderer {
         self.point_scratch.reserve(layout.point_bytes() as usize);
 
         for (entry, collection) in self.entries.iter().zip(layout.collections()) {
+            let transform = entry.transform;
+            let viewport = transform.viewport();
+            let span = transform.data_span();
+            if !(span[0].is_finite() && span[1].is_finite() && span[0] != 0.0 && span[1] != 0.0) {
+                return Err(MarkerError::InvalidStyle {
+                    reason: "transform span is zero or not finite",
+                });
+            }
+            let scale = [viewport[0] / span[0], viewport[1] / span[1]];
             let record = scene.get(entry.handle)?;
             let geometry = record.geometry();
             let style = *record.style();

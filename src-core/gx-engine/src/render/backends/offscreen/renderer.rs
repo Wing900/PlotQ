@@ -31,6 +31,8 @@ pub struct OffscreenRenderer {
     pub(crate) line: LineRenderer,
     #[cfg(all(feature = "gpu", feature = "text"))]
     pub(crate) figure_rect: Option<crate::render::primitives::rect::RectRenderer>,
+    #[cfg(all(feature = "gpu-marker", feature = "text"))]
+    pub(crate) figure_marker: Option<crate::render::primitives::marker::MarkerRenderer>,
     pub(super) line3d: super::line3d::Line3dState,
     pub(super) axes3d: Option<super::axes3d::ResidentAxes>,
     pub(super) mesh3d: super::scene3d::MeshState,

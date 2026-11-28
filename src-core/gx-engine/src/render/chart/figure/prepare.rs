@@ -60,6 +60,11 @@ impl FigureFrame<'_> {
                         clip: item.clip,
                     });
                 }
+                #[cfg(feature = "gpu-marker")]
+                FigurePrimitive::Marker(_) => {
+                    // The additive marker authority validates this index and
+                    // full collection identity before any GPU preparation.
+                }
                 FigurePrimitive::Text(id) => {
                     if !labels.contains(&id) {
                         return Err(error("unknown or stale text label id"));

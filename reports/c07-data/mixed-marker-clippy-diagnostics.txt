@@ -1,0 +1,34 @@
+clippy::empty_line_after_doc_comments	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs	569	empty line after doc comment
+clippy::expect_used	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\descriptor.rs	195	used `expect()` on an `Option` value
+clippy::manual_slice_fill	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\encode.rs	515	manually filling a slice
+clippy::collapsible_if	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay_glyphs.rs	157	this `if` statement can be collapsed
+clippy::expect_used	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs	1050	used `expect()` on an `Option` value
+clippy::too_many_arguments	src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\rotate.rs	100	this function has too many arguments (8/7)
+clippy::collapsible_if	src-core\\gx-engine\\src\\render\\backends\\offscreen\\draw.rs	223	this `if` statement can be collapsed
+clippy::expect_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	67	used `expect()` on an `Option` value
+clippy::expect_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	163	used `expect()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	84	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	189	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	216	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	47	used `unwrap()` on an `Option` value
+clippy::collapsible_if	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	165	this `if` statement can be collapsed
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	175	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	193	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	202	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	226	used `unwrap()` on an `Option` value
+clippy::question_mark	src-core\\gx-engine\\src\\render\\backends\\offscreen\\resident_text.rs	348	this `let...else` may be rewritten with the `?` operator
+clippy::let_unit_value	src-core\\gx-engine\\src\\render\\backends\\surface\\depth_route.rs	302	this let-binding has unit value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	30	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	88	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	114	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	59	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	93	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	233	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	351	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	389	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	398	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	422	used `unwrap()` on an `Option` value
+clippy::collapsible_if	src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs	712	this `if` statement can be collapsed
+clippy::needless_option_as_deref	src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs	712	derefed type is same as origin
+clippy::type_complexity	src-core\\gx-engine\\src\\text\\service.rs	138	very complex type used. Consider factoring parts into `type` definitions
+clippy::expect_used	src-core\\gx-engine\\src\\text\\service.rs	586	used `expect()` on an `Option` value

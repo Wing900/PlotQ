@@ -16,6 +16,9 @@ pub enum FigurePrimitive {
     Stroke(u32),
     /// Exact slot and generation from FigureFrame::labels; may repeat.
     Text(TextLabelId),
+    /// Index in the additive FigureMarkers requests; each occurs exactly once.
+    #[cfg(feature = "gpu-marker")]
+    Marker(u32),
 }
 /// One ordered draw with its independent physical-pixel scissor.
 #[derive(Debug, Clone, Copy)]
@@ -55,4 +58,7 @@ pub struct FigureFrameReceipt {
     pub strokes: LineFrameStats,
     /// Resident upload publication diagnostics when labels were prepared.
     pub resident: Option<ResidentFrameReceipt>,
+    /// Native collection preparation/upload/draw counters, when supplied.
+    #[cfg(feature = "gpu-marker")]
+    pub markers: Option<crate::render::primitives::marker::MarkerStats>,
 }

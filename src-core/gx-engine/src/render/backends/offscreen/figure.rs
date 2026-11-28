@@ -6,6 +6,11 @@ use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt, FigurePrimit
 use crate::render::{
     LineEncodeStats, LineFrameStats, LineTargetInfo, OffscreenRenderer, RenderError,
 };
+#[cfg(feature = "gpu-marker")]
+use crate::render::{
+    chart::figure::FigureMarkers, core::memory::upload::FrameToken,
+    primitives::marker::MarkerRenderer,
+};
 use crate::text::TextService;
 
 impl OffscreenRenderer {
@@ -21,7 +26,49 @@ impl OffscreenRenderer {
         frame: FigureFrame<'_>,
         service: &mut TextService,
     ) -> Result<FigureFrameReceipt, RenderError> {
+        #[cfg(feature = "gpu-marker")]
+        {
+            self.draw_figure_inner(frame, service, None)
+        }
+        #[cfg(not(feature = "gpu-marker"))]
+        {
+            self.draw_figure_inner(frame, service)
+        }
+    }
+
+    /// Draw resident collections interleaved with every other Figure primitive.
+    /// Collection views are independent; upload/submit ownership is shared.
+    #[cfg(feature = "gpu-marker")]
+    pub fn draw_figure_with_markers(
+        &mut self,
+        frame: FigureFrame<'_>,
+        service: &mut TextService,
+        markers: FigureMarkers<'_>,
+    ) -> Result<FigureFrameReceipt, RenderError> {
+        self.draw_figure_inner(frame, service, Some(markers))
+    }
+
+    fn draw_figure_inner(
+        &mut self,
+        frame: FigureFrame<'_>,
+        service: &mut TextService,
+        #[cfg(feature = "gpu-marker")] markers: Option<FigureMarkers<'_>>,
+    ) -> Result<FigureFrameReceipt, RenderError> {
         let metadata = frame.prepare(self.width, self.height)?;
+        #[cfg(feature = "gpu-marker")]
+        let marker_items = super::figure_markers::preflight(&frame, markers.as_ref())?;
+        #[cfg(feature = "gpu-marker")]
+        if markers.is_some() && self.figure_marker.is_none() {
+            self.figure_marker = Some(
+                MarkerRenderer::new_for_target(
+                    &self.device,
+                    crate::render::TARGET_FORMAT,
+                    None,
+                    self.info.sample_count,
+                )
+                .map_err(|e| RenderError::Figure(e.to_string()))?,
+            );
+        }
         let rect_buffer_bytes = if !metadata.rect_bytes.is_empty() {
             if self.figure_rect.is_none() {
                 self.figure_rect = Some(
@@ -73,9 +120,34 @@ impl OffscreenRenderer {
                 return Err(error.into());
             }
         };
+        #[cfg(feature = "gpu-marker")]
+        let marker_token = FrameToken::new(plan.frame_id());
         let result = (|| {
             // Validate the native generation/selection before any pass begins.
             self.line.validate_plan(&plan)?;
+            #[cfg(feature = "gpu-marker")]
+            let mut marker_stats = if let Some(source) = markers.as_ref() {
+                let mut uploads = self.line.shared_uploads(&plan)?;
+                Some(
+                    self.figure_marker
+                        .as_mut()
+                        .ok_or_else(|| RenderError::Figure("missing marker renderer".into()))?
+                        .prepare_transformed(
+                            crate::render::primitives::marker::resources::MarkerPrepareContext {
+                                device: &self.device,
+                                queue: &self.queue,
+                                uploads: &mut uploads,
+                                token: marker_token,
+                                scene: source.scene,
+                                size: [self.width, self.height],
+                            },
+                            &marker_items,
+                        )
+                        .map_err(|e| RenderError::Figure(e.to_string()))?,
+                )
+            } else {
+                None
+            };
             if text_prepared {
                 let overlay = self.resident_text.as_ref().ok_or_else(|| {
                     RenderError::Figure("resident text is not initialized".into())
@@ -141,6 +213,8 @@ impl OffscreenRenderer {
                 let mut encoded = LineEncodeStats::default();
                 let mut stroke_draw_index = 0;
                 let mut rect_index = 0;
+                #[cfg(feature = "gpu-marker")]
+                let mut marker_index = 0;
                 for (item, action) in frame.items.iter().zip(&metadata.actions) {
                     match item.primitive {
                         FigurePrimitive::Rect(_) => {
@@ -167,6 +241,21 @@ impl OffscreenRenderer {
                             )?;
                             encoded.add(&stats);
                             stroke_draw_index += 1;
+                        }
+                        #[cfg(feature = "gpu-marker")]
+                        FigurePrimitive::Marker(_) => {
+                            let drawn = self
+                                .figure_marker
+                                .as_ref()
+                                .ok_or_else(|| {
+                                    RenderError::Figure("missing prepared markers".into())
+                                })?
+                                .encode(&mut pass, marker_index)
+                                .map_err(|e| RenderError::Figure(e.to_string()))?;
+                            if drawn && let Some(stats) = marker_stats.as_mut() {
+                                stats.draws += 1;
+                            }
+                            marker_index += 1;
                         }
                         FigurePrimitive::Text(id) => {
                             if let ScissorAction::Set(rect) = action {
@@ -201,6 +290,12 @@ impl OffscreenRenderer {
                 .queue
                 .submit(recovery.into_iter().chain([frame_commands]));
             self.line.commit_submission_validated(&self.queue, &plan);
+            #[cfg(feature = "gpu-marker")]
+            if markers.is_some()
+                && let Some(renderer) = self.figure_marker.as_mut()
+            {
+                renderer.commit(marker_token);
+            }
             self.last_draw_submission = Some(submission);
             // Do not expose stale CPU stage timings from a previous entry.
             self.last_draw_cpu = None;
@@ -228,10 +323,18 @@ impl OffscreenRenderer {
                 rect_buffer_bytes,
                 strokes,
                 resident,
+                #[cfg(feature = "gpu-marker")]
+                markers: marker_stats,
             })
         })();
         if result.is_err() {
             self.line.abort_compute_validated(&plan);
+            #[cfg(feature = "gpu-marker")]
+            if markers.is_some()
+                && let Some(renderer) = self.figure_marker.as_mut()
+            {
+                renderer.abort(marker_token);
+            }
             if text_prepared {
                 self.abort_resident_text();
             }

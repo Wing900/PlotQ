@@ -1,0 +1,25 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error[E0610]: `{integer}` is a primitive type and therefore doesn't have fields
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_marker.rs:305:48
+    |
+305 |             transform: LinearTransform::new([1.e12, 1.e12 + 1.], [0., 1.], [128., 64.])
+    |                                                ^^^
+    |
+help: if intended to be a floating point literal, consider adding a `0` after the period
+    |
+305 |             transform: LinearTransform::new([1.0e12, 1.e12 + 1.], [0., 1.], [128., 64.])
+    |                                                +
+
+error[E0610]: `{integer}` is a primitive type and therefore doesn't have fields
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_marker.rs:305:55
+    |
+305 |             transform: LinearTransform::new([1.e12, 1.e12 + 1.], [0., 1.], [128., 64.])
+    |                                                       ^^^
+    |
+help: if intended to be a floating point literal, consider adding a `0` after the period
+    |
+305 |             transform: LinearTransform::new([1.e12, 1.0e12 + 1.], [0., 1.], [128., 64.])
+    |                                                       +
+
+For more information about this error, try `rustc --explain E0610`.
+error: could not compile `matplotlib-gx-core` (test "c07_figure_marker_contract") due to 2 previous errors
