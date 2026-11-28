@@ -50,9 +50,21 @@ def run_check(wheel, output):
         "test_point_width_scales_once_with_dpi_and_geometry_obeys_reverse_limits",
         "test_quarter_turn_text_ink_occupies_official_layout_box",
         "test_default_title_and_axis_label_regions_have_ink",
-        "test_repeated_draws_do_not_read_back_and_idle_callback_does_not_reenter"))
+        "test_repeated_draws_do_not_read_back_and_idle_callback_does_not_reenter",
+        "test_sharex_sharey_sixteen_mode_matrix",
+        "test_initial_shared_autoscale_unions_distinct_sibling_data",
+        "test_mosaic_and_boolean_sharing_aliases",
+        "test_shared_relim_update_remove_and_readd_axes",
+        "test_gridspec_viewports_clipping_and_resize_dpi",
+        "test_overlapping_axes_order_is_axes_then_child_zorder",
+        "test_twinx_twiny_limits_transforms_and_hidden_patch",
+        "test_locator_and_equal_aspect_use_official_active_box",
+        "test_bad_sibling_rolls_back_frame_and_recovers",
+        "test_nested_axes_rejected_explicitly_and_hidden_nested_axes_ignored",
+        "test_two_multiaxes_figures_are_independent_during_resize_and_close",
+        "test_shared_equal_aspect_boxes_and_offcanvas_viewport"))
     after = inventory()
-    code = result.returncode or int(count < 24 or skipped or not essentials or before != after)
+    code = result.returncode or int(count < 36 or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
                     profile="offscreen linear opaque solid Line2D + native axes/text/rect",

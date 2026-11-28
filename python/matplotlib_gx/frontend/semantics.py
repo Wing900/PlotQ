@@ -112,6 +112,8 @@ def validate_support(figure):
     for ax in figure.axes:
         if not _drawn(ax):
             continue
+        if any(_drawn(child) for child in ax.child_axes):
+            raise UnsupportedProfileError("GX initial profile excludes nested child/inset Axes")
         if ax.name != "rectilinear" or ax.get_xscale() != "linear" or ax.get_yscale() != "linear":
             raise UnsupportedProfileError("GX initial Axes profile requires rectilinear linear axes")
         if any(_drawn(a) for a in [*ax.collections, *ax.images, *ax.patches, *ax.artists,
@@ -155,7 +157,10 @@ def describe(figure, renderer, adapters, session):
             continue
         ax = artist
         ax._unstale_viewLim()
-        ax.apply_aspect()
+        # Match Axes.draw: Figure's initial aspect pass does not replace the
+        # per-Axes locator pass after resolving stale shared view limits.
+        locator = ax.get_axes_locator()
+        ax.apply_aspect(locator(ax, renderer) if locator else None)
         if ax.axison:
             # This runs official deferred locator/formatter/label positioning,
             # with all renderer draw entrypoints disabled. No full Figure.draw.

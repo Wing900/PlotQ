@@ -1,0 +1,60 @@
+{
+  "stats": {
+    "closed": false,
+    "frame_count": 2,
+    "readback_count": 2,
+    "has_valid_frame": true,
+    "width": 1080,
+    "height": 720,
+    "sample_count": 4,
+    "antialiasing": "msaa4-gpu-resolve",
+    "adapter": "Intel(R) Iris(R) Xe Graphics",
+    "backend": "Dx12",
+    "resident_line_count": 116,
+    "resident_label_capacity": 64,
+    "resident_instance_capacity": 256
+  },
+  "receipt": {
+    "frame_count": 2,
+    "submissions": 1,
+    "command_buffers": 1
+  },
+  "changed_channel_bytes": 115763,
+  "xlimits": [
+    [
+      6.283185307179586,
+      0.0
+    ],
+    [
+      -0.3141592653589793,
+      6.5973445725385655
+    ],
+    [
+      6.283185307179586,
+      0.0
+    ],
+    [
+      -0.3141592653589793,
+      6.5973445725385655
+    ]
+  ],
+  "ylimits": [
+    [
+      -1.0999966390324982,
+      1.0999917216222213
+    ],
+    [
+      -1.0999966390324982,
+      1.0999917216222213
+    ],
+    [
+      -1.4,
+      1.4
+    ],
+    [
+      -1.4,
+      1.4
+    ]
+  ],
+  "closed": true
+}

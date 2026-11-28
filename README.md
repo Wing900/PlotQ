@@ -6,7 +6,9 @@
 
 首版收尾的生命周期与图像边界见 [验收报告](reports/c07-line-boundary-cleanup.md)，运行说明与标准 API 示例见 [Python 绘图闭环](reports/c07-python-drawing-closure.md)。构建 render wheel 需要显式 `--features render`；默认 CPU-only wheel 不提供 GPU FigureRenderer。示例：`examples/c07_offscreen_plot.py`。
 
-范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、DejaVu Sans Regular 普通文字。GUI、savefig、其他二维图种、完整多子图／共享轴覆盖、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
+多子图／共享线性轴已通过 [矩阵验收](reports/c07-multiaxes.md)：16 组 sharex/sharey、GridSpec/mosaic、twinx/twiny、绘制顺序、删除重建、resize 与多 Figure 隔离；另修复 axes locator 被二次 aspect 覆盖的问题。可运行示例：`examples/c07_multiaxes.py`，当前全产品36项通过。
+
+范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、DejaVu Sans Regular 普通文字。GUI、savefig、其他二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
 
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 

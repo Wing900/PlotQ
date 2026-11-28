@@ -1,0 +1,34 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-multiaxes\\wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "00255c38d80e90579cb1f2cf18bb656c8e1e5bc4b9452c9fa8032133c26f034e",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-multiaxes\\binding-check\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "c0a903eb5895a29cde403d994690662cc6fea8062eaf7054d9cca3e87c592f47",
+  "environment": {
+    "python": "3.12.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_binding_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "skipped": false,
+  "test_count": 35,
+  "native_essentials_complete": true,
+  "matplotlib_backend": "NOT_TESTED_BY_BINDING_GATE",
+  "source_commit": "5a0bce46ef995a95ec262ac05081b5fd6e05a411",
+  "tracked_source_status": [
+    " M python/matplotlib_gx/frontend/semantics.py",
+    " M tools/c07_drawing_check.py"
+  ]
+}
