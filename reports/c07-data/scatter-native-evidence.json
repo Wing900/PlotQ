@@ -1,0 +1,61 @@
+{
+  "source_commit": "0c211b09ebf615c8dd886a63fcfc615a4cf3ed3b",
+  "source_status": [
+    " M src-core/gx-engine/src/render/primitives/marker/marker.wgsl",
+    " M src-core/gx-engine/src/render/primitives/marker/pipeline.rs",
+    " M tests/unit/gpu_marker.rs",
+    "?? docs/superpowers/plans/2026-11-27-c07-scatter-native-readiness.md",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? reports/c07-2d-capability-map.md",
+    "?? reports/c07-data/scatter-native-all-features.txt",
+    "?? reports/c07-data/scatter-native-clippy-diagnostics.txt",
+    "?? reports/c07-data/scatter-native-clippy-summary.txt",
+    "?? reports/c07-data/scatter-native-depthless-final.txt",
+    "?? reports/c07-data/scatter-native-depthless-red.txt",
+    "?? reports/c07-data/scatter-native-figure-regression.txt",
+    "?? reports/c07-data/scatter-native-final-cpu.txt",
+    "?? reports/c07-data/scatter-native-legacy-cpu.txt",
+    "?? reports/c07-data/scatter-native-legacy-final.txt",
+    "?? reports/c07-data/scatter-native-legacy-gpu-corrected.txt",
+    "?? reports/c07-data/scatter-native-legacy-gpu.txt",
+    "?? reports/c07-data/scatter-native-reference.txt",
+    "?? reports/c07-scatter-native-readiness.md",
+    "?? src-core/gx-engine/src/render/primitives/marker/pipeline_tests.rs",
+    "?? tests/python/test_c07_marker_reference.py"
+  ],
+  "source_sha256": {
+    "src-core/gx-engine/src/render/primitives/marker/pipeline.rs": "9c4c5a3c4e7c27351d507c332093c62a0a05eb8b5b5274cfa87b60900a264643",
+    "src-core/gx-engine/src/render/primitives/marker/pipeline_tests.rs": "ba46884e8e80d126599c6f83926edaa9ecde94804cd01bd68249df21ef1b3e83",
+    "src-core/gx-engine/src/render/primitives/marker/marker.wgsl": "185cbc93ae2e0284e1d45ce6f87baee64190d21e72cbd6b7c6a060cea04e6ca6",
+    "tests/unit/gpu_marker.rs": "0748f71cb2dabcc662b3f3361fe4367e45c977db92a2e4974f03f9878bd0919e",
+    "tests/python/test_c07_marker_reference.py": "665480208238b998790b9b7a948ab4223afe02a59a61b1789f94001a5770a8b0"
+  },
+  "log_sha256": {
+    "legacy-cpu.log": "214da4165824164ea836add0ea2910093cac60270187e2969a8173d974e7a1fe",
+    "legacy-gpu.log": "ae9ee52e0e8a11bd3337498719b123ec6758ffc980374debf9fc5e885c9b68ab",
+    "legacy-gpu-corrected.log": "9283fb819b883c898f494b8c092f7b7acdba261f1c6f7b6d028dcf62880d24eb",
+    "depthless-red.log": "9df5b36acd8e12f1599b074265c22a407c83117db21d1cd4cc7ddcf6fa0602bb",
+    "depthless-final.log": "9d170ae7ad77f336168d8c61517593e3aaaf3bda15815309dee3950d21c7bda5",
+    "final-cpu.log": "3cae2ff272e0b4fd641dc14091271cfc5fa40deadd22b6d4f1ed72e315563336",
+    "legacy-final.log": "89796c08bf5faad02a580c7fc9dbb638e7cb298349b2e929b77f8aff2b033253",
+    "all-features.log": "b367fdfa4cbf65944cd56fa8e2a0e768ba2b326784b412d452bc55b42180b66d",
+    "figure-regression.log": "7f0423686a95e3ed2ddd47372fe00e35344b4e942a408a3b922acc43975d5965",
+    "reference.log": "562a4e024317b04584cfa2a903234797fb3ebe412a224ce5327bf70aeb9652ed",
+    "clippy-summary.log": "98aceed461936ae06d48f337101caa32c8df0ac442ef0dfc3314df6f3321315c",
+    "clippy-diagnostics.txt": "d8a76b3fe39c7c33a4bef581b05a8d28aac51090479dcd5a701d5df65833afea"
+  },
+  "status": "NATIVE_MARKER_TARGET_PREPARATION_PASS",
+  "python_scatter": "NOT_IMPLEMENTED",
+  "adapter": "Intel Iris Xe",
+  "backend": "Dx12",
+  "target": "Rgba8UnormSrgb",
+  "samples": [
+    1,
+    4
+  ],
+  "hardware_tests": 2,
+  "legacy_marker_gpu_tests": 10,
+  "legacy_marker_cpu_tests": 20,
+  "independent_official_tests": 25,
+  "strict_library_lint": "FAIL_22_DIAGNOSTICS_OUTSIDE_MODIFIED_FILES"
+}

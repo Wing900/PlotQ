@@ -1,0 +1,9 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error[E0432]: unresolved import `super::create_pipeline_for_target`
+ --> src-core\gx-engine\src\render\primitives\marker\pipeline_tests.rs:2:39
+  |
+2 | use super::{create_bind_group_layout, create_pipeline_for_target};
+  |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^ no `create_pipeline_for_target` in `render::primitives::marker::pipeline`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `matplotlib-gx-core` (lib test) due to 1 previous error

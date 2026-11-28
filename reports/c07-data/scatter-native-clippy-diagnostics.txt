@@ -1,0 +1,22 @@
+clippy::expect_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	67	used `expect()` on an `Option` value
+clippy::expect_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs	163	used `expect()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	84	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	189	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs	216	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	47	used `unwrap()` on an `Option` value
+clippy::collapsible_if	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	165	this `if` statement can be collapsed
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	175	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	193	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	202	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs	226	used `unwrap()` on an `Option` value
+clippy::let_unit_value	src-core\\gx-engine\\src\\render\\backends\\surface\\depth_route.rs	302	this let-binding has unit value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	30	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	88	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs	114	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	59	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	93	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	233	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	351	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	389	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	398	used `unwrap()` on an `Option` value
+clippy::unwrap_used	src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs	422	used `unwrap()` on an `Option` value

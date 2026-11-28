@@ -570,21 +570,24 @@ fn one_collection_draws_one_instanced_pass() -> Result<()> {
 #[test]
 #[ignore = "requires explicitly authorized DX12 image validation"]
 fn partial_overlap_composites_in_point_order() -> Result<()> {
-    // Two opaque markers whose quads overlap on a 16 px band. Swapping the
-    // point order must swap which colour owns the overlap, and the expected
-    // colour is the later point's, not a blend.
+    //32px squares overlap by16px. Use the SAME red-face/blue-edge style
+    // in both scenes: at x=50 the right marker's left edge covers the left
+    // marker's face. Reversing points alone must reverse that ownership.
+    // A uniform solid colour could not prove within-collection point order.
+    let geometry = MarkerGeometry {
+        shape: MarkerShape::Square,
+        size: 1024.0,
+        dpi: 72.0,
+    };
+    let style = MarkerStyle::outlined(
+        MarkerColor::new(255, 0, 0, 255),
+        MarkerColor::new(0, 0, 255, 255),
+        6.0,
+    );
     let mut scene = MarkerScene::new();
-    let red = scene.insert(
-        vec![[48.0, 64.0], [64.0, 64.0]],
-        geometry(MarkerShape::Square),
-        MarkerStyle::filled(MarkerColor::new(255, 0, 0, 255)),
-    )?;
+    let red = scene.insert(vec![[48.0, 64.0], [64.0, 64.0]], geometry, style)?;
     let mut swapped = MarkerScene::new();
-    let blue = swapped.insert(
-        vec![[64.0, 64.0], [48.0, 64.0]],
-        geometry(MarkerShape::Square),
-        MarkerStyle::filled(MarkerColor::new(0, 0, 255, 255)),
-    )?;
+    let blue = swapped.insert(vec![[64.0, 64.0], [48.0, 64.0]], geometry, style)?;
     let order = [SceneItem::Marker(red)];
     let order_swapped = [SceneItem::Marker(blue)];
     let draws = [MarkerDraw::new()];
@@ -599,11 +602,8 @@ fn partial_overlap_composites_in_point_order() -> Result<()> {
         &draws,
     ))?;
     let reversed = image(&gpu)?;
-    assert_ne!(
-        pixel(&forward, 56, 64),
-        pixel(&reversed, 56, 64),
-        "the overlap must follow point order"
-    );
+    assert_eq!(pixel(&forward, 50, 64), [0, 0, 255, 255]);
+    assert_eq!(pixel(&reversed, 50, 64), [255, 0, 0, 255]);
     Ok(())
 }
 

@@ -38,10 +38,11 @@
 //!
 //! # Colour
 //!
-//! The target stores sRGB-encoded premultiplied bytes in `Rgba8Unorm`
-//! (`render/core/target/contract.rs`). The fragment converts the linear
-//! descriptor colour to sRGB and multiplies by the composited alpha, exactly
-//! like `stroke/depth_fs.wgsl`.
+//! Legacy depth targets store sRGB-encoded premultiplied bytes in `Rgba8Unorm`
+//! (`render/core/target/contract.rs`); `fs_main` retains that transfer. The
+//! target-compatible `fs_linear` entry instead emits linear premultiplied RGB
+//! for an sRGB attachment, so its automatic transfer is applied exactly once.
+//! Shape distance, coverage and face/edge composition are shared.
 
 struct Uniform {
     display_anchor: vec2<f32>,
@@ -206,8 +207,8 @@ fn linear_to_srgb(value: f32) -> f32 {
     return 1.055 * pow(value, 1.0 / 2.4) - 0.055;
 }
 
-@fragment
-fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
+// Shared coverage/composition; target transfer is selected by the entry point.
+fn shade(in: VsOut, encode_srgb: bool) -> vec4<f32> {
     let aa = in.aa_px;
     let distance = shape_distance(in.shape, in.local, in.size_px);
 
@@ -232,10 +233,25 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let fill_weight = fill_alpha * (1.0 - stroke_alpha) / out_alpha;
     let linear = in.stroke.rgb * stroke_weight + in.fill.rgb * fill_weight;
 
+    if (!encode_srgb) {
+        return vec4<f32>(linear * out_alpha, out_alpha);
+    }
     let encoded = vec3<f32>(
         linear_to_srgb(linear.r),
         linear_to_srgb(linear.g),
         linear_to_srgb(linear.b),
     );
     return vec4<f32>(encoded * out_alpha, out_alpha);
+}
+
+// Legacy UNORM depth target stores encoded sRGB premultiplied bytes.
+@fragment
+fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
+    return shade(in, true);
+}
+
+// Figure sRGB attachments apply the transfer after linear-light blending.
+@fragment
+fn fs_linear(in: VsOut) -> @location(0) vec4<f32> {
+    return shade(in, false);
 }

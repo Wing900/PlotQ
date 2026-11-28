@@ -1,0 +1,31 @@
+test_all_sharing_combinations (test_c07_axes.AxesTests.test_all_sharing_combinations) ... ok
+test_computed_results_and_strict_json (test_c07_axes.AxesTests.test_computed_results_and_strict_json) ... ok
+test_exact_catalog (test_c07_axes.AxesTests.test_exact_catalog) ... ok
+test_global_state_restored (test_c07_axes.AxesTests.test_global_state_restored) ... ok
+test_lifecycle_and_layout (test_c07_axes.AxesTests.test_lifecycle_and_layout) ... ok
+test_shape_and_ownership (test_c07_axes.AxesTests.test_shape_and_ownership) ... ok
+test_exact_observations (test_c07_draw.DrawTests.test_exact_observations) ... ok
+test_font_identity (test_c07_draw.DrawTests.test_font_identity) ... ok
+test_case_failure_and_exception_exit_one (test_c07_draw.EvidenceTests.test_case_failure_and_exception_exit_one) ... ok
+test_counts_are_computed (test_c07_draw.EvidenceTests.test_counts_are_computed) ... ok
+test_existing_directory_untouched (test_c07_draw.EvidenceTests.test_existing_directory_untouched) ... ok
+test_expected_catalog (test_c07_draw.EvidenceTests.test_expected_catalog) ... ok
+test_fresh_process_cli_and_reuse (test_c07_draw.EvidenceTests.test_fresh_process_cli_and_reuse) ... ok
+test_invalid_evidence_rejected (test_c07_draw.EvidenceTests.test_invalid_evidence_rejected) ... ok
+test_preflight_failure_skips_collectors (test_c07_draw.EvidenceTests.test_preflight_failure_skips_collectors) ... ok
+test_runner_restores_environment (test_c07_draw.EvidenceTests.test_runner_restores_environment) ... ok
+test_official_marker_normalized_extents (test_c07_marker_reference.OfficialMarkerFacts.test_official_marker_normalized_extents) ... ok
+test_official_square_face_edge_overlap_follows_point_order (test_c07_marker_reference.OfficialMarkerFacts.test_official_square_face_edge_overlap_follows_point_order) ... ok
+test_official_initial_autoscale_unions_row_column_groups (test_c07_multiaxes_reference.OfficialMultiAxesFacts.test_official_initial_autoscale_unions_row_column_groups) ... ok
+test_official_locator_equal_aspect_active_box (test_c07_multiaxes_reference.OfficialMultiAxesFacts.test_official_locator_equal_aspect_active_box) ... ok
+test_official_unshared_identity_is_not_joined (test_c07_multiaxes_reference.OfficialMultiAxesFacts.test_official_unshared_identity_is_not_joined) ... ok
+test_exact_cases_and_observations (test_c07_updates.UpdateTests.test_exact_cases_and_observations) ... ok
+test_pass_is_computed (test_c07_updates.UpdateTests.test_pass_is_computed) ... ok
+test_strict_json (test_c07_updates.UpdateTests.test_strict_json) ... ok
+test_wrong_version_rejected (test_c07_updates.UpdateTests.test_wrong_version_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 8.666s
+
+OK
+PASS: 1 official-reference cases; GX binding NOT_IMPLEMENTED; C:\Windows\TEMP\tmpmjwcf1bh\result\evidence.json

@@ -1,9 +1,9 @@
 //! Device-level objects for the marker pipeline: bind group layout and pipeline.
 //!
 //! The layout is owned here because [`super::resources`] needs it to build bind
-//! groups; the pipeline is owned by the renderer because the depth route is the
-//! only place that knows the depth format and compare function, and it passes
-//! both in.
+//! groups. The legacy factory retains its explicit depth contract; the target
+//! factory additionally admits depthless passes and selects shader output for
+//! encoded UNORM versus automatic-transfer sRGB attachments.
 
 use super::descriptor::{INSTANCE_STRIDE_BYTES, UNIFORM_STRIDE_BYTES};
 use super::error::MarkerError;
@@ -68,6 +68,55 @@ pub fn create_pipeline(
     depth_format: wgpu::TextureFormat,
     sample_count: u32,
 ) -> Result<wgpu::RenderPipeline, MarkerError> {
+    create_pipeline_inner(
+        device,
+        layout,
+        color_format,
+        Some(depth_format),
+        sample_count,
+        "fs_main",
+    )
+}
+
+/// Build a marker pipeline for an explicit color/sample/depth target.
+///
+/// A depthless target uses caller draw order. An sRGB attachment accepts
+/// linear premultiplied shader output; a linear UNORM attachment retains the
+/// legacy encoded-sRGB output. No target format or sample count is substituted.
+///
+/// # Errors
+///
+/// [`MarkerError::Pipeline`] when the requested target or pipeline is invalid.
+pub fn create_pipeline_for_target(
+    device: &wgpu::Device,
+    layout: &wgpu::BindGroupLayout,
+    color_format: wgpu::TextureFormat,
+    depth_format: Option<wgpu::TextureFormat>,
+    sample_count: u32,
+) -> Result<wgpu::RenderPipeline, MarkerError> {
+    let fragment = if color_format.is_srgb() {
+        "fs_linear"
+    } else {
+        "fs_main"
+    };
+    create_pipeline_inner(
+        device,
+        layout,
+        color_format,
+        depth_format,
+        sample_count,
+        fragment,
+    )
+}
+
+fn create_pipeline_inner(
+    device: &wgpu::Device,
+    layout: &wgpu::BindGroupLayout,
+    color_format: wgpu::TextureFormat,
+    depth_format: Option<wgpu::TextureFormat>,
+    sample_count: u32,
+    fragment: &str,
+) -> Result<wgpu::RenderPipeline, MarkerError> {
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX marker WGSL"),
@@ -103,8 +152,8 @@ pub fn create_pipeline(
             polygon_mode: wgpu::PolygonMode::Fill,
             conservative: false,
         },
-        depth_stencil: Some(wgpu::DepthStencilState {
-            format: depth_format,
+        depth_stencil: depth_format.map(|format| wgpu::DepthStencilState {
+            format,
             depth_write_enabled: Some(true),
             depth_compare: Some(wgpu::CompareFunction::LessEqual),
             stencil: wgpu::StencilState::default(),
@@ -117,7 +166,7 @@ pub fn create_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: &shader,
-            entry_point: Some("fs_main"),
+            entry_point: Some(fragment),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format: color_format,
@@ -133,3 +182,7 @@ pub fn create_pipeline(
     }
     Ok(pipeline)
 }
+
+#[cfg(test)]
+#[path = "pipeline_tests.rs"]
+mod tests;
