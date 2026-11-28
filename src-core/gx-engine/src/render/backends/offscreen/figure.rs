@@ -1,5 +1,5 @@
-//! Offscreen owner of one typed stroke/text Figure transaction.
-//! Rectangle composition, multisampled Figure passes and target resize are pending.
+//! Offscreen owner of one typed rect/stroke/text Figure transaction.
+//! Multisampled Figure passes and target resize are pending.
 use super::super::upload_recovery;
 use crate::draw::clip::ScissorAction;
 use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt, FigurePrimitive};
@@ -15,7 +15,7 @@ impl OffscreenRenderer {
     /// No wait/readback occurs. A refusal before submit leaves previous pixels
     /// intact; staged text/stroke uploads are aborted through their native owners.
     /// This initial slice requires sample_count1 and an initialized resident
-    /// overlay when labels are supplied. It does not support Rect/fill yet.
+    /// overlay when labels are supplied. General polygon fills remain pending.
     pub fn draw_figure(
         &mut self,
         frame: FigureFrame<'_>,
@@ -27,10 +27,26 @@ impl OffscreenRenderer {
             ));
         }
         let metadata = frame.prepare(self.width, self.height)?;
+        let rect_buffer_bytes = if !metadata.rect_bytes.is_empty() {
+            if self.figure_rect.is_none() {
+                self.figure_rect = Some(
+                    crate::render::primitives::rect::RectRenderer::new(
+                        &self.device,
+                        crate::render::TARGET_FORMAT,
+                    )
+                    .map_err(|e| RenderError::Figure(e.to_string()))?,
+                );
+            }
+            self.figure_rect
+                .as_mut()
+                .ok_or_else(|| RenderError::Figure("missing rectangle renderer".into()))?
+                .prepare(&self.device, &metadata.rect_bytes)
+                .map_err(|e| RenderError::Figure(e.to_string()))?
+        } else {
+            0
+        };
         let text_prepared = !frame.labels.is_empty();
-        if text_prepared
-            && let Err(error) = self.prepare_resident_text(service, frame.labels)
-        {
+        if text_prepared && let Err(error) = self.prepare_resident_text(service, frame.labels) {
             self.abort_resident_text();
             return Err(RenderError::Figure(error.to_string()));
         }
@@ -97,6 +113,7 @@ impl OffscreenRenderer {
             } else {
                 None
             };
+            let mut rect_draws = 0;
             let encoded = {
                 let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                     label: Some("GX ordered Figure pass"),
@@ -116,8 +133,25 @@ impl OffscreenRenderer {
                 });
                 let mut encoded = LineEncodeStats::default();
                 let mut stroke_draw_index = 0;
+                let mut rect_index = 0;
                 for (item, action) in frame.items.iter().zip(&metadata.actions) {
                     match item.primitive {
+                        FigurePrimitive::Rect(_) => {
+                            if metadata.rect_visible[rect_index]
+                                && let ScissorAction::Set(rect) = action
+                            {
+                                let (x, y, width, height) = rect.as_wgpu_tuple();
+                                pass.set_scissor_rect(x, y, width, height);
+                                self.figure_rect
+                                    .as_ref()
+                                    .ok_or_else(|| {
+                                        RenderError::Figure("missing prepared rectangles".into())
+                                    })?
+                                    .encode(&mut pass, rect_index as u32);
+                                rect_draws += 1;
+                            }
+                            rect_index += 1;
+                        }
                         FigurePrimitive::Stroke(_) => {
                             let stats = self.line.encode_slot_tracked(
                                 &mut pass,
@@ -174,6 +208,8 @@ impl OffscreenRenderer {
                 clear_count: 1,
                 render_passes: 1,
                 frame_submissions: 1,
+                rect_draws,
+                rect_buffer_bytes,
                 strokes,
                 resident,
             })

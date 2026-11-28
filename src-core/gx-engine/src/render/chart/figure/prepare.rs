@@ -10,6 +10,8 @@ use std::collections::HashSet;
 pub(crate) struct PreparedFigure {
     pub slots: Vec<FrameSlot>,
     pub actions: Vec<ScissorAction>,
+    pub rect_bytes: Vec<u8>,
+    pub rect_visible: Vec<bool>,
 }
 impl FigureFrame<'_> {
     pub(crate) fn prepare(&self, width: u32, height: u32) -> Result<PreparedFigure, RenderError> {
@@ -25,6 +27,8 @@ impl FigureFrame<'_> {
         let mut slots = Vec::with_capacity(self.strokes.len());
         let mut requests = Vec::with_capacity(self.items.len());
         let mut order = Vec::with_capacity(self.items.len());
+        let mut rect_bytes = Vec::new();
+        let mut rect_visible = Vec::new();
         for (index, item) in self.items.iter().enumerate() {
             let slot = u32::try_from(index).map_err(|_| error("figure item count exceeds u32"))?;
             order.push(slot);
@@ -33,6 +37,13 @@ impl FigureFrame<'_> {
                 rect: item.clip,
             });
             match item.primitive {
+                FigurePrimitive::Rect(rect) => {
+                    let (bytes, visible) = rect
+                        .pack([width, height])
+                        .map_err(|e| error(&e.to_string()))?;
+                    rect_bytes.extend_from_slice(&bytes);
+                    rect_visible.push(visible);
+                }
                 FigurePrimitive::Stroke(stroke) => {
                     let visited = used
                         .get_mut(stroke as usize)
@@ -63,6 +74,11 @@ impl FigureFrame<'_> {
         let actions = (0..self.items.len())
             .map(|i| clips.action(i, target).map_err(|e| error(&e.to_string())))
             .collect::<Result<Vec<_>, _>>()?;
-        Ok(PreparedFigure { slots, actions })
+        Ok(PreparedFigure {
+            slots,
+            actions,
+            rect_bytes,
+            rect_visible,
+        })
     }
 }

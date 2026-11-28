@@ -147,6 +147,8 @@ impl OffscreenRenderer {
             device,
             queue,
             line,
+            #[cfg(all(feature = "gpu", feature = "text"))]
+            figure_rect: None,
             line3d: Default::default(),
             scatter3d: Default::default(),
             mesh3d: Default::default(),

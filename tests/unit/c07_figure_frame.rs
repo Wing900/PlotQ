@@ -10,6 +10,8 @@ use matplotlib_gx_core::render::{
 use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
+#[path = "c07_figure_rect.rs"]
+mod rect;
 
 fn setup() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {

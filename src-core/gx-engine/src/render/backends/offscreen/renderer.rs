@@ -29,6 +29,8 @@ pub struct OffscreenRenderer {
     pub(crate) device: wgpu::Device,
     pub(crate) queue: wgpu::Queue,
     pub(crate) line: LineRenderer,
+    #[cfg(all(feature = "gpu", feature = "text"))]
+    pub(crate) figure_rect: Option<crate::render::primitives::rect::RectRenderer>,
     pub(super) line3d: super::line3d::Line3dState,
     pub(super) axes3d: Option<super::axes3d::ResidentAxes>,
     pub(super) mesh3d: super::scene3d::MeshState,

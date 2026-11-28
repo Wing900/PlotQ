@@ -15,6 +15,9 @@ pub mod image;
 #[cfg(feature = "gpu-marker")]
 pub mod marker;
 pub(crate) mod mesh3d;
+/// Depthless rectangles used by typed Figure composition.
+#[cfg(feature = "text")]
+pub mod rect;
 pub(crate) mod scatter3d;
 pub mod stroke;
 #[cfg(feature = "text")]

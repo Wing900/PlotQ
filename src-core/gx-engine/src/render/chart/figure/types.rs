@@ -1,14 +1,17 @@
 //! Borrowed descriptors in explicit painter order (the frontend resolves zorder).
 use crate::draw::clip::ClipRect;
+pub use crate::render::primitives::rect::Rect as FigureRect;
 use crate::render::primitives::text::{
     TextLabelId,
     resident::{OverlayLabel, ResidentFrameReceipt},
 };
 use crate::render::{LineFrameStats, LineRenderRequest};
 
-/// Primitive referenced by an ordered Figure item. Rect/fill is pending.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// Primitive referenced by an ordered Figure item.
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum FigurePrimitive {
+    /// Physical-pixel rectangle, with no user line or label identity.
+    Rect(FigureRect),
     /// Index in FigureFrame::strokes; every stroke must occur exactly once.
     Stroke(u32),
     /// Exact slot and generation from FigureFrame::labels; may repeat.
@@ -40,6 +43,11 @@ pub struct FigureFrameReceipt {
     pub render_passes: u64,
     /// Draw-bearing frame submissions; excludes parked stroke-upload recovery.
     pub frame_submissions: u64,
+    /// Actual rectangle draw calls, excluding empty clips/geometry/zero alpha.
+    pub rect_draws: u64,
+    /// Bytes initialized in a new immutable rect buffer; zero for cached payload.
+    /// This is neither a queue write counter nor total CPU-copy traffic.
+    pub rect_buffer_bytes: u64,
     /// Actual stroke preparation/compute/encoding counters.
     pub strokes: LineFrameStats,
     /// Resident upload publication diagnostics when labels were prepared.
