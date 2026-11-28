@@ -1,0 +1,47 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: method `total_capacity` is never used
+ --> src-core\gx-engine\src\render\core\memory\upload\pool.rs:7:19
+  |
+5 | impl FrameUploads {
+  | ----------------- method in this implementation
+6 |     #[cfg(test)]
+7 |     pub(super) fn total_capacity(&self) -> u64 {
+  |                   ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.80s
+     Running unittests src\lib.rs (output/build/cargo\debug\deps\matplotlib_gx_core-72d4c426054e5239.exe)
+
+running 2 tests
+test render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot ... FAILED
+test render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot_arena ... FAILED
+
+failures:
+
+---- render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot stdout ----
+abort A then product draw B: hash actual be205c039b496a0f expected 38a55dbe7daeae59, 9338 bytes differ
+
+thread 'render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot' (9416) panicked at src-core\gx-engine\src\render\backends\offscreen\upload_tests.rs:298:5:
+assertion `left == right` failed: abort A then product draw B: 9338 bytes differ
+  left: 9338
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot_arena stdout ----
+abort A then product draw B: hash actual be205c039b496a0f expected 38a55dbe7daeae59, 9338 bytes differ
+
+thread 'render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot_arena' (24264) panicked at src-core\gx-engine\src\render\backends\offscreen\upload_tests.rs:298:5:
+assertion `left == right` failed: abort A then product draw B: 9338 bytes differ
+  left: 9338
+ right: 0
+
+
+failures:
+    render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot
+    render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot_arena
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 217 filtered out; finished in 3.42s
+
+error: test failed, to rerun pass `-p matplotlib-gx-core --lib`

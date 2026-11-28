@@ -180,11 +180,16 @@ impl OffscreenRenderer {
                 }
                 encoded
             };
-            // Keep historical parked stroke recovery at its designated submit
-            // site. It can add an upload-only submission; receipt counts the
-            // one draw-bearing frame submission, not that recovery submission.
-            upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
-            let submission = self.queue.submit([encoder.finish()]);
+            // All fallible encoding finished. Claim recovery after current
+            // slot acquisition, then execute its prefix before current uploads.
+            // Multiple command buffers still reach ONE Queue::submit call.
+            let frame_commands = encoder.finish();
+            let recovery =
+                upload_recovery::prepare_upload_recovery(&mut self.line, &self.device, &self.queue);
+            let command_buffers = 1 + u64::from(recovery.is_some());
+            let submission = self
+                .queue
+                .submit(recovery.into_iter().chain([frame_commands]));
             self.line.commit_submission_validated(&self.queue, &plan);
             self.last_draw_submission = Some(submission);
             // Do not expose stale CPU stage timings from a previous entry.
@@ -208,6 +213,7 @@ impl OffscreenRenderer {
                 clear_count: 1,
                 render_passes: 1,
                 frame_submissions: 1,
+                command_buffers,
                 rect_draws,
                 rect_buffer_bytes,
                 strokes,

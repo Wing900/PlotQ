@@ -25,19 +25,35 @@ pub(crate) fn submit_upload_recovery(
     device: &wgpu::Device,
     queue: &wgpu::Queue,
 ) {
-    let Some(work) = line.take_upload_recovery() else {
-        return;
-    };
+    if let Some(commands) = prepare_upload_recovery(line, device, queue) {
+        queue.submit([commands]);
+    }
+}
+
+/// Claim recovery only after the current frame has flushed its uploads.
+///
+/// Returns an optional command-buffer prefix. The caller submits it BEFORE
+/// the current frame buffer, in the same submit call or a prior one. When
+/// staging cannot acquire a slot, native queue writes run here and precede the
+/// caller's next submit. This function never submits, waits or reads pixels.
+/// Call only after all fallible frame encoding succeeds: claiming is final.
+pub(crate) fn prepare_upload_recovery(
+    line: &mut LineRenderer,
+    device: &wgpu::Device,
+    queue: &wgpu::Queue,
+) -> Option<wgpu::CommandBuffer> {
+    let work = line.take_upload_recovery()?;
     if work.is_empty() {
-        return;
+        return None;
     }
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
         label: Some("GX upload recovery encoder"),
     });
     if line.stage_upload_recovery(&work, &mut encoder) {
-        queue.submit([encoder.finish()]);
+        Some(encoder.finish())
     } else {
         work.write_direct(queue);
+        None
     }
 }
 

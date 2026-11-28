@@ -41,8 +41,11 @@ pub struct FigureFrameReceipt {
     pub clear_count: u64,
     /// Number of color render passes encoded by the coordinator.
     pub render_passes: u64,
-    /// Draw-bearing frame submissions; excludes parked stroke-upload recovery.
+    /// Queue::submit calls for the Figure, including parked recovery (one).
     pub frame_submissions: u64,
+    /// Command buffers in that submit: frame plus optional recovery prefix.
+    /// Native queue-write recovery fallback adds no command buffer here.
+    pub command_buffers: u64,
     /// Actual rectangle draw calls, excluding empty clips/geometry/zero alpha.
     pub rect_draws: u64,
     /// Bytes initialized in a new immutable rect buffer; zero for cached payload.

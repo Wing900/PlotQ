@@ -9,6 +9,8 @@ pub(crate) mod diagnostics;
 mod draw;
 #[cfg(all(feature = "gpu", feature = "text"))]
 mod figure;
+#[cfg(all(test, feature = "gpu", feature = "text"))]
+mod figure_recovery_tests;
 mod line3d;
 mod renderer;
 mod scatter3d;
