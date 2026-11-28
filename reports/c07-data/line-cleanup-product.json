@@ -1,0 +1,103 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-cleanup\\wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "520c343bff544357716a7fa67aca2b4bc23e74a0ce3edb8207ea9d0285e4b9be",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-cleanup\\delivery-check\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "c0a903eb5895a29cde403d994690662cc6fea8062eaf7054d9cca3e87c592f47",
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_product_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "test_count": 24,
+  "skipped": false,
+  "baseline_unchanged": true,
+  "baseline_inventory": [
+    [
+      "contourpy",
+      "1.4.0"
+    ],
+    [
+      "cycler",
+      "0.12.1"
+    ],
+    [
+      "fonttools",
+      "4.68.0"
+    ],
+    [
+      "kiwisolver",
+      "1.5.1"
+    ],
+    [
+      "matplotlib",
+      "3.11.2"
+    ],
+    [
+      "numpy",
+      "2.5.4"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "pillow",
+      "13.0.0"
+    ],
+    [
+      "pyparsing",
+      "3.3.3"
+    ],
+    [
+      "python-dateutil",
+      "4.0.0"
+    ],
+    [
+      "tzdata",
+      "2026.6"
+    ]
+  ],
+  "profile": "offscreen linear opaque solid Line2D + native axes/text/rect",
+  "product_backend": "module://matplotlib_gx.frontend.backend",
+  "source_commit": "b6033e967822c34dff618f0b9757f0f4c67762d5",
+  "source_status": [
+    " M README.md",
+    " M docs/superpowers/plans/2026-11-27-c07-python-drawing-integration.md",
+    " M pyproject.toml",
+    " M python/matplotlib_gx/__init__.py",
+    " M python/matplotlib_gx/_native.pyi",
+    " M reports/c07-figure-integration.md",
+    " M src-core/gx-engine/src/render/backends/offscreen/upload_tests.rs",
+    " M src-core/gx-python/Cargo.toml",
+    " M src-core/gx-python/src/bindings.rs",
+    " M src-core/gx-python/src/lib.rs",
+    " M tests/unit/gx_resident_overlay.rs",
+    " M tools/c07_binding_check.py",
+    "?? docs/superpowers/plans/2026-11-27-c07-closure-execution.md",
+    "?? docs/superpowers/plans/2026-11-27-c07-line-boundary-cleanup.md",
+    "?? examples/",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? python/matplotlib_gx/frontend/backend.py",
+    "?? python/matplotlib_gx/frontend/errors.py",
+    "?? python/matplotlib_gx/frontend/metrics.py",
+    "?? python/matplotlib_gx/frontend/semantics.py",
+    "?? reports/c07-python-drawing-closure.md",
+    "?? src-core/gx-python/src/render_text.rs",
+    "?? src-core/gx-python/src/rendering.rs",
+    "?? tests/python/test_product_c07_drawing.py",
+    "?? tests/python/test_product_c07_images.py",
+    "?? tests/python/test_product_c07_lifecycle.py",
+    "?? tests/python/test_product_c07_native_render.py",
+    "?? tests/python/test_product_c07_semantics.py",
+    "?? tools/c07_drawing_check.py"
+  ]
+}

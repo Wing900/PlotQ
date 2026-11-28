@@ -1,10 +1,14 @@
-//! Private Python bridge for owned GX line snapshots.
+//! Private Python bridge for owned GX lines and optional offscreen rendering.
 //!
-//! This CPU boundary does not yet implement a Matplotlib drawing backend.
+//! The `render` feature exposes the explicitly configured FigureRenderer ABI.
 
 use pyo3::prelude::*;
 
 mod bindings;
+#[cfg(feature = "render")]
+mod render_text;
+#[cfg(feature = "render")]
+mod rendering;
 #[doc(hidden)]
 pub mod store;
 
@@ -13,5 +17,7 @@ pub mod store;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_class::<bindings::LineSession>()?;
+    #[cfg(feature = "render")]
+    module.add_class::<rendering::FigureRenderer>()?;
     Ok(())
 }

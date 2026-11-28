@@ -1,0 +1,207 @@
+"""Official Artist semantics to typed Rust descriptors; no user-point loops."""
+import math
+import numpy as np
+from matplotlib.colors import to_rgba
+from matplotlib.lines import Line2D
+from matplotlib.text import Text
+from matplotlib.axis import Axis
+from matplotlib.spines import Spine
+from matplotlib.patches import Rectangle
+from matplotlib.markers import MarkerStyle
+from .errors import UnsupportedProfileError
+
+
+def _drawn(artist):
+    """Match the nonanimated Artist selection of an ordinary Figure draw."""
+    return artist.get_visible() and not artist.get_animated()
+
+
+def _clip(artist):
+    if not artist.get_clip_on():
+        return None
+    if artist.get_clip_path() is not None:
+        raise UnsupportedProfileError("GX initial profile supports rectangular clipping only")
+    box = artist.get_clip_box()
+    return None if box is None else tuple(map(float, box.extents))
+
+
+def _color(artist, color):
+    return tuple(to_rgba(color, artist.get_alpha()))
+
+
+def _text(artist, renderer):
+    if not _drawn(artist) or not artist.get_text():
+        return []
+    if artist.get_usetex() or artist.get_path_effects() or artist.get_bbox_patch() is not None:
+        raise UnsupportedProfileError("GX initial text profile excludes TeX, effects and text boxes")
+    renderer.check_font(artist.get_fontproperties())
+    if artist.get_rotation() % 360 not in (0, 90, 180, 270):
+        raise UnsupportedProfileError("GX initial text profile supports quarter turns")
+    # Official layout determines multiline offsets, alignment and rotation.
+    _, info, _ = artist._get_layout(renderer)
+    position = artist.get_transform().transform(artist.get_unitless_position())
+    result = []
+    for line, _, (x, y) in info:
+        clean, ismath = artist._preprocess_math(line)
+        if ismath:
+            raise UnsupportedProfileError("GX initial text profile excludes math")
+        point = (float(position[0] + x), float(position[1] + y))
+        if not all(math.isfinite(v) for v in point):
+            continue
+        result.append(dict(kind="text", text=clean, position=point,
+                           size=artist.get_fontsize(), color=_color(artist, artist.get_color()),
+                           ha="left", va="baseline", angle=artist.get_rotation(), clip=_clip(artist)))
+    return result
+
+
+def _stroke(xy, artist, color, width, clip=None):
+    return dict(kind="stroke", xy=np.asarray(xy, dtype=float).tolist(),
+                color=_color(artist, color), width=float(width), clip=clip)
+
+
+def _decoration_line(line, renderer):
+    if not _drawn(line):
+        return []
+    result = []
+    path = line.get_path()
+    xy = line.get_transform().transform(path.vertices)
+    if line.get_linestyle() not in ("None", " ", ""):
+        if line.get_linestyle() != "-":
+            raise UnsupportedProfileError("GX initial grid profile requires solid lines")
+        result.append(_stroke(xy, line, line.get_color(), line.get_linewidth(), _clip(line)))
+    if line.get_marker() not in (None, "None", " ", ""):
+        marker = MarkerStyle(line.get_marker())
+        vertices = marker.get_transform().transform(marker.get_path().vertices)
+        if len(vertices) != 2 or len(xy) != 1:
+            raise UnsupportedProfileError("GX decoration profile requires standard line ticks")
+        vertices = vertices * renderer.points_to_pixels(line.get_markersize()) + xy[0]
+        result.append(_stroke(vertices, line, line.get_markeredgecolor(), line.get_markeredgewidth(), _clip(line)))
+    return result
+
+
+def _axis(axis, renderer):
+    result = []
+    for tick in axis._update_ticks():
+        if not tick.get_visible():
+            continue
+        for line in (tick.gridline, tick.tick1line, tick.tick2line):
+            result.extend(_decoration_line(line, renderer))
+        for text in (tick.label1, tick.label2):
+            result.extend(_text(text, renderer))
+    result.extend(_text(axis.label, renderer))
+    result.extend(_text(axis.get_offset_text(), renderer))
+    return result
+
+
+def validate_support(figure):
+    if figure.get_layout_engine() is not None:
+        raise UnsupportedProfileError("GX initial profile excludes automatic layout engines")
+    if any(_drawn(a) for a in [*figure.images, *figure.artists, *figure.legends,
+                               *figure.patches, *figure.subfigs]):
+        raise UnsupportedProfileError("GX initial Figure profile supports Axes and plain text")
+    if not figure.patch.get_visible() or not figure.patch.get_fill():
+        raise UnsupportedProfileError("GX initial profile requires a visible filled Figure background")
+    for patch in (figure.patch, *(ax.patch for ax in figure.axes if _drawn(ax))):
+        if patch.get_hatch() or patch.get_path_effects() or patch.get_sketch_params():
+            raise UnsupportedProfileError("GX initial background profile excludes hatches and effects")
+        if patch.get_linewidth() and patch.get_edgecolor()[3]:
+            raise UnsupportedProfileError("GX initial background profile excludes patch borders; use standard spines")
+    for text in [*figure.texts, *(t for ax in figure.axes if _drawn(ax) for t in ax.texts)]:
+        if _drawn(text) and type(text) is not Text:
+            raise UnsupportedProfileError("GX initial text profile requires exact plain Text; annotations are unsupported")
+    for ax in figure.axes:
+        if not _drawn(ax):
+            continue
+        if ax.name != "rectilinear" or ax.get_xscale() != "linear" or ax.get_yscale() != "linear":
+            raise UnsupportedProfileError("GX initial Axes profile requires rectilinear linear axes")
+        if any(_drawn(a) for a in [*ax.collections, *ax.images, *ax.patches, *ax.artists,
+                                   *ax.tables, *([] if ax.get_legend() is None else [ax.get_legend()])]):
+            raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+        for line in ax.lines:
+            if not _drawn(line):
+                continue
+            if type(line) is not Line2D or line.get_drawstyle() != "default" or line.get_linestyle() not in ("-", "None") or line.get_marker() not in (None, "None", "", " "):
+                raise UnsupportedProfileError("GX initial line profile requires exact solid marker-free Line2D")
+            if line.get_path_effects() or line.get_sketch_params() or line.get_gapcolor() is not None:
+                raise UnsupportedProfileError("GX initial line profile excludes effects/sketch/gapcolor")
+            if line.get_solid_capstyle() != "projecting" or line.get_solid_joinstyle() != "round":
+                # Standard defaults are carried explicitly by the native descriptor.
+                if line.get_solid_capstyle() not in ("butt", "round", "projecting") or line.get_solid_joinstyle() not in ("miter", "round", "bevel"):
+                    raise UnsupportedProfileError("unsupported cap/join")
+            if _color(line, line.get_color())[3] != 1:
+                raise UnsupportedProfileError("GX initial user-line profile requires opaque colors")
+            transform = line.get_transform()
+            if not transform.is_affine:
+                raise UnsupportedProfileError("GX initial line profile requires affine transforms")
+            _clip(line)
+
+
+def describe(figure, renderer, adapters, session):
+    from .artists.line2d import _LineAdapter
+    result = []
+    # Membership and visibility are distinct. Hidden lines retain their adapter
+    # and monotonic identity without recaching data; removal releases ownership.
+    live = {line for ax in figure.axes for line in ax.lines if type(line) is Line2D}
+    if figure.patch.get_visible():
+        result.append(dict(kind="rect", bounds=tuple(map(float, figure.bbox.extents)),
+                           color=tuple(figure.patch.get_facecolor()), clip=None))
+    # Official method applies aspect to each Axes, including its shared siblings.
+    figure._get_draw_artists(renderer)
+    for artist in sorted([*figure.axes, *figure.texts], key=lambda a: a.get_zorder()):
+        if not _drawn(artist):
+            continue
+        if isinstance(artist, Text):
+            result.extend(_text(artist, renderer))
+            continue
+        ax = artist
+        ax._unstale_viewLim()
+        ax.apply_aspect()
+        if ax.axison:
+            # This runs official deferred locator/formatter/label positioning,
+            # with all renderer draw entrypoints disabled. No full Figure.draw.
+            with renderer._draw_disabled():
+                for axis in (ax.xaxis, ax.yaxis):
+                    if axis.get_visible():
+                        axis.draw(renderer)
+            ax._update_title_position(renderer)
+        if ax.axison and ax.get_frame_on() and ax.patch.get_visible() and ax.patch.get_fill():
+            if type(ax.patch) is not Rectangle:
+                raise UnsupportedProfileError("GX requires rectangular Axes background")
+            result.append(dict(kind="rect", bounds=tuple(map(float, ax.bbox.extents)),
+                               color=tuple(ax.patch.get_facecolor()), clip=None))
+        children = [c for c in ax.get_children() if c is not ax.patch]
+        for child in sorted(children, key=lambda a: a.get_zorder()):
+            if not _drawn(child):
+                continue
+            if isinstance(child, Axis):
+                if ax.axison:
+                    result.extend(_axis(child, renderer))
+            elif isinstance(child, Spine):
+                if ax.axison and ax.get_frame_on():
+                    if child.get_linestyle() not in ("solid", "-") or child.get_path_effects():
+                        raise UnsupportedProfileError("GX initial spines require solid strokes without effects")
+                    child._adjust_location()
+                    xy = child.get_transform().transform(child.get_path().vertices)
+                    result.append(_stroke(xy, child, child.get_edgecolor(), child.get_linewidth(), _clip(child)))
+            elif isinstance(child, Text):
+                result.extend(_text(child, renderer))
+            elif type(child) is Line2D:
+                adapter = adapters.get(child)
+                if adapter is None:
+                    adapter = adapters[child] = _LineAdapter(child, session)
+                line_id = adapter.sync()
+                matrix = child.get_transform().get_affine().get_matrix()
+                if matrix[0, 1] != 0 or matrix[1, 0] != 0 or matrix[0, 0] == 0 or matrix[1, 1] == 0:
+                    raise UnsupportedProfileError("GX initial transforms require independent finite x/y affine scales")
+                # Invert the official affine at the four viewport edges. No
+                # user-point traversal or replacement autoscale/tick algorithm.
+                inverse = child.get_transform().inverted()
+                edges = inverse.transform([[0, 0], [renderer.width, renderer.height]])
+                result.append(dict(kind="line", id=line_id,
+                                   ranges=(float(edges[0, 0]), float(edges[1, 0]), float(edges[0, 1]), float(edges[1, 1])),
+                                   cap=child.get_solid_capstyle(), join=child.get_solid_joinstyle(), clip=_clip(child)))
+            else:
+                raise UnsupportedProfileError(f"GX unsupported Axes artist: {type(child).__name__}")
+    for removed in set(adapters) - live:
+        adapters.pop(removed).close()
+    return {"items": result}

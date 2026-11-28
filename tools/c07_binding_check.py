@@ -99,7 +99,7 @@ def run_check(wheel: Path, output: Path) -> int:
     code = result.returncode or (1 if skipped or not test_count or not essentials else 0)
     metadata.update(environment=versions, command=command, returncode=code,
                     skipped=skipped, test_count=test_count, native_essentials_complete=essentials,
-                    matplotlib_backend="NOT_IMPLEMENTED",
+                    matplotlib_backend="NOT_TESTED_BY_BINDING_GATE",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     tracked_source_status=subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True).splitlines())
     (output / "evidence.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False) + "\n", encoding="utf-8")

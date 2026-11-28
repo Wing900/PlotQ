@@ -9,6 +9,9 @@ publish.workspace = true
 name = "_native"
 crate-type = ["cdylib", "rlib"]
 
+[features]
+render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text"]
+
 [dependencies]
 matplotlib-gx-core = { path = "../gx-engine" }
 pyo3 = { version = "=0.30.1", features = ["extension-module"] }

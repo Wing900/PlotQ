@@ -1,5 +1,15 @@
 # Matplotlib-GX
 
+## 当前：首版 Python 离屏二维折线接口
+
+标准入口：`matplotlib.use("module://matplotlib_gx.frontend.backend")`。保留官方 Figure/Axes/Line2D 对象，Rust/GPU 绘制，默认4×MSAA；支持实线、轴刻度与普通文字、数据／样式更新、显式 RGBA 读回、尺寸／DPI 修改和关闭。
+
+首版收尾的生命周期与图像边界见 [验收报告](reports/c07-line-boundary-cleanup.md)，运行说明与标准 API 示例见 [Python 绘图闭环](reports/c07-python-drawing-closure.md)。构建 render wheel 需要显式 `--features render`；默认 CPU-only wheel 不提供 GPU FigureRenderer。示例：`examples/c07_offscreen_plot.py`。
+
+范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、DejaVu Sans Regular 普通文字。GUI、savefig、其他二维图种、完整多子图／共享轴覆盖、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
+
+以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
+
 **当前执行：原生二维图元底座已收口（STATIC_CHECKED / RUNTIME_NOT_RUN；Marker 已按静态复审 R1–R6 返工）。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。`gpu-marker` 特性与 `render/primitives/marker/` 已落地，接入 `SceneItem::Marker`、`SceneFrame`、`SceneResources`、两个后端与 `SceneReport`；静态复审判定首次交付的 Marker 不可用后已返工：索引、坐标、事务三条协议先行写入 `marker-contract.md`，`marker/resources.rs` 拆为 `layout`/`resident`/`upload`/`encode`。9 组 `cargo check` 与 4 组 `clippy -D warnings` 全部通过。按用户“未经明确要求不启动测试”的约束，测试、GPU 对照、像素与测速全部 **NOT_RUN**。见 [收口报告](reports/2026-11-17-native-primitives-closure.md) 与 [设计](docx/31-native-primitives-closure.md)。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
 
 **2026-11-17 Image 产品接入（PARTIAL）。** `gpu-image` 已接入共享 FrameUploads 纹理事务、Scene 排序与 Offscreen/Surface 出口；7 种 Feature 组合编译零警告，fmt/clippy 全绿，CPU 契约 16 项通过。产品像素（Agg 3.11.2 对照）、设备生命周期与 Release 性能矩阵 **NOT_RUN**，自检退出 1。见 [报告](reports/2026-11-17-image-product-integration.md) 与 [设计](docx/28-image-product-integration.md)。

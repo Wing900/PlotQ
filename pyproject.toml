@@ -5,7 +5,7 @@ build-backend = "maturin"
 [project]
 name = "matplotlib-gx"
 version = "0.1.0"
-description = "Experimental native GX bridge; plotting backend under construction"
+description = "Experimental GX owned-line bridge and opt-in offscreen Matplotlib backend"
 requires-python = ">=3.12,<3.13"
 dependencies = ["matplotlib==3.11.2", "numpy==2.5.4"]
 

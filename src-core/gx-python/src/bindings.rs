@@ -11,7 +11,9 @@ use crate::store::{LineStore, StoreError};
 /// Private session for owned native line snapshots, not a public plotting API.
 #[pyclass(module = "matplotlib_gx._native")]
 pub(crate) struct LineSession {
-    store: LineStore,
+    pub(crate) store: LineStore,
+    #[cfg(feature = "render")]
+    pub(crate) owner: std::sync::Arc<()>,
 }
 
 #[pymethods]
@@ -21,6 +23,8 @@ impl LineSession {
     fn new(max_lines: Option<usize>, max_points: Option<usize>) -> PyResult<Self> {
         Ok(Self {
             store: LineStore::new(max_lines, max_points).map_err(to_python_error)?,
+            #[cfg(feature = "render")]
+            owner: std::sync::Arc::new(()),
         })
     }
 
