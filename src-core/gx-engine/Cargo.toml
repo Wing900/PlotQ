@@ -108,6 +108,11 @@ path = "../../tests/unit/gx_resident_rotation.rs"
 required-features = ["gpu-text", "experimental-depth"]
 
 [[test]]
+name = "c07_resident_selection_contract"
+path = "../../tests/unit/c07_resident_selection.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
 name = "gx_resident_overlay_contract"
 path = "../../tests/unit/gx_resident_overlay.rs"
 required-features = ["gpu", "text", "test-hooks"]

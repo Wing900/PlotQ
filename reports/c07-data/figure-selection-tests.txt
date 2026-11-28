@@ -1,0 +1,13 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.43s
+     Running ..\..\tests\unit\c07_resident_selection.rs (output/build/cargo\debug\deps\c07_resident_selection_contract-eb81df39991081fb.exe)
+
+running 3 tests
+c07-selection adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+c07-selection adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+c07-selection adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+test unknown_stale_and_closed_frame_selections_are_refused_before_encoding ... ok
+test empty_label_selection_is_legal_and_duplicate_selection_is_deterministic ... ok
+test selection_reorders_and_omits_labels_without_rebuilding_glyphs ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s

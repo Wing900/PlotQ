@@ -923,7 +923,17 @@ impl OverlayBindings {
     /// entry. Instance `i` reads `instances[order[i]]`, so this call's instance
     /// count is the draw order's length.
     pub fn draw(&self, pass: &mut wgpu::RenderPass<'_>, pipeline: &wgpu::RenderPipeline) {
-        if self.instance_count == 0 {
+        self.draw_range(pass, pipeline, 0..self.instance_count);
+    }
+
+    /// Draw a prevalidated interval of the current indirect painter table.
+    pub(super) fn draw_range(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        pipeline: &wgpu::RenderPipeline,
+        range: std::ops::Range<u32>,
+    ) {
+        if range.is_empty() {
             return;
         }
         pass.set_pipeline(pipeline);
@@ -931,7 +941,7 @@ impl OverlayBindings {
         pass.set_bind_group(1, &self.labels, &[]);
         pass.set_bind_group(2, &self.params, &[]);
         pass.set_bind_group(3, &self.instances, &[]);
-        pass.draw(0..4, 0..self.instance_count);
+        pass.draw(0..4, range);
     }
 
     /// Instances this draw covers.

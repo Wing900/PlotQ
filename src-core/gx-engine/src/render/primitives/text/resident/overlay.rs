@@ -91,6 +91,13 @@ pub struct OverlayLabel {
 /// Failure of one frame of the overlay.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum OverlayError {
+    /// Selection requires a currently open, successfully prepared frame.
+    SelectionFrameClosed,
+    /// A selected identity or its order range is absent from the prepared frame.
+    InvalidSelection {
+        /// Rejected full identity, including its generation.
+        id: TextLabelId,
+    },
     /// The store refused the request set.
     Store(StoreError),
     /// The atlas refused a glyph.
@@ -121,6 +128,10 @@ pub enum OverlayError {
 impl std::fmt::Display for OverlayError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::SelectionFrameClosed => {
+                write!(f, "text selection requires an open prepared frame")
+            }
+            Self::InvalidSelection { id } => write!(f, "text selection is absent or stale: {id:?}"),
             Self::Store(error) => write!(f, "{error}"),
             Self::Atlas(error) => write!(f, "{error}"),
             Self::Encode(error) => write!(f, "{error}"),
@@ -763,6 +774,67 @@ impl ResidentText {
     /// does [`Self::after_submit`] run.
     pub fn encode(&self, pass: &mut wgpu::RenderPass<'_>, bindings: &OverlayBindings) {
         bindings.draw(pass, &self.pipeline);
+    }
+
+    /// Validate every selected full identity before the outer frame encodes.
+    ///
+    /// Selection order is independent of the prepared painter order. Empty
+    /// selection is legal within an open frame; duplicates intentionally draw
+    /// the same label again. No uploads, submissions or glyph rebuilds occur.
+    pub fn validate_selection(&self, ids: &[TextLabelId]) -> Result<(), OverlayError> {
+        if self.open_token.is_none() {
+            return Err(OverlayError::SelectionFrameClosed);
+        }
+        for &id in ids {
+            if !self
+                .store
+                .entry(id.slot)
+                .is_some_and(|entry| entry.id == id)
+                || self.order.slot_range(id.slot).is_none()
+            {
+                return Err(OverlayError::InvalidSelection { id });
+            }
+        }
+        Ok(())
+    }
+
+    /// Draw only selected labels, in caller order, using current-frame bindings.
+    ///
+    /// All identities and ranges are checked before any draw is encoded. This
+    /// permits Figure composition to interleave text with strokes/backgrounds
+    /// without rewriting glyph instances or their indirect order buffer.
+    /// The outer coordinator still owns upload flush, submission and teardown.
+    pub fn encode_selected(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        bindings: &OverlayBindings,
+        ids: &[TextLabelId],
+    ) -> Result<(), OverlayError> {
+        self.validate_selection(ids)?;
+        for &id in ids {
+            self.selection_range(id, bindings.instance_count())?;
+        }
+        for &id in ids {
+            let range = self.selection_range(id, bindings.instance_count())?;
+            bindings.draw_range(pass, &self.pipeline, range);
+        }
+        Ok(())
+    }
+
+    fn selection_range(
+        &self,
+        id: TextLabelId,
+        instance_count: u32,
+    ) -> Result<std::ops::Range<u32>, OverlayError> {
+        let invalid = || OverlayError::InvalidSelection { id };
+        let (start, count) = self.order.slot_range(id.slot).ok_or_else(invalid)?;
+        let end = start.checked_add(count).ok_or_else(invalid)?;
+        let start = u32::try_from(start).map_err(|_| invalid())?;
+        let end = u32::try_from(end).map_err(|_| invalid())?;
+        if end > instance_count {
+            return Err(invalid());
+        }
+        Ok(start..end)
     }
 
     #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
