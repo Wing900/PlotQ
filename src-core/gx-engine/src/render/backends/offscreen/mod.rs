@@ -13,6 +13,7 @@ mod figure;
 mod figure_recovery_tests;
 mod line3d;
 mod renderer;
+mod resize;
 mod scatter3d;
 mod scene3d;
 pub use axes3d::Axis3dLabel;
@@ -94,6 +95,12 @@ impl OffscreenRenderer {
             ..Default::default()
         }))
         .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
+        let limit = device.limits().max_texture_dimension_2d;
+        if config.width > limit || config.height > limit {
+            return Err(RenderError::DeviceRequest(format!(
+                "target exceeds device dimension limit {limit}"
+            )));
+        }
         let timestamp_support = device.features().contains(
             wgpu::Features::TIMESTAMP_QUERY | wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS,
         );
@@ -146,6 +153,7 @@ impl OffscreenRenderer {
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,
             info,
+            readback_needs_frame: false,
             device,
             queue,
             line,

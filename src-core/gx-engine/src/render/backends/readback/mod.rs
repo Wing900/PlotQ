@@ -1,4 +1,4 @@
-﻿use std::{
+use std::{
     sync::mpsc,
     time::{Duration, Instant},
 };
@@ -54,6 +54,11 @@ impl OffscreenRenderer {
         &mut self,
         query_set: Option<&wgpu::QuerySet>,
     ) -> Result<(RenderImage, ReadbackTiming), RenderError> {
+        if self.readback_needs_frame && self.last_draw_submission.is_none() {
+            return Err(RenderError::Readback(
+                "resized target has no successful frame".into(),
+            ));
+        }
         let started = TIMED.then(Instant::now);
         let unpadded = self.width as usize * 4;
         let padded = unpadded

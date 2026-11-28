@@ -39,6 +39,7 @@ pub struct OffscreenRenderer {
     pub(crate) resolved: wgpu::Texture,
     pub(crate) resolved_view: wgpu::TextureView,
     pub(crate) width: u32,
+    pub(crate) readback_needs_frame: bool,
     pub(crate) height: u32,
     pub(crate) background: wgpu::Color,
     pub(crate) background_srgb8: [u8; 4],

@@ -12,6 +12,8 @@ use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 mod manifest;
 #[path = "c07_figure_rect.rs"]
 mod rect;
+#[path = "c07_figure_resize.rs"]
+mod resize;
 
 fn setup() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
