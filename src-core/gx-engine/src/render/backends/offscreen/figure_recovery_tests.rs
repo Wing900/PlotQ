@@ -25,11 +25,11 @@ fn service() -> TextService {
         .expect("font manifest");
     TextService::new(&manifest, TextLimits::default()).expect("fixed font")
 }
-fn renderer(arena: bool) -> OffscreenRenderer {
+fn renderer(arena: bool, antialiasing: Antialiasing) -> OffscreenRenderer {
     OffscreenRenderer::new(RendererConfig {
         width: 128,
         height: 64,
-        antialiasing: Antialiasing::None,
+        antialiasing,
         storage: if arena {
             StorageStrategy::SharedArena
         } else {
@@ -47,9 +47,9 @@ fn request(line: &Line2D) -> LineRenderRequest<'_> {
         dash: None,
     }
 }
-fn run(arena: bool) {
-    let mut subject = renderer(arena);
-    let mut cold = renderer(arena);
+fn run(arena: bool, antialiasing: Antialiasing) {
+    let mut subject = renderer(arena, antialiasing);
+    let mut cold = renderer(arena, antialiasing);
     let mut service = service();
     let mut line = Line2D::new(
         LineId::new(1),
@@ -79,7 +79,7 @@ fn run(arena: bool) {
                 LineTargetInfo {
                     width: 128,
                     height: 64,
-                    sample_count: 1,
+                    sample_count: subject.info.sample_count,
                 },
                 &[request(&line)],
             )
@@ -132,10 +132,20 @@ fn run(arena: bool) {
 #[test]
 #[ignore = "requires explicitly authorized DX12 hardware"]
 fn figure_single_submit_recovers_independent_uploads() {
-    run(false);
+    run(false, Antialiasing::None);
 }
 #[test]
 #[ignore = "requires explicitly authorized DX12 hardware"]
 fn figure_single_submit_recovers_arena_uploads() {
-    run(true);
+    run(true, Antialiasing::None);
+}
+#[test]
+#[ignore = "requires explicitly authorized DX12 hardware"]
+fn figure_single_submit_recovers_msaa_independent_uploads() {
+    run(false, Antialiasing::Msaa4);
+}
+#[test]
+#[ignore = "requires explicitly authorized DX12 hardware"]
+fn figure_single_submit_recovers_msaa_arena_uploads() {
+    run(true, Antialiasing::Msaa4);
 }

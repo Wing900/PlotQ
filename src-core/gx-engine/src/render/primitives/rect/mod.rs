@@ -92,6 +92,7 @@ impl RectRenderer {
     pub(crate) fn new(
         device: &wgpu::Device,
         format: wgpu::TextureFormat,
+        sample_count: u32,
     ) -> Result<Self, RectError> {
         let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
@@ -117,7 +118,10 @@ impl RectRenderer {
                 ..Default::default()
             },
             depth_stencil: None,
-            multisample: wgpu::MultisampleState::default(),
+            multisample: wgpu::MultisampleState {
+                count: sample_count,
+                ..Default::default()
+            },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
                 entry_point: Some("fs_main"),

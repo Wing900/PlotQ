@@ -984,6 +984,15 @@ pub fn create_pipeline(
     device: &wgpu::Device,
     format: wgpu::TextureFormat,
 ) -> Result<wgpu::RenderPipeline, GpuError> {
+    create_pipeline_sampled(device, format, 1)
+}
+
+/// Internal Figure variant; legacy overlay passes remain single sampled.
+pub(crate) fn create_pipeline_sampled(
+    device: &wgpu::Device,
+    format: wgpu::TextureFormat,
+    sample_count: u32,
+) -> Result<wgpu::RenderPipeline, GpuError> {
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX resident text shader"),
         source: wgpu::ShaderSource::Wgsl(include_str!("resident.wgsl").into()),
@@ -1026,7 +1035,10 @@ pub fn create_pipeline(
             ..Default::default()
         },
         depth_stencil: None,
-        multisample: wgpu::MultisampleState::default(),
+        multisample: wgpu::MultisampleState {
+            count: sample_count,
+            ..Default::default()
+        },
         multiview_mask: None,
         cache: None,
     });

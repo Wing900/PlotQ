@@ -346,6 +346,7 @@ pub struct ResidentText {
     order_bytes: u64,
     upload_calls: u64,
     pipeline: wgpu::RenderPipeline,
+    pipeline_msaa4: Option<wgpu::RenderPipeline>,
     mask_layout: wgpu::BindGroupLayout,
     label_layout: wgpu::BindGroupLayout,
     params_layout: wgpu::BindGroupLayout,
@@ -413,6 +414,7 @@ impl ResidentText {
         )?;
         Ok(Self {
             pipeline: create_pipeline(device, format)?,
+            pipeline_msaa4: None,
             mask_layout: mask_layout(device),
             label_layout: label_layout(device),
             params_layout: params_layout(device),
@@ -810,13 +812,50 @@ impl ResidentText {
         bindings: &OverlayBindings,
         ids: &[TextLabelId],
     ) -> Result<(), OverlayError> {
+        self.encode_selected_pipeline(pass, bindings, ids, &self.pipeline)
+    }
+
+    /// Prepare the Figure-only pipeline without changing legacy overlay draws.
+    pub(crate) fn prepare_msaa4(
+        &mut self,
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+    ) -> Result<(), OverlayError> {
+        if self.pipeline_msaa4.is_none() {
+            self.pipeline_msaa4 = Some(super::gpu::create_pipeline_sampled(device, format, 4)?);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn encode_selected_msaa4(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        bindings: &OverlayBindings,
+        ids: &[TextLabelId],
+    ) -> Result<(), OverlayError> {
+        let pipeline = self
+            .pipeline_msaa4
+            .as_ref()
+            .ok_or_else(|| GpuError::Pipeline {
+                message: "Figure MSAA text pipeline was not prepared".into(),
+            })?;
+        self.encode_selected_pipeline(pass, bindings, ids, pipeline)
+    }
+
+    fn encode_selected_pipeline(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        bindings: &OverlayBindings,
+        ids: &[TextLabelId],
+        pipeline: &wgpu::RenderPipeline,
+    ) -> Result<(), OverlayError> {
         self.validate_selection(ids)?;
         for &id in ids {
             self.selection_range(id, bindings.instance_count())?;
         }
         for &id in ids {
             let range = self.selection_range(id, bindings.instance_count())?;
-            bindings.draw_range(pass, &self.pipeline, range);
+            bindings.draw_range(pass, pipeline, range);
         }
         Ok(())
     }

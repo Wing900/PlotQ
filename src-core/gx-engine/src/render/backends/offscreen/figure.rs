@@ -1,5 +1,5 @@
 //! Offscreen owner of one typed rect/stroke/text Figure transaction.
-//! Multisampled Figure passes and target resize are pending.
+//! Single- or four-sample composition, resolving once after the ordered pass.
 use super::super::upload_recovery;
 use crate::draw::clip::ScissorAction;
 use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt, FigurePrimitive};
@@ -14,18 +14,13 @@ impl OffscreenRenderer {
     /// Explicit painter order and independent stroke transforms are retained.
     /// No wait/readback occurs. A refusal before submit leaves previous pixels
     /// intact; staged text/stroke uploads are aborted through their native owners.
-    /// This initial slice requires sample_count1 and an initialized resident
-    /// overlay when labels are supplied. General polygon fills remain pending.
+    /// An initialized resident overlay is required when labels are supplied.
+    /// General polygon fills remain pending.
     pub fn draw_figure(
         &mut self,
         frame: FigureFrame<'_>,
         service: &mut TextService,
     ) -> Result<FigureFrameReceipt, RenderError> {
-        if self.info.sample_count != 1 {
-            return Err(RenderError::Figure(
-                "ordered Figure currently requires sample_count1".into(),
-            ));
-        }
         let metadata = frame.prepare(self.width, self.height)?;
         let rect_buffer_bytes = if !metadata.rect_bytes.is_empty() {
             if self.figure_rect.is_none() {
@@ -33,6 +28,7 @@ impl OffscreenRenderer {
                     crate::render::primitives::rect::RectRenderer::new(
                         &self.device,
                         crate::render::TARGET_FORMAT,
+                        self.info.sample_count,
                     )
                     .map_err(|e| RenderError::Figure(e.to_string()))?,
                 );
@@ -46,6 +42,13 @@ impl OffscreenRenderer {
             0
         };
         let text_prepared = !frame.labels.is_empty();
+        if text_prepared && self.info.sample_count == 4 {
+            self.resident_text
+                .as_mut()
+                .ok_or_else(|| RenderError::Figure("resident text is not initialized".into()))?
+                .prepare_msaa4(&self.device, crate::render::TARGET_FORMAT)
+                .map_err(|e| RenderError::Figure(e.to_string()))?;
+        }
         if text_prepared && let Err(error) = self.prepare_resident_text(service, frame.labels) {
             self.abort_resident_text();
             return Err(RenderError::Figure(error.to_string()));
@@ -56,7 +59,7 @@ impl OffscreenRenderer {
             LineTargetInfo {
                 width: self.width,
                 height: self.height,
-                sample_count: 1,
+                sample_count: self.info.sample_count,
             },
             frame.strokes,
             &[],
@@ -115,12 +118,16 @@ impl OffscreenRenderer {
             };
             let mut rect_draws = 0;
             let encoded = {
+                let (view, resolve_target) = match self.multisampled.as_ref() {
+                    Some(msaa) => (msaa, Some(&self.resolved_view)),
+                    None => (&self.resolved_view, None),
+                };
                 let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                     label: Some("GX ordered Figure pass"),
                     color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                        view: &self.resolved_view,
+                        view,
                         depth_slice: None,
-                        resolve_target: None,
+                        resolve_target,
                         ops: wgpu::Operations {
                             load: wgpu::LoadOp::Clear(self.background),
                             store: wgpu::StoreOp::Store,
@@ -171,9 +178,12 @@ impl OffscreenRenderer {
                                 let bindings = bindings.as_ref().ok_or_else(|| {
                                     RenderError::Figure("missing text bindings".into())
                                 })?;
-                                overlay
-                                    .encode_selected(&mut pass, bindings, &[id])
-                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                if self.info.sample_count == 4 {
+                                    overlay.encode_selected_msaa4(&mut pass, bindings, &[id])
+                                } else {
+                                    overlay.encode_selected(&mut pass, bindings, &[id])
+                                }
+                                .map_err(|e| RenderError::Figure(e.to_string()))?;
                             }
                         }
                     }

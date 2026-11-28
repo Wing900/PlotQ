@@ -1,0 +1,57 @@
+warning: unreachable pattern
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:320:21
+    |
+319 |                     Ordered::Fill(id, rank, barrier) => Some((*id, *rank, *barrier)),
+    |                     -------------------------------- matches all the relevant values
+320 |                     _ => None,
+    |                     ^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 2 warnings (run `cargo fix --lib -p matplotlib-gx-core` to apply 1 suggestion)
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: function `latin_only` is never used
+  --> src-core\gx-engine\..\..\tests\unit\..\fixtures\gx-t1-text\manifest.rs:59:8
+   |
+59 | pub fn latin_only() -> FontManifest {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "c07_figure_frame_contract") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.67s
+     Running ..\..\tests\unit\c07_figure_frame.rs (output/build/cargo\debug\deps\c07_figure_frame_contract-4a16145a39213966.exe)
+
+running 2 tests
+test msaa::msaa_diagonal_contains_partial_coverage_and_empty_frame_resolves ... FAILED
+test msaa::msaa_rect_stroke_text_order_resize_and_refusal ... FAILED
+
+failures:
+
+---- msaa::msaa_diagonal_contains_partial_coverage_and_empty_frame_resolves stdout ----
+
+thread 'msaa::msaa_diagonal_contains_partial_coverage_and_empty_frame_resolves' (29156) panicked at src-core\gx-engine\..\..\tests\unit\c07_figure_msaa.rs:58:94:
+stroke-only MSAA: Figure("ordered Figure currently requires sample_count1")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- msaa::msaa_rect_stroke_text_order_resize_and_refusal stdout ----
+
+thread 'msaa::msaa_rect_stroke_text_order_resize_and_refusal' (28864) panicked at src-core\gx-engine\..\..\tests\unit\c07_figure_msaa.rs:28:121:
+MSAA Figure: Figure("ordered Figure currently requires sample_count1")
+
+
+failures:
+    msaa::msaa_diagonal_contains_partial_coverage_and_empty_frame_resolves
+    msaa::msaa_rect_stroke_text_order_resize_and_refusal
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.47s
+
+error: test failed, to rerun pass `-p matplotlib-gx-core --test c07_figure_frame_contract`

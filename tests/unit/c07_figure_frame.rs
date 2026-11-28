@@ -14,6 +14,8 @@ mod manifest;
 mod rect;
 #[path = "c07_figure_resize.rs"]
 mod resize;
+#[path = "c07_figure_msaa.rs"]
+mod msaa;
 
 fn setup() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
