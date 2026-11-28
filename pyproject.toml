@@ -1,0 +1,15 @@
+[build-system]
+requires = ["maturin==1.16.0"]
+build-backend = "maturin"
+
+[project]
+name = "matplotlib-gx"
+version = "0.1.0"
+description = "Experimental native GX bridge; plotting backend under construction"
+requires-python = ">=3.12,<3.13"
+dependencies = ["matplotlib==3.11.2", "numpy==2.5.4"]
+
+[tool.maturin]
+manifest-path = "src-core/gx-python/Cargo.toml"
+python-source = "python"
+module-name = "matplotlib_gx._native"

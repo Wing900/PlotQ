@@ -1,7 +1,17 @@
-//! Internal Python bridge foundation for the GX engine.
+//! Private Python bridge for owned GX line snapshots.
 //!
-//! This crate currently tests CPU-owned session contracts only. The Python
-//! extension entry and NumPy ABI follow in the next implementation step.
+//! This CPU boundary does not yet implement a Matplotlib drawing backend.
 
+use pyo3::prelude::*;
+
+mod bindings;
 #[doc(hidden)]
 pub mod store;
+
+/// Initialize dependencies before rust-numpy can enter its lazy C-API path.
+#[pymodule]
+fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.py().import("numpy")?;
+    module.add_class::<bindings::LineSession>()?;
+    Ok(())
+}

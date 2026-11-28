@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "VERSIONS_REVIEWED_BUILD_TOOL_INSTALLED",
+  "status": "CPU_ABI_COMPILED_TESTED",
   "pyo3": {
     "version": "0.30.1",
     "rust_version": "1.85",
@@ -29,6 +29,7 @@
     "hash_verification": "uv --require-hashes"
   },
   "baseline_inventory_unchanged": true,
-  "cargo_dependency_resolution": "NOT_RUN",
-  "native_binding": "NOT_IMPLEMENTED"
+  "cargo_dependency_resolution": "LOCKED_13_NEW_PACKAGES_EXISTING_VERSIONS_UNCHANGED",
+  "native_binding": "CPU_ABI_TESTED",
+  "workspace_metadata_additional_cached_downloads": 89
 }

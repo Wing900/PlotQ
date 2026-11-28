@@ -11,6 +11,8 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 matplotlib-gx-core = { path = "../gx-engine" }
+pyo3 = { version = "=0.30.1", features = ["extension-module"] }
+numpy = "=0.30.0"
 
 [lints]
 workspace = true

@@ -1,0 +1,15 @@
+{
+  "wheel_sha256": "5a13c82b901c23193fea14ac3ac95d4f7768b00a6471c3c0043fad9e646fb93f",
+  "native_sha256": "cf636259bc149db4534b06a450b220bb780454cadcc1a5e18735cb2c990a1ad0",
+  "tag": "cp312-cp312-win_amd64",
+  "test_count": 21,
+  "returncode": 0,
+  "skipped": false,
+  "native_essentials_complete": true,
+  "environment": {
+    "python": "3.12.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "matplotlib_backend": "NOT_IMPLEMENTED"
+}
