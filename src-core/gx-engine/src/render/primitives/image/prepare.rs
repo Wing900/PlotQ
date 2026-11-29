@@ -125,7 +125,36 @@ impl ImageRenderer {
     pub fn new(device: &wgpu::Device) -> Result<Self, ImageError> {
         let layout = create_bind_layout(device);
         let pipeline = create_pipeline(device, &layout, COLOR_FORMAT, SAMPLE_COUNT)?;
-        Ok(Self {
+        Ok(Self::with_pipeline(device, layout, pipeline))
+    }
+
+    /// Create an image renderer matching an explicit target, leaving legacy `new` intact.
+    ///
+    /// # Errors
+    /// Returns a pipeline error if wgpu rejects the target configuration.
+    pub fn new_for_target(
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+        depth: Option<wgpu::TextureFormat>,
+        sample_count: u32,
+    ) -> Result<Self, ImageError> {
+        let layout = create_bind_layout(device);
+        let pipeline = super::pipeline::create_pipeline_for_target(
+            device,
+            &layout,
+            format,
+            depth,
+            sample_count,
+        )?;
+        Ok(Self::with_pipeline(device, layout, pipeline))
+    }
+
+    fn with_pipeline(
+        device: &wgpu::Device,
+        layout: wgpu::BindGroupLayout,
+        pipeline: wgpu::RenderPipeline,
+    ) -> Self {
+        Self {
             layout,
             pipeline,
             sampler: create_sampler(device, "GX image sampler"),
@@ -135,7 +164,7 @@ impl ImageRenderer {
             prepared: Vec::new(),
             seen: Vec::new(),
             scratch: Vec::new(),
-        })
+        }
     }
 
     /// Prepare one image for this frame and return its counters.
@@ -421,6 +450,12 @@ impl ImageRenderer {
     /// Publish the prepared revisions: the GPU received them.
     pub(crate) fn commit(&mut self, scene: &ImageScene) {
         for (key, resident) in self.entries.iter_mut() {
+            // Only the current scene entries actually prepared in this frame
+            // reached the shared upload transaction. Omitted images must not
+            // publish a new LUT shadow without uploading those bytes.
+            if key.owner != scene.owner_id() || resident.last_used != self.frame {
+                continue;
+            }
             let lut = scene
                 .style_of(key.owner, key.slot)
                 .map(|style| style.lut.clone())

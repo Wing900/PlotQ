@@ -1,0 +1,142 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: unreachable `else` clause
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:340:60
+    |
+340 |                 let Ordered::Image(index, rank, _) = *item else {
+    |                 ------------------------------------------ ^^^^
+    |                 |
+    |                 assigning to binding pattern will always succeed
+    |
+    = note: this pattern always matches, so the else clause is unreachable
+    = note: `#[warn(irrefutable_let_patterns)]` on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 2 warnings (run `cargo fix --lib -p matplotlib-gx-core` to apply 1 suggestion)
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:118:26
+    |
+118 |         assert_eq!(pixel(&gpu, 32, 32), [255, 0, 0, 255]);
+    |                    ----- ^^^^ types differ in mutability
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:119:26
+    |
+119 |         assert_eq!(pixel(&gpu, 88, 32), [0, 0, 255, 255]);
+    |                    ----- ^^^^ types differ in mutability
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:120:26
+    |
+120 |         assert_eq!(pixel(&gpu, 20, 32), [128, 128, 128, 255]);
+    |                    ----- ^^^^ types differ in mutability
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:294:22
+    |
+294 |     assert_eq!(pixel(&gpu, 28, 28), [255, 0, 0, 255]);
+    |                ----- ^^^^ types differ in mutability
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:296:26
+    |
+296 |         assert_eq!(pixel(&gpu, x, y), [255; 4]);
+    |                    ----- ^^^^ types differ in mutability
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:299:22
+    |
+299 |     assert_eq!(pixel(&gpu, 28, 28), [255; 4]);
+    |                ----- ^^^^ types differ in mutability
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0308]: mismatched types
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:309:22
+    |
+309 |     assert_eq!(pixel(&gpu, 28, 28), [0, 0, 255, 255]);
+    |                ----- ^^^^ types differ in mutability
+    |                |
+    |                arguments to this function are incorrect
+    |
+    = note: expected mutable reference `&mut OffscreenRenderer`
+                       found reference `&OffscreenRenderer`
+note: function defined here
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:85:4
+    |
+ 85 | fn pixel(gpu: &mut OffscreenRenderer, x: usize, y: usize) -> [u8; 4] {
+    |    ^^^^^ ---------------------------
+
+error[E0599]: no method named `resize` found for struct `OffscreenRenderer` in the current scope
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_image.rs:310:9
+    |
+310 |     gpu.resize(256, 128).unwrap();
+    |         ^^^^^^ method not found in `OffscreenRenderer`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `matplotlib-gx-core` (test "c07_figure_image_contract") due to 8 previous errors

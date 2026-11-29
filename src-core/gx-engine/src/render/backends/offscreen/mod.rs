@@ -9,6 +9,8 @@ pub(crate) mod diagnostics;
 mod draw;
 #[cfg(all(feature = "gpu", feature = "text"))]
 mod figure;
+#[cfg(all(feature = "gpu-image", feature = "text"))]
+mod figure_images;
 #[cfg(all(feature = "gpu-marker", feature = "text"))]
 mod figure_markers;
 #[cfg(all(test, feature = "gpu", feature = "text"))]
@@ -163,6 +165,8 @@ impl OffscreenRenderer {
             figure_rect: None,
             #[cfg(all(feature = "gpu-marker", feature = "text"))]
             figure_marker: None,
+            #[cfg(all(feature = "gpu-image", feature = "text"))]
+            figure_image: None,
             line3d: Default::default(),
             scatter3d: Default::default(),
             mesh3d: Default::default(),

@@ -65,6 +65,10 @@ impl FigureFrame<'_> {
                     // The additive marker authority validates this index and
                     // full collection identity before any GPU preparation.
                 }
+                #[cfg(feature = "gpu-image")]
+                FigurePrimitive::Image(_) => {
+                    // Separate image authority preflight validates the full identity.
+                }
                 FigurePrimitive::Text(id) => {
                     if !labels.contains(&id) {
                         return Err(error("unknown or stale text label id"));

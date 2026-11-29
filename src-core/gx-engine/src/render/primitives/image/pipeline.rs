@@ -75,7 +75,20 @@ pub fn build_params(
         return Err(ImageError::InvalidExtent("depth outside [0, 1]"));
     }
     let (rows, cols) = req.dims;
-    let (q_x0, q_y0, q_x1, q_y1) = (quad_ndc[0], quad_ndc[1], quad_ndc[2], quad_ndc[3]);
+    let flip_view_x = quad_ndc[2] < quad_ndc[0];
+    let flip_view_y = quad_ndc[3] < quad_ndc[1];
+    let screen_quad = [
+        quad_ndc[0].min(quad_ndc[2]),
+        quad_ndc[1].min(quad_ndc[3]),
+        quad_ndc[0].max(quad_ndc[2]),
+        quad_ndc[1].max(quad_ndc[3]),
+    ];
+    let (q_x0, q_y0, q_x1, q_y1) = (
+        screen_quad[0],
+        screen_quad[1],
+        screen_quad[2],
+        screen_quad[3],
+    );
     if !quad_ndc.iter().all(|v| v.is_finite()) {
         return Err(ImageError::InvalidExtent("non-finite quad"));
     }
@@ -106,12 +119,12 @@ pub fn build_params(
     // A reversed extent mirrors sampling inside the same interval.
     let mirror_x = cf - 2.0 * inset;
     let mirror_y = rf - 2.0 * inset;
-    let (sx, tx) = if extent.flip_x {
+    let (sx, tx) = if extent.flip_x ^ flip_view_x {
         (-sx_u, mirror_x - tx_u)
     } else {
         (sx_u, tx_u)
     };
-    let (sy, ty) = if extent.flip_y {
+    let (sy, ty) = if extent.flip_y ^ flip_view_y {
         (-sy_u, mirror_y - ty_u)
     } else {
         (sy_u, ty_u)
@@ -121,7 +134,7 @@ pub fn build_params(
         return Err(ImageError::InvalidExtent("quad too small for f32"));
     }
     Ok(ShaderParams {
-        screen_quad: quad_ndc,
+        screen_quad,
         data_scale,
         norm: [
             req.vmin as f32,

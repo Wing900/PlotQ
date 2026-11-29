@@ -52,7 +52,7 @@ pub(super) fn quad_ndc(
     let span = transform.data_span();
     let viewport = transform.viewport();
     let origin = transform.data_origin();
-    if span[0] <= 0.0 || span[1] <= 0.0 || size[0] == 0 || size[1] == 0 {
+    if span[0] == 0.0 || span[1] == 0.0 || size[0] == 0 || size[1] == 0 {
         return Err(ImageError::InvalidExtent("empty target"));
     }
     let scale = [viewport[0] / span[0], viewport[1] / span[1]];

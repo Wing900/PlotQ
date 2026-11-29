@@ -19,6 +19,9 @@ pub enum FigurePrimitive {
     /// Index in the additive FigureMarkers requests; each occurs exactly once.
     #[cfg(feature = "gpu-marker")]
     Marker(u32),
+    /// Index in FigureImages requests; each request and handle occurs once.
+    #[cfg(feature = "gpu-image")]
+    Image(u32),
 }
 /// One ordered draw with its independent physical-pixel scissor.
 #[derive(Debug, Clone, Copy)]
@@ -61,4 +64,7 @@ pub struct FigureFrameReceipt {
     /// Native collection preparation/upload/draw counters, when supplied.
     #[cfg(feature = "gpu-marker")]
     pub markers: Option<crate::render::primitives::marker::MarkerStats>,
+    /// Image preparation and actual encoding counters when authority is supplied.
+    #[cfg(feature = "gpu-image")]
+    pub images: Option<crate::render::primitives::image::ImageStats>,
 }

@@ -1,0 +1,14 @@
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: method `abort_compute_validated` is never used
+   --> src-core\gx-engine\src\render\primitives\stroke\renderer\compute.rs:313:19
+    |
+136 | impl LineRenderer {
+    | ----------------- method in this implementation
+...
+313 |     pub(crate) fn abort_compute_validated(&mut self, plan: &LineFramePlan) {
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.02s

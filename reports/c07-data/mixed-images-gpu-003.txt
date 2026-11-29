@@ -1,0 +1,40 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: unreachable `else` clause
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:340:60
+    |
+340 |                 let Ordered::Image(index, rank, _) = *item else {
+    |                 ------------------------------------------ ^^^^
+    |                 |
+    |                 assigning to binding pattern will always succeed
+    |
+    = note: this pattern always matches, so the else clause is unreachable
+    = note: `#[warn(irrefutable_let_patterns)]` on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 2 warnings (run `cargo fix --lib -p matplotlib-gx-core` to apply 1 suggestion)
+warning: function `latin_only` is never used
+  --> src-core\gx-engine\..\..\tests\unit\..\fixtures\gx-t1-text\manifest.rs:59:8
+   |
+59 | pub fn latin_only() -> FontManifest {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "c07_figure_image_contract") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.64s
+     Running ..\..\tests\unit\c07_figure_image.rs (output/build/cargo\debug\deps\c07_figure_image_contract-98b017b07919bb3b.exe)
+
+running 4 tests
+test figure_images_authority_rejects_without_changing_pixels ... ok
+test figure_images_clip_resize_empty_and_scene_swap ... ok
+test figure_images_order_views_and_resident_updates ... ok
+test figure_images_partial_prepare_abort_retry_matches_cold ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.97s

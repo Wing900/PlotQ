@@ -2,7 +2,9 @@
 //! Single- or four-sample composition, resolving once after the ordered pass.
 use super::super::upload_recovery;
 use crate::draw::clip::ScissorAction;
-use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt, FigurePrimitive};
+use crate::render::chart::figure::{
+    FigureFrame, FigureFrameReceipt, FigurePrimitive, FigureResources,
+};
 use crate::render::{
     LineEncodeStats, LineFrameStats, LineTargetInfo, OffscreenRenderer, RenderError,
 };
@@ -26,14 +28,7 @@ impl OffscreenRenderer {
         frame: FigureFrame<'_>,
         service: &mut TextService,
     ) -> Result<FigureFrameReceipt, RenderError> {
-        #[cfg(feature = "gpu-marker")]
-        {
-            self.draw_figure_inner(frame, service, None)
-        }
-        #[cfg(not(feature = "gpu-marker"))]
-        {
-            self.draw_figure_inner(frame, service)
-        }
+        self.draw_figure_with_resources(frame, service, FigureResources::default())
     }
 
     /// Draw resident collections interleaved with every other Figure primitive.
@@ -45,18 +40,51 @@ impl OffscreenRenderer {
         service: &mut TextService,
         markers: FigureMarkers<'_>,
     ) -> Result<FigureFrameReceipt, RenderError> {
-        self.draw_figure_inner(frame, service, Some(markers))
+        self.draw_figure_with_resources(
+            frame,
+            service,
+            FigureResources {
+                markers: Some(markers),
+                ..Default::default()
+            },
+        )
     }
 
-    fn draw_figure_inner(
+    /// Draw all borrowed native authorities in one ordered Figure transaction.
+    /// Image and marker views are independent; uploads, pass and submit are shared.
+    pub fn draw_figure_with_resources(
         &mut self,
         frame: FigureFrame<'_>,
         service: &mut TextService,
-        #[cfg(feature = "gpu-marker")] markers: Option<FigureMarkers<'_>>,
+        resources: FigureResources<'_>,
     ) -> Result<FigureFrameReceipt, RenderError> {
+        #[cfg(feature = "gpu-marker")]
+        let markers = resources.markers;
+        #[cfg(feature = "gpu-image")]
+        let images = resources.images;
+        let _ = resources._lifetime;
         let metadata = frame.prepare(self.width, self.height)?;
+        #[cfg(feature = "gpu-image")]
+        let image_items = super::figure_images::preflight(
+            &frame,
+            images.as_ref(),
+            &metadata.actions,
+            [self.width, self.height],
+        )?;
         #[cfg(feature = "gpu-marker")]
         let marker_items = super::figure_markers::preflight(&frame, markers.as_ref())?;
+        #[cfg(feature = "gpu-image")]
+        if images.is_some() && self.figure_image.is_none() {
+            self.figure_image = Some(
+                crate::render::primitives::image::ImageRenderer::new_for_target(
+                    &self.device,
+                    crate::render::TARGET_FORMAT,
+                    None,
+                    self.info.sample_count,
+                )
+                .map_err(|e| RenderError::Figure(e.to_string()))?,
+            );
+        }
         #[cfg(feature = "gpu-marker")]
         if markers.is_some() && self.figure_marker.is_none() {
             self.figure_marker = Some(
@@ -148,6 +176,43 @@ impl OffscreenRenderer {
             } else {
                 None
             };
+            #[cfg(feature = "gpu-image")]
+            let mut image_stats = if let Some(source) = images.as_ref() {
+                let renderer = self
+                    .figure_image
+                    .as_mut()
+                    .ok_or_else(|| RenderError::Figure("missing image renderer".into()))?;
+                renderer.begin_frame(source.scene.slot_count());
+                let mut uploads = self.line.shared_uploads(&plan)?;
+                let mut stats = crate::render::primitives::image::ImageStats::default();
+                for prepared in &image_items {
+                    let request = &prepared.request;
+                    renderer
+                        .note_slot(request.handle.slot)
+                        .map_err(|e| RenderError::Figure(e.to_string()))?;
+                    stats.add(
+                        &renderer
+                            .prepare_one(
+                                &self.device,
+                                &self.queue,
+                                &mut uploads,
+                                source.scene,
+                                request.handle,
+                                &request.draw,
+                                request.transform,
+                                [self.width, self.height],
+                                0.,
+                            )
+                            .map_err(|e| RenderError::Figure(e.to_string()))?,
+                    );
+                }
+                stats.texture_copies = uploads.texture_copy_count();
+                stats.staged_texture_bytes = uploads.texture_byte_count();
+                stats.texture_ops = uploads.texture_op_count();
+                Some(stats)
+            } else {
+                None
+            };
             if text_prepared {
                 let overlay = self.resident_text.as_ref().ok_or_else(|| {
                     RenderError::Figure("resident text is not initialized".into())
@@ -215,6 +280,8 @@ impl OffscreenRenderer {
                 let mut rect_index = 0;
                 #[cfg(feature = "gpu-marker")]
                 let mut marker_index = 0;
+                #[cfg(feature = "gpu-image")]
+                let mut image_index = 0;
                 for (item, action) in frame.items.iter().zip(&metadata.actions) {
                     match item.primitive {
                         FigurePrimitive::Rect(_) => {
@@ -257,6 +324,26 @@ impl OffscreenRenderer {
                             }
                             marker_index += 1;
                         }
+                        #[cfg(feature = "gpu-image")]
+                        FigurePrimitive::Image(_) => {
+                            let drawn = self
+                                .figure_image
+                                .as_ref()
+                                .ok_or_else(|| {
+                                    RenderError::Figure("missing prepared images".into())
+                                })?
+                                .encode(
+                                    &mut pass,
+                                    image_index,
+                                    [self.width, self.height],
+                                    image_items[image_index].clip,
+                                )
+                                .map_err(|e| RenderError::Figure(e.to_string()))?;
+                            if drawn && let Some(stats) = image_stats.as_mut() {
+                                stats.draws += 1;
+                            }
+                            image_index += 1;
+                        }
                         FigurePrimitive::Text(id) => {
                             if let ScissorAction::Set(rect) = action {
                                 let (x, y, width, height) = rect.as_wgpu_tuple();
@@ -296,6 +383,12 @@ impl OffscreenRenderer {
             {
                 renderer.commit(marker_token);
             }
+            #[cfg(feature = "gpu-image")]
+            if let Some(source) = images.as_ref()
+                && let Some(renderer) = self.figure_image.as_mut()
+            {
+                renderer.commit(source.scene);
+            }
             self.last_draw_submission = Some(submission);
             // Do not expose stale CPU stage timings from a previous entry.
             self.last_draw_cpu = None;
@@ -325,6 +418,8 @@ impl OffscreenRenderer {
                 resident,
                 #[cfg(feature = "gpu-marker")]
                 markers: marker_stats,
+                #[cfg(feature = "gpu-image")]
+                images: image_stats,
             })
         })();
         if result.is_err() {
@@ -334,6 +429,12 @@ impl OffscreenRenderer {
                 && let Some(renderer) = self.figure_marker.as_mut()
             {
                 renderer.abort(marker_token);
+            }
+            #[cfg(feature = "gpu-image")]
+            if images.is_some()
+                && let Some(renderer) = self.figure_image.as_mut()
+            {
+                renderer.abort();
             }
             if text_prepared {
                 self.abort_resident_text();

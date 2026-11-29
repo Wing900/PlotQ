@@ -4,5 +4,23 @@ mod markers;
 mod prepare;
 #[cfg(feature = "gpu-marker")]
 pub use markers::{FigureMarker, FigureMarkers};
+#[cfg(feature = "gpu-image")]
+mod images;
+#[cfg(feature = "gpu-image")]
+pub use images::{FigureImage, FigureImages};
+
+/// Optional borrowed native authorities; existing FigureFrame literals stay valid.
+#[derive(Default)]
+pub struct FigureResources<'a> {
+    /// Resident marker collections, when that feature is enabled.
+    #[cfg(feature = "gpu-marker")]
+    pub markers: Option<FigureMarkers<'a>>,
+    /// Resident image payloads, when that feature is enabled.
+    #[cfg(feature = "gpu-image")]
+    pub images: Option<FigureImages<'a>>,
+    #[doc(hidden)]
+    pub _lifetime: std::marker::PhantomData<&'a ()>,
+}
+
 mod types;
 pub use types::{FigureFrame, FigureFrameReceipt, FigureItem, FigurePrimitive, FigureRect};

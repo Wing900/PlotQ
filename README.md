@@ -14,6 +14,8 @@
 
 标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。柱图现有9项真实GPU测试通过，已补齐居中实线miter边框、空心与透明边框；边宽不超过柱体显示宽高，旋转／纹理／过厚退化边框仍拒绝。见 [柱图验收](reports/c07-bars.md)、[边框验收](reports/c07-bar-borders.md)，示例 `examples/c07_bars.py`、`examples/c07_bar_borders.py`。
 
+Image 已接入原生统一 Figure pass：sample1／4 下与 Rect／Stroke／Text／Marker 有序混合，共享上传、提交与失败回滚；7项必跑GPU测试通过，并修复反向视图和未绘制图像LUT错误发布。**Python `imshow()` 尚未接通**，待 Rust-owned 图像边界与官方 AxesImage adapter 验收。见 [原生图像混合验收](reports/c07-mixed-figure-images.md)。
+
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 
 **当前执行：原生二维图元底座已收口（STATIC_CHECKED / RUNTIME_NOT_RUN；Marker 已按静态复审 R1–R6 返工）。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。`gpu-marker` 特性与 `render/primitives/marker/` 已落地，接入 `SceneItem::Marker`、`SceneFrame`、`SceneResources`、两个后端与 `SceneReport`；静态复审判定首次交付的 Marker 不可用后已返工：索引、坐标、事务三条协议先行写入 `marker-contract.md`，`marker/resources.rs` 拆为 `layout`/`resident`/`upload`/`encode`。9 组 `cargo check` 与 4 组 `clippy -D warnings` 全部通过。按用户“未经明确要求不启动测试”的约束，测试、GPU 对照、像素与测速全部 **NOT_RUN**。见 [收口报告](reports/2026-11-17-native-primitives-closure.md) 与 [设计](docx/31-native-primitives-closure.md)。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
