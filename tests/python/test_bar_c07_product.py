@@ -91,7 +91,7 @@ class BarContracts(unittest.TestCase):
         for bad, restore in [
             (lambda: bar.set_angle(20), lambda: bar.set_angle(0)),
             (lambda: bar.set_hatch('/'), lambda: bar.set_hatch(None)),
-            (lambda: bar.set_edgecolor('black'), lambda: bar.set_edgecolor('none')),
+            (lambda: bar.set_linestyle('--'), lambda: bar.set_linestyle('solid')),
             (lambda: bar.set_width(np.nan), lambda: bar.set_width(.8)),
         ]:
             bad()
@@ -125,6 +125,79 @@ class BarContracts(unittest.TestCase):
         fig.canvas.draw()
         self.assertGreater(ax.get_ylim()[1], 5.)
         self.color(fig, ax, (0, 4), [255, 0, 0])
+    def border_figure(self, dpi=100):
+        from matplotlib.patches import Rectangle
+        from matplotlib.transforms import IdentityTransform
+        fig = plt.figure(figsize=(1, 1), dpi=dpi)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.set_axis_off()
+        rect = Rectangle((30, 30), 40, 40, transform=IdentityTransform(),
+                         facecolor='none', edgecolor=(0, 0, 0, .5), linewidth=7.2,
+                         joinstyle='miter', snap=False, clip_on=False)
+        ax.add_patch(rect)
+        return fig, ax, rect
+
+    def test_centered_miter_border_corners_alpha_and_hollow(self):
+        fig, ax, rect = self.border_figure()
+        fig.canvas.draw()
+        image = fig.canvas.buffer_rgba()
+        for x, y in [(27, 27), (32, 32), (27, 50), (32, 50)]:
+            np.testing.assert_allclose(image[-1-y, x, :3], [188]*3, atol=2)
+        for x, y in [(23, 50), (37, 50), (50, 50)]:
+            np.testing.assert_array_equal(image[-1-y, x, :3], [255]*3)
+        rect.set_facecolor('red')
+        fig.canvas.draw()
+        image = fig.canvas.buffer_rgba()
+        np.testing.assert_allclose(image[-1-32, 32, :3], [188, 0, 0], atol=2)
+        np.testing.assert_allclose(image[-1-50, 50, :3], [255, 0, 0], atol=2)
+        self.assertEqual(fig.canvas._gx_receipt['submissions'], 1)
+        from matplotlib.transforms import Bbox
+        rect.set_clip_box(Bbox.from_extents(30, 30, 70, 70))
+        rect.set_clip_on(True)
+        fig.canvas.draw()
+        clipped = fig.canvas.buffer_rgba()
+        np.testing.assert_allclose(clipped[-1-50, 27, :3], [255]*3, atol=2)
+        np.testing.assert_allclose(clipped[-1-50, 32, :3], [188, 0, 0], atol=2)
+
+    def test_border_width_dpi_negative_bounds_and_updates(self):
+        fig, ax, rect = self.border_figure()
+        rect.set_edgecolor('blue')
+        for dpi, half_width in [(100, 5), (200, 10)]:
+            fig.set_dpi(dpi)
+            fig.canvas.draw()
+            image = fig.canvas.buffer_rgba()
+            np.testing.assert_allclose(image[-1-50, 30-half_width+2, :3], [0, 0, 255], atol=2)
+            np.testing.assert_allclose(image[-1-50, 30-half_width-2, :3], [255]*3, atol=2)
+        rect.set_bounds(70, 70, -40, -40)
+        rect.set_linewidth(3.6)
+        fig.canvas.draw()
+        image = fig.canvas.buffer_rgba()
+        np.testing.assert_allclose(image[-1-50, 27, :3], [0, 0, 255], atol=2)
+        rect.set_fill(False)
+        fig.canvas.draw()
+        np.testing.assert_allclose(fig.canvas.buffer_rgba()[-1-50, 50, :3], [255]*3, atol=2)
+
+    def test_border_refusal_rollback_hidden_and_recovery(self):
+        fig, ax, rect = self.border_figure()
+        fig.canvas.draw()
+        old = fig.canvas.buffer_rgba()
+        for bad, restore in [
+            (lambda: rect.set_linewidth(100), lambda: rect.set_linewidth(7.2)),
+            (lambda: rect.set_width(0), lambda: rect.set_width(40)),
+            (lambda: rect.set_joinstyle('round'), lambda: rect.set_joinstyle('miter')),
+            (lambda: rect.set_antialiased(False), lambda: rect.set_antialiased(True)),
+            (lambda: rect.set_snap(True), lambda: rect.set_snap(False)),
+        ]:
+            bad()
+            with self.assertRaises(UnsupportedProfileError):
+                fig.canvas.draw()
+            np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
+            rect.set_visible(False)
+            fig.canvas.draw()
+            rect.set_visible(True)
+            restore()
+            fig.canvas.draw()
+            np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
 
 
 if __name__ == '__main__':

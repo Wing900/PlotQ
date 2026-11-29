@@ -12,7 +12,7 @@
 
 范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、可选的 circle／square scatter、DejaVu Sans Regular 普通文字。GUI、savefig、其余二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
 
-标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。6项真实GPU柱图测试通过；可见边框、旋转与纹理显式拒绝。见 [柱图验收](reports/c07-bars.md)，示例 `examples/c07_bars.py`。
+标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。柱图现有9项真实GPU测试通过，已补齐居中实线miter边框、空心与透明边框；边宽不超过柱体显示宽高，旋转／纹理／过厚退化边框仍拒绝。见 [柱图验收](reports/c07-bars.md)、[边框验收](reports/c07-bar-borders.md)，示例 `examples/c07_bars.py`、`examples/c07_bar_borders.py`。
 
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 

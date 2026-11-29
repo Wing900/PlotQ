@@ -1,0 +1,15 @@
+test_barh_negative_dimensions_and_stacking (test_bar_c07_product.BarContracts.test_barh_negative_dimensions_and_stacking) ... ok
+test_border_refusal_rollback_hidden_and_recovery (test_bar_c07_product.BarContracts.test_border_refusal_rollback_hidden_and_recovery) ... ok
+test_border_width_dpi_negative_bounds_and_updates (test_bar_c07_product.BarContracts.test_border_width_dpi_negative_bounds_and_updates) ... ok
+test_centered_miter_border_corners_alpha_and_hollow (test_bar_c07_product.BarContracts.test_centered_miter_border_corners_alpha_and_hollow) ... ok
+test_hidden_remove_clear_reversed_shared_and_resize (test_bar_c07_product.BarContracts.test_hidden_remove_clear_reversed_shared_and_resize) ... ok
+test_official_autoscale_zero_dimensions_and_hidden_invalid_patch (test_bar_c07_product.BarContracts.test_official_autoscale_zero_dimensions_and_hidden_invalid_patch) ... ok
+test_official_bar_container_pixels_and_setters (test_bar_c07_product.BarContracts.test_official_bar_container_pixels_and_setters) ... ok
+test_order_clipping_and_uniform_alpha (test_bar_c07_product.BarContracts.test_order_clipping_and_uniform_alpha) ... ok
+test_refusal_preserves_pixels_and_recovers (test_bar_c07_product.BarContracts.test_refusal_preserves_pixels_and_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.170s
+
+OK
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bar-borders\bars-final\evidence.json

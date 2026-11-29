@@ -1,0 +1,6 @@
+test_centered_miter_border_and_single_alpha_corner (test_c07_rectangle_border_reference.RectangleBorderReference.test_centered_miter_border_and_single_alpha_corner) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.083s
+
+OK

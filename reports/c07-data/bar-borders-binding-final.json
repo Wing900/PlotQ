@@ -1,0 +1,42 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-bar-borders\\wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "ebbbd98125e568e9c00eadf722e589e85987764c1ccbce0d2ff7e54bea943542",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-bar-borders\\binding-final\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "c6566d6f1f2bcc862c447df4ebe0c2ea237714282923e712a2713b7c74a87939",
+  "environment": {
+    "python": "3.12.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_binding_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "catalog": "lines",
+  "required_tests": [
+    "test_module_is_compiled_under_extracted_artifact",
+    "test_roundtrip_and_both_sides_are_owned",
+    "test_missing_numpy_returns_import_error_without_native_panic"
+  ],
+  "skipped": false,
+  "test_count": 36,
+  "native_essentials_complete": true,
+  "matplotlib_backend": "NOT_TESTED_BY_BINDING_GATE",
+  "source_commit": "dae9adb56a750e4e62249a287802aa2a306baab2",
+  "tracked_source_status": [
+    " M python/matplotlib_gx/frontend/artists/rectangle.py",
+    " M python/matplotlib_gx/frontend/semantics.py",
+    " M tests/python/test_bar_c07_product.py",
+    " M tools/c07_drawing_check.py"
+  ]
+}

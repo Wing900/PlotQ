@@ -129,7 +129,7 @@ def validate_support(figure):
                 _clip(collection)
         for patch in ax.patches:
             if _drawn(patch):
-                describe_rectangle(patch, _clip(patch))
+                describe_rectangle(patch, _clip(patch), figure.dpi)
         if any(_drawn(a) for a in [*ax.images, *ax.artists,
                                    *ax.tables, *([] if ax.get_legend() is None else [ax.get_legend()])]):
             raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
@@ -205,7 +205,7 @@ def describe(figure, renderer, adapters, session):
             elif isinstance(child, Text):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
-                result.extend(describe_rectangle(child, _clip(child)))
+                result.extend(describe_rectangle(child, _clip(child), figure.dpi))
             elif type(child) is PathCollection:
                 collection_adapters = renderer.canvas._gx_collection_adapters
                 adapter = collection_adapters.get(child)

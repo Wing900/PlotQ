@@ -1,0 +1,70 @@
+test_barh_negative_dimensions_and_stacking (test_bar_c07_product.BarContracts.test_barh_negative_dimensions_and_stacking) ... ok
+test_border_refusal_rollback_hidden_and_recovery (test_bar_c07_product.BarContracts.test_border_refusal_rollback_hidden_and_recovery) ... ERROR
+test_border_width_dpi_negative_bounds_and_updates (test_bar_c07_product.BarContracts.test_border_width_dpi_negative_bounds_and_updates) ... ERROR
+test_centered_miter_border_corners_alpha_and_hollow (test_bar_c07_product.BarContracts.test_centered_miter_border_corners_alpha_and_hollow) ... ERROR
+test_hidden_remove_clear_reversed_shared_and_resize (test_bar_c07_product.BarContracts.test_hidden_remove_clear_reversed_shared_and_resize) ... ok
+test_official_autoscale_zero_dimensions_and_hidden_invalid_patch (test_bar_c07_product.BarContracts.test_official_autoscale_zero_dimensions_and_hidden_invalid_patch) ... ok
+test_official_bar_container_pixels_and_setters (test_bar_c07_product.BarContracts.test_official_bar_container_pixels_and_setters) ... ok
+test_order_clipping_and_uniform_alpha (test_bar_c07_product.BarContracts.test_order_clipping_and_uniform_alpha) ... ok
+test_refusal_preserves_pixels_and_recovers (test_bar_c07_product.BarContracts.test_refusal_preserves_pixels_and_recovers) ... FAIL
+
+======================================================================
+ERROR: test_border_refusal_rollback_hidden_and_recovery (test_bar_c07_product.BarContracts.test_border_refusal_rollback_hidden_and_recovery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 175, in test_border_refusal_rollback_hidden_and_recovery
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\semantics.py", line 132, in validate_support
+    describe_rectangle(patch, _clip(patch))
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 19, in describe_rectangle
+    fail('visible borders are not yet supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 9, in fail
+    raise UnsupportedProfileError('GX rectangle profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX rectangle profile: visible borders are not yet supported
+
+======================================================================
+ERROR: test_border_width_dpi_negative_bounds_and_updates (test_bar_c07_product.BarContracts.test_border_width_dpi_negative_bounds_and_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 160, in test_border_width_dpi_negative_bounds_and_updates
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\semantics.py", line 132, in validate_support
+    describe_rectangle(patch, _clip(patch))
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 19, in describe_rectangle
+    fail('visible borders are not yet supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 9, in fail
+    raise UnsupportedProfileError('GX rectangle profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX rectangle profile: visible borders are not yet supported
+
+======================================================================
+ERROR: test_centered_miter_border_corners_alpha_and_hollow (test_bar_c07_product.BarContracts.test_centered_miter_border_corners_alpha_and_hollow)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 142, in test_centered_miter_border_corners_alpha_and_hollow
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\semantics.py", line 132, in validate_support
+    describe_rectangle(patch, _clip(patch))
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 19, in describe_rectangle
+    fail('visible borders are not yet supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-bars\bars-check\artifact\matplotlib_gx\frontend\artists\rectangle.py", line 9, in fail
+    raise UnsupportedProfileError('GX rectangle profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX rectangle profile: visible borders are not yet supported
+
+======================================================================
+FAIL: test_refusal_preserves_pixels_and_recovers (test_bar_c07_product.BarContracts.test_refusal_preserves_pixels_and_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 98, in test_refusal_preserves_pixels_and_recovers
+    with self.assertRaises(UnsupportedProfileError):
+AssertionError: UnsupportedProfileError not raised
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.368s
+
+FAILED (failures=1, errors=3)

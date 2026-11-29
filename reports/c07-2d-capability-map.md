@@ -36,3 +36,7 @@ MultiAxes selected archived logs normalize trailing whitespace; original raw log
 ## Standard scatter checkpoint
 
 FigureRenderer now binds the collection owner once, borrows typed frame authority, validates marker IDs/ranges and invokes the mixed native pass. Official PathCollection adapter uses strong offsets identity, scalar styles/geometry and independent affine offset transforms.9 required product methods pass; only finite/unmasked scalar circle/square profile accepted. Earlier “unconnected” descriptions above record prior checkpoints and are superseded for this bounded profile by reports/c07-standard-scatter.md. C07 overall open.
+
+## Bounded bar borders
+
+Centered solid miter rectangular border now connected with existing Rect strips.9 required bar product methods PASS; width_px <= min(display width,height), nondegenerate only, native linear-light alpha corners blend once. reports/c07-bar-borders.md supersedes prior border refusal only for this domain. General Fill remains unconnected.

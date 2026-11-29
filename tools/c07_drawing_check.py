@@ -89,11 +89,14 @@ def run_check(wheel, output, *, scatter=False, bars=False):
             'test_hidden_remove_clear_reversed_shared_and_resize',
             'test_refusal_preserves_pixels_and_recovers',
             'test_official_autoscale_zero_dimensions_and_hidden_invalid_patch',
+            'test_centered_miter_border_corners_alpha_and_hollow',
+            'test_border_width_dpi_negative_bounds_and_updates',
+            'test_border_refusal_rollback_hidden_and_recovery',
         )
         essentials = all(f'(test_bar_c07_product.BarContracts.{name}) ... ok' in log
                          for name in required_bars)
     after = inventory()
-    minimum = 6 if bars else 9 if scatter else 36
+    minimum = 9 if bars else 9 if scatter else 36
     code = result.returncode or int(count < minimum or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
