@@ -14,7 +14,9 @@ def inventory():
     return sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
 
 
-def run_check(wheel, output, *, scatter=False):
+def run_check(wheel, output, *, scatter=False, bars=False):
+    if scatter and bars:
+        raise ValueError('select one product catalog')
     expected = ROOT / ".venv-baseline/Scripts/python.exe"
     if Path(sys.executable).resolve() != expected.resolve():
         raise RuntimeError("use the isolated baseline interpreter")
@@ -25,7 +27,8 @@ def run_check(wheel, output, *, scatter=False):
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
                MPLBACKEND="module://matplotlib_gx.frontend.backend")
-    pattern = 'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py'
+    pattern = ('test_bar_c07_*.py' if bars else
+               'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py')
     command = [str(expected), "-m", "unittest", "discover", "-s", "tests/python",
                "-p", pattern, "-v"]
     result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
@@ -78,13 +81,27 @@ def run_check(wheel, output, *, scatter=False):
         )
         essentials = all(f'(test_scatter_c07_product.ScatterContracts.{name}) ... ok' in log
                          for name in required)
+    if bars:
+        required_bars = (
+            'test_official_bar_container_pixels_and_setters',
+            'test_barh_negative_dimensions_and_stacking',
+            'test_order_clipping_and_uniform_alpha',
+            'test_hidden_remove_clear_reversed_shared_and_resize',
+            'test_refusal_preserves_pixels_and_recovers',
+            'test_official_autoscale_zero_dimensions_and_hidden_invalid_patch',
+        )
+        essentials = all(f'(test_bar_c07_product.BarContracts.{name}) ... ok' in log
+                         for name in required_bars)
     after = inventory()
-    code = result.returncode or int(count < (9 if scatter else 36) or skipped or not essentials or before != after)
+    minimum = 6 if bars else 9 if scatter else 36
+    code = result.returncode or int(count < minimum or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
-                    profile=('offscreen circle/square uniform scalar PathCollection' if scatter else
+                    profile=('offscreen axis-aligned filled Rectangle/bar/barh' if bars else
+                             'offscreen circle/square uniform scalar PathCollection' if scatter else
                              'offscreen linear opaque solid Line2D + native axes/text/rect'),
                     required_scatter_tests=list(required) if scatter else [],
+                    required_bar_tests=list(required_bars) if bars else [],
                     product_backend="module://matplotlib_gx.frontend.backend",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     source_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines())
@@ -98,9 +115,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument('--scatter', action='store_true', help='require the optional scatter product catalog')
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument('--scatter', action='store_true', help='require the optional scatter product catalog')
+    group.add_argument('--bars', action='store_true', help='require rectangular bar product catalog')
     args = parser.parse_args()
-    return run_check(args.wheel, args.output, scatter=args.scatter)
+    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars)
 
 
 if __name__ == "__main__":

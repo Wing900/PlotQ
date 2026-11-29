@@ -1,0 +1,70 @@
+test_barh_negative_dimensions_and_stacking (test_bar_c07_product.BarContracts.test_barh_negative_dimensions_and_stacking) ... ERROR
+test_hidden_remove_clear_reversed_shared_and_resize (test_bar_c07_product.BarContracts.test_hidden_remove_clear_reversed_shared_and_resize) ... ERROR
+test_official_bar_container_pixels_and_setters (test_bar_c07_product.BarContracts.test_official_bar_container_pixels_and_setters) ... ERROR
+test_order_clipping_and_uniform_alpha (test_bar_c07_product.BarContracts.test_order_clipping_and_uniform_alpha) ... ERROR
+test_refusal_preserves_pixels_and_recovers (test_bar_c07_product.BarContracts.test_refusal_preserves_pixels_and_recovers) ... ERROR
+
+======================================================================
+ERROR: test_barh_negative_dimensions_and_stacking (test_bar_c07_product.BarContracts.test_barh_negative_dimensions_and_stacking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 42, in test_barh_negative_dimensions_and_stacking
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 131, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_hidden_remove_clear_reversed_shared_and_resize (test_bar_c07_product.BarContracts.test_hidden_remove_clear_reversed_shared_and_resize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 74, in test_hidden_remove_clear_reversed_shared_and_resize
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 131, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_official_bar_container_pixels_and_setters (test_bar_c07_product.BarContracts.test_official_bar_container_pixels_and_setters)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 29, in test_official_bar_container_pixels_and_setters
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 131, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_order_clipping_and_uniform_alpha (test_bar_c07_product.BarContracts.test_order_clipping_and_uniform_alpha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 51, in test_order_clipping_and_uniform_alpha
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 131, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_refusal_preserves_pixels_and_recovers (test_bar_c07_product.BarContracts.test_refusal_preserves_pixels_and_recovers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_bar_c07_product.py", line 89, in test_refusal_preserves_pixels_and_recovers
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\backend.py", line 60, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-scatter\scatter-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 131, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.062s
+
+FAILED (errors=5)

@@ -12,6 +12,7 @@ from matplotlib.spines import Spine
 from matplotlib.patches import Rectangle
 from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
+from .artists.rectangle import describe_rectangle
 
 
 def _drawn(artist):
@@ -126,7 +127,10 @@ def validate_support(figure):
                 collection_profile(collection, figure.dpi)
                 collection_ranges(collection, figure.bbox.width, figure.bbox.height)
                 _clip(collection)
-        if any(_drawn(a) for a in [*ax.images, *ax.patches, *ax.artists,
+        for patch in ax.patches:
+            if _drawn(patch):
+                describe_rectangle(patch, _clip(patch))
+        if any(_drawn(a) for a in [*ax.images, *ax.artists,
                                    *ax.tables, *([] if ax.get_legend() is None else [ax.get_legend()])]):
             raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
         for line in ax.lines:
@@ -200,6 +204,8 @@ def describe(figure, renderer, adapters, session):
                     result.append(_stroke(xy, child, child.get_edgecolor(), child.get_linewidth(), _clip(child)))
             elif isinstance(child, Text):
                 result.extend(_text(child, renderer))
+            elif type(child) is Rectangle:
+                result.extend(describe_rectangle(child, _clip(child)))
             elif type(child) is PathCollection:
                 collection_adapters = renderer.canvas._gx_collection_adapters
                 adapter = collection_adapters.get(child)

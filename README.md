@@ -12,6 +12,8 @@
 
 范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、可选的 circle／square scatter、DejaVu Sans Regular 普通文字。GUI、savefig、其余二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
 
+标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。6项真实GPU柱图测试通过；可见边框、旋转与纹理显式拒绝。见 [柱图验收](reports/c07-bars.md)，示例 `examples/c07_bars.py`。
+
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 
 **当前执行：原生二维图元底座已收口（STATIC_CHECKED / RUNTIME_NOT_RUN；Marker 已按静态复审 R1–R6 返工）。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。`gpu-marker` 特性与 `render/primitives/marker/` 已落地，接入 `SceneItem::Marker`、`SceneFrame`、`SceneResources`、两个后端与 `SceneReport`；静态复审判定首次交付的 Marker 不可用后已返工：索引、坐标、事务三条协议先行写入 `marker-contract.md`，`marker/resources.rs` 拆为 `layout`/`resident`/`upload`/`encode`。9 组 `cargo check` 与 4 组 `clippy -D warnings` 全部通过。按用户“未经明确要求不启动测试”的约束，测试、GPU 对照、像素与测速全部 **NOT_RUN**。见 [收口报告](reports/2026-11-17-native-primitives-closure.md) 与 [设计](docx/31-native-primitives-closure.md)。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。
