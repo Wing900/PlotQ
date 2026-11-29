@@ -268,9 +268,10 @@ impl MarkerScene {
         id: MarkerHandle,
         geometry: MarkerGeometry,
     ) -> Result<(), MarkerError> {
-        let points = self.get(id)?.points.clone();
+        // Existing points were validated on insert/set_positions. Geometry changes
+        // must neither clone nor traverse the unchanged coordinate payload.
         let style = self.get(id)?.style;
-        validate(&points, &geometry, &style)?;
+        validate(&[], &geometry, &style)?;
         self.revision += 1;
         let revision = self.revision;
         let entry = self.get_mut(id)?;

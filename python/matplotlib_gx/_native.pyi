@@ -40,6 +40,41 @@ class LineSession:
     def close(self) -> None: ...
     def stats(self) -> SessionStats: ...
 
+# Available only in wheels built with Rust `scatter` (implies `render`).
+# Private transport for the scalar circle/square PathCollection backend profile.
+# Colors are native straight sRGB8/alpha8 integer channels, size is points^2.
+class CollectionInfo(TypedDict):
+    id: int
+    revision: int
+    data_revision: int
+    style_revision: int
+    shape_revision: int
+    point_count: int
+    shape: Literal["o", "s"]
+    size: float
+    dpi: float
+    face: tuple[int, int, int, int]
+    edge: tuple[int, int, int, int]
+    linewidth: float
+
+class CollectionStats(TypedDict):
+    closed: bool
+    live_collections: int
+    live_points: int
+    accepted_data_bytes: int
+
+class CollectionSession:
+    def __init__(self, max_collections: int | None = None, max_points: int | None = None) -> None: ...
+    def create_collection(self, xy: NDArray[np.float64], geometry: tuple[Literal["o", "s"], float, float] = ("o", 36., 72.), face: tuple[int, int, int, int] = (0, 0, 0, 255), edge: tuple[int, int, int, int] | None = None, linewidth: float = 0.) -> int: ...
+    def set_offsets(self, collection_id: int, expected_revision: int, xy: NDArray[np.float64]) -> CollectionInfo: ...
+    def set_style(self, collection_id: int, expected_revision: int, face: tuple[int, int, int, int], edge: tuple[int, int, int, int] | None = None, linewidth: float = 0.) -> CollectionInfo: ...
+    def set_geometry(self, collection_id: int, expected_revision: int, shape: Literal["o", "s"], size: float, dpi: float) -> CollectionInfo: ...
+    def info(self, collection_id: int) -> CollectionInfo: ...
+    def snapshot(self, collection_id: int) -> NDArray[np.float64]: ...
+    def remove_collection(self, collection_id: int) -> bool: ...
+    def close(self) -> None: ...
+    def stats(self) -> CollectionStats: ...
+
 # Private descriptors use bottom-left display-pixel EXTENTS (x0,y0,x1,y1),
 # straight sRGB RGBA, typographic point widths/sizes and no retained Python refs.
 class RectDescriptor(TypedDict):
@@ -74,13 +109,25 @@ class TextDescriptor(TypedDict):
     angle: float
     clip: NotRequired[tuple[float, float, float, float] | None]
 
+# With Rust `scatter`, session authority must be bound before marker frames.
+class MarkerDescriptor(TypedDict):
+    kind: Literal["marker"]
+    id: int
+    ranges: tuple[float, float, float, float]
+    clip: NotRequired[tuple[float, float, float, float] | None]
+
 class FrameDescription(TypedDict):
-    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor]
+    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor | MarkerDescriptor]
+    collections: NotRequired[CollectionSession]
 
 class FrameReceipt(TypedDict):
     frame_count: int
     submissions: int
     command_buffers: int
+    marker_point_bytes: NotRequired[int]
+    marker_points_scanned: NotRequired[int]
+    marker_upload_bytes: NotRequired[int]
+    marker_draw_calls: NotRequired[int]
 
 class RendererStats(TypedDict):
     closed: bool
@@ -100,6 +147,8 @@ class RendererStats(TypedDict):
 # Available only in wheels built with the Rust `render` feature.
 class FigureRenderer:
     def __init__(self, lines: LineSession) -> None: ...
+    # Only available with the optional `scatter` feature; binding cannot be swapped.
+    def bind_collections(self, collections: CollectionSession) -> None: ...
     def configure_target(self, width_px: int, height_px: int, dpi: float,
                          background: tuple[int, int, int, int],
                          font_file: str, font_sha256: str) -> None: ...

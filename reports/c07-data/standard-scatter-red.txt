@@ -1,0 +1,83 @@
+test_bad_profile_preserves_pixels_and_retry (test_scatter_c07_product.ScatterContracts.test_bad_profile_preserves_pixels_and_retry) ... ERROR
+test_mixed_order_square_clip_and_alpha (test_scatter_c07_product.ScatterContracts.test_mixed_order_square_clip_and_alpha) ... ERROR
+test_native_authority_cannot_be_swapped_or_closed (test_scatter_c07_product.ScatterContracts.test_native_authority_cannot_be_swapped_or_closed) ... ERROR
+test_official_scatter_draw_stable_and_updates (test_scatter_c07_product.ScatterContracts.test_official_scatter_draw_stable_and_updates) ... ERROR
+test_shared_reversed_multiaxes_and_resize (test_scatter_c07_product.ScatterContracts.test_shared_reversed_multiaxes_and_resize) ... ERROR
+test_visibility_remove_empty_clear_and_close (test_scatter_c07_product.ScatterContracts.test_visibility_remove_empty_clear_and_close) ... ERROR
+
+======================================================================
+ERROR: test_bad_profile_preserves_pixels_and_retry (test_scatter_c07_product.ScatterContracts.test_bad_profile_preserves_pixels_and_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 107, in test_bad_profile_preserves_pixels_and_retry
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_mixed_order_square_clip_and_alpha (test_scatter_c07_product.ScatterContracts.test_mixed_order_square_clip_and_alpha)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 54, in test_mixed_order_square_clip_and_alpha
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_native_authority_cannot_be_swapped_or_closed (test_scatter_c07_product.ScatterContracts.test_native_authority_cannot_be_swapped_or_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 129, in test_native_authority_cannot_be_swapped_or_closed
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_official_scatter_draw_stable_and_updates (test_scatter_c07_product.ScatterContracts.test_official_scatter_draw_stable_and_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 31, in test_official_scatter_draw_stable_and_updates
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_shared_reversed_multiaxes_and_resize (test_scatter_c07_product.ScatterContracts.test_shared_reversed_multiaxes_and_resize)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 72, in test_shared_reversed_multiaxes_and_resize
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+======================================================================
+ERROR: test_visibility_remove_empty_clear_and_close (test_scatter_c07_product.ScatterContracts.test_visibility_remove_empty_clear_and_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_scatter_c07_product.py", line 84, in test_visibility_remove_empty_clear_and_close
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\backend.py", line 55, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-owned-collections\collection-check\artifact\matplotlib_gx\frontend\semantics.py", line 121, in validate_support
+    raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX initial profile supports lines, axes and plain text only
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.047s
+
+FAILED (errors=6)

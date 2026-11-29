@@ -87,6 +87,19 @@ class WheelRunnerTests(unittest.TestCase):
              patch("tools.c07_binding_check.subprocess.check_output", return_value="fixture\n"), \
              redirect_stdout(io.StringIO()):
             self.assertEqual(run_check(self.wheel, self.output), 1)
+    def test_collection_gate_rejects_omitted_catalog_despite_success_count(self):
+        self.make_wheel()
+        log = ('test (test_collection_c07_boundary.CollectionBoundaryContracts.'
+               'test_module_is_compiled_under_extracted_artifact) ... ok\n'
+               'Ran 15 tests in 0.001s\n\nOK\n')
+        result = type('Result', (), {'stdout': '', 'stderr': log, 'returncode': 0})()
+        with patch('tools.c07_binding_check.subprocess.run', return_value=result) as child, \
+             patch('tools.c07_binding_check.subprocess.check_output', return_value='fixture\n'), \
+             redirect_stdout(io.StringIO()):
+            self.assertEqual(run_check(self.wheel, self.output, collections=True), 1)
+        self.assertIn('test_collection_c07_*.py', child.call_args.args[0])
+        self.assertIn('"catalog": "collections"',
+                      (self.output / 'evidence.json').read_text(encoding='utf-8'))
 
 
 if __name__ == "__main__":

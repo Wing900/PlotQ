@@ -11,6 +11,7 @@ crate-type = ["cdylib", "rlib"]
 
 [features]
 render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text"]
+scatter = ["render", "matplotlib-gx-core/gpu-marker"]
 
 [dependencies]
 matplotlib-gx-core = { path = "../gx-engine" }

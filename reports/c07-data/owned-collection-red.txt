@@ -1,0 +1,105 @@
+test_bad_arrays_and_nonfinite_leave_successful_state (test_binding_c07_collections.CollectionBoundaryContracts.test_bad_arrays_and_nonfinite_leave_successful_state) ... ERROR
+test_close_permanent_idempotent (test_binding_c07_collections.CollectionBoundaryContracts.test_close_permanent_idempotent) ... ERROR
+test_conflict_checked_before_payload_and_noop_revisions (test_binding_c07_collections.CollectionBoundaryContracts.test_conflict_checked_before_payload_and_noop_revisions) ... ERROR
+test_explicit_budgets_rollback_without_default_caps (test_binding_c07_collections.CollectionBoundaryContracts.test_explicit_budgets_rollback_without_default_caps) ... ERROR
+test_masked_arrays_are_explicitly_refused (test_binding_c07_collections.CollectionBoundaryContracts.test_masked_arrays_are_explicitly_refused) ... ERROR
+test_offset_revision_empty_and_restore (test_binding_c07_collections.CollectionBoundaryContracts.test_offset_revision_empty_and_restore) ... ERROR
+test_owns_strided_input_and_independent_snapshot (test_binding_c07_collections.CollectionBoundaryContracts.test_owns_strided_input_and_independent_snapshot) ... ERROR
+test_remove_no_id_reuse_and_unknown (test_binding_c07_collections.CollectionBoundaryContracts.test_remove_no_id_reuse_and_unknown) ... ERROR
+test_style_geometry_preserve_data_revision (test_binding_c07_collections.CollectionBoundaryContracts.test_style_geometry_preserve_data_revision) ... ERROR
+test_unsupported_shape_bad_geometry_and_style_atomic (test_binding_c07_collections.CollectionBoundaryContracts.test_unsupported_shape_bad_geometry_and_style_atomic) ... ERROR
+
+======================================================================
+ERROR: test_bad_arrays_and_nonfinite_leave_successful_state (test_binding_c07_collections.CollectionBoundaryContracts.test_bad_arrays_and_nonfinite_leave_successful_state)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_close_permanent_idempotent (test_binding_c07_collections.CollectionBoundaryContracts.test_close_permanent_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_conflict_checked_before_payload_and_noop_revisions (test_binding_c07_collections.CollectionBoundaryContracts.test_conflict_checked_before_payload_and_noop_revisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_explicit_budgets_rollback_without_default_caps (test_binding_c07_collections.CollectionBoundaryContracts.test_explicit_budgets_rollback_without_default_caps)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_masked_arrays_are_explicitly_refused (test_binding_c07_collections.CollectionBoundaryContracts.test_masked_arrays_are_explicitly_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_offset_revision_empty_and_restore (test_binding_c07_collections.CollectionBoundaryContracts.test_offset_revision_empty_and_restore)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_owns_strided_input_and_independent_snapshot (test_binding_c07_collections.CollectionBoundaryContracts.test_owns_strided_input_and_independent_snapshot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_remove_no_id_reuse_and_unknown (test_binding_c07_collections.CollectionBoundaryContracts.test_remove_no_id_reuse_and_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_style_geometry_preserve_data_revision (test_binding_c07_collections.CollectionBoundaryContracts.test_style_geometry_preserve_data_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+======================================================================
+ERROR: test_unsupported_shape_bad_geometry_and_style_atomic (test_binding_c07_collections.CollectionBoundaryContracts.test_unsupported_shape_bad_geometry_and_style_atomic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_binding_c07_collections.py", line 10, in setUp
+    self.session = _native.CollectionSession()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'matplotlib_gx._native' has no attribute 'CollectionSession'
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+FAILED (errors=10)

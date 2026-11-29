@@ -3,6 +3,9 @@ import math
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
+from matplotlib.collections import PathCollection
+from matplotlib_gx import _native
+from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _CollectionAdapter
 from matplotlib.text import Text
 from matplotlib.axis import Axis
 from matplotlib.spines import Spine
@@ -116,7 +119,14 @@ def validate_support(figure):
             raise UnsupportedProfileError("GX initial profile excludes nested child/inset Axes")
         if ax.name != "rectilinear" or ax.get_xscale() != "linear" or ax.get_yscale() != "linear":
             raise UnsupportedProfileError("GX initial Axes profile requires rectilinear linear axes")
-        if any(_drawn(a) for a in [*ax.collections, *ax.images, *ax.patches, *ax.artists,
+        for collection in ax.collections:
+            if _drawn(collection):
+                if not hasattr(_native, 'CollectionSession'):
+                    raise UnsupportedProfileError('GX scatter requires a wheel built with the scatter feature')
+                collection_profile(collection, figure.dpi)
+                collection_ranges(collection, figure.bbox.width, figure.bbox.height)
+                _clip(collection)
+        if any(_drawn(a) for a in [*ax.images, *ax.patches, *ax.artists,
                                    *ax.tables, *([] if ax.get_legend() is None else [ax.get_legend()])]):
             raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
         for line in ax.lines:
@@ -190,6 +200,15 @@ def describe(figure, renderer, adapters, session):
                     result.append(_stroke(xy, child, child.get_edgecolor(), child.get_linewidth(), _clip(child)))
             elif isinstance(child, Text):
                 result.extend(_text(child, renderer))
+            elif type(child) is PathCollection:
+                collection_adapters = renderer.canvas._gx_collection_adapters
+                adapter = collection_adapters.get(child)
+                if adapter is None:
+                    adapter = collection_adapters[child] = _CollectionAdapter(child, renderer.canvas._gx_collections)
+                collection_id = adapter.sync(figure.dpi)
+                result.append(dict(kind='marker', id=collection_id,
+                                   ranges=collection_ranges(child, renderer.width, renderer.height),
+                                   clip=_clip(child)))
             elif type(child) is Line2D:
                 adapter = adapters.get(child)
                 if adapter is None:
@@ -209,4 +228,11 @@ def describe(figure, renderer, adapters, session):
                 raise UnsupportedProfileError(f"GX unsupported Axes artist: {type(child).__name__}")
     for removed in set(adapters) - live:
         adapters.pop(removed).close()
-    return {"items": result}
+    collection_adapters = renderer.canvas._gx_collection_adapters
+    live_collections = {c for ax in figure.axes for c in ax.collections if type(c) is PathCollection}
+    for removed in set(collection_adapters) - live_collections:
+        collection_adapters.pop(removed).close()
+    description = {"items": result}
+    if renderer.canvas._gx_collections is not None:
+        description['collections'] = renderer.canvas._gx_collections
+    return description

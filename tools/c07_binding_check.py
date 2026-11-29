@@ -66,8 +66,8 @@ def unpack_wheel(wheel: Path, output: Path) -> dict:
     }
 
 
-def run_check(wheel: Path, output: Path) -> int:
-    """Run the full binding catalog in a separate baseline process, no skips."""
+def run_check(wheel: Path, output: Path, *, collections: bool = False) -> int:
+    """Run one required binding catalog in a separate baseline process, no skips."""
     versions = {"python": platform.python_version(),
                 "matplotlib": importlib.metadata.version("matplotlib"),
                 "numpy": importlib.metadata.version("numpy")}
@@ -81,8 +81,9 @@ def run_check(wheel: Path, output: Path) -> int:
     env = os.environ.copy()
     env.update(PYTHONPATH=metadata["artifact"], GX_BINDING_ARTIFACT=metadata["artifact"],
                PYTHONNOUSERSITE="1", MPLBACKEND="Agg", MPLCONFIGDIR=str(output / "mpl-config"))
+    pattern = "test_collection_c07_*.py" if collections else "test_binding_c07_*.py"
     command = [str(expected_python), "-m", "unittest", "discover", "-s", "tests/python",
-               "-p", "test_binding_c07_*.py", "-v"]
+               "-p", pattern, "-v"]
     result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
     log = result.stdout + result.stderr
     (output / "binding-tests.txt").write_text(log, encoding="utf-8")
@@ -94,10 +95,31 @@ def run_check(wheel: Path, output: Path) -> int:
     required = ("test_module_is_compiled_under_extracted_artifact",
                 "test_roundtrip_and_both_sides_are_owned",
                 "test_missing_numpy_returns_import_error_without_native_panic")
-    essentials = all(f"(test_binding_c07_session.NativeSessionTests.{name}) ... ok" in result.stderr
-                     for name in required)
+    prefix = "test_binding_c07_session.NativeSessionTests"
+    if collections:
+        prefix = "test_collection_c07_boundary.CollectionBoundaryContracts"
+        required = (
+            "test_module_is_compiled_under_extracted_artifact",
+            "test_owns_strided_input_and_independent_snapshot",
+            "test_style_geometry_preserve_data_revision",
+            "test_offset_revision_empty_and_restore",
+            "test_bad_arrays_and_nonfinite_leave_successful_state",
+            "test_masked_arrays_are_explicitly_refused",
+            "test_explicit_budgets_rollback_without_default_caps",
+            "test_conflict_checked_before_payload_and_noop_revisions",
+            "test_remove_no_id_reuse_and_unknown",
+            "test_close_permanent_idempotent",
+            "test_unsupported_shape_bad_geometry_and_style_atomic",
+            "test_create_failures_preserve_ids_and_all_counters",
+            "test_fortran_readonly_and_zero_stride_coordinates",
+            "test_collection_isolation_and_total_budget_reclaimed",
+            "test_zero_explicit_budgets_and_empty_geometry",
+        )
+    essentials = all(f"({prefix}.{name}) ... ok" in result.stderr for name in required)
     code = result.returncode or (1 if skipped or not test_count or not essentials else 0)
     metadata.update(environment=versions, command=command, returncode=code,
+                    catalog="collections" if collections else "lines",
+                    required_tests=list(required),
                     skipped=skipped, test_count=test_count, native_essentials_complete=essentials,
                     matplotlib_backend="NOT_TESTED_BY_BINDING_GATE",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -112,8 +134,10 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--collections", action="store_true",
+                        help="require the optional scatter-feature collection ABI catalog")
     args = parser.parse_args(argv)
-    return run_check(args.wheel, args.output)
+    return run_check(args.wheel, args.output, collections=args.collections)
 
 
 if __name__ == "__main__":

@@ -62,6 +62,8 @@ fn style(size: f64, dpi: f64) -> TextStyle {
 #[pyclass(unsendable, module = "matplotlib_gx._native")]
 pub(crate) struct FigureRenderer {
     owner: Arc<()>,
+    #[cfg(feature = "scatter")]
+    collection_owner: Option<Arc<()>>,
     renderer: Option<OffscreenRenderer>,
     service: Option<TextService>,
     closed: bool,
@@ -86,6 +88,8 @@ impl FigureRenderer {
         }
         Ok(Self {
             owner: lines.owner.clone(),
+            #[cfg(feature = "scatter")]
+            collection_owner: None,
             renderer: None,
             service: None,
             closed: false,
@@ -102,6 +106,24 @@ impl FigureRenderer {
             user_ids: Vec::new(),
         })
     }
+    #[cfg(feature = "scatter")]
+    fn bind_collections(
+        &mut self,
+        collections: &crate::collections::CollectionSession,
+    ) -> PyResult<()> {
+        self.ensure_open()?;
+        collections.require_open()?;
+        if self
+            .collection_owner
+            .as_ref()
+            .is_some_and(|owner| !Arc::ptr_eq(owner, &collections.owner))
+        {
+            return Err(runtime("foreign collection session"));
+        }
+        self.collection_owner = Some(collections.owner.clone());
+        Ok(())
+    }
+
     fn configure_target(
         &mut self,
         width_px: u32,
@@ -192,6 +214,26 @@ impl FigureRenderer {
         if !Arc::ptr_eq(&self.owner, &lines.owner) || lines.store.stats().closed {
             return Err(runtime("foreign or closed line session"));
         }
+        #[cfg(feature = "scatter")]
+        let collection_object = description.get_item("collections")?;
+        #[cfg(feature = "scatter")]
+        let collection_authority = collection_object
+            .as_ref()
+            .map(|s| s.extract::<PyRef<'_, crate::collections::CollectionSession>>())
+            .transpose()?;
+        #[cfg(feature = "scatter")]
+        if let Some(collections) = collection_authority.as_ref() {
+            collections.require_open()?;
+            if !self
+                .collection_owner
+                .as_ref()
+                .is_some_and(|owner| Arc::ptr_eq(owner, &collections.owner))
+            {
+                return Err(runtime("foreign or unbound collection session"));
+            }
+        }
+        #[cfg(feature = "scatter")]
+        let mut marker_requests = Vec::new();
         let entries = required(description, "items")?.cast_into::<PyList>()?;
         let mut user_specs = Vec::new();
         let mut decorations = Vec::new();
@@ -260,6 +302,32 @@ impl FigureRenderer {
                     decorations.push((xy, color, width));
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Stroke(index),
+                        clip: clipping,
+                    });
+                }
+                #[cfg(feature = "scatter")]
+                "marker" => {
+                    use matplotlib_gx_core::{
+                        render::chart::figure::FigureMarker, solve::LinearTransform,
+                    };
+                    let collections = collection_authority
+                        .as_ref()
+                        .ok_or_else(|| value("missing collection authority"))?;
+                    let id: u64 = required(&d, "id")?.extract()?;
+                    let ranges: [f64; 4] = required(&d, "ranges")?.extract()?;
+                    let transform = LinearTransform::new(
+                        [ranges[0], ranges[1]],
+                        [ranges[2], ranges[3]],
+                        [f64::from(self.width), f64::from(self.height)],
+                    )
+                    .map_err(value)?;
+                    let index = u32::try_from(marker_requests.len()).map_err(value)?;
+                    marker_requests.push(FigureMarker {
+                        handle: collections.handle(id)?,
+                        transform,
+                    });
+                    items.push(FigureItem {
+                        primitive: FigurePrimitive::Marker(index),
                         clip: clipping,
                     });
                 }
@@ -404,18 +472,31 @@ impl FigureRenderer {
         // before recreating them; otherwise native cache identity could stale.
         self.decoration_ids = decoration_models.iter().map(|l| l.id()).collect();
         self.user_ids = user_ids;
-        let receipt = renderer
-            .draw_figure(
-                FigureFrame {
-                    strokes: &requests,
-                    labels: &labels,
-                    items: &items,
+        let frame = FigureFrame {
+            strokes: &requests,
+            labels: &labels,
+            items: &items,
+        };
+        let service = self
+            .service
+            .as_mut()
+            .ok_or_else(|| runtime("missing text service"))?;
+        #[cfg(feature = "scatter")]
+        let receipt = if let Some(collections) = collection_authority.as_ref() {
+            renderer.draw_figure_with_markers(
+                frame,
+                service,
+                matplotlib_gx_core::render::chart::figure::FigureMarkers {
+                    scene: &collections.scene,
+                    requests: &marker_requests,
                 },
-                self.service
-                    .as_mut()
-                    .ok_or_else(|| runtime("missing text service"))?,
             )
-            .map_err(runtime)?;
+        } else {
+            renderer.draw_figure(frame, service)
+        }
+        .map_err(runtime)?;
+        #[cfg(not(feature = "scatter"))]
+        let receipt = renderer.draw_figure(frame, service).map_err(runtime)?;
         if receipt.resident.is_some_and(|r| !r.published) {
             self.valid = false;
             return Err(runtime("resident text frame did not publish"));
@@ -426,6 +507,13 @@ impl FigureRenderer {
         result.set_item("frame_count", self.frame_count)?;
         result.set_item("submissions", receipt.frame_submissions)?;
         result.set_item("command_buffers", receipt.command_buffers)?;
+        #[cfg(feature = "scatter")]
+        if let Some(markers) = receipt.markers {
+            result.set_item("marker_point_bytes", markers.point_bytes)?;
+            result.set_item("marker_points_scanned", markers.points_scanned)?;
+            result.set_item("marker_upload_bytes", markers.upload_bytes())?;
+            result.set_item("marker_draw_calls", markers.draws)?;
+        }
         Ok(result)
     }
     fn readback_rgba<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<u8>>> {

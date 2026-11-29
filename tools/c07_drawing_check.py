@@ -14,7 +14,7 @@ def inventory():
     return sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
 
 
-def run_check(wheel, output):
+def run_check(wheel, output, *, scatter=False):
     expected = ROOT / ".venv-baseline/Scripts/python.exe"
     if Path(sys.executable).resolve() != expected.resolve():
         raise RuntimeError("use the isolated baseline interpreter")
@@ -25,8 +25,9 @@ def run_check(wheel, output):
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
                MPLBACKEND="module://matplotlib_gx.frontend.backend")
+    pattern = 'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py'
     command = [str(expected), "-m", "unittest", "discover", "-s", "tests/python",
-               "-p", "test_product_c07_*.py", "-v"]
+               "-p", pattern, "-v"]
     result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
     log = result.stdout + result.stderr
     (output / "product-tests.txt").write_text(log, encoding="utf-8")
@@ -63,11 +64,27 @@ def run_check(wheel, output):
         "test_nested_axes_rejected_explicitly_and_hidden_nested_axes_ignored",
         "test_two_multiaxes_figures_are_independent_during_resize_and_close",
         "test_shared_equal_aspect_boxes_and_offcanvas_viewport"))
+    if scatter:
+        required = (
+            'test_official_scatter_draw_stable_and_updates',
+            'test_mixed_order_square_clip_and_alpha',
+            'test_shared_reversed_multiaxes_and_resize',
+            'test_visibility_remove_empty_clear_and_close',
+            'test_bad_profile_preserves_pixels_and_retry',
+            'test_native_authority_cannot_be_swapped_or_closed',
+            'test_rectangular_clip_and_size_scales_once',
+            'test_unsupported_colors_masks_and_antialias_refuse',
+            'test_missing_foreign_duplicate_native_authority_preserves_frame',
+        )
+        essentials = all(f'(test_scatter_c07_product.ScatterContracts.{name}) ... ok' in log
+                         for name in required)
     after = inventory()
-    code = result.returncode or int(count < 36 or skipped or not essentials or before != after)
+    code = result.returncode or int(count < (9 if scatter else 36) or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
-                    profile="offscreen linear opaque solid Line2D + native axes/text/rect",
+                    profile=('offscreen circle/square uniform scalar PathCollection' if scatter else
+                             'offscreen linear opaque solid Line2D + native axes/text/rect'),
+                    required_scatter_tests=list(required) if scatter else [],
                     product_backend="module://matplotlib_gx.frontend.backend",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     source_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines())
@@ -81,8 +98,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument('--scatter', action='store_true', help='require the optional scatter product catalog')
     args = parser.parse_args()
-    return run_check(args.wheel, args.output)
+    return run_check(args.wheel, args.output, scatter=args.scatter)
 
 
 if __name__ == "__main__":

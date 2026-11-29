@@ -8,7 +8,9 @@
 
 多子图／共享线性轴已通过 [矩阵验收](reports/c07-multiaxes.md)：16 组 sharex/sharey、GridSpec/mosaic、twinx/twiny、绘制顺序、删除重建、resize 与多 Figure 隔离；另修复 axes locator 被二次 aspect 覆盖的问题。可运行示例：`examples/c07_multiaxes.py`，当前全产品36项通过。
 
-范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、DejaVu Sans Regular 普通文字。GUI、savefig、其他二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
+标准 `Axes.scatter()` 的首个 circle／square profile 已接通：构建时使用 `--features scatter`（包含 render），后端入口不变，返回官方 PathCollection。支持统一大小／颜色、坐标和样式更新、线性多子图／共享及反向轴、矩形裁剪、resize／关闭。9 项真实 GPU 散点产品、36 项原有绘图、15 项 collection 边界、36 项绑定测试通过；详见 [散点验收](reports/c07-standard-scatter.md)，示例 `examples/c07_scatter.py`。逐点大小／颜色、colormap、掩码／非有限点、任意 marker 等显式拒绝；仅 `--features render` 的 wheel 保留折线 profile。
+
+范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、可选的 circle／square scatter、DejaVu Sans Regular 普通文字。GUI、savefig、其余二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
 
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 
