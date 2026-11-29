@@ -1,10 +1,9 @@
 // Image draw shader: one quad covering the extent, sampling the resident
 // data texture through the frozen semantic modes.
 //
-// The output target contract is `Rgba8Unorm` storing sRGB-encoded
-// PREMULTIPLIED values (encoded * alpha). The LUT stores encoded premultiplied
-// bytes as well, so both paths write directly and no sRGB decode/encode or
-// extra premultiply happens here.
+// Legacy target stores encoded-premultiplied values. The additive sRGB target
+// entry unpremultiplies/decode/re-premultiplies that same resident payload.
+// Nearest selection and scalar normalize/LUT semantics remain shared.
 //
 // Uniform params layout (80 bytes, depth in its own 16-byte slot):
 //    0: vec4<f32> screen_quad  (x0, y0, x1, y1 NDC rect of the quad)
@@ -155,8 +154,7 @@ fn texel_of_ndc(ndc: vec2<f32>) -> vec2<f32> {
     return vec2<f32>(u, v);
 }
 
-@fragment
-fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
+fn shade_encoded(in: VertexOut) -> vec4<f32> {
     let bins = params.bins_mode.x;
     let mode = params.bins_mode.y;
     let alpha = params.norm.w;
@@ -171,4 +169,28 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     // Scalar alpha multiplies the pre-existing premultiplied channels exactly
     // once, here and nowhere else.
     return lut_color(index) * alpha;
+}
+
+@fragment
+fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
+    return shade_encoded(in);
+}
+
+fn srgb_to_linear(value: vec3<f32>) -> vec3<f32> {
+    let low = value / vec3<f32>(12.92);
+    let high = pow((value + vec3<f32>(0.055)) / vec3<f32>(1.055), vec3<f32>(2.4));
+    return select(high, low, value <= vec3<f32>(0.04045));
+}
+
+@fragment
+fn fs_linear(in: VertexOut) -> @location(0) vec4<f32> {
+    let encoded = shade_encoded(in);
+    if (encoded.a <= 0.0) {
+        return vec4<f32>(0.0);
+    }
+    // Resident bytes already contain encoded RGB * texel alpha; shade_encoded
+    // adds collection alpha once. Decode straight RGB, then restore the exact
+    // combined alpha. Decoding premultiplied RGB would darken translucent data.
+    let straight = clamp(encoded.rgb / encoded.a, vec3<f32>(0.0), vec3<f32>(1.0));
+    return vec4<f32>(srgb_to_linear(straight) * encoded.a, encoded.a);
 }

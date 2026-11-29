@@ -1,0 +1,63 @@
+{
+  "status": "NATIVE_IMAGE_TARGET_PREPARATION_PASS",
+  "python_imshow": "NOT_IMPLEMENTED",
+  "mixed_figure_images": "NOT_CONNECTED",
+  "source_commit": "a98405e1cf98ea6311ed1cbfa56861e3212c8689",
+  "source_status": [
+    " M reports/c07-2d-capability-map.md",
+    " M src-core/gx-engine/src/render/primitives/image/image.wgsl",
+    " M src-core/gx-engine/src/render/primitives/image/mod.rs",
+    " M src-core/gx-engine/src/render/primitives/image/pipeline.rs",
+    "?? docs/superpowers/plans/2026-11-27-c07-image-target-preparation.md",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? reports/c07-data/image-target-all-features-final.txt",
+    "?? reports/c07-data/image-target-bridge-clippy.txt",
+    "?? reports/c07-data/image-target-clippy-diagnostics.txt",
+    "?? reports/c07-data/image-target-clippy-summary.txt",
+    "?? reports/c07-data/image-target-figure-regression.txt",
+    "?? reports/c07-data/image-target-gpu-only-final.txt",
+    "?? reports/c07-data/image-target-green-001.txt",
+    "?? reports/c07-data/image-target-green-final.txt",
+    "?? reports/c07-data/image-target-legacy-cpu-baseline.txt",
+    "?? reports/c07-data/image-target-legacy-cpu-final.txt",
+    "?? reports/c07-data/image-target-legacy-gpu-baseline.txt",
+    "?? reports/c07-data/image-target-legacy-gpu-final.txt",
+    "?? reports/c07-data/image-target-red.txt",
+    "?? reports/c07-image-target-preparation.md",
+    "?? src-core/gx-engine/src/render/primitives/image/pipeline_tests.rs"
+  ],
+  "source_sha256": {
+    "src-core/gx-engine/src/render/primitives/image/pipeline.rs": "37e0054186e09ba0c8df3900a53183c055754938f0fc39b803d25008d0f2620f",
+    "src-core/gx-engine/src/render/primitives/image/pipeline_tests.rs": "9f07a331e11f71c2bec076b9f55bf2cb886ed14f4fefb360b8c236f58668abdf",
+    "src-core/gx-engine/src/render/primitives/image/image.wgsl": "ffdc92fcd108154346e5b32c31a6f5647a3e1fb3ef9c06dbef77adc01e435b0c",
+    "src-core/gx-engine/src/render/primitives/image/mod.rs": "868fb027734f50c5f064b7c02658dd1cdf1f6e6cd7cd28ee49e14a3e16cefc94"
+  },
+  "raw_log_sha256": {
+    "legacy-cpu-baseline.log": "019826b8eade7e7fe3f18b0d069bc744df4fab73dc2a6498f9eb74cb0e325e6d",
+    "legacy-gpu-baseline.log": "a856b1774d69e14dfcec8628479939e3fa332f8e86a595d90afca376def262e4",
+    "red.log": "3d3a2c5f82ccfc0ad07b122a49d99521c4621f851aef3d434ca0e5cea55bbb1a",
+    "green-001.log": "75ba600a1c9bcbc08cf2c9eaa77ec6816e428242cda0515e6cad6c409a41532d",
+    "green-final.log": "e01c967082fb0c86f7bb6b8b2fac60d7ceb6084fdf8d10b558c711dbb01c3de1",
+    "legacy-cpu-final.log": "205ce5936a72635bb2f490f9200d41fdcf350eeed9d2ae04a01ac5e311ab7c5d",
+    "legacy-gpu-final.log": "c43aad26a4beb0f1d510d06e9b69528219edc53cdf95638bcbd2794cff650c47",
+    "figure-regression.log": "d512e8f2b3d18d59baff7ec8cbecc909caf3028342cf791f137e29d17c0abb06",
+    "all-features-final.log": "8868561610b8251821f319b34692fe47da41e8b7a60041a37caed852c96932d2",
+    "gpu-only-final.log": "86c885067cca3d36b223008f8f037904292b31f1604356a65a7908d04eaeef02",
+    "bridge-clippy.log": "3e43b255d4b20a7b309afeb5012d5088aa471e53c75606d9df8a98bab335f40e",
+    "clippy-summary.log": "86eedd8583aea643cdf7126bf88bf0fc2308a5f627228b65ce1f6a3683dc6d5e",
+    "clippy-diagnostics.txt": "f8385f71bc5f3f3e7b80b40c30e937c9f033affdfc09dbaa06ccf6e351c21ba3"
+  },
+  "actual_samples": [
+    1,
+    4
+  ],
+  "counts": {
+    "target_hardware_tests": 2,
+    "legacy_image_cpu": 28,
+    "explicit_legacy_image_gpu": 5,
+    "figure": 12,
+    "mixed_marker_figure": 5,
+    "resident_selection": 3
+  },
+  "core_lint": "FAIL_24_UNCHANGED_FILE_DIAGNOSTICS_NO_SAME_FEATURE_HEAD_CONTROL"
+}

@@ -41,7 +41,10 @@ pub use colors::{
 };
 pub use dirty_rect::{PlannedUpload, merge_rects, padded_row_bytes, plan_uploads};
 pub use error::ImageError;
-pub use pipeline::{ShaderParams, TexelMode, build_params, params_bytes};
+pub use pipeline::{
+    ShaderParams, TexelMode, build_params, create_bind_layout, create_pipeline_for_target,
+    params_bytes,
+};
 pub use precision::{COLOR_TOLERANCE_8BIT, f32_norm_index_error};
 pub use prepare::{ImageRenderer, ImageStats};
 pub use request::{DataPath, ImageRequest, InterpMode, OrderedExtent, Origin, TexelRect};

@@ -225,6 +225,46 @@ pub fn create_pipeline(
     format: wgpu::TextureFormat,
     sample_count: u32,
 ) -> Result<wgpu::RenderPipeline, ImageError> {
+    create_pipeline_inner(
+        device,
+        layout,
+        format,
+        Some(wgpu::TextureFormat::Depth32Float),
+        sample_count,
+        "fs_main",
+    )
+}
+
+/// Create an image pipeline matching an explicit target without changing sampling.
+///
+/// sRGB targets receive linear-premultiplied output; other targets retain the
+/// legacy encoded-premultiplied output. `None` depth follows pass draw order.
+///
+/// # Errors
+/// Returns [`ImageError::Pipeline`] if wgpu rejects the requested target.
+pub fn create_pipeline_for_target(
+    device: &wgpu::Device,
+    layout: &wgpu::BindGroupLayout,
+    format: wgpu::TextureFormat,
+    depth: Option<wgpu::TextureFormat>,
+    sample_count: u32,
+) -> Result<wgpu::RenderPipeline, ImageError> {
+    let fragment = if format.is_srgb() {
+        "fs_linear"
+    } else {
+        "fs_main"
+    };
+    create_pipeline_inner(device, layout, format, depth, sample_count, fragment)
+}
+
+fn create_pipeline_inner(
+    device: &wgpu::Device,
+    layout: &wgpu::BindGroupLayout,
+    format: wgpu::TextureFormat,
+    depth: Option<wgpu::TextureFormat>,
+    sample_count: u32,
+    fragment: &str,
+) -> Result<wgpu::RenderPipeline, ImageError> {
     let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX image shader"),
@@ -246,7 +286,7 @@ pub fn create_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: &shader,
-            entry_point: Some("fs_main"),
+            entry_point: Some(fragment),
             compilation_options: wgpu::PipelineCompilationOptions::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format,
@@ -259,8 +299,8 @@ pub fn create_pipeline(
             cull_mode: None,
             ..Default::default()
         },
-        depth_stencil: Some(wgpu::DepthStencilState {
-            format: wgpu::TextureFormat::Depth32Float,
+        depth_stencil: depth.map(|format| wgpu::DepthStencilState {
+            format,
             depth_write_enabled: Some(true),
             depth_compare: Some(wgpu::CompareFunction::Less),
             stencil: Default::default(),
@@ -279,6 +319,10 @@ pub fn create_pipeline(
     }
     Ok(pipeline)
 }
+
+#[cfg(test)]
+#[path = "pipeline_tests.rs"]
+mod target_tests;
 
 #[cfg(test)]
 mod tests {
