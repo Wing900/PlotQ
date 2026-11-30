@@ -64,6 +64,7 @@ pub(crate) struct FigureRenderer {
     owner: Arc<()>,
     #[cfg(feature = "scatter")]
     collection_owner: Option<Arc<()>>,
+    image_owner: Option<Arc<()>>,
     renderer: Option<OffscreenRenderer>,
     service: Option<TextService>,
     closed: bool,
@@ -90,6 +91,7 @@ impl FigureRenderer {
             owner: lines.owner.clone(),
             #[cfg(feature = "scatter")]
             collection_owner: None,
+            image_owner: None,
             renderer: None,
             service: None,
             closed: false,
@@ -121,6 +123,20 @@ impl FigureRenderer {
             return Err(runtime("foreign collection session"));
         }
         self.collection_owner = Some(collections.owner.clone());
+        Ok(())
+    }
+
+    fn bind_images(&mut self, images: &crate::images::ImageSession) -> PyResult<()> {
+        self.ensure_open()?;
+        images.require_open()?;
+        if self
+            .image_owner
+            .as_ref()
+            .is_some_and(|owner| !Arc::ptr_eq(owner, &images.owner))
+        {
+            return Err(runtime("foreign image session"));
+        }
+        self.image_owner = Some(images.owner.clone());
         Ok(())
     }
 
@@ -234,6 +250,22 @@ impl FigureRenderer {
         }
         #[cfg(feature = "scatter")]
         let mut marker_requests = Vec::new();
+        let image_object = description.get_item("images")?;
+        let image_authority = image_object
+            .as_ref()
+            .map(|s| s.extract::<PyRef<'_, crate::images::ImageSession>>())
+            .transpose()?;
+        if let Some(images) = image_authority.as_ref() {
+            images.require_open()?;
+            if !self
+                .image_owner
+                .as_ref()
+                .is_some_and(|owner| Arc::ptr_eq(owner, &images.owner))
+            {
+                return Err(runtime("foreign or unbound image session"));
+            }
+        }
+        let mut image_requests = Vec::new();
         let entries = required(description, "items")?.cast_into::<PyList>()?;
         let mut user_specs = Vec::new();
         let mut decorations = Vec::new();
@@ -328,6 +360,39 @@ impl FigureRenderer {
                     });
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Marker(index),
+                        clip: clipping,
+                    });
+                }
+                "image" => {
+                    use matplotlib_gx_core::{
+                        render::{chart::figure::FigureImage, primitives::image::ImageDraw},
+                        solve::LinearTransform,
+                    };
+                    let images = image_authority
+                        .as_ref()
+                        .ok_or_else(|| value("missing image authority"))?;
+                    let id: u64 = required(&d, "id")?.extract()?;
+                    let ranges: [f64; 4] = required(&d, "ranges")?.extract()?;
+                    let extent: [f64; 4] = required(&d, "extent")?.extract()?;
+                    let alpha: f32 = required(&d, "alpha")?.extract()?;
+                    let transform = LinearTransform::new(
+                        [ranges[0], ranges[1]],
+                        [ranges[2], ranges[3]],
+                        [f64::from(self.width), f64::from(self.height)],
+                    )
+                    .map_err(value)?;
+                    let index = u32::try_from(image_requests.len()).map_err(value)?;
+                    image_requests.push(FigureImage {
+                        handle: images.handle(id)?,
+                        draw: ImageDraw {
+                            extent,
+                            alpha,
+                            clip: None,
+                        },
+                        transform,
+                    });
+                    items.push(FigureItem {
+                        primitive: FigurePrimitive::Image(index),
                         clip: clipping,
                     });
                 }
@@ -481,22 +546,25 @@ impl FigureRenderer {
             .service
             .as_mut()
             .ok_or_else(|| runtime("missing text service"))?;
-        #[cfg(feature = "scatter")]
-        let receipt = if let Some(collections) = collection_authority.as_ref() {
-            renderer.draw_figure_with_markers(
-                frame,
-                service,
+        let resources = matplotlib_gx_core::render::chart::figure::FigureResources {
+            images: image_authority.as_ref().map(|images| {
+                matplotlib_gx_core::render::chart::figure::FigureImages {
+                    scene: &images.scene,
+                    requests: &image_requests,
+                }
+            }),
+            #[cfg(feature = "scatter")]
+            markers: collection_authority.as_ref().map(|collections| {
                 matplotlib_gx_core::render::chart::figure::FigureMarkers {
                     scene: &collections.scene,
                     requests: &marker_requests,
-                },
-            )
-        } else {
-            renderer.draw_figure(frame, service)
-        }
-        .map_err(runtime)?;
-        #[cfg(not(feature = "scatter"))]
-        let receipt = renderer.draw_figure(frame, service).map_err(runtime)?;
+                }
+            }),
+            ..Default::default()
+        };
+        let receipt = renderer
+            .draw_figure_with_resources(frame, service, resources)
+            .map_err(runtime)?;
         if receipt.resident.is_some_and(|r| !r.published) {
             self.valid = false;
             return Err(runtime("resident text frame did not publish"));
@@ -513,6 +581,13 @@ impl FigureRenderer {
             result.set_item("marker_points_scanned", markers.points_scanned)?;
             result.set_item("marker_upload_bytes", markers.upload_bytes())?;
             result.set_item("marker_draw_calls", markers.draws)?;
+        }
+        if let Some(images) = receipt.images {
+            result.set_item("image_matrix_bytes", images.matrix_bytes)?;
+            result.set_item("image_lut_bytes", images.lut_bytes)?;
+            result.set_item("image_params_bytes", images.params_bytes)?;
+            result.set_item("image_upload_bytes", images.upload_bytes())?;
+            result.set_item("image_draw_calls", images.draws)?;
         }
         Ok(result)
     }

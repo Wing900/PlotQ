@@ -1,0 +1,62 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: function `latin_only` is never used
+  --> src-core\gx-engine\..\..\tests\unit\..\fixtures\gx-t1-text\manifest.rs:59:8
+   |
+59 | pub fn latin_only() -> FontManifest {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "c07_figure_image_contract") generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.08s
+     Running ..\..\tests\unit\c07_figure_image.rs (output/build/cargo\debug\deps\c07_figure_image_contract-10f4cb993d0bb95f.exe)
+
+running 7 tests
+test figure_images_authority_rejects_without_changing_pixels ... ok
+test figure_images_clip_resize_empty_and_scene_swap ... ok
+test figure_images_interleave_all_primitives_and_abort_shared_uploads ... ok
+test figure_images_omitted_style_is_not_published ... ok
+test figure_images_order_views_and_resident_updates ... ok
+test figure_images_partial_prepare_abort_retry_matches_cold ... ok
+test figure_images_signed_view_spatial_orientation ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.36s
+
+     Running ..\..\tests\unit\gpu_image.rs (output/build/cargo\debug\deps\gpu_image_contract-88909ff1655a54e5.exe)
+
+running 33 tests
+test a_full_upload_plans_one_operation_covering_every_texel ... ok
+test abort_then_retry_matches_a_cold_renderer ... ignored, requires explicitly authorized DX12 image validation
+test adjacent_rects_merge_into_one_upload ... ok
+test bilinear_is_a_typed_reject_not_a_nearest_draw ... ok
+test changing_lut_bin_count_keeps_the_payload_revision ... ok
+test color_of_reads_the_sentinel_rows_for_out_of_range_and_nan ... ok
+test dirty_since_returns_regions_from_several_revisions ... ok
+test duplicate_handle_reaches_the_scene_coordinator ... ignored, requires explicitly authorized DX12 image validation
+test image_clip_rejects_a_slot_that_does_not_match_the_plan ... ok
+test image_only_clip_plan_uses_image_slots ... ok
+test lower_origin_maps_target_row_zero_to_source_row_zero ... ok
+test lut_rejects_out_of_range_bins_and_wrong_length ... ok
+test lut_size_change_keeps_the_payload_revision ... ok
+test nearest_index_sequence_matches_agg_for_upscale_and_downscale ... ok
+test non_adjacent_regions_do_not_merge ... ok
+test norm_rejects_a_degenerate_range_and_preserves_nan ... ok
+test off_canvas_image_clip_skips_the_draw ... ok
+test oversized_image_is_rejected_by_the_frame_budget ... ignored, requires explicitly authorized DX12 image validation
+test params_carry_the_painter_depth ... ok
+test quantize_keeps_matplotlib_under_over_bad_boundaries ... ok
+test region_update_rejects_a_mismatched_payload ... ok
+test region_update_reports_only_the_changed_region ... ok
+test resident_slot_generation_is_the_handle_generation ... ok
+test row_pitch_rounds_up_to_the_256_byte_copy_alignment ... ok
+test scalar_nearest_draws_one_quad_and_reads_back ... ignored, requires explicitly authorized DX12 image validation
+test scalar_payload_length_must_fill_the_declared_dims ... ok
+test scene_owner_distinguishes_two_scenes ... ok
+test set_values_keeps_dims_and_bumps_the_payload_revision ... ok
+test stable_frame_uploads_zero_bytes_and_restyle_uploads_zero_matrix ... ignored, requires explicitly authorized DX12 image validation
+test stale_handle_cannot_address_a_recycled_slot ... ok
+test style_change_keeps_the_payload_revision_so_a_restyle_uploads_no_matrix ... ok
+test vmin_above_vmax_is_rejected ... ok
+test zero_dimension_is_rejected ... ok
+
+test result: ok. 28 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s

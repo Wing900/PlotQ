@@ -13,6 +13,8 @@ from matplotlib.patches import Rectangle
 from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
 from .artists.rectangle import describe_rectangle
+from matplotlib.image import AxesImage
+from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
 
 
 def _drawn(artist):
@@ -130,7 +132,14 @@ def validate_support(figure):
         for patch in ax.patches:
             if _drawn(patch):
                 describe_rectangle(patch, _clip(patch), figure.dpi)
-        if any(_drawn(a) for a in [*ax.images, *ax.artists,
+        for image in ax.images:
+            if _drawn(image):
+                if not hasattr(_native, 'ImageSession'):
+                    raise UnsupportedProfileError('GX imshow requires an image-enabled render wheel')
+                image_profile(image)
+                image_ranges(image, figure.bbox.width, figure.bbox.height)
+                _clip(image)
+        if any(_drawn(a) for a in [*ax.artists,
                                    *ax.tables, *([] if ax.get_legend() is None else [ax.get_legend()])]):
             raise UnsupportedProfileError("GX initial profile supports lines, axes and plain text only")
         for line in ax.lines:
@@ -206,6 +215,14 @@ def describe(figure, renderer, adapters, session):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
                 result.extend(describe_rectangle(child, _clip(child), figure.dpi))
+            elif type(child) is AxesImage:
+                image_adapters = renderer.canvas._gx_image_adapters
+                adapter = image_adapters.get(child)
+                if adapter is None:
+                    adapter = image_adapters[child] = _ImageAdapter(child, renderer.canvas._gx_images)
+                image_id, extent, alpha = adapter.sync()
+                result.append(dict(kind='image', id=image_id, extent=extent, alpha=alpha,
+                                   ranges=image_ranges(child, renderer.width, renderer.height), clip=_clip(child)))
             elif type(child) is PathCollection:
                 collection_adapters = renderer.canvas._gx_collection_adapters
                 adapter = collection_adapters.get(child)
@@ -238,7 +255,13 @@ def describe(figure, renderer, adapters, session):
     live_collections = {c for ax in figure.axes for c in ax.collections if type(c) is PathCollection}
     for removed in set(collection_adapters) - live_collections:
         collection_adapters.pop(removed).close()
+    image_adapters = renderer.canvas._gx_image_adapters
+    live_images = {image for ax in figure.axes for image in ax.images if type(image) is AxesImage}
+    for removed in set(image_adapters) - live_images:
+        image_adapters.pop(removed).close()
     description = {"items": result}
+    if renderer.canvas._gx_images is not None:
+        description['images'] = renderer.canvas._gx_images
     if renderer.canvas._gx_collections is not None:
         description['collections'] = renderer.canvas._gx_collections
     return description

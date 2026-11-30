@@ -181,8 +181,12 @@ impl ImageScene {
             ImageData::Rgba8(bytes) => request.validate_rgba8(bytes)?,
         }
         let index = self.free.pop().map_or(self.slots.len(), |v| v as usize);
-        if index >= 65536 {
-            return Err(ImageError::Pipeline("image slots are full".into()));
+        u32::try_from(index)
+            .map_err(|_| ImageError::Pipeline("image slot index exceeds u32".into()))?;
+        if index == self.slots.len() {
+            self.slots
+                .try_reserve(1)
+                .map_err(|_| ImageError::Pipeline("image slot allocation failed".into()))?;
         }
         self.revision += 1;
         let entry = Entry {

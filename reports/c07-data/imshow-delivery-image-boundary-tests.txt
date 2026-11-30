@@ -1,0 +1,12 @@
+test_dtype_mask_shape_and_nonfinite_refused (test_image_c07_boundary.ImageBoundary.test_dtype_mask_shape_and_nonfinite_refused) ... ok
+test_image_native_module_is_extracted_binary (test_image_c07_boundary.ImageBoundary.test_image_native_module_is_extracted_binary) ... ok
+test_invalid_style_and_resize_are_atomic (test_image_c07_boundary.ImageBoundary.test_invalid_style_and_resize_are_atomic) ... ok
+test_owned_strides_and_detached_snapshot (test_image_c07_boundary.ImageBoundary.test_owned_strides_and_detached_snapshot) ... ok
+test_revision_budget_and_permanent_close (test_image_c07_boundary.ImageBoundary.test_revision_budget_and_permanent_close) ... ok
+test_straight_rgba_is_owned_and_premultiplied_once (test_image_c07_boundary.ImageBoundary.test_straight_rgba_is_owned_and_premultiplied_once) ... ok
+test_style_noop_and_lut_changes_do_not_accept_matrix (test_image_c07_boundary.ImageBoundary.test_style_noop_and_lut_changes_do_not_accept_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.116s
+
+OK

@@ -1,0 +1,24 @@
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-python)
+warning: field `owner` is never read
+  --> src-core\gx-python\src\images.rs:15:13
+   |
+13 | pub(crate) struct ImageSession{
+   |                   ------------ field in this struct
+14 |  pub(crate) scene:ImageScene,
+15 |  pub(crate) owner:Arc<()>,
+   |             ^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `handle` is never used
+  --> src-core\gx-python\src\images.rs:69:16
+   |
+67 | impl ImageSession{
+   | ----------------- method in this implementation
+68 |  pub(crate) fn require_open(&self)->PyResult<()>{if self.closed{Err(PyRuntimeError::new_err("image session closed"))}else{Ok(())}}
+69 |  pub(crate) fn handle(&self,id:u64)->PyResult<ImageHandle>{Ok(self.entry(id)?.handle)}
+   |                ^^^^^^
+
+warning: `matplotlib-gx-python` (lib) generated 2 warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.28s

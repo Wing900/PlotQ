@@ -1,0 +1,29 @@
+test_hidden_remove_clear_close (test_imshow_c07_product.ImshowContracts.test_hidden_remove_clear_close) ... ok
+test_masks_float_rgb_and_nonfinite_rejected (test_imshow_c07_product.ImshowContracts.test_masks_float_rgb_and_nonfinite_rejected) ... ok
+test_mixed_order_rgba_and_artist_alpha (test_imshow_c07_product.ImshowContracts.test_mixed_order_rgba_and_artist_alpha) ... ok
+test_official_rgb_stable_and_set_data (test_imshow_c07_product.ImshowContracts.test_official_rgb_stable_and_set_data) ... ok
+test_origin_extent_reversed_axes_and_nearest_centers (test_imshow_c07_product.ImshowContracts.test_origin_extent_reversed_axes_and_nearest_centers) ... ok
+test_refusal_preserves_pixels_and_correction_matches_cold (test_imshow_c07_product.ImshowContracts.test_refusal_preserves_pixels_and_correction_matches_cold) ... ERROR
+test_scalar_colormap_clim_and_no_matrix_recopy (test_imshow_c07_product.ImshowContracts.test_scalar_colormap_clim_and_no_matrix_recopy) ... ok
+test_shared_axes_resize_and_view_only_upload (test_imshow_c07_product.ImshowContracts.test_shared_axes_resize_and_view_only_upload) ... ok
+
+======================================================================
+ERROR: test_refusal_preserves_pixels_and_correction_matches_cold (test_imshow_c07_product.ImshowContracts.test_refusal_preserves_pixels_and_correction_matches_cold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_imshow_c07_product.py", line 136, in test_refusal_preserves_pixels_and_correction_matches_cold
+    image.set_alpha(None)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\.venv-baseline\Lib\site-packages\matplotlib\image.py", line 324, in set_alpha
+    martist.Artist._set_alpha_for_array(self, alpha)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\.venv-baseline\Lib\site-packages\matplotlib\artist.py", line 1095, in _set_alpha_for_array
+    Artist.set_alpha(self, alpha)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\.venv-baseline\Lib\site-packages\matplotlib\artist.py", line 1077, in set_alpha
+    if alpha != self._alpha:
+       ^^^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+
+----------------------------------------------------------------------
+Ran 8 tests in 3.675s
+
+FAILED (errors=1)
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-imshow\images-001\evidence.json

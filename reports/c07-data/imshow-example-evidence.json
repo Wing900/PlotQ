@@ -1,0 +1,59 @@
+{
+  "artists": [
+    "AxesImage",
+    "AxesImage"
+  ],
+  "renderer": {
+    "closed": false,
+    "frame_count": 3,
+    "readback_count": 2,
+    "has_valid_frame": true,
+    "width": 1080,
+    "height": 480,
+    "sample_count": 4,
+    "antialiasing": "msaa4-gpu-resolve",
+    "adapter": "Intel(R) Iris(R) Xe Graphics",
+    "backend": "Dx12",
+    "resident_line_count": 41,
+    "resident_label_capacity": 64,
+    "resident_instance_capacity": 256
+  },
+  "receipt": {
+    "frame_count": 3,
+    "submissions": 1,
+    "command_buffers": 1,
+    "marker_point_bytes": 0,
+    "marker_points_scanned": 0,
+    "marker_upload_bytes": 0,
+    "marker_draw_calls": 1,
+    "image_matrix_bytes": 13824,
+    "image_lut_bytes": 1036,
+    "image_params_bytes": 80,
+    "image_upload_bytes": 14940,
+    "image_draw_calls": 2
+  },
+  "stable": {
+    "frame_count": 2,
+    "submissions": 1,
+    "command_buffers": 1,
+    "marker_point_bytes": 0,
+    "marker_points_scanned": 0,
+    "marker_upload_bytes": 0,
+    "marker_draw_calls": 1,
+    "image_matrix_bytes": 0,
+    "image_lut_bytes": 0,
+    "image_params_bytes": 0,
+    "image_upload_bytes": 0,
+    "image_draw_calls": 2
+  },
+  "images": {
+    "closed": false,
+    "live_images": 2,
+    "live_bytes": 27648,
+    "accepted_data_bytes": 34560
+  },
+  "accepted_data_delta": 10368,
+  "changed_channel_bytes": 470708,
+  "closed": true,
+  "updated_png_sha256": "e00853b9e89bad248578146ccce8b753b16fb382413027129eeb75dd71955dc8"
+}

@@ -10,7 +10,7 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text"]
+render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text", "matplotlib-gx-core/gpu-image"]
 scatter = ["render", "matplotlib-gx-core/gpu-marker"]
 
 [dependencies]

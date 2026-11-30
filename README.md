@@ -14,7 +14,7 @@
 
 标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。柱图现有9项真实GPU测试通过，已补齐居中实线miter边框、空心与透明边框；边宽不超过柱体显示宽高，旋转／纹理／过厚退化边框仍拒绝。见 [柱图验收](reports/c07-bars.md)、[边框验收](reports/c07-bar-borders.md)，示例 `examples/c07_bars.py`、`examples/c07_bar_borders.py`。
 
-Image 已接入原生统一 Figure pass：sample1／4 下与 Rect／Stroke／Text／Marker 有序混合，共享上传、提交与失败回滚；7项必跑GPU测试通过，并修复反向视图和未绘制图像LUT错误发布。**Python `imshow()` 尚未接通**，待 Rust-owned 图像边界与官方 AxesImage adapter 验收。见 [原生图像混合验收](reports/c07-mixed-figure-images.md)。
+标准 `Axes.imshow()` 已接通：`--features render` 即可使用，支持 nearest、有限二维标量＋标准 Normalize／colormap，以及 uint8 RGB／RGBA；保留官方 AxesImage、extent／origin／clim／cmap／alpha／set_data 更新。12项真实GPU产品与7项owned边界测试通过；与线／文字／scatter／Rect共用有序Figure事务。掩码／非有限像素、float RGB、其他插值／归一化／自定义Colorizer仍拒绝。见 [imshow验收](reports/c07-standard-imshow.md)，示例 `examples/c07_imshow.py`。
 
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 

@@ -1,0 +1,6 @@
+🍹 Building a mixed python/rust project
+🐍 Found CPython 3.12 at D:\project_2\matplotlib-GX-dev\matplotlib-GX\.venv-baseline\Scripts\python.exe
+🔗 Found pyo3 bindings
+   Compiling matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-python)
+    Finished `release` profile [optimized] target(s) in 27.68s
+📦 Built wheel for CPython 3.12 to output/c07-standard-imshow/wheels-final\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl

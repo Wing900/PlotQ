@@ -1,0 +1,2 @@
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.41s

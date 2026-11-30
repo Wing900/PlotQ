@@ -1,0 +1,21 @@
+test_hidden_remove_clear_close (test_imshow_c07_product.ImshowContracts.test_hidden_remove_clear_close) ... ok
+test_lut_under_over_clip_and_resize_failure (test_imshow_c07_product.ImshowContracts.test_lut_under_over_clip_and_resize_failure) ... D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_imshow_c07_product.py:201: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+  cmap.set_under('lime');cmap.set_over('yellow')
+D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_imshow_c07_product.py:201: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+  cmap.set_under('lime');cmap.set_over('yellow')
+ok
+test_masks_float_rgb_and_nonfinite_rejected (test_imshow_c07_product.ImshowContracts.test_masks_float_rgb_and_nonfinite_rejected) ... ok
+test_missing_foreign_closed_and_duplicate_image_authority (test_imshow_c07_product.ImshowContracts.test_missing_foreign_closed_and_duplicate_image_authority) ... ok
+test_mixed_order_rgba_and_artist_alpha (test_imshow_c07_product.ImshowContracts.test_mixed_order_rgba_and_artist_alpha) ... ok
+test_noninteger_texel_centers_and_rectangular_clip (test_imshow_c07_product.ImshowContracts.test_noninteger_texel_centers_and_rectangular_clip) ... ok
+test_official_rgb_stable_and_set_data (test_imshow_c07_product.ImshowContracts.test_official_rgb_stable_and_set_data) ... ok
+test_origin_extent_reversed_axes_and_nearest_centers (test_imshow_c07_product.ImshowContracts.test_origin_extent_reversed_axes_and_nearest_centers) ... ok
+test_refusal_preserves_pixels_and_correction_matches_cold (test_imshow_c07_product.ImshowContracts.test_refusal_preserves_pixels_and_correction_matches_cold) ... ok
+test_scalar_colormap_clim_and_no_matrix_recopy (test_imshow_c07_product.ImshowContracts.test_scalar_colormap_clim_and_no_matrix_recopy) ... ok
+test_shared_axes_resize_and_view_only_upload (test_imshow_c07_product.ImshowContracts.test_shared_axes_resize_and_view_only_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 5.166s
+
+OK
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-imshow\images-final\evidence.json

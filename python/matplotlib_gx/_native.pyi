@@ -116,14 +116,57 @@ class MarkerDescriptor(TypedDict):
     ranges: tuple[float, float, float, float]
     clip: NotRequired[tuple[float, float, float, float] | None]
 
+class ImageConfig(TypedDict):
+    origin: Literal['upper', 'lower']
+    norm: tuple[float, float, bool]
+    lut: NDArray[np.uint8]  # Straight RGBA, (N+3,4); native stores premultiplied.
+
+class ImageInfo(TypedDict):
+    id: int
+    revision: int
+    dims: tuple[int, int]
+    data_revision: int
+    storage_bytes: int
+
+class ImageStats(TypedDict):
+    closed: bool
+    live_images: int
+    live_bytes: int
+    accepted_data_bytes: int
+
+class ImageSession:
+    def __init__(self, max_images: int | None = None, max_bytes: int | None = None) -> None: ...
+    def create_image(self, data: NDArray, config: ImageConfig) -> int: ...
+    def set_data(self, image_id: int, expected_revision: int, data: NDArray) -> ImageInfo: ...
+    def set_style(self, image_id: int, expected_revision: int, config: ImageConfig) -> ImageInfo: ...
+    def info(self, image_id: int) -> ImageInfo: ...
+    def snapshot(self, image_id: int) -> NDArray: ...
+    def remove_image(self, image_id: int) -> bool: ...
+    def close(self) -> None: ...
+    def stats(self) -> ImageStats: ...
+
+class ImageDescriptor(TypedDict):
+    kind: Literal['image']
+    id: int
+    ranges: tuple[float, float, float, float]
+    extent: tuple[float, float, float, float]
+    alpha: float
+    clip: NotRequired[tuple[float, float, float, float] | None]
+
 class FrameDescription(TypedDict):
-    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor | MarkerDescriptor]
+    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor | MarkerDescriptor | ImageDescriptor]
+    images: NotRequired[ImageSession]
     collections: NotRequired[CollectionSession]
 
 class FrameReceipt(TypedDict):
     frame_count: int
     submissions: int
     command_buffers: int
+    image_matrix_bytes: NotRequired[int]
+    image_lut_bytes: NotRequired[int]
+    image_params_bytes: NotRequired[int]
+    image_upload_bytes: NotRequired[int]
+    image_draw_calls: NotRequired[int]
     marker_point_bytes: NotRequired[int]
     marker_points_scanned: NotRequired[int]
     marker_upload_bytes: NotRequired[int]
@@ -147,6 +190,7 @@ class RendererStats(TypedDict):
 # Available only in wheels built with the Rust `render` feature.
 class FigureRenderer:
     def __init__(self, lines: LineSession) -> None: ...
+    def bind_images(self, images: ImageSession) -> None: ...
     # Only available with the optional `scatter` feature; binding cannot be swapped.
     def bind_collections(self, collections: CollectionSession) -> None: ...
     def configure_target(self, width_px: int, height_px: int, dpi: float,

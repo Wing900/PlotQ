@@ -1,0 +1,58 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-standard-imshow\\wheels-delivery\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "1852d77f7daba0b096cab59d29e25d05c0a8b480cda30b77de3e2bef2b4b1b9a",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-standard-imshow\\collections-delivery\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "8190b6c24cd0de53e4ef0d8219fe08536cde2f9bbc8ca96fde0db9d3958ef018",
+  "environment": {
+    "python": "3.12.1",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_collection_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "catalog": "collections",
+  "required_tests": [
+    "test_module_is_compiled_under_extracted_artifact",
+    "test_owns_strided_input_and_independent_snapshot",
+    "test_style_geometry_preserve_data_revision",
+    "test_offset_revision_empty_and_restore",
+    "test_bad_arrays_and_nonfinite_leave_successful_state",
+    "test_masked_arrays_are_explicitly_refused",
+    "test_explicit_budgets_rollback_without_default_caps",
+    "test_conflict_checked_before_payload_and_noop_revisions",
+    "test_remove_no_id_reuse_and_unknown",
+    "test_close_permanent_idempotent",
+    "test_unsupported_shape_bad_geometry_and_style_atomic",
+    "test_create_failures_preserve_ids_and_all_counters",
+    "test_fortran_readonly_and_zero_stride_coordinates",
+    "test_collection_isolation_and_total_budget_reclaimed",
+    "test_zero_explicit_budgets_and_empty_geometry"
+  ],
+  "skipped": false,
+  "test_count": 15,
+  "native_essentials_complete": true,
+  "matplotlib_backend": "NOT_TESTED_BY_BINDING_GATE",
+  "source_commit": "2be5f55e7a3da2cf3620a8b03239421e56d5a95c",
+  "tracked_source_status": [
+    " M python/matplotlib_gx/_native.pyi",
+    " M python/matplotlib_gx/frontend/backend.py",
+    " M python/matplotlib_gx/frontend/semantics.py",
+    " M src-core/gx-engine/src/render/primitives/image/scene.rs",
+    " M src-core/gx-python/Cargo.toml",
+    " M src-core/gx-python/src/lib.rs",
+    " M src-core/gx-python/src/rendering.rs",
+    " M tools/c07_drawing_check.py"
+  ]
+}

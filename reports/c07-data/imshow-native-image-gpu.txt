@@ -1,0 +1,32 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: unreachable `else` clause
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:340:60
+    |
+340 |                 let Ordered::Image(index, rank, _) = *item else {
+    |                 ------------------------------------------ ^^^^
+    |                 |
+    |                 assigning to binding pattern will always succeed
+    |
+    = note: this pattern always matches, so the else clause is unreachable
+    = note: `#[warn(irrefutable_let_patterns)]` on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 2 warnings (run `cargo fix --lib -p matplotlib-gx-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.45s
+     Running ..\..\tests\unit\gpu_image.rs (output/build/cargo\debug\deps\gpu_image_contract-9b291506962ee666.exe)
+
+running 5 tests
+test abort_then_retry_matches_a_cold_renderer ... ok
+test duplicate_handle_reaches_the_scene_coordinator ... ok
+test oversized_image_is_rejected_by_the_frame_budget ... ok
+test scalar_nearest_draws_one_quad_and_reads_back ... ok
+test stable_frame_uploads_zero_bytes_and_restyle_uploads_zero_matrix ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 28 filtered out; finished in 2.25s

@@ -14,8 +14,8 @@ def inventory():
     return sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
 
 
-def run_check(wheel, output, *, scatter=False, bars=False):
-    if scatter and bars:
+def run_check(wheel, output, *, scatter=False, bars=False, images=False):
+    if sum((scatter, bars, images)) > 1:
         raise ValueError('select one product catalog')
     expected = ROOT / ".venv-baseline/Scripts/python.exe"
     if Path(sys.executable).resolve() != expected.resolve():
@@ -27,7 +27,8 @@ def run_check(wheel, output, *, scatter=False, bars=False):
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
                MPLBACKEND="module://matplotlib_gx.frontend.backend")
-    pattern = ('test_bar_c07_*.py' if bars else
+    pattern = ('test_imshow_c07_*.py' if images else
+               'test_bar_c07_*.py' if bars else
                'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py')
     command = [str(expected), "-m", "unittest", "discover", "-s", "tests/python",
                "-p", pattern, "-v"]
@@ -95,15 +96,57 @@ def run_check(wheel, output, *, scatter=False, bars=False):
         )
         essentials = all(f'(test_bar_c07_product.BarContracts.{name}) ... ok' in log
                          for name in required_bars)
+    required_images = (
+        'test_official_rgb_stable_and_set_data',
+        'test_scalar_colormap_clim_and_no_matrix_recopy',
+        'test_origin_extent_reversed_axes_and_nearest_centers',
+        'test_mixed_order_rgba_and_artist_alpha',
+        'test_shared_axes_resize_and_view_only_upload',
+        'test_hidden_remove_clear_close',
+        'test_refusal_preserves_pixels_and_correction_matches_cold',
+        'test_masks_float_rgb_and_nonfinite_rejected',
+        'test_missing_foreign_closed_and_duplicate_image_authority',
+        'test_noninteger_texel_centers_and_rectangular_clip',
+        'test_lut_under_over_clip_and_resize_failure',
+        'test_custom_color_mapping_rejected',
+    )
+    if images:
+        essentials = all(f'(test_imshow_c07_product.ImshowContracts.{name}) ... ok' in log for name in required_images)
+    boundary_code = 0
+    boundary_count = 0
+    if images:
+        boundary_command = [str(expected), '-m', 'unittest', 'discover', '-s', 'tests/python',
+                            '-p', 'test_image_c07_boundary.py', '-v']
+        env['GX_BINDING_ARTIFACT'] = metadata['artifact']
+        boundary = subprocess.run(boundary_command, cwd=ROOT, env=env, capture_output=True, text=True, timeout=180)
+        boundary_log = boundary.stdout + boundary.stderr
+        (output / 'image-boundary-tests.txt').write_text(boundary_log, encoding='utf-8')
+        boundary_required = (
+            'test_owned_strides_and_detached_snapshot',
+            'test_revision_budget_and_permanent_close',
+            'test_dtype_mask_shape_and_nonfinite_refused',
+            'test_straight_rgba_is_owned_and_premultiplied_once',
+            'test_style_noop_and_lut_changes_do_not_accept_matrix',
+            'test_invalid_style_and_resize_are_atomic',
+            'test_image_native_module_is_extracted_binary',
+        )
+        boundary_match = re.search(r'^Ran (\d+) tests? in ', boundary.stderr, re.MULTILINE)
+        boundary_count = int(boundary_match.group(1)) if boundary_match else 0
+        boundary_code = boundary.returncode or int(boundary_count != len(boundary_required) or
+            '... skipped ' in boundary_log or 'skipped=' in boundary_log or
+            not all(f'(test_image_c07_boundary.ImageBoundary.{name}) ... ok' in boundary_log for name in boundary_required))
+        print(boundary_log, end='')
     after = inventory()
-    minimum = 9 if bars else 9 if scatter else 36
-    code = result.returncode or int(count < minimum or skipped or not essentials or before != after)
-    metadata.update(command=command, returncode=code, test_count=count, skipped=skipped,
+    minimum = 12 if images else 9 if bars else 9 if scatter else 36
+    code = result.returncode or boundary_code or int(count < minimum or skipped or not essentials or before != after)
+    metadata.update(command=command, returncode=code, image_boundary_test_count=boundary_count, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
-                    profile=('offscreen axis-aligned filled Rectangle/bar/barh' if bars else
+                    profile=('offscreen nearest scalar Normalize/LUT and uint8 RGB/RGBA AxesImage' if images else
+                             'offscreen axis-aligned filled Rectangle/bar/barh' if bars else
                              'offscreen circle/square uniform scalar PathCollection' if scatter else
                              'offscreen linear opaque solid Line2D + native axes/text/rect'),
                     required_scatter_tests=list(required) if scatter else [],
+                    required_image_tests=list(required_images) if images else [],
                     required_bar_tests=list(required_bars) if bars else [],
                     product_backend="module://matplotlib_gx.frontend.backend",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -121,8 +164,9 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--scatter', action='store_true', help='require the optional scatter product catalog')
     group.add_argument('--bars', action='store_true', help='require rectangular bar product catalog')
+    group.add_argument('--images', action='store_true', help='require standard imshow product catalog')
     args = parser.parse_args()
-    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars)
+    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars, images=args.images)
 
 
 if __name__ == "__main__":

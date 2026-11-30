@@ -23,6 +23,11 @@ class FigureCanvasGX(FigureCanvasBase):
         self._gx_renderer = _native.FigureRenderer(self._gx_session)
         self._gx_adapters = {}
         self._gx_collection_adapters = {}
+        self._gx_image_adapters = {}
+        self._gx_images = None
+        if hasattr(_native, 'ImageSession'):
+            self._gx_images = _native.ImageSession()
+            self._gx_renderer.bind_images(self._gx_images)
         self._gx_collections = None
         if hasattr(_native, 'CollectionSession'):
             self._gx_collections = _native.CollectionSession()
@@ -78,15 +83,18 @@ class FigureCanvasGX(FigureCanvasBase):
             CloseEvent("close_event", self)._process()
         finally:
             try:
-                for adapter in [*self._gx_adapters.values(), *self._gx_collection_adapters.values()]:
+                for adapter in [*self._gx_adapters.values(), *self._gx_collection_adapters.values(), *self._gx_image_adapters.values()]:
                     adapter.close()
             finally:
                 self._gx_adapters.clear()
                 self._gx_collection_adapters.clear()
+                self._gx_image_adapters.clear()
                 self._gx_renderer.close()
                 self._gx_session.close()
                 if self._gx_collections is not None:
                     self._gx_collections.close()
+                if self._gx_images is not None:
+                    self._gx_images.close()
                 self._gx_metrics = None
 
     def print_figure(self, *args, **kwargs):
