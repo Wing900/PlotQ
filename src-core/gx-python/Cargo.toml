@@ -10,8 +10,8 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text", "matplotlib-gx-core/gpu-image", "matplotlib-gx-core/gpu-fill"]
-scatter = ["render", "matplotlib-gx-core/gpu-marker"]
+render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text", "matplotlib-gx-core/gpu-image", "matplotlib-gx-core/gpu-fill", "matplotlib-gx-core/gpu-marker"]
+scatter = ["render"]
 
 [dependencies]
 matplotlib-gx-core = { path = "../gx-engine" }

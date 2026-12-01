@@ -86,6 +86,10 @@ pub enum MarkerShape {
     /// Matplotlib `^`: a triangle of width `sqrt(s) * dpi / 72` and height
     /// `1.5 * sqrt(s) * dpi / 72`.
     Triangle,
+    /// Matplotlib `_`: horizontal open marker, centered butt-ended stroke.
+    Horizontal,
+    /// Matplotlib `|`: vertical open marker, centered butt-ended stroke.
+    Vertical,
 }
 
 impl MarkerShape {
@@ -95,6 +99,8 @@ impl MarkerShape {
             Self::Circle => "circle",
             Self::Square => "square",
             Self::Triangle => "triangle",
+            Self::Horizontal => "horizontal",
+            Self::Vertical => "vertical",
         }
     }
 
@@ -104,6 +110,8 @@ impl MarkerShape {
             Self::Circle => 0,
             Self::Square => 1,
             Self::Triangle => 2,
+            Self::Horizontal => 3,
+            Self::Vertical => 4,
         }
     }
 
@@ -117,6 +125,8 @@ impl MarkerShape {
             "o" => Ok(Self::Circle),
             "s" => Ok(Self::Square),
             "^" => Ok(Self::Triangle),
+            "_" => Ok(Self::Horizontal),
+            "|" => Ok(Self::Vertical),
             other => Err(MarkerError::UnsupportedShape {
                 marker: other.to_owned(),
             }),
@@ -125,7 +135,7 @@ impl MarkerShape {
 
     /// Visible width in display pixels for scale `k`.
     pub fn visible_width(self, k: f64) -> f64 {
-        k
+        if self == Self::Vertical { 0.0 } else { k }
     }
 
     /// Visible height in display pixels for scale `k`.
@@ -136,7 +146,8 @@ impl MarkerShape {
     /// point, giving a visible height of `1.5 k`.
     pub fn visible_height(self, k: f64) -> f64 {
         match self {
-            Self::Circle | Self::Square => k,
+            Self::Circle | Self::Square | Self::Vertical => k,
+            Self::Horizontal => 0.0,
             Self::Triangle => k * 1.5,
         }
     }
@@ -147,6 +158,7 @@ impl MarkerShape {
             Self::Circle => std::f64::consts::FRAC_PI_4 * k * k,
             Self::Square => k * k,
             Self::Triangle => k * k * 0.5,
+            Self::Horizontal | Self::Vertical => 0.0,
         }
     }
 }

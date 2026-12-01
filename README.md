@@ -1,22 +1,22 @@
 # Matplotlib-GX
 
-## 当前：首版 Python 离屏二维折线接口
+## 当前：标准 Python 离屏常用二维图种
 
-标准入口：`matplotlib.use("module://matplotlib_gx.frontend.backend")`。保留官方 Figure/Axes/Line2D 对象，Rust/GPU 绘制，默认4×MSAA；支持实线、轴刻度与普通文字、数据／样式更新、显式 RGBA 读回、尺寸／DPI 修改和关闭。
+标准入口：`matplotlib.use("module://matplotlib_gx.frontend.backend")`。保留官方 Figure/Axes/Artist 与 Setter，Rust/GPU 绘制，默认4×MSAA；支持不透明实线／虚线、step、o／s／^／_／| markers 和 markevery、轴刻度与普通文字、数据／样式更新、显式 RGBA 读回、尺寸／DPI 修改和关闭。常用二维批量验收见 [当前总表](reports/c07-2d-capability-map.md) 与 [综合交付报告](reports/c07-2d-completion.md)，12格示例 `examples/c07_2d_gallery.py`。
 
 首版收尾的生命周期与图像边界见 [验收报告](reports/c07-line-boundary-cleanup.md)，运行说明与标准 API 示例见 [Python 绘图闭环](reports/c07-python-drawing-closure.md)。构建 render wheel 需要显式 `--features render`；默认 CPU-only wheel 不提供 GPU FigureRenderer。示例：`examples/c07_offscreen_plot.py`。
 
 多子图／共享线性轴已通过 [矩阵验收](reports/c07-multiaxes.md)：16 组 sharex/sharey、GridSpec/mosaic、twinx/twiny、绘制顺序、删除重建、resize 与多 Figure 隔离；另修复 axes locator 被二次 aspect 覆盖的问题。可运行示例：`examples/c07_multiaxes.py`，当前全产品36项通过。
 
-标准 `Axes.scatter()` 的首个 circle／square profile 已接通：构建时使用 `--features scatter`（包含 render），后端入口不变，返回官方 PathCollection。支持统一大小／颜色、坐标和样式更新、线性多子图／共享及反向轴、矩形裁剪、resize／关闭。9 项真实 GPU 散点产品、36 项原有绘图、15 项 collection 边界、36 项绑定测试通过；详见 [散点验收](reports/c07-standard-scatter.md)，示例 `examples/c07_scatter.py`。逐点大小／颜色、colormap、掩码／非有限点、任意 marker 等显式拒绝；仅 `--features render` 的 wheel 保留折线 profile。
+标准 `Axes.scatter()` 现支持 canonical o／s／^／_／|、逐点大小／face／edge／linewidth、官方 ScalarMappable 的 cmap／clim、官方 offsets 掩码及非有限中心省略。同一 collection 一个 instanced draw，保留点重叠顺序；样式更新不上传坐标。`--features render` 已包含 marker，`scatter` 保留兼容别名。原9项散点与15项 collection 边界仍通过；新增综合目录验证数组样式、mask、更新和重试。历史首版见 [散点验收](reports/c07-standard-scatter.md)，当前扩展以综合交付报告为准。
 
-范围仍为 experimental 初始 profile：线性二维坐标轴、无 marker 的不透明实线、可选的 circle／square scatter、DejaVu Sans Regular 普通文字。GUI、savefig、其余二维图种、嵌套 Axes／自动布局引擎、3D 与交互后续逐项验收。整体 C07 保持开放；图像保真度、性能和全部原生回归各自独立，不由接口测试授予全通过。
+当前仍为 experimental 有限定范围：线性二维轴、DejaVu Sans Regular 普通文字、简单线性闭合路径与上述 marker。实测接通标准 `fill`／Polygon／简单 PathPatch／PolyCollection／LineCollection，以及 hist、stairs、errorbar（含caps）、stem、stackplot、boxplot 的常用组合。曲线／复合孔洞／自交 Path、任意 marker、非透明度1的用户线条与一般路径边框、contour／pcolor／pie、复杂 legend／colorbar、非线性轴等保持开放。GUI、savefig、嵌套 Axes／自动布局引擎、3D 与交互独立验收。整体 C07 保持开放，不能把常用二维目录通过写成全部二维完成。
 
 标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。柱图现有9项真实GPU测试通过，已补齐居中实线miter边框、空心与透明边框；边宽不超过柱体显示宽高，旋转／纹理／过厚退化边框仍拒绝。见 [柱图验收](reports/c07-bars.md)、[边框验收](reports/c07-bar-borders.md)，示例 `examples/c07_bars.py`、`examples/c07_bar_borders.py`。
 
 标准 `Axes.imshow()` 已接通：`--features render` 即可使用，支持 nearest、有限二维标量＋标准 Normalize／colormap，以及 uint8 RGB／RGBA；保留官方 AxesImage、extent／origin／clim／cmap／alpha／set_data 更新。12项真实GPU产品与7项owned边界测试通过；与线／文字／scatter／Rect共用有序Figure事务。掩码／非有限像素、float RGB、其他插值／归一化／自定义Colorizer仍拒绝。见 [imshow验收](reports/c07-standard-imshow.md)，示例 `examples/c07_imshow.py`。
 
-标准 `fill_between／fill_betweenx` 已接通：`--features render` 可用，保留官方 FillBetweenPolyCollection 的 Path 与 `set_data`／颜色更新；支持有限简单非退化路径、where多区域、step和已验收的interpolate交点，统一face且无可见边框。8项真实GPU产品方法通过；自交／零面积路径、hatch／可见边框／逐面颜色和其他PolyCollection仍拒绝。见 [填充验收](reports/c07-standard-fill-between.md)，示例 `examples/c07_fill_between.py`。
+标准 `fill_between／fill_betweenx` 已接通：`--features render` 可用，保留官方 FillBetweenPolyCollection 的 Path 与 `set_data`／颜色更新；支持有限简单非退化路径、where多区域、step和已验收的interpolate交点，统一face；本轮补齐不透明实线边框，面透明度仍支持。8项真实GPU产品方法通过。一般 PolyCollection 的简单区域现可逐面着色／更新；自交／零面积面、hatch、孔洞和曲线仍拒绝。历史见 [填充验收](reports/c07-standard-fill-between.md)，当前扩展见综合报告。
 
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 

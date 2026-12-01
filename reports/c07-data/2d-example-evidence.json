@@ -1,0 +1,55 @@
+{
+  "dimensions": [
+    1152,
+    1296,
+    4
+  ],
+  "stable": {
+    "frame_count": 2,
+    "submissions": 1,
+    "command_buffers": 1,
+    "marker_point_bytes": 0,
+    "marker_points_scanned": 0,
+    "marker_upload_bytes": 0,
+    "marker_draw_calls": 10,
+    "image_matrix_bytes": 0,
+    "image_lut_bytes": 0,
+    "image_params_bytes": 0,
+    "image_upload_bytes": 0,
+    "image_draw_calls": 1,
+    "fill_geometry_bytes": 0,
+    "fill_parameter_bytes": 0,
+    "fill_draw_calls": 7
+  },
+  "updated": {
+    "frame_count": 3,
+    "submissions": 1,
+    "command_buffers": 1,
+    "marker_point_bytes": 88,
+    "marker_points_scanned": 11,
+    "marker_upload_bytes": 1688,
+    "marker_draw_calls": 10,
+    "image_matrix_bytes": 0,
+    "image_lut_bytes": 0,
+    "image_params_bytes": 80,
+    "image_upload_bytes": 80,
+    "image_draw_calls": 1,
+    "fill_geometry_bytes": 2820,
+    "fill_parameter_bytes": 384,
+    "fill_draw_calls": 7
+  },
+  "stable_accepted_data_deltas": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "changed_channel_bytes": 273932,
+  "all_sessions_closed": true,
+  "png_sha256": {
+    "first.png": "1ad571aab2f237b5b0c9534fb985273b5751e09ab044a0c725c7aae4b43eb9b6",
+    "updated.png": "0ce8a797dbcb13db13976ac4c1e7caf24b3da37f39568dd9d23459278b70d52a"
+  },
+  "image_tool": "image attachment returned, model does not support images; no human visual acceptance claim",
+  "edge": "explicitly opened example-delivery/index.html"
+}

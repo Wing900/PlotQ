@@ -1,0 +1,33 @@
+test_boxplot_and_mixed_gallery_clear_close (test_2d_c07_product.TwoDContracts.test_boxplot_and_mixed_gallery_clear_close) ... ok
+test_hist_stem_and_stackplot_standard_containers (test_2d_c07_product.TwoDContracts.test_hist_stem_and_stackplot_standard_containers) ... ok
+test_initial_masked_scatter_omits_matching_sizes_and_colors (test_2d_c07_product.TwoDContracts.test_initial_masked_scatter_omits_matching_sizes_and_colors) ... ok
+test_line_alpha_and_markerstyle_transform_refusal (test_2d_c07_product.TwoDContracts.test_line_alpha_and_markerstyle_transform_refusal) ... ERROR
+test_line_markers_official_returns_updates_and_residency (test_2d_c07_product.TwoDContracts.test_line_markers_official_returns_updates_and_residency) ... ok
+test_linecollection_errorbar_and_set_segments (test_2d_c07_product.TwoDContracts.test_linecollection_errorbar_and_set_segments) ... ok
+test_marker_sampling_reverse_resize_hidden_and_rollback (test_2d_c07_product.TwoDContracts.test_marker_sampling_reverse_resize_hidden_and_rollback) ... ok
+test_owned_point_styles_dtype_strides_atomic_and_budget (test_2d_c07_product.TwoDContracts.test_owned_point_styles_dtype_strides_atomic_and_budget) ... ok
+test_path_rejection_preserves_pixels_and_recovers (test_2d_c07_product.TwoDContracts.test_path_rejection_preserves_pixels_and_recovers) ... ok
+test_polygon_fill_boundary_update_and_pathpatch (test_2d_c07_product.TwoDContracts.test_polygon_fill_boundary_update_and_pathpatch) ... ok
+test_stairs_and_polycollection_updates (test_2d_c07_product.TwoDContracts.test_stairs_and_polycollection_updates) ... ok
+test_standard_dashes_scaling_updates_and_no_coordinate_recopy (test_2d_c07_product.TwoDContracts.test_standard_dashes_scaling_updates_and_no_coordinate_recopy) ... ok
+test_step_markers_original_vertices_markevery_and_gaps (test_2d_c07_product.TwoDContracts.test_step_markers_original_vertices_markevery_and_gaps) ... ok
+test_vector_scatter_colors_sizes_cmap_and_residency (test_2d_c07_product.TwoDContracts.test_vector_scatter_colors_sizes_cmap_and_residency) ... ok
+test_vector_scatter_order_mask_and_invalid_style_retry (test_2d_c07_product.TwoDContracts.test_vector_scatter_order_mask_and_invalid_style_retry) ... ok
+
+======================================================================
+ERROR: test_line_alpha_and_markerstyle_transform_refusal (test_2d_c07_product.TwoDContracts.test_line_alpha_and_markerstyle_transform_refusal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_2d_c07_product.py", line 146, in test_line_alpha_and_markerstyle_transform_refusal
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),[255,187,187])
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\two-d-005\artifact\matplotlib_gx\frontend\backend.py", line 75, in draw
+    self._gx_receipt = self._gx_renderer.draw_frame(self._gx_session, description)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: GPU line: GPU line first version supports opaque color only (alpha = 1)
+
+----------------------------------------------------------------------
+Ran 15 tests in 6.621s
+
+FAILED (errors=1)
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\two-d-005\evidence.json

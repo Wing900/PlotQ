@@ -46,9 +46,9 @@ class FillBetweenContracts(unittest.TestCase):
         ax.clear();fig.canvas.draw();self.assertEqual(session.stats()['live_collections'],0);fig.canvas.close();self.assertTrue(session.stats()['closed'])
     def test_refusal_rollback_and_corrected_retry(self):
         fig,ax=self.figure();artist=ax.fill_between([0,1,2],.5,1.5,color='red',edgecolor='none');fig.canvas.draw();old=fig.canvas.buffer_rgba()
-        artist.set_edgecolor('blue')
+        artist.set_hatch('x')
         with self.assertRaises(UnsupportedProfileError):fig.canvas.draw()
-        np.testing.assert_array_equal(old,fig.canvas.buffer_rgba());artist.set_edgecolor('none')
+        np.testing.assert_array_equal(old,fig.canvas.buffer_rgba());artist.set_hatch(None)
         artist.set_data([0,1,2],[0,2,0],[1,1,1])
         with self.assertRaises((UnsupportedProfileError,ValueError)):fig.canvas.draw()
         np.testing.assert_array_equal(old,fig.canvas.buffer_rgba());artist.set_data([0,1,2],.5,1.5);fig.canvas.draw();np.testing.assert_array_equal(old,fig.canvas.buffer_rgba())

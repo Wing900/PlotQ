@@ -23,6 +23,8 @@ class FigureCanvasGX(FigureCanvasBase):
         self._gx_renderer = _native.FigureRenderer(self._gx_session)
         self._gx_adapters = {}
         self._gx_collection_adapters = {}
+        self._gx_line_marker_adapters = {}
+        self._gx_path_adapters = {}
         self._gx_image_adapters = {}
         self._gx_fill_adapters = {}
         self._gx_fills = None
@@ -71,6 +73,12 @@ class FigureCanvasGX(FigureCanvasBase):
             renderer = self._configure()
             description = describe(self.figure, renderer, self._gx_adapters, self._gx_session)
             self._gx_receipt = self._gx_renderer.draw_frame(self._gx_session, description)
+            # Publish official stale state only after successful native submit.
+            # ScalarMappable uses it to avoid regenerating unchanged N colors.
+            for ax in self.figure.axes:
+                for artist in ax.get_children():
+                    if artist.get_visible() and not artist.get_animated():
+                        artist.stale = False
             self.figure.stale = False
             DrawEvent("draw_event", self, renderer)._process()
         finally:
@@ -88,11 +96,13 @@ class FigureCanvasGX(FigureCanvasBase):
             CloseEvent("close_event", self)._process()
         finally:
             try:
-                for adapter in [*self._gx_adapters.values(), *self._gx_collection_adapters.values(), *self._gx_image_adapters.values(), *self._gx_fill_adapters.values()]:
+                for adapter in [*self._gx_adapters.values(), *self._gx_collection_adapters.values(), *self._gx_line_marker_adapters.values(), *self._gx_path_adapters.values(), *self._gx_image_adapters.values(), *self._gx_fill_adapters.values()]:
                     adapter.close()
             finally:
                 self._gx_adapters.clear()
                 self._gx_collection_adapters.clear()
+                self._gx_line_marker_adapters.clear()
+                self._gx_path_adapters.clear()
                 self._gx_image_adapters.clear()
                 self._gx_fill_adapters.clear()
                 self._gx_renderer.close()

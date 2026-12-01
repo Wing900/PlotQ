@@ -3,9 +3,9 @@ import math
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
-from matplotlib.collections import PathCollection, FillBetweenPolyCollection
+from matplotlib.collections import PathCollection, FillBetweenPolyCollection, PolyCollection, LineCollection
 from matplotlib_gx import _native
-from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _CollectionAdapter
+from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _ScatterAdapter
 from matplotlib.text import Text
 from matplotlib.axis import Axis
 from matplotlib.spines import Spine
@@ -13,6 +13,8 @@ from matplotlib.patches import Rectangle
 from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
 from .artists.rectangle import describe_rectangle
+from .artists.linemarker import profile as line_marker_profile, _LineMarkerAdapter
+from .artists.paths import PATCH_TYPES, profile as paths_profile, ranges as paths_ranges, _PathsAdapter
 from .artists.fillbetween import profile as fill_profile, ranges as fill_ranges, _FillAdapter
 from matplotlib.image import AxesImage
 from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
@@ -129,16 +131,25 @@ def validate_support(figure):
                     if not hasattr(_native, 'FillSession'):
                         raise UnsupportedProfileError('GX fill_between requires a fill-enabled render wheel')
                     fill_profile(collection)
+                    paths_profile(collection)
                     fill_ranges(collection, figure.bbox.width, figure.bbox.height)
+                elif type(collection) in (PolyCollection, LineCollection):
+                    paths_profile(collection)
+                    paths_ranges(collection, figure.bbox.width, figure.bbox.height)
                 else:
                     if not hasattr(_native, 'CollectionSession'):
-                        raise UnsupportedProfileError('GX scatter requires a wheel built with the scatter feature')
-                    collection_profile(collection, figure.dpi)
+                        raise UnsupportedProfileError('GX scatter requires marker-enabled render')
+                    collection_profile(collection, figure.dpi, vector=True)
                     collection_ranges(collection, figure.bbox.width, figure.bbox.height)
                 _clip(collection)
         for patch in ax.patches:
             if _drawn(patch):
-                describe_rectangle(patch, _clip(patch), figure.dpi)
+                if type(patch) in PATCH_TYPES:
+                    paths_profile(patch)
+                    paths_ranges(patch, figure.bbox.width, figure.bbox.height)
+                    _clip(patch)
+                else:
+                    describe_rectangle(patch, _clip(patch), figure.dpi)
         for image in ax.images:
             if _drawn(image):
                 if not hasattr(_native, 'ImageSession'):
@@ -152,16 +163,19 @@ def validate_support(figure):
         for line in ax.lines:
             if not _drawn(line):
                 continue
-            if type(line) is not Line2D or line.get_drawstyle() != "default" or line.get_linestyle() not in ("-", "None") or line.get_marker() not in (None, "None", "", " "):
-                raise UnsupportedProfileError("GX initial line profile requires exact solid marker-free Line2D")
+            if type(line) is not Line2D:
+                raise UnsupportedProfileError("GX line profile requires exact Line2D")
+            marker = line_marker_profile(line, figure.dpi)
+            if marker is not None and not hasattr(_native, 'CollectionSession'):
+                raise UnsupportedProfileError('GX line markers require marker-enabled render')
             if line.get_path_effects() or line.get_sketch_params() or line.get_gapcolor() is not None:
                 raise UnsupportedProfileError("GX initial line profile excludes effects/sketch/gapcolor")
             if line.get_solid_capstyle() != "projecting" or line.get_solid_joinstyle() != "round":
                 # Standard defaults are carried explicitly by the native descriptor.
                 if line.get_solid_capstyle() not in ("butt", "round", "projecting") or line.get_solid_joinstyle() not in ("miter", "round", "bevel"):
                     raise UnsupportedProfileError("unsupported cap/join")
-            if _color(line, line.get_color())[3] != 1:
-                raise UnsupportedProfileError("GX initial user-line profile requires opaque colors")
+            if line.get_linestyle() != 'None' and _color(line, line.get_color())[3] != 1:
+                raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
             transform = line.get_transform()
             if not transform.is_affine:
                 raise UnsupportedProfileError("GX initial line profile requires affine transforms")
@@ -222,6 +236,17 @@ def describe(figure, renderer, adapters, session):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
                 result.extend(describe_rectangle(child, _clip(child), figure.dpi))
+            elif type(child) in (*PATCH_TYPES, PolyCollection, LineCollection):
+                path_adapters = renderer.canvas._gx_path_adapters
+                adapter = path_adapters.get(child)
+                if adapter is None:
+                    adapter = path_adapters[child] = _PathsAdapter(child, session, renderer.canvas._gx_fills)
+                view = paths_ranges(child, renderer.width, renderer.height)
+                for kind, native_id in adapter.sync():
+                    item = dict(kind=kind, id=native_id, ranges=view, clip=_clip(child))
+                    if kind == 'line':
+                        item.update(cap=child.get_capstyle() or 'butt', join=child.get_joinstyle() or 'round')
+                    result.append(item)
             elif type(child) is AxesImage:
                 image_adapters = renderer.canvas._gx_image_adapters
                 adapter = image_adapters.get(child)
@@ -236,12 +261,19 @@ def describe(figure, renderer, adapters, session):
                 if adapter is None:
                     adapter = fill_adapters[child] = _FillAdapter(child,renderer.canvas._gx_fills)
                 fill_id = adapter.sync()
-                result.append(dict(kind='fill',id=fill_id,ranges=fill_ranges(child,renderer.width,renderer.height),clip=_clip(child)))
+                view = fill_ranges(child,renderer.width,renderer.height)
+                result.append(dict(kind='fill',id=fill_id,ranges=view,clip=_clip(child)))
+                path_adapters = renderer.canvas._gx_path_adapters
+                border = path_adapters.get(child)
+                if border is None:
+                    border = path_adapters[child] = _PathsAdapter(child, session, renderer.canvas._gx_fills)
+                for kind, native_id in border.sync():
+                    result.append(dict(kind=kind,id=native_id,ranges=view,cap='butt',join='miter',clip=_clip(child)))
             elif type(child) is PathCollection:
                 collection_adapters = renderer.canvas._gx_collection_adapters
                 adapter = collection_adapters.get(child)
                 if adapter is None:
-                    adapter = collection_adapters[child] = _CollectionAdapter(child, renderer.canvas._gx_collections)
+                    adapter = collection_adapters[child] = _ScatterAdapter(child, renderer.canvas._gx_collections)
                 collection_id = adapter.sync(figure.dpi)
                 result.append(dict(kind='marker', id=collection_id,
                                    ranges=collection_ranges(child, renderer.width, renderer.height),
@@ -249,7 +281,7 @@ def describe(figure, renderer, adapters, session):
             elif type(child) is Line2D:
                 adapter = adapters.get(child)
                 if adapter is None:
-                    adapter = adapters[child] = _LineAdapter(child, session)
+                    adapter = adapters[child] = _LineAdapter(child, session, canvas_markers=True)
                 line_id = adapter.sync()
                 matrix = child.get_transform().get_affine().get_matrix()
                 if matrix[0, 1] != 0 or matrix[1, 0] != 0 or matrix[0, 0] == 0 or matrix[1, 1] == 0:
@@ -258,13 +290,38 @@ def describe(figure, renderer, adapters, session):
                 # user-point traversal or replacement autoscale/tick algorithm.
                 inverse = child.get_transform().inverted()
                 edges = inverse.transform([[0, 0], [renderer.width, renderer.height]])
-                result.append(dict(kind="line", id=line_id,
-                                   ranges=(float(edges[0, 0]), float(edges[1, 0]), float(edges[0, 1]), float(edges[1, 1])),
-                                   cap=child.get_solid_capstyle(), join=child.get_solid_joinstyle(), clip=_clip(child)))
+                dashed = child.is_dashed() and child.get_linewidth() > 0
+                item = dict(kind="line", id=line_id,
+                            ranges=(float(edges[0, 0]), float(edges[1, 0]), float(edges[0, 1]), float(edges[1, 1])),
+                            cap=child.get_dash_capstyle() if dashed else child.get_solid_capstyle(),
+                            join=child.get_dash_joinstyle() if dashed else child.get_solid_joinstyle(), clip=_clip(child))
+                if dashed:
+                    # Official pattern already includes rcParams/linewidth scaling;
+                    # native LineDash applies width once, so pass its inverse.
+                    offset, pattern = child._dash_pattern
+                    width = child.get_linewidth()
+                    item['dash'] = (offset / width, tuple(v / width for v in pattern))
+                result.append(item)
+                marker_adapters = renderer.canvas._gx_line_marker_adapters
+                if line_marker_profile(child, figure.dpi) is not None:
+                    marker_adapter = marker_adapters.get(child)
+                    if marker_adapter is None:
+                        marker_adapter = marker_adapters[child] = _LineMarkerAdapter(child,renderer.canvas._gx_collections)
+                    marker_id = marker_adapter.sync(figure.dpi)
+                    result.append(dict(kind='marker',id=marker_id,
+                                       ranges=result[-1]['ranges'],clip=_clip(child)))
             else:
                 raise UnsupportedProfileError(f"GX unsupported Axes artist: {type(child).__name__}")
     for removed in set(adapters) - live:
         adapters.pop(removed).close()
+    marker_adapters = renderer.canvas._gx_line_marker_adapters
+    for removed in set(marker_adapters) - live:
+        marker_adapters.pop(removed).close()
+    path_adapters = renderer.canvas._gx_path_adapters
+    live_paths = {c for ax in figure.axes for c in [*ax.patches,*ax.collections]
+                  if type(c) in (*PATCH_TYPES,PolyCollection,LineCollection,FillBetweenPolyCollection)}
+    for removed in set(path_adapters) - live_paths:
+        path_adapters.pop(removed).close()
     collection_adapters = renderer.canvas._gx_collection_adapters
     live_collections = {c for ax in figure.axes for c in ax.collections if type(c) is PathCollection}
     for removed in set(collection_adapters) - live_collections:

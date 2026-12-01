@@ -59,7 +59,7 @@ class DrawingClosure(unittest.TestCase):
         line, = ax.plot([0, 1], [0, 1])
         fig.canvas.draw()
         old = np.array(fig.canvas.buffer_rgba())
-        line.set_marker("o")
+        line.set_marker("+")
         with self.assertRaises(ValueError):
             fig.canvas.draw()
         self.assertTrue(np.array_equal(old, np.array(fig.canvas.buffer_rgba())))

@@ -1,4 +1,4 @@
-﻿//! Per-line dash GPU state: phase scan, tessellation buffers and pipelines.
+//! Per-line dash GPU state: phase scan, tessellation buffers and pipelines.
 
 use std::ops::Range;
 
@@ -146,9 +146,18 @@ impl DashState {
         input: DashUpdateInput<'_>,
     ) -> Result<DashUpdate, LineError> {
         let half_width_px = input.width_px * 0.5;
-        let scaled = input
+        let mut scaled = input
             .dash
             .scale(input.width_points, input.view.dpi(), half_width_px)?;
+        if input.dash.device_bounded {
+            let limits = device.limits();
+            scaled.vertex_limit = (limits
+                .max_buffer_size
+                .min(limits.max_storage_buffer_binding_size)
+                / 8)
+            .min(u64::from(u32::MAX));
+            scaled.screen_limit = f64::MAX;
+        }
         let scale = input.view.scale();
         let bound = scaled.vertex_bound(
             input.point_count,

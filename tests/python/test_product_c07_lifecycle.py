@@ -32,7 +32,7 @@ class LineBackendBoundaries(unittest.TestCase):
         fig.canvas.draw()
         line.set_visible(False)
         line.set_data([0, 1, 2], [0, 1])
-        line.set_marker('o')
+        line.set_marker('+')
         annotation = ax.annotate('hidden annotation', (.5, .5))
         annotation.set_visible(False)
         fig.canvas.draw()
@@ -58,7 +58,7 @@ class LineBackendBoundaries(unittest.TestCase):
         fig, ax = plt.subplots()
         line, = ax.plot([0, 1], [0, 1], color='red')
         line.set_animated(True)
-        line.set_marker('o')
+        line.set_marker('+')
         events = []
         fig.canvas.mpl_connect('draw_event', events.append)
         fig.canvas.draw()

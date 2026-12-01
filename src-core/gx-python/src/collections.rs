@@ -2,9 +2,10 @@
 use std::collections::HashMap;
 
 use matplotlib_gx_core::render::primitives::marker::{
-    MarkerColor, MarkerGeometry, MarkerHandle, MarkerScene, MarkerShape, MarkerStyle,
+    MarkerColor, MarkerGeometry, MarkerHandle, MarkerPointStyle, MarkerScene, MarkerShape,
+    MarkerStyle,
 };
-use numpy::{IntoPyArray, PyArray2, PyReadonlyArray2, PyUntypedArrayMethods};
+use numpy::{IntoPyArray, PyArray2, PyReadonlyArray1, PyReadonlyArray2, PyUntypedArrayMethods};
 use pyo3::exceptions::{PyKeyError, PyMemoryError, PyRuntimeError, PyTypeError, PyValueError};
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
@@ -49,7 +50,7 @@ impl CollectionSession {
         }
     }
 
-    #[pyo3(signature = (xy, geometry=("o",36.0,72.0), face=(0,0,0,255), edge=None, linewidth=0.0))]
+    #[pyo3(signature = (xy, geometry=("o",36.0,72.0), face=(0,0,0,255), edge=None, linewidth=0.0, point_styles=None))]
     fn create_collection(
         &mut self,
         xy: &Bound<'_, PyAny>,
@@ -57,6 +58,7 @@ impl CollectionSession {
         face: Rgba,
         edge: Option<Rgba>,
         linewidth: f64,
+        point_styles: Option<&Bound<'_, PyAny>>,
     ) -> PyResult<u64> {
         self.require_open()?;
         if self
@@ -69,6 +71,9 @@ impl CollectionSession {
         let geometry = crate::collections::geometry(geometry.0, geometry.1, geometry.2)?;
         let style = style(face, edge, linewidth)?;
         let points = copy_points(xy, |n| self.accounting(0, n).map(|_| ()))?;
+        let attributes = point_styles
+            .map(|a| copy_styles(a, points.len()))
+            .transpose()?;
         let (live, bytes) = self.accounting(0, points.len())?;
         self.entries
             .try_reserve(1)
@@ -77,6 +82,12 @@ impl CollectionSession {
             .scene
             .insert(points, geometry, style)
             .map_err(native_error)?;
+        if let Some(attributes) = attributes
+            && let Err(error) = self.scene.set_point_styles(handle, None, attributes)
+        {
+            let _ = self.scene.remove(handle);
+            return Err(native_error(error));
+        }
         let id = self.next_id;
         self.entries.insert(
             id,
@@ -105,6 +116,38 @@ impl CollectionSession {
         let (live, bytes) = self.accounting(old, points.len())?;
         self.scene
             .set_positions(entry.handle, points)
+            .map_err(native_error)?;
+        self.entries
+            .insert(collection_id, Entry { revision, ..entry });
+        self.live_points = live;
+        self.accepted_data_bytes = bytes;
+        self.info(py, collection_id)
+    }
+
+    #[pyo3(signature = (collection_id, expected_revision, point_styles, xy=None))]
+    fn set_point_styles<'py>(
+        &mut self,
+        py: Python<'py>,
+        collection_id: u64,
+        expected_revision: u64,
+        point_styles: &Bound<'py, PyAny>,
+        xy: Option<&Bound<'py, PyAny>>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let entry = self.checked(collection_id, expected_revision)?;
+        let revision = entry.revision.checked_add(1).ok_or_else(overflow)?;
+        let old = self.scene.points(entry.handle).map_err(native_error)?.len();
+        let points = xy
+            .map(|xy| copy_points(xy, |n| self.accounting(old, n).map(|_| ())))
+            .transpose()?;
+        let count = points.as_ref().map_or(old, Vec::len);
+        let attributes = copy_styles(point_styles, count)?;
+        let (live, bytes) = if points.is_some() {
+            self.accounting(old, count)?
+        } else {
+            (self.live_points, self.accepted_data_bytes)
+        };
+        self.scene
+            .set_point_styles(entry.handle, points, attributes)
             .map_err(native_error)?;
         self.entries
             .insert(collection_id, Entry { revision, ..entry });
@@ -189,10 +232,12 @@ impl CollectionSession {
         )?;
         result.set_item(
             "shape",
-            if g.shape == MarkerShape::Circle {
-                "o"
-            } else {
-                "s"
+            match g.shape {
+                MarkerShape::Circle => "o",
+                MarkerShape::Square => "s",
+                MarkerShape::Triangle => "^",
+                MarkerShape::Horizontal => "_",
+                MarkerShape::Vertical => "|",
             },
         )?;
         result.set_item("size", g.size)?;
@@ -333,9 +378,12 @@ fn geometry(shape: &str, size: f64, dpi: f64) -> PyResult<MarkerGeometry> {
     let shape = match shape {
         "o" => MarkerShape::Circle,
         "s" => MarkerShape::Square,
+        "^" => MarkerShape::Triangle,
+        "_" => MarkerShape::Horizontal,
+        "|" => MarkerShape::Vertical,
         _ => {
             return Err(PyValueError::new_err(
-                "collection profile supports only circle 'o' and square 's'",
+                "collection profile supports circle 'o', square 's' and triangle '^'",
             ));
         }
     };
@@ -361,4 +409,91 @@ fn overflow() -> PyErr {
 }
 fn native_error(error: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(error.to_string())
+}
+
+fn copy_styles(payload: &Bound<'_, PyAny>, count: usize) -> PyResult<Vec<MarkerPointStyle>> {
+    let arrays: Vec<Bound<'_, PyAny>> = payload.extract()?;
+    if arrays.len() != 4 {
+        return Err(PyValueError::new_err(
+            "point styles require sizes,faces,edges,widths",
+        ));
+    }
+    for array in arrays {
+        if array.hasattr("mask")?
+            || !array
+                .getattr("dtype")?
+                .getattr("isnative")?
+                .extract::<bool>()?
+        {
+            return Err(PyTypeError::new_err(
+                "point attributes require unmasked native-endian float64 arrays",
+            ));
+        }
+    }
+    let (sizes, faces, edges, widths): (
+        PyReadonlyArray1<'_, f64>,
+        PyReadonlyArray2<'_, f64>,
+        PyReadonlyArray2<'_, f64>,
+        PyReadonlyArray1<'_, f64>,
+    ) = payload.extract()?;
+    let sizes = sizes.as_array();
+    let faces = faces.as_array();
+    let edges = edges.as_array();
+    let widths = widths.as_array();
+    if faces.ncols() != 4 || edges.ncols() != 4 {
+        return Err(PyValueError::new_err("point colors require (N,4)"));
+    }
+    for length in [sizes.len(), faces.nrows(), edges.nrows(), widths.len()] {
+        if length != 0 && length != 1 && length != count {
+            return Err(PyValueError::new_err(
+                "point attribute length requires 0,1 or point count",
+            ));
+        }
+    }
+    if count > 0 && sizes.is_empty() {
+        return Err(PyValueError::new_err(
+            "nonempty markers require size values",
+        ));
+    }
+    // Validate all source cells, even when count=0, before any scene mutation.
+    if sizes
+        .iter()
+        .chain(widths.iter())
+        .any(|v| !v.is_finite() || *v < 0.)
+        || faces
+            .iter()
+            .chain(edges.iter())
+            .any(|v| !v.is_finite() || !(0. ..=1.).contains(v))
+    {
+        return Err(PyValueError::new_err(
+            "point styles require finite nonnegative sizes/widths and RGBA in [0,1]",
+        ));
+    }
+    let mut output = Vec::new();
+    output
+        .try_reserve_exact(count)
+        .map_err(|_| PyMemoryError::new_err("point styles allocation failed"))?;
+    let color = |array: &numpy::ndarray::ArrayView2<'_, f64>, index: usize| {
+        if array.nrows() == 0 {
+            return MarkerColor::new(0, 0, 0, 0);
+        }
+        let row = array.row(index % array.nrows());
+        let c = |n| (row[n] * 255.).round_ties_even() as u8;
+        MarkerColor::new(c(0), c(1), c(2), c(3))
+    };
+    for index in 0..count {
+        output.push(MarkerPointStyle {
+            size: sizes[index % sizes.len()],
+            style: MarkerStyle::outlined(
+                color(&faces, index),
+                color(&edges, index),
+                if widths.is_empty() {
+                    0.
+                } else {
+                    widths[index % widths.len()]
+                },
+            ),
+        });
+    }
+    Ok(output)
 }

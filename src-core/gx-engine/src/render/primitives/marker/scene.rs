@@ -81,6 +81,7 @@ impl MarkerDraw {
 
 pub(crate) struct Entry {
     points: Vec<[f64; 2]>,
+    point_styles: Option<Vec<super::MarkerPointStyle>>,
     geometry: MarkerGeometry,
     style: MarkerStyle,
     data_revision: u64,
@@ -175,19 +176,29 @@ impl MarkerScene {
         style: MarkerStyle,
     ) -> Result<MarkerHandle, MarkerError> {
         validate(&points, &geometry, &style)?;
-        let index = self.free.pop().map_or(self.slots.len(), |v| v as usize);
-        if index >= 65_536 {
-            return Err(MarkerError::LimitExceeded {
-                resource: "marker slots",
-                required: index as u64 + 1,
-                limit: 65_536,
-            });
+        let index = self.free.last().map_or(self.slots.len(), |v| *v as usize);
+        let slot = u32::try_from(index).map_err(|_| MarkerError::LimitExceeded {
+            resource: "marker slots",
+            required: index as u64 + 1,
+            limit: u64::from(u32::MAX),
+        })?;
+        if index == self.slots.len() {
+            self.slots
+                .try_reserve(1)
+                .map_err(|_| MarkerError::LimitExceeded {
+                    resource: "marker slot allocation",
+                    required: index as u64 + 1,
+                    limit: u64::from(u32::MAX),
+                })?;
+        } else {
+            self.free.pop();
         }
         self.revision += 1;
         let revision = self.revision;
         let (_, anchor, max_local) = measure(&points);
         let entry = Entry {
             points,
+            point_styles: None,
             geometry,
             style,
             data_revision: revision,
@@ -206,7 +217,7 @@ impl MarkerScene {
         }
         Ok(MarkerHandle {
             owner: self.owner,
-            slot: index as u32,
+            slot,
             generation: self.slots[index].generation,
         })
     }
@@ -227,6 +238,9 @@ impl MarkerScene {
         let geometry = self.get(id)?.geometry;
         let style = self.get(id)?.style;
         validate(&points, &geometry, &style)?;
+        if let Some(styles) = &self.get(id)?.point_styles {
+            super::attributes::validate(styles, points.len())?;
+        }
         self.revision += 1;
         let revision = self.revision;
         let (_, anchor, max_local) = measure(&points);
@@ -235,6 +249,40 @@ impl MarkerScene {
         entry.data_revision = revision;
         entry.anchor = anchor;
         entry.max_local = max_local;
+        Ok(())
+    }
+
+    /// Atomically replace optional positions and all per-point appearance.
+    ///
+    /// # Errors
+    /// Stale handles, invalid positions, sizes, styles or mismatched counts.
+    /// No field is mutated until all supplied payloads validate.
+    pub fn set_point_styles(
+        &mut self,
+        id: MarkerHandle,
+        points: Option<Vec<[f64; 2]>>,
+        styles: Vec<super::MarkerPointStyle>,
+    ) -> Result<(), MarkerError> {
+        let entry = self.get(id)?;
+        let positions = points.as_deref().unwrap_or(&entry.points);
+        if points.is_some() {
+            validate(positions, &entry.geometry, &entry.style)?;
+        }
+        super::attributes::validate(&styles, positions.len())?;
+        self.revision += 1;
+        let revision = self.revision;
+        let entry = self.get_mut(id)?;
+        if let Some(points) = points {
+            let (_, anchor, max_local) = measure(&points);
+            entry.points = points;
+            entry.anchor = anchor;
+            entry.max_local = max_local;
+            entry.data_revision = revision;
+        }
+        if entry.point_styles.as_ref() != Some(&styles) {
+            entry.point_styles = Some(styles);
+            entry.style_revision = revision;
+        }
         Ok(())
     }
 
@@ -367,14 +415,11 @@ impl MarkerScene {
 
     /// Every live slot with its generation and entry, in slot order.
     pub fn live(&self) -> impl Iterator<Item = (u32, u64, &[[f64; 2]])> {
-        self.slots
-            .iter()
-            .enumerate()
-            .filter_map(|(index, slot)| {
-                slot.entry
-                    .as_ref()
-                    .map(|entry| (index as u32, slot.generation, entry.points.as_slice()))
-            })
+        self.slots.iter().enumerate().filter_map(|(index, slot)| {
+            slot.entry
+                .as_ref()
+                .map(|entry| (index as u32, slot.generation, entry.points.as_slice()))
+        })
     }
 
     pub(crate) fn get(&self, id: MarkerHandle) -> Result<&Entry, MarkerError> {
@@ -398,6 +443,10 @@ impl MarkerScene {
 }
 
 impl Entry {
+    pub(crate) fn point_styles(&self) -> Option<&[super::MarkerPointStyle]> {
+        self.point_styles.as_deref()
+    }
+
     /// Point list.
     pub(crate) fn points(&self) -> &[[f64; 2]] {
         &self.points

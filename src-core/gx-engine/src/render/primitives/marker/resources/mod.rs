@@ -311,7 +311,12 @@ impl MarkerRenderer {
                 })?,
             );
         }
-        let layout = FrameLayout::plan(&counts)?;
+        let styled = self
+            .entries
+            .iter()
+            .map(|entry| scene.get(entry.handle).map(|r| r.point_styles().is_some()))
+            .collect::<Result<Vec<_>, _>>()?;
+        let layout = FrameLayout::plan(&counts)?.with_attributes(&styled)?;
         stats.layout_rebuilds = 1;
         stats.markers = layout.total_points();
         if stats.markers == 0 {
@@ -420,6 +425,10 @@ impl MarkerRenderer {
                 descriptor.flags |= 2;
             }
 
+            if record.point_styles().is_some() {
+                descriptor.flags |= 4;
+                descriptor.pad0 = collection.attribute_base;
+            }
             let key = (scene.owner_id(), entry.handle.slot());
             let generation = entry.handle.generation_key();
             if self.ledger.get(&key).is_some_and(|facts| {
@@ -469,6 +478,55 @@ impl MarkerRenderer {
                 stats.descriptor_bytes +=
                     self.uploads
                         .stage_descriptor(queue, uploads, &layout, collection, &descriptor);
+                if let Some(attributes) = record.point_styles() {
+                    self.point_scratch.clear();
+                    let required = attributes
+                        .len()
+                        .checked_mul(super::descriptor::INSTANCE_STRIDE_BYTES as usize)
+                        .ok_or(MarkerError::LimitExceeded {
+                            resource: "marker attribute packing",
+                            required: u64::MAX,
+                            limit: usize::MAX as u64,
+                        })?;
+                    self.point_scratch.try_reserve(required).map_err(|_| {
+                        MarkerError::LimitExceeded {
+                            resource: "marker attribute allocation",
+                            required: required as u64,
+                            limit: usize::MAX as u64,
+                        }
+                    })?;
+                    for attribute in attributes {
+                        let size = size_px(attribute.size, geometry.dpi)?;
+                        check_size_budget(size, DEFAULT_BUDGET_PX)?;
+                        let edge = (attribute.style.linewidth_points * geometry.dpi / 72.0) as f32;
+                        if !edge.is_finite() {
+                            return Err(MarkerError::InvalidStyle {
+                                reason: "per-point edge width overflow",
+                            });
+                        }
+                        let mut point = InstanceDescriptor {
+                            size_px: size as f32,
+                            edge_px: edge,
+                            shape: geometry.shape.code(),
+                            ..InstanceDescriptor::default()
+                        };
+                        if let Some(face) = attribute.style.resolved_face() {
+                            point.fill = face;
+                            point.flags |= 1;
+                        }
+                        if let Some(edge) = attribute.style.resolved_edge() {
+                            point.stroke = edge;
+                            point.flags |= 2;
+                        }
+                        self.point_scratch.extend_from_slice(&point.to_bytes());
+                    }
+                    stats.descriptor_bytes += self.uploads.stage_attributes(
+                        queue,
+                        uploads,
+                        collection.attribute_base,
+                        &self.point_scratch,
+                    );
+                }
             }
 
             let uniform_changed =

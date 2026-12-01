@@ -62,7 +62,7 @@ fn style(size: f64, dpi: f64) -> TextStyle {
 #[pyclass(unsendable, module = "matplotlib_gx._native")]
 pub(crate) struct FigureRenderer {
     owner: Arc<()>,
-    #[cfg(feature = "scatter")]
+    #[cfg(feature = "render")]
     collection_owner: Option<Arc<()>>,
     image_owner: Option<Arc<()>>,
     fill_owner: Option<Arc<()>>,
@@ -90,7 +90,7 @@ impl FigureRenderer {
         }
         Ok(Self {
             owner: lines.owner.clone(),
-            #[cfg(feature = "scatter")]
+            #[cfg(feature = "render")]
             collection_owner: None,
             image_owner: None,
             fill_owner: None,
@@ -110,7 +110,7 @@ impl FigureRenderer {
             user_ids: Vec::new(),
         })
     }
-    #[cfg(feature = "scatter")]
+    #[cfg(feature = "render")]
     fn bind_collections(
         &mut self,
         collections: &crate::collections::CollectionSession,
@@ -245,14 +245,14 @@ impl FigureRenderer {
         if !Arc::ptr_eq(&self.owner, &lines.owner) || lines.store.stats().closed {
             return Err(runtime("foreign or closed line session"));
         }
-        #[cfg(feature = "scatter")]
+        #[cfg(feature = "render")]
         let collection_object = description.get_item("collections")?;
-        #[cfg(feature = "scatter")]
+        #[cfg(feature = "render")]
         let collection_authority = collection_object
             .as_ref()
             .map(|s| s.extract::<PyRef<'_, crate::collections::CollectionSession>>())
             .transpose()?;
-        #[cfg(feature = "scatter")]
+        #[cfg(feature = "render")]
         if let Some(collections) = collection_authority.as_ref() {
             collections.require_open()?;
             if !self
@@ -263,7 +263,7 @@ impl FigureRenderer {
                 return Err(runtime("foreign or unbound collection session"));
             }
         }
-        #[cfg(feature = "scatter")]
+        #[cfg(feature = "render")]
         let mut marker_requests = Vec::new();
         let image_object = description.get_item("images")?;
         let image_authority = image_object
@@ -351,7 +351,22 @@ impl FigureRenderer {
                         },
                         miter_limit: 4.0,
                     };
-                    user_specs.push((line, view, appearance));
+                    let dash = d
+                        .get_item("dash")?
+                        .map(|payload| -> PyResult<_> {
+                            let (offset, pattern): (f64, Vec<f64>) = payload.extract()?;
+                            matplotlib_gx_core::render::primitives::stroke::LineDash::new(
+                                &pattern,
+                                offset,
+                                appearance.cap,
+                                appearance.join,
+                                appearance.miter_limit,
+                            )
+                            .map(|dash| dash.with_device_limits())
+                            .map_err(value)
+                        })
+                        .transpose()?;
+                    user_specs.push((line, view, appearance, dash));
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Stroke(index),
                         clip: clipping,
@@ -369,7 +384,7 @@ impl FigureRenderer {
                         clip: clipping,
                     });
                 }
-                #[cfg(feature = "scatter")]
+                #[cfg(feature = "render")]
                 "marker" => {
                     use matplotlib_gx_core::{
                         render::chart::figure::FigureMarker, solve::LinearTransform,
@@ -526,7 +541,7 @@ impl FigureRenderer {
                 _ => return Err(value(format!("unsupported descriptor {kind}"))),
             }
         }
-        let user_ids: Vec<_> = user_specs.iter().map(|(line, _, _)| line.id()).collect();
+        let user_ids: Vec<_> = user_specs.iter().map(|(line, _, _, _)| line.id()).collect();
         let mut decoration_models = Vec::new();
         let mut next = u64::MAX;
         for (xy, color, width_points) in decorations {
@@ -561,20 +576,21 @@ impl FigureRenderer {
         let requests: Vec<_> = sources
             .iter()
             .map(|(user, index)| {
-                let (line, view, appearance) = if *user {
+                let (line, view, appearance, dash) = if *user {
                     user_specs[*index]
                 } else {
                     (
                         &decoration_models[*index],
                         display,
                         LineAppearance::default(),
+                        None,
                     )
                 };
                 LineRenderRequest {
                     line,
                     view,
                     appearance,
-                    dash: None,
+                    dash,
                 }
             })
             .collect();
@@ -612,7 +628,7 @@ impl FigureRenderer {
                     requests: &image_requests,
                 }
             }),
-            #[cfg(feature = "scatter")]
+            #[cfg(feature = "render")]
             markers: collection_authority.as_ref().map(|collections| {
                 matplotlib_gx_core::render::chart::figure::FigureMarkers {
                     scene: &collections.scene,
@@ -640,7 +656,7 @@ impl FigureRenderer {
         result.set_item("frame_count", self.frame_count)?;
         result.set_item("submissions", receipt.frame_submissions)?;
         result.set_item("command_buffers", receipt.command_buffers)?;
-        #[cfg(feature = "scatter")]
+        #[cfg(feature = "render")]
         if let Some(markers) = receipt.markers {
             result.set_item("marker_point_bytes", markers.point_bytes)?;
             result.set_item("marker_points_scanned", markers.points_scanned)?;

@@ -20,6 +20,8 @@ pub(crate) struct CollectionSlot {
     pub(crate) point_count: u32,
     /// Index of this collection's descriptor and uniform record.
     pub(crate) index: u32,
+    /// First optional per-point appearance record in the descriptor buffer.
+    pub(crate) attribute_base: u32,
 }
 
 /// One frame's complete layout.
@@ -67,6 +69,7 @@ impl FrameLayout {
                 point_base,
                 point_count: count,
                 index,
+                attribute_base: 0,
             });
         }
         let total_points = u64::from(base);
@@ -101,6 +104,38 @@ impl FrameLayout {
             descriptor_bytes,
             uniform_bytes,
         })
+    }
+
+    /// Add appearance records without changing any resident point ranges.
+    pub(crate) fn with_attributes(mut self, styled: &[bool]) -> Result<Self, MarkerError> {
+        let mut records = self.collections.len() as u64;
+        for (collection, enabled) in self.collections.iter_mut().zip(styled) {
+            if *enabled {
+                collection.attribute_base =
+                    u32::try_from(records).map_err(|_| MarkerError::LimitExceeded {
+                        resource: "marker attribute indices",
+                        required: records,
+                        limit: u64::from(u32::MAX),
+                    })?;
+                records += u64::from(collection.point_count);
+            }
+        }
+        if records > u64::from(u32::MAX) {
+            return Err(MarkerError::LimitExceeded {
+                resource: "marker attribute indices",
+                required: records,
+                limit: u64::from(u32::MAX),
+            });
+        }
+        self.descriptor_bytes =
+            records
+                .checked_mul(INSTANCE_STRIDE_BYTES)
+                .ok_or(MarkerError::LimitExceeded {
+                    resource: "marker attribute bytes",
+                    required: u64::MAX,
+                    limit: u64::MAX,
+                })?;
+        Ok(self)
     }
 
     /// Collections in painter order.

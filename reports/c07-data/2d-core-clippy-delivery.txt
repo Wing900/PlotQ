@@ -1,0 +1,3 @@
+    Blocking waiting for file lock on build directory
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error: could not compile `matplotlib-gx-core` (lib) due to 34 previous errors

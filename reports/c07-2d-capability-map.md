@@ -1,42 +1,33 @@
-# C07 Native Capability → Figure → Python Map
+# C07 二维能力总表（当前状态）
 
-Checkpoint after multiAxes `0c211b0`, scatter-native preparation `499415d`, and native mixed-Figure Marker integration (see `c07-mixed-figure-marker.md`). A native primitive's existence does not grant Python support. Column statuses are independent; only cited tests were run. No C09/C10 declarations are reopened.
+**COMMON_2D_LINEAR_FAMILIES_PASS；全部二维兼容与整体 C07 保持 OPEN。** 当前证据以 [二维综合交付](c07-2d-completion.md) 为准；历史报告保留其当时范围，不能覆盖此表。
 
-| Capability | Existing native authority | Ordered Figure integration | Standard Python connection | Default | Actual evidence / missing gate |
-|---|---|---|---|---|---|
-|Solid lines | `primitives/stroke`, owned Line2D/store | Stroke item, per-line independent LineView | `_LineAdapter` + standard setters | On for supported Line2D | Real render wheel36 product/35 binding at multiAxes; Figure12/selection3 native |
-|Stroke AA | Existing sampled line pipeline | sample4 attachments, once-per-pass resolve | FigureRenderer creates Msaa4 | **4x**, no silent downgrade | Native Figure MSAA/recovery and real-wheel heart comparison; coverage AA was not invented in Python |
-|Plain text | TextService + resident atlas/descriptor/store | Selective ordered Text items; legacy sample1 pipeline retained | Official Text layout + Rust metrics/glyphs | Supported plain regular font/quarter turns | Long-label sizing/rotation regions/lifecycle gate; arbitrary fonts/math/OR01 broader compatibility open |
-|Rectangular backgrounds | Dedicated `primitives/rect` | Ordered Rect, linear premultiplication on sRGB target | Figure/Axes background descriptors | On | Fractional native alpha/order + product axes; this does **not** expose general Patch Artist |
-|General fill | Rust-owned FillSession/FillScene/earcut; render includes gpu-fill | **Native ordered Fill connected**, independent views/shared upload/abort/commit, sample1/4, old depth retained | **Standard fill_between/fill_betweenx connected** for exact FillBetweenPolyCollection finite simple nondegenerate linear paths/uniform face/no visible edge; other Patch/PolyCollection/hole/self-crossing paths unsupported | On in render and scatter wheels for bounded profile |8 mandatory wheel GPU product methods; render-only8 (optional marker subcase absent), native Fill4 +Figure12/Image7/Marker5, legacy3CPU+5explicit combined-feature GPU PASS. reports/c07-standard-fill-between.md |
-|Image | Rust-owned ImageSession/ImageScene; render includes gpu-image | Native ordered Figure, sample1/4; independent transforms/shared upload/abort/commit | **Standard AxesImage/imshow connected**, nearest scalar f32 Normalize + standard LUT, uint8 RGB/RGBA, official setters | On in render and scatter wheels | Same delivery wheel12 mandatory GPU/7 owned ABI +36 drawing/9scatter/9bar/15collections/36binding PASS; render-only12+7 PASS. Mixed native7 and legacy28 CPU/5 explicit GPU rerun. reports/c07-standard-imshow.md |
-|Markers | MarkerScene/MarkerRenderer owns f64 data and separate revisions | Native ordered mixed Figure, independent transforms/shared upload token | **Optional scatter-feature standard PathCollection connected**, circle/square scalar geometry/uniform sRGB8 style | On when wheel built with scatter; render-only unchanged | Real wheel9 scatter/15 collection/36 original drawing/36 binding PASS; reports/c07-standard-scatter.md; Line2D markers and broader scatter semantics remain unsupported |
+入口保持 `matplotlib.use('module://matplotlib_gx.frontend.backend')`，使用官方 Figure/Axes/Artist/Setter。`render` 包含 Stroke/Text/Rect/Fill/Image/Marker；`scatter` 现为兼容别名。默认4×MSAA、离屏、显式独立 RGBA 读回；普通 draw 不读回或等待完成。
 
-## Scatter-first decision
+| 用户能力 | 当前可用范围与真实验收 | 尚未完成的范围 |
+|---|---|---|
+| plot / Line2D | 不透明实线、--/:/-.、官方 custom dash pattern（展开后<=16 intervals的现有shader ABI）、官方step Path、NaN/Inf断段、standard setters；原36项及新增综合16项 | 可见线条alpha<1、gapcolor/effects、任意pattern长度与更广保真 |
+| Line2D markers | canonical o/s/^/_/\|、full/none fillstyle、marker-only alpha、原始顶点采样；integer/list与float markevery对照官方helper；style/data/hidden/remove/reverse/DPI/clip | 其他glyph、自定义MarkerStyle transform、half fill |
+| scatter / PathCollection | scalar或逐点size/face/edge/linewidth、官方ScalarMappable cmap/clim；官方offset mask与非有限中心省略，同步筛选属性；1 instanced draw/collection，保持重叠顺序；稳定0上传、style/view不传坐标 | 任意glyph/marker transform、虚线edge、逐点AA、任意cycling长度（当前0/1/N） |
+| bar / barh | 正负尺寸、堆叠、更新；居中实线miter边框、空心/透明矩形；原9项GPU通过 | rotation/hatch、过厚/退化边框 |
+| imshow | nearest、有限scalar f32 + exact Normalize/标准LUT、uint8 RGB/RGBA、origin/extent/clim/cmap/alpha/set_data；原12产品+7ownedABI | mask/nonfinite像素、float RGB、其他插值/norm/customColorizer |
+| fill_between / fill_betweenx | 官方where/step/interpolate输出的有限简单非退化线性区域、统一face/alpha；新增不透明实线边框；原8项+综合混排 | 自交/零面积面、holes/compound/curves、hatch、逐面映射色 |
+| fill / Polygon / PathPatch | exact Polygon、单一简单线性PathPatch；face/opaque solid boundary、set_xy/set_path、hollow；CLOSEPOLY dummy忽略；首角miter修复有GPU红绿证据 | 曲线、复合/孔洞/自交面、alpha边框、其他Patch subclasses（StepPatch另列） |
+| PolyCollection / LineCollection | 简单线性区域face/edge/width按官方path次序循环、set_verts/set_segments、减少path/removal/close；原生owned Line/Fill复用 | scalar-mapped Poly/LineCollection、offset/per-path transforms、虚线collection |
+| hist | 官方binning/返回tuple与BarContainer children，实际像素/数量测试；条形更新沿已验收Rectangle setter | 尚未覆盖全部histtype、weights/density/units矩阵 |
+| stairs | exact StepPatch，有限单一线性path、baseline/fill、set_data与remove的GPU产品测试 | 多子路径/掩码断段及全部baseline组合 |
+| errorbar | 官方ErrorbarContainer、LineCollection + Line2D marker，x/y error/capsize/capthick、segments/style更新与remove的GPU测试 | asymmetric/lolims/uplims等尚未专门验收 |
+| stem / stackplot / boxplot | 官方容器children真实出图；stem marker更新、stackplot多区域；boxplot线条及例图patch_artist=True | 全参数矩阵、复杂统计样式、任意flier glyph |
+| Axes / Text / 多Figure | linear rectilinear；16种share模式、GridSpec/mosaic/twins/reverse、普通DejaVu Sans Regular文字、DPI/resize/lifecycle，原目录回归 | nonlinear/custom投影、math/annotations、复杂legend/colorbar、layout engines/inset/subfigures |
 
-Next family: standard `Axes.scatter` returns official `PathCollection`; do not implement scatter by creating many Line2D objects or converting every point through Python loops. Start with circle/square, scalar size, uniform face/edge style on linear rectilinear axes; larger semantics require dedicated gates rather than silent truncation or defaults. This is a proposed first integration domain, not an exposed backend promise.
+## 验收分母
 
-Existing MarkerScene owns points and stable owner/slot/generation handles, commits independent revisions, and lets view changes upload only transform uniforms. Reuse it. Missing connections:
+同一delivery wheel：**16综合2D /36原drawing /9scatter /8fill_between /9bar /12imshow+7owned image ABI /15collection ABI /36binding PASS**。部分目录复用已有测试并按新支持域调整拒绝fixture，独立总覆盖数不能简单相加当作无重复功能数。单独render wheel运行16综合方法，零skip、无缺失marker子场景。
 
-1. **Target compatibility: native connected.** Legacy marker retains4x Rgba8Unorm+Depth32Float/encoded output. Figure MarkerRenderer::new_for_target uses sample1/4 sRGB/no-depth and shared shader coverage with linear output. Mixed-target tests pass.
-2. **Per-collection transforms: native connected.** Additive FigureMarker supplies an independent transform per collection. Legacy shared-transform preparation delegates into the same internal implementation. View-only changes stage uniforms without point scans/uploads.
-3. **Unified transaction/order: native connected.** Mixed Figure preflight validates full handles/index coverage; shared FrameUploads/token prepares all collections, ordered Rect/Stroke/Text/Marker pass submits once and commits or aborts both owners. Hardware tests include partial prepare failure→cold-equivalent retry. Broader simultaneous text/marker failures/in-flight saturation remain separate acceptance.
-4. **Python ownership/schema: private ABI connected.** Optional bridge `scatter` feature exports Rust-owned CollectionSession with strict NumPy ownership, separate offset/style/geometry setters and optimistic commit revisions. Real-wheel15 required collection tests PASS; see `c07-owned-collection-boundary.md`. Native geometry changes no longer clone/scan points. FigureRenderer session authority/descriptors and official PathCollection adapter remain unconnected. Native sRGB8 colors and circle/square scalar geometry are explicit; masked/nonfinite coordinates are refused. Per-point/cmap/cycling semantics remain open.
-5. **Actual product gate.** Real wheel scatter/update/removal/clear/multiple Axes/DPI/clips/error/close, plus visible example. No acceptance transfer from standalone native tests.
+原生：Figure12、Image7、Fill4、Marker6真实GPU；Marker CPU48+2ignored（ignored未作为CPU或硬件通过数），dash CPU12。完整core lint仍FAIL34，诊断位于未修改文件；bridge scoped严格lint通过。source/artifact/inventory/log证据见综合报告。
 
-## Newly verified gaps / limits
+## 二维总体仍未交付的内容
 
-- Historical `partial_overlap_composites_in_point_order` fixture used6px squares separated16px and sampled empty space, and changed both point order and collection color. Corrected fixture uses32px overlapping squares, identical red-face/blue-edge style, only point order changes; exact pixel assertions pass natively and in independent official Agg reference. Engine order was not changed.
-- Official normalized MarkerStyle('^') bbox is1x1. Existing native `MarkerShape::visible_height` says1.5; independent reference pins the official fact. This helper/semantic discrepancy remains open; this checkpoint makes no triangle compatibility claim. Existing CPU tests repeating1.5 do not establish official parity.
-- Scalar uniform native collection style is not per-point color/size support. Opaque red/blue samples alone would hide repeated sRGB transfer; new native target tests include midgray and half-alpha gray over white/red.
-- Native marker library strict Clippy reports22 errors in unmodified3D/surface files; no exemptions. gpu-marker lib-test also warns about two unused existing FrameUploads test helpers. These are not full-library green gates.
+**contour/contourf、pcolor/pcolormesh、pie/Wedge/Ellipse等曲线Patch、复合孔洞与通用Path、任意marker、透明用户线条**仍开放。复杂Legend/Colorbar及非线性/自定义投影在原设计中分开登记。没有把这些项目移入“已完成”，也没有宣称全Matplotlib二维、全保真或性能达标。必做3D与输出/窗口/交互继续作为另外两部分，不能拿本轮二维目录通过替代。
 
-MultiAxes selected archived logs normalize trailing whitespace; original raw logs under output remain untouched. Previous render-only rebuilt wheel is documented in `c07-mixed-figure-marker.md` (36 product/35 binding PASS). Latest optional scatter-feature ABI wheel is documented in `c07-owned-collection-boundary.md` (15 collection/36 product/36 binding PASS); gpu-marker remains absent from `render` alone but is enabled by `scatter`. Neither wheel connects standard Python scatter yet. Strict mixed gpu-marker,text library lint previously reported34 diagnostics in unmodified files; different feature combinations cannot be compared by raw count as baseline equality. Current bridge scoped strict render/scatter lint passes without claiming full-core green.
-
-## Standard scatter checkpoint
-
-FigureRenderer now binds the collection owner once, borrows typed frame authority, validates marker IDs/ranges and invokes the mixed native pass. Official PathCollection adapter uses strong offsets identity, scalar styles/geometry and independent affine offset transforms.9 required product methods pass; only finite/unmasked scalar circle/square profile accepted. Earlier “unconnected” descriptions above record prior checkpoints and are superseded for this bounded profile by reports/c07-standard-scatter.md. C07 overall open.
-
-## Bounded bar borders
-
-Centered solid miter rectangular border now connected with existing Rect strips.9 required bar product methods PASS; width_px <= min(display width,height), nondegenerate only, native linear-light alpha corners blend once. reports/c07-bar-borders.md supersedes prior border refusal only for this domain. General Fill remains unconnected.
+历史来源：[原始绘图设计](c07-python-drawing-design.md)、[多Axes](c07-multiaxes.md)、[scatter首版](c07-standard-scatter.md)、[imshow首版](c07-standard-imshow.md)、[fill_between首版](c07-standard-fill-between.md)。

@@ -503,3 +503,115 @@ fn figure_markers_clip_resize_and_empty_selection() {
             .all(|&b| b == 255)
     );
 }
+
+#[test]
+fn figure_vector_marker_attributes_residency_order_and_abort() {
+    use matplotlib_gx_core::render::primitives::marker::MarkerPointStyle;
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let (mut gpu, mut service) = setup(aa);
+        let mut scene = MarkerScene::new();
+        let a = scene
+            .insert(
+                vec![[0.5, 0.5], [0.5, 0.5], [1.5, 0.5]],
+                MarkerGeometry {
+                    shape: MarkerShape::Square,
+                    size: 400.,
+                    dpi: 72.,
+                },
+                MarkerStyle::filled(MarkerColor::new(0, 0, 0, 255)),
+            )
+            .expect("scene");
+        let style = |size, r, g, b, alpha| MarkerPointStyle {
+            size,
+            style: MarkerStyle::filled(MarkerColor::new(r, g, b, alpha)),
+        };
+        let attributes = vec![
+            style(900., 255, 0, 0, 255),
+            style(100., 0, 0, 255, 128),
+            style(400., 0, 255, 0, 255),
+        ];
+        scene
+            .set_point_styles(a, None, attributes.clone())
+            .expect("attributes");
+        let b = insert(&mut scene, [0, 0, 255]);
+        let requests = [
+            FigureMarker {
+                handle: a,
+                transform: view(false),
+            },
+            FigureMarker {
+                handle: b,
+                transform: view(true),
+            },
+        ];
+        let items = [
+            item(FigurePrimitive::Marker(0)),
+            item(FigurePrimitive::Marker(1)),
+        ];
+        draw(&mut gpu, &mut service, &scene, &requests, &items);
+        let center = pixel(&mut gpu, 32, 32);
+        assert!(
+            center[0].abs_diff(187) <= 2 && center[2].abs_diff(188) <= 2,
+            "{center:?}"
+        );
+        assert_eq!(pixel(&mut gpu, 43, 32), [255, 0, 0, 255]);
+        let stable = draw(&mut gpu, &mut service, &scene, &requests, &items)
+            .markers
+            .expect("stats");
+        assert_eq!(stable.upload_bytes(), 0);
+        let revision = scene.data_revision(a).expect("revision");
+        assert!(
+            scene
+                .set_point_styles(a, None, vec![style(10., 0, 0, 0, 255)])
+                .is_err()
+        );
+        assert_eq!(scene.data_revision(a).expect("revision"), revision);
+        scene
+            .set_point_styles(
+                a,
+                None,
+                vec![
+                    style(900., 0, 255, 0, 255),
+                    style(100., 0, 0, 255, 128),
+                    style(400., 0, 255, 0, 255),
+                ],
+            )
+            .expect("restyle");
+        let old = gpu.readback().expect("old").rgba;
+        let bad = [
+            requests[0],
+            FigureMarker {
+                handle: b,
+                transform: LinearTransform::new([1e12, 1e12 + 1.], [0., 1.], [128., 64.])
+                    .expect("bad view"),
+            },
+        ];
+        assert!(
+            gpu.draw_figure_with_markers(
+                FigureFrame {
+                    strokes: &[],
+                    labels: &[],
+                    items: &items
+                },
+                &mut service,
+                FigureMarkers {
+                    scene: &scene,
+                    requests: &bad
+                }
+            )
+            .is_err()
+        );
+        assert_eq!(gpu.readback().expect("after abort").rgba, old);
+        draw(&mut gpu, &mut service, &scene, &requests, &items);
+        let result = gpu.readback().expect("retry").rgba;
+        let (mut cold, mut cold_service) = setup(aa);
+        draw(&mut cold, &mut cold_service, &scene, &requests, &items);
+        assert_eq!(result, cold.readback().expect("cold").rgba);
+        scene.set_point_styles(a, None, attributes).expect("style");
+        let stats = draw(&mut gpu, &mut service, &scene, &requests, &items)
+            .markers
+            .expect("stats");
+        assert_eq!(stats.point_bytes, 0);
+        assert!(stats.descriptor_bytes >= 3 * 64);
+    }
+}

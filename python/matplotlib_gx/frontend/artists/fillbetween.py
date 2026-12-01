@@ -22,9 +22,8 @@ def profile(artist):
     faces = artist.get_facecolors()
     if len(faces) != 1 or not np.isfinite(faces).all() or np.any((faces < 0) | (faces > 1)):
         raise UnsupportedProfileError('GX fill requires one uniform finite facecolor')
-    edges = artist.get_edgecolors()
-    if len(edges) and np.any(edges[:, 3] > 0) and np.any(artist.get_linewidths() > 0):
-        raise UnsupportedProfileError('GX fill profile excludes visible polygon edges')
+    if any(dash[1] is not None for dash in artist.get_linestyles()):
+        raise UnsupportedProfileError('GX fill profile excludes dashed polygon edges')
     if not np.all(artist.get_antialiaseds()):
         raise UnsupportedProfileError('GX fill requires antialiasing enabled')
     offsets = artist.get_offsets()

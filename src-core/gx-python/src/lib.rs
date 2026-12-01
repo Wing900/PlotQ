@@ -5,7 +5,7 @@
 use pyo3::prelude::*;
 
 mod bindings;
-#[cfg(feature = "scatter")]
+#[cfg(feature = "render")]
 mod collections;
 #[cfg(feature = "render")]
 mod fills;
@@ -23,7 +23,7 @@ pub mod store;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_class::<bindings::LineSession>()?;
-    #[cfg(feature = "scatter")]
+    #[cfg(feature = "render")]
     module.add_class::<collections::CollectionSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<rendering::FigureRenderer>()?;

@@ -1,0 +1,32 @@
+test_boxplot_and_mixed_gallery_clear_close (test_2d_c07_product.TwoDContracts.test_boxplot_and_mixed_gallery_clear_close) ... ok
+test_hist_stem_and_stackplot_standard_containers (test_2d_c07_product.TwoDContracts.test_hist_stem_and_stackplot_standard_containers) ... ok
+test_line_markers_official_returns_updates_and_residency (test_2d_c07_product.TwoDContracts.test_line_markers_official_returns_updates_and_residency) ... ok
+test_linecollection_errorbar_and_set_segments (test_2d_c07_product.TwoDContracts.test_linecollection_errorbar_and_set_segments) ... ok
+test_marker_sampling_reverse_resize_hidden_and_rollback (test_2d_c07_product.TwoDContracts.test_marker_sampling_reverse_resize_hidden_and_rollback) ... ok
+test_path_rejection_preserves_pixels_and_recovers (test_2d_c07_product.TwoDContracts.test_path_rejection_preserves_pixels_and_recovers) ... ok
+test_polygon_fill_boundary_update_and_pathpatch (test_2d_c07_product.TwoDContracts.test_polygon_fill_boundary_update_and_pathpatch) ... ok
+test_standard_dashes_scaling_updates_and_no_coordinate_recopy (test_2d_c07_product.TwoDContracts.test_standard_dashes_scaling_updates_and_no_coordinate_recopy) ... ok
+test_step_markers_original_vertices_markevery_and_gaps (test_2d_c07_product.TwoDContracts.test_step_markers_original_vertices_markevery_and_gaps) ... ok
+test_vector_scatter_colors_sizes_cmap_and_residency (test_2d_c07_product.TwoDContracts.test_vector_scatter_colors_sizes_cmap_and_residency) ... ERROR
+test_vector_scatter_order_mask_and_invalid_style_retry (test_2d_c07_product.TwoDContracts.test_vector_scatter_order_mask_and_invalid_style_retry) ... ok
+
+======================================================================
+ERROR: test_vector_scatter_colors_sizes_cmap_and_residency (test_2d_c07_product.TwoDContracts.test_vector_scatter_colors_sizes_cmap_and_residency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_2d_c07_product.py", line 159, in test_vector_scatter_colors_sizes_cmap_and_residency
+    fig.canvas.draw()
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\artifact-003\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\artifact-003\artifact\matplotlib_gx\frontend\semantics.py", line 141, in validate_support
+    collection_profile(collection, figure.dpi, vector=True)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\artifact-003\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 49, in profile
+    _fail('dashed edges are unsupported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-2d-completion\artifact-003\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 14, in _fail
+    raise UnsupportedProfileError('GX scatter profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX scatter profile: dashed edges are unsupported
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.438s
+
+FAILED (errors=1)

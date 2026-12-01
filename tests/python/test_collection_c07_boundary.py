@@ -133,7 +133,7 @@ class CollectionBoundaryContracts(unittest.TestCase):
     def test_unsupported_shape_bad_geometry_and_style_atomic(self):
         cid = self.create()
         before = self.session.info(cid)
-        for shape, size, dpi in [('^', 36., 72.), ('o', -1., 72.),
+        for shape, size, dpi in [('D', 36., 72.), ('o', -1., 72.),
                                   ('s', np.inf, 72.), ('o', 1., 0.)]:
             with self.assertRaises(ValueError):
                 self.session.set_geometry(cid, before['revision'], shape, size, dpi)
@@ -147,7 +147,7 @@ class CollectionBoundaryContracts(unittest.TestCase):
         self.assertEqual(zero['size'], 0.)
     def test_create_failures_preserve_ids_and_all_counters(self):
         original = self.session.stats()
-        for kwargs in [dict(geometry=('^', 36., 72.)),
+        for kwargs in [dict(geometry=('D', 36., 72.)),
                        dict(geometry=('o', np.nan, 72.)),
                        dict(linewidth=-1.), dict(face=(256, 0, 0, 255))]:
             with self.assertRaises((ValueError, OverflowError)):

@@ -1,4 +1,4 @@
-﻿//! Dash parameters, validation, unit conversion and cache keys.
+//! Dash parameters, validation, unit conversion and cache keys.
 //!
 //! The authoritative semantics are Matplotlib 3.11.2 / Agg:
 //! - pattern and offset are supplied in typographic points;
@@ -57,6 +57,7 @@ pub struct LineDash {
     interval_count: u8,
     offset_points: f64,
     offset_period_points: f64,
+    device_bounded: bool,
     cap: LineCap,
     join: LineJoin,
     miter_limit: f32,
@@ -137,10 +138,20 @@ impl LineDash {
             })?,
             offset_points,
             offset_period_points: original_period_points,
+            device_bounded: false,
             cap,
             join,
             miter_limit,
         })
+    }
+
+    /// Use actual device/index capacity instead of legacy fixed geometry caps.
+    ///
+    /// The renderer supplies limits at prepare; float phase-error checks remain.
+    /// This additive opt-in leaves existing native entrypoints unchanged.
+    pub fn with_device_limits(mut self) -> Self {
+        self.device_bounded = true;
+        self
     }
 
     /// Borrow the expanded on/off interval lengths in points.
@@ -261,6 +272,8 @@ impl LineDash {
             cap: self.cap,
             join: self.join,
             miter_limit: self.miter_limit,
+            vertex_limit: MAX_DASH_VERTICES,
+            screen_limit: MAX_DASH_SCREEN_LENGTH_PX,
         })
     }
 }
@@ -277,6 +290,8 @@ pub(crate) struct ScaledDash {
     pub(crate) cap: LineCap,
     pub(crate) join: LineJoin,
     pub(crate) miter_limit: f32,
+    pub(crate) vertex_limit: u64,
+    pub(crate) screen_limit: f64,
 }
 
 impl ScaledDash {
@@ -308,15 +323,21 @@ impl ScaledDash {
                 budget_px: MAX_DASH_PHASE_ERROR_PX,
             });
         }
-        if screen_length > MAX_DASH_SCREEN_LENGTH_PX {
+        if screen_length > self.screen_limit {
             return Err(LineError::LimitExceeded {
                 resource: "dash screen length",
                 required: screen_length.ceil() as u64,
-                limit: MAX_DASH_SCREEN_LENGTH_PX as u64,
+                limit: self.screen_limit as u64,
             });
         }
         let chunks = ((point_count.saturating_add(255)) / 256) as f64 + 8.0;
-        let phase_error = f64::from(f32::EPSILON) * chunks * f64::from(self.period_px) * 2.0;
+        let segment_rounding = if self.screen_limit == f64::MAX {
+            screen_length * 2.0
+        } else {
+            0.0
+        };
+        let phase_error =
+            f64::from(f32::EPSILON) * (chunks * f64::from(self.period_px) * 2.0 + segment_rounding);
         if !phase_error.is_finite() || phase_error > MAX_DASH_PHASE_ERROR_PX {
             return Err(LineError::PrecisionBudgetExceeded {
                 error_px: phase_error,
@@ -354,7 +375,7 @@ impl ScaledDash {
             return Err(LineError::LimitExceeded {
                 resource: "dash pieces",
                 required: u64::MAX,
-                limit: MAX_DASH_VERTICES,
+                limit: self.vertex_limit,
             });
         }
         let body_pieces = body_pieces_f64 as u64;
@@ -371,7 +392,7 @@ impl ScaledDash {
         let body = body_pieces.checked_mul(6).ok_or(LineError::LimitExceeded {
             resource: "dash body vertices",
             required: u64::MAX,
-            limit: MAX_DASH_VERTICES,
+            limit: self.vertex_limit,
         })?;
         let cap_pieces = phase_pieces
             .checked_add(run_count as u64)
@@ -379,14 +400,14 @@ impl ScaledDash {
             .ok_or(LineError::LimitExceeded {
                 resource: "dash cap vertices",
                 required: u64::MAX,
-                limit: MAX_DASH_VERTICES,
+                limit: self.vertex_limit,
             })?;
         let caps = cap_pieces
             .checked_mul(cap_cost)
             .ok_or(LineError::LimitExceeded {
                 resource: "dash cap vertices",
                 required: u64::MAX,
-                limit: MAX_DASH_VERTICES,
+                limit: self.vertex_limit,
             })?;
         let joins =
             (point_count as u64)
@@ -394,7 +415,7 @@ impl ScaledDash {
                 .ok_or(LineError::LimitExceeded {
                     resource: "dash join vertices",
                     required: u64::MAX,
-                    limit: MAX_DASH_VERTICES,
+                    limit: self.vertex_limit,
                 })?;
         let bound = body
             .checked_add(caps)
@@ -402,13 +423,13 @@ impl ScaledDash {
             .ok_or(LineError::LimitExceeded {
                 resource: "dash vertices",
                 required: u64::MAX,
-                limit: MAX_DASH_VERTICES,
+                limit: self.vertex_limit,
             })?;
-        if bound > MAX_DASH_VERTICES {
+        if bound > self.vertex_limit {
             return Err(LineError::LimitExceeded {
                 resource: "dash vertices",
                 required: bound,
-                limit: MAX_DASH_VERTICES,
+                limit: self.vertex_limit,
             });
         }
         Ok(bound.max(6))
@@ -499,6 +520,33 @@ mod tests {
     };
     use crate::model::Revision;
     use crate::render::primitives::stroke::{LineCap, LineJoin};
+
+    #[test]
+    fn device_dash_capacity_bypasses_legacy_caps_but_keeps_phase_budget()
+    -> Result<(), Box<dyn std::error::Error>> {
+        let request = LineDash::new(&[1., 1.], 0., LineCap::Butt, LineJoin::Miter, 4.)?;
+        assert!(!request.device_bounded);
+        assert!(request.with_device_limits().device_bounded);
+        let mut scaled = request.scale(1., 72., 0.5)?;
+        assert!(scaled.vertex_bound(1_000_000, 1, 0., [1., 1.]).is_err());
+        assert!(scaled.vertex_bound(2, 1, 2_000_000., [1., 1.]).is_err());
+        scaled.vertex_limit = 20_000_000;
+        scaled.screen_limit = f64::MAX;
+        assert!(scaled.vertex_bound(1_000_000, 1, 0., [1., 1.])? > super::MAX_DASH_VERTICES);
+        assert!(matches!(
+            scaled.vertex_bound(2, 1, 2_000_000., [1., 1.]),
+            Err(super::LineError::PrecisionBudgetExceeded { .. })
+        ));
+        scaled.vertex_limit = 100;
+        assert!(scaled.vertex_bound(1000, 1, 0., [1., 1.]).is_err());
+        let mut imprecise =
+            LineDash::new(&[10_000., 10_000.], 0., LineCap::Butt, LineJoin::Miter, 4.)?
+                .scale(1., 72., 0.5)?;
+        imprecise.vertex_limit = u64::from(u32::MAX);
+        imprecise.screen_limit = f64::MAX;
+        assert!(imprecise.vertex_bound(1_000_000, 1, 0., [1., 1.]).is_err());
+        Ok(())
+    }
 
     fn dash(pattern: &[f64], offset: f64) -> Result<LineDash, Box<dyn std::error::Error>> {
         Ok(LineDash::new(

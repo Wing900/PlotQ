@@ -14,7 +14,7 @@ from matplotlib_gx import _native
 class _LineAdapter:
     """Private future Canvas hook; callers continue using standard Setters."""
 
-    def __init__(self, artist: Line2D, session: _native.LineSession):
+    def __init__(self, artist: Line2D, session: _native.LineSession, *, canvas_markers=False):
         if type(artist) is not Line2D:
             raise TypeError("GX line adapter requires an exact matplotlib.lines.Line2D")
         self._artist = artist
@@ -24,6 +24,7 @@ class _LineAdapter:
         self._path = None
         self._style = None
         self._closed = False
+        self._canvas_markers = canvas_markers
 
     def sync(self) -> int:
         """Commit changed processed data/style; cache only successful commits.
@@ -36,12 +37,12 @@ class _LineAdapter:
         if self._session.stats()["closed"]:
             raise RuntimeError("GX line session is closed")
         artist = self._artist
-        if artist.get_drawstyle() != "default":
-            raise ValueError("GX line adapter supports only default drawstyle")
-        if artist.get_linestyle() not in ("-", "None"):
-            raise ValueError("GX line adapter supports only solid or no-line linestyle")
-        if artist.get_marker() not in (None, "None", "", " "):
-            raise ValueError("GX line adapter does not yet support markers")
+        if not self._canvas_markers and artist.get_drawstyle() != "default":
+            raise ValueError("GX standalone line adapter supports only default drawstyle")
+        if not self._canvas_markers and artist.get_linestyle() not in ("-", "None"):
+            raise ValueError("GX standalone line adapter supports only solid or no-line linestyle")
+        if not self._canvas_markers and artist.get_marker() not in (None, "None", "", " "):
+            raise ValueError("GX standalone line adapter requires separate marker dispatch")
         style = (
             to_rgba(artist.get_color(), artist.get_alpha()),
             artist.get_linewidth(),

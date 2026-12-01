@@ -218,6 +218,28 @@ impl Uploads {
         INSTANCE_STRIDE_BYTES
     }
 
+    /// Stage optional per-point appearance records in the descriptor buffer.
+    pub(crate) fn stage_attributes(
+        &mut self,
+        queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
+        base: u32,
+        bytes: &[u8],
+    ) -> u64 {
+        if let Some(buffer) = self.descriptors.raw()
+            && !bytes.is_empty()
+        {
+            uploads.write(
+                queue,
+                buffer,
+                u64::from(base) * INSTANCE_STRIDE_BYTES,
+                bytes,
+            );
+            return bytes.len() as u64;
+        }
+        0
+    }
+
     /// Stage one collection's uniform record.
     pub(crate) fn stage_uniform(
         &mut self,

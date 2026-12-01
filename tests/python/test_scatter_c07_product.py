@@ -109,7 +109,7 @@ class ScatterContracts(unittest.TestCase):
         artist = ax.scatter([.25, .75], [.5, .5], color='red')
         fig.canvas.draw()
         old = fig.canvas.buffer_rgba()
-        artist.set_sizes([20, 30])
+        artist.set_sizes([20, 30, 40])
         with self.assertRaises(UnsupportedProfileError):
             fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
@@ -119,9 +119,10 @@ class ScatterContracts(unittest.TestCase):
             fig.canvas.draw()
         marker = MarkerStyle('o')
         artist.set_paths([marker.get_path().transformed(marker.get_transform())])
-        artist.set_offsets([[np.nan, 0.]])
+        artist.set_linewidths([np.nan])
         with self.assertRaises((ValueError, UnsupportedProfileError)):
             fig.canvas.draw()
+        artist.set_linewidths([1.])
         artist.set_offsets([[.5, .5]])
         fig.canvas.draw()
         self.color(fig, ax, (.5, .5), [255, 0, 0])
@@ -167,8 +168,8 @@ class ScatterContracts(unittest.TestCase):
         fig.canvas.draw()
         old = fig.canvas.buffer_rgba()
         mutations = [
-            (lambda: artist.set_facecolors(['red', 'blue']), lambda: artist.set_facecolors('red')),
-            (lambda: artist.set_array(np.array([.1, .2])), lambda: artist.set_array(None)),
+            (lambda: artist.set_hatch('x'), lambda: artist.set_hatch(None)),
+            (lambda: artist.set_sizes([np.inf]), lambda: artist.set_sizes([36])),
             (lambda: artist.set_antialiased(False), lambda: artist.set_antialiased(True)),
             (lambda: artist.set_rasterized(True), lambda: artist.set_rasterized(False)),
             (lambda: artist.set_agg_filter(lambda image, dpi: image), lambda: artist.set_agg_filter(None)),
@@ -179,11 +180,13 @@ class ScatterContracts(unittest.TestCase):
                 fig.canvas.draw()
             np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
             restore()
+        # Historical test identity retained; masks/colors are now supported.
         masked = ax.scatter(np.ma.array([.5, .6], mask=[True, False]), [.4, .6])
-        with self.assertRaises(UnsupportedProfileError):
-            fig.canvas.draw()
-        np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
+        fig.canvas.draw()
+        self.assertEqual(fig.canvas._gx_collections.stats()['live_points'], 3)
         masked.remove()
+        fig.canvas.draw()
+        np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)
         fig.canvas.draw()
 
     def test_missing_foreign_duplicate_native_authority_preserves_frame(self):

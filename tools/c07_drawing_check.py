@@ -14,8 +14,8 @@ def inventory():
     return sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
 
 
-def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=False):
-    if sum((scatter, bars, images, fills)) > 1:
+def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=False, two_d=False):
+    if sum((scatter, bars, images, fills, two_d)) > 1:
         raise ValueError('select one product catalog')
     expected = ROOT / ".venv-baseline/Scripts/python.exe"
     if Path(sys.executable).resolve() != expected.resolve():
@@ -27,7 +27,8 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
                MPLBACKEND="module://matplotlib_gx.frontend.backend")
-    pattern = ('test_fill_between_c07_*.py' if fills else
+    pattern = ('test_2d_c07_*.py' if two_d else
+               'test_fill_between_c07_*.py' if fills else
                'test_imshow_c07_*.py' if images else
                'test_bar_c07_*.py' if bars else
                'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py')
@@ -125,6 +126,26 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
     )
     if fills:
         essentials = all(f'(test_fill_between_c07_product.FillBetweenContracts.{name}) ... ok' in log for name in required_fills)
+    required_2d = (
+        'test_line_markers_official_returns_updates_and_residency',
+        'test_step_markers_original_vertices_markevery_and_gaps',
+        'test_marker_sampling_reverse_resize_hidden_and_rollback',
+        'test_polygon_fill_boundary_update_and_pathpatch',
+        'test_linecollection_errorbar_and_set_segments',
+        'test_hist_stem_and_stackplot_standard_containers',
+        'test_boxplot_and_mixed_gallery_clear_close',
+        'test_standard_dashes_scaling_updates_and_no_coordinate_recopy',
+        'test_line_alpha_and_markerstyle_transform_refusal',
+        'test_vector_scatter_colors_sizes_cmap_and_residency',
+        'test_vector_scatter_order_mask_and_invalid_style_retry',
+        'test_stairs_and_polycollection_updates',
+        'test_initial_masked_scatter_omits_matching_sizes_and_colors',
+        'test_owned_point_styles_dtype_strides_atomic_and_budget',
+        'test_path_rejection_preserves_pixels_and_recovers',
+        'test_closed_polygon_first_corner_miter_and_hollow',
+    )
+    if two_d:
+        essentials = all(f'(test_2d_c07_product.TwoDContracts.{name}) ... ok' in log for name in required_2d)
     boundary_code = 0
     boundary_count = 0
     if images:
@@ -150,15 +171,17 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
             not all(f'(test_image_c07_boundary.ImageBoundary.{name}) ... ok' in boundary_log for name in boundary_required))
         print(boundary_log, end='')
     after = inventory()
-    minimum = 8 if fills else 12 if images else 9 if bars else 9 if scatter else 36
+    minimum = len(required_2d) if two_d else 8 if fills else 12 if images else 9 if bars else 9 if scatter else 36
     code = result.returncode or boundary_code or int(count < minimum or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, image_boundary_test_count=boundary_count, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
-                    profile=('offscreen simple uniform face-only FillBetweenPolyCollection' if fills else
+                    profile=('offscreen integrated common 2D linear paths, markers, vector scatter and containers' if two_d else
+                             'offscreen simple uniform FillBetweenPolyCollection with solid borders' if fills else
                              'offscreen nearest scalar Normalize/LUT and uint8 RGB/RGBA AxesImage' if images else
                              'offscreen axis-aligned filled Rectangle/bar/barh' if bars else
                              'offscreen circle/square uniform scalar PathCollection' if scatter else
                              'offscreen linear opaque solid Line2D + native axes/text/rect'),
+                    required_2d_tests=list(required_2d) if two_d else [],
                     required_scatter_tests=list(required) if scatter else [],
                     required_image_tests=list(required_images) if images else [],
                     required_fill_tests=list(required_fills) if fills else [],
@@ -181,8 +204,9 @@ def main():
     group.add_argument('--bars', action='store_true', help='require rectangular bar product catalog')
     group.add_argument('--images', action='store_true', help='require standard imshow product catalog')
     group.add_argument('--fills', action='store_true', help='require standard fill_between product catalog')
+    group.add_argument('--two-d', action='store_true', help='require integrated common 2D families and vector style catalog')
     args = parser.parse_args()
-    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars, images=args.images, fills=args.fills)
+    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars, images=args.images, fills=args.fills, two_d=args.two_d)
 
 
 if __name__ == "__main__":

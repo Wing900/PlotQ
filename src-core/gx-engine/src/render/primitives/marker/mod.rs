@@ -33,6 +33,7 @@
 //! | rectangle clip | supported (scissor) |
 //! | anchor-local error above 0.01 px | typed reject |
 
+pub mod attributes;
 pub mod descriptor;
 pub mod error;
 pub mod pipeline;
@@ -42,6 +43,7 @@ pub mod scene;
 pub mod shape;
 pub mod style;
 
+pub use attributes::MarkerPointStyle;
 pub use descriptor::{
     CollectionUniform, INSTANCE_STRIDE_BYTES, InstanceDescriptor, UNIFORM_STRIDE_BYTES,
 };

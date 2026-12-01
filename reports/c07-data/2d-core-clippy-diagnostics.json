@@ -1,0 +1,172 @@
+[
+  {
+    "code": "clippy::empty_line_after_doc_comments",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs",
+    "message": "empty line after doc comment"
+  },
+  {
+    "code": "clippy::expect_used",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\descriptor.rs",
+    "message": "used `expect()` on an `Option` value"
+  },
+  {
+    "code": "clippy::manual_slice_fill",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\encode.rs",
+    "message": "manually filling a slice"
+  },
+  {
+    "code": "clippy::collapsible_if",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay_glyphs.rs",
+    "message": "this `if` statement can be collapsed"
+  },
+  {
+    "code": "clippy::expect_used",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\overlay.rs",
+    "message": "used `expect()` on an `Option` value"
+  },
+  {
+    "code": "clippy::too_many_arguments",
+    "path": "src-core\\gx-engine\\src\\render\\primitives\\text\\resident\\rotate.rs",
+    "message": "this function has too many arguments (8/7)"
+  },
+  {
+    "code": "clippy::collapsible_if",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\draw.rs",
+    "message": "this `if` statement can be collapsed"
+  },
+  {
+    "code": "clippy::expect_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs",
+    "message": "used `expect()` on an `Option` value"
+  },
+  {
+    "code": "clippy::expect_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\line3d.rs",
+    "message": "used `expect()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::collapsible_if",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "this `if` statement can be collapsed"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::question_mark",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\offscreen\\resident_text.rs",
+    "message": "this `let...else` may be rewritten with the `?` operator"
+  },
+  {
+    "code": "clippy::let_unit_value",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\depth_route.rs",
+    "message": "this let-binding has unit value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scatter3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::unwrap_used",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\scene3d.rs",
+    "message": "used `unwrap()` on an `Option` value"
+  },
+  {
+    "code": "clippy::collapsible_if",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs",
+    "message": "this `if` statement can be collapsed"
+  },
+  {
+    "code": "clippy::needless_option_as_deref",
+    "path": "src-core\\gx-engine\\src\\render\\backends\\surface\\mod.rs",
+    "message": "derefed type is same as origin"
+  },
+  {
+    "code": "clippy::type_complexity",
+    "path": "src-core\\gx-engine\\src\\text\\service.rs",
+    "message": "very complex type used. Consider factoring parts into `type` definitions"
+  },
+  {
+    "code": "clippy::expect_used",
+    "path": "src-core\\gx-engine\\src\\text\\service.rs",
+    "message": "used `expect()` on an `Option` value"
+  }
+]

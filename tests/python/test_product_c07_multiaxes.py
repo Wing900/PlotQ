@@ -221,7 +221,7 @@ class MultiAxesContracts(unittest.TestCase):
         old = fig.canvas.buffer_rgba()
         count = fig.canvas._gx_renderer.stats()["frame_count"]
         axs[0].lines[0].set_color("blue")
-        axs[1].lines[0].set_marker("o")
+        axs[1].lines[0].set_marker("+")
         with self.assertRaises(ValueError):
             fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(), old)

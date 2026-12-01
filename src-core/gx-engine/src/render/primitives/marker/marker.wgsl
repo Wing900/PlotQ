@@ -124,15 +124,23 @@ fn vs_main(
     @builtin(vertex_index) vertex_index: u32,
     @builtin(instance_index) instance_index: u32,
 ) -> VsOut {
-    let instance = instances[vertex_index / 4u];
-    let u = uniforms[instance.uniform_index];
+    let collection = instances[vertex_index / 4u];
+    let u = uniforms[collection.uniform_index];
+    var instance = collection;
+    if (collection.flags & 4u) != 0u {
+        instance = instances[collection.pad0 + instance_index];
+    }
 
     // `instance_index` is the point index inside this collection; `vertex_index / 4`
     // selected the collection. The two never share a value.
-    let local_data = points[instance.point_base + instance_index];
+    let local_data = points[collection.point_base + instance_index];
     let centre = u.display_anchor + local_data * u.scale;
 
-    let local = corner(vertex_index % 4u) * u.half_extent_px;
+    var half_extent = u.half_extent_px;
+    if (collection.flags & 4u) != 0u {
+        half_extent = instance.size_px * 0.7071067811865476 + instance.edge_px * 0.5 + u.aa_px;
+    }
+    let local = corner(vertex_index % 4u) * half_extent;
     let screen = centre + local;
 
     var out: VsOut;
@@ -213,13 +221,18 @@ fn shade(in: VsOut, encode_srgb: bool) -> vec4<f32> {
     let distance = shape_distance(in.shape, in.local, in.size_px);
 
     var fill_alpha = 0.0;
-    if ((in.flags & FLAG_FILL) != 0u) {
+    if ((in.flags & FLAG_FILL) != 0u && in.shape < 3u) {
         fill_alpha = coverage(distance, aa, in.shape) * in.fill.a;
     }
 
     var stroke_alpha = 0.0;
     if ((in.flags & FLAG_STROKE) != 0u && in.edge_px > 0.0) {
-        let band = abs(distance) - in.edge_px * 0.5;
+        var band = abs(distance) - in.edge_px * 0.5;
+        if (in.shape == 3u) {
+            band = max(abs(in.local.y) - in.edge_px * 0.5, abs(in.local.x) - in.size_px * 0.5);
+        } else if (in.shape == 4u) {
+            band = max(abs(in.local.x) - in.edge_px * 0.5, abs(in.local.y) - in.size_px * 0.5);
+        }
         stroke_alpha = coverage(band, aa, in.shape) * in.stroke.a;
     }
 
