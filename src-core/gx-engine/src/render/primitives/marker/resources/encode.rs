@@ -16,6 +16,7 @@ pub(crate) struct PreparedCollection {
     pub(crate) index: u32,
     /// Real number of points, used as the instance count.
     pub(crate) points: u32,
+    pub(crate) alternate: Option<u32>,
     /// Resolved scissor for this collection.
     pub(crate) clip: ScissorAction,
 }
@@ -25,6 +26,7 @@ impl PreparedCollection {
     pub(crate) fn new(collection: &CollectionSlot, clip: ScissorAction) -> Self {
         Self {
             index: collection.index,
+            alternate: None,
             points: collection.point_count,
             clip,
         }
@@ -62,23 +64,25 @@ pub(crate) fn encode(
     pass.set_scissor_rect(x, y, w, h);
     pass.set_pipeline(pipeline);
     pass.set_bind_group(0, bind_group, &[]);
-    let first_vertex = collection
-        .index
-        .checked_mul(4)
-        .ok_or(MarkerError::LimitExceeded {
-            resource: "marker draw vertex index",
-            required: u64::from(collection.index) * 4,
-            limit: u64::from(u32::MAX),
-        })?;
-    let end_vertex = first_vertex
-        .checked_add(4)
-        .ok_or(MarkerError::LimitExceeded {
-            resource: "marker draw vertex range",
-            required: u64::from(first_vertex) + 4,
-            limit: u64::from(u32::MAX),
-        })?;
-    pass.draw(first_vertex..end_vertex, 0..collection.points);
+    let primary = vertex_range(collection.index)?;
+    let alternate = collection.alternate.map(vertex_range).transpose()?;
+    pass.draw(primary, 0..collection.points);
+    if let Some(range) = alternate {
+        pass.draw(range, 0..collection.points);
+    }
     Ok(true)
+}
+pub(super) fn vertex_range(index: u32) -> Result<std::ops::Range<u32>, MarkerError> {
+    let end =
+        index
+            .checked_add(1)
+            .and_then(|n| n.checked_mul(4))
+            .ok_or(MarkerError::LimitExceeded {
+                resource: "marker draw vertex range",
+                required: (u64::from(index) + 1) * 4,
+                limit: u64::from(u32::MAX),
+            })?;
+    Ok(end - 4..end)
 }
 
 #[cfg(test)]
@@ -106,6 +110,7 @@ mod tests {
     fn a_zero_point_collection_draws_nothing() {
         let prepared = PreparedCollection {
             index: 0,
+            alternate: None,
             points: 0,
             clip: scissor(),
         };
@@ -116,6 +121,7 @@ mod tests {
     fn an_empty_clip_draws_nothing() {
         let prepared = PreparedCollection {
             index: 0,
+            alternate: None,
             points: 3,
             clip: ScissorAction::SkipDraw,
         };
@@ -126,6 +132,7 @@ mod tests {
     fn a_non_empty_collection_draws() {
         let prepared = PreparedCollection {
             index: 2,
+            alternate: None,
             points: 3,
             clip: scissor(),
         };

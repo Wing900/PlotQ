@@ -99,6 +99,7 @@ struct VsOut {
     @location(5) @interpolate(flat) fill: vec4<f32>,
     @location(6) @interpolate(flat) stroke: vec4<f32>,
     @location(7) @interpolate(flat) aa_px: f32,
+    @location(8) @interpolate(flat) edges:vec2<u32>,
 };
 
 fn corner(vertex_index: u32) -> vec2<f32> {
@@ -140,6 +141,7 @@ fn vs_main(
     if (collection.flags & 4u) != 0u {
         half_extent = instance.size_px * 0.7071067811865476 + instance.edge_px * 0.5 + u.aa_px;
     }
+    if collection.shape == 5u {half_extent=u.pad1.z * instance.size_px + instance.edge_px*0.5+u.aa_px;}
     let local = corner(vertex_index % 4u) * half_extent;
     let screen = centre + local;
 
@@ -150,7 +152,9 @@ fn vs_main(
     out.local = local;
     out.size_px = instance.size_px;
     out.edge_px = instance.edge_px;
-    out.shape = instance.shape;
+    out.shape = collection.shape;
+    out.edges=bitcast<vec2<u32>>(u.pad1.xy);
+    if (collection.flags & 8u)!=0u {out.edges=vec2<u32>(out.edges.x+out.edges.y,bitcast<u32>(u.pad1.w));}
     out.flags = instance.flags;
     out.fill = vec4<f32>(
         instance.fill_r,
@@ -218,16 +222,31 @@ fn linear_to_srgb(value: f32) -> f32 {
 // Shared coverage/composition; target transfer is selected by the entry point.
 fn shade(in: VsOut, encode_srgb: bool) -> vec4<f32> {
     let aa = in.aa_px;
-    let distance = shape_distance(in.shape, in.local, in.size_px);
+    var distance = shape_distance(in.shape, in.local, in.size_px);
+    var stroke_distance=abs(distance);
+    if in.shape==5u {
+        distance=1e30;stroke_distance=1e30;var winding=0i;
+        for(var j=0u;j<in.edges.y;j++) {
+            let e=instances[in.edges.x+j];let a=vec2<f32>(e.fill_r,e.fill_g)*in.size_px;
+            let b=vec2<f32>(e.fill_b,e.fill_a)*in.size_px;let d=b-a;let q=in.local-a;let len2=dot(d,d);
+            if len2==0. {continue;}
+            let dist=length(q-d*clamp(dot(q,d)/len2,0.,1.));distance=min(distance,dist);
+            if e.flags!=0u {stroke_distance=min(stroke_distance,dist);}
+            let side=d.x*q.y-d.y*q.x;
+            if a.y<=in.local.y && b.y>in.local.y && side>0. {winding++;}
+            if b.y<=in.local.y && a.y>in.local.y && side<0. {winding--;}
+        }
+        if winding!=0i {distance=-distance;}
+    }
 
     var fill_alpha = 0.0;
-    if ((in.flags & FLAG_FILL) != 0u && in.shape < 3u) {
+    if ((in.flags & FLAG_FILL) != 0u && (in.shape < 3u || in.shape==5u)) {
         fill_alpha = coverage(distance, aa, in.shape) * in.fill.a;
     }
 
     var stroke_alpha = 0.0;
     if ((in.flags & FLAG_STROKE) != 0u && in.edge_px > 0.0) {
-        var band = abs(distance) - in.edge_px * 0.5;
+        var band = stroke_distance - in.edge_px * 0.5;
         if (in.shape == 3u) {
             band = max(abs(in.local.y) - in.edge_px * 0.5, abs(in.local.x) - in.size_px * 0.5);
         } else if (in.shape == 4u) {

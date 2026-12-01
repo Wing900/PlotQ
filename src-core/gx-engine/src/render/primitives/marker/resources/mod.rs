@@ -316,7 +316,28 @@ impl MarkerRenderer {
             .iter()
             .map(|entry| scene.get(entry.handle).map(|r| r.point_styles().is_some()))
             .collect::<Result<Vec<_>, _>>()?;
-        let layout = FrameLayout::plan(&counts)?.with_attributes(&styled)?;
+        let mut layout = FrameLayout::plan(&counts)?.with_attributes(&styled)?;
+        let glyph_bases = self
+            .entries
+            .iter()
+            .map(|e| {
+                let r = scene.get(e.handle)?;
+                match &r.glyph {
+                    Some((_, edges)) => {
+                        let base = layout.append_glyph(edges.bytes.len())?;
+                        let alt = if r.alternate_face.is_some() {
+                            let i = layout.append_glyph(64)?;
+                            encode::vertex_range(i)?;
+                            Some(i)
+                        } else {
+                            None
+                        };
+                        Ok((base, alt))
+                    }
+                    None => Ok((0, None)),
+                }
+            })
+            .collect::<Result<Vec<_>, MarkerError>>()?;
         stats.layout_rebuilds = 1;
         stats.markers = layout.total_points();
         if stats.markers == 0 {
@@ -339,20 +360,6 @@ impl MarkerRenderer {
         let points_replaced = self.uploads.points.generation() != points_before;
         let descriptors_replaced = self.uploads.descriptors.generation() != descriptors_before;
         let uniforms_replaced = self.uploads.uniforms.generation() != uniforms_before;
-        if points_replaced || descriptors_replaced || uniforms_replaced {
-            for (entry, collection) in self.entries.iter().zip(layout.collections()) {
-                let key = (scene.owner_id(), entry.handle.slot());
-                let Some(facts) = self.ledger.get(&key).and_then(|f| f.committed().copied()) else {
-                    continue;
-                };
-                let moved = facts.point_base != collection.point_base
-                    || facts.point_count != collection.point_count;
-                if moved || points_replaced || descriptors_replaced || uniforms_replaced {
-                    self.ledger.forget(&key);
-                }
-            }
-        }
-
         self.point_scratch.clear();
         self.point_scratch.reserve(layout.point_bytes() as usize);
 
@@ -393,6 +400,8 @@ impl MarkerRenderer {
                     })?;
             check_transform_budget(display_anchor, max_local, scale, DEFAULT_BUDGET_PX)?;
 
+            let (glyph_base, alt_descriptor) = glyph_bases[collection.index as usize];
+            let glyph = record.glyph.as_ref().map(|(_, e)| e);
             let uniform = CollectionUniform {
                 display_anchor: [display_anchor[0] as f32, display_anchor[1] as f32],
                 scale: [scale[0] as f32, scale[1] as f32],
@@ -402,13 +411,24 @@ impl MarkerRenderer {
                 half_extent_px: quad.half_extent_px,
                 pad0: 0.0,
                 pad_align: [0.0; 2],
-                pad1: [0.0; 4],
+                pad1: glyph.map_or([0.; 4], |g| {
+                    [
+                        f32::from_bits(glyph_base),
+                        f32::from_bits((g.primary_bytes / 64) as u32),
+                        g.extent,
+                        f32::from_bits(((g.bytes.len() - g.primary_bytes) / 64) as u32),
+                    ]
+                }),
             };
             let mut descriptor = InstanceDescriptor {
                 point_base: collection.point_base,
                 point_count: collection.point_count,
                 uniform_index: collection.index,
-                shape: geometry.shape.code(),
+                shape: if glyph.is_some() {
+                    5
+                } else {
+                    geometry.shape.code()
+                },
                 flags: 0,
                 size_px: scale_px as f32,
                 edge_px,
@@ -444,11 +464,22 @@ impl MarkerRenderer {
             let style_revision = record.style_revision();
             let shape_revision = record.shape_revision();
 
-            let points_changed = committed.is_none_or(|facts| {
-                facts.data_revision != data_revision
-                    || facts.point_base != collection.point_base
-                    || facts.point_count != collection.point_count
-            });
+            if let Some(g) = glyph
+                && (descriptors_replaced
+                    || committed.is_none_or(|f| {
+                        f.glyph_base != glyph_base || f.glyph_revision != record.glyph_revision
+                    }))
+            {
+                stats.descriptor_bytes += self
+                    .uploads
+                    .stage_attributes(queue, uploads, glyph_base, &g.bytes);
+            }
+            let points_changed = points_replaced
+                || committed.is_none_or(|facts| {
+                    facts.data_revision != data_revision
+                        || facts.point_base != collection.point_base
+                        || facts.point_count != collection.point_count
+                });
             if points_changed {
                 self.point_scratch.clear();
                 for point in record.points() {
@@ -468,12 +499,27 @@ impl MarkerRenderer {
                 );
             }
 
-            let descriptor_changed = points_changed
+            let descriptor_changed = descriptors_replaced
+                || points_changed
                 || committed.is_none_or(|facts| {
                     facts.style_revision != style_revision
                         || facts.shape_revision != shape_revision
                         || facts.descriptor != descriptor
                 });
+            if let (Some(i), Some(face)) = (alt_descriptor, record.alternate_face)
+                && (descriptor_changed || committed.is_none_or(|f| f.glyph_base != glyph_base))
+            {
+                let mut alt = descriptor;
+                alt.flags = (alt.flags & !1) | 8;
+                alt.fill = [0.; 4];
+                if let Some(color) = (super::MarkerStyle { face, ..style }).resolved_face() {
+                    alt.fill = color;
+                    alt.flags |= 1;
+                }
+                stats.descriptor_bytes +=
+                    self.uploads
+                        .stage_attributes(queue, uploads, i, &alt.to_bytes());
+            }
             if descriptor_changed {
                 stats.descriptor_bytes +=
                     self.uploads
@@ -529,8 +575,9 @@ impl MarkerRenderer {
                 }
             }
 
-            let uniform_changed =
-                committed.is_none_or(|facts| facts.uniform != uniform) || descriptor_changed;
+            let uniform_changed = uniforms_replaced
+                || committed.is_none_or(|facts| facts.uniform != uniform)
+                || descriptor_changed;
             if uniform_changed {
                 stats.uniform_bytes += self
                     .uploads
@@ -544,6 +591,8 @@ impl MarkerRenderer {
                     data_revision,
                     style_revision,
                     shape_revision,
+                    glyph_base,
+                    glyph_revision: record.glyph_revision,
                     point_base: collection.point_base,
                     point_count: collection.point_count,
                     descriptor,
@@ -562,8 +611,9 @@ impl MarkerRenderer {
             .map_err(|_| MarkerError::Empty)?
             .action(0, target)
             .map_err(|_| MarkerError::Empty)?;
-            self.prepared
-                .push(PreparedCollection::new(collection, clip));
+            let mut prepared = PreparedCollection::new(collection, clip);
+            prepared.alternate = alt_descriptor;
+            self.prepared.push(prepared);
         }
 
         let generations = self.uploads.generations();
@@ -602,6 +652,18 @@ impl MarkerRenderer {
         encode::encode(pass, &self.pipeline, &bind_group, &self.prepared, ordinal)
     }
 
+    /// Actual draws for this slot (the two Line2D halves share its points).
+    pub(crate) fn encode_count(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        ordinal: usize,
+    ) -> Result<u64, MarkerError> {
+        if self.encode(pass, ordinal)? {
+            Ok(1 + u64::from(self.prepared[ordinal].alternate.is_some()))
+        } else {
+            Ok(0)
+        }
+    }
     /// Publish the staged facts: the GPU received them.
     pub(crate) fn commit(&mut self, token: FrameToken) {
         if self.pending_token == Some(token) {

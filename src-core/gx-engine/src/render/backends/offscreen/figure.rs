@@ -497,10 +497,10 @@ impl OffscreenRenderer {
                                     .ok_or_else(|| {
                                         RenderError::Figure("missing prepared markers".into())
                                     })?
-                                    .encode(&mut pass, marker_index)
+                                    .encode_count(&mut pass, marker_index)
                                     .map_err(|e| RenderError::Figure(e.to_string()))?;
-                                if drawn && let Some(stats) = marker_stats.as_mut() {
-                                    stats.draws += 1;
+                                if let Some(stats) = marker_stats.as_mut() {
+                                    stats.draws += drawn;
                                 }
                                 marker_index += 1;
                             }

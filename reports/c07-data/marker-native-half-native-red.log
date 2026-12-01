@@ -1,0 +1,19 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error[E0599]: no method named `set_glyph_halves` found for struct `MarkerScene` in the current scope
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_marker.rs:677:15
+    |
+677 |         scene.set_glyph_halves(h,half(-0.5),half(0.5),MarkerColor::new(0,0,255,255)).unwrap();
+    |               ^^^^^^^^^^^^^^^^
+    |
+help: there is a method `set_glyph` with a similar name, but with different arguments
+   --> src-core\gx-engine\src\render\primitives\marker\scene.rs:232:5
+    |
+232 | /     pub fn set_glyph(
+233 | |         &mut self,
+234 | |         id: MarkerHandle,
+235 | |         path: super::GlyphPath,
+236 | |     ) -> Result<(), MarkerError> {
+    | |________________________________^
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `matplotlib-gx-core` (test "c07_figure_marker_contract") due to 1 previous error

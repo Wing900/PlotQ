@@ -615,3 +615,175 @@ fn figure_vector_marker_attributes_residency_order_and_abort() {
         assert!(stats.descriptor_bytes >= 3 * 64);
     }
 }
+
+#[test]
+fn native_glyph_shared_offsets_hole_and_residency() {
+    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let (mut gpu, mut service) = setup(aa);
+        let mut scene = MarkerScene::new();
+        let h = insert(&mut scene, [255, 0, 0]);
+        scene
+            .set_positions(h, vec![[0.5, 0.5], [1.5, 0.5]])
+            .unwrap();
+        let path = GlyphPath::new(
+            &[
+                [-0.5, -0.5],
+                [0.5, -0.5],
+                [0.5, 0.5],
+                [-0.5, 0.5],
+                [0.; 2],
+                [-0.2, -0.2],
+                [-0.2, 0.2],
+                [0.2, 0.2],
+                [0.2, -0.2],
+                [0.; 2],
+            ],
+            Some(&[1, 2, 2, 2, 79, 1, 2, 2, 2, 79]),
+            [[-1., 0., 0.5], [0., 1., 0.], [0., 0., 1.]],
+        )
+        .unwrap();
+        scene.set_glyph(h, path).unwrap();
+        let requests = [FigureMarker {
+            handle: h,
+            transform: view(false),
+        }];
+        let items = [item(FigurePrimitive::Marker(0))];
+        let stats = draw(&mut gpu, &mut service, &scene, &requests, &items)
+            .markers
+            .unwrap();
+        assert_eq!((stats.draws, stats.point_bytes), (1, 16));
+        for x in [32, 96] {
+            assert_eq!(pixel(&mut gpu, x + 12, 32), [255; 4]);
+            assert_eq!(pixel(&mut gpu, x + 20, 32), [255, 0, 0, 255]);
+        }
+        assert_eq!(
+            draw(&mut gpu, &mut service, &scene, &requests, &items)
+                .markers
+                .unwrap()
+                .upload_bytes(),
+            0
+        );
+    }
+}
+
+#[test]
+fn native_glyph_half_global_order_and_shared_points() {
+    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    let half = |x: f64| {
+        GlyphPath::new(
+            &[[0., -0.5], [x, -0.5], [x, 0.5], [0., 0.5]],
+            None,
+            [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
+        )
+        .unwrap()
+    };
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let (mut gpu, mut service) = setup(aa);
+        let mut scene = MarkerScene::new();
+        let h = insert(&mut scene, [255, 0, 0]);
+        scene
+            .set_positions(h, vec![[0.5, 0.5], [0.625, 0.5]])
+            .unwrap();
+        scene
+            .set_glyph_halves(h, half(-0.5), half(0.5), MarkerColor::new(0, 0, 255, 255))
+            .unwrap();
+        let req = [FigureMarker {
+            handle: h,
+            transform: view(false),
+        }];
+        let items = [item(FigurePrimitive::Marker(0))];
+        let stats = draw(&mut gpu, &mut service, &scene, &req, &items)
+            .markers
+            .unwrap();
+        assert_eq!((stats.draws, stats.markers, stats.point_bytes), (2, 2, 16));
+        assert_eq!(pixel(&mut gpu, 24, 32), [255, 0, 0, 255]);
+        assert_eq!(pixel(&mut gpu, 36, 32), [0, 0, 255, 255]);
+        assert_eq!(
+            draw(&mut gpu, &mut service, &scene, &req, &items)
+                .markers
+                .unwrap()
+                .upload_bytes(),
+            0
+        );
+        let mut translucent = scene.style(h).unwrap();
+        translucent.alpha = 0.5;
+        scene.set_style(h, translucent).unwrap();
+        let restyled = draw(&mut gpu, &mut service, &scene, &req, &items)
+            .markers
+            .unwrap();
+        assert_eq!(restyled.point_bytes, 0);
+        let overlap = pixel(&mut gpu, 36, 32);
+        for (a, b) in overlap.into_iter().zip([188, 137, 225, 255]) {
+            assert!(a.abs_diff(b) <= 2, "overlap={overlap:?}");
+        }
+        let polygon: Vec<_> = (0..128)
+            .map(|i| {
+                let t = f64::from(i) * std::f64::consts::TAU / 128.;
+                [0.5 * t.cos(), 0.5 * t.sin()]
+            })
+            .collect();
+        scene
+            .set_glyph(
+                h,
+                GlyphPath::new(&polygon, None, [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]]).unwrap(),
+            )
+            .unwrap();
+        let grown = draw(&mut gpu, &mut service, &scene, &req, &items)
+            .markers
+            .unwrap();
+        assert!(grown.buffer_creations > 0);
+        assert_eq!(
+            (grown.draws, grown.point_bytes, grown.points_scanned),
+            (1, 0, 0)
+        );
+    }
+}
+
+#[test]
+fn native_glyph_open_stroke_does_not_paint_implicit_closing_edge() {
+    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let (mut gpu, mut service) = setup(aa);
+        let mut scene = MarkerScene::new();
+        let h = insert(&mut scene, [255, 0, 0]);
+        scene
+            .set_style(
+                h,
+                MarkerStyle::outlined(
+                    MarkerColor::new(255, 0, 0, 255),
+                    MarkerColor::new(0, 0, 255, 255),
+                    4.,
+                ),
+            )
+            .unwrap();
+        scene
+            .set_glyph(
+                h,
+                GlyphPath::new(
+                    &[[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5]],
+                    None,
+                    [[1., 0., 0.], [0., 1., 0.], [0., 0., 1.]],
+                )
+                .unwrap(),
+            )
+            .unwrap();
+        draw(
+            &mut gpu,
+            &mut service,
+            &scene,
+            &[FigureMarker {
+                handle: h,
+                transform: view(false),
+            }],
+            &[item(FigurePrimitive::Marker(0))],
+        );
+        assert_eq!(pixel(&mut gpu, 32, 20), [0, 0, 255, 255]);
+        assert_eq!(pixel(&mut gpu, 36, 27), [255, 0, 0, 255]);
+        let diagonal = pixel(&mut gpu, 32, 32);
+        assert_eq!(
+            diagonal[0], 255,
+            "implicit closure must have no blue stroke: {diagonal:?}"
+        );
+    }
+}

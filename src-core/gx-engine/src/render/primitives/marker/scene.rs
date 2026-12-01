@@ -82,6 +82,10 @@ impl MarkerDraw {
 pub(crate) struct Entry {
     points: Vec<[f64; 2]>,
     point_styles: Option<Vec<super::MarkerPointStyle>>,
+    pub(super) glyph: Option<(super::glyph::Template, super::glyph::GlyphEdges)>,
+    pub(super) alternate_face: Option<super::MarkerColor>,
+    pub(super) glyph_revision: u64,
+    max_attribute_size: f64,
     geometry: MarkerGeometry,
     style: MarkerStyle,
     data_revision: u64,
@@ -199,6 +203,10 @@ impl MarkerScene {
         let entry = Entry {
             points,
             point_styles: None,
+            glyph: None,
+            alternate_face: None,
+            glyph_revision: revision,
+            max_attribute_size: 0.,
             geometry,
             style,
             data_revision: revision,
@@ -220,6 +228,55 @@ impl MarkerScene {
             slot,
             generation: self.slots[index].generation,
         })
+    }
+
+    /// Attach a single owned path template without changing the point payload.
+    pub fn set_glyph(
+        &mut self,
+        id: MarkerHandle,
+        path: super::GlyphPath,
+    ) -> Result<(), MarkerError> {
+        self.install_glyph(id, super::glyph::Template(path, None), None)
+    }
+    /// Attach both official Line2D glyph paths to one retained point collection.
+    pub fn set_glyph_halves(
+        &mut self,
+        id: MarkerHandle,
+        primary: super::GlyphPath,
+        alternate: super::GlyphPath,
+        face: super::MarkerColor,
+    ) -> Result<(), MarkerError> {
+        self.install_glyph(
+            id,
+            super::glyph::Template(primary, Some(alternate)),
+            Some(face),
+        )
+    }
+    fn install_glyph(
+        &mut self,
+        id: MarkerHandle,
+        path: super::glyph::Template,
+        face: Option<super::MarkerColor>,
+    ) -> Result<(), MarkerError> {
+        let entry = self.get(id)?;
+        if face.is_some() && entry.point_styles.is_some() {
+            return Err(MarkerError::InvalidStyle {
+                reason: "alternate glyph requires scalar Line2D paint",
+            });
+        }
+        let px = super::size_px(
+            entry.geometry.size.max(entry.max_attribute_size),
+            entry.geometry.dpi,
+        )?;
+        let edges = path.derive(px)?;
+        self.revision += 1;
+        let rev = self.revision;
+        let e = self.get_mut(id)?;
+        e.glyph = Some((path, edges));
+        e.alternate_face = face;
+        e.glyph_revision = rev;
+        e.shape_revision = rev;
+        Ok(())
     }
 
     /// Replace the point list.
@@ -264,14 +321,23 @@ impl MarkerScene {
         styles: Vec<super::MarkerPointStyle>,
     ) -> Result<(), MarkerError> {
         let entry = self.get(id)?;
+        if entry.alternate_face.is_some() {
+            return Err(MarkerError::InvalidStyle {
+                reason: "alternate glyph requires scalar Line2D paint",
+            });
+        }
         let positions = points.as_deref().unwrap_or(&entry.points);
         if points.is_some() {
             validate(positions, &entry.geometry, &entry.style)?;
         }
         super::attributes::validate(&styles, positions.len())?;
+        let max_size = styles.iter().map(|s| s.size).fold(0., f64::max);
+        let rebuilt = entry.refine(entry.geometry, max_size)?;
         self.revision += 1;
         let revision = self.revision;
         let entry = self.get_mut(id)?;
+        entry.max_attribute_size = max_size;
+        entry.install_refinement(rebuilt, revision);
         if let Some(points) = points {
             let (_, anchor, max_local) = measure(&points);
             entry.points = points;
@@ -320,9 +386,12 @@ impl MarkerScene {
         // must neither clone nor traverse the unchanged coordinate payload.
         let style = self.get(id)?.style;
         validate(&[], &geometry, &style)?;
+        let e = self.get(id)?;
+        let rebuilt = e.refine(geometry, e.max_attribute_size)?;
         self.revision += 1;
         let revision = self.revision;
         let entry = self.get_mut(id)?;
+        entry.install_refinement(rebuilt, revision);
         if entry.geometry != geometry {
             entry.geometry = geometry;
             entry.shape_revision = revision;
@@ -443,6 +512,26 @@ impl MarkerScene {
 }
 
 impl Entry {
+    fn refine(
+        &self,
+        geom: MarkerGeometry,
+        max_size: f64,
+    ) -> Result<Option<super::glyph::GlyphEdges>, MarkerError> {
+        if let Some((path, edges)) = &self.glyph {
+            let px = super::size_px(geom.size.max(max_size), geom.dpi)?;
+            if px > edges.scale {
+                return path.derive(px).map(Some);
+            }
+        }
+        Ok(None)
+    }
+    fn install_refinement(&mut self, new: Option<super::glyph::GlyphEdges>, rev: u64) {
+        if let (Some((_, edges)), Some(new)) = (&mut self.glyph, new) {
+            *edges = new;
+            self.glyph_revision = rev;
+        }
+    }
+
     pub(crate) fn point_styles(&self) -> Option<&[super::MarkerPointStyle]> {
         self.point_styles.as_deref()
     }

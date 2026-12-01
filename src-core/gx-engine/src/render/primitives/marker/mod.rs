@@ -36,6 +36,8 @@
 pub mod attributes;
 pub mod descriptor;
 pub mod error;
+mod glyph;
+pub use glyph::GlyphPath;
 pub mod pipeline;
 pub mod precision;
 pub mod resources;

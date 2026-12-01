@@ -198,8 +198,9 @@ impl DepthRoute {
                         last_fill = None;
                     }
                     let depth = self.depth_for(cursor)?;
-                    if marker.encode(&mut pass, marker_index)? {
-                        marker_stats.draws += 1;
+                    let draws = marker.encode_count(&mut pass, marker_index)?;
+                    if draws > 0 {
+                        marker_stats.draws += draws;
                         report.slots_drawn += 1;
                         // The shader wrote exactly this depth, so the report
                         // describes the value the GPU used.

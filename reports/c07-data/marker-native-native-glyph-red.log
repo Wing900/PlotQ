@@ -1,0 +1,18 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error[E0432]: unresolved import `matplotlib_gx_core::render::primitives::marker::GlyphPath`
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_marker.rs:621:9
+    |
+621 |     use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^---------
+    |                                                         |
+    |                                                         no `GlyphPath` in `render::primitives::marker`
+
+error[E0599]: no method named `set_glyph` found for struct `MarkerScene` in the current scope
+   --> src-core\gx-engine\..\..\tests\unit\c07_figure_marker.rs:628:15
+    |
+628 |         scene.set_glyph(h,path).unwrap();
+    |               ^^^^^^^^^ method not found in `MarkerScene`
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `matplotlib-gx-core` (test "c07_figure_marker_contract") due to 2 previous errors

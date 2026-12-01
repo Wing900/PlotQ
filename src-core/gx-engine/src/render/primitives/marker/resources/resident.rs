@@ -29,6 +29,8 @@ pub(crate) struct CommittedFacts {
     pub(crate) style_revision: u64,
     /// Shape/size revision the descriptor holds.
     pub(crate) shape_revision: u64,
+    pub(crate) glyph_revision: u64,
+    pub(crate) glyph_base: u32,
     /// First point index the point range starts at.
     pub(crate) point_base: u32,
     /// Number of points the range holds.
@@ -145,6 +147,8 @@ mod tests {
         CommittedFacts {
             generation: 0,
             data_revision: revision,
+            glyph_revision: 0,
+            glyph_base: 0,
             style_revision: 0,
             shape_revision: 0,
             point_base: 0,

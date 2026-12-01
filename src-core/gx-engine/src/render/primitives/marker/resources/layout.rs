@@ -138,6 +138,21 @@ impl FrameLayout {
         Ok(self)
     }
 
+    /// Reserve trailing template records independently of vector appearance and points.
+    pub(crate) fn append_glyph(&mut self, bytes: usize) -> Result<u32, MarkerError> {
+        let base = self.descriptor_bytes / INSTANCE_STRIDE_BYTES;
+        let end = self
+            .descriptor_bytes
+            .checked_add(bytes as u64)
+            .filter(|n| n / INSTANCE_STRIDE_BYTES <= u64::from(u32::MAX))
+            .ok_or(MarkerError::LimitExceeded {
+                resource: "marker glyph records",
+                required: bytes as u64,
+                limit: u64::from(u32::MAX) * INSTANCE_STRIDE_BYTES,
+            })?;
+        self.descriptor_bytes = end;
+        Ok(base as u32)
+    }
     /// Collections in painter order.
     pub(crate) fn collections(&self) -> &[CollectionSlot] {
         &self.collections
