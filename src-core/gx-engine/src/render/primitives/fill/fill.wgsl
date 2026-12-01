@@ -23,6 +23,18 @@ struct Output {
     out.color = artist.color;
     return out;
 }
+// Legacy encoded target retains authored sRGB premultiplication.
 @fragment fn fs_main(in: Output) -> @location(0) vec4<f32> {
     return vec4<f32>(in.color.rgb * in.color.a, in.color.a);
+}
+
+fn srgb_to_linear(value: vec3<f32>) -> vec3<f32> {
+    let low = value / vec3<f32>(12.92);
+    let high = pow((value + vec3<f32>(0.055)) / vec3<f32>(1.055), vec3<f32>(2.4));
+    return select(high, low, value <= vec3<f32>(0.04045));
+}
+
+// Figure sRGB attachment performs transfer on store; blend linear light.
+@fragment fn fs_linear(in: Output) -> @location(0) vec4<f32> {
+    return vec4<f32>(srgb_to_linear(in.color.rgb) * in.color.a, in.color.a);
 }

@@ -1,0 +1,47 @@
+{
+  "status": "NATIVE_FILL_TARGET_PREPARATION_PASS",
+  "python_fill_between": "NOT_CONNECTED",
+  "mixed_figure_fill": "NOT_CONNECTED",
+  "source_commit": "2eee4e242af8fccf679ae83c8ab7d3032b32feb5",
+  "source_status": [
+    " M reports/c07-2d-capability-map.md",
+    " M src-core/gx-engine/src/render/primitives/fill/fill.wgsl",
+    " M src-core/gx-engine/src/render/primitives/fill/pipeline.rs",
+    "?? docs/superpowers/plans/2026-11-28-c07-fill-target-preparation.md",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? reports/c07-data/fill-target-all-features.txt",
+    "?? reports/c07-data/fill-target-figure-regression.txt",
+    "?? reports/c07-data/fill-target-fill-library.txt",
+    "?? reports/c07-data/fill-target-green.txt",
+    "?? reports/c07-data/fill-target-legacy-cpu.txt",
+    "?? reports/c07-data/fill-target-legacy-gpu.txt",
+    "?? reports/c07-data/fill-target-red.txt",
+    "?? reports/c07-fill-target-preparation.md",
+    "?? src-core/gx-engine/src/render/primitives/fill/pipeline_tests.rs"
+  ],
+  "source_sha256": {
+    "src-core/gx-engine/src/render/primitives/fill/pipeline.rs": "cfbd838c87571971fa83e3e06f7cc32a32e8561b74eeea2d9d9b42b66921c420",
+    "src-core/gx-engine/src/render/primitives/fill/fill.wgsl": "faa072125cd7a9c3c5d2ea49ad06eaa105860ef7334cfa908c9164dd4d71245a",
+    "src-core/gx-engine/src/render/primitives/fill/pipeline_tests.rs": "9dd659c74ae6b245d61ba2bdca0119ebd5ca6e94614ce059671ee4127910d819"
+  },
+  "raw_sha256": {
+    "all-features.log": "c0ca92be7eb9dc65043e489d86459c0c6701802f53d5a23c40e2d12723fa4942",
+    "figure-regression.log": "7b41c9ef647899506a8a3b360c5e6a43d9c2073bbbffee930687c55c910e4f19",
+    "fill-library.log": "1bcca993ad2f79eda5ef709a5244dc2658d220a4613441ee5b4fb4adfe990429",
+    "green.log": "14887a78f66caaec53c11e6c7dc20770400e3d6afb5deff649b5fefb05dc1432",
+    "legacy-cpu.log": "3703de681081cf2300933aa6c9d804d1bb16f8b55437dcd75a661d2728d6dad8",
+    "legacy-gpu.log": "e89f6d58bb74420da5cd08995947fa7f04b98d7e4e66bae7549079e754193b20",
+    "red.log": "01224a1d772ef109c8d36a9b9583adfffcee0c2dcd7115f9650227cafa8f5371"
+  },
+  "counts": {
+    "target_gpu": 2,
+    "legacy_cpu": 3,
+    "legacy_explicit_gpu": 4,
+    "figure": 12,
+    "mixed_images": 7,
+    "mixed_markers": 5
+  },
+  "incremental_cache": false,
+  "full_core_lint": "NOT_RERUN_PRIOR_OPEN",
+  "review": "native_self_review_only"
+}

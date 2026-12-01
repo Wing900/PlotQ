@@ -2,12 +2,47 @@
 use super::FillError;
 use crate::render::core::target::{COLOR_FORMAT, SAMPLE_COUNT};
 
+#[cfg(test)]
+#[path = "pipeline_tests.rs"]
+mod target_tests;
+
 pub(super) struct Pipeline {
     pub layout: wgpu::BindGroupLayout,
     pub render: wgpu::RenderPipeline,
 }
 impl Pipeline {
     pub fn new(device: &wgpu::Device) -> Result<Self, FillError> {
+        // Legacy COLOR_FORMAT is Rgba8Unorm, selecting encoded fs_main.
+        Self::new_for_target(
+            device,
+            COLOR_FORMAT,
+            Some(wgpu::TextureFormat::Depth32Float),
+            SAMPLE_COUNT,
+        )
+    }
+
+    /// Match the caller's attachments; no depth means actual pass painter order.
+    pub fn new_for_target(
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+        depth: Option<wgpu::TextureFormat>,
+        sample_count: u32,
+    ) -> Result<Self, FillError> {
+        let fragment = if format.is_srgb() {
+            "fs_linear"
+        } else {
+            "fs_main"
+        };
+        Self::build(device, format, depth, sample_count, fragment)
+    }
+
+    fn build(
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+        depth: Option<wgpu::TextureFormat>,
+        sample_count: u32,
+        fragment: &str,
+    ) -> Result<Self, FillError> {
         let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
         let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("GX fill shared table layout"),
@@ -61,24 +96,24 @@ impl Pipeline {
                 cull_mode: None,
                 ..Default::default()
             },
-            depth_stencil: Some(wgpu::DepthStencilState {
-                format: wgpu::TextureFormat::Depth32Float,
+            depth_stencil: depth.map(|format| wgpu::DepthStencilState {
+                format,
                 depth_write_enabled: Some(true),
                 depth_compare: Some(wgpu::CompareFunction::Less),
                 stencil: Default::default(),
                 bias: Default::default(),
             }),
             multisample: wgpu::MultisampleState {
-                count: SAMPLE_COUNT,
+                count: sample_count,
                 mask: !0,
                 alpha_to_coverage_enabled: false,
             },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
-                entry_point: Some("fs_main"),
+                entry_point: Some(fragment),
                 compilation_options: Default::default(),
                 targets: &[Some(wgpu::ColorTargetState {
-                    format: COLOR_FORMAT,
+                    format,
                     blend: Some(wgpu::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
                     write_mask: wgpu::ColorWrites::ALL,
                 })],

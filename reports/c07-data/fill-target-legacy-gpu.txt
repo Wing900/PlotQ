@@ -1,0 +1,29 @@
+warning: unreachable pattern
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:320:21
+    |
+319 |                     Ordered::Fill(id, rank, barrier) => Some((*id, *rank, *barrier)),
+    |                     -------------------------------- matches all the relevant values
+320 |                     _ => None,
+    |                     ^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 2 warnings (run `cargo fix --lib -p matplotlib-gx-core` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running ..\..\tests\unit\gpu_fill.rs (output/build/cargo\debug\deps\gpu_fill_contract-24c10d373ac463d0.exe)
+
+running 4 tests
+test failed_prepare_then_return_to_a_matches_cold_rebuild ... ok
+test fill_stroke_fill_preserves_instancing_and_painter_order ... ok
+test shared_storage_static_pan_zoom_and_style ... ok
+test thousand_fills_batch_and_order_is_observable ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.18s
