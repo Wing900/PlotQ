@@ -1,0 +1,14 @@
+test_dtype_shape_mask_nonfinite_and_atomic_replacement (test_grid_c07_boundary.GridBoundary.test_dtype_shape_mask_nonfinite_and_atomic_replacement) ... ok
+test_owned_strides_style_view_revision_and_close (test_grid_c07_boundary.GridBoundary.test_owned_strides_style_view_revision_and_close) ... ok
+test_snap_collapse_empty_colors_and_closed_authority (test_grid_c07_boundary.GridBoundary.test_snap_collapse_empty_colors_and_closed_authority) ... ok
+test_concave_unstructured_cells_and_coordinate_masks (test_grid_c07_product.GridContracts.test_concave_unstructured_cells_and_coordinate_masks) ... ok
+test_flat_official_quadmesh_mapping_and_updates (test_grid_c07_product.GridContracts.test_flat_official_quadmesh_mapping_and_updates) ... ok
+test_nearest_auto_rgba_and_masked_faces (test_grid_c07_product.GridContracts.test_nearest_auto_rgba_and_masked_faces) ... ok
+test_order_clip_and_rejection_preserve_pixels (test_grid_c07_product.GridContracts.test_order_clip_and_rejection_preserve_pixels) ... ok
+test_pcolor_official_masks_paths_and_edges (test_grid_c07_product.GridContracts.test_pcolor_official_masks_paths_and_edges) ... ok
+test_snap_view_reverse_dpi_and_close_retain_source (test_grid_c07_product.GridContracts.test_snap_view_reverse_dpi_and_close_retain_source) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.660s
+
+OK

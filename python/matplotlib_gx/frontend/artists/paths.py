@@ -3,13 +3,13 @@ import numpy as np
 from matplotlib.path import Path
 from matplotlib.patches import Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle
 from matplotlib.contour import QuadContourSet
-from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPolyCollection
+from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPolyCollection, PolyQuadMesh
 from ... import _native
 from .axesimage import ranges
 from ..errors import UnsupportedProfileError
 
 PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle)
-COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet)
+COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet, PolyQuadMesh)
 
 
 def _fail(message):
@@ -40,7 +40,7 @@ def profile(artist):
             _fail('patch boundary requires miter join')
     else:
         artist.update_scalarmappable()
-        if not np.all(artist.get_antialiaseds()) and not (type(artist) is QuadContourSet and artist.filled):
+        if not np.all(artist.get_antialiaseds()) and not (type(artist) is PolyQuadMesh or (type(artist) is QuadContourSet and artist.filled)):
             _fail('antialiasing required')
         if np.any(artist.get_offsets() != 0) or len(artist.get_transforms()):
             _fail('offsets/per-path transforms unsupported')

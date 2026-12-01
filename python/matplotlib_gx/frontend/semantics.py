@@ -3,7 +3,7 @@ import math
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
-from matplotlib.collections import PathCollection, FillBetweenPolyCollection, PolyCollection, LineCollection
+from matplotlib.collections import PathCollection, FillBetweenPolyCollection, PolyCollection, LineCollection, QuadMesh
 from matplotlib_gx import _native
 from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _ScatterAdapter
 from matplotlib.text import Text
@@ -18,6 +18,7 @@ from .artists.paths import PATCH_TYPES, COLLECTION_TYPES, profile as paths_profi
 from .artists.fillbetween import profile as fill_profile, ranges as fill_ranges, _FillAdapter
 from matplotlib.image import AxesImage
 from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
+from .artists.quadmesh import profile as grid_profile, ranges as grid_ranges, _GridAdapter
 
 
 def _drawn(artist):
@@ -133,6 +134,9 @@ def validate_support(figure):
                     fill_profile(collection)
                     paths_profile(collection)
                     fill_ranges(collection, figure.bbox.width, figure.bbox.height)
+                elif type(collection) is QuadMesh:
+                    grid_profile(collection)
+                    grid_ranges(collection, figure.bbox.width, figure.bbox.height)
                 elif type(collection) in COLLECTION_TYPES:
                     paths_profile(collection)
                     paths_ranges(collection, figure.bbox.width, figure.bbox.height)
@@ -236,6 +240,13 @@ def describe(figure, renderer, adapters, session):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
                 result.extend(describe_rectangle(child, _clip(child), figure.dpi))
+            elif type(child) is QuadMesh:
+                path_adapters = renderer.canvas._gx_path_adapters
+                adapter = path_adapters.get(child)
+                if adapter is None:
+                    adapter = path_adapters[child] = _GridAdapter(child, renderer.canvas._gx_fills)
+                view = grid_ranges(child, renderer.width, renderer.height)
+                result.append(dict(kind='fill', id=adapter.sync(), ranges=view, clip=_clip(child)))
             elif type(child) in (*PATCH_TYPES, *COLLECTION_TYPES):
                 path_adapters = renderer.canvas._gx_path_adapters
                 adapter = path_adapters.get(child)
@@ -319,7 +330,7 @@ def describe(figure, renderer, adapters, session):
         marker_adapters.pop(removed).close()
     path_adapters = renderer.canvas._gx_path_adapters
     live_paths = {c for ax in figure.axes for c in [*ax.patches,*ax.collections]
-                  if type(c) in (*PATCH_TYPES,*COLLECTION_TYPES,FillBetweenPolyCollection)}
+                  if type(c) in (*PATCH_TYPES,*COLLECTION_TYPES,FillBetweenPolyCollection,QuadMesh)}
     for removed in set(path_adapters) - live_paths:
         path_adapters.pop(removed).close()
     collection_adapters = renderer.canvas._gx_collection_adapters

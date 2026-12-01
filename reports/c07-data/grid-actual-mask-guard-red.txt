@@ -1,0 +1,72 @@
+test_dtype_shape_mask_nonfinite_and_atomic_replacement (test_grid_c07_boundary.GridBoundary.test_dtype_shape_mask_nonfinite_and_atomic_replacement) ... ok
+test_owned_strides_style_view_revision_and_close (test_grid_c07_boundary.GridBoundary.test_owned_strides_style_view_revision_and_close) ... ok
+test_snap_collapse_empty_colors_and_closed_authority (test_grid_c07_boundary.GridBoundary.test_snap_collapse_empty_colors_and_closed_authority) ... ok
+test_concave_unstructured_cells_and_coordinate_masks (test_grid_c07_product.GridContracts.test_concave_unstructured_cells_and_coordinate_masks) ... ERROR
+test_flat_official_quadmesh_mapping_and_updates (test_grid_c07_product.GridContracts.test_flat_official_quadmesh_mapping_and_updates) ... ERROR
+test_nearest_auto_rgba_and_masked_faces (test_grid_c07_product.GridContracts.test_nearest_auto_rgba_and_masked_faces) ... ERROR
+test_order_clip_and_rejection_preserve_pixels (test_grid_c07_product.GridContracts.test_order_clip_and_rejection_preserve_pixels) ... ok
+test_pcolor_official_masks_paths_and_edges (test_grid_c07_product.GridContracts.test_pcolor_official_masks_paths_and_edges) ... ok
+test_snap_view_reverse_dpi_and_close_retain_source (test_grid_c07_product.GridContracts.test_snap_view_reverse_dpi_and_close_retain_source) ... ok
+
+======================================================================
+ERROR: test_concave_unstructured_cells_and_coordinate_masks (test_grid_c07_product.GridContracts.test_concave_unstructured_cells_and_coordinate_masks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_grid_c07_product.py", line 83, in test_concave_unstructured_cells_and_coordinate_masks
+    fig.canvas.draw();self.color(fig,ax,(.1,.1),[255,0,0]);self.color(fig,ax,(1.5,1.5),[255]*3)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 138, in validate_support
+    grid_profile(collection)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 13, in profile
+    if np.ma.isMaskedArray(artist.get_coordinates()):fail('masked coordinates require pcolor/PolyQuadMesh')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 10, in fail
+    def fail(message):raise UnsupportedProfileError('GX QuadMesh: '+message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX QuadMesh: masked coordinates require pcolor/PolyQuadMesh
+
+======================================================================
+ERROR: test_flat_official_quadmesh_mapping_and_updates (test_grid_c07_product.GridContracts.test_flat_official_quadmesh_mapping_and_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_grid_c07_product.py", line 20, in test_flat_official_quadmesh_mapping_and_updates
+    self.assertIs(type(mesh),QuadMesh);fig.canvas.draw();self.color(fig,ax,(.5,.5),[255,0,0]);self.color(fig,ax,(1.5,.5),[0,0,255])
+                                       ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 138, in validate_support
+    grid_profile(collection)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 13, in profile
+    if np.ma.isMaskedArray(artist.get_coordinates()):fail('masked coordinates require pcolor/PolyQuadMesh')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 10, in fail
+    def fail(message):raise UnsupportedProfileError('GX QuadMesh: '+message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX QuadMesh: masked coordinates require pcolor/PolyQuadMesh
+
+======================================================================
+ERROR: test_nearest_auto_rgba_and_masked_faces (test_grid_c07_product.GridContracts.test_nearest_auto_rgba_and_masked_faces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_grid_c07_product.py", line 31, in test_nearest_auto_rgba_and_masked_faces
+    self.assertEqual(mesh.get_coordinates().shape,(3,3,2));fig.canvas.draw()
+                                                           ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\semantics.py", line 138, in validate_support
+    grid_profile(collection)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 13, in profile
+    if np.ma.isMaskedArray(artist.get_coordinates()):fail('masked coordinates require pcolor/PolyQuadMesh')
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\artifact\matplotlib_gx\frontend\artists\quadmesh.py", line 10, in fail
+    def fail(message):raise UnsupportedProfileError('GX QuadMesh: '+message)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX QuadMesh: masked coordinates require pcolor/PolyQuadMesh
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.326s
+
+FAILED (errors=3)
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-delivery\evidence.json

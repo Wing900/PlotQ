@@ -360,7 +360,12 @@ fn copy_source(
     ))
 }
 impl FillSession {
-    fn create_owned(&mut self, meshes: Vec<FillMesh>, color: [u8; 4], bytes: u64) -> PyResult<u64> {
+    pub(super) fn create_owned(
+        &mut self,
+        meshes: Vec<FillMesh>,
+        color: [u8; 4],
+        bytes: u64,
+    ) -> PyResult<u64> {
         self.require_open()?;
         let next = self
             .next_id
@@ -387,7 +392,7 @@ impl FillSession {
         self.accepted_data_bytes = accepted;
         Ok(id)
     }
-    fn replace_owned(
+    pub(super) fn replace_owned(
         &mut self,
         id: u64,
         revision: u64,

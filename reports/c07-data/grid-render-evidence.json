@@ -1,0 +1,102 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-grids\\wheels-render-sealed\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "13d2c57900092a9a218d279b0b07e293f3b400f203e6f07cdbd8ace6b3877d1a",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-grids\\grid-render-sealed\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "db64535f1bf7bb6aec23c724f2b044331de2919de149861cc189ccd9c8674b72",
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_grid_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "test_count": 9,
+  "required_tests": [
+    "test_grid_c07_product.GridContracts.test_flat_official_quadmesh_mapping_and_updates",
+    "test_grid_c07_product.GridContracts.test_nearest_auto_rgba_and_masked_faces",
+    "test_grid_c07_product.GridContracts.test_pcolor_official_masks_paths_and_edges",
+    "test_grid_c07_product.GridContracts.test_snap_view_reverse_dpi_and_close_retain_source",
+    "test_grid_c07_product.GridContracts.test_order_clip_and_rejection_preserve_pixels",
+    "test_grid_c07_product.GridContracts.test_concave_unstructured_cells_and_coordinate_masks",
+    "test_grid_c07_boundary.GridBoundary.test_owned_strides_style_view_revision_and_close",
+    "test_grid_c07_boundary.GridBoundary.test_dtype_shape_mask_nonfinite_and_atomic_replacement",
+    "test_grid_c07_boundary.GridBoundary.test_snap_collapse_empty_colors_and_closed_authority"
+  ],
+  "skipped": false,
+  "baseline_unchanged": true,
+  "baseline_inventory": [
+    [
+      "contourpy",
+      "1.4.0"
+    ],
+    [
+      "cycler",
+      "0.12.1"
+    ],
+    [
+      "fonttools",
+      "4.68.0"
+    ],
+    [
+      "kiwisolver",
+      "1.5.1"
+    ],
+    [
+      "matplotlib",
+      "3.11.2"
+    ],
+    [
+      "numpy",
+      "2.5.4"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "pillow",
+      "13.0.0"
+    ],
+    [
+      "pyparsing",
+      "3.3.3"
+    ],
+    [
+      "python-dateutil",
+      "4.0.0"
+    ],
+    [
+      "tzdata",
+      "2026.6"
+    ]
+  ],
+  "profile": "official flat/nearest/auto QuadMesh with bulk native snap and mapped/masked PolyQuadMesh",
+  "source_commit": "3320c922a633b10a5536828983ed8268a7f0e0d7",
+  "source_status": [
+    " M README.md",
+    " M python/matplotlib_gx/_native.pyi",
+    " M python/matplotlib_gx/frontend/artists/paths.py",
+    " M python/matplotlib_gx/frontend/semantics.py",
+    " M reports/c07-2d-capability-map.md",
+    " M src-core/gx-python/src/fills.rs",
+    " M src-core/gx-python/src/fills/render_paths.rs",
+    " M src-core/gx-python/src/lib.rs",
+    "?? docs/superpowers/plans/2026-12-01-c07-grid-families.md",
+    "?? examples/c07_grids.py",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? python/matplotlib_gx/frontend/artists/quadmesh.py",
+    "?? reports/c07-grid-families.md",
+    "?? reports/interactive-math-review/",
+    "?? src-core/gx-python/src/fills/render_grid.rs",
+    "?? tests/python/test_grid_c07_boundary.py",
+    "?? tests/python/test_grid_c07_product.py",
+    "?? tools/c07_grid_check.py"
+  ]
+}

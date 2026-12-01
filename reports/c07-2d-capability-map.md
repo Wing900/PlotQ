@@ -1,6 +1,6 @@
 # C07 二维能力总表（当前状态）
 
-**COMMON_2D_LINEAR_FAMILIES_PASS + CURVED_NONCROSSING_2D_PATH_FAMILIES_PASS；全部二维兼容与整体 C07 保持 OPEN。** 当前证据为 [二维综合交付](c07-2d-completion.md) 与 [曲线／复合孔洞交付](c07-curved-compound-paths.md)；历史报告保留其当时范围，不能覆盖此表。
+**COMMON_2D_LINEAR_FAMILIES_PASS + CURVED_NONCROSSING_2D_PATH_FAMILIES_PASS + COMMON_2D_GRID_FAMILIES_PASS；全部二维兼容与整体 C07 保持 OPEN。** 当前证据为 [二维综合交付](c07-2d-completion.md)、[曲线／复合孔洞交付](c07-curved-compound-paths.md) 与 [标准网格图交付](c07-grid-families.md)；历史报告保留其当时范围，不能覆盖此表。
 
 入口保持 `matplotlib.use('module://matplotlib_gx.frontend.backend')`，使用官方 Figure/Axes/Artist/Setter。`render` 包含 Stroke/Text/Rect/Fill/Image/Marker；`scatter` 现为兼容别名。默认4×MSAA、离屏、显式独立 RGBA 读回；普通 draw 不读回或等待完成。
 
@@ -15,7 +15,9 @@
 | fill / Polygon / PathPatch | exact Polygon 简单线性域；PathPatch 新增 CURVE3/CURVE4、noncrossing compound/nonzero winding 孔洞／岛；face/opaque solid boundary、set_xy/set_path、hollow；CLOSEPOLY dummy忽略 | 相交／接触rings、自交面、alpha边框、一般旋转／剪切transform与退化曲线 |
 | PolyCollection / LineCollection | 简单线性区域face/edge/width按官方path次序循环、set_verts/set_segments、减少path/removal/close；官方update_scalarmappable已接；复用原生owned Line/Fill | scalar-mapped 普通Poly/LineCollection专门验收、offset/per-path transforms、虚线collection |
 | pie / Wedge / Ellipse / Circle | pie标准Wedge／标签返回；扇区／完整annulus；轴对齐Ellipse/Circle；官方setter、opaque边框、孔洞与混排，新增9项产品／边界目录 | rotated/sheared transform、阴影／hatch、退化曲线与全参数矩阵 |
-| contour / contourf | exact QuadContourSet，官方paths与cmap/clim；noncrossing compound rings、holes/islands；实线描边、mask外轮廓按官方Path进入core | dashed（含负层级默认dash）、相交／接触ring；逐Artist AA切换（filled默认False目前仍用target MSAA）；更广mask/extend矩阵 |
+| contour / contourf | exact QuadContourSet，官方paths与cmap/clim；noncrossing compound rings、holes/islands；实线描边 | dashed（含负层级默认dash）、相交／接触ring；逐Artist AA切换（filled默认False目前仍用target MSAA）；更广mask/extend矩阵 |
+| pcolormesh / QuadMesh | flat/nearest/auto 官方边界；scalar/RGB(A)/cmap/clim/set_array/mask；default snap=True按官方top-left floor(v+.5)；颜色0geometry/source更新、clip/order/reverse/DPI/lifecycle，9项grid目录 | Gouraud、visible edges、snap=None、rotation/shear/offset、逐Artist AA；每cell一Fill draw，性能开放 |
+| pcolor / PolyQuadMesh | 官方filtered Paths/facecolors；data／X/Y mask、set_array引起官方polys更新、opaque solid edges；非矩形／凹cell | hatch/effects、全参数／退化域、复杂 transforms、逐Artist AA与性能 |
 | hist | 官方binning/返回tuple与BarContainer children，实际像素/数量测试；条形更新沿已验收Rectangle setter | 尚未覆盖全部histtype、weights/density/units矩阵 |
 | stairs | exact StepPatch，有限单一线性path、baseline/fill、set_data与remove的GPU产品测试 | 多子路径/掩码断段及全部baseline组合 |
 | errorbar | 官方ErrorbarContainer、LineCollection + Line2D marker，x/y error/capsize/capthick、segments/style更新与remove的GPU测试 | asymmetric/lolims/uplims等尚未专门验收 |
@@ -26,10 +28,10 @@
 
 同一delivery wheel：**16综合2D /36原drawing /9scatter /8fill_between /9bar /12imshow+7owned image ABI /15collection ABI /36binding PASS**。部分目录复用已有测试并按新支持域调整拒绝fixture，独立总覆盖数不能简单相加当作无重复功能数。单独render wheel运行16综合方法，零skip、无缺失marker子场景。
 
-追加曲线批次：同最终wheel新增9方法与上列旧目录全通过；独立render wheel新增9和原综合16通过。原生：Figure12、Image7、Fill4、Marker6真实GPU；coded-path CPU10；既有Marker CPU48+2ignored、dash CPU12为前批证据，未假称本批重跑。完整core lint仍FAIL34，诊断位于本批未修改文件；bridge scoped严格lint通过。source/artifact/inventory/log证据见对应报告。
+最新grid批次：同release wheel grid9＋曲线9与上列旧目录全通过；独立render wheel grid9和原综合16通过。原生：Figure12、Image7、Fill4、Marker6真实GPU；coded-path CPU10；既有Marker CPU48+2ignored、dash CPU12为前批证据，未假称本批重跑。完整core lint仍FAIL34，诊断位于本批未修改文件；bridge scoped严格lint通过。source/artifact/inventory/log证据见对应报告。
 
 ## 二维总体仍未交付的内容
 
-**pcolor/pcolormesh、通用相交／自交Path、一般旋转／剪切transform、任意marker、透明用户线条**仍开放。曲线Patch、noncrossing复合孔洞和contour在上表限定域内已交付，未外推完整参数兼容。复杂Legend/Colorbar及非线性/自定义投影在原设计中分开登记。没有把这些项目移入“已完成”，也没有宣称全Matplotlib二维、全保真或性能达标。必做3D与输出/窗口/交互继续作为另外两部分，不能拿本轮二维目录通过替代。
+**通用相交／自交Path、一般旋转／剪切transform、任意marker、透明用户线条、Gouraud及grid边框等剩余参数域**仍开放。曲线Patch、noncrossing复合孔洞、contour和pcolor/pcolormesh在上表限定域内已交付，未外推完整参数兼容。复杂Legend/Colorbar及非线性/自定义投影在原设计中分开登记。没有把这些项目移入“已完成”，也没有宣称全Matplotlib二维、全保真或性能达标。必做3D与输出/窗口/交互继续作为另外两部分，不能拿本轮二维目录通过替代。
 
 历史来源：[原始绘图设计](c07-python-drawing-design.md)、[多Axes](c07-multiaxes.md)、[scatter首版](c07-standard-scatter.md)、[imshow首版](c07-standard-imshow.md)、[fill_between首版](c07-standard-fill-between.md)。

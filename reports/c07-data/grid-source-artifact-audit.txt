@@ -1,0 +1,35 @@
+warning: in the working copy of 'python/matplotlib_gx/frontend/artists/paths.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'python/matplotlib_gx/frontend/semantics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/c07-2d-capability-map.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src-core/gx-python/src/fills.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src-core/gx-python/src/fills/render_paths.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src-core/gx-python/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+{
+  "wheels": [
+    {
+      "wheel": "output\\c07-grids\\wheels-sealed\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "dbdaaeb4b3a9caf67c9ab9e3f32db0bef88751e210c089ba1e814be48805c477",
+      "native": [
+        {
+          "path": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+          "sha256": "b560ab26f6a924ab8956ffa810bc2e59a0b8ff73fa2c5f04fb98d89f8e3c90dc"
+        }
+      ]
+    },
+    {
+      "wheel": "output\\c07-grids\\wheels-render-sealed\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "13d2c57900092a9a218d279b0b07e293f3b400f203e6f07cdbd8ace6b3877d1a",
+      "native": [
+        {
+          "path": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+          "sha256": "db64535f1bf7bb6aec23c724f2b044331de2919de149861cc189ccd9c8674b72"
+        }
+      ]
+    }
+  ],
+  "source_files": 16,
+  "matched_package_files_per_wheel": [
+    16,
+    16
+  ]
+}

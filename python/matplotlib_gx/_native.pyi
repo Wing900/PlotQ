@@ -14,6 +14,29 @@ from typing import Literal, NotRequired, TypedDict
 import numpy as np
 from numpy.typing import NDArray
 
+class RenderGridInfo(TypedDict):
+    id: int
+    revision: int
+    rows: int
+    columns: int
+    cells: int
+    rebuilds: int
+    snap: bool
+    closed: bool
+
+class RenderGrid:
+    """Private bulk grid; one native Fill handle per cell, no one-draw claim.
+
+    Coordinates are native f64(H,W,2), colors native f64(0/1/cells,4).
+    Snap affine (sx,sy,tx,ty) maps into top-left display pixels; rounding uses
+    official floor(v+0.5). Source admission counts 16HW only; colors excluded.
+    Transform changes rebuild from owned Rust coordinates, never Python arrays.
+    """
+    def __init__(self, fills: FillSession, coordinates: NDArray[np.float64], facecolors: NDArray[np.float64], snap_transform: tuple[float, float, float, float] | None = None) -> None: ...
+    def sync(self, fills: FillSession, coordinates: NDArray[np.float64] | None = None, facecolors: NDArray[np.float64] | None = None, snap_transform: tuple[float, float, float, float] | None = None) -> None: ...
+    def info(self) -> RenderGridInfo: ...
+    def close(self, fills: FillSession) -> None: ...
+
 class RenderPathInfo(TypedDict):
     id: int
     revision: int

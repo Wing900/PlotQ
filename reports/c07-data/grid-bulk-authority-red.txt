@@ -1,0 +1,16 @@
+test_dtype_shape_mask_nonfinite_and_atomic_replacement (test_grid_c07_boundary.GridBoundary.test_dtype_shape_mask_nonfinite_and_atomic_replacement) ... ok
+test_owned_strides_style_view_revision_and_close (test_grid_c07_boundary.GridBoundary.test_owned_strides_style_view_revision_and_close) ... FAIL
+test_snap_collapse_empty_colors_and_closed_authority (test_grid_c07_boundary.GridBoundary.test_snap_collapse_empty_colors_and_closed_authority) ... ok
+
+======================================================================
+FAIL: test_owned_strides_style_view_revision_and_close (test_grid_c07_boundary.GridBoundary.test_owned_strides_style_view_revision_and_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_grid_c07_boundary.py", line 25, in test_owned_strides_style_view_revision_and_close
+    with self.assertRaises(ValueError):fills.set_color(before['id'],before['revision'],color)
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+FAILED (failures=1)

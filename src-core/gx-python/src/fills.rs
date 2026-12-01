@@ -1,4 +1,5 @@
 //! Rust-owned official polygon paths; construction never initializes a GPU.
+pub(crate) mod render_grid;
 pub(crate) mod render_paths;
 use matplotlib_gx_core::render::primitives::fill::{FillHandle, FillMesh, FillScene, FillStyle};
 use numpy::{PyReadonlyArray2, PyUntypedArrayMethods};
@@ -7,7 +8,10 @@ use pyo3::{
     prelude::*,
     types::{PyDict, PyList},
 };
-use std::{collections::HashMap, sync::Arc};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::Arc,
+};
 fn error(e: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(e.to_string())
 }
@@ -21,6 +25,9 @@ pub(crate) struct FillSession {
     pub(crate) scene: FillScene,
     pub(crate) owner: Arc<()>,
     entries: HashMap<u64, Entry>,
+    // Bulk cell styles have a separate native authority; legacy uniform/path
+    // setters must reject their collection identities before any mutation.
+    bulk_entries: HashSet<u64>,
     next_id: u64,
     closed: bool,
     accepted_data_bytes: u64,
@@ -33,6 +40,7 @@ impl FillSession {
             scene: FillScene::new(),
             owner: Arc::new(()),
             entries: HashMap::new(),
+            bulk_entries: HashSet::new(),
             next_id: 1,
             closed: false,
             accepted_data_bytes: 0,
@@ -74,6 +82,9 @@ impl FillSession {
         paths: &Bound<'py, PyList>,
     ) -> PyResult<Bound<'py, PyDict>> {
         let entry = self.checked(id, expected_revision)?;
+        if self.bulk_entries.contains(&id) {
+            return Err(error("bulk grid geometry requires RenderGrid"));
+        }
         let revision = entry
             .revision
             .checked_add(1)
@@ -110,6 +121,9 @@ impl FillSession {
         color: [u8; 4],
     ) -> PyResult<Bound<'py, PyDict>> {
         let entry = self.checked(id, expected_revision)?;
+        if self.bulk_entries.contains(&id) {
+            return Err(error("bulk grid appearance requires RenderGrid"));
+        }
         if entry.color != color {
             let revision = entry
                 .revision
@@ -150,6 +164,7 @@ impl FillSession {
         let Some(entry) = self.entries.remove(&id) else {
             return Ok(false);
         };
+        self.bulk_entries.remove(&id);
         for h in entry.handles {
             self.scene.remove(h).map_err(error)?;
         }
@@ -159,6 +174,7 @@ impl FillSession {
         if !self.closed {
             self.closed = true;
             self.entries.clear();
+            self.bulk_entries = HashSet::new();
             self.scene = FillScene::new();
         }
     }

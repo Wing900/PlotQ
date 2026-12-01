@@ -10,7 +10,9 @@
 
 标准 `Axes.scatter()` 现支持 canonical o／s／^／_／|、逐点大小／face／edge／linewidth、官方 ScalarMappable 的 cmap／clim、官方 offsets 掩码及非有限中心省略。同一 collection 一个 instanced draw，保留点重叠顺序；样式更新不上传坐标。`--features render` 已包含 marker，`scatter` 保留兼容别名。原9项散点与15项 collection 边界仍通过；新增综合目录验证数组样式、mask、更新和重试。历史首版见 [散点验收](reports/c07-standard-scatter.md)，当前扩展以综合交付报告为准。
 
-当前仍为 experimental 有限定范围：线性二维轴、DejaVu Sans Regular 普通文字与上述 marker。实测接通标准 `fill`／Polygon／PathPatch／PolyCollection／LineCollection，以及 hist、stairs、errorbar（含caps）、stem、stackplot、boxplot 的常用组合。新增 `pie`／Wedge 圆环、轴对齐 Ellipse／Circle、二／三次曲线 Path、noncrossing compound 孔洞／岛与实线 `contour`／`contourf`，9项新增产品／边界测试与旧目录同wheel通过；见 [曲线／复合孔洞验收](reports/c07-curved-compound-paths.md)，六格示例 `examples/c07_curves.py`。自交／相交路径、一般旋转／剪切transform、任意 marker、alpha用户stroke、pcolor／pcolormesh、复杂 legend／colorbar、非线性轴等保持开放。GUI、savefig、嵌套 Axes／自动布局引擎、3D 与交互独立验收。整体 C07 保持开放，不能把常用二维目录通过写成全部二维完成。
+当前仍为 experimental 有限定范围：线性二维轴、DejaVu Sans Regular 普通文字与上述 marker。实测接通标准 `fill`／Polygon／PathPatch／PolyCollection／LineCollection，以及 hist、stairs、errorbar（含caps）、stem、stackplot、boxplot 的常用组合。新增 `pie`／Wedge 圆环、轴对齐 Ellipse／Circle、二／三次曲线 Path、noncrossing compound 孔洞／岛与实线 `contour`／`contourf`，9项新增产品／边界测试与旧目录同wheel通过；见 [曲线／复合孔洞验收](reports/c07-curved-compound-paths.md)，六格示例 `examples/c07_curves.py`。自交／相交路径、一般旋转／剪切transform、任意 marker、alpha用户stroke、Gouraud／网格边框等剩余参数域、复杂 legend／colorbar、非线性轴等保持开放。GUI、savefig、嵌套 Axes／自动布局引擎、3D 与交互独立验收。整体 C07 保持开放，不能把常用二维目录通过写成全部二维完成。
+
+标准 `pcolormesh`／`pcolor` 已接通：flat／nearest／auto、官方 scalar／RGB(A)／cmap／clim／mask，默认 snap=True 按官方像素边界规则处理；pcolor 使用官方 filtered polygons 并支持 opaque solid edges。新增9项产品／owned边界与曲线9、旧二维全目录同release wheel通过，颜色更新零geometry/source admission；见 [网格验收](reports/c07-grid-families.md)，示例 `examples/c07_grids.py`。每cell一个native Fill draw，未作性能达标声明；Gouraud、QuadMesh边框、snap=None和逐Artist AA仍开放。
 
 标准 `bar／barh` 的轴对齐填充 Rectangle 已接通，支持正负柱体、堆叠与更新，render wheel 即可使用。柱图现有9项真实GPU测试通过，已补齐居中实线miter边框、空心与透明边框；边宽不超过柱体显示宽高，旋转／纹理／过厚退化边框仍拒绝。见 [柱图验收](reports/c07-bars.md)、[边框验收](reports/c07-bar-borders.md)，示例 `examples/c07_bars.py`、`examples/c07_bar_borders.py`。
 
