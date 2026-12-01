@@ -1,0 +1,65 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: unreachable pattern
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:320:21
+    |
+319 |                     Ordered::Fill(id, rank, barrier) => Some((*id, *rank, *barrier)),
+    |                     -------------------------------- matches all the relevant values
+320 |                     _ => None,
+    |                     ^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated items `new_for_target`, `prepare_transformed`, and `encode_figure` are never used
+   --> src-core\gx-engine\src\render\primitives\fill\resources\mod.rs:41:12
+    |
+ 37 | impl FillRenderer {
+    | ----------------- associated items in this implementation
+...
+ 41 |     pub fn new_for_target(
+    |            ^^^^^^^^^^^^^^
+...
+ 78 |     pub fn prepare_transformed(
+    |            ^^^^^^^^^^^^^^^^^^^
+...
+381 |     pub fn encode_figure(
+    |            ^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: methods `total_capacity` and `force_oversize_for_test` are never used
+  --> src-core\gx-engine\src\render\core\memory\upload\pool.rs:7:19
+   |
+ 5 | impl FrameUploads {
+   | ----------------- methods in this implementation
+ 6 |     #[cfg(test)]
+ 7 |     pub(super) fn total_capacity(&self) -> u64 {
+   |                   ^^^^^^^^^^^^^^
+...
+17 |     pub(crate) fn force_oversize_for_test(&mut self, extra: u64) {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `matplotlib-gx-core` (lib test) generated 4 warnings (run `cargo fix --lib -p matplotlib-gx-core --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.88s
+     Running unittests src\lib.rs (output/build/cargo\debug\deps\matplotlib_gx_core-2d0f500448d86951.exe)
+
+running 10 tests
+test render::primitives::fill::path::tests::closed_outline_seam_preserves_corners ... ok
+test render::primitives::fill::path::tests::cubic_loop_and_collinear_overshoot ... ok
+test render::primitives::fill::path::tests::invalid_scale_and_error ... ok
+test render::primitives::fill::path::tests::crossing_touching_rejected ... ok
+test render::primitives::fill::path::tests::malformed_groups_and_nonfinite_rejected ... ok
+test render::primitives::fill::path::tests::disconnected_islands ... ok
+test render::primitives::fill::path::tests::translation_must_not_collapse_distinct_contour_vertices ... ok
+test render::primitives::fill::path::tests::quadratic_scale_and_signed_view ... ok
+test render::primitives::fill::path::tests::holes_islands_order_and_nonzero ... ok
+test render::primitives::fill::path::tests::codes_dummy_stop_and_empty ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 236 filtered out; finished in 0.00s

@@ -1,231 +1,34 @@
-//! Retained official coded paths: adaptive curves and nonzero-winding rings.
+//! Fill compatibility wrappers around shared native path geometry.
 use super::{FillError, FillMesh};
+pub use crate::render::primitives::path_geometry::PathRing;
+use crate::render::primitives::path_geometry::{self, OwnedPathGeometry, PathGeometryError};
 type Point = [f64; 2];
-
+/// Owned official commands retaining the established Fill error contract.
 #[derive(Clone, Debug)]
-enum Command {
-    Move(Point),
-    Line(Point),
-    Quad(Point, Point),
-    Cubic(Point, Point, Point),
-    Close,
-}
-
-/// Owned, validated Matplotlib path commands; no Python or device dependency.
-#[derive(Clone, Debug)]
-pub struct OwnedPath {
-    commands: Vec<Command>,
-}
-/// One connected flattened subpath in source coordinates.
-#[derive(Clone, Debug)]
-pub struct PathRing {
-    /// Flattened source-space coordinates.
-    pub points: Vec<Point>,
-    /// Whether the official subpath ended with CLOSEPOLY.
-    pub closed: bool,
-}
-/// View-bounded flattened geometry, reusable for fill and stroke.
+pub struct OwnedPath(OwnedPathGeometry);
+/// View-bounded geometry usable by the existing Fill mesh and outline routes.
 #[derive(Clone, Debug)]
 pub struct FlattenedPath {
-    /// Connected subpaths in official painter order.
+    /// Connected subpaths in official painter order, preserving CLOSEPOLY.
     pub rings: Vec<PathRing>,
 }
-
 impl OwnedPath {
-    /// Copy and validate native Matplotlib codes. CLOSEPOLY's coordinate is ignored.
+    /// Copy and validate official vertices/codes; ignore CLOSEPOLY's dummy coordinate.
     pub fn new(vertices: &[Point], codes: Option<&[u8]>) -> Result<Self, FillError> {
-        if codes.is_some_and(|c| c.len() != vertices.len()) {
-            return Err(FillError::Invalid("path code length"));
-        }
-        let mut commands = Vec::new();
-        commands
-            .try_reserve(vertices.len())
-            .map_err(|_| FillError::Limit("path command allocation"))?;
-        let mut i = 0;
-        let mut started = false;
-        while i < vertices.len() {
-            let code = codes.map_or(if i == 0 { 1 } else { 2 }, |c| c[i]);
-            if code == 0 {
-                break;
-            }
-            let count = match code {
-                1 | 2 | 79 => 1,
-                3 => 2,
-                4 => 3,
-                _ => return Err(FillError::Invalid("unknown path code")),
-            };
-            if i + count > vertices.len()
-                || (count > 1 && codes.is_none_or(|c| c[i..i + count].iter().any(|v| *v != code)))
-            {
-                return Err(FillError::Invalid("incomplete Bezier command"));
-            }
-            if code != 1 && !started {
-                return Err(FillError::Invalid("path must begin with MOVETO"));
-            }
-            if code != 79
-                && vertices[i..i + count]
-                    .iter()
-                    .flatten()
-                    .any(|v| !v.is_finite())
-            {
-                return Err(FillError::Invalid("nonfinite path control"));
-            }
-            commands.push(match code {
-                1 => {
-                    started = true;
-                    Command::Move(vertices[i])
-                }
-                2 => Command::Line(vertices[i]),
-                3 => Command::Quad(vertices[i], vertices[i + 1]),
-                4 => Command::Cubic(vertices[i], vertices[i + 1], vertices[i + 2]),
-                _ => Command::Close,
-            });
-            i += count;
-        }
-        Ok(Self { commands })
+        OwnedPathGeometry::new(vertices, codes)
+            .map(Self)
+            .map_err(error)
     }
-
-    /// Flatten with a convex-hull distance bound in physical display pixels.
+    /// Subdivide curves against the requested display scale and error bound.
     pub fn flatten(&self, scale: Point, error_px: f64) -> Result<FlattenedPath, FillError> {
-        if scale.iter().any(|v| !v.is_finite() || *v == 0.)
-            || !error_px.is_finite()
-            || error_px <= 0.
-        {
-            return Err(FillError::Invalid("path scale/error budget"));
-        }
-        let mut rings = Vec::new();
-        let mut points = Vec::new();
-        let mut current = None;
-        for command in &self.commands {
-            match *command {
-                Command::Move(p) => {
-                    finish(&mut rings, &mut points, false)?;
-                    points.push(p);
-                    current = Some(p);
-                }
-                Command::Line(p) => {
-                    if points.is_empty()
-                        && let Some(q) = current
-                    {
-                        points.push(q);
-                    }
-                    push(&mut points, p)?;
-                    current = Some(p);
-                }
-                Command::Quad(q, p) => {
-                    let a = current.ok_or(FillError::Invalid("missing curve origin"))?;
-                    if points.is_empty() {
-                        points.push(a);
-                    }
-                    bezier(
-                        [
-                            a,
-                            [a[0] / 3. + q[0] * (2. / 3.), a[1] / 3. + q[1] * (2. / 3.)],
-                            [p[0] / 3. + q[0] * (2. / 3.), p[1] / 3. + q[1] * (2. / 3.)],
-                            p,
-                        ],
-                        scale,
-                        error_px,
-                        &mut points,
-                    )?;
-                    current = Some(p);
-                }
-                Command::Cubic(a, b, p) => {
-                    let origin = current.ok_or(FillError::Invalid("missing curve origin"))?;
-                    if points.is_empty() {
-                        points.push(origin);
-                    }
-                    bezier([origin, a, b, p], scale, error_px, &mut points)?;
-                    current = Some(p);
-                }
-                Command::Close => {
-                    current = points.first().copied().or(current);
-                    finish(&mut rings, &mut points, true)?;
-                }
-            }
-        }
-        finish(&mut rings, &mut points, false)?;
-        Ok(FlattenedPath { rings })
+        self.0
+            .flatten(scale, error_px)
+            .map(|path| FlattenedPath { rings: path.rings })
+            .map_err(error)
     }
-}
-fn push(points: &mut Vec<Point>, p: Point) -> Result<(), FillError> {
-    if points.last() != Some(&p) {
-        points
-            .try_reserve(1)
-            .map_err(|_| FillError::Limit("flattened path allocation"))?;
-        points.push(p);
-    }
-    Ok(())
-}
-fn finish(
-    rings: &mut Vec<PathRing>,
-    points: &mut Vec<Point>,
-    closed: bool,
-) -> Result<(), FillError> {
-    if !points.is_empty() {
-        rings
-            .try_reserve(1)
-            .map_err(|_| FillError::Limit("path ring allocation"))?;
-        rings.push(PathRing {
-            points: std::mem::take(points),
-            closed,
-        });
-    }
-    Ok(())
-}
-fn mid(a: Point, b: Point) -> Point {
-    [a[0] * 0.5 + b[0] * 0.5, a[1] * 0.5 + b[1] * 0.5]
-}
-fn distance(p: Point, a: Point, b: Point, scale: Point) -> f64 {
-    let d = [(b[0] - a[0]) * scale[0], (b[1] - a[1]) * scale[1]];
-    let q = [(p[0] - a[0]) * scale[0], (p[1] - a[1]) * scale[1]];
-    let length = d[0].hypot(d[1]);
-    if length == 0. {
-        return q[0].hypot(q[1]);
-    }
-    let unit = [d[0] / length, d[1] / length];
-    let t = (q[0] * unit[0] + q[1] * unit[1]).clamp(0., length);
-    (q[0] - t * unit[0]).hypot(q[1] - t * unit[1])
-}
-fn bezier(
-    curve: [Point; 4],
-    scale: Point,
-    error: f64,
-    output: &mut Vec<Point>,
-) -> Result<(), FillError> {
-    let mut stack = vec![curve];
-    while let Some(c) = stack.pop() {
-        let flat = distance(c[1], c[0], c[3], scale).max(distance(c[2], c[0], c[3], scale));
-        if !flat.is_finite() {
-            return Err(FillError::Precision {
-                error_px: f64::INFINITY,
-            });
-        }
-        if flat <= error {
-            push(output, c[3])?;
-            continue;
-        }
-        let a = mid(c[0], c[1]);
-        let b = mid(c[1], c[2]);
-        let d = mid(c[2], c[3]);
-        let e = mid(a, b);
-        let f = mid(b, d);
-        let g = mid(e, f);
-        let left = [c[0], a, e, g];
-        let right = [g, f, d, c[3]];
-        if left == c || right == c {
-            return Err(FillError::Precision { error_px: flat });
-        }
-        stack
-            .try_reserve(2)
-            .map_err(|_| FillError::Limit("curve subdivision allocation"))?;
-        stack.push(right);
-        stack.push(left);
-    }
-    Ok(())
 }
 impl FlattenedPath {
-    /// Triangulate all noncrossing subpaths using the nonzero winding rule.
+    /// Triangulate noncrossing subpaths using the established nonzero-winding route.
     pub fn fill_mesh(&self) -> Result<FillMesh, FillError> {
         FillMesh::compound(
             &self
@@ -235,34 +38,16 @@ impl FlattenedPath {
                 .collect::<Vec<_>>(),
         )
     }
-    /// One native line payload with NaN separators; closed seams lie inside an edge.
+    /// Emit NaN-separated native line payloads with closed seams inside an edge.
     pub fn outline_points(&self) -> Result<Vec<Point>, FillError> {
-        let mut output = Vec::new();
-        for ring in &self.rings {
-            let mut p = ring.points.as_slice();
-            if ring.closed && p.len() > 1 && p.first() == p.last() {
-                p = &p[..p.len() - 1];
-            }
-            if p.is_empty() {
-                continue;
-            }
-            output
-                .try_reserve(p.len() + 3)
-                .map_err(|_| FillError::Limit("outline allocation"))?;
-            if !output.is_empty() {
-                output.push([f64::NAN; 2]);
-            }
-            if ring.closed && p.len() > 1 {
-                let seam = mid(p[0], p[1]);
-                output.push(seam);
-                output.extend_from_slice(&p[1..]);
-                output.push(p[0]);
-                output.push(seam);
-            } else {
-                output.extend_from_slice(p);
-            }
-        }
-        Ok(output)
+        path_geometry::outline_points(&self.rings).map_err(error)
+    }
+}
+fn error(error: PathGeometryError) -> FillError {
+    match error {
+        PathGeometryError::Invalid(reason) => FillError::Invalid(reason),
+        PathGeometryError::Limit(reason) => FillError::Limit(reason),
+        PathGeometryError::Precision { error_px } => FillError::Precision { error_px },
     }
 }
 

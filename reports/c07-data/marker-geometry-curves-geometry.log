@@ -1,0 +1,15 @@
+test_circle_zoom_retains_source_and_hidden_outline_refresh (test_curves_c07_boundary.CurveBoundary.test_circle_zoom_retains_source_and_hidden_outline_refresh) ... ok
+test_contour_official_cmap_clim_update_clear (test_curves_c07_boundary.CurveBoundary.test_contour_official_cmap_clim_update_clear) ... ok
+test_native_invalid_types_and_failed_create_are_atomic (test_curves_c07_boundary.CurveBoundary.test_native_invalid_types_and_failed_create_are_atomic) ... ok
+test_native_strides_ownership_scale_and_revision (test_curves_c07_boundary.CurveBoundary.test_native_strides_ownership_scale_and_revision) ... ok
+test_compound_winding_holes_islands_and_dummy (test_curves_c07_product.CurveContracts.test_compound_winding_holes_islands_and_dummy) ... ok
+test_contour_lines_and_filled_hole_cmap (test_curves_c07_product.CurveContracts.test_contour_lines_and_filled_hole_cmap) ... ok
+test_pie_official_wedges_labels_and_updates (test_curves_c07_product.CurveContracts.test_pie_official_wedges_labels_and_updates) ... ok
+test_quadratic_cubic_boundary_and_failed_replacement (test_curves_c07_product.CurveContracts.test_quadratic_cubic_boundary_and_failed_replacement) ... ok
+test_wedge_annulus_and_ellipse_curves (test_curves_c07_product.CurveContracts.test_wedge_annulus_and_ellipse_curves) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.434s
+
+OK
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\curves-geometry\evidence.json

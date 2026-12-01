@@ -15,6 +15,8 @@ pub mod image;
 #[cfg(feature = "gpu-marker")]
 pub mod marker;
 pub(crate) mod mesh3d;
+#[cfg(any(feature = "gpu-fill", feature = "gpu-marker"))]
+pub mod path_geometry;
 /// Depthless rectangles used by typed Figure composition.
 #[cfg(feature = "text")]
 pub mod rect;

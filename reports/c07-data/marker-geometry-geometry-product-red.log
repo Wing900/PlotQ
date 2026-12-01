@@ -1,0 +1,494 @@
+test_owned_strides_invalid_atomic_budget_and_close (test_marker_path_c07_boundary.MarkerPathBoundary.test_owned_strides_invalid_atomic_budget_and_close) ... ERROR
+test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) ...
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='v') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='<') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='>') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='1') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='2') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='3') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='4') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='p') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='P') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='*') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='h') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='H') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='+') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='x') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='X') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='D') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='d') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='8') ... ERROR
+  test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='.') ... ERROR
+test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) ... ERROR
+test_compound_nonzero_self_crossing_and_mathtext_path (test_marker_path_c07_product.MarkerPaths.test_compound_nonzero_self_crossing_and_mathtext_path) ... ERROR
+test_custom_path_affine_marker_transform (test_marker_path_c07_product.MarkerPaths.test_custom_path_affine_marker_transform) ... ERROR
+test_half_fill_direction_alpha_and_global_point_order (test_marker_path_c07_product.MarkerPaths.test_half_fill_direction_alpha_and_global_point_order) ... ERROR
+test_mixed_order_clip_and_failed_draw_preserves_pixels (test_marker_path_c07_product.MarkerPaths.test_mixed_order_clip_and_failed_draw_preserves_pixels) ... ERROR
+test_scatter_half_markerstyle_uses_official_primary_only (test_marker_path_c07_product.MarkerPaths.test_scatter_half_markerstyle_uses_official_primary_only) ... ERROR
+test_set_marker_fillstyle_original_vertices_and_markevery (test_marker_path_c07_product.MarkerPaths.test_set_marker_fillstyle_original_vertices_and_markevery) ... ERROR
+test_style_view_dpi_residency_and_lifecycle (test_marker_path_c07_product.MarkerPaths.test_style_view_dpi_residency_and_lifecycle) ... ERROR
+test_vector_scatter_masks_colors_size_and_updates (test_marker_path_c07_product.MarkerPaths.test_vector_scatter_masks_colors_size_and_updates) ... ERROR
+
+======================================================================
+ERROR: test_owned_strides_invalid_atomic_budget_and_close (test_marker_path_c07_boundary.MarkerPathBoundary.test_owned_strides_invalid_atomic_budget_and_close)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_boundary.py", line 15, in test_owned_strides_invalid_atomic_budget_and_close
+    cid=session.create_path_collection(xy,primary=primary,geometry=geometry,paint=paint)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'matplotlib_gx._native.CollectionSession' object has no attribute 'create_path_collection'. Did you mean: 'create_collection'?
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='v')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='<')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='1')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='4')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='p')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='P')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='*')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='h')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='H')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='+')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='X')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='D')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='d')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker) (marker='.')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 26, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();self.assertGreater(np.count_nonzero(fig.canvas.buffer_rgba()[:,:,:3]!=255),10)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_builtin_glyph_catalog_and_fixed_pixel_marker (test_marker_path_c07_product.MarkerPaths.test_builtin_glyph_catalog_and_fixed_pixel_marker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 29, in test_builtin_glyph_catalog_and_fixed_pixel_marker
+    fig.canvas.draw();first=fig.canvas.buffer_rgba();pixel.set_markersize(80);fig.canvas.draw()
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_compound_nonzero_self_crossing_and_mathtext_path (test_marker_path_c07_product.MarkerPaths.test_compound_nonzero_self_crossing_and_mathtext_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 47, in test_compound_nonzero_self_crossing_and_mathtext_path
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),[255]*3);self.color(fig,ax,(.6,.5),[255,0,0])
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_custom_path_affine_marker_transform (test_marker_path_c07_product.MarkerPaths.test_custom_path_affine_marker_transform)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 37, in test_custom_path_affine_marker_transform
+    fig.canvas.draw();old=fig.canvas.buffer_rgba();self.color(fig,ax,(.3,.5),[255,0,0])
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_half_fill_direction_alpha_and_global_point_order (test_marker_path_c07_product.MarkerPaths.test_half_fill_direction_alpha_and_global_point_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 55, in test_half_fill_direction_alpha_and_global_point_order
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),[0,0,255])
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_mixed_order_clip_and_failed_draw_preserves_pixels (test_marker_path_c07_product.MarkerPaths.test_mixed_order_clip_and_failed_draw_preserves_pixels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 100, in test_mixed_order_clip_and_failed_draw_preserves_pixels
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),[188,188,0]);old=fig.canvas.buffer_rgba()
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_scatter_half_markerstyle_uses_official_primary_only (test_marker_path_c07_product.MarkerPaths.test_scatter_half_markerstyle_uses_official_primary_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 65, in test_scatter_half_markerstyle_uses_official_primary_only
+    fig.canvas.draw();self.color(fig,ax,(.4,.5),[255,0,0]);self.color(fig,ax,(.6,.5),[255]*3)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 146, in validate_support
+    collection_profile(collection, figure.dpi, vector=True)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 37, in profile
+    _fail('only canonical o/s/^/_/| markers are supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 14, in _fail
+    raise UnsupportedProfileError('GX scatter profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX scatter profile: only canonical o/s/^/_/| markers are supported
+
+======================================================================
+ERROR: test_set_marker_fillstyle_original_vertices_and_markevery (test_marker_path_c07_product.MarkerPaths.test_set_marker_fillstyle_original_vertices_and_markevery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 70, in test_set_marker_fillstyle_original_vertices_and_markevery
+    fig.canvas.draw();self.color(fig,ax,(.2,.5),[255,0,0]);self.color(fig,ax,(.4,.5),[255]*3)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_style_view_dpi_residency_and_lifecycle (test_marker_path_c07_product.MarkerPaths.test_style_view_dpi_residency_and_lifecycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 89, in test_style_view_dpi_residency_and_lifecycle
+    fig.canvas.draw();before=self.source(fig);session=fig.canvas._gx_collections
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 172, in validate_support
+    marker = line_marker_profile(line, figure.dpi)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\linemarker.py", line 16, in profile
+    raise UnsupportedProfileError('GX line markers require o/s/^/_/| and full/none fillstyle')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX line markers require o/s/^/_/| and full/none fillstyle
+
+======================================================================
+ERROR: test_vector_scatter_masks_colors_size_and_updates (test_marker_path_c07_product.MarkerPaths.test_vector_scatter_masks_colors_size_and_updates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_marker_path_c07_product.py", line 80, in test_vector_scatter_masks_colors_size_and_updates
+    fig.canvas.draw();self.assertEqual(fig.canvas._gx_collections.stats()['live_points'],2)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\semantics.py", line 146, in validate_support
+    collection_profile(collection, figure.dpi, vector=True)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 37, in profile
+    _fail('only canonical o/s/^/_/| markers are supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-marker-paths\geometry-product-red\artifact\matplotlib_gx\frontend\artists\pathcollection.py", line 14, in _fail
+    raise UnsupportedProfileError('GX scatter profile: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX scatter profile: only canonical o/s/^/_/| markers are supported
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.134s
+
+FAILED (errors=29)
