@@ -32,11 +32,24 @@ pub(crate) struct FillRenderer {
     order: Vec<FillHandle>,
     cached: Option<(u64, u64, u64, LinearTransform, [u32; 2])>,
     cached_order: Vec<(FillHandle, u32, bool)>,
+    cached_views: Option<Vec<LinearTransform>>,
 }
 impl FillRenderer {
     pub fn new(device: &wgpu::Device) -> Result<Self, FillError> {
-        Ok(Self {
-            pipeline: Pipeline::new(device)?,
+        Ok(Self::with_pipeline(Pipeline::new(device)?))
+    }
+    pub fn new_for_target(
+        device: &wgpu::Device,
+        format: wgpu::TextureFormat,
+        samples: u32,
+    ) -> Result<Self, FillError> {
+        Ok(Self::with_pipeline(Pipeline::new_for_target(
+            device, format, None, samples,
+        )?))
+    }
+    fn with_pipeline(pipeline: Pipeline) -> Self {
+        Self {
+            pipeline,
             vertices: Storage::new(wgpu::BufferUsages::VERTEX),
             indices: Storage::new(wgpu::BufferUsages::INDEX),
             params: Storage::new(wgpu::BufferUsages::STORAGE),
@@ -49,7 +62,8 @@ impl FillRenderer {
             order: Vec::new(),
             cached: None,
             cached_order: Vec::new(),
-        })
+            cached_views: None,
+        }
     }
     /// Validate and pack before staging any write. Rank is global painter order.
     pub fn prepare(
@@ -59,6 +73,29 @@ impl FillRenderer {
         uploads: &mut FrameUploads,
         input: FillFrameInput<'_>,
     ) -> Result<FillStats, FillError> {
+        self.prepare_inner(device, queue, uploads, input, None)
+    }
+    pub fn prepare_transformed(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
+        input: FillFrameInput<'_>,
+        views: &[LinearTransform],
+    ) -> Result<FillStats, FillError> {
+        self.prepare_inner(device, queue, uploads, input, Some(views))
+    }
+    fn prepare_inner(
+        &mut self,
+        device: &wgpu::Device,
+        queue: &wgpu::Queue,
+        uploads: &mut FrameUploads,
+        input: FillFrameInput<'_>,
+        views: Option<&[LinearTransform]>,
+    ) -> Result<FillStats, FillError> {
+        if views.is_some_and(|v| v.len() != input.ordered.len()) {
+            return Err(FillError::Invalid("fill transform count"));
+        }
         let FillFrameInput {
             scene,
             transform,
@@ -76,7 +113,10 @@ impl FillRenderer {
             transform,
             size,
         );
-        if self.cached == Some(cache) && self.cached_order == ordered {
+        if self.cached == Some(cache)
+            && self.cached_order == ordered
+            && self.cached_views.as_deref() == views
+        {
             return Ok(stats);
         }
         let points = scene.entries().try_fold(0u64, |total, (_, entry)| {
@@ -89,7 +129,11 @@ impl FillRenderer {
                 .checked_add(scene.get(*id)?.mesh.indices.len() as u64)
                 .ok_or(FillError::Limit("scene index count"))
         })?;
-        let budget = device.limits().max_buffer_size.min(128 * 1024 * 1024);
+        let budget = if views.is_some() {
+            device.limits().max_buffer_size
+        } else {
+            device.limits().max_buffer_size.min(128 * 1024 * 1024)
+        };
         if points > u64::from(u32::MAX)
             || points.saturating_mul(16) > budget
             || index_count > u64::from(u32::MAX)
@@ -97,25 +141,39 @@ impl FillRenderer {
         {
             return Err(FillError::Limit("scene geometry budget"));
         }
-        let span = transform.data_span();
-        let viewport = transform.viewport();
-        let scale = [viewport[0] / span[0], viewport[1] / span[1]];
-        let origin = transform.data_origin();
+
+        let parameter_bytes = scene
+            .slot_count()
+            .max(1)
+            .checked_mul(48)
+            .ok_or(FillError::Limit("fill parameter size"))?;
+        if parameter_bytes as u64 > device.limits().max_storage_buffer_binding_size {
+            return Err(FillError::Limit("fill parameter binding"));
+        }
         let mut seen = vec![false; scene.slot_count()];
         self.params.bytes.clear();
-        self.params.bytes.resize(scene.slot_count().max(1) * 48, 0);
+        self.params
+            .bytes
+            .try_reserve(parameter_bytes)
+            .map_err(|_| FillError::Limit("fill parameter allocation"))?;
+        self.params.bytes.resize(parameter_bytes, 0);
         self.params.dirty = true;
         let target =
             ClipTarget::new(size[0], size[1]).map_err(|_| FillError::Invalid("clip target"))?;
         let mut clips = Vec::with_capacity(ordered.len());
-        for &(id, rank, _) in ordered {
+        for (ordinal, &(id, rank, _)) in ordered.iter().enumerate() {
+            let transform = views.map_or(transform, |v| v[ordinal]);
+            let span = transform.data_span();
+            let viewport = transform.viewport();
+            let scale = [viewport[0] / span[0], viewport[1] / span[1]];
+            let origin = transform.data_origin();
             let entry = scene.get(id)?;
             let slot = id.slot as usize;
             if seen[slot] {
                 return Err(FillError::Invalid("duplicate fill in frame"));
             }
             seen[slot] = true;
-            if rank >= 65536 {
+            if views.is_none() && rank >= 65536 {
                 return Err(FillError::Limit("painter rank"));
             }
             let mesh = &entry.mesh;
@@ -147,7 +205,12 @@ impl FillRenderer {
                 block[16 + i * 4..20 + i * 4]
                     .copy_from_slice(&(f32::from(*v) / 255.0).to_le_bytes());
             }
-            block[32..36].copy_from_slice(&(1.0 - (rank as f32 + 1.0) / 65536.0).to_le_bytes());
+            let depth = if views.is_some() {
+                0.0_f32
+            } else {
+                1.0 - (rank as f32 + 1.0) / 65536.0
+            };
+            block[32..36].copy_from_slice(&depth.to_le_bytes());
             clips.push(ClipRequest {
                 slot: slot as u32,
                 rect: entry.style.clip,
@@ -222,7 +285,8 @@ impl FillRenderer {
                 .action_for_slot(i, id.slot, target)
                 .map_err(|_| FillError::Invalid("fill clip lookup"))?;
             let range = self.ranges[id.slot as usize].clone();
-            if !barrier
+            if views.is_none()
+                && !barrier
                 && let Some(last) = self.batches.last_mut()
                 && last.clip == clip
                 && last.range.end == range.start
@@ -296,6 +360,7 @@ impl FillRenderer {
         self.cached = Some(cache);
         self.cached_order.clear();
         self.cached_order.extend_from_slice(ordered);
+        self.cached_views = views.map(<[LinearTransform]>::to_vec);
         Ok(stats)
     }
     pub fn drawable(&self, ordinal: usize) -> bool {
@@ -311,8 +376,33 @@ impl FillRenderer {
         batch: usize,
         size: [u32; 2],
     ) -> Result<bool, FillError> {
-        let b = &self.batches[batch];
-        let ScissorAction::Set(rect) = b.clip else {
+        self.encode_inner(pass, batch, size, None)
+    }
+    pub fn encode_figure(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        ordinal: usize,
+        size: [u32; 2],
+        clip: ScissorAction,
+    ) -> Result<bool, FillError> {
+        let batch = *self
+            .batch_of
+            .get(ordinal)
+            .ok_or(FillError::Invalid("fill ordinal"))?;
+        self.encode_inner(pass, batch, size, Some(clip))
+    }
+    fn encode_inner(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        batch: usize,
+        size: [u32; 2],
+        clip: Option<ScissorAction>,
+    ) -> Result<bool, FillError> {
+        let b = self
+            .batches
+            .get(batch)
+            .ok_or(FillError::Invalid("fill batch"))?;
+        let ScissorAction::Set(rect) = clip.unwrap_or(b.clip) else {
             return Ok(false);
         };
         if b.range.is_empty() {

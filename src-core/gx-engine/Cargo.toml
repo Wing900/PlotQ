@@ -113,6 +113,11 @@ path = "../../tests/unit/c07_figure_frame.rs"
 required-features = ["gpu-fill", "text"]
 
 [[test]]
+name = "c07_figure_fill_contract"
+path = "../../tests/unit/c07_figure_fill.rs"
+required-features = ["gpu-fill", "text"]
+
+[[test]]
 name = "c07_figure_image_contract"
 path = "../../tests/unit/c07_figure_image.rs"
 required-features = ["gpu-image", "text"]

@@ -153,8 +153,36 @@ class ImageDescriptor(TypedDict):
     alpha: float
     clip: NotRequired[tuple[float, float, float, float] | None]
 
+class FillInfo(TypedDict):
+    id: int
+    revision: int
+    path_count: int
+
+class FillSessionStats(TypedDict):
+    closed: bool
+    live_collections: int
+    live_paths: int
+    accepted_data_bytes: int
+
+class FillSession:
+    def __init__(self) -> None: ...
+    def create_collection(self, paths: list[NDArray[np.float64]], color: tuple[int,int,int,int]) -> int: ...
+    def set_paths(self, id: int, expected_revision: int, paths: list[NDArray[np.float64]]) -> FillInfo: ...
+    def set_color(self, id: int, expected_revision: int, color: tuple[int,int,int,int]) -> FillInfo: ...
+    def info(self, id: int) -> FillInfo: ...
+    def remove_collection(self, id: int) -> bool: ...
+    def close(self) -> None: ...
+    def stats(self) -> FillSessionStats: ...
+
+class FillDescriptor(TypedDict):
+    kind: Literal['fill']
+    id: int
+    ranges: tuple[float,float,float,float]
+    clip: NotRequired[tuple[float,float,float,float] | None]
+
 class FrameDescription(TypedDict):
-    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor | MarkerDescriptor | ImageDescriptor]
+    items: list[RectDescriptor | LineDescriptor | StrokeDescriptor | TextDescriptor | MarkerDescriptor | ImageDescriptor | FillDescriptor]
+    fills: NotRequired[FillSession]
     images: NotRequired[ImageSession]
     collections: NotRequired[CollectionSession]
 
@@ -162,6 +190,9 @@ class FrameReceipt(TypedDict):
     frame_count: int
     submissions: int
     command_buffers: int
+    fill_geometry_bytes: NotRequired[int]
+    fill_parameter_bytes: NotRequired[int]
+    fill_draw_calls: NotRequired[int]
     image_matrix_bytes: NotRequired[int]
     image_lut_bytes: NotRequired[int]
     image_params_bytes: NotRequired[int]
@@ -191,6 +222,7 @@ class RendererStats(TypedDict):
 class FigureRenderer:
     def __init__(self, lines: LineSession) -> None: ...
     def bind_images(self, images: ImageSession) -> None: ...
+    def bind_fills(self, fills: FillSession) -> None: ...
     # Only available with the optional `scatter` feature; binding cannot be swapped.
     def bind_collections(self, collections: CollectionSession) -> None: ...
     def configure_target(self, width_px: int, height_px: int, dpi: float,

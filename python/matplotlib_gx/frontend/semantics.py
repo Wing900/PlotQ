@@ -3,7 +3,7 @@ import math
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
-from matplotlib.collections import PathCollection
+from matplotlib.collections import PathCollection, FillBetweenPolyCollection
 from matplotlib_gx import _native
 from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _CollectionAdapter
 from matplotlib.text import Text
@@ -13,6 +13,7 @@ from matplotlib.patches import Rectangle
 from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
 from .artists.rectangle import describe_rectangle
+from .artists.fillbetween import profile as fill_profile, ranges as fill_ranges, _FillAdapter
 from matplotlib.image import AxesImage
 from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
 
@@ -124,10 +125,16 @@ def validate_support(figure):
             raise UnsupportedProfileError("GX initial Axes profile requires rectilinear linear axes")
         for collection in ax.collections:
             if _drawn(collection):
-                if not hasattr(_native, 'CollectionSession'):
-                    raise UnsupportedProfileError('GX scatter requires a wheel built with the scatter feature')
-                collection_profile(collection, figure.dpi)
-                collection_ranges(collection, figure.bbox.width, figure.bbox.height)
+                if type(collection) is FillBetweenPolyCollection:
+                    if not hasattr(_native, 'FillSession'):
+                        raise UnsupportedProfileError('GX fill_between requires a fill-enabled render wheel')
+                    fill_profile(collection)
+                    fill_ranges(collection, figure.bbox.width, figure.bbox.height)
+                else:
+                    if not hasattr(_native, 'CollectionSession'):
+                        raise UnsupportedProfileError('GX scatter requires a wheel built with the scatter feature')
+                    collection_profile(collection, figure.dpi)
+                    collection_ranges(collection, figure.bbox.width, figure.bbox.height)
                 _clip(collection)
         for patch in ax.patches:
             if _drawn(patch):
@@ -223,6 +230,13 @@ def describe(figure, renderer, adapters, session):
                 image_id, extent, alpha = adapter.sync()
                 result.append(dict(kind='image', id=image_id, extent=extent, alpha=alpha,
                                    ranges=image_ranges(child, renderer.width, renderer.height), clip=_clip(child)))
+            elif type(child) is FillBetweenPolyCollection:
+                fill_adapters = renderer.canvas._gx_fill_adapters
+                adapter = fill_adapters.get(child)
+                if adapter is None:
+                    adapter = fill_adapters[child] = _FillAdapter(child,renderer.canvas._gx_fills)
+                fill_id = adapter.sync()
+                result.append(dict(kind='fill',id=fill_id,ranges=fill_ranges(child,renderer.width,renderer.height),clip=_clip(child)))
             elif type(child) is PathCollection:
                 collection_adapters = renderer.canvas._gx_collection_adapters
                 adapter = collection_adapters.get(child)
@@ -259,7 +273,13 @@ def describe(figure, renderer, adapters, session):
     live_images = {image for ax in figure.axes for image in ax.images if type(image) is AxesImage}
     for removed in set(image_adapters) - live_images:
         image_adapters.pop(removed).close()
+    fill_adapters = renderer.canvas._gx_fill_adapters
+    live_fills = {c for ax in figure.axes for c in ax.collections if type(c) is FillBetweenPolyCollection}
+    for removed in set(fill_adapters) - live_fills:
+        fill_adapters.pop(removed).close()
     description = {"items": result}
+    if renderer.canvas._gx_fills is not None:
+        description['fills'] = renderer.canvas._gx_fills
     if renderer.canvas._gx_images is not None:
         description['images'] = renderer.canvas._gx_images
     if renderer.canvas._gx_collections is not None:

@@ -1,0 +1,11 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running ..\..\tests\unit\gpu_fill.rs (output/build/cargo\debug\deps\gpu_fill_contract-9e5d76c03ae47161.exe)
+
+running 5 tests
+test failed_prepare_then_return_to_a_matches_cold_rebuild ... ok
+test fill_image_fill_splits_the_batch_and_keeps_painter_order ... ok
+test fill_stroke_fill_preserves_instancing_and_painter_order ... ok
+test shared_storage_static_pan_zoom_and_style ... ok
+test thousand_fills_batch_and_order_is_observable ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 3.18s

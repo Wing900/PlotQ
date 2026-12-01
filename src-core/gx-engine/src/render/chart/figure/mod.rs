@@ -9,6 +9,11 @@ mod images;
 #[cfg(feature = "gpu-image")]
 pub use images::{FigureImage, FigureImages};
 
+#[cfg(feature = "gpu-fill")]
+mod fills;
+#[cfg(feature = "gpu-fill")]
+pub use fills::{FigureFill, FigureFills};
+
 /// Optional borrowed native authorities; existing FigureFrame literals stay valid.
 #[derive(Default)]
 pub struct FigureResources<'a> {
@@ -18,6 +23,9 @@ pub struct FigureResources<'a> {
     /// Resident image payloads, when that feature is enabled.
     #[cfg(feature = "gpu-image")]
     pub images: Option<FigureImages<'a>>,
+    /// Resident polygon meshes, when enabled.
+    #[cfg(feature = "gpu-fill")]
+    pub fills: Option<FigureFills<'a>>,
     #[doc(hidden)]
     pub _lifetime: std::marker::PhantomData<&'a ()>,
 }

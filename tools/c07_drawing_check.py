@@ -14,8 +14,8 @@ def inventory():
     return sorted((d.metadata["Name"], d.version) for d in importlib.metadata.distributions())
 
 
-def run_check(wheel, output, *, scatter=False, bars=False, images=False):
-    if sum((scatter, bars, images)) > 1:
+def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=False):
+    if sum((scatter, bars, images, fills)) > 1:
         raise ValueError('select one product catalog')
     expected = ROOT / ".venv-baseline/Scripts/python.exe"
     if Path(sys.executable).resolve() != expected.resolve():
@@ -27,7 +27,8 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False):
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
                MPLBACKEND="module://matplotlib_gx.frontend.backend")
-    pattern = ('test_imshow_c07_*.py' if images else
+    pattern = ('test_fill_between_c07_*.py' if fills else
+               'test_imshow_c07_*.py' if images else
                'test_bar_c07_*.py' if bars else
                'test_scatter_c07_*.py' if scatter else 'test_product_c07_*.py')
     command = [str(expected), "-m", "unittest", "discover", "-s", "tests/python",
@@ -112,6 +113,18 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False):
     )
     if images:
         essentials = all(f'(test_imshow_c07_product.ImshowContracts.{name}) ... ok' in log for name in required_images)
+    required_fills = (
+        'test_standard_return_pixels_stable_data_and_style',
+        'test_where_regions_step_and_fill_betweenx',
+        'test_order_alpha_shared_reverse_and_resize',
+        'test_hidden_remove_empty_clear_and_close',
+        'test_refusal_rollback_and_corrected_retry',
+        'test_owned_boundary_conflict_bad_paths_and_authority',
+        'test_image_scatter_text_interleave_and_clip',
+        'test_interpolated_where_and_data_shape_boundaries',
+    )
+    if fills:
+        essentials = all(f'(test_fill_between_c07_product.FillBetweenContracts.{name}) ... ok' in log for name in required_fills)
     boundary_code = 0
     boundary_count = 0
     if images:
@@ -137,16 +150,18 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False):
             not all(f'(test_image_c07_boundary.ImageBoundary.{name}) ... ok' in boundary_log for name in boundary_required))
         print(boundary_log, end='')
     after = inventory()
-    minimum = 12 if images else 9 if bars else 9 if scatter else 36
+    minimum = 8 if fills else 12 if images else 9 if bars else 9 if scatter else 36
     code = result.returncode or boundary_code or int(count < minimum or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, image_boundary_test_count=boundary_count, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,
-                    profile=('offscreen nearest scalar Normalize/LUT and uint8 RGB/RGBA AxesImage' if images else
+                    profile=('offscreen simple uniform face-only FillBetweenPolyCollection' if fills else
+                             'offscreen nearest scalar Normalize/LUT and uint8 RGB/RGBA AxesImage' if images else
                              'offscreen axis-aligned filled Rectangle/bar/barh' if bars else
                              'offscreen circle/square uniform scalar PathCollection' if scatter else
                              'offscreen linear opaque solid Line2D + native axes/text/rect'),
                     required_scatter_tests=list(required) if scatter else [],
                     required_image_tests=list(required_images) if images else [],
+                    required_fill_tests=list(required_fills) if fills else [],
                     required_bar_tests=list(required_bars) if bars else [],
                     product_backend="module://matplotlib_gx.frontend.backend",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
@@ -165,8 +180,9 @@ def main():
     group.add_argument('--scatter', action='store_true', help='require the optional scatter product catalog')
     group.add_argument('--bars', action='store_true', help='require rectangular bar product catalog')
     group.add_argument('--images', action='store_true', help='require standard imshow product catalog')
+    group.add_argument('--fills', action='store_true', help='require standard fill_between product catalog')
     args = parser.parse_args()
-    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars, images=args.images)
+    return run_check(args.wheel, args.output, scatter=args.scatter, bars=args.bars, images=args.images, fills=args.fills)
 
 
 if __name__ == "__main__":

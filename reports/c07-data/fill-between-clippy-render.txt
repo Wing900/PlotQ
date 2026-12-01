@@ -1,0 +1,12 @@
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+warning: unused variable: `token`
+   --> src-core\gx-engine\src\render\backends\scene\mod.rs:310:9
+    |
+310 |     let token = FrameToken::new(plan.frame_id());
+    |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_token`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib) generated 1 warning (run `cargo clippy --fix --lib -p matplotlib-gx-core -- --no-deps -D warnings` to apply 1 suggestion)
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-python)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.72s

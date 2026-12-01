@@ -64,8 +64,11 @@ impl FillScene {
     /// Insert a validated mesh. Deleted slots are reused with a new generation.
     pub fn insert(&mut self, mesh: FillMesh, style: FillStyle) -> Result<FillHandle, FillError> {
         let index = self.free.pop().map_or(self.slots.len(), |v| v as usize);
-        if index >= 65536 {
-            return Err(FillError::Limit("fill slots"));
+        u32::try_from(index).map_err(|_| FillError::Limit("fill slot index"))?;
+        if index == self.slots.len() {
+            self.slots
+                .try_reserve(1)
+                .map_err(|_| FillError::Limit("fill slot allocation"))?;
         }
         self.revision += 1;
         let entry = Entry {
@@ -114,6 +117,13 @@ impl FillScene {
         self.free.push(id.slot);
         self.revision += 1;
         Ok(())
+    }
+    /// Validate full identity and return the authored style.
+    ///
+    /// # Errors
+    /// Returns StaleHandle for foreign, deleted or recycled identities.
+    pub fn style(&self, id: FillHandle) -> Result<FillStyle, FillError> {
+        Ok(self.get(id)?.style)
     }
     pub(super) fn get(&self, id: FillHandle) -> Result<&Entry, FillError> {
         let slot = self

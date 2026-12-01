@@ -16,6 +16,8 @@
 
 标准 `Axes.imshow()` 已接通：`--features render` 即可使用，支持 nearest、有限二维标量＋标准 Normalize／colormap，以及 uint8 RGB／RGBA；保留官方 AxesImage、extent／origin／clim／cmap／alpha／set_data 更新。12项真实GPU产品与7项owned边界测试通过；与线／文字／scatter／Rect共用有序Figure事务。掩码／非有限像素、float RGB、其他插值／归一化／自定义Colorizer仍拒绝。见 [imshow验收](reports/c07-standard-imshow.md)，示例 `examples/c07_imshow.py`。
 
+标准 `fill_between／fill_betweenx` 已接通：`--features render` 可用，保留官方 FillBetweenPolyCollection 的 Path 与 `set_data`／颜色更新；支持有限简单非退化路径、where多区域、step和已验收的interpolate交点，统一face且无可见边框。8项真实GPU产品方法通过；自交／零面积路径、hatch／可见边框／逐面颜色和其他PolyCollection仍拒绝。见 [填充验收](reports/c07-standard-fill-between.md)，示例 `examples/c07_fill_between.py`。
+
 以下为带日期的历史检查点，保留其原始范围与当时结论，不覆盖上面的当前入口。
 
 **当前执行：原生二维图元底座已收口（STATIC_CHECKED / RUNTIME_NOT_RUN；Marker 已按静态复审 R1–R6 返工）。** 按 [执行任务书与依赖图](tmp/native-primitives-closure/task.md) 完成 Fill/Image 收尾、Marker 产品接入与公共帧契约。`gpu-marker` 特性与 `render/primitives/marker/` 已落地，接入 `SceneItem::Marker`、`SceneFrame`、`SceneResources`、两个后端与 `SceneReport`；静态复审判定首次交付的 Marker 不可用后已返工：索引、坐标、事务三条协议先行写入 `marker-contract.md`，`marker/resources.rs` 拆为 `layout`/`resident`/`upload`/`encode`。9 组 `cargo check` 与 4 组 `clippy -D warnings` 全部通过。按用户“未经明确要求不启动测试”的约束，测试、GPU 对照、像素与测速全部 **NOT_RUN**。见 [收口报告](reports/2026-11-17-native-primitives-closure.md) 与 [设计](docx/31-native-primitives-closure.md)。C07 后置，玩具停止投入，C09 在底座接口闭合后推进。工作区分区与开放项见 [Checkpoint](reports/2026-11-17-workspace-checkpoint.md)。以下带日期内容保留历史状态，不自动授予当前源码验收通过。

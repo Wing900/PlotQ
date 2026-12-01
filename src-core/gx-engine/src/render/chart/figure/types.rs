@@ -22,6 +22,9 @@ pub enum FigurePrimitive {
     /// Index in FigureImages requests; each request and handle occurs once.
     #[cfg(feature = "gpu-image")]
     Image(u32),
+    /// Index in FigureFills; independent view and mesh identity.
+    #[cfg(feature = "gpu-fill")]
+    Fill(u32),
 }
 /// One ordered draw with its independent physical-pixel scissor.
 #[derive(Debug, Clone, Copy)]
@@ -67,4 +70,7 @@ pub struct FigureFrameReceipt {
     /// Image preparation and actual encoding counters when authority is supplied.
     #[cfg(feature = "gpu-image")]
     pub images: Option<crate::render::primitives::image::ImageStats>,
+    /// Native mesh preparation and encoding counters.
+    #[cfg(feature = "gpu-fill")]
+    pub fills: Option<crate::render::primitives::fill::FillStats>,
 }

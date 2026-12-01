@@ -69,6 +69,8 @@ impl FigureFrame<'_> {
                 FigurePrimitive::Image(_) => {
                     // Separate image authority preflight validates the full identity.
                 }
+                #[cfg(feature = "gpu-fill")]
+                FigurePrimitive::Fill(_) => {}
                 FigurePrimitive::Text(id) => {
                     if !labels.contains(&id) {
                         return Err(error("unknown or stale text label id"));

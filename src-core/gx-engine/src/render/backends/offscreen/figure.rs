@@ -22,7 +22,7 @@ impl OffscreenRenderer {
     /// No wait/readback occurs. A refusal before submit leaves previous pixels
     /// intact; staged text/stroke uploads are aborted through their native owners.
     /// An initialized resident overlay is required when labels are supplied.
-    /// General polygon fills remain pending.
+    /// Resident polygon fills require explicit FigureFills authority.
     pub fn draw_figure(
         &mut self,
         frame: FigureFrame<'_>,
@@ -62,6 +62,8 @@ impl OffscreenRenderer {
         let markers = resources.markers;
         #[cfg(feature = "gpu-image")]
         let images = resources.images;
+        #[cfg(feature = "gpu-fill")]
+        let fills = resources.fills;
         let _ = resources._lifetime;
         let metadata = frame.prepare(self.width, self.height)?;
         #[cfg(feature = "gpu-image")]
@@ -73,6 +75,24 @@ impl OffscreenRenderer {
         )?;
         #[cfg(feature = "gpu-marker")]
         let marker_items = super::figure_markers::preflight(&frame, markers.as_ref())?;
+        #[cfg(feature = "gpu-fill")]
+        let fill_items = super::figure_fills::preflight(
+            &frame,
+            fills.as_ref(),
+            &metadata.actions,
+            [self.width, self.height],
+        )?;
+        #[cfg(feature = "gpu-fill")]
+        if fills.is_some() && self.figure_fill.is_none() {
+            self.figure_fill = Some(
+                crate::render::primitives::fill::FillRenderer::new_for_target(
+                    &self.device,
+                    crate::render::TARGET_FORMAT,
+                    self.info.sample_count,
+                )
+                .map_err(|e| RenderError::Figure(e.to_string()))?,
+            );
+        }
         #[cfg(feature = "gpu-image")]
         if images.is_some() && self.figure_image.is_none() {
             self.figure_image = Some(
@@ -170,6 +190,41 @@ impl OffscreenRenderer {
                                 size: [self.width, self.height],
                             },
                             &marker_items,
+                        )
+                        .map_err(|e| RenderError::Figure(e.to_string()))?,
+                )
+            } else {
+                None
+            };
+            #[cfg(feature = "gpu-fill")]
+            let mut fill_stats = if let Some(source) = fills.as_ref() {
+                let ordered: Vec<_> = fill_items
+                    .iter()
+                    .map(|p| (p.request.handle, 0, true))
+                    .collect();
+                let views: Vec<_> = fill_items.iter().map(|p| p.request.transform).collect();
+                let fallback = crate::solve::LinearTransform::new(
+                    [0., 1.],
+                    [0., 1.],
+                    [f64::from(self.width), f64::from(self.height)],
+                )
+                .map_err(|e| RenderError::Figure(e.to_string()))?;
+                let mut uploads = self.line.shared_uploads(&plan)?;
+                Some(
+                    self.figure_fill
+                        .as_mut()
+                        .ok_or_else(|| RenderError::Figure("missing fill renderer".into()))?
+                        .prepare_transformed(
+                            &self.device,
+                            &self.queue,
+                            &mut uploads,
+                            crate::render::primitives::fill::FillFrameInput {
+                                scene: source.scene,
+                                transform: fallback,
+                                size: [self.width, self.height],
+                                ordered: &ordered,
+                            },
+                            &views,
                         )
                         .map_err(|e| RenderError::Figure(e.to_string()))?,
                 )
@@ -282,6 +337,8 @@ impl OffscreenRenderer {
                 let mut marker_index = 0;
                 #[cfg(feature = "gpu-image")]
                 let mut image_index = 0;
+                #[cfg(feature = "gpu-fill")]
+                let mut fill_index = 0;
                 for (item, action) in frame.items.iter().zip(&metadata.actions) {
                     match item.primitive {
                         FigurePrimitive::Rect(_) => {
@@ -344,6 +401,26 @@ impl OffscreenRenderer {
                             }
                             image_index += 1;
                         }
+                        #[cfg(feature = "gpu-fill")]
+                        FigurePrimitive::Fill(_) => {
+                            let drawn = self
+                                .figure_fill
+                                .as_ref()
+                                .ok_or_else(|| {
+                                    RenderError::Figure("missing prepared fills".into())
+                                })?
+                                .encode_figure(
+                                    &mut pass,
+                                    fill_index,
+                                    [self.width, self.height],
+                                    fill_items[fill_index].clip,
+                                )
+                                .map_err(|e| RenderError::Figure(e.to_string()))?;
+                            if drawn && let Some(stats) = fill_stats.as_mut() {
+                                stats.draws += 1;
+                            }
+                            fill_index += 1;
+                        }
                         FigurePrimitive::Text(id) => {
                             if let ScissorAction::Set(rect) = action {
                                 let (x, y, width, height) = rect.as_wgpu_tuple();
@@ -389,6 +466,12 @@ impl OffscreenRenderer {
             {
                 renderer.commit(source.scene);
             }
+            #[cfg(feature = "gpu-fill")]
+            if fills.is_some()
+                && let Some(renderer) = self.figure_fill.as_mut()
+            {
+                renderer.commit();
+            }
             self.last_draw_submission = Some(submission);
             // Do not expose stale CPU stage timings from a previous entry.
             self.last_draw_cpu = None;
@@ -420,10 +503,18 @@ impl OffscreenRenderer {
                 markers: marker_stats,
                 #[cfg(feature = "gpu-image")]
                 images: image_stats,
+                #[cfg(feature = "gpu-fill")]
+                fills: fill_stats,
             })
         })();
         if result.is_err() {
             self.line.abort_compute_validated(&plan);
+            #[cfg(feature = "gpu-fill")]
+            if fills.is_some()
+                && let Some(renderer) = self.figure_fill.as_mut()
+            {
+                renderer.abort();
+            }
             #[cfg(feature = "gpu-marker")]
             if markers.is_some()
                 && let Some(renderer) = self.figure_marker.as_mut()

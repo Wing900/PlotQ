@@ -8,6 +8,8 @@ mod bindings;
 #[cfg(feature = "scatter")]
 mod collections;
 #[cfg(feature = "render")]
+mod fills;
+#[cfg(feature = "render")]
 mod images;
 #[cfg(feature = "render")]
 mod render_text;
@@ -27,5 +29,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<rendering::FigureRenderer>()?;
     #[cfg(feature = "render")]
     module.add_class::<images::ImageSession>()?;
+    #[cfg(feature = "render")]
+    module.add_class::<fills::FillSession>()?;
     Ok(())
 }

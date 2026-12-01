@@ -1,0 +1,15 @@
+test_bad_profile_preserves_pixels_and_retry (test_scatter_c07_product.ScatterContracts.test_bad_profile_preserves_pixels_and_retry) ... ok
+test_missing_foreign_duplicate_native_authority_preserves_frame (test_scatter_c07_product.ScatterContracts.test_missing_foreign_duplicate_native_authority_preserves_frame) ... ok
+test_mixed_order_square_clip_and_alpha (test_scatter_c07_product.ScatterContracts.test_mixed_order_square_clip_and_alpha) ... ok
+test_native_authority_cannot_be_swapped_or_closed (test_scatter_c07_product.ScatterContracts.test_native_authority_cannot_be_swapped_or_closed) ... ok
+test_official_scatter_draw_stable_and_updates (test_scatter_c07_product.ScatterContracts.test_official_scatter_draw_stable_and_updates) ... ok
+test_rectangular_clip_and_size_scales_once (test_scatter_c07_product.ScatterContracts.test_rectangular_clip_and_size_scales_once) ... ok
+test_shared_reversed_multiaxes_and_resize (test_scatter_c07_product.ScatterContracts.test_shared_reversed_multiaxes_and_resize) ... ok
+test_unsupported_colors_masks_and_antialias_refuse (test_scatter_c07_product.ScatterContracts.test_unsupported_colors_masks_and_antialias_refuse) ... ok
+test_visibility_remove_empty_clear_and_close (test_scatter_c07_product.ScatterContracts.test_visibility_remove_empty_clear_and_close) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.229s
+
+OK
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-standard-fill-between\scatter-final\evidence.json

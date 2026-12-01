@@ -32,9 +32,7 @@ impl FillMesh {
         if ring.len() < 3 {
             return Err(FillError::Invalid("polygon needs three distinct points"));
         }
-        if ring.len() > 16384 {
-            return Err(FillError::Limit("simple-ring validation points"));
-        }
+        u32::try_from(ring.len()).map_err(|_| FillError::Limit("polygon index count"))?;
         let origin = ring[0];
         let local: Vec<_> = ring
             .iter()

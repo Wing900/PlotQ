@@ -65,6 +65,7 @@ pub(crate) struct FigureRenderer {
     #[cfg(feature = "scatter")]
     collection_owner: Option<Arc<()>>,
     image_owner: Option<Arc<()>>,
+    fill_owner: Option<Arc<()>>,
     renderer: Option<OffscreenRenderer>,
     service: Option<TextService>,
     closed: bool,
@@ -92,6 +93,7 @@ impl FigureRenderer {
             #[cfg(feature = "scatter")]
             collection_owner: None,
             image_owner: None,
+            fill_owner: None,
             renderer: None,
             service: None,
             closed: false,
@@ -140,6 +142,19 @@ impl FigureRenderer {
         Ok(())
     }
 
+    fn bind_fills(&mut self, fills: &crate::fills::FillSession) -> PyResult<()> {
+        self.ensure_open()?;
+        fills.require_open()?;
+        if self
+            .fill_owner
+            .as_ref()
+            .is_some_and(|owner| !Arc::ptr_eq(owner, &fills.owner))
+        {
+            return Err(runtime("foreign fill session"));
+        }
+        self.fill_owner = Some(fills.owner.clone());
+        Ok(())
+    }
     fn configure_target(
         &mut self,
         width_px: u32,
@@ -265,6 +280,23 @@ impl FigureRenderer {
                 return Err(runtime("foreign or unbound image session"));
             }
         }
+        let fill_object = description.get_item("fills")?;
+        let fill_authority = fill_object
+            .as_ref()
+            .map(|s| s.extract::<PyRef<'_, crate::fills::FillSession>>())
+            .transpose()?;
+        if let Some(fills) = fill_authority.as_ref() {
+            fills.require_open()?;
+            if !self
+                .fill_owner
+                .as_ref()
+                .is_some_and(|owner| Arc::ptr_eq(owner, &fills.owner))
+            {
+                return Err(runtime("foreign or unbound fill session"));
+            }
+        }
+        let mut fill_requests = Vec::new();
+        let mut used_fills = std::collections::HashSet::new();
         let mut image_requests = Vec::new();
         let entries = required(description, "items")?.cast_into::<PyList>()?;
         let mut user_specs = Vec::new();
@@ -362,6 +394,33 @@ impl FigureRenderer {
                         primitive: FigurePrimitive::Marker(index),
                         clip: clipping,
                     });
+                }
+                "fill" => {
+                    use matplotlib_gx_core::{
+                        render::chart::figure::FigureFill, solve::LinearTransform,
+                    };
+                    let fills = fill_authority
+                        .as_ref()
+                        .ok_or_else(|| value("missing fill authority"))?;
+                    let id: u64 = required(&d, "id")?.extract()?;
+                    if !used_fills.insert(id) {
+                        return Err(value("duplicate fill collection"));
+                    }
+                    let ranges: [f64; 4] = required(&d, "ranges")?.extract()?;
+                    let transform = LinearTransform::new(
+                        [ranges[0], ranges[1]],
+                        [ranges[2], ranges[3]],
+                        [f64::from(self.width), f64::from(self.height)],
+                    )
+                    .map_err(value)?;
+                    for &handle in fills.handles(id)? {
+                        let index = u32::try_from(fill_requests.len()).map_err(value)?;
+                        fill_requests.push(FigureFill { handle, transform });
+                        items.push(FigureItem {
+                            primitive: FigurePrimitive::Fill(index),
+                            clip: clipping,
+                        });
+                    }
                 }
                 "image" => {
                     use matplotlib_gx_core::{
@@ -560,6 +619,12 @@ impl FigureRenderer {
                     requests: &marker_requests,
                 }
             }),
+            fills: fill_authority.as_ref().map(|fills| {
+                matplotlib_gx_core::render::chart::figure::FigureFills {
+                    scene: &fills.scene,
+                    requests: &fill_requests,
+                }
+            }),
             ..Default::default()
         };
         let receipt = renderer
@@ -588,6 +653,11 @@ impl FigureRenderer {
             result.set_item("image_params_bytes", images.params_bytes)?;
             result.set_item("image_upload_bytes", images.upload_bytes())?;
             result.set_item("image_draw_calls", images.draws)?;
+        }
+        if let Some(fills) = receipt.fills {
+            result.set_item("fill_geometry_bytes", fills.geometry_bytes)?;
+            result.set_item("fill_parameter_bytes", fills.parameter_bytes)?;
+            result.set_item("fill_draw_calls", fills.draws)?;
         }
         Ok(result)
     }
