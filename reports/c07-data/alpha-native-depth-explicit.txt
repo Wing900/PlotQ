@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running ..\..\tests\unit\depth_route.rs (output/build/cargo\debug\deps\depth_route_contract-6fd5e57025aa5e9e.exe)
+
+running 6 tests
+test arena_and_independent_opaque_frames_match_exactly ... ok
+test arena_depth_route_matches_the_independent_route ... ok
+test painter_order_blends_two_translucent_lines_once ... ok
+test product_regressions::depth_arena_removals_recycle_after_completed_submissions ... ok
+test product_regressions::unchanged_data_survives_arena_dash_backend_switches ... ok
+test unsupported_frame_publishes_no_report_and_keeps_the_route_usable ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 3.94s

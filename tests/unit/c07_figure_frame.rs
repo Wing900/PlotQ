@@ -8,14 +8,17 @@ use matplotlib_gx_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RendererConfig,
 };
 use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+#[cfg(feature = "experimental-depth")]
+#[path = "c07_figure_alpha.rs"]
+mod alpha;
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
+#[path = "c07_figure_msaa.rs"]
+mod msaa;
 #[path = "c07_figure_rect.rs"]
 mod rect;
 #[path = "c07_figure_resize.rs"]
 mod resize;
-#[path = "c07_figure_msaa.rs"]
-mod msaa;
 
 fn setup() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {

@@ -45,7 +45,7 @@ class CurveBoundary(unittest.TestCase):
         for vertices,codes in bad:
             with self.assertRaises((TypeError,ValueError)):_native.RenderPath(fills,lines,vertices,codes,*args)
             self.assertEqual(fills.stats()['accepted_data_bytes'],0);self.assertEqual(lines.stats()['live_lines'],0)
-        with self.assertRaises(ValueError):_native.RenderPath(fills,lines,base,None,*args[:-2],(0.,0.,1.,.5),2.)
+        with self.assertRaises(ValueError):_native.RenderPath(fills,lines,base,None,*args[:-2],(0.,0.,1.,1.5),2.)
         self.assertEqual(fills.stats()['live_collections'],0)
         lines.close()
         with self.assertRaises(RuntimeError):_native.RenderPath(fills,lines,base,None,*args)

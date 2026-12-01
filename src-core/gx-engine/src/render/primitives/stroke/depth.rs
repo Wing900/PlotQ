@@ -205,7 +205,11 @@ fn create_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: fragment,
-            entry_point: Some("fs_main"),
+            entry_point: Some(if spec.color_format.is_srgb() {
+                "fs_linear"
+            } else {
+                "fs_main"
+            }),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format: spec.color_format,

@@ -148,7 +148,23 @@ impl OffscreenRenderer {
             self.abort_resident_text();
             return Err(RenderError::Figure(error.to_string()));
         }
-        let plan = match self.line.prepare_frame_unified(
+        #[cfg(feature = "experimental-depth")]
+        let alpha_frame = frame
+            .strokes
+            .iter()
+            .any(|request| request.line.style().color[3] != 1.0);
+        #[cfg(not(feature = "experimental-depth"))]
+        let alpha_frame = false;
+        #[cfg(feature = "experimental-depth")]
+        let prepare = if alpha_frame {
+            crate::render::primitives::stroke::LineRenderer::prepare_frame_experimental
+        } else {
+            crate::render::primitives::stroke::LineRenderer::prepare_frame_unified
+        };
+        #[cfg(not(feature = "experimental-depth"))]
+        let prepare = crate::render::primitives::stroke::LineRenderer::prepare_frame_unified;
+        let plan = match prepare(
+            &mut self.line,
             &self.device,
             &self.queue,
             LineTargetInfo {
@@ -173,6 +189,21 @@ impl OffscreenRenderer {
         let result = (|| {
             // Validate the native generation/selection before any pass begins.
             self.line.validate_plan(&plan)?;
+            #[cfg(feature = "experimental-depth")]
+            if alpha_frame {
+                if self.figure_alpha.is_none() {
+                    self.figure_alpha = Some(super::figure_alpha::FigureAlpha::new(
+                        &self.device,
+                        &self.line,
+                        [self.width, self.height],
+                        self.info.sample_count,
+                    )?);
+                }
+                self.figure_alpha
+                    .as_mut()
+                    .ok_or_else(|| RenderError::Figure("missing alpha coverage".into()))?
+                    .ensure_dash(&self.device, &self.line)?;
+            }
             #[cfg(feature = "gpu-marker")]
             let mut marker_stats = if let Some(source) = markers.as_ref() {
                 let mut uploads = self.line.shared_uploads(&plan)?;
@@ -309,27 +340,12 @@ impl OffscreenRenderer {
                 None
             };
             let mut rect_draws = 0;
+            let mut render_passes = 0;
             let encoded = {
                 let (view, resolve_target) = match self.multisampled.as_ref() {
                     Some(msaa) => (msaa, Some(&self.resolved_view)),
                     None => (&self.resolved_view, None),
                 };
-                let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                    label: Some("GX ordered Figure pass"),
-                    color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                        view,
-                        depth_slice: None,
-                        resolve_target,
-                        ops: wgpu::Operations {
-                            load: wgpu::LoadOp::Clear(self.background),
-                            store: wgpu::StoreOp::Store,
-                        },
-                    })],
-                    depth_stencil_attachment: None,
-                    timestamp_writes: None,
-                    occlusion_query_set: None,
-                    multiview_mask: None,
-                });
                 let mut encoded = LineEncodeStats::default();
                 let mut stroke_draw_index = 0;
                 let mut rect_index = 0;
@@ -339,107 +355,217 @@ impl OffscreenRenderer {
                 let mut image_index = 0;
                 #[cfg(feature = "gpu-fill")]
                 let mut fill_index = 0;
-                for (item, action) in frame.items.iter().zip(&metadata.actions) {
-                    match item.primitive {
-                        FigurePrimitive::Rect(_) => {
-                            if metadata.rect_visible[rect_index]
-                                && let ScissorAction::Set(rect) = action
-                            {
-                                let (x, y, width, height) = rect.as_wgpu_tuple();
-                                pass.set_scissor_rect(x, y, width, height);
-                                self.figure_rect
+                let mut cursor = 0;
+                let mut first = true;
+                // Empty Figures still clear once. Opaque Figures use one chunk;
+                // alpha Figures give each stroke its own cleared sample-depth.
+                while first || cursor < frame.items.len() {
+                    let depth_stroke = alpha_frame
+                        && frame.items.get(cursor).is_some_and(|item| {
+                            matches!(item.primitive, FigurePrimitive::Stroke(_))
+                        });
+                    let end = if depth_stroke {
+                        cursor + 1
+                    } else if alpha_frame {
+                        (cursor..frame.items.len())
+                            .find(|&index| {
+                                matches!(frame.items[index].primitive, FigurePrimitive::Stroke(_))
+                            })
+                            .unwrap_or(frame.items.len())
+                    } else {
+                        frame.items.len()
+                    };
+                    #[cfg(feature = "experimental-depth")]
+                    let depth_attachment = if depth_stroke {
+                        Some(wgpu::RenderPassDepthStencilAttachment {
+                            view: &self
+                                .figure_alpha
+                                .as_ref()
+                                .ok_or_else(|| {
+                                    RenderError::Figure("missing alpha coverage".into())
+                                })?
+                                .depth,
+                            depth_ops: Some(wgpu::Operations {
+                                load: wgpu::LoadOp::Clear(1.0),
+                                store: wgpu::StoreOp::Discard,
+                            }),
+                            stencil_ops: None,
+                        })
+                    } else {
+                        None
+                    };
+                    #[cfg(not(feature = "experimental-depth"))]
+                    let depth_attachment = None;
+                    let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                        label: Some("GX ordered Figure pass"),
+                        color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                            view,
+                            depth_slice: None,
+                            // Keep all samples resident until the final chunk.
+                            resolve_target: if end == frame.items.len() {
+                                resolve_target
+                            } else {
+                                None
+                            },
+                            ops: wgpu::Operations {
+                                load: if first {
+                                    wgpu::LoadOp::Clear(self.background)
+                                } else {
+                                    wgpu::LoadOp::Load
+                                },
+                                store: wgpu::StoreOp::Store,
+                            },
+                        })],
+                        depth_stencil_attachment: depth_attachment,
+                        timestamp_writes: None,
+                        occlusion_query_set: None,
+                        multiview_mask: None,
+                    });
+                    render_passes += 1;
+                    for (item, action) in frame.items[cursor..end]
+                        .iter()
+                        .zip(&metadata.actions[cursor..end])
+                    {
+                        match item.primitive {
+                            FigurePrimitive::Rect(_) => {
+                                if metadata.rect_visible[rect_index]
+                                    && let ScissorAction::Set(rect) = action
+                                {
+                                    let (x, y, width, height) = rect.as_wgpu_tuple();
+                                    pass.set_scissor_rect(x, y, width, height);
+                                    self.figure_rect
+                                        .as_ref()
+                                        .ok_or_else(|| {
+                                            RenderError::Figure(
+                                                "missing prepared rectangles".into(),
+                                            )
+                                        })?
+                                        .encode(&mut pass, rect_index as u32);
+                                    rect_draws += 1;
+                                }
+                                rect_index += 1;
+                            }
+                            FigurePrimitive::Stroke(_) => {
+                                let stats = {
+                                    #[cfg(feature = "experimental-depth")]
+                                    {
+                                        if alpha_frame {
+                                            let mut stats = LineEncodeStats::default();
+                                            stats.record(
+                                                self.line.encode_slot_depth(
+                                                    &mut pass,
+                                                    &plan,
+                                                    stroke_draw_index,
+                                                    &self
+                                                        .figure_alpha
+                                                        .as_ref()
+                                                        .ok_or_else(|| {
+                                                            RenderError::Figure(
+                                                                "missing alpha coverage".into(),
+                                                            )
+                                                        })?
+                                                        .stages,
+                                                    0.0,
+                                                )?,
+                                            );
+                                            stats
+                                        } else {
+                                            self.line.encode_slot_tracked(
+                                                &mut pass,
+                                                &plan,
+                                                stroke_draw_index,
+                                            )?
+                                        }
+                                    }
+                                    #[cfg(not(feature = "experimental-depth"))]
+                                    {
+                                        self.line.encode_slot_tracked(
+                                            &mut pass,
+                                            &plan,
+                                            stroke_draw_index,
+                                        )?
+                                    }
+                                };
+                                encoded.add(&stats);
+                                stroke_draw_index += 1;
+                            }
+                            #[cfg(feature = "gpu-marker")]
+                            FigurePrimitive::Marker(_) => {
+                                let drawn = self
+                                    .figure_marker
                                     .as_ref()
                                     .ok_or_else(|| {
-                                        RenderError::Figure("missing prepared rectangles".into())
+                                        RenderError::Figure("missing prepared markers".into())
                                     })?
-                                    .encode(&mut pass, rect_index as u32);
-                                rect_draws += 1;
-                            }
-                            rect_index += 1;
-                        }
-                        FigurePrimitive::Stroke(_) => {
-                            let stats = self.line.encode_slot_tracked(
-                                &mut pass,
-                                &plan,
-                                stroke_draw_index,
-                            )?;
-                            encoded.add(&stats);
-                            stroke_draw_index += 1;
-                        }
-                        #[cfg(feature = "gpu-marker")]
-                        FigurePrimitive::Marker(_) => {
-                            let drawn = self
-                                .figure_marker
-                                .as_ref()
-                                .ok_or_else(|| {
-                                    RenderError::Figure("missing prepared markers".into())
-                                })?
-                                .encode(&mut pass, marker_index)
-                                .map_err(|e| RenderError::Figure(e.to_string()))?;
-                            if drawn && let Some(stats) = marker_stats.as_mut() {
-                                stats.draws += 1;
-                            }
-                            marker_index += 1;
-                        }
-                        #[cfg(feature = "gpu-image")]
-                        FigurePrimitive::Image(_) => {
-                            let drawn = self
-                                .figure_image
-                                .as_ref()
-                                .ok_or_else(|| {
-                                    RenderError::Figure("missing prepared images".into())
-                                })?
-                                .encode(
-                                    &mut pass,
-                                    image_index,
-                                    [self.width, self.height],
-                                    image_items[image_index].clip,
-                                )
-                                .map_err(|e| RenderError::Figure(e.to_string()))?;
-                            if drawn && let Some(stats) = image_stats.as_mut() {
-                                stats.draws += 1;
-                            }
-                            image_index += 1;
-                        }
-                        #[cfg(feature = "gpu-fill")]
-                        FigurePrimitive::Fill(_) => {
-                            let drawn = self
-                                .figure_fill
-                                .as_ref()
-                                .ok_or_else(|| {
-                                    RenderError::Figure("missing prepared fills".into())
-                                })?
-                                .encode_figure(
-                                    &mut pass,
-                                    fill_index,
-                                    [self.width, self.height],
-                                    fill_items[fill_index].clip,
-                                )
-                                .map_err(|e| RenderError::Figure(e.to_string()))?;
-                            if drawn && let Some(stats) = fill_stats.as_mut() {
-                                stats.draws += 1;
-                            }
-                            fill_index += 1;
-                        }
-                        FigurePrimitive::Text(id) => {
-                            if let ScissorAction::Set(rect) = action {
-                                let (x, y, width, height) = rect.as_wgpu_tuple();
-                                pass.set_scissor_rect(x, y, width, height);
-                                let overlay = self.resident_text.as_ref().ok_or_else(|| {
-                                    RenderError::Figure("missing prepared text".into())
-                                })?;
-                                let bindings = bindings.as_ref().ok_or_else(|| {
-                                    RenderError::Figure("missing text bindings".into())
-                                })?;
-                                if self.info.sample_count == 4 {
-                                    overlay.encode_selected_msaa4(&mut pass, bindings, &[id])
-                                } else {
-                                    overlay.encode_selected(&mut pass, bindings, &[id])
+                                    .encode(&mut pass, marker_index)
+                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                if drawn && let Some(stats) = marker_stats.as_mut() {
+                                    stats.draws += 1;
                                 }
-                                .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                marker_index += 1;
+                            }
+                            #[cfg(feature = "gpu-image")]
+                            FigurePrimitive::Image(_) => {
+                                let drawn = self
+                                    .figure_image
+                                    .as_ref()
+                                    .ok_or_else(|| {
+                                        RenderError::Figure("missing prepared images".into())
+                                    })?
+                                    .encode(
+                                        &mut pass,
+                                        image_index,
+                                        [self.width, self.height],
+                                        image_items[image_index].clip,
+                                    )
+                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                if drawn && let Some(stats) = image_stats.as_mut() {
+                                    stats.draws += 1;
+                                }
+                                image_index += 1;
+                            }
+                            #[cfg(feature = "gpu-fill")]
+                            FigurePrimitive::Fill(_) => {
+                                let drawn = self
+                                    .figure_fill
+                                    .as_ref()
+                                    .ok_or_else(|| {
+                                        RenderError::Figure("missing prepared fills".into())
+                                    })?
+                                    .encode_figure(
+                                        &mut pass,
+                                        fill_index,
+                                        [self.width, self.height],
+                                        fill_items[fill_index].clip,
+                                    )
+                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                if drawn && let Some(stats) = fill_stats.as_mut() {
+                                    stats.draws += 1;
+                                }
+                                fill_index += 1;
+                            }
+                            FigurePrimitive::Text(id) => {
+                                if let ScissorAction::Set(rect) = action {
+                                    let (x, y, width, height) = rect.as_wgpu_tuple();
+                                    pass.set_scissor_rect(x, y, width, height);
+                                    let overlay = self.resident_text.as_ref().ok_or_else(|| {
+                                        RenderError::Figure("missing prepared text".into())
+                                    })?;
+                                    let bindings = bindings.as_ref().ok_or_else(|| {
+                                        RenderError::Figure("missing text bindings".into())
+                                    })?;
+                                    if self.info.sample_count == 4 {
+                                        overlay.encode_selected_msaa4(&mut pass, bindings, &[id])
+                                    } else {
+                                        overlay.encode_selected(&mut pass, bindings, &[id])
+                                    }
+                                    .map_err(|e| RenderError::Figure(e.to_string()))?;
+                                }
                             }
                         }
                     }
+                    cursor = end;
+                    first = false;
                 }
                 encoded
             };
@@ -492,7 +618,7 @@ impl OffscreenRenderer {
             self.last_frame_stats = Some(strokes);
             Ok(FigureFrameReceipt {
                 clear_count: 1,
-                render_passes: 1,
+                render_passes,
                 frame_submissions: 1,
                 command_buffers,
                 rect_draws,

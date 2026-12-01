@@ -1,0 +1,79 @@
+test_dash_overlap_never_accumulates_within_one_path (test_alpha_c07_product.AlphaContracts.test_dash_overlap_never_accumulates_within_one_path) ... ERROR
+test_mixed_order_clip_marker_and_failed_draw_preserves_pixels (test_alpha_c07_product.AlphaContracts.test_mixed_order_clip_marker_and_failed_draw_preserves_pixels) ... ERROR
+test_self_retrace_once_and_distinct_artists_source_over (test_alpha_c07_product.AlphaContracts.test_self_retrace_once_and_distinct_artists_source_over) ... ERROR
+test_style_rgba_override_residency_and_opaque_fast_path (test_alpha_c07_product.AlphaContracts.test_style_rgba_override_residency_and_opaque_fast_path) ... ERROR
+test_transparent_path_collection_and_fill_between_borders (test_alpha_c07_product.AlphaContracts.test_transparent_path_collection_and_fill_between_borders) ... ERROR
+
+======================================================================
+ERROR: test_dash_overlap_never_accumulates_within_one_path (test_alpha_c07_product.AlphaContracts.test_dash_overlap_never_accumulates_within_one_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_alpha_c07_product.py", line 51, in test_dash_overlap_never_accumulates_within_one_path
+    fig.canvas.draw();pixels=fig.canvas.buffer_rgba();a,b=np.rint(ax.transData.transform([[.2,.5],[.8,.5]])).astype(int)
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\semantics.py", line 182, in validate_support
+    raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX user-line alpha remains opaque; marker-only alpha is supported
+
+======================================================================
+ERROR: test_mixed_order_clip_marker_and_failed_draw_preserves_pixels (test_alpha_c07_product.AlphaContracts.test_mixed_order_clip_marker_and_failed_draw_preserves_pixels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_alpha_c07_product.py", line 69, in test_mixed_order_clip_marker_and_failed_draw_preserves_pixels
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),blend((1,0,0),.5,(0,1,0)))
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\semantics.py", line 182, in validate_support
+    raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX user-line alpha remains opaque; marker-only alpha is supported
+
+======================================================================
+ERROR: test_self_retrace_once_and_distinct_artists_source_over (test_alpha_c07_product.AlphaContracts.test_self_retrace_once_and_distinct_artists_source_over)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_alpha_c07_product.py", line 27, in test_self_retrace_once_and_distinct_artists_source_over
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),blend((1,0,0),.5))
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\semantics.py", line 182, in validate_support
+    raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX user-line alpha remains opaque; marker-only alpha is supported
+
+======================================================================
+ERROR: test_style_rgba_override_residency_and_opaque_fast_path (test_alpha_c07_product.AlphaContracts.test_style_rgba_override_residency_and_opaque_fast_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_alpha_c07_product.py", line 37, in test_style_rgba_override_residency_and_opaque_fast_path
+    fig.canvas.draw();self.color(fig,ax,(.5,.5),blend((.2,.4,.8),.35))
+    ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\semantics.py", line 182, in validate_support
+    raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX user-line alpha remains opaque; marker-only alpha is supported
+
+======================================================================
+ERROR: test_transparent_path_collection_and_fill_between_borders (test_alpha_c07_product.AlphaContracts.test_transparent_path_collection_and_fill_between_borders)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\tests\python\test_alpha_c07_product.py", line 59, in test_transparent_path_collection_and_fill_between_borders
+    ax.add_patch(patch);fig.canvas.draw();self.color(fig,ax,(.205,.5),blend((0,0,1),.5,(0,1,0)))
+                        ^^^^^^^^^^^^^^^^^
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\backend.py", line 72, in draw
+    validate_support(self.figure)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\semantics.py", line 152, in validate_support
+    paths_profile(patch)
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\artists\paths.py", line 55, in profile
+    _fail('visible stroke alpha remains opaque; face alpha is supported')
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-grids\grid-sealed\artifact\matplotlib_gx\frontend\artists\paths.py", line 16, in _fail
+    raise UnsupportedProfileError('GX linear paths: ' + message)
+matplotlib_gx.frontend.errors.UnsupportedProfileError: Figure/GX: GX linear paths: visible stroke alpha remains opaque; face alpha is supported
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.075s
+
+FAILED (errors=5)

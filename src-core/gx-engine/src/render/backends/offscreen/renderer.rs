@@ -31,6 +31,8 @@ pub struct OffscreenRenderer {
     pub(crate) line: LineRenderer,
     #[cfg(all(feature = "gpu", feature = "text"))]
     pub(crate) figure_rect: Option<crate::render::primitives::rect::RectRenderer>,
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) figure_alpha: Option<super::figure_alpha::FigureAlpha>,
     #[cfg(all(feature = "gpu-marker", feature = "text"))]
     pub(crate) figure_marker: Option<crate::render::primitives::marker::MarkerRenderer>,
     #[cfg(all(feature = "gpu-image", feature = "text"))]

@@ -1,0 +1,415 @@
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+error: empty line after doc comment
+   --> src-core\gx-engine\src\render\primitives\text\resident\overlay.rs:567:5
+    |
+567 | /     /// - [`OverlayError::Gpu`] when a staged upload is invalid.
+568 | |
+    | |_^
+569 |       pub fn prepare(
+    |       -------------- the comment documents this function
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#empty_line_after_doc_comments
+    = note: `-D clippy::empty-line-after-doc-comments` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::empty_line_after_doc_comments)]`
+    = help: if the empty line is unintentional, remove it
+
+error: used `expect()` on an `Option` value
+   --> src-core\gx-engine\src\render\primitives\text\resident\descriptor.rs:195:24
+    |
+195 |             let slot = self.map.remove(&key).expect("present family");
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+    = note: `-D clippy::expect-used` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::expect_used)]`
+
+error: manually filling a slice
+   --> src-core\gx-engine\src\render\primitives\text\resident\encode.rs:515:9
+    |
+515 | /         for slot in &mut self.slots {
+516 | |             *slot = u32::MAX;
+517 | |         }
+    | |_________^ help: try: `&mut self.slots.fill(u32::MAX);`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#manual_slice_fill
+    = note: `-D clippy::manual-slice-fill` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::manual_slice_fill)]`
+
+error: this `if` statement can be collapsed
+   --> src-core\gx-engine\src\render\primitives\text\resident\overlay_glyphs.rs:157:25
+    |
+157 | /                         if first.is_none() {
+158 | |                             if let Some(slot) = slot {
+159 | |                                 first = Some((key, slot));
+160 | |                             }
+161 | |                         }
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+    = note: `-D clippy::collapsible-if` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::collapsible_if)]`
+help: collapse nested if block
+    |
+157 ~                         if first.is_none()
+158 ~                             && let Some(slot) = slot {
+159 |                                 first = Some((key, slot));
+160 ~                             }
+    |
+
+error: used `expect()` on an `Option` value
+    --> src-core\gx-engine\src\render\primitives\text\resident\overlay.rs:1050:9
+     |
+1050 |         ResidentGlyphKey::new(raster, 0).expect("quarter turn 0 is always valid")
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: if this value is `None`, it will panic
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: this function has too many arguments (8/7)
+   --> src-core\gx-engine\src\render\primitives\text\resident\rotate.rs:100:1
+    |
+100 | / pub fn place_rotated(
+101 | |     turn: u8,
+102 | |     pen_x: f64,
+103 | |     glyph_y: f64,
+...   |
+108 | |     height: u32,
+109 | | ) -> (f64, f64, u32, u32) {
+    | |_________________________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#too_many_arguments
+    = note: `-D clippy::too-many-arguments` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::too_many_arguments)]`
+
+error: this `if` statement can be collapsed
+   --> src-core\gx-engine\src\render\backends\offscreen\draw.rs:223:9
+    |
+223 | /         if let Some((labels, service)) = resident {
+224 | |             if !labels.is_empty() {
+225 | |                 if let Err(error) = self.prepare_resident_text(service, labels) {
+...   |
+233 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+223 ~         if let Some((labels, service)) = resident
+224 ~             && !labels.is_empty() {
+225 |                 if let Err(error) = self.prepare_resident_text(service, labels) {
+...
+231 |                 resident_prepared = true;
+232 ~             }
+    |
+
+error: used `expect()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\offscreen\line3d.rs:67:36
+   |
+67 |           let (projection, stroke) = self
+   |  ____________________________________^
+68 | |             .line3d
+69 | |             .pipelines
+70 | |             .as_ref()
+71 | |             .expect("initialized pipelines");
+   | |____________________________________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `expect()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\line3d.rs:163:31
+    |
+163 |           let (projection, _) = self
+    |  _______________________________^
+164 | |             .line3d
+165 | |             .pipelines
+166 | |             .as_ref()
+167 | |             .expect("active line has pipelines");
+    | |________________________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\offscreen\scatter3d.rs:84:13
+   |
+84 |             slot.as_ref().unwrap(),
+   |             ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+   = note: `-D clippy::unwrap-used` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::unwrap_used)]`
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scatter3d.rs:189:17
+    |
+189 |                 self.scatter3d.encoded_view.as_ref().unwrap(),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scatter3d.rs:216:26
+    |
+216 |             scatter.draw(pipeline.as_ref().unwrap(), &mut pass);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:47:13
+   |
+47 |             self.mesh3d.pipeline.as_ref().unwrap(),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: this `if` statement can be collapsed
+   --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:165:9
+    |
+165 | /         if let Some(scatter) = scatter.as_deref_mut() {
+166 | |             if scatter
+167 | |                 .prepare(&self.queue, &camera, self.width, self.height, None)
+168 | |                 .map_err(RenderError::Scatter3d)?
+...   |
+172 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+165 ~         if let Some(scatter) = scatter.as_deref_mut()
+166 ~             && scatter
+167 |                 .prepare(&self.queue, &camera, self.width, self.height, None)
+...
+170 |                 index_upload_bytes = u64::from(scatter.len()) * 4;
+171 ~             }
+    |
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:175:28
+    |
+175 |             source.encode(&self.line3d.pipelines.as_ref().unwrap().0, &mut encoder);
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:193:27
+    |
+193 |                     view: self.mesh3d.depth.as_ref().unwrap(),
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:202:23
+    |
+202 |             mesh.draw(self.mesh3d.pipeline.as_ref().unwrap(), &mut pass);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\offscreen\scene3d.rs:226:30
+    |
+226 |                 scatter.draw(self.scatter3d.pipeline.as_ref().unwrap(), &mut pass);
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: this `let...else` may be rewritten with the `?` operator
+   --> src-core\gx-engine\src\render\backends\offscreen\resident_text.rs:348:9
+    |
+348 | /         let Some(overlay) = self.resident_text.as_mut() else {
+349 | |             return None;
+350 | |         };
+    | |__________^ help: replace it with: `let overlay = self.resident_text.as_mut()?;`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#question_mark
+    = note: `-D clippy::question-mark` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::question_mark)]`
+
+error: this let-binding has unit value
+   --> src-core\gx-engine\src\render\backends\surface\depth_route.rs:302:9
+    |
+302 | /         let capture = match bridge_result {
+303 | |             Ok(capture) => capture,
+304 | |             Err(error) => {
+305 | |                 self.line.abort_compute_validated(&plan);
+...   |
+312 | |         };
+    | |__________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#let_unit_value
+    = note: `-D clippy::let-unit-value` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::let_unit_value)]`
+help: omit the `let` binding and replace variable usages with `()`
+    |
+302 ~         match bridge_result {
+303 |             Ok(capture) => capture,
+...
+313 |         #[cfg(not(all(feature = "gpu-text", feature = "test-hooks")))]
+314 ~         let () = ();
+    |
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\surface\scatter3d.rs:30:13
+   |
+30 |             self.scatter3d.pipeline.as_ref().unwrap(),
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\surface\scatter3d.rs:88:23
+   |
+88 |         let scatter = self.scatter3d.active.as_mut().unwrap();
+   |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scatter3d.rs:114:26
+    |
+114 |             scatter.draw(self.scatter3d.pipeline.as_ref().unwrap(), &mut pass);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:59:17
+   |
+59 |                 self.native3d.mesh_pipeline.as_ref().unwrap(),
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:93:38
+   |
+93 |         let (projection, pipeline) = self.native3d.strokes.as_ref().unwrap();
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:233:22
+    |
+233 |                     &self.native3d.strokes.as_ref().unwrap().1,
+    |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:351:26
+    |
+351 |                 .encode(&self.native3d.strokes.as_ref().unwrap().0, &mut encoder);
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:389:27
+    |
+389 |                     view: self.native3d.depth.as_ref().unwrap(),
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:398:23
+    |
+398 |             mesh.draw(self.native3d.mesh_pipeline.as_ref().unwrap(), &mut pass);
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+   --> src-core\gx-engine\src\render\backends\surface\scene3d.rs:422:30
+    |
+422 |                 scatter.draw(self.scatter3d.pipeline.as_ref().unwrap(), &mut pass);
+    |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#unwrap_used
+
+error: this `if` statement can be collapsed
+   --> src-core\gx-engine\src\render\backends\surface\mod.rs:712:9
+    |
+712 | /         if let Some(service) = service.as_deref_mut() {
+713 | |             if !self.resident_labels.is_empty() {
+714 | |                 let labels = std::mem::take(&mut self.resident_labels);
+715 | |                 let prepared = self.prepare_resident_text(service, &labels);
+...   |
+733 | |         }
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#collapsible_if
+help: collapse nested if block
+    |
+712 ~         if let Some(service) = service.as_deref_mut()
+713 ~             && !self.resident_labels.is_empty() {
+714 |                 let labels = std::mem::take(&mut self.resident_labels);
+...
+731 |                 resident_prepared = true;
+732 ~             }
+    |
+
+error: derefed type is same as origin
+   --> src-core\gx-engine\src\render\backends\surface\mod.rs:712:32
+    |
+712 |         if let Some(service) = service.as_deref_mut() {
+    |                                ^^^^^^^^^^^^^^^^^^^^^^ help: try: `service`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_option_as_deref
+    = note: `-D clippy::needless-option-as-deref` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_option_as_deref)]`
+
+error: very complex type used. Consider factoring parts into `type` definitions
+   --> src-core\gx-engine\src\text\service.rs:138:23
+    |
+138 |       numeric_ink_memo: std::collections::HashMap<
+    |  _______________________^
+139 | |         (super::raster::FaceId, u16, u32, u16, u8, u8),
+140 | |         Option<super::glyph::GlyphInk>,
+141 | |     >,
+    | |_____^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#type_complexity
+    = note: `-D clippy::type-complexity` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::type_complexity)]`
+
+error: used `expect()` on an `Option` value
+   --> src-core\gx-engine\src\text\service.rs:586:21
+    |
+586 |           let facts = self
+    |  _____________________^
+587 | |             .numeric_face_cache
+588 | |             .get(&cache_key)
+589 | |             .cloned()
+590 | |             .expect("just inserted");
+    | |____________________________________^
+    |
+    = note: if this value is `None`, it will panic
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#expect_used
+
+error: could not compile `matplotlib-gx-core` (lib) due to 34 previous errors

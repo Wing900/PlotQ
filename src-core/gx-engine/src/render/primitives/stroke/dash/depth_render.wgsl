@@ -62,3 +62,9 @@ fn fs_dash() -> @location(0) vec4<f32> {
     let alpha = u.color.a;
     return vec4<f32>(encoded * alpha, alpha);
 }
+
+// Figure sRGB attachment: blend linear premultiplied values.
+@fragment
+fn fs_dash_linear() -> @location(0) vec4<f32> {
+    return vec4<f32>(u.color.rgb * u.color.a, u.color.a);
+}

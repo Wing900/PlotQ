@@ -2,7 +2,7 @@
 use super::*;
 use matplotlib_gx_core::render::chart::figure::FigureRect;
 
-fn setup_msaa() -> (OffscreenRenderer, TextService) {
+pub(super) fn setup_msaa() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: 128,
         height: 64,

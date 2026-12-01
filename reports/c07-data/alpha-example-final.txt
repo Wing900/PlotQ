@@ -1,0 +1,62 @@
+{
+  "shape": [
+    864,
+    1296,
+    4
+  ],
+  "changed_channel_bytes": 75417,
+  "stable_source_delta": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "style_source_delta": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "initial_receipt": {
+    "frame_count": 1,
+    "submissions": 1,
+    "render_passes": 186,
+    "command_buffers": 1,
+    "marker_point_bytes": 16,
+    "marker_points_scanned": 2,
+    "marker_upload_bytes": 144,
+    "marker_draw_calls": 1,
+    "image_matrix_bytes": 0,
+    "image_lut_bytes": 0,
+    "image_params_bytes": 0,
+    "image_upload_bytes": 0,
+    "image_draw_calls": 0,
+    "fill_geometry_bytes": 11992,
+    "fill_parameter_bytes": 112,
+    "fill_draw_calls": 2
+  },
+  "updated_receipt": {
+    "frame_count": 3,
+    "submissions": 1,
+    "render_passes": 186,
+    "command_buffers": 1,
+    "marker_point_bytes": 0,
+    "marker_points_scanned": 0,
+    "marker_upload_bytes": 0,
+    "marker_draw_calls": 1,
+    "image_matrix_bytes": 0,
+    "image_lut_bytes": 0,
+    "image_params_bytes": 0,
+    "image_upload_bytes": 0,
+    "image_draw_calls": 0,
+    "fill_geometry_bytes": 0,
+    "fill_parameter_bytes": 0,
+    "fill_draw_calls": 2
+  },
+  "closed": [
+    true,
+    true,
+    true,
+    true
+  ]
+}

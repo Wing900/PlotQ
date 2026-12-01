@@ -155,10 +155,11 @@ class TwoDContracts(unittest.TestCase):
         line,=ax.plot([.1,.9],[.5,.5],color='red',linewidth=10)
         fig.canvas.draw();self.color(fig,ax,(.5,.5),[255,0,0])
         old=fig.canvas.buffer_rgba()
-        line.set_alpha(.5)
+        # Legacy method identity retained; alpha has its positive catalog now.
+        line.set_gapcolor('gold')
         with self.assertRaises(ValueError):fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)
-        line.set_alpha(None)
+        line.set_gapcolor(None)
         line.set_marker(MarkerStyle('s',transform=Affine2D().rotate_deg(30)))
         with self.assertRaises(ValueError):fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)
@@ -280,10 +281,10 @@ class TwoDContracts(unittest.TestCase):
             x,y=np.rint(screen+5*np.sign(screen-center)).astype(int)
             np.testing.assert_allclose(pixels[-1-y,x,:3],[0,0,255],atol=3)
         self.color(fig,ax,(.5,.5),[255]*3)
-        old=fig.canvas.buffer_rgba();polygon.set_alpha(.5)
+        old=fig.canvas.buffer_rgba();polygon.set_hatch('/')
         with self.assertRaises(ValueError):fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)
-        polygon.set_alpha(None);ax.invert_xaxis();fig.canvas.draw()
+        polygon.set_hatch(None);ax.invert_xaxis();fig.canvas.draw()
         self.color(fig,ax,(.2,.5),[0,0,255])
 
     def test_path_rejection_preserves_pixels_and_recovers(self):

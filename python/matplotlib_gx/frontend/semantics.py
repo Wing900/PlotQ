@@ -178,8 +178,6 @@ def validate_support(figure):
                 # Standard defaults are carried explicitly by the native descriptor.
                 if line.get_solid_capstyle() not in ("butt", "round", "projecting") or line.get_solid_joinstyle() not in ("miter", "round", "bevel"):
                     raise UnsupportedProfileError("unsupported cap/join")
-            if line.get_linestyle() != 'None' and _color(line, line.get_color())[3] != 1:
-                raise UnsupportedProfileError('GX user-line alpha remains opaque; marker-only alpha is supported')
             transform = line.get_transform()
             if not transform.is_affine:
                 raise UnsupportedProfileError("GX initial line profile requires affine transforms")

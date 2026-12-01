@@ -9,6 +9,8 @@ pub(crate) mod diagnostics;
 mod draw;
 #[cfg(all(feature = "gpu", feature = "text"))]
 mod figure;
+#[cfg(all(feature = "experimental-depth", feature = "text"))]
+mod figure_alpha;
 #[cfg(all(feature = "gpu-fill", feature = "text"))]
 mod figure_fills;
 #[cfg(all(feature = "gpu-image", feature = "text"))]
@@ -165,6 +167,8 @@ impl OffscreenRenderer {
             line,
             #[cfg(all(feature = "gpu", feature = "text"))]
             figure_rect: None,
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            figure_alpha: None,
             #[cfg(all(feature = "gpu-marker", feature = "text"))]
             figure_marker: None,
             #[cfg(all(feature = "gpu-image", feature = "text"))]

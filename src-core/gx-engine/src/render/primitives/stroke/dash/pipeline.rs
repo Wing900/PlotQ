@@ -271,7 +271,11 @@ pub(crate) fn create_depth_render_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: &shader,
-            entry_point: Some("fs_dash"),
+            entry_point: Some(if color_format.is_srgb() {
+                "fs_dash_linear"
+            } else {
+                "fs_dash"
+            }),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format: color_format,

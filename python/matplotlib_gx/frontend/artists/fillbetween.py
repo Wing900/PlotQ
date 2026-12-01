@@ -20,8 +20,8 @@ def profile(artist):
     if alpha is not None and not np.isscalar(alpha):
         raise UnsupportedProfileError('GX fill requires scalar alpha')
     faces = artist.get_facecolors()
-    if len(faces) != 1 or not np.isfinite(faces).all() or np.any((faces < 0) | (faces > 1)):
-        raise UnsupportedProfileError('GX fill requires one uniform finite facecolor')
+    if len(faces) > 1 or not np.isfinite(faces).all() or np.any((faces < 0) | (faces > 1)):
+        raise UnsupportedProfileError('GX fill requires empty or one uniform finite facecolor')
     if any(dash[1] is not None for dash in artist.get_linestyles()):
         raise UnsupportedProfileError('GX fill profile excludes dashed polygon edges')
     if not np.all(artist.get_antialiaseds()):
@@ -35,7 +35,7 @@ def profile(artist):
                 np.any(~np.isin(path.codes[1:], [Path.LINETO, Path.CLOSEPOLY])) or
                 np.any(path.codes[1:-1] == Path.CLOSEPOLY)):
             raise UnsupportedProfileError('GX fill requires simple linear closed paths')
-    return paths, tuple(np.rint(faces[0] * 255).astype(int))
+    return paths, tuple(np.rint(faces[0] * 255).astype(int)) if len(faces) else (0,0,0,0)
 
 
 class _FillAdapter:

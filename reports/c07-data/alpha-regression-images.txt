@@ -1,0 +1,30 @@
+test_dtype_mask_shape_and_nonfinite_refused (test_image_c07_boundary.ImageBoundary.test_dtype_mask_shape_and_nonfinite_refused) ... ok
+test_image_native_module_is_extracted_binary (test_image_c07_boundary.ImageBoundary.test_image_native_module_is_extracted_binary) ... ok
+test_invalid_style_and_resize_are_atomic (test_image_c07_boundary.ImageBoundary.test_invalid_style_and_resize_are_atomic) ... ok
+test_owned_strides_and_detached_snapshot (test_image_c07_boundary.ImageBoundary.test_owned_strides_and_detached_snapshot) ... ok
+test_revision_budget_and_permanent_close (test_image_c07_boundary.ImageBoundary.test_revision_budget_and_permanent_close) ... ok
+test_straight_rgba_is_owned_and_premultiplied_once (test_image_c07_boundary.ImageBoundary.test_straight_rgba_is_owned_and_premultiplied_once) ... ok
+test_style_noop_and_lut_changes_do_not_accept_matrix (test_image_c07_boundary.ImageBoundary.test_style_noop_and_lut_changes_do_not_accept_matrix) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.111s
+
+OK
+test_custom_color_mapping_rejected (test_imshow_c07_product.ImshowContracts.test_custom_color_mapping_rejected) ... ok
+test_hidden_remove_clear_close (test_imshow_c07_product.ImshowContracts.test_hidden_remove_clear_close) ... ok
+test_lut_under_over_clip_and_resize_failure (test_imshow_c07_product.ImshowContracts.test_lut_under_over_clip_and_resize_failure) ... ok
+test_masks_float_rgb_and_nonfinite_rejected (test_imshow_c07_product.ImshowContracts.test_masks_float_rgb_and_nonfinite_rejected) ... ok
+test_missing_foreign_closed_and_duplicate_image_authority (test_imshow_c07_product.ImshowContracts.test_missing_foreign_closed_and_duplicate_image_authority) ... ok
+test_mixed_order_rgba_and_artist_alpha (test_imshow_c07_product.ImshowContracts.test_mixed_order_rgba_and_artist_alpha) ... ok
+test_noninteger_texel_centers_and_rectangular_clip (test_imshow_c07_product.ImshowContracts.test_noninteger_texel_centers_and_rectangular_clip) ... ok
+test_official_rgb_stable_and_set_data (test_imshow_c07_product.ImshowContracts.test_official_rgb_stable_and_set_data) ... ok
+test_origin_extent_reversed_axes_and_nearest_centers (test_imshow_c07_product.ImshowContracts.test_origin_extent_reversed_axes_and_nearest_centers) ... ok
+test_refusal_preserves_pixels_and_correction_matches_cold (test_imshow_c07_product.ImshowContracts.test_refusal_preserves_pixels_and_correction_matches_cold) ... ok
+test_scalar_colormap_clim_and_no_matrix_recopy (test_imshow_c07_product.ImshowContracts.test_scalar_colormap_clim_and_no_matrix_recopy) ... ok
+test_shared_axes_resize_and_view_only_upload (test_imshow_c07_product.ImshowContracts.test_shared_axes_resize_and_view_only_upload) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.407s
+
+OK
+Evidence: D:\project_2\matplotlib-GX-dev\matplotlib-GX\output\c07-alpha\regression-images\evidence.json

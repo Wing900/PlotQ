@@ -655,6 +655,7 @@ impl FigureRenderer {
         let result = PyDict::new(py);
         result.set_item("frame_count", self.frame_count)?;
         result.set_item("submissions", receipt.frame_submissions)?;
+        result.set_item("render_passes", receipt.render_passes)?;
         result.set_item("command_buffers", receipt.command_buffers)?;
         #[cfg(feature = "render")]
         if let Some(markers) = receipt.markers {

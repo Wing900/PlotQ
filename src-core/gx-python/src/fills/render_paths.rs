@@ -297,9 +297,6 @@ fn style(edge: [f64; 4], width: f64) -> PyResult<LineStyle> {
     {
         return Err(error("invalid coded-path edge style"));
     }
-    if visible(edge, width) && edge[3] != 1. {
-        return Err(error("coded path stroke requires opaque edge"));
-    }
     Ok(LineStyle {
         color: edge.map(|v| v as f32),
         width_points: width,

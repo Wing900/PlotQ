@@ -49,10 +49,6 @@ def profile(artist):
         if any(dash[1] is not None for dash in artist.get_linestyles()):
             _fail('dashed collections unsupported')
         paths = tuple(artist.get_paths())
-    edges = np.asarray([artist.get_edgecolor()]) if type(artist) in PATCH_TYPES else artist.get_edgecolors()
-    widths = [artist.get_linewidth()] if type(artist) in PATCH_TYPES else artist.get_linewidths()
-    if len(edges) and np.any(np.asarray(widths) > 0) and np.any((edges[:,3] > 0) & (edges[:,3] < 1)):
-        _fail('visible stroke alpha remains opaque; face alpha is supported')
     return paths
 
 
