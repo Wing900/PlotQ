@@ -1,0 +1,35 @@
+warning: in the working copy of 'python/matplotlib_gx/frontend/artists/paths.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'python/matplotlib_gx/frontend/semantics.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'reports/c07-2d-capability-map.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src-core/gx-python/src/fills.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src-core/gx-python/src/lib.rs', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/python/test_2d_c07_product.py', LF will be replaced by CRLF the next time Git touches it
+{
+  "wheels": [
+    {
+      "wheel": "output\\c07-curved-paths\\wheels-final\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "73e3918fba2192740fe8afbb983a7c5407704a7016138dccb07495b3ae64b56e",
+      "native": [
+        {
+          "path": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+          "sha256": "91ccc24f8b631e678c39473ef35ad2e23aaf0c683cc4d8ead2c160b25a228c92"
+        }
+      ]
+    },
+    {
+      "wheel": "output\\c07-curved-paths\\wheels-render-final\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "9666c2e6bebfa563030bf20057bba0baae6480b41c5c1e87a5c90b24048e9710",
+      "native": [
+        {
+          "path": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+          "sha256": "37acdfe2e17f4033788d4fbd0931beda9475e52b1ed5a18622f239c96dc2868c"
+        }
+      ]
+    }
+  ],
+  "source_files": 19,
+  "matched_package_files_per_wheel": [
+    15,
+    15
+  ]
+}

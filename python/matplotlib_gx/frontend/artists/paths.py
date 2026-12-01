@@ -1,12 +1,15 @@
 """Official simple linear Path ownership; loops are over paths, never vertices."""
 import numpy as np
 from matplotlib.path import Path
-from matplotlib.patches import Polygon, PathPatch, StepPatch
+from matplotlib.patches import Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle
+from matplotlib.contour import QuadContourSet
 from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPolyCollection
+from ... import _native
 from .axesimage import ranges
 from ..errors import UnsupportedProfileError
 
-PATCH_TYPES = (Polygon, PathPatch, StepPatch)
+PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle)
+COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet)
 
 
 def _fail(message):
@@ -22,7 +25,7 @@ def _linear(path):
 
 
 def profile(artist):
-    if type(artist) not in (*PATCH_TYPES, PolyCollection, LineCollection, FillBetweenPolyCollection):
+    if type(artist) not in (*PATCH_TYPES, *COLLECTION_TYPES, FillBetweenPolyCollection):
         _fail('unsupported exact Artist type')
     if artist.get_hatch() or artist.get_path_effects() or artist.get_agg_filter() or artist.get_rasterized() or artist.get_sketch_params():
         _fail('hatch/effects/filter/rasterization/sketch unsupported')
@@ -36,9 +39,9 @@ def profile(artist):
         if artist.get_joinstyle() != 'miter':
             _fail('patch boundary requires miter join')
     else:
-        if artist.get_array() is not None:
-            _fail('scalar mapping for path collections unsupported')
-        if not np.all(artist.get_antialiaseds()): _fail('antialiasing required')
+        artist.update_scalarmappable()
+        if not np.all(artist.get_antialiaseds()) and not (type(artist) is QuadContourSet and artist.filled):
+            _fail('antialiasing required')
         if np.any(artist.get_offsets() != 0) or len(artist.get_transforms()):
             _fail('offsets/per-path transforms unsupported')
         if not artist.get_offset_transform().is_affine or not np.array_equal(artist.get_offset_transform().get_affine().get_matrix(),np.eye(3)):
@@ -50,8 +53,6 @@ def profile(artist):
     widths = [artist.get_linewidth()] if type(artist) in PATCH_TYPES else artist.get_linewidths()
     if len(edges) and np.any(np.asarray(widths) > 0) and np.any((edges[:,3] > 0) & (edges[:,3] < 1)):
         _fail('visible stroke alpha remains opaque; face alpha is supported')
-    for path in paths:
-        _linear(path)
     return paths
 
 
@@ -128,6 +129,32 @@ class _OwnedPath:
             self.path = self.vertices = self.outline = None
 
 
+class _CodedPath:
+    """Official Path identity; all user control-point processing stays in Rust."""
+    def __init__(self, lines, fills):
+        self.lines, self.fills = lines, fills
+        self.native = self.path = None
+
+    def sync(self, path, face, edge, width, scale):
+        color = tuple(round(v * 255) for v in face) if face is not None else (0, 0, 0, 0)
+        if self.native is None:
+            if not color[3] and not (edge[3] and width): return []
+            self.native = _native.RenderPath(self.fills, self.lines, path.vertices, path.codes,
+                                            scale, color, edge, width)
+        else:
+            changes = dict(vertices=path.vertices, codes=path.codes) if path is not self.path else {}
+            self.native.sync(self.fills, self.lines, scale, color, edge, width, **changes)
+        self.path = path
+        info = self.native.info()
+        result = [('fill', info['id'])] if info['fill_visible'] else []
+        if info['line_id'] is not None: result.append(('line', info['line_id']))
+        return result
+
+    def close(self):
+        if self.native is not None: self.native.close(self.fills, self.lines)
+        self.native = self.path = None
+
+
 class _PathsAdapter:
     def __init__(self, artist, lines, fills):
         self.artist,self.lines,self.fills = artist,lines,fills
@@ -137,6 +164,8 @@ class _PathsAdapter:
     def sync(self):
         if self.closed: raise RuntimeError('GX path adapter closed')
         paths = profile(self.artist)
+        matrix = self.artist.get_transform().get_affine().get_matrix()
+        scale = (float(matrix[0, 0]), float(matrix[1, 1]))
         is_patch = type(self.artist) in PATCH_TYPES
         if is_patch:
             faces = [_rgba(self.artist.get_facecolor())] if self.artist.get_fill() else []
@@ -146,20 +175,33 @@ class _PathsAdapter:
             faces = [] if type(self.artist) in (LineCollection,FillBetweenPolyCollection) else self.artist.get_facecolors()
             edges,widths = self.artist.get_edgecolors(),self.artist.get_linewidths()
         if not np.isfinite(widths).all() or np.any(np.asarray(widths) < 0): _fail('invalid widths')
-        while len(self.records) < len(paths): self.records.append(_OwnedPath(self.lines,self.fills))
+        while len(self.records) < len(paths): self.records.append(None)
         result = []
         for index,path in enumerate(paths):
             face = _rgba(faces[index % len(faces)]) if len(faces) else None
             edge = _rgba(edges[index % len(edges)]) if len(edges) else (0.,0.,0.,0.)
             width = float(widths[index % len(widths)]) if len(widths) else 0.
-            result.extend(self.records[index].sync(path,face,edge,width))
-        while len(self.records) > len(paths): self.records.pop().close()
+            coded = type(self.artist) in (PathPatch, Wedge, Ellipse, Circle, QuadContourSet) or (path.codes is not None and np.any(~np.isin(path.codes[1:], [Path.LINETO, Path.CLOSEPOLY])))
+            cls = _CodedPath if coded else _OwnedPath
+            record = self.records[index]
+            if record is None or type(record) is not cls:
+                replacement = cls(self.lines, self.fills)
+                items = replacement.sync(path, face, edge, width, scale) if coded else replacement.sync(path, face, edge, width)
+                if record is not None: record.close()
+                self.records[index] = replacement
+            else:
+                items = record.sync(path, face, edge, width, scale) if coded else record.sync(path, face, edge, width)
+            result.extend(items)
+        while len(self.records) > len(paths):
+            record = self.records.pop()
+            if record is not None: record.close()
         return result
 
     def close(self):
         if self.closed: return
         try:
-            for record in self.records: record.close()
+            for record in self.records:
+                if record is not None: record.close()
         finally:
             self.closed=True
             self.records.clear()

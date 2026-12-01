@@ -2,12 +2,14 @@
 //! serve the whole scene. This primitive never submits, clears or reads pixels.
 mod error;
 mod mesh;
+mod path;
 mod pipeline;
 mod resources;
 mod scene;
 
 pub use error::FillError;
 pub use mesh::FillMesh;
+pub use path::{FlattenedPath, OwnedPath, PathRing};
 pub(crate) use resources::FillFrameInput;
 pub(crate) use resources::FillRenderer;
 pub use scene::{FillHandle, FillScene, FillStyle};

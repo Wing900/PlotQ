@@ -1,4 +1,5 @@
 //! Rust-owned official polygon paths; construction never initializes a GPU.
+pub(crate) mod render_paths;
 use matplotlib_gx_core::render::primitives::fill::{FillHandle, FillMesh, FillScene, FillStyle};
 use numpy::{PyReadonlyArray2, PyUntypedArrayMethods};
 use pyo3::{

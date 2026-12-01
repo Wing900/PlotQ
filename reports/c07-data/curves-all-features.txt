@@ -1,0 +1,332 @@
+    Checking ttf-parser v0.25.1
+    Checking euclid v0.22.14
+    Checking bytemuck v1.25.2
+    Checking tracing-core v0.1.36
+    Checking pin-project-lite v0.2.17
+    Checking dpi v0.1.2
+    Checking cursor-icon v1.2.0
+    Checking smol_str v0.2.2
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.154
+    Checking itoa v1.0.19
+    Checking windows_x86_64_msvc v0.52.6
+    Checking memchr v2.8.3
+   Compiling serde v1.0.229
+   Compiling serde_derive v1.0.229
+    Checking simd-adler32 v0.3.10
+    Checking adler2 v2.0.1
+   Compiling crc32fast v1.5.5
+    Checking strict-num v0.1.1
+    Checking arrayref v0.3.9
+    Checking windows-targets v0.52.6
+    Checking windows-sys v0.52.0
+    Checking wgpu-types v30.0.1
+    Checking font-types v0.11.3
+    Checking font-types v0.12.7
+    Checking tiny-skia-path v0.12.0
+    Checking miniz_oxide v0.9.1
+    Checking miniz_oxide v0.8.9
+    Checking fdeflate v0.3.7
+    Checking tracing v0.1.44
+    Checking etagere v0.3.0
+    Checking read-fonts v0.37.0
+    Checking read-fonts v0.41.0
+    Checking fontdb v0.23.0
+    Checking flate2 v1.1.11
+    Checking png v0.18.1
+    Checking wgpu-naga-bridge v30.0.1
+    Checking wgpu-hal v30.0.1
+    Checking tiny-skia v0.12.0
+    Checking winit v0.30.12
+    Checking gx-acceptance v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\tools\gx-acceptance)
+    Checking gx-text-metrics v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-10-text-metrics)
+    Checking wgpu-core-deps-windows-linux-android v30.0.1
+    Checking wgpu-core v30.0.1
+    Checking skrifa v0.40.0
+    Checking harfrust v0.5.2
+    Checking skrifa v0.44.0
+    Checking swash v0.2.10
+    Checking wgpu v30.0.1
+    Checking gx-wgpu-probe v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-10-wgpu-probe)
+    Checking cosmic-text v0.19.0
+    Checking glyphon v0.12.0
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-engine)
+    Checking gx-gpu-line v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-11-gpu-line)
+    Checking gx-line2d-experiment v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-10-line2d)
+    Checking gx-axis-ticks v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-11-linear-axis-ticks)
+warning: function `latin_only` is never used
+  --> src-core\gx-engine\..\..\tests\unit\..\fixtures\gx-t1-text\manifest.rs:59:8
+   |
+59 | pub fn latin_only() -> FontManifest {
+   |        ^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+    Checking gx-window-demo v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\gx-window-demo)
+warning: `matplotlib-gx-core` (test "gx_resident_reuse_contract") generated 1 warning
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\src-core\gx-python)
+warning: method `total_capacity` is never used
+ --> src-core\gx-engine\src\render\core\memory\upload\pool.rs:7:19
+  |
+5 | impl FrameUploads {
+  | ----------------- method in this implementation
+6 |     #[cfg(test)]
+7 |     pub(super) fn total_capacity(&self) -> u64 {
+  |                   ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `name` is never read
+    --> src-core\gx-engine\..\..\tests\unit\gx_resident_overlay.rs:1388:5
+     |
+1387 | struct CostCase {
+     |        -------- field in this struct
+1388 |     name: &'static str,
+     |     ^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `latin_only` is never used
+  --> src-core\gx-engine\..\..\tests\unit\..\fixtures\gx-t1-text\manifest.rs:59:8
+   |
+59 | pub fn latin_only() -> FontManifest {
+   |        ^^^^^^^^^^
+
+    Checking gx-t1-text v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-15-gx-t1-text)
+warning: `matplotlib-gx-core` (test "gpu_fill_contract") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "gx_product_benchmark") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "gx_resident_overlay_contract") generated 2 warnings
+warning: `matplotlib-gx-core` (lib test) generated 1 warning
+    Checking gx-t3-glyphon v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX\experiments\2026-11-15-gx-t3-glyphon)
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:163:5
+    |
+163 |     store.apply(&requests).expect("first apply").clone();
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+163 |     let _ = store.apply(&requests).expect("first apply").clone();
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:178:5
+    |
+178 | /     store
+179 | |         .apply(&[request(
+180 | |             TextLabelId::new(0, 0),
+181 | |             Arc::clone(&layout),
+182 | |             uniform(10.0, [0, 0, 0, 255]),
+183 | |         )])
+184 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+178 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:204:5
+    |
+204 | /     store
+205 | |         .apply(&[request(
+206 | |             TextLabelId::new(0, 0),
+207 | |             Arc::clone(&layout),
+208 | |             uniform(10.0, [0, 0, 0, 255]),
+209 | |         )])
+210 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+204 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:230:5
+    |
+230 | /     store
+231 | |         .apply(&[request(
+232 | |             TextLabelId::new(0, 0),
+233 | |             Arc::clone(&layout),
+234 | |             uniform(10.0, [0, 0, 0, 255]),
+235 | |         )])
+236 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+230 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:265:5
+    |
+265 | /     store
+266 | |         .apply(&[
+267 | |             request(TextLabelId::new(0, 0), Arc::clone(&layout), uniform(10.0, [0, 0, 0, 255])),
+268 | |             request(TextLabelId::new(1, 0), Arc::clone(&layout), uniform(20.0, [0, 0, 0, 255])),
+269 | |         ])
+270 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+265 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:291:5
+    |
+291 | /     store
+292 | |         .apply(&[request(
+293 | |             TextLabelId::new(0, 5),
+294 | |             Arc::clone(&layout),
+295 | |             uniform(10.0, [0, 0, 0, 255]),
+296 | |         )])
+297 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+291 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:354:5
+    |
+354 | /     store
+355 | |         .apply(&[
+356 | |             request(TextLabelId::new(0, 0), Arc::clone(&layout), uniform(10.0, [0, 0, 0, 255])),
+357 | |             request(TextLabelId::new(1, 0), Arc::clone(&layout), uniform(20.0, [0, 0, 0, 255])),
+358 | |         ])
+359 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+354 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:378:5
+    |
+378 | /     store
+379 | |         .apply(&[request(
+380 | |             TextLabelId::new(0, 0),
+381 | |             Arc::clone(&layout),
+382 | |             uniform(10.0, [0, 0, 0, 255]),
+383 | |         )])
+384 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+378 |     let _ = store
+    |     +++++++
+
+warning: unused return value of `clone` that must be used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_store.rs:411:5
+    |
+411 | /     store
+412 | |         .apply(&[request(
+413 | |             TextLabelId::new(0, 0),
+414 | |             Arc::clone(&first),
+415 | |             uniform(10.0, [0, 0, 0, 255]),
+416 | |         )])
+417 | |         .expect("first apply").clone();
+    | |______________________________________^
+    |
+    = note: cloning is often expensive and is not expected to have side effects
+help: use `let _ = ...` to ignore the resulting value
+    |
+411 |     let _ = store
+    |     +++++++
+
+warning: unused variable: `theirs`
+   --> src-core\gx-engine\..\..\tests\unit\gx_numeric_eligibility.rs:761:28
+    |
+761 |         for (index, (mine, theirs)) in got
+    |                            ^^^^^^ help: if this is intentional, prefix it with an underscore: `_theirs`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "c07_figure_fill_contract") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "gx_resident_store_contract") generated 9 warnings
+warning: `matplotlib-gx-core` (test "gx_numeric_eligibility_contract") generated 2 warnings (1 duplicate) (run `cargo fix --test "gx_numeric_eligibility_contract" -p matplotlib-gx-core` to apply 1 suggestion)
+warning: missing documentation for the crate
+   --> src-core\gx-engine\..\..\tests\unit\gx_bucket_census.rs:9:1
+    |
+  9 | / #![allow(clippy::expect_used, clippy::unwrap_used)]
+ 10 | |
+ 11 | | use std::collections::HashMap;
+...   |
+176 | |     );
+177 | | }
+    | |_^
+    |
+    = note: requested on the command line with `-W missing-docs`
+
+warning: `matplotlib-gx-core` (test "gx_bucket_census_contract") generated 2 warnings (1 duplicate)
+warning: function `label_rect` is never used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_parameter_frames.rs:223:4
+    |
+223 | fn label_rect(pen_x: f64) -> (u32, u32, u32, u32) {
+    |    ^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `compare_region` is never used
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_parameter_frames.rs:230:4
+    |
+230 | fn compare_region(
+    |    ^^^^^^^^^^^^^^
+
+warning: `matplotlib-gx-core` (test "gx_resident_parameter_frames_contract") generated 3 warnings (1 duplicate)
+warning: `matplotlib-gx-core` (test "c07_figure_marker_contract") generated 1 warning (1 duplicate)
+warning: variable does not need to be mutable
+   --> src-core\gx-engine\..\..\tests\unit\gx_resident_rotation.rs:449:13
+    |
+449 |         let mut run = |frames: u32, t3: &mut OffscreenRenderer, t3_service: &mut TextService| {
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "gx_resident_rotation_contract") generated 2 warnings (1 duplicate) (run `cargo fix --test "gx_resident_rotation_contract" -p matplotlib-gx-core` to apply 1 suggestion)
+warning: `matplotlib-gx-core` (test "c07_figure_image_contract") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "gx_budget_evidence") generated 1 warning (1 duplicate)
+warning: variable does not need to be mutable
+   --> src-core\gx-engine\..\..\tests\unit\gx_t3_text_render.rs:247:9
+    |
+247 |     let mut ok = renderer
+    |         ----^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `text`
+   --> src-core\gx-engine\..\..\tests\unit\gx_t3_text_render.rs:218:20
+    |
+218 |     let request = |text: &str| TextBatchRequest {
+    |                    ^^^^ help: if this is intentional, prefix it with an underscore: `_text`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (test "c07_figure_frame_contract") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "c06_chart_text_adapter_contract") generated 1 warning (1 duplicate)
+warning: `matplotlib-gx-core` (test "gx_t3_text_render_contract") generated 2 warnings (run `cargo fix --test "gx_t3_text_render_contract" -p matplotlib-gx-core` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 18.69s

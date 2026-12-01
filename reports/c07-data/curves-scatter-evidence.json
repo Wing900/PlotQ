@@ -1,0 +1,110 @@
+{
+  "wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-curved-paths\\wheels-final\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "73e3918fba2192740fe8afbb983a7c5407704a7016138dccb07495b3ae64b56e",
+  "tag": "cp312-cp312-win_amd64",
+  "artifact": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\output\\c07-curved-paths\\final-scatter\\artifact",
+  "native": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "91ccc24f8b631e678c39473ef35ad2e23aaf0c683cc4d8ead2c160b25a228c92",
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/python",
+    "-p",
+    "test_scatter_c07_*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "image_boundary_test_count": 0,
+  "test_count": 9,
+  "skipped": false,
+  "baseline_unchanged": true,
+  "baseline_inventory": [
+    [
+      "contourpy",
+      "1.4.0"
+    ],
+    [
+      "cycler",
+      "0.12.1"
+    ],
+    [
+      "fonttools",
+      "4.68.0"
+    ],
+    [
+      "kiwisolver",
+      "1.5.1"
+    ],
+    [
+      "matplotlib",
+      "3.11.2"
+    ],
+    [
+      "numpy",
+      "2.5.4"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "pillow",
+      "13.0.0"
+    ],
+    [
+      "pyparsing",
+      "3.3.3"
+    ],
+    [
+      "python-dateutil",
+      "4.0.0"
+    ],
+    [
+      "tzdata",
+      "2026.6"
+    ]
+  ],
+  "profile": "offscreen circle/square uniform scalar PathCollection",
+  "required_2d_tests": [],
+  "required_scatter_tests": [
+    "test_official_scatter_draw_stable_and_updates",
+    "test_mixed_order_square_clip_and_alpha",
+    "test_shared_reversed_multiaxes_and_resize",
+    "test_visibility_remove_empty_clear_and_close",
+    "test_bad_profile_preserves_pixels_and_retry",
+    "test_native_authority_cannot_be_swapped_or_closed",
+    "test_rectangular_clip_and_size_scales_once",
+    "test_unsupported_colors_masks_and_antialias_refuse",
+    "test_missing_foreign_duplicate_native_authority_preserves_frame"
+  ],
+  "required_image_tests": [],
+  "required_fill_tests": [],
+  "required_bar_tests": [],
+  "product_backend": "module://matplotlib_gx.frontend.backend",
+  "source_commit": "454f3e6957c14254ff45f6f8572adb66bde05cf8",
+  "source_status": [
+    " M README.md",
+    " M python/matplotlib_gx/_native.pyi",
+    " M python/matplotlib_gx/frontend/artists/paths.py",
+    " M python/matplotlib_gx/frontend/semantics.py",
+    " M reports/c07-2d-capability-map.md",
+    " M src-core/gx-engine/src/render/primitives/fill/mesh.rs",
+    " M src-core/gx-engine/src/render/primitives/fill/mod.rs",
+    " M src-core/gx-python/src/fills.rs",
+    " M src-core/gx-python/src/lib.rs",
+    " M tests/python/test_2d_c07_product.py",
+    "?? docs/superpowers/plans/2026-11-30-c07-curved-compound-paths.md",
+    "?? examples/c07_curves.py",
+    "?? experiments/2026-11-20-gx-text-core-route/",
+    "?? reports/c07-curved-compound-paths.md",
+    "?? src-core/gx-engine/src/render/primitives/fill/path.rs",
+    "?? src-core/gx-engine/src/render/primitives/fill/path_tests.rs",
+    "?? src-core/gx-python/src/fills/",
+    "?? tests/python/test_curves_c07_boundary.py",
+    "?? tests/python/test_curves_c07_product.py",
+    "?? tools/c07_curves_check.py"
+  ]
+}

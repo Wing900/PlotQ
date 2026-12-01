@@ -43,11 +43,14 @@ impl FillMesh {
                 if j == i + 1 || (i == 0 && j + 1 == local.len()) {
                     continue;
                 }
+                // Translating nearby source points by a distant first vertex
+                // can round distinct vertices onto one local f64 coordinate.
+                // Test source-space edges; orient() takes local differences.
                 if intersects(
-                    local[i],
-                    local[(i + 1) % local.len()],
-                    local[j],
-                    local[(j + 1) % local.len()],
+                    ring[i],
+                    ring[(i + 1) % ring.len()],
+                    ring[j],
+                    ring[(j + 1) % ring.len()],
                 ) {
                     return Err(FillError::Invalid("self-intersecting polygon"));
                 }
@@ -68,6 +71,12 @@ impl FillMesh {
             return Err(FillError::Invalid("triangulation empty"));
         }
         Self::build(ring, indices)
+    }
+
+    /// Triangulate disjoint/nested noncrossing rings with nonzero winding.
+    pub fn compound(rings: &[Vec<[f64; 2]>]) -> Result<Self, FillError> {
+        let (points, indices) = super::path::compound(rings)?;
+        Self::build(points, indices)
     }
 
     /// Fixed-topology band with strictly increasing X. NaN boundary samples
@@ -160,7 +169,7 @@ fn on(a: [f64; 2], b: [f64; 2], p: [f64; 2]) -> bool {
         && p[1] >= a[1].min(b[1])
         && p[1] <= a[1].max(b[1])
 }
-fn intersects(a: [f64; 2], b: [f64; 2], c: [f64; 2], d: [f64; 2]) -> bool {
+pub(super) fn intersects(a: [f64; 2], b: [f64; 2], c: [f64; 2], d: [f64; 2]) -> bool {
     let (x, y, z, w) = (
         orient(a, b, c),
         orient(a, b, d),

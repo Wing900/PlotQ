@@ -290,7 +290,9 @@ class TwoDContracts(unittest.TestCase):
         fig, ax = self.figure()
         patch = PathPatch(Path([[.2,.2],[.8,.2],[.5,.8],[.2,.2]]),facecolor='red',edgecolor='none')
         ax.add_patch(patch); fig.canvas.draw(); old = fig.canvas.buffer_rgba()
-        patch.set_path(Path.unit_circle())
+        # Curved official Paths are now supported; retain a genuine rejected
+        # self-crossing fill as the failure/old-pixels fixture.
+        patch.set_path(Path([[.2,.2],[.8,.8],[.2,.8],[.8,.2],[.2,.2]]))
         with self.assertRaises(ValueError): fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)
         patch.set_path(Path([[.2,.2],[.8,.2],[.5,.8],[.2,.2]])); fig.canvas.draw()

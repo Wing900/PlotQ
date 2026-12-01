@@ -14,7 +14,7 @@ from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
 from .artists.rectangle import describe_rectangle
 from .artists.linemarker import profile as line_marker_profile, _LineMarkerAdapter
-from .artists.paths import PATCH_TYPES, profile as paths_profile, ranges as paths_ranges, _PathsAdapter
+from .artists.paths import PATCH_TYPES, COLLECTION_TYPES, profile as paths_profile, ranges as paths_ranges, _PathsAdapter
 from .artists.fillbetween import profile as fill_profile, ranges as fill_ranges, _FillAdapter
 from matplotlib.image import AxesImage
 from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
@@ -133,7 +133,7 @@ def validate_support(figure):
                     fill_profile(collection)
                     paths_profile(collection)
                     fill_ranges(collection, figure.bbox.width, figure.bbox.height)
-                elif type(collection) in (PolyCollection, LineCollection):
+                elif type(collection) in COLLECTION_TYPES:
                     paths_profile(collection)
                     paths_ranges(collection, figure.bbox.width, figure.bbox.height)
                 else:
@@ -236,7 +236,7 @@ def describe(figure, renderer, adapters, session):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
                 result.extend(describe_rectangle(child, _clip(child), figure.dpi))
-            elif type(child) in (*PATCH_TYPES, PolyCollection, LineCollection):
+            elif type(child) in (*PATCH_TYPES, *COLLECTION_TYPES):
                 path_adapters = renderer.canvas._gx_path_adapters
                 adapter = path_adapters.get(child)
                 if adapter is None:
@@ -319,7 +319,7 @@ def describe(figure, renderer, adapters, session):
         marker_adapters.pop(removed).close()
     path_adapters = renderer.canvas._gx_path_adapters
     live_paths = {c for ax in figure.axes for c in [*ax.patches,*ax.collections]
-                  if type(c) in (*PATCH_TYPES,PolyCollection,LineCollection,FillBetweenPolyCollection)}
+                  if type(c) in (*PATCH_TYPES,*COLLECTION_TYPES,FillBetweenPolyCollection)}
     for removed in set(path_adapters) - live_paths:
         path_adapters.pop(removed).close()
     collection_adapters = renderer.canvas._gx_collection_adapters

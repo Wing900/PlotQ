@@ -14,6 +14,28 @@ from typing import Literal, NotRequired, TypedDict
 import numpy as np
 from numpy.typing import NDArray
 
+class RenderPathInfo(TypedDict):
+    id: int
+    revision: int
+    line_id: int | None
+    fill_visible: bool
+    rebuilds: int
+    closed: bool
+
+class RenderPath:
+    """Private retained official codes; fill source admission counts 16N + code bytes.
+
+    Scale is physical pixels per source unit. Curve error <= 0.1px, in addition
+    to existing primitive encoding budgets. A larger absolute scale rebuilds
+    geometry from Rust source. LineSession counts generated outline admission;
+    those bytes are distinct from source coordinates accepted by FillSession.
+    close requires the original authorities and remains idempotent.
+    """
+    def __init__(self, fills: FillSession, lines: LineSession, vertices: NDArray[np.float64], codes: NDArray[np.uint8] | None, scale: tuple[float, float], face: tuple[int, int, int, int], edge: tuple[float, float, float, float], width_points: float) -> None: ...
+    def sync(self, fills: FillSession, lines: LineSession, scale: tuple[float, float], face: tuple[int, int, int, int], edge: tuple[float, float, float, float], width_points: float, vertices: NDArray[np.float64] | None = None, codes: NDArray[np.uint8] | None = None) -> None: ...
+    def info(self) -> RenderPathInfo: ...
+    def close(self, fills: FillSession, lines: LineSession) -> None: ...
+
 class LineInfo(TypedDict):
     id: int
     revision: int

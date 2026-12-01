@@ -31,5 +31,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<images::ImageSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<fills::FillSession>()?;
+    #[cfg(feature = "render")]
+    module.add_class::<fills::render_paths::RenderPath>()?;
     Ok(())
 }
