@@ -1,0 +1,27 @@
+{
+  "files": {
+    "src-core/gx-numeric-runtime/native/numpy_log_fma.h": "69653c0c695263183ab966e21425e6c8d13b4ba140c8fccd619df184ad1b4776",
+    "src-core/gx-numeric-runtime/native/NUMPY-LICENSE.txt": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+    "src-core/gx-numeric-runtime/src/numpy_log_tests.rs": "9ff43156402cad9e61354d4ff6c0b06890dd12ff803363354b446be0e1178189",
+    "src-core/gx-numeric-runtime/tests/numpy_log_fma_reference.bin": "7a7e40b21d08347777ec017a4258d0646e7b44d2e3c191e6d590560cb7fe4e3e",
+    "src-core/gx-engine/src/numeric/transcendental/natural_reference_tests.rs": "cfd79ab18cb51e399ebf47adfb630fba3d97fc7585aff368f0baa8fbdcb936de",
+    "src-core/gx-engine/src/numeric/transcendental/natural_log_reference.bin": "f5e9715eac1ea1e456e6d08505bdb9383bb1ff5c3325c556b4b29065e5142535",
+    "src-core/gx-engine/src/numeric/transcendental/natural_log_system_reference.bin": "8ffc045304a3bb666d8403cd893d893def18e4746c6c8527df5e37a96b0e71a3",
+    "tools/numeric_natural_logarithm_oracle.py": "646dd9f7a9084a42d37475ad75780e752c1b81bc97debb7122c4d2b5b5cd9d06",
+    "tools/numeric_natural_log_rounding_oracle.py": "88bd85070cbc5512a43b341d1e7357e40f7d168e773584ed4e9e58d1789e74ea",
+    "tests/fixtures/natural-log-rounding.json": "ab55978533eecd8a9402c95eeb04fb1bded4d0b27efab968dafcaf88a0e8b85b",
+    "tests/fixtures/natural-log-system-rounding.json": "980f5535556899e9f2f2f5ba366b2fde789b2379b0d45842349e5dc4481263ce",
+    "reports/native-natural-logarithm.md": "d7d1ada016b035bae44a1ea14bd5ebd9215bffaeafd53a2f2d975f9c83b60d41",
+    "reports/native-natural_log_reference.bin.json": "9a51740a786c5f4d46cfd9f427d56fb231dd4de4c9a78febebf47bae06e76e46",
+    "reports/native-natural_log_system_reference.bin.json": "bc13b7115dbd9caabdb8c00018d12abb1f247f45389b2b761a1e7114e8edacf4",
+    "reports/native-numpy-log-fma-oracle.json": "c55976a5b84e55d6e8133f69cba465ced09fe16aa77ddd3de2059b70b318a7b2",
+    "src-core/gx-numeric-runtime/native/math.c": "433955eb3a172d0a10725aa06d944bde2c2fde58ab8b91792f59cbfd020ec757",
+    "src-core/gx-numeric-runtime/src/lib.rs": "d012f23c303496f7f445e8ec14bf7ac8b4446b52dd0ed0e15994e7bc897c27b1",
+    "src-core/gx-numeric-runtime/build.rs": "fc6ae38293c2118e56d88541804ec90fdbdbbab1f135c4e2d9b08043d46b5b14",
+    "src-core/gx-engine/src/numeric/transcendental.rs": "31cd005cfe5e334eb35abb8dc79ed20016ae1c76ab442af0fcb2a4ba7e3658a9",
+    "src-core/gx-python/src/numeric_operations.rs": "c6f9c27495b786d673e9666b0c208217190f905ae6579e66073b2f15e69ed885",
+    "python/matplotlib_gx/_native.pyi": "6d058adf41074446d476df6887099354222db5a7211819d98e64c0aab5f310e2",
+    "reports\\native-natural-log-source.json": "04156023699f074305b25683c537287fd1a53cdbf3d9d8cdd753e518943fedaf"
+  },
+  "scope": "Exact integrated primitive snapshot; prior complex/FMA/scope definitions retained; frontend base dispatch is excluded"
+}

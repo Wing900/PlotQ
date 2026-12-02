@@ -18,12 +18,19 @@ fn error(value: impl std::fmt::Display) -> PyErr {
 
 /// Evaluate one verified unary ndarray operation from exact source storage.
 #[pyfunction]
+#[pyo3(signature = (data, operation, *, source_mode="system"))]
 pub(crate) fn numeric_unary<'py>(
     py: Python<'py>,
     data: &Bound<'py, PyAny>,
     operation: &str,
+    source_mode: &str,
 ) -> PyResult<Query<'py>> {
+    if source_mode != "system" && !(source_mode == "numpy_fma32" && operation == "log") {
+        return Err(error("invalid numeric unary source mode"));
+    }
     let operation = match operation {
+        "log" if source_mode == "numpy_fma32" => Operation::LnFma32,
+        "log" => Operation::Ln,
         "log2" => Operation::Log2,
         "log10" => Operation::Log10,
         "exp2" => Operation::Exp2,

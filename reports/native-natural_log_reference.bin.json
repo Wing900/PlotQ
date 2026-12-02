@@ -1,0 +1,6 @@
+{
+  "cases": 163869,
+  "sha256": "f5e9715eac1ea1e456e6d08505bdb9383bb1ff5c3325c556b4b29065e5142535",
+  "numpy": "2.5.4",
+  "dispatch": "X86_V3"
+}

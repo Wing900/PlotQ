@@ -2,11 +2,11 @@
 //!
 //! Each operation evaluates once and restores the thread's original floating
 //! environment and errno. No callbacks or shared mutable state cross the FFI.
-mod ffi;
-mod complex_ffi;
 pub mod complex;
+mod complex_ffi;
 #[cfg(test)]
 mod complex_tests;
+mod ffi;
 
 /// Native function selected through a checked, closed ABI enumeration.
 #[derive(Clone, Copy, Debug)]
@@ -34,6 +34,8 @@ pub enum Operation {
     Log1p = 10,
     /// Power, with a same-length second operand.
     Power = 11,
+    /// Explicit NumPy binary32 AVX2/FMA source-loop semantics.
+    LnFma32 = 12,
 }
 /// Checked runtime boundary errors; no uninitialized result is exposed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -80,6 +82,9 @@ pub fn evaluate_f64(
     right: Option<&[f64]>,
     output: &mut [f64],
 ) -> Result<Status, RuntimeError> {
+    if matches!(operation, Operation::LnFma32) {
+        return Err(RuntimeError::Declaration);
+    }
     ffi::evaluate_f64(operation, left, right, output)
 }
 /// Evaluate a batch into caller-owned f32 storage, preserving its floating environment.
@@ -123,6 +128,8 @@ pub fn verify_environment<F: FnOnce()>(mode: u8, action: F) -> i32 {
     ffi::verify_closure(mode, action)
 }
 
-
 #[cfg(test)]
 mod fma_tests;
+
+#[cfg(test)]
+mod numpy_log_tests;

@@ -2,6 +2,7 @@
 fn main() {
     println!("cargo:rerun-if-changed=native/math.c");
     println!("cargo:rerun-if-changed=native/scope.h");
+    println!("cargo:rerun-if-changed=native/numpy_log_fma.h");
     let mut build = cc::Build::new();
     build.file("native/math.c");
     println!("cargo:rerun-if-changed=native/complex.c");

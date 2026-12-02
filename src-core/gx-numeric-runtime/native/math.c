@@ -13,6 +13,7 @@
 #endif
 
 #include "scope.h"
+#include "numpy_log_fma.h"
 
 
 enum {
@@ -26,7 +27,8 @@ enum {
     GX_ASINH = 8,
     GX_EXPM1 = 9,
     GX_LOG1P = 10,
-    GX_POWER = 11
+    GX_POWER = 11,
+    GX_LN_FMA32 = 12
 };
 static double evaluate_f64(uint32_t operation, double x, double y) {
     switch (operation) {
@@ -48,6 +50,7 @@ static double evaluate_f64(uint32_t operation, double x, double y) {
 static float evaluate_f32(uint32_t operation, float x, float y) {
     switch (operation) {
     case GX_LN:    return logf(x);
+    case GX_LN_FMA32: return gx_numpy_log_fma(x);
     case GX_LOG2:  return log2f(x);
     case GX_LOG10: return log10f(x);
     case GX_SQRT:  return sqrtf(x);
@@ -70,7 +73,8 @@ int gx_numeric_##SUFFIX(                                                        
     gx_scope scope;                                                             \
     int status;                                                                 \
     size_t index;                                                               \
-    if (!flags || operation < GX_LN || operation > GX_POWER ||                \
+    if (!flags || operation < GX_LN || operation > GX_LN_FMA32 ||                \
+        (operation == GX_LN_FMA32 && sizeof(TYPE) != sizeof(float)) ||           \
         (count && (!left || !output || (operation == GX_POWER && !right)))) {     \
         return GX_DECLARATION;                                                  \
     }                                                                           \

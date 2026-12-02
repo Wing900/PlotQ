@@ -114,3 +114,5 @@ reports/native-migration-checks/08e9b7b/**/*.log -text whitespace=-blank-at-eol,
 src-core/gx-engine/src/solve/date/tex_reference.rs -text
 
 reports/native-migration-checks/539e5f3/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+
+src-core/gx-numeric-runtime/tests/numpy_log_fma_reference.bin binary

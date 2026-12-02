@@ -7,6 +7,10 @@ pub use runtime::RuntimeError;
 /// Source functions whose scalar, contiguous and strided loops match the runtime.
 #[derive(Clone, Copy, Debug)]
 pub enum Operation {
+    /// Natural logarithm with system source-loop semantics.
+    Ln,
+    /// Explicit NumPy binary32 AVX2/FMA source-loop semantics.
+    LnFma32,
     /// Binary logarithm with verified source loops.
     Log2,
     /// Decimal logarithm with verified source loops.
@@ -21,6 +25,8 @@ pub enum Operation {
 impl Operation {
     fn native(self) -> runtime::Operation {
         match self {
+            Self::Ln => runtime::Operation::Ln,
+            Self::LnFma32 => runtime::Operation::LnFma32,
             Self::Log2 => runtime::Operation::Log2,
             Self::Log10 => runtime::Operation::Log10,
             Self::Exp2 => runtime::Operation::Exp2,
@@ -31,6 +37,7 @@ impl Operation {
     /// Original NumPy operation name used by the host error publisher.
     pub const fn name(self) -> &'static str {
         match self {
+            Self::Ln | Self::LnFma32 => "log",
             Self::Log2 => "log2",
             Self::Log10 => "log10",
             Self::Exp2 => "exp2",
@@ -63,6 +70,9 @@ pub fn evaluate_f16(
     input: &[Float16],
     output: &mut [Float16],
 ) -> Result<ErrorFlags, RuntimeError> {
+    if matches!(operation, Operation::LnFma32) {
+        return Err(RuntimeError::Declaration);
+    }
     if input.len() != output.len() {
         return Err(RuntimeError::Length);
     }
@@ -86,3 +96,6 @@ mod tests;
 
 #[cfg(test)]
 mod log_reference_tests;
+
+#[cfg(test)]
+mod natural_reference_tests;

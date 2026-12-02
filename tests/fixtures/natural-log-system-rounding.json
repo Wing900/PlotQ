@@ -1,0 +1,786 @@
+[
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 0,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2147483648,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1065353216,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "00000000",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 3212836864,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c0ff",
+      "flags": 8,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1056964608,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "187231bf",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1066401792,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "3b38f13d",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1073741824,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1872313f",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1077936128,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "549f8c3f",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1092616192,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "8e5d1340",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095040,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000807f",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2143289344,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c07f",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "d08ecec2",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095039,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1872b142",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 0,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095041,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0100c07f",
+      "flags": 0,
+      "rounding": 0
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 0,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2147483648,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1065353216,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "00000080",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 3212836864,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c0ff",
+      "flags": 8,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1056964608,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "187231bf",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1066401792,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "3b38f13d",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1073741824,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1772313f",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1077936128,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "539f8c3f",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1092616192,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "8d5d1340",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095040,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000807f",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2143289344,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c07f",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "d08ecec2",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095039,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1772b142",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 256,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095041,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0100c07f",
+      "flags": 0,
+      "rounding": 256
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 0,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2147483648,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1065353216,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "00000000",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 3212836864,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c0ff",
+      "flags": 8,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1056964608,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "177231bf",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1066401792,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "3c38f13d",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1073741824,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1872313f",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1077936128,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "549f8c3f",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1092616192,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "8e5d1340",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095040,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000807f",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2143289344,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c07f",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "cf8ecec2",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095039,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1872b142",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 512,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095041,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0100c07f",
+      "flags": 0,
+      "rounding": 512
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 0,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2147483648,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "000080ff",
+      "flags": 1,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1065353216,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "00000000",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 3212836864,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c0ff",
+      "flags": 8,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1056964608,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "177231bf",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1066401792,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "3b38f13d",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1073741824,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1772313f",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1077936128,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "539f8c3f",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1092616192,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "8d5d1340",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095040,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000807f",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2143289344,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0000c07f",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 1,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "cf8ecec2",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095039,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "1772b142",
+      "flags": 0,
+      "rounding": 768
+    }
+  },
+  {
+    "case": {
+      "mode": 768,
+      "dtype": "float32",
+      "operation": "log",
+      "bits": 2139095041,
+      "source_mode": "system"
+    },
+    "expected": {
+      "bits": "0100c07f",
+      "flags": 0,
+      "rounding": 768
+    }
+  }
+]
