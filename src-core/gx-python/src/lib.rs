@@ -8,6 +8,12 @@ use pyo3::prelude::*;
 mod axis_layout_protocol;
 mod axis_protocol;
 mod axis_tick_protocol;
+#[cfg(feature = "text")]
+mod text_authority;
+#[cfg(feature = "text")]
+mod text_layout_protocol;
+#[cfg(feature = "text")]
+mod text_scientific_protocol;
 mod bindings;
 mod camera_protocol;
 mod navigation_protocol;

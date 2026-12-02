@@ -4,7 +4,6 @@ use matplotlib_gx_core::draw::clip::ClipRect;
 use matplotlib_gx_core::{
     model::LineId,
     render::{Antialiasing, OffscreenRenderer, RendererConfig},
-    text::{FontFaceRecord, FontManifest, FontRole, TextLimits, TextService, TextStyle, TextWrap},
 };
 use numpy::{IntoPyArray, PyArray3};
 use pyo3::{exceptions::PyRuntimeError, prelude::*, types::PyDict};
@@ -32,15 +31,7 @@ pub(super) fn rgba(d: &Bound<'_, PyDict>) -> PyResult<[f32; 4]> {
     }
     Ok(c)
 }
-pub(super) fn style(size: f64, dpi: f64) -> TextStyle {
-    TextStyle {
-        font_size_pt: size,
-        dpi,
-        weight: 400,
-        italic: false,
-        wrap: TextWrap::None,
-    }
-}
+pub(super) use crate::text_authority::style;
 
 #[pyclass(unsendable, module = "matplotlib_gx._native")]
 pub(crate) struct FigureRenderer {
@@ -55,14 +46,14 @@ pub(crate) struct FigureRenderer {
     pub(super) surface: Option<matplotlib_gx_core::render::backends::FigureSurface>,
     #[cfg(feature = "window")]
     window: Option<Arc<winit::window::Window>>,
-    pub(super) service: Option<TextService>,
+    pub(super) text: crate::text_authority::SharedText,
+    pub(super) text_generation: u64,
     closed: bool,
     pub(super) valid: bool,
     pub(super) width: u32,
     pub(super) height: u32,
     pub(super) dpi: f64,
     pub(super) background: [u8; 4],
-    font: Option<(String, String)>,
     pub(super) frame_count: u64,
     readback_count: u64,
     pub(super) text_resources: crate::render_text::TextResources,
@@ -87,10 +78,16 @@ impl FigureRenderer {
         if lines.store.stats().closed {
             return Err(runtime("line session closed"));
         }
+        let composition =
+            crate::composition::CompositionState::new(figure.map(|figure| figure.state.clone()))?;
+        let text = composition
+            .session
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .text
+            .clone();
         Ok(Self {
-            composition: crate::composition::CompositionState::new(
-                figure.map(|figure| figure.state.clone()),
-            )?,
+            composition,
             owner: lines.owner.clone(),
             #[cfg(feature = "render")]
             collection_owner: None,
@@ -101,14 +98,14 @@ impl FigureRenderer {
             surface: None,
             #[cfg(feature = "window")]
             window: None,
-            service: None,
+            text,
+            text_generation: 0,
             closed: false,
             valid: false,
             width: 0,
             height: 0,
             dpi: 100.,
             background: [255; 4],
-            font: None,
             frame_count: 0,
             readback_count: 0,
             text_resources: Default::default(),
@@ -174,27 +171,9 @@ impl FigureRenderer {
         if width_px == 0 || height_px == 0 || !dpi.is_finite() || dpi <= 0. {
             return Err(value("invalid target size or DPI"));
         }
-        let key = (font_file.clone(), font_sha256.clone());
-        if self.font.as_ref() != Some(&key) {
-            let manifest = FontManifest::new()
-                .with_face(FontFaceRecord {
-                    role: FontRole::Primary,
-                    family: "DejaVu Sans".into(),
-                    path: font_file.into(),
-                    sha256: font_sha256,
-                    face_index: 0,
-                    weight: 400,
-                    license: "caller-provided licensed font".into(),
-                    covers_han: false,
-                })
-                .map_err(value)?;
-            let service = TextService::new(&manifest, TextLimits::default()).map_err(value)?;
-            self.service = Some(service);
-            self.font = Some(key);
-            // Font revision keys are local to TextService; do not retain an
-            // atlas created by a previous service after reconfiguration.
-            self.text_resources = Default::default();
-        }
+        crate::text_authority::borrow_text(&self.text)?
+            .configure_primary(font_file, font_sha256)?;
+        self.sync_text_generation()?;
         let resized = [self.width, self.height] != [width_px, height_px];
         if self.renderer.is_none() {
             let renderer = OffscreenRenderer::new(RendererConfig {
@@ -276,20 +255,9 @@ impl FigureRenderer {
     }
     fn measure_text(&mut self, text: &str, size_points: f64) -> PyResult<(f64, f64, f64)> {
         self.ensure_open()?;
-        let m = &self
-            .service
-            .as_mut()
-            .ok_or_else(|| runtime("target not configured"))?
-            .measure(text, style(size_points, self.dpi))
-            .map_err(value)?
-            .shaped
-            .metrics;
-        let (height, descent) = m
-            .ink
-            .map(|i| (i.height(), (-i.min_y).max(0.)))
-            .unwrap_or((0., 0.));
-        Ok((m.advance_px, height, descent))
+        crate::text_authority::borrow_text(&self.text)?.measure_text(text, size_points, self.dpi)
     }
+
     fn draw_frame<'py>(
         &mut self,
         py: Python<'py>,
@@ -509,7 +477,6 @@ impl FigureRenderer {
             self.window = None;
         }
         self.renderer = None;
-        self.service = None;
         self.text_resources = Default::default();
         self.closed = true;
         self.valid = false;
@@ -533,6 +500,16 @@ impl FigureRenderer {
     }
 }
 impl FigureRenderer {
+    pub(super) fn sync_text_generation(&mut self) -> PyResult<()> {
+        let generation = crate::text_authority::borrow_text(&self.text)?.generation;
+        if generation != self.text_generation {
+            self.text_resources = Default::default();
+            self.text_generation = generation;
+            self.valid = false;
+        }
+        Ok(())
+    }
+
     pub(super) fn ensure_open(&self) -> PyResult<()> {
         self.composition
             .session

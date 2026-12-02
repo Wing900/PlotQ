@@ -1,7 +1,7 @@
 //! Shared shaping/alignment for all Figure view categories.
 pub(crate) mod layout;
 pub(crate) mod scientific;
-use crate::rendering::{FigureRenderer, required, rgba, runtime, style, value};
+use crate::rendering::{FigureRenderer, required, rgba, style, value};
 use matplotlib_gx_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
 use pyo3::{prelude::*, types::PyDict};
 impl FigureRenderer {
@@ -22,10 +22,8 @@ impl FigureRenderer {
         {
             return Err(value("only quarter-turn finite text is supported"));
         }
-        let measured = self
-            .service
-            .as_mut()
-            .ok_or_else(|| runtime("target not configured"))?
+        let measured = crate::text_authority::borrow_text(&self.text)?
+            .service_mut()?
             .measure(&text, style(size, self.dpi))
             .map_err(value)?;
         let m = &measured.shaped.metrics;

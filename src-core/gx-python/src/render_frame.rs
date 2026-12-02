@@ -21,6 +21,7 @@ impl FigureRenderer {
         description: &Bound<'py, PyDict>,
     ) -> PyResult<Bound<'py, PyDict>> {
         self.ensure_open()?;
+        self.sync_text_generation()?;
         if let Some(lines) = lines
             && (!Arc::ptr_eq(&self.owner, &lines.owner) || lines.store.stats().closed)
         {
@@ -288,9 +289,7 @@ impl FigureRenderer {
                         [self.width, self.height],
                         self.dpi,
                         u32::try_from(labels.len()).map_err(value)?,
-                        self.service
-                            .as_mut()
-                            .ok_or_else(|| runtime("target not configured"))?,
+                        crate::text_authority::borrow_text(&self.text)?.service_mut()?,
                     )?;
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Scene3d(index),
@@ -375,10 +374,9 @@ impl FigureRenderer {
             labels: &labels,
             items: &items,
         };
-        let service = self
-            .service
-            .as_mut()
-            .ok_or_else(|| runtime("missing text service"))?;
+        let text = self.text.clone();
+        let mut text_authority = crate::text_authority::borrow_text(&text)?;
+        let service = text_authority.service_mut()?;
         let resources = matplotlib_gx_core::render::chart::figure::FigureResources {
             images: image_authority.as_ref().map(|images| {
                 matplotlib_gx_core::render::chart::figure::FigureImages {

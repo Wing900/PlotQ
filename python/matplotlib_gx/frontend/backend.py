@@ -80,7 +80,9 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
             self._gx_metric_signature = metric_signature
         metrics = self._gx_metrics
         if metrics is None or (metrics.width, metrics.height, metrics.dpi, metrics.font_file) != (width, height, self.figure.dpi, self._gx_font):
-            self._gx_metrics = MetricsRenderer(self._gx_renderer, width, height, self.figure.dpi, self._gx_font)
+            from .text_queries import TextQueries
+            queries = TextQueries(self.figure._gx_figure_session, self.figure.dpi)
+            self._gx_metrics = MetricsRenderer(queries, width, height, self.figure.dpi, self._gx_font)
             self._gx_metrics.canvas = self
         self._gx_metrics.scientific_quad_chains = quad_chains
         return self._gx_metrics

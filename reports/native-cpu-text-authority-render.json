@@ -1,0 +1,10 @@
+{
+  "native_sha256": "71dda84a89848cd10cac42801dc5a2ba41cf96a4c2606e2ad88fbea026c4b0f2",
+  "cpu_queries": true,
+  "font_transaction": true,
+  "independent_dpi": true,
+  "shared_shape_cache": true,
+  "renderer_queries": true,
+  "gpu_target_created": false,
+  "close_lifetime": true
+}

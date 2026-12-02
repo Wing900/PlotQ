@@ -7,11 +7,32 @@ use std::{
     rc::Rc,
     sync::atomic::{AtomicU64, Ordering},
 };
+
+#[cfg(all(test, feature = "text"))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn borrowed_text_close_preserves_open_figure_and_inputs() {
+        let mut session = NativeFigureSession::new().unwrap();
+        let text = session.state.borrow().text.clone();
+        let held = text.borrow_mut();
+        assert!(session.close().is_err());
+        assert!(!session.state.borrow().closed);
+        assert!(session.allocate_views(vec!["cartesian2d".into()]).is_ok());
+        drop(held);
+        session.close().unwrap();
+        assert!(session.state.borrow().closed);
+        assert!(session.allocate_views(vec!["cartesian2d".into()]).is_err());
+    }
+}
 pub(crate) const MAX_VIEWS: usize = 8192;
 pub(crate) const MAX_INPUTS: usize = MAX_VIEWS * 5;
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
 pub(crate) type SharedFigure = Rc<RefCell<FigureSessionState>>;
 pub(crate) struct FigureSessionState {
+    #[cfg(feature = "text")]
+    pub text: crate::text_authority::SharedText,
     pub owner: u64,
     pub inputs: FigureInputs<Declaration>,
     closed: bool,
@@ -22,6 +43,8 @@ impl FigureSessionState {
             .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
             .map_err(|_| value("Figure owner identity exhausted"))?;
         Ok(Rc::new(RefCell::new(Self {
+            #[cfg(feature = "text")]
+            text: Default::default(),
             owner,
             inputs: FigureInputs::new(owner, MAX_INPUTS).map_err(value)?,
             closed: false,
@@ -135,6 +158,71 @@ impl NativeFigureSession {
         state.ensure_open()?;
         crate::axis_layout_protocol::query(py, declaration)
     }
+    #[cfg(feature = "text")]
+    fn configure_fonts(&self, font_file: String, font_sha256: String) -> PyResult<()> {
+        let text = self.text_authority()?;
+        crate::text_authority::borrow_text(&text)?.configure_primary(font_file, font_sha256)?;
+        Ok(())
+    }
+    #[cfg(feature = "text")]
+    fn configure_scientific_fonts(
+        &self,
+        fonts: Vec<crate::text_authority::MetricFont>,
+    ) -> PyResult<()> {
+        let text = self.text_authority()?;
+        crate::text_authority::borrow_text(&text)?.configure_metrics(fonts)?;
+        Ok(())
+    }
+    #[cfg(feature = "text")]
+    fn measure_text(&self, text: &str, size_points: f64, dpi: f64) -> PyResult<(f64, f64, f64)> {
+        let owner = self.text_authority()?;
+        crate::text_authority::borrow_text(&owner)?.measure_text(text, size_points, dpi)
+    }
+    #[cfg(feature = "text")]
+    fn font_height_metrics(&self, size_points: f64, dpi: f64) -> PyResult<(f64, f64, f64)> {
+        let text = self.text_authority()?;
+        crate::text_authority::borrow_text(&text)?.font_height_metrics_impl(size_points, dpi)
+    }
+    #[cfg(feature = "text")]
+    fn measure_scientific(
+        &self,
+        text: &str,
+        size_points: f64,
+        dpi: f64,
+        family: &str,
+        quad_candidates: Vec<(usize, u32)>,
+    ) -> PyResult<crate::text_scientific_protocol::ScientificOutput> {
+        let owner = self.text_authority()?;
+        crate::text_authority::borrow_text(&owner)?.measure_scientific_impl(
+            text,
+            dpi,
+            size_points,
+            family,
+            quad_candidates,
+        )
+    }
+    #[cfg(feature = "text")]
+    fn layout_text(
+        &self,
+        description: &Bound<'_, PyDict>,
+        dpi: f64,
+    ) -> PyResult<crate::text_layout_protocol::TextLayoutOutput> {
+        let text = self.text_authority()?;
+        crate::text_authority::borrow_text(&text)?.layout_text_impl(description, dpi)
+    }
+    #[cfg(feature = "text")]
+    fn text_stats<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let text = self.text_authority()?;
+        let text = crate::text_authority::borrow_text(&text)?;
+        let result = PyDict::new(py);
+        result.set_item("font_generation", text.generation)?;
+        result.set_item("font_configured", text.service.is_some())?;
+        if let Some(service) = &text.service {
+            result.set_item("shaping_calls", service.shaping_calls())?;
+            result.set_item("numeric_calls", service.numeric_calls())?;
+        }
+        Ok(result)
+    }
     fn query_tick_selection<'py>(
         &self,
         py: Python<'py>,
@@ -200,7 +288,15 @@ impl NativeFigureSession {
             .state
             .try_borrow_mut()
             .map_err(|_| value("Figure session already borrowed"))?;
+        #[cfg(feature = "text")]
+        let text = state.text.clone();
+        #[cfg(feature = "text")]
+        let mut text = crate::text_authority::borrow_text(&text)?;
         state.inputs.close();
+        #[cfg(feature = "text")]
+        {
+            text.service = None;
+        }
         state.closed = true;
         Ok(())
     }
