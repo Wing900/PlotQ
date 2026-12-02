@@ -1,6 +1,6 @@
 # C07 Python 绘图接入契约
 
-**状态：DESIGN_FOR_REVIEW / 产品实现未开始。** 博士批准补齐详细接入计划并纠正擅定数量上限；Native方式与必要绑定依赖下载授权保持。本文定义用户可见闭环及后续必做顺序；不将内部绑定完成计作绘图API完成。
+**状态：历史接入设计；计算权威契约已于 2026-12-02 更新。** 当前执行依据为 [原生计算替换计划](gx-native-computation-replacement-plan.md) 与 [执行记录](native-migration-progress.md)。本文保留首轮接入的历史范围和证据要求；旧官方求解成本不再属于最终产品契约。
 
 ## 1. 用户目标与交付单位
 
@@ -59,19 +59,33 @@ Python保持用户数据权威；Rust模型持有用于绘制的拥有型快照�
 
 新crate必须继承workspace unsafe_code=forbid。PyO3宏适配若失败，先报告证据与调整方案，不能弱化lint。构建环境、官方基线和源码保持隔离；PyO3=0.30.1、rust-numpy=0.30.0、maturin=1.16.0，首轮Windows x64 CPython3.12.1 / Matplotlib3.11.2 / NumPy2.5.4。
 
-## 3. draw职责：官方语义决议，原生类型化绘制
+## 3. draw 职责：原生求解与统一事务
 
-依据本地官方v3.11.2（commit d3ca9172e392048ec242b90e8423e88d1a3000b2）：Figure.draw在figure.py:3264后执行布局、绘制、清stale、发送DrawEvent；Axes.draw在axes/_base.py:3308后处理懒范围、aspect、标题位置和排序；Axis.draw在axis.py:1470后完成tick、label及offset位置。仅提交旧纹理不满足这些行为。
+最终产品的范围、scale/transform、内置 locator/formatter、文字度量与布局、派生
+几何、3D 投影及帧求解均由 Rust/GPU 持有。Python 保留标准 API、对象身份、原始
+输入声明、变更通知、事件及用户 callback。旧版本曾委托官方 Axis/Text 决议；这项
+历史实现正被替换，不能作为 C7 的 fallback 或能力豁免。
 
-选择以下**显式兼容成本**，不建立通用Painter，不对整张Figure调用Figure.draw：
+1. 首次接入已有 Figure 可批量采集原始声明；后续 Setter/结构变更提交显式批次。
+   每帧仅遍历有限元数据，不扫描 N 点发现变化，不调用 processed Path 隐式生成几何。
+2. 原生输入模型维护 data/style/range/camera/layout/font/structure/target 的独立
+   revision。范围求解比较 native bounds 后按需传播；颜色变化不失效文字度量。
+3. 同一不可变 snapshot 完成范围、刻度、文字、布局、几何和 FramePlan。隐藏视图
+   保留未消费 dirty；原生全量求解与增量求解共用算法，实现数值等价对照。
+4. GPU submit 前完成可失败的验证和准备；成功后无失败地发布接受版本。
+   普通 draw 异步返回，无 GPU completion 等待；失败保留旧帧及未消费输入。
+5. get_xlim/get_window_extent/get_proj、ax.M/invM、导航事件和 DrawEvent.renderer
+   使用同一原生权威。写回派生状态不递归触发 callback；不能仅替换 draw 热路径。
+6. 产品删除 `_update_ticks` 动态覆写、官方 Axis/Text/MathText/projection/quiver
+   求解入口与旧 fallback。官方 3.11.2 仅在隔离 oracle 进程运行。
 
-1. 类型支持预检；解析懒范围`Axes._unstale_viewLim()`和官方aspect结果。自定义layout/locator在首轮拒绝。
-2. 仅对已支持的官方Axis，在`RendererBase._draw_disabled()`作用域内调用Axis.draw；结合`Axes._update_title_position(renderer)`及标准Text测量接口完成冻结域的延迟状态。该官方上下文仅临时关闭当前renderer实例的draw_*／group方法，不修改全局类。禁止在这个作用域中调用用户数据Line2D.draw或整张Figure.draw。
-3. metrics renderer的width/height/descent来自Rust TextService，禁止导入RendererAgg；snapshot提取官方已解析的tick值、字符串、标签位置、visibility和样式。
-4. Rust消费**已决议tick列表**，负责几何、文字shape/raster、变换、裁剪、排序和GPU绘制。该路径不能再用C05 AutoLocator重新选择ticks或再扣Axes边距。已有C05/C06可复用的数值／资源组件按输入协议使用，不伪装成完整语义等价。
-5. 普通draw不读回、不等待GPU完成。GPU提交成功后，发布frame序号、清已消费对象stale，然后发送一次DrawEvent；event.renderer必须与canvas.get_renderer()为同一对象。
+已有标准对象的构造器、Setter 和 query 可能直接执行官方算法。冻结清单将这些调用
+单独列为迁移边界；后端 draw 接线通过不能证明这些边界已被替换。完整接入必须显式
+解决原始语义声明、查询同步及上游调用权威，保留现有 API/身份/支持域。禁止用隐藏
+monkeypatch、收缩能力域或静态搜索未命中作为该项完成证据。
 
-本轮不在Python编写新的逐点、刻度、文字布局算法。保留的官方Axis/Formatter计算为兼容工作，记录调用数和CPU时间；遍历支持对象及tick为O(Artist数+tick数)，数据更新/复制为O(N)，不声称纯Rust零回调或整帧O(1)。metrics与Rustshape缓存按文字、字体、字号、DPI键复用。未来移植官方内置数值算法必须另有等价性证据，不能暗中换权威来源。
+当前中间实现仍有官方求解调用。逐入口冷启动、失效更新、热帧和同步 query 的动态
+拒绝 guard，以及独立数值/画面对照，全部通过后才允许宣告 C7 完成。
 
 ## 4. 识别更新、ID与错误
 

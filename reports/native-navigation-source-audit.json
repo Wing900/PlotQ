@@ -1,0 +1,103 @@
+{
+  "matplotlib_version": "3.11.2",
+  "source_root": "..\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages",
+  "files": {
+    "mpl_toolkits/mplot3d/axes3d.py": {
+      "sha256": "6823b0e69fe54255ee82de392aeefac5e2813f23204eec8b1ad540a0357aee35",
+      "symbols": [
+        {
+          "symbol": "Axes3D.__init__",
+          "line": 85,
+          "end_line": 218
+        },
+        {
+          "symbol": "Axes3D.set_box_aspect",
+          "line": 416,
+          "end_line": 455
+        },
+        {
+          "symbol": "Axes3D.get_proj",
+          "line": 1453,
+          "end_line": 1509
+        },
+        {
+          "symbol": "Axes3D._get_camera_loc",
+          "line": 1693,
+          "end_line": 1706
+        },
+        {
+          "symbol": "Axes3D._calc_coord",
+          "line": 1708,
+          "end_line": 1742
+        },
+        {
+          "symbol": "Axes3D._on_move",
+          "line": 1777,
+          "end_line": 1874
+        },
+        {
+          "symbol": "Axes3D.drag_pan",
+          "line": 1876,
+          "end_line": 1911
+        },
+        {
+          "symbol": "Axes3D._set_view_from_bbox",
+          "line": 1935,
+          "end_line": 1981
+        },
+        {
+          "symbol": "Axes3D._zoom_data_limits",
+          "line": 1983,
+          "end_line": 2019
+        },
+        {
+          "symbol": "Axes3D._scale_axis_limits",
+          "line": 2021,
+          "end_line": 2046
+        }
+      ]
+    },
+    "mpl_toolkits/mplot3d/axis3d.py": {
+      "sha256": "db0a9b782f5c8edfab0952813d364ea3ba9c64004491a45ed8876c0831e782c8",
+      "symbols": []
+    },
+    "matplotlib/backend_bases.py": {
+      "sha256": "a2b147fb149d8862fad874991f79a61cf76da3477dfd58af99755a8f9f80c074",
+      "symbols": [
+        {
+          "symbol": "LocationEvent.__init__",
+          "line": 1279,
+          "end_line": 1297
+        },
+        {
+          "symbol": "LocationEvent._set_inaxes",
+          "line": 1305,
+          "end_line": 1312
+        },
+        {
+          "symbol": "MouseEvent.__init__",
+          "line": 1397,
+          "end_line": 1422
+        },
+        {
+          "symbol": "FigureCanvasBase.__init__",
+          "line": 1761,
+          "end_line": 1781
+        },
+        {
+          "symbol": "FigureCanvasBase.inaxes",
+          "line": 1901,
+          "end_line": 1923
+        }
+      ]
+    },
+    "matplotlib/figure.py": {
+      "sha256": "b440ab0a5be03cb39b13529a2fec497d2d96deb083e3e56d6220593e3ec567da",
+      "symbols": []
+    },
+    "matplotlib/transforms.py": {
+      "sha256": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8",
+      "symbols": []
+    }
+  }
+}

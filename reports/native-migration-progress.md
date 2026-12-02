@@ -21,12 +21,35 @@ source identities recorded in their own manifests, not subsequent commits.
 | --- | --- | --- |
 | C0 | Static inventory committed | `3cf2919`, `6657a85`: 2,239 source paths, 28 frontend modules/148 functions, 242 Python test functions. Runtime counts/bytes/time remain unmeasured where explicitly null. |
 | C1 | Candidate verified | `95f4331`: CPU planner in `model/composition`, unified native transaction and Python bridge. Independent clean checkout checks and GPU rollback guards pass; evidence below. |
-| C2 | Foundation committed | `5541e6c`: bounded identities, eight domains, immutable snapshots, atomic updates and prevalidated acceptance. 13 tests passed. Structural batches/typed inputs/bridge wiring continue. |
-| C3 | Foundation committed | `00cb4e1`: native bounds/minpos, shared-source merge, linear/log autoscale and reversible transforms. 440 official cases passed. Locator rounding/layout integration continue. |
-| C4 | In progress | Native log ticks/formatter oracle work; text and complete layout remain outstanding. |
-| C5 | Pending | Native derived artist computation and geometry/normalization migration. |
-| C6 | In progress | Native inverse/unprojection and axis label positioning validated against 24 official cases. Navigation and frontend/query integration outstanding. |
+| C2 | Input ownership and bridge committed | `5541e6c`, `e7ad435`: bounded identities, eight domains, immutable snapshots, atomic structural batches, shared owners and typed range queries. CPU session extraction and full setter/query dispatch remain open. |
+| C3 | Pure solvers committed | `00cb4e1`, `cfeb1da`: bounds/minpos, shared merge, linear/log autoscale/transforms, locator view limits, aspect and weighted/nested subplot grids. Standard API and frontend layout cutover remain open. |
+| C4 | Tick and scientific-text foundations committed | `be7fa56`, `4e5c1c3`, `727158a`: logarithmic and basic fixed/linear/multiple/index/minor ticks; restricted scientific glyph layout. Full builtin ticker scope, font-family coverage, multiline/rotation and frontend cutover remain open. |
+| C5 | Marker route committed; Quiver integration in progress | `e7bbc4c`, `4c7a9a3`: native marker selection and frontend replacement. `98aad7f`: native batched Quiver geometry. Quiver bridge, remaining derived artists, color normalization and mesh topology remain open. |
+| C6 | Draw-time camera/query publication committed | `d495ab5`, `4fb178f`: native inverse/unprojection, viewport/bounds/triad/label positions and transactional accepted camera publication. 32 reference scenes match; standard pre-draw queries and navigation still require source-level facade integration. |
 | C7–C9 | Pending | Frontend cutover, deletion guards, full performance and final clean-checkout acceptance remain required. |
+
+## Standard API integration boundary
+
+`native-query-navigation-integration.md` records the fixed-source audit and the
+required Matplotlib source facade. Backend dispatch alone cannot replace direct
+standard query/event methods while retaining existing Artist identities. The
+product requires a CPU-owned native Figure session and source-level delegation;
+runtime monkeypatches and provider-missing numerical fallbacks remain excluded.
+The unchanged official wheel remains an isolated oracle. This architecture has
+not yet been implemented or packaged.
+
+## Component acceptance limits
+
+Committed component reports and fixtures identify their own reference data and
+source/wheel hashes. Integration-worktree wheel checks may include concurrent
+changes and are not evidence for an exact clean commit unless recorded as such.
+Independent clean checkout `727158a`, using its own Cargo target directory,
+passed the full primitive/text core library suite (389 passed, 40 existing
+hardware tests ignored) and the Windows Python bridge check. These are component
+checks, not the final GPU/window/performance acceptance matrix. Complete runtime inventory, natural device pressure,
+standard API closure and the full alternating GPU-completion performance matrix
+remain outstanding. No 5 ms acceptance claim is supported yet.
+
 
 ## Preliminary checks (integration worktree, before candidate commits)
 
