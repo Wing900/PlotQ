@@ -2,6 +2,8 @@
 
 pub mod axes;
 pub mod axis;
+pub mod range;
+pub mod scale;
 mod transform;
 
 pub use axes::{AxesError, AxesRequest, AxesSolution, solve_axes};

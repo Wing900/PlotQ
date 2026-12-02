@@ -1,3 +1,5 @@
+use super::interval::nonsingular;
+
 use super::{AxisError, AxisRange, power_of_ten};
 
 /// Maximum number of locations accepted from one locator call.
@@ -313,31 +315,6 @@ fn extend_steps(steps: &[f64]) -> Vec<f64> {
     extended.extend_from_slice(steps);
     extended.push(10.0 * steps[1]);
     extended
-}
-
-fn nonsingular(vmin: f64, vmax: f64, expander: f64, tiny: f64) -> Result<(f64, f64), AxisError> {
-    let (mut low, mut high) = if vmax < vmin {
-        (vmax, vmin)
-    } else {
-        (vmin, vmax)
-    };
-    let max_abs = low.abs().max(high.abs());
-    if max_abs < (1e6 / tiny) * f64::MIN_POSITIVE {
-        return Ok((-expander, expander));
-    }
-    if high - low <= max_abs * tiny {
-        if low == 0.0 && high == 0.0 {
-            return Ok((-expander, expander));
-        }
-        low -= expander * low.abs();
-        high += expander * high.abs();
-    }
-    if !low.is_finite() || !high.is_finite() || low >= high {
-        return Err(AxisError::NumericLimit {
-            operation: "degenerate range expansion",
-        });
-    }
-    Ok((low, high))
 }
 
 fn scale_range(vmin: f64, vmax: f64, nbins: usize) -> Result<(f64, f64), AxisError> {

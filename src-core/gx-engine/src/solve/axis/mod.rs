@@ -16,6 +16,7 @@
 
 mod error;
 mod formatter;
+pub(crate) mod interval;
 mod locator;
 
 pub use error::AxisError;

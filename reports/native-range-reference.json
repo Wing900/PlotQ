@@ -1,0 +1,11 @@
+{
+  "version": "3.11.2",
+  "cases": 440,
+  "sources": {
+    "scale.py": "4800482469b280454eb6e7a48f866ae7b146b27d1395644ffc09df0e91c9d7c1",
+    "ticker.py": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+    "transforms.py": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8",
+    "_base.py": "ceff4d2fa9bd99eb1451a27812bef343902384dd592a9b8482f31b2eac55f36b"
+  },
+  "fixture_sha256": "6137d9d56746c9fcdb9918d75b32e1315b53d6804867d4df4533d87ce6ad05ee"
+}
