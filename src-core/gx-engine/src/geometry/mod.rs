@@ -20,3 +20,6 @@ pub fn finite_runs(data: &LineData) -> impl Iterator<Item = &[Point2]> {
 
 /// Native marker sampling from source indices and display distances.
 pub mod markevery;
+
+/// Native batched vector-field geometry.
+pub mod quiver;

@@ -16,6 +16,19 @@ pub struct AxisTransform {
 }
 
 impl AxisTransform {
+    /// Return the scaled-coordinate affine coefficients [scale, translation].
+    ///
+    /// Composition follows BboxTransformTo * BboxTransformFrom operation order.
+    /// Consumers comparing small projected displacements must use one shared
+    /// affine evaluation rather than mix origin-subtracted and matrix forms.
+    pub fn affine_coefficients(self) -> Result<[f64; 2], AxisError> {
+        let inverse_span = 1.0 / self.scaled_span;
+        Ok([
+            finite(self.display_span * inverse_span)?,
+            finite(self.display_span * (-self.scaled_origin * inverse_span) + self.display_origin)?,
+        ])
+    }
+
     /// Build a finite, nondegenerate mapping in scaled space.
     pub fn new(scale: Scale, data: AxisRange, display: AxisRange) -> Result<Self, AxisError> {
         let scaled_origin = scale.forward(data.min())?;
