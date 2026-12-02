@@ -1,4 +1,6 @@
 //! Numeric storage semantics shared by independent solve and color domains.
+
+pub mod diagnostics;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 /// Floating-point storage precision for explicit intermediate rounding.
 pub enum Precision {

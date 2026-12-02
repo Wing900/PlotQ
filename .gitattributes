@@ -74,3 +74,4 @@ tests/fixtures/autoscale-facade.json -text
 tests/fixtures/view-margin3d.json -text
 tests/fixtures/ticker-direct.json -text
 tests/fixtures/category-ticker.json -text
+src-core/gx-engine/src/numeric/**/reference_cases.rs -text

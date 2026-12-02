@@ -1,0 +1,848 @@
+[
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "ignore",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [
+          [
+            "RuntimeWarning",
+            "divide by zero encountered in divide"
+          ],
+          [
+            "RuntimeWarning",
+            "invalid value encountered in divide"
+          ]
+        ],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [
+          [
+            "RuntimeWarning",
+            "overflow encountered in multiply"
+          ],
+          [
+            "RuntimeWarning",
+            "invalid value encountered in multiply"
+          ]
+        ],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [
+          [
+            "RuntimeWarning",
+            "underflow encountered in multiply"
+          ],
+          [
+            "RuntimeWarning",
+            "invalid value encountered in multiply"
+          ]
+        ],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [
+          [
+            "RuntimeWarning",
+            "invalid value encountered in divide"
+          ]
+        ],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [
+          [
+            "RuntimeWarning",
+            "divide by zero encountered in divide"
+          ]
+        ],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "divide by zero encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "overflow encountered in multiply"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "underflow encountered in multiply"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "invalid value encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "divide by zero encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "raise",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "call",
+            "invalid value",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "overflow",
+            10
+          ],
+          [
+            "call",
+            "invalid value",
+            10
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "underflow",
+            12
+          ],
+          [
+            "call",
+            "invalid value",
+            12
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "invalid value",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": "Warning: divide by zero encountered in divide\nWarning: invalid value encountered in divide\n"
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": "Warning: overflow encountered in multiply\nWarning: invalid value encountered in multiply\n"
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": "Warning: underflow encountered in multiply\nWarning: invalid value encountered in multiply\n"
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": "Warning: invalid value encountered in divide\n"
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": "Warning: divide by zero encountered in divide\n"
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 9,
+      "operation": "divide"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "log",
+            "Warning: divide by zero encountered in divide\n"
+          ],
+          [
+            "log",
+            "Warning: invalid value encountered in divide\n"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 10,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "log",
+            "Warning: overflow encountered in multiply\n"
+          ],
+          [
+            "log",
+            "Warning: invalid value encountered in multiply\n"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 12,
+      "operation": "multiply"
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "log",
+            "Warning: underflow encountered in multiply\n"
+          ],
+          [
+            "log",
+            "Warning: invalid value encountered in multiply\n"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "log",
+            "Warning: invalid value encountered in divide\n"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "log",
+            "Warning: divide by zero encountered in divide\n"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 9
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "callback": "missing"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "NameError",
+          "python callback specified for divide by zero (in  divide) but no function found."
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "log",
+      "flags": 9,
+      "operation": "divide",
+      "callback": "missing"
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "NameError",
+          "log specified for divide by zero (in divide) but no object with write method found."
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "callback_mutates": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "call",
+            "invalid value",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "callback_raises": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "RuntimeError",
+          "user callback stopped"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "warn",
+      "flags": 9,
+      "operation": "divide",
+      "warning_error": true
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "RuntimeWarning",
+          "divide by zero encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "policy": {
+        "divide": "ignore"
+      }
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "invalid value",
+            9
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "print",
+      "flags": 9,
+      "operation": "divide",
+      "policy": {
+        "invalid": "raise"
+      }
+    },
+    "expected": {
+      "result": {
+        "events": [],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "invalid value encountered in divide"
+        ]
+      },
+      "stderr": "Warning: divide by zero encountered in divide\n"
+    }
+  }
+]

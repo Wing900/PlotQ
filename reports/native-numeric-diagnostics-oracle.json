@@ -1,0 +1,12 @@
+{
+  "numpy": "2.5.4",
+  "cases": 4332,
+  "cast_cases": 111,
+  "integer_cast_cases": 576,
+  "sha256": "2b3034dc2d44f71b95688304098c22acd96d2158442edcf5ea94bbbfba0d061e",
+  "publication_cases": 43,
+  "publication_fixture_sha256": "d49b290fccdba70eaf1b791e3b6652700cdfcc31b29b01829c9860226ecc1f7c",
+  "core_tests": 4,
+  "strict_core_cpu_clippy": "passed",
+  "integration_status": "shared foundation only; solver and color publication integration follows"
+}
