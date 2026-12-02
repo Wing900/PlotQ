@@ -1,0 +1,7 @@
+{
+  "cases": 3595,
+  "static_source": true,
+  "matplotlib": "3.11.2+gx.13",
+  "oracle_sha256": "712304dc251b0b9cde7e023fd4b4c392a5e041615982da133796ea19f243e7c3",
+  "native_sha256": "e1547ef7e75ba075e8121175a323f0fa893b43e2945f95b7d818be15b8de0a7d"
+}

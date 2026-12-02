@@ -315,3 +315,20 @@ provider overlays and paired with the unchanged gx.13 source wheel.
 C3/C4/C5/C7 remain incomplete. C8's full serial GPU-completion matrix and the
 5 ms gate have not run. No mainline merge or final replacement acceptance is
 claimed by these component commits.
+
+## Shared numeric transport and clean f0bba85 acceptance
+
+- `5cedbb1` closes the F16 runtime flag leak with pure-bit half storage conversion; clean acceptance passes 143 CPU/text tests, six runtime tests and 15 release numeric tests. Historical exact logs and artifacts are retained under `native-migration-checks/5cedbb1`; they do not represent later commits.
+- `0445215` and `fa6bef8` preserve ScalarFormatter offset/order and weak-view publication boundaries. `cd5fb0f` makes the older batch formatter reuse those stages and removes the 100-decimal ceiling; 20 independent extreme-precision cases supplement the 3,296 extended formatter cases.
+- `cecade1` adds scalar datetime64 overflow/NaT and date error parity (575 cases); `5c7cc61` adds owned date resources (4,752 direct plus 720 batch products). Complete locale ingestion, date public activation and recurrence remain open.
+- `287ec07` preserves scale instance hooks and directed range bounds. `5d1f5c9` preserves Power iterator modes. `8a93b04` and `acda299` consolidate exact ndarray transport, unary queries, storage widening and weak scalar conversion.
+- `ac8ec08` repairs PowerNorm integer bounds with exact integer subtraction, accepted against 864 provider and 864 static calls plus 345 scalar differences.
+- `2711a7b` stages plain Asinh and inverse Asinh, preserving preparation casts, operation policy snapshots and sequential standard camera callback boundaries. Acceptance includes 1,764 numeric, 96 callback and four actual-camera cases. MaskedArray staging remains separate work.
+- `f0bba85` stages bivariate scaling, indexing, live LUT/outside/bad assignment, byte conversion and alpha operations. Its 192 provider and 192 static cases pass. Circular clip and wider initialization/promotion contracts remain open.
+- `ab7d090` supplies Logit partial-order sorting and selection (1,965 wheel cases plus 750 independent sorter cases). `652e747` adds integer iterator checkpoints (1,233 cases). The gx.14 source activation remains a candidate: independent object/multidimensional/resized-input review found compatibility differences that must be closed before activation.
+
+Independent clean detached `f0bba85` acceptance passes both feature configurations of strict core/Python Clippy, 147 CPU/text tests, six runtime tests, 17 release numeric tests, runtime Clippy, an untouched release wheel, raw-array transport, scale hook/inverse guards, existing color/policy/margin/autoscale groups, all new Power integer and bivariate checks, date resource/error checks, Linear/MaxN, Scalar precision/extremes, Logit selection/sorter, all Asinh/callback/camera fixtures and 24 axis contracts. Commands, exit codes, original logs and artifact hashes are retained under `native-migration-checks/f0bba85`. Native wheel SHA-256 is `a998f3bacc957847f0d77a1eaf38d3233516f38e10f3fd12d2de65eb9cbcf7f3`; the unchanged static source wheel remains gx.13. No provider files are overlaid on either extraction.
+
+The `652e747` checkpoint is later than this clean run and retains its own recorded component acceptance. Source snapshots in earlier parallel reports retain their historical identities; integration consolidates the equivalent raw NaN helpers into the shared core codec and keeps optional text module gates intact.
+
+C3/C4/C5/C7 remain incomplete. Full C8 serial GPU-completion measurements and the 5 ms gate remain unrun. No mainline merge or final replacement acceptance is claimed.

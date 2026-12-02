@@ -1,0 +1,27 @@
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.15
+   Compiling cc v1.11.1
+   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-numeric-runtime)
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `release` profile [optimized] target(s) in 2m 21s
+     Running unittests src\lib.rs (output\build\cargo\release\deps\matplotlib_gx_core-c9fb4af55dd5743f.exe)
+
+running 15 tests
+test numeric::diagnostics::tests::independent_numpy_integer_conversion_status ... ok
+test numeric::diagnostics::tests::independent_numpy_binary_status_and_results ... ok
+test numeric::diagnostics::tests::independent_numpy_unary_status ... ok
+test numeric::half_storage_tests::all_half_storage_roundtrips_include_nan_payloads ... ok
+test numeric::transcendental::tests::half_error_and_empty_paths_preserve_environment ... ok
+test numeric::transcendental::tests::rejected_length_preserves_output ... ok
+test numeric::diagnostics::tests::independent_numpy_power_status ... ok
+test numeric::half_storage_tests::independent_f32_to_half_midpoint_oracle ... ok
+test numeric::half_storage_tests::codec_is_independent_of_rounding_and_preserves_fenv ... ok
+test numeric::diagnostics::tests::independent_numpy_float_cast_status_and_results ... ok
+test numeric::transcendental::tests::exhaustive_half_vector_results_and_aggregate_status ... ok
+test numeric::diagnostics::tests::signaling_nan_and_local_suppression_are_explicit ... ok
+test numeric::transcendental::tests::whole_half_adapter_thread_environments_are_independent ... ok
+test numeric::transcendental::tests::whole_half_adapter_preserves_environment ... ok
+test numeric::transcendental::tests::exhaustive_half_scalar_results_and_status ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 114 filtered out; finished in 0.06s
+

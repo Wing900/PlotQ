@@ -1,0 +1,5 @@
+   Compiling pyo3-ffi v0.30.1
+   Compiling pyo3 v0.30.1
+   Compiling numpy v0.30.0
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-python)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.03s
