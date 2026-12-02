@@ -1,5 +1,7 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
 mod builder;
+mod composition;
+mod numeric;
 use matplotlib_gx_core::color::{
     ColorLut, Precision,
     table::{self, Channel, Extremes},
@@ -101,6 +103,14 @@ impl ColorTable {
 #[pymethods]
 impl ColorTable {
     #[staticmethod]
+    fn composition(
+        rgba: &Bound<'_, PyAny>,
+        bad: &Bound<'_, PyAny>,
+    ) -> composition::ColorComposition {
+        composition::ColorComposition::new(rgba, bad)
+    }
+
+    #[staticmethod]
     fn update_extremes(
         mut array: numpy::PyReadwriteArray2<'_, f64>,
         sentinels: &Bound<'_, PyDict>,
@@ -192,7 +202,11 @@ impl ColorTable {
                 .lut
                 .rows()
                 .iter()
-                .map(|row| row.iter().map(|v| (v * 255.) as u8).collect())
+                .map(|row| {
+                    row.iter()
+                        .map(|v| matplotlib_gx_core::color::typed::byte_cast(v * 255.))
+                        .collect()
+                })
                 .collect();
             self.byte_query = Some(PyArray2::from_vec2(py, &rows)?.unbind());
         }

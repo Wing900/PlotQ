@@ -1,0 +1,17 @@
+cargo test --locked -p matplotlib-gx-core --lib color:: -- --nocapture
+7 passed; 98 filtered out
+
+cargo clippy --locked -p matplotlib-gx-python --no-default-features -- -D warnings
+Passed
+
+tools/color_multivar_oracle.py
+478 independent provider cases passed
+
+tools/color_multivar_oracle.py --static
+478 independent static-source cases passed
+
+tests/python/native_color_typed.py (static source wheel)
+7 tests passed
+
+tests/python/native_color_empty_lut.py (provider)
+3 tests passed

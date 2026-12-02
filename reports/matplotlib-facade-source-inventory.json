@@ -330,6 +330,11 @@
           "line": 2980,
           "end_line": 2985,
           "source_sha256": "9edc138d7c09551b25e5767b29f7806826884645aa2d007ef28f8990932441b8"
+        },
+        "MultivarColormap.__call__": {
+          "line": 1473,
+          "end_line": 1541,
+          "source_sha256": "9955296181d690511433c08738c9b3c9c8cad69ce90610537dcb9a4140998a81"
         }
       }
     },

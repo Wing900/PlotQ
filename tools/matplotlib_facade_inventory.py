@@ -36,6 +36,7 @@ TARGETS = {
     'matplotlib/colors.py': {
         'Colormap': ['__call__', '_get_rgba_and_mask', '_update_lut_extremes'],
         'ListedColormap': ['_init'],
+        'MultivarColormap': ['__call__'],
         'LinearSegmentedColormap': ['_init', 'set_gamma'],
         'Normalize': ['__call__', 'autoscale', 'autoscale_None', 'inverse'],
         'TwoSlopeNorm': ['__call__', 'autoscale_None', 'inverse'],

@@ -29,9 +29,12 @@ def lookup(cmap, value, alpha=None, bytes=False):
     opacity = np.asarray([] if alpha is None else alpha, dtype=np.float64)
     if alpha is not None and opacity.ndim and opacity.shape != value.shape:
         raise ValueError(f"alpha is array-like but its shape {opacity.shape} does not match that of X {value.shape}")
-    source = _native.ScalarMapping.prepare(data, np.ma.getmask(value))
+    mask = np.ma.getmask(value)
+    source = _native.ScalarMapping.prepare(data, mask)
     rgba, bad = source.lookup(cmap._lut, opacity, bytes)
-    return rgba.reshape(value.shape + (4,)), bad.reshape(value.shape)
+    # Explicit masks remain shared: MultivarColormap accumulates into this array.
+    bad = mask if source.has_mask() else bad.reshape(value.shape)
+    return rgba.reshape(value.shape + (4,)), bad
 
 
 def colormap_call(cmap, value, alpha=None, bytes=False):

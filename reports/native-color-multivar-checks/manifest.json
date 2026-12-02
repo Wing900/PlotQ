@@ -1,0 +1,35 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-typed\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "a8d69e42f4d39594bf669400cfc58edd90d292aefeafcef2cabbfc7e3d17f7eb"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-typed\\matplotlib-3.11.2+gx.9-cp312-cp312-win_amd64.whl",
+    "sha256": "2e6a8165077efe35b0f51c7676dab394392235c029ffb09eed888895ce34b4cc"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-typed\\gx-facade-manifest.json",
+    "sha256": "2b69264a22a1d030bbcc5979f3db9d19a7a851e76ce70435ecb3d5e57c92186e"
+  },
+  "recipe": {
+    "path": "tools\\matplotlib_facade_patches\\color_multi.json",
+    "sha256": "bb1d896bcf53bcdae04e391548aad1d4e6a3652c5d8e71b4861cf7c5dc1521b8"
+  },
+  "multivar_fixture": {
+    "path": "tests\\fixtures\\color-multivar.json",
+    "sha256": "8251d3e8601bf62ae2377f10bc3fa07ad3bcebed47f50027cc4ef9dbe392df45"
+  },
+  "typed_fixture": {
+    "path": "src-core\\gx-engine\\src\\color\\typed_reference.rs",
+    "sha256": "b833ebac7aa1397457a1ceadacebc528cc6ee011d8b50dd730adf4c7608bdb13"
+  },
+  "checks": {
+    "typed_reference_cases": 1440,
+    "core_color_test_aggregates": 7,
+    "independent_multivar_provider_cases": 478,
+    "independent_multivar_static_cases": 478,
+    "observable_boundary_tests": 7,
+    "empty_lut_regression_groups": 3,
+    "cpu_strict_clippy": "passed"
+  }
+}

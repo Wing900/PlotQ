@@ -92,10 +92,10 @@ impl ColorLut {
     /// Matplotlib bytes=True truncates; this is distinct from renderer RGBA rounding.
     pub fn bytes(&self, lookup: Lookup, alpha: Option<f64>) -> [u8; 4] {
         let index = self.index(lookup);
-        let mut color = self.rows[index].map(|channel| (channel * 255.) as u8);
+        let mut color = self.rows[index].map(|channel| super::typed::byte_cast(channel * 255.));
         let transparent_bad = index == self.bins + 2 && color == [0; 4];
         if let Some(alpha) = alpha {
-            color[3] = (alpha.clamp(0., 1.) * 255.) as u8;
+            color[3] = super::typed::byte_cast(alpha.clamp(0., 1.) * 255.);
             if transparent_bad {
                 color = [0; 4];
             }

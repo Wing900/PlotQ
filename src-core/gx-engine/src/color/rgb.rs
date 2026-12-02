@@ -94,7 +94,7 @@ pub fn map_rgb_options(
                     if !(0. ..=1.).contains(&a) {
                         return Err(ColorError::RgbRange);
                     }
-                    (a * 255.) as u8 as f64
+                    f64::from(super::typed::byte_cast(a * 255.))
                 }
             };
         }
@@ -138,11 +138,7 @@ pub fn map_rgb_options(
                     } else {
                         multiply_precision.round(*value * 255.)
                     };
-                    *value = if scaled.is_finite() {
-                        scaled.trunc().rem_euclid(256.)
-                    } else {
-                        0.
-                    };
+                    *value = f64::from(super::typed::byte_cast(scaled));
                 }
             }
         }

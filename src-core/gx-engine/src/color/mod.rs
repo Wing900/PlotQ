@@ -2,6 +2,7 @@
 //!
 //! Numeric dtype, the mask and integer colormap indices are independent inputs.
 //! Renderers convert these straight colors to their target encoding afterwards.
+pub mod composition;
 mod inverse;
 mod lut;
 mod norm;
@@ -16,6 +17,9 @@ mod table_reference;
 #[cfg(test)]
 mod tests;
 mod transform;
+pub mod typed;
+#[cfg(test)]
+mod typed_reference;
 
 /// IEEE binary16 storage shared with the NumPy bridge.
 pub use half::f16 as Float16;

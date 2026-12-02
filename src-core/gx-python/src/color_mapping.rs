@@ -365,6 +365,10 @@ pub(crate) struct ScalarSource {
 
 #[pymethods]
 impl ScalarSource {
+    fn has_mask(&self) -> bool {
+        self.source.samples.iter().any(|sample| sample.masked)
+    }
+
     #[pyo3(signature = (low, high, inverse=false))]
     fn affine(&self, low: f64, high: f64, inverse: bool) -> PyResult<normalization::Normalized> {
         if !low.is_finite() || !high.is_finite() {

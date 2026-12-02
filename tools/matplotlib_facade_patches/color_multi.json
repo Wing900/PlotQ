@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/colors.py",
+  "methods": {
+    "MultivarColormap.__call__": "from matplotlib_gx.facade_color_multi import multivar_call\nreturn multivar_call(self, X, alpha, bytes, clip)"
+  }
+}
