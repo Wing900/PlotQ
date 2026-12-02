@@ -12,7 +12,6 @@
 //! fallback order changes the database revision reported by
 //! [`ResolvedFonts::revision`], which is part of every shape cache key.
 
-use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use cosmic_text::fontdb::{self, Source};
@@ -26,6 +25,8 @@ use super::error::TextError;
 pub enum FontRole {
     /// Primary face: shaped first for every run.
     Primary,
+    /// Metrics-only face, excluded from the declared shaping fallback order.
+    Metrics,
     /// Fallback face tried after the primary when a cluster is missing.
     Fallback,
     /// Face that must never be used (documented exclusion).
@@ -37,6 +38,7 @@ impl FontRole {
     pub const fn as_str(self) -> &'static str {
         match self {
             Self::Primary => "primary",
+            Self::Metrics => "metrics",
             Self::Fallback => "fallback",
             Self::Forbidden => "forbidden",
         }
@@ -110,6 +112,7 @@ impl FontManifest {
             match face.role {
                 FontRole::Primary | FontRole::Fallback => allowed.push(face.family.clone()),
                 FontRole::Forbidden => forbidden.push(face.family.clone()),
+                FontRole::Metrics => {}
             }
         }
         (allowed, forbidden)
@@ -180,7 +183,7 @@ impl ResolvedFonts {
 
         let mut db = fontdb::Database::new();
         let mut verified = Vec::with_capacity(manifest.faces().len());
-        let mut loaded = BTreeSet::new();
+        let mut face_ids = Vec::with_capacity(manifest.faces().len());
 
         for face in manifest.faces() {
             let bytes = std::fs::read(&face.path).map_err(|error| TextError::FontUnreadable {
@@ -198,29 +201,38 @@ impl ResolvedFonts {
                 });
             }
 
+            if let Some(position) = verified.iter().position(|other: &FontFaceRecord| {
+                other.sha256 == face.sha256
+                    && other.face_index == face.face_index
+                    && other.family == face.family
+            }) {
+                face_ids.push(face_ids[position]);
+                verified.push(face.clone());
+                continue;
+            }
             let source = Source::Binary(std::sync::Arc::new(bytes));
-            let before = db.faces().count();
-            db.load_font_source(source);
-            let after = db.faces().count();
-            if after == before {
+            let loaded_ids = db.load_font_source(source);
+            if loaded_ids.is_empty() {
                 return Err(TextError::FontFaceMissing {
                     role: face.family.clone(),
                     face_index: face.face_index,
                 });
             }
 
-            let face_present = db.faces().any(|info| {
-                info.index == face.face_index
-                    && info.families.iter().any(|(name, _)| name == &face.family)
+            let loaded_id = loaded_ids.into_iter().find(|id| {
+                db.face(*id).is_some_and(|info| {
+                    info.index == face.face_index
+                        && info.families.iter().any(|(name, _)| name == &face.family)
+                })
             });
-            if !face_present {
+            let Some(loaded_id) = loaded_id else {
                 return Err(TextError::FontFaceMissing {
                     role: face.family.clone(),
                     face_index: face.face_index,
                 });
-            }
+            };
 
-            loaded.insert((face.family.clone(), face.face_index));
+            face_ids.push(loaded_id);
             verified.push(face.clone());
         }
 
@@ -229,28 +241,14 @@ impl ResolvedFonts {
         let system =
             FontSystem::new_with_locale_and_db_and_fallback("en-US".to_string(), db, fallback);
 
-        // Manifest identity is fixed for this service. Resolve family/weight
-        // once; glyph preparation must not query the font database per glyph.
-        let primary_family = verified
+        // Bind each declaration to its exact source/index, including italic
+        // metrics faces sharing a family with the primary regular face.
+        let primary_id = verified
             .iter()
-            .find(|f| f.role == FontRole::Primary)
-            .map(|f| f.family.as_str())
-            .unwrap_or_default();
-        let query = |family: &str, weight: u16| {
-            system.db().query(&fontdb::Query {
-                families: &[fontdb::Family::Name(family)],
-                weight: fontdb::Weight(weight),
-                stretch: fontdb::Stretch::Normal,
-                style: fontdb::Style::Normal,
-            })
-        };
-        let primary_id = query(primary_family, 400)
-            .or_else(|| system.db().faces().next().map(|f| f.id))
+            .position(|f| f.role == FontRole::Primary)
+            .and_then(|position| face_ids.get(position).copied())
+            .or_else(|| face_ids.first().copied())
             .unwrap_or(fontdb::ID::dummy());
-        let face_ids = verified
-            .iter()
-            .map(|f| query(&f.family, f.weight).unwrap_or(primary_id))
-            .collect();
         let revision = revision_of(&verified);
         Ok(Self {
             system,
@@ -287,7 +285,7 @@ impl ResolvedFonts {
     pub fn allowed_families(&self) -> Vec<&str> {
         self.faces
             .iter()
-            .filter(|face| face.role != FontRole::Forbidden)
+            .filter(|face| matches!(face.role, FontRole::Primary | FontRole::Fallback))
             .map(|face| face.family.as_str())
             .collect()
     }
@@ -295,11 +293,6 @@ impl ResolvedFonts {
     /// Internal access to the owned font system.
     pub(super) fn system_mut(&mut self) -> &mut FontSystem {
         &mut self.system
-    }
-
-    /// Database record of a face id.
-    pub(super) fn face_info(&self, id: fontdb::ID) -> Option<&fontdb::FaceInfo> {
-        self.system.db().face(id)
     }
 
     /// Database id of the manifest face at `position`.
@@ -313,6 +306,15 @@ impl ResolvedFonts {
             .get(usize::from(position))
             .copied()
             .unwrap_or(self.primary_id)
+    }
+
+    pub(super) fn declared_face_position(&self, id: fontdb::ID) -> Option<usize> {
+        self.face_ids.iter().position(|candidate| *candidate == id)
+    }
+
+    /// Exact declared resource identity, without a fallback for invalid indices.
+    pub(super) fn declared_face_id(&self, position: usize) -> Option<fontdb::ID> {
+        self.face_ids.get(position).copied()
     }
 }
 

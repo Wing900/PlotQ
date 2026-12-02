@@ -1,0 +1,15 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 756,
+  "glyphs": 3528,
+  "metric_fonts": {
+    "STIXSizOneSymReg.ttf": "d256c7ce99ddcc998ef12e369a5921b33e4d6ef24b402687e4c71ced06510f37",
+    "DejaVuSans.ttf": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+    "cmmi10.ttf": "3092965b8811fd6a6765799664845181fc1dd1330b937f915808c485d316234d",
+    "STIXGeneral.ttf": "167378031e2dddc6216d67819c9260e9a06ffc4c478e4e23cb98a6fd44b183c2",
+    "STIXGeneralItalic.ttf": "6cfcb333d22b7c3c623bdfd40174f14c85c3d6731ca6166c1edc80140eae8527",
+    "STIXGeneralBol.ttf": "e8533dc7083fa346bda1933d60ea4a83b67d0945bceaf1b3541f82b4a0e2c6a0",
+    "STIXGeneralBolIta.ttf": "98788fd4ba48dfbb2bd026c0e20a247a8b06c7372879628b7a6bb0d5bb09736c"
+  },
+  "fixture_sha256": "bc6a9d3bc2486a1627f2a640e709f26dff7fd13d4500616e8937fdbbe54049a2"
+}

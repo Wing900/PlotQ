@@ -207,6 +207,69 @@ impl TextService {
         super::scientific::layout(font.data(), index, expression, style, parameters)
     }
 
+    /// Apply a builtin numeric MathText family with an explicit metric resource.
+    /// `quad_face` is the manifest position of its italic m metrics face; it
+    /// cannot introduce a new shaping fallback or a second font database.
+    pub fn layout_scientific_family(
+        &mut self,
+        text: &str,
+        style: TextStyle,
+        family: super::scientific::ScientificFamily,
+        quad_face: Option<usize>,
+    ) -> Result<super::scientific::ScientificLayout, super::scientific::ScientificError> {
+        let candidates = quad_face.map(|index| (index, 'm'));
+        self.layout_scientific_candidates(text, style, family, candidates.as_slice())
+    }
+
+    /// Resolve a declared ordered metrics-glyph chain, including custom-font
+    /// fallback and dummy-symbol policy. No output glyph changes its face.
+    pub fn layout_scientific_candidates(
+        &mut self,
+        text: &str,
+        style: TextStyle,
+        family: super::scientific::ScientificFamily,
+        quad_candidates: &[(usize, char)],
+    ) -> Result<super::scientific::ScientificLayout, super::scientific::ScientificError> {
+        use super::scientific::{NumericFace, ScientificError, ScientificMetric};
+        let quad = if family.needs_quad_face() {
+            let mut advance = None;
+            for &(position, character) in quad_candidates {
+                let record = self
+                    .fonts
+                    .faces()
+                    .get(position)
+                    .ok_or(ScientificError::UnsupportedFont)?;
+                if record.role != super::fonts::FontRole::Metrics {
+                    return Err(ScientificError::UnsupportedFont);
+                }
+                let weight = record.weight;
+                let index = record.face_index;
+                let id = self
+                    .fonts
+                    .declared_face_id(position)
+                    .ok_or(ScientificError::UnsupportedFont)?;
+                let font = self
+                    .fonts
+                    .system_mut()
+                    .get_font(id, Weight(weight))
+                    .ok_or(ScientificError::UnsupportedFont)?;
+                let face = NumericFace::new(font.data(), index, style)?;
+                match face.advance(character) {
+                    Ok(metric) => {
+                        advance = Some(metric);
+                        break;
+                    }
+                    Err(ScientificError::UnsupportedFont) => {}
+                    Err(error) => return Err(error),
+                }
+            }
+            ScientificMetric::Pixels(advance.ok_or(ScientificError::UnsupportedFont)?)
+        } else {
+            ScientificMetric::Em(1.0)
+        };
+        self.layout_scientific(text, style, family.parameters(quad))
+    }
+
     /// Font database revision used in every shape key.
     pub fn font_revision(&self) -> u64 {
         self.fonts.revision()
@@ -443,9 +506,10 @@ impl TextService {
         }
         let resolved = self
             .fonts
-            .primary_family()
-            .map(str::to_owned)
-            .and_then(|family| self.face_id_for_family(&family));
+            .faces()
+            .iter()
+            .position(|face| face.role == super::fonts::FontRole::Primary)
+            .and_then(|position| self.fonts.declared_face_id(position));
         self.primary_face.set(Some(resolved));
         resolved
     }
@@ -972,15 +1036,8 @@ impl TextService {
 const LINE_HEIGHT_SCALE: f32 = 1.2;
 
 fn face_index_for(fonts: &ResolvedFonts, id: cosmic_text::fontdb::ID) -> u8 {
-    let Some(info) = fonts.face_info(id) else {
-        return 0;
-    };
-    let index = info.index;
     fonts
-        .faces()
-        .iter()
-        .position(|face| {
-            face.face_index == index && info.families.iter().any(|(name, _)| name == &face.family)
-        })
-        .map_or(0, |position| position as u8)
+        .declared_face_position(id)
+        .and_then(|position| u8::try_from(position).ok())
+        .unwrap_or(0)
 }

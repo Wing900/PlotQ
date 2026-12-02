@@ -1,0 +1,41 @@
+{
+  "python": "3.12.1",
+  "source_head": "cb380c352e5a4ec412e0f8ac84992f1861d66202",
+  "wheel": "output/scientific-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "e84e2654f4cc8aca97963024b08630e6affb7fdceb2c8f1c34acbc241cf0169d",
+  "profile": "dev",
+  "features": [
+    "render",
+    "window"
+  ],
+  "site": "output/scientific-wheel-site",
+  "tests": {
+    "test_native_scientific.py": {
+      "passed": 2,
+      "failed": 0,
+      "oracle_cases": 136,
+      "python_mathtext_parser": "patched to fail"
+    },
+    "test_math_log_product.py": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "source_sha256": {
+    "python/matplotlib_gx/frontend/backend.py": "e9d8f1a591dd4ff57f6019e4f7be6a6e10ad98518a289daff5e0f4987d642cff",
+    "python/matplotlib_gx/frontend/metrics.py": "e4f00703ac7b588d9680400c38dc844674e7756ff52d93b676606d2c1cbf9736",
+    "python/matplotlib_gx/frontend/numeric_math.py": "8a074fe94fb1d3d6d0a60125f214c1771abb8f3593e41ec488a29bcc69231082",
+    "src-core/gx-engine/src/text/fonts.rs": "f04b012ebc7a454f80800719bffeae4435f5f12f9e425dfa01a3d03e409ec049",
+    "src-core/gx-engine/src/text/scientific/fallback_tests.rs": "41b1244a4f1ce8fcdb1f89aad0b1eaed2d5df96b0ffa5e318379e0bee2ab9dc9",
+    "src-core/gx-engine/src/text/scientific/family.rs": "051ba02e71ff3226464f5f55bc21df9a17c37e775e90cf55be5f72c2e8973e25",
+    "src-core/gx-engine/src/text/scientific/family_tests.rs": "7ce7130929875f8a9a8c2cda7d9f4eddfb447484d0a8531f4464c9d663dd06ff",
+    "src-core/gx-engine/src/text/scientific/grammar.rs": "c97f15206744b5a5e57f0c8c397e008a8b5fdc4f3bf1200a7d4f093d1b24c5e9",
+    "src-core/gx-engine/src/text/scientific/layout.rs": "f4fcb64fa358154d08c0f7607baf6bea1c722a2d24ed32b78a9573772f99988d",
+    "src-core/gx-engine/src/text/scientific/metrics.rs": "06e565a3216349db7161f1f95c0e01aad2d5809ee90e3f3d70e61820fb13f53f",
+    "src-core/gx-engine/src/text/scientific/mod.rs": "193d24f2c1dec283dc81772a22691feecb3c6fe52e251df84f079ad77f9a07ed",
+    "src-core/gx-engine/src/text/scientific/tests.rs": "9b9528eb917088cd4cb79ed06c81207221db322aa262647f59cefff7ffb1f56a",
+    "src-core/gx-engine/src/text/service.rs": "3c80e72d2a6f07d33452542be5b20b3cba9a16d6747fd133d5136cbe86027190",
+    "src-core/gx-python/src/render_labels/scientific.rs": "03a8e125067235cbba59a64dfcd8b40760b8614dcd76acc2eade1ad17afa2322",
+    "src-core/gx-python/src/rendering.rs": "8a9f193d808e1acafcd8be9f1eb2998653e15c1e729d9c01a44f2e1f964d2573"
+  }
+}

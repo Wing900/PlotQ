@@ -16,3 +16,7 @@ tests/fixtures/scientific-oracle/cases.rs -text
 tests/fixtures/quiver-reference/adapter.py -text
 reports/native-quiver-product-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
 src-core/gx-engine/src/interaction/**/reference_cases.rs -text
+tests/fixtures/scientific-family-oracle/cases.rs -text
+tests/fixtures/scientific-fallback-oracle/cases.rs -text
+src-core/gx-engine/src/color/reference_cases.rs -text
+tests/fixtures/scientific-*/LICENSE_*.txt -text whitespace=-trailing-space,cr-at-eol

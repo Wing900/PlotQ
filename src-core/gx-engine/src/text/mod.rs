@@ -66,8 +66,8 @@ pub use raster::{
     RasterStatus,
 };
 pub use scientific::{
-    ScientificError, ScientificExpression, ScientificGlyph, ScientificLayout, ScientificMetric,
-    ScientificParameters,
+    ScientificError, ScientificExpression, ScientificFamily, ScientificGlyph, ScientificLayout,
+    ScientificMetric, ScientificParameters,
 };
 pub use service::{
     DEFAULT_RASTER_BYTES, DEFAULT_SHAPE_CAPACITY, LayoutOutput, TextLimits, TextService,

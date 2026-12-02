@@ -5,11 +5,13 @@
 //! Metric policy is explicit so native font-set declarations can preserve
 //! math-font-family behavior independently of the actual regular glyph face.
 
+mod family;
 mod grammar;
 mod layout;
 mod metrics;
 
 use super::TextError;
+pub use family::ScientificFamily;
 pub use grammar::ScientificExpression;
 pub use layout::{ScientificGlyph, ScientificLayout, ScientificMetric, ScientificParameters};
 
@@ -45,6 +47,11 @@ impl std::fmt::Display for ScientificError {
 impl std::error::Error for ScientificError {}
 
 pub(crate) use layout::layout;
+pub(crate) use metrics::NumericFace;
 
+#[cfg(test)]
+mod fallback_tests;
+#[cfg(test)]
+mod family_tests;
 #[cfg(test)]
 mod tests;

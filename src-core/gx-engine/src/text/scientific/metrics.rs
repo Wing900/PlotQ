@@ -2,7 +2,7 @@ use super::ScientificError;
 use crate::text::TextStyle;
 
 #[derive(Clone, Copy)]
-pub(super) struct Metrics {
+pub(crate) struct Metrics {
     pub glyph: u16,
     pub advance: f64,
     pub height: f64,
@@ -11,7 +11,7 @@ pub(super) struct Metrics {
 
 /// A borrowed face from the existing verified TextService database. Metrics
 /// reproduce the unhinted FreeType 26.6 box and 16.16 linear-advance policy.
-pub(super) struct NumericFace<'a> {
+pub(crate) struct NumericFace<'a> {
     face: ttf_parser::Face<'a>,
     scale: f64,
 }
@@ -39,11 +39,31 @@ impl<'a> NumericFace<'a> {
         Ok(Self { face, scale })
     }
 
-    pub fn glyph(&self, ch: char) -> Result<Metrics, ScientificError> {
-        let glyph = self
+    pub fn advance(&self, ch: char) -> Result<f64, ScientificError> {
+        let glyph = if ch == '\0' {
+            ttf_parser::GlyphId(0)
+        } else {
+            self.face
+                .glyph_index(ch)
+                .ok_or(ScientificError::UnsupportedFont)?
+        };
+        let advance = self
             .face
-            .glyph_index(ch)
+            .glyph_hor_advance(glyph)
             .ok_or(ScientificError::UnsupportedFont)?;
+        Ok((f64::from(advance) * self.scale / 64.0).round() / 65536.0)
+    }
+
+    pub fn glyph(&self, ch: char) -> Result<Metrics, ScientificError> {
+        // U+0000 is an explicit metrics-only .notdef request used after the
+        // upstream custom-font dummy-symbol lookup also misses its glyph.
+        let glyph = if ch == '\0' {
+            ttf_parser::GlyphId(0)
+        } else {
+            self.face
+                .glyph_index(ch)
+                .ok_or(ScientificError::UnsupportedFont)?
+        };
         let advance = self
             .face
             .glyph_hor_advance(glyph)

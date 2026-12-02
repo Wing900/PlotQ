@@ -250,6 +250,23 @@ impl FigureRenderer {
         self.background = background;
         Ok(())
     }
+    fn configure_scientific_fonts(
+        &mut self,
+        fonts: Vec<crate::render_labels::scientific::MetricFont>,
+    ) -> PyResult<()> {
+        self.ensure_open()?;
+        self.configure_scientific_fonts_impl(fonts)
+    }
+    fn measure_scientific(
+        &mut self,
+        text: &str,
+        size_points: f64,
+        family: &str,
+        quad_candidates: Vec<(usize, u32)>,
+    ) -> PyResult<crate::render_labels::scientific::ScientificOutput> {
+        self.ensure_open()?;
+        self.measure_scientific_impl(text, size_points, family, quad_candidates)
+    }
     fn measure_text(&mut self, text: &str, size_points: f64) -> PyResult<(f64, f64, f64)> {
         self.ensure_open()?;
         let m = &self

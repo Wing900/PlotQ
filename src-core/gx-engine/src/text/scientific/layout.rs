@@ -95,7 +95,7 @@ pub(crate) fn layout(
                 if height { m.height } else { m.advance }
             }
         };
-        if !value.is_finite() || value <= 0.0 {
+        if !value.is_finite() || (height && value <= 0.0) {
             Err(ScientificError::NumericLimit)
         } else {
             Ok(value)

@@ -14,7 +14,7 @@ struct ScientificCase {
 }
 include!("../../../../../tests/fixtures/scientific-oracle/cases.rs");
 
-fn style(size: f64, dpi: f64) -> TextStyle {
+pub(super) fn style(size: f64, dpi: f64) -> TextStyle {
     TextStyle {
         font_size_pt: size,
         dpi,

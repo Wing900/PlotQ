@@ -1,0 +1,6533 @@
+{
+  "matplotlib": "3.11.2",
+  "observations": [
+    {
+      "family": "cm",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        26.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          18.23144447361119,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868514484829372,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.285124672783745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.122771157158745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.516569146394936,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.66374627041837,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615432209438747,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.03204239739312,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        21.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.393797989236191,
+          6.609615855746799
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.429053050491751,
+          6.609615855746799
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        26.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          18.23144447361119,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868514484829372,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.285124672783745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.122771157158745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.516569146394936,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.66374627041837,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615432209438747,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.03204239739312,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        21.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.393797989236191,
+          6.609615855746799
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.429053050491751,
+          6.609615855746799
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        26.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          18.23144447361119,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868514484829372,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.285124672783745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.122771157158745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.516569146394936,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.66374627041837,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615432209438747,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.03204239739312,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        21.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.393797989236191,
+          6.609615855746799
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.429053050491751,
+          6.609615855746799
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        26.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          18.23144447361119,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868514484829372,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.285124672783745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.122771157158745,
+          0.04663414425320056
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.516569146394936,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.66374627041837,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615432209438747,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.03204239739312,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "cm",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        21.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.393797989236191,
+          6.609615855746799
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.429053050491751,
+          6.609615855746799
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.888928625318739,
+          "constant": 1.0000028610229492,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 5.97993532816569,
+          "constant": 0.4305553436279297,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.132861328125,
+        "delta": 0.132861328125,
+        "sup1": 0.9589762331937892,
+        "quad": 1.0000028610229492,
+        "x_height": 0.4305553436279297
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.801449245876736,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.725064086914063,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          38.998223876953126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.835870361328126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.799673122829866,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          64.9468502468533,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.471981811523438,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.7451416015625,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.963802761501736,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.89864254421658,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.801449245876736,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.725064086914063,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          38.998223876953126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.835870361328126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.799673122829866,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          64.9468502468533,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.471981811523438,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.7451416015625,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.963802761501736,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.89864254421658,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.801449245876736,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.725064086914063,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          38.998223876953126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.835870361328126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.799673122829866,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          64.9468502468533,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.471981811523438,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.7451416015625,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.963802761501736,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.89864254421658,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.801449245876736,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.725064086914063,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          38.998223876953126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.835870361328126,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.799673122829866,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          64.9468502468533,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.471981811523438,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.7451416015625,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavuserif",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.963802761501736,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.89864254421658,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.171676635742188,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSerif-Italic.ttf",
+            "sha256": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.208930121527778,
+          "constant": 0.51904296875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.795695202257761,
+        "quad": null,
+        "x_height": 0.51904296875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.808213975694443,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950230577256946,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09740770128039,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970567491319445,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.95573472764757,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.808213975694443,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950230577256946,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09740770128039,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970567491319445,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.95573472764757,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.808213975694443,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950230577256946,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09740770128039,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970567491319445,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.95573472764757,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.808213975694443,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950230577256946,
+          5.78125
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09740770128039,
+          5.78125
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "dejavusans",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970567491319445,
+          6.611111111111111
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.95573472764757,
+          6.611111111111111
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.595486111111111,
+          "constant": 0.546875,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7552,
+        "quad": null,
+        "x_height": 0.546875
+      }
+    },
+    {
+      "family": "stix",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        73.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stix",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.1,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.89404296875,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.868506537543404,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.28510877821181,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          48.12275526258681,
+          0.045138888888889284
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          57.17915174696181,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.32632887098525,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.615424262152779,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          26.032026502821182,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "stixsans",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          9.056396484375,
+          6.611111111111112
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          14.091645982530382,
+          6.611111111111112
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.88888888888889,
+          "constant": 1.0,
+          "metric_face": null
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 6.25,
+          "constant": 0.45,
+          "metric_face": null
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.05,
+        "sup1": 0.9177777777777778,
+        "quad": 1.0,
+        "x_height": 0.45
+      }
+    },
+    {
+      "family": "custom",
+      "default": "it",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.80818359375,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "it",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950200195312505,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09737731933595,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "it",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "it",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970537109375,
+          6.190625
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.955704345703126,
+          6.190625
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "regular",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.80818359375,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "regular",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950200195312505,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09737731933595,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "regular",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "regular",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970537109375,
+          6.190625
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.955704345703126,
+          6.190625
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "rm",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.80818359375,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "rm",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950200195312505,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09737731933595,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "rm",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "rm",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970537109375,
+          6.190625
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.955704345703126,
+          6.190625
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "normal",
+      "body": "10^{2}",
+      "admitted": true,
+      "box": [
+        25.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          50,
+          21,
+          17.80818359375,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "normal",
+      "body": "1.2\\times10^{-3}",
+      "admitted": true,
+      "box": [
+        72.0,
+        14.0,
+        1.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          46,
+          17,
+          8.837646484375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          13.253082275390625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          215,
+          153,
+          24.79696044921875,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          39.1420166015625,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          48,
+          19,
+          47.9796630859375,
+          0.46562500000000107
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          8722,
+          3228,
+          56.950200195312505,
+          5.781250000000001
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          51,
+          22,
+          65.09737731933595,
+          5.781250000000001
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "normal",
+      "body": "1+2",
+      "admitted": true,
+      "box": [
+        35.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          43,
+          14,
+          11.543878173828125,
+          0.6875
+        ],
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          50,
+          21,
+          25.888934326171874,
+          0.6875
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    },
+    {
+      "family": "custom",
+      "default": "normal",
+      "body": "1^{..}",
+      "admitted": true,
+      "box": [
+        20.0,
+        11.0,
+        0.0
+      ],
+      "glyphs": [
+        [
+          "DejaVuSans.ttf",
+          10.0,
+          49,
+          20,
+          0.0,
+          0.875
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          8.970537109375,
+          6.190625
+        ],
+        [
+          "DejaVuSans.ttf",
+          7.0,
+          46,
+          17,
+          13.955704345703126,
+          6.190625
+        ]
+      ],
+      "metrics": [
+        {
+          "kind": "quad",
+          "fontname": "normal",
+          "value": 13.531158447265625,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans-Oblique.ttf",
+            "sha256": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+          }
+        },
+        {
+          "kind": "xheight",
+          "fontname": "default",
+          "value": 7.59375,
+          "constant": null,
+          "metric_face": {
+            "name": "DejaVuSans.ttf",
+            "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+          }
+        }
+      ],
+      "constants": {
+        "script_space": 0.05,
+        "delta": 0.025,
+        "sup1": 0.7,
+        "quad": null,
+        "x_height": null
+      }
+    }
+  ]
+}

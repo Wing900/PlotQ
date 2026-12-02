@@ -53,6 +53,8 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
         self.mpl_connect('scroll_event', self._gx_scroll3d)
         self._gx_font = font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans"))
         self._gx_font_hash = hashlib.sha256(Path(self._gx_font).read_bytes()).hexdigest()
+        self._gx_metric_font_identities = {}
+        self._gx_metric_signature = None
 
     def _configure(self):
         if self._gx_closed:
@@ -63,10 +65,21 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
             raise UnsupportedProfileError("GX initial Figure background requires opaque alpha")
         self._gx_renderer.configure_target(width, height, self.figure.dpi, background,
                                            self._gx_font, self._gx_font_hash)
+        from .numeric_math import declarations
+        metric_fonts, quad_chains = declarations(self._gx_metric_font_identities)
+        self._gx_renderer.configure_scientific_fonts(metric_fonts)
+        metric_signature = (tuple(metric_fonts),
+                            tuple((family, tuple(chain)) for family, chain in quad_chains.items()))
+        if metric_signature != self._gx_metric_signature:
+            # Matplotlib's metrics memo keys on renderer identity. Rotate that
+            # identity with the native resource policy, retaining it otherwise.
+            self._gx_metrics = None
+            self._gx_metric_signature = metric_signature
         metrics = self._gx_metrics
         if metrics is None or (metrics.width, metrics.height, metrics.dpi, metrics.font_file) != (width, height, self.figure.dpi, self._gx_font):
             self._gx_metrics = MetricsRenderer(self._gx_renderer, width, height, self.figure.dpi, self._gx_font)
             self._gx_metrics.canvas = self
+        self._gx_metrics.scientific_quad_chains = quad_chains
         return self._gx_metrics
 
     def get_renderer(self):

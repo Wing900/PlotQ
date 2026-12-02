@@ -1,0 +1,12 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 7168,
+  "glyphs": 29568,
+  "metric_fonts": {
+    "DejaVuSerif-Italic.ttf": "3e7994fbc54fa10ce3352a42d548fadd7d9cadb69cb1109bc9d960f6dac57f04",
+    "DejaVuSans-Oblique.ttf": "ccdf74b350f11fd3dd5774de50e5e6346a1a5da1f5b7d5fb83590665e97a5213"
+  },
+  "fixture_sha256": "e75b2704671ece4daf09fce8a5c442c01ff7fa37b96c3766518e9e141d883fd1",
+  "source_sha256": "ff66e42b5c2130a8e3f04249d8191c24f433c42892f8a0c5d66d5526748d6132",
+  "method": "official vector parser; no GX import; regular glyph face admission"
+}
