@@ -1,10 +1,8 @@
 //! Native numeric format specifications shared by percent and brace templates.
-use super::AxisError;
+use super::{AxisError, TemplateError, TemplateErrorKind as Kind};
 
-fn invalid() -> AxisError {
-    AxisError::InvalidParameter {
-        name: "numeric format specification",
-    }
+fn invalid() -> TemplateError {
+    TemplateError::new(Kind::Value, "invalid numeric format specification")
 }
 fn trim(mut s: String) -> String {
     if s.contains('.') {
@@ -146,7 +144,7 @@ struct Spec {
     kind: char,
 }
 impl Spec {
-    fn parse(text: &str) -> Result<Self, AxisError> {
+    fn parse(text: &str) -> Result<Self, TemplateError> {
         let c: Vec<_> = text.chars().collect();
         let mut i = 0;
         let mut s = Self {
@@ -213,7 +211,10 @@ impl Spec {
                 i += 1;
             }
             if start == i {
-                return Err(invalid());
+                return Err(TemplateError::new(
+                    Kind::Value,
+                    "Format specifier missing precision",
+                ));
             }
             s.precision = Some(
                 c[start..i]
@@ -232,7 +233,7 @@ impl Spec {
         }
         Ok(s)
     }
-    fn pad(&self, body: String, sign: &str, prefix: &str) -> Result<String, AxisError> {
+    fn pad(&self, body: String, sign: &str, prefix: &str) -> Result<String, TemplateError> {
         let length = body.chars().count() + sign.chars().count() + prefix.chars().count();
         let count = self.width.saturating_sub(length);
         let mut padding = String::new();
@@ -279,7 +280,7 @@ pub fn format_number(
     value: f64,
     integer: Option<i128>,
     specification: &str,
-) -> Result<String, AxisError> {
+) -> Result<String, TemplateError> {
     let spec = Spec::parse(specification)?;
     let mut negative = integer.map_or_else(|| value.is_sign_negative(), |n| n < 0);
     let magnitude = value.abs();
@@ -408,7 +409,7 @@ mod integer_sign_tests {
     }
 }
 
-fn string_format(text: &str, specification: &str) -> Result<String, AxisError> {
+fn string_format(text: &str, specification: &str) -> Result<String, TemplateError> {
     let mut spec = Spec::parse(specification)?;
     if !matches!(spec.kind, '\0' | 's')
         || spec.sign != '-'
@@ -437,7 +438,7 @@ pub fn brace_template(
     repr_prefix: &str,
     input_integer: Option<i128>,
     unicode_minus: bool,
-) -> Result<String, AxisError> {
+) -> Result<String, TemplateError> {
     brace_level(
         template,
         x,
@@ -456,9 +457,12 @@ fn brace_level(
     input_integer: Option<i128>,
     unicode_minus: bool,
     depth: usize,
-) -> Result<String, AxisError> {
+) -> Result<String, TemplateError> {
     if depth > 2 {
-        return Err(invalid());
+        return Err(TemplateError::new(
+            Kind::Value,
+            "Max string recursion exceeded",
+        ));
     }
     let mut out = String::new();
     let mut chars = template.chars().peekable();
@@ -485,7 +489,10 @@ fn brace_level(
                 field.push(c);
             }
             if !closed {
-                return Err(invalid());
+                return Err(TemplateError::new(
+                    Kind::Value,
+                    "expected '}' before end of string",
+                ));
             }
             let (name, spec) = field.split_once(':').unwrap_or((&field, ""));
             let (name, conversion) = name
@@ -495,7 +502,29 @@ fn brace_level(
             let (mut number, mut integer) = match root {
                 "x" => (x, input_integer),
                 "pos" => (pos as f64, Some(pos as i128)),
-                _ => return Err(invalid()),
+                name if name.is_empty() || name.chars().all(|c| c.is_ascii_digit()) => {
+                    return Err(TemplateError::new(
+                        Kind::Index,
+                        format!(
+                            "Replacement index {} out of range for positional args tuple",
+                            if name.is_empty() { "0" } else { name }
+                        ),
+                    ));
+                }
+                name if name.starts_with("x[") || name.starts_with("pos[") => {
+                    return Err(TemplateError::new(
+                        Kind::Type,
+                        format!(
+                            "'{}' object is not subscriptable",
+                            if name.starts_with("pos") || input_integer.is_some() {
+                                "int"
+                            } else {
+                                "float"
+                            }
+                        ),
+                    ));
+                }
+                _ => return Err(TemplateError::new(Kind::Key, root)),
             };
             match attribute {
                 "" | "real" => {}
@@ -508,7 +537,16 @@ fn brace_level(
                     number = 1.0;
                     integer = Some(1);
                 }
-                _ => return Err(invalid()),
+                _ => {
+                    return Err(TemplateError::new(
+                        Kind::Attribute,
+                        format!(
+                            "'{}' object has no attribute '{}'",
+                            if integer.is_some() { "int" } else { "float" },
+                            attribute
+                        ),
+                    ));
+                }
             }
             let spec = brace_level(
                 spec,
@@ -520,8 +558,17 @@ fn brace_level(
                 depth + 1,
             )?;
             let rendered = if let Some(conversion) = conversion {
+                if conversion.chars().count() != 1 {
+                    return Err(TemplateError::new(
+                        Kind::Value,
+                        "expected ':' after conversion specifier",
+                    ));
+                }
                 if !matches!(conversion, "s" | "r" | "a") {
-                    return Err(invalid());
+                    return Err(TemplateError::new(
+                        Kind::Value,
+                        format!("Unknown conversion specifier {conversion}"),
+                    ));
                 }
                 let raw =
                     integer.map_or_else(|| typed_repr(number, repr_prefix), |n| n.to_string());
@@ -541,7 +588,10 @@ fn brace_level(
             });
         } else if c == '}' {
             if chars.next() != Some('}') {
-                return Err(invalid());
+                return Err(TemplateError::new(
+                    Kind::Value,
+                    "Single '}' encountered in format string",
+                ));
             }
             out.push('}');
         } else {
@@ -556,7 +606,7 @@ pub fn percent_template(
     x: f64,
     repr_prefix: &str,
     input_integer: Option<i128>,
-) -> Result<String, AxisError> {
+) -> Result<String, TemplateError> {
     let mut out = String::new();
     let mut used = false;
     let mut chars = template.chars().peekable();
@@ -571,7 +621,10 @@ pub fn percent_template(
             continue;
         }
         if used {
-            return Err(invalid());
+            return Err(TemplateError::new(
+                Kind::Type,
+                "not enough arguments for format string",
+            ));
         }
         used = true;
         let mut flags = String::new();
@@ -597,7 +650,22 @@ pub fn percent_template(
         if chars.peek().is_some_and(|c| "hlL".contains(*c)) {
             chars.next();
         }
-        let kind = chars.next().ok_or_else(invalid)?;
+        let kind = chars
+            .next()
+            .ok_or_else(|| TemplateError::new(Kind::Value, "incomplete format"))?;
+        if kind == '*' {
+            return Err(TemplateError::new(
+                Kind::Type,
+                if input_integer.is_some() {
+                    "not enough arguments for format string"
+                } else {
+                    "* wants int"
+                },
+            ));
+        }
+        if kind == '(' {
+            return Err(TemplateError::new(Kind::Type, "format requires a mapping"));
+        }
         let left = flags.contains('-');
         let sign = if flags.contains('+') {
             "+"
@@ -631,7 +699,18 @@ pub fn percent_template(
             }
             'd' | 'i' | 'u' | 'o' | 'x' | 'X' => {
                 if !x.is_finite() {
-                    return Err(invalid());
+                    return Err(TemplateError::new(
+                        if x.is_nan() {
+                            Kind::Value
+                        } else {
+                            Kind::Overflow
+                        },
+                        if x.is_nan() {
+                            "cannot convert float NaN to integer"
+                        } else {
+                            "cannot convert float infinity to integer"
+                        },
+                    ));
                 }
                 let magnitude = if matches!(kind, 'o' | 'x' | 'X') {
                     let n = input_integer.ok_or_else(invalid)?.unsigned_abs();
@@ -688,12 +767,24 @@ pub fn percent_template(
                 None,
                 &format!("{align}{sign}{alternative}{zero}{width}{p}{kind}"),
             )?,
-            _ => return Err(invalid()),
+            _ => {
+                return Err(TemplateError::new(
+                    Kind::Value,
+                    format!(
+                        "unsupported format character '{kind}' (0x{:x}) at index {}",
+                        u32::from(kind),
+                        template.chars().count() - chars.clone().count() - 1
+                    ),
+                ));
+            }
         };
         out.push_str(&rendered);
     }
     if !used {
-        return Err(invalid());
+        return Err(TemplateError::new(
+            Kind::Type,
+            "not all arguments converted during string formatting",
+        ));
     }
     Ok(out)
 }

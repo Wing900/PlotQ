@@ -1,0 +1,962 @@
+[
+  {
+    "kind": "str_method",
+    "template": "{missing}",
+    "value": "1.5",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'missing'",
+    "args": [
+      "missing"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{missing}",
+    "value": "-12",
+    "integer": true,
+    "error": "KeyError",
+    "message": "'missing'",
+    "args": [
+      "missing"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{missing}",
+    "value": "inf",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'missing'",
+    "args": [
+      "missing"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{missing}",
+    "value": "nan",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'missing'",
+    "args": [
+      "missing"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{other}",
+    "value": "1.5",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'other'",
+    "args": [
+      "other"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{other}",
+    "value": "-12",
+    "integer": true,
+    "error": "KeyError",
+    "message": "'other'",
+    "args": [
+      "other"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{other}",
+    "value": "inf",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'other'",
+    "args": [
+      "other"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{other}",
+    "value": "nan",
+    "integer": false,
+    "error": "KeyError",
+    "message": "'other'",
+    "args": [
+      "other"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{}",
+    "value": "1.5",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{}",
+    "value": "-12",
+    "integer": true,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{}",
+    "value": "inf",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{}",
+    "value": "nan",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{0}",
+    "value": "1.5",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{0}",
+    "value": "-12",
+    "integer": true,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{0}",
+    "value": "inf",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{0}",
+    "value": "nan",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 0 out of range for positional args tuple",
+    "args": [
+      "Replacement index 0 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{12}",
+    "value": "1.5",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 12 out of range for positional args tuple",
+    "args": [
+      "Replacement index 12 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{12}",
+    "value": "-12",
+    "integer": true,
+    "error": "IndexError",
+    "message": "Replacement index 12 out of range for positional args tuple",
+    "args": [
+      "Replacement index 12 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{12}",
+    "value": "inf",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 12 out of range for positional args tuple",
+    "args": [
+      "Replacement index 12 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{12}",
+    "value": "nan",
+    "integer": false,
+    "error": "IndexError",
+    "message": "Replacement index 12 out of range for positional args tuple",
+    "args": [
+      "Replacement index 12 out of range for positional args tuple"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x.foo}",
+    "value": "1.5",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'float' object has no attribute 'foo'",
+    "args": [
+      "'float' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x.foo}",
+    "value": "-12",
+    "integer": true,
+    "error": "AttributeError",
+    "message": "'int' object has no attribute 'foo'",
+    "args": [
+      "'int' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x.foo}",
+    "value": "inf",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'float' object has no attribute 'foo'",
+    "args": [
+      "'float' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x.foo}",
+    "value": "nan",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'float' object has no attribute 'foo'",
+    "args": [
+      "'float' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos.foo}",
+    "value": "1.5",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'int' object has no attribute 'foo'",
+    "args": [
+      "'int' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos.foo}",
+    "value": "-12",
+    "integer": true,
+    "error": "AttributeError",
+    "message": "'int' object has no attribute 'foo'",
+    "args": [
+      "'int' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos.foo}",
+    "value": "inf",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'int' object has no attribute 'foo'",
+    "args": [
+      "'int' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos.foo}",
+    "value": "nan",
+    "integer": false,
+    "error": "AttributeError",
+    "message": "'int' object has no attribute 'foo'",
+    "args": [
+      "'int' object has no attribute 'foo'"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x[0]}",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'float' object is not subscriptable",
+    "args": [
+      "'float' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x[0]}",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "'int' object is not subscriptable",
+    "args": [
+      "'int' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x[0]}",
+    "value": "inf",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'float' object is not subscriptable",
+    "args": [
+      "'float' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x[0]}",
+    "value": "nan",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'float' object is not subscriptable",
+    "args": [
+      "'float' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos[0]}",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'int' object is not subscriptable",
+    "args": [
+      "'int' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos[0]}",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "'int' object is not subscriptable",
+    "args": [
+      "'int' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos[0]}",
+    "value": "inf",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'int' object is not subscriptable",
+    "args": [
+      "'int' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos[0]}",
+    "value": "nan",
+    "integer": false,
+    "error": "TypeError",
+    "message": "'int' object is not subscriptable",
+    "args": [
+      "'int' object is not subscriptable"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!q}",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Unknown conversion specifier q",
+    "args": [
+      "Unknown conversion specifier q"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!q}",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "Unknown conversion specifier q",
+    "args": [
+      "Unknown conversion specifier q"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!q}",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Unknown conversion specifier q",
+    "args": [
+      "Unknown conversion specifier q"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!q}",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Unknown conversion specifier q",
+    "args": [
+      "Unknown conversion specifier q"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!rr}",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected ':' after conversion specifier",
+    "args": [
+      "expected ':' after conversion specifier"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!rr}",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "expected ':' after conversion specifier",
+    "args": [
+      "expected ':' after conversion specifier"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!rr}",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected ':' after conversion specifier",
+    "args": [
+      "expected ':' after conversion specifier"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x!rr}",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected ':' after conversion specifier",
+    "args": [
+      "expected ':' after conversion specifier"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected '}' before end of string",
+    "args": [
+      "expected '}' before end of string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "expected '}' before end of string",
+    "args": [
+      "expected '}' before end of string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected '}' before end of string",
+    "args": [
+      "expected '}' before end of string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "expected '}' before end of string",
+    "args": [
+      "expected '}' before end of string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "x}",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Single '}' encountered in format string",
+    "args": [
+      "Single '}' encountered in format string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "x}",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "Single '}' encountered in format string",
+    "args": [
+      "Single '}' encountered in format string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "x}",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Single '}' encountered in format string",
+    "args": [
+      "Single '}' encountered in format string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "x}",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Single '}' encountered in format string",
+    "args": [
+      "Single '}' encountered in format string"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x:.}",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x:.}",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x:.}",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{x:.}",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos:.}",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos:.}",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos:.}",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "str_method",
+    "template": "{pos:.}",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "Format specifier missing precision",
+    "args": [
+      "Format specifier missing precision"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "incomplete format",
+    "args": [
+      "incomplete format"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "incomplete format",
+    "args": [
+      "incomplete format"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "incomplete format",
+    "args": [
+      "incomplete format"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "incomplete format",
+    "args": [
+      "incomplete format"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d %d",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "not enough arguments for format string",
+    "args": [
+      "not enough arguments for format string"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d %d",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "not enough arguments for format string",
+    "args": [
+      "not enough arguments for format string"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d %d",
+    "value": "inf",
+    "integer": false,
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer",
+    "args": [
+      "cannot convert float infinity to integer"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d %d",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer",
+    "args": [
+      "cannot convert float NaN to integer"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%%",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "not all arguments converted during string formatting",
+    "args": [
+      "not all arguments converted during string formatting"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%%",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "not all arguments converted during string formatting",
+    "args": [
+      "not all arguments converted during string formatting"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%%",
+    "value": "inf",
+    "integer": false,
+    "error": "TypeError",
+    "message": "not all arguments converted during string formatting",
+    "args": [
+      "not all arguments converted during string formatting"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%%",
+    "value": "nan",
+    "integer": false,
+    "error": "TypeError",
+    "message": "not all arguments converted during string formatting",
+    "args": [
+      "not all arguments converted during string formatting"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%q",
+    "value": "1.5",
+    "integer": false,
+    "error": "ValueError",
+    "message": "unsupported format character 'q' (0x71) at index 1",
+    "args": [
+      "unsupported format character 'q' (0x71) at index 1"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%q",
+    "value": "-12",
+    "integer": true,
+    "error": "ValueError",
+    "message": "unsupported format character 'q' (0x71) at index 1",
+    "args": [
+      "unsupported format character 'q' (0x71) at index 1"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%q",
+    "value": "inf",
+    "integer": false,
+    "error": "ValueError",
+    "message": "unsupported format character 'q' (0x71) at index 1",
+    "args": [
+      "unsupported format character 'q' (0x71) at index 1"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%q",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "unsupported format character 'q' (0x71) at index 1",
+    "args": [
+      "unsupported format character 'q' (0x71) at index 1"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%*f",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "* wants int",
+    "args": [
+      "* wants int"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%*f",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "not enough arguments for format string",
+    "args": [
+      "not enough arguments for format string"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%*f",
+    "value": "inf",
+    "integer": false,
+    "error": "TypeError",
+    "message": "* wants int",
+    "args": [
+      "* wants int"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%*f",
+    "value": "nan",
+    "integer": false,
+    "error": "TypeError",
+    "message": "* wants int",
+    "args": [
+      "* wants int"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%(x)s",
+    "value": "1.5",
+    "integer": false,
+    "error": "TypeError",
+    "message": "format requires a mapping",
+    "args": [
+      "format requires a mapping"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%(x)s",
+    "value": "-12",
+    "integer": true,
+    "error": "TypeError",
+    "message": "format requires a mapping",
+    "args": [
+      "format requires a mapping"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%(x)s",
+    "value": "inf",
+    "integer": false,
+    "error": "TypeError",
+    "message": "format requires a mapping",
+    "args": [
+      "format requires a mapping"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%(x)s",
+    "value": "nan",
+    "integer": false,
+    "error": "TypeError",
+    "message": "format requires a mapping",
+    "args": [
+      "format requires a mapping"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d",
+    "value": "1.5",
+    "integer": false,
+    "label": "1"
+  },
+  {
+    "kind": "format_str",
+    "template": "%d",
+    "value": "-12",
+    "integer": true,
+    "label": "-12"
+  },
+  {
+    "kind": "format_str",
+    "template": "%d",
+    "value": "inf",
+    "integer": false,
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer",
+    "args": [
+      "cannot convert float infinity to integer"
+    ]
+  },
+  {
+    "kind": "format_str",
+    "template": "%d",
+    "value": "nan",
+    "integer": false,
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer",
+    "args": [
+      "cannot convert float NaN to integer"
+    ]
+  }
+]

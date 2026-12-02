@@ -53,3 +53,4 @@ reports/native-migration-checks/48ca526/*.log -text whitespace=-blank-at-eof,cr-
 reports/native-migration-checks/88db141/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/e8aa17a/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/0712717/*.log -text whitespace=-blank-at-eof,cr-at-eol
+tests/fixtures/template-errors/*.json -text

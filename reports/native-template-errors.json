@@ -1,0 +1,32 @@
+{
+  "scope": "Concurrent integration source snapshot; clean commit verification remains separate",
+  "wheel": "output\\template-error-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "4e735de5e41b5d2d0dc28b3dbc82ef70af716ce0db17ba0d54fb3184ae87615b",
+  "sources": {
+    "src-core/gx-engine/src/solve/axis/format_string.rs": "31c42d55eb51ab07de58d3c42ee2817551d0d9473e2278a4a3abd711e4731272",
+    "src-core/gx-engine/src/solve/axis/template_error.rs": "a04073bb34f74a8f682b7578c2827731d718fce99a30b546ae811da773aec738",
+    "src-core/gx-engine/src/solve/axis/mod.rs": "86e75c2c2599a7996d0ee51e7fba948d145808a4488e7333ea38eaff5aa52724",
+    "src-core/gx-python/src/axis_protocol.rs": "23ca00f8c052484f047cb7eb525e50dce7eade11a69e66abfdfdd6d979917433",
+    "tests/python/native_template_errors.py": "5f33aaba69b76afe3b62403b125cb1e10852dc3ac5512d098122daf5d055a078",
+    "tools/template_error_oracle.py": "4982ce3cf89979f35848ce767a816a1d312be4e9686042250fd7c652e05b00a2",
+    "tests/fixtures/template-errors/cases.json": "e2a3271f1fccfdc405542d700545299666698262166f8c52f1dddda9b9e0e97f"
+  },
+  "validation": {
+    "template_outcomes": 88,
+    "extended_cases": 3296,
+    "typed_repr_values": 75457,
+    "result": "all passed",
+    "commands": [
+      "python tests/python/native_template_errors.py",
+      "python tests/python/native_extended_formatters.py",
+      "python tests/python/native_typed_formatter_repr.py"
+    ]
+  },
+  "remaining": [
+    "Complete numeric mini-language diagnostics",
+    "Nested attribute/item traversal",
+    "Non-numeric input objects and callable custom formatters",
+    "Locale n formatting",
+    "Public ticker static cutover and failure-time formatter state"
+  ]
+}

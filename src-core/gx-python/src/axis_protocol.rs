@@ -259,7 +259,7 @@ fn format<'py>(
                             unicode,
                         )
                     }
-                    .map_err(value)?;
+                    .map_err(template_error)?;
                     Ok(label)
                 })
                 .collect::<PyResult<Vec<_>>>()?
@@ -457,4 +457,17 @@ fn format<'py>(
         }
     };
     Ok((labels, offset, state))
+}
+
+fn template_error(error: TemplateError) -> PyErr {
+    use pyo3::exceptions::*;
+    match error.kind {
+        TemplateErrorKind::Value => PyValueError::new_err(error.message),
+        TemplateErrorKind::Key => PyKeyError::new_err(error.message),
+        TemplateErrorKind::Index => PyIndexError::new_err(error.message),
+        TemplateErrorKind::Attribute => PyAttributeError::new_err(error.message),
+        TemplateErrorKind::Type => PyTypeError::new_err(error.message),
+        TemplateErrorKind::Overflow => PyOverflowError::new_err(error.message),
+        TemplateErrorKind::Memory => PyMemoryError::new_err(error.message),
+    }
 }

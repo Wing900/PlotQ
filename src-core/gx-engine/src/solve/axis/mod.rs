@@ -28,6 +28,8 @@ mod engineering;
 pub use engineering::{EngineeringFormatter, EngineeringLabels};
 mod presentation;
 pub use presentation::{NumberPresentation, NumericLocale};
+mod template_error;
+pub use template_error::{TemplateError, TemplateErrorKind};
 mod format_string;
 pub use format_string::{brace_template, percent_template};
 
