@@ -15,6 +15,7 @@ use pyo3::{
 
 enum Product {
     Keys(Vec<Key>),
+    ObjectKeys(Vec<super::object_logit::Key>),
     Sorted(Vec<usize>),
 }
 #[pyclass(frozen, module = "matplotlib_gx._native")]
@@ -47,6 +48,13 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     match stage {
         "logit_spacing" => {
             let source = required(d, "locations")?;
+            if super::objects::is_object(&source)? {
+                let keys = super::object_logit::spacing(&source)?;
+                let out = PyDict::new(d.py());
+                out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
+                write(&out, Product::ObjectKeys(keys))?;
+                return Ok(out);
+            }
             let (precision, _) = precision(&source)?;
             let mut locations = Vec::new();
             crate::numeric_array::visit(&source, |value| {
@@ -62,6 +70,14 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
         "logit_sort" => {
             let source = required(d, "product")?;
             let source: PyRef<'_, LogitProduct> = source.extract()?;
+            if let Product::ObjectKeys(keys) = &source.product {
+                let indices =
+                    super::object_logit::sort(keys, required(d, "count")?.extract()?, d.py())?;
+                let out = PyDict::new(d.py());
+                out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
+                write(&out, Product::Sorted(indices))?;
+                return Ok(out);
+            }
             let Product::Keys(keys) = &source.product else {
                 return Err(value("expected Logit spacing keys"));
             };

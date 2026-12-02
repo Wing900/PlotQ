@@ -20,14 +20,17 @@ def scalar_set_format(formatter):
     locations = np.asarray(locations)
     offset = formatter.offset
     dtype = np.result_type(locations.dtype, offset)
-    if dtype.kind == 'f':
+    object_prefix = 'object_' if dtype.kind == 'O' else ''
+    if dtype.kind == 'O':
+        difference = _stage(stage='object_subtract', locations=locations, offset=offset)['product']
+    elif dtype.kind == 'f':
         scalar = _stage(stage='cast_offset', offset=offset, dtype=dtype.name)['product']
         difference = _stage(stage='subtract_cast', locations=locations, product=scalar)['product']
     else:
         difference = _stage(stage='subtract', locations=locations, offset=offset, dtype=dtype.name,
                             weak_offset=type(offset) in (int, bool))['product']
-    normalized = _stage(stage='normalize', product=difference, order=formatter._orderOfMagnitude)['product']
-    formats = _stage(stage='precision', product=normalized, trim=len(formatter._locs) < 2)
+    normalized = _stage(stage=object_prefix+'normalize', product=difference, order=formatter._orderOfMagnitude)['product']
+    formats = _stage(stage=object_prefix+'precision', product=normalized, trim=len(formatter._locs) < 2)
     formatter._format = formats['plain']
     if formatter._usetex or formatter._useMathText:
         formatter._format = formats['math']
@@ -40,6 +43,8 @@ def _visible_locations(locations, view):
     locations = np.asarray(locations)
     def mask(bound, lower):
         dtype = np.result_type(locations.dtype, bound)
+        if dtype.kind == 'O':
+            return _stage(stage='predicate_object', locations=locations, bound=bound, lower=lower)['product']
         if dtype.kind in 'iub':
             return _stage(stage='predicate_integer', locations=locations, bound=bound, lower=lower)['product']
         cast = _stage(stage='predicate_cast', bound=bound, dtype=dtype.name,
@@ -48,7 +53,7 @@ def _visible_locations(locations, view):
     left = mask(view[0], True)
     right = mask(view[1], False)
     indices = _stage(stage='predicate_select', left=left, right=right)['indices']
-    return locations[np.asarray(indices, dtype=np.intp)], view
+    return locations.ravel()[np.asarray(indices, dtype=np.intp)], view
 
 
 def scalar_compute_offset(formatter):

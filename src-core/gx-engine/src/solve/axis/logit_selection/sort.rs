@@ -1,5 +1,5 @@
 //! CPython 3.12 run schedule and galloping comparisons for partially ordered keys.
-//! Independent safe-Rust index implementation; no Python objects or comparator callbacks.
+//! Safe-Rust index implementation with an explicit comparison boundary.
 use super::Key;
 
 #[derive(Clone, Copy)]
@@ -216,13 +216,12 @@ fn merge(
     indices: &mut [usize],
     runs: &mut Vec<Run>,
     at: usize,
-    keys: &[Key],
+    less: &impl Fn(usize, usize) -> bool,
     threshold: &mut usize,
 ) {
     let first = runs[at];
     let second = runs.remove(at + 1);
     runs[at].length += second.length;
-    let less = |a: usize, b: usize| keys[a].less(keys[b]);
     let skip = seek(
         &indices[first.start..first.start + first.length],
         indices[second.start],
@@ -282,8 +281,12 @@ fn power(start: usize, left: usize, right: usize, total: usize) -> usize {
 }
 
 pub(super) fn sort(keys: &[Key]) -> Vec<usize> {
-    let mut indices: Vec<_> = (0..keys.len()).collect();
-    let mut minimum = keys.len();
+    sort_by(keys.len(), |a, b| keys[a].less(keys[b]))
+}
+
+pub(super) fn sort_by(count: usize, less: impl Fn(usize, usize) -> bool) -> Vec<usize> {
+    let mut indices: Vec<_> = (0..count).collect();
+    let mut minimum = count;
     let mut round = 0;
     while minimum >= 64 {
         round |= minimum & 1;
@@ -296,11 +299,10 @@ pub(super) fn sort(keys: &[Key]) -> Vec<usize> {
     while start < indices.len() {
         let mut length = 1;
         if start + 1 < indices.len() {
-            let descending = keys[indices[start + 1]].less(keys[indices[start]]);
+            let descending = less(indices[start + 1], indices[start]);
             length = 2;
             while start + length < indices.len()
-                && keys[indices[start + length]].less(keys[indices[start + length - 1]])
-                    == descending
+                && less(indices[start + length], indices[start + length - 1]) == descending
             {
                 length += 1;
             }
@@ -314,7 +316,7 @@ pub(super) fn sort(keys: &[Key]) -> Vec<usize> {
             let (mut low, mut high) = (start, position);
             while low < high {
                 let middle = low + (high - low) / 2;
-                if keys[pivot].less(keys[indices[middle]]) {
+                if less(pivot, indices[middle]) {
                     high = middle;
                 } else {
                     low = middle + 1;
@@ -326,7 +328,7 @@ pub(super) fn sort(keys: &[Key]) -> Vec<usize> {
             let next_power = power(last.start, last.length, target, indices.len());
             while runs.len() > 1 && runs[runs.len() - 2].power > next_power {
                 let at = runs.len() - 2;
-                merge(&mut indices, &mut runs, at, keys, &mut threshold);
+                merge(&mut indices, &mut runs, at, &less, &mut threshold);
             }
             if let Some(last) = runs.last_mut() {
                 last.power = next_power;
@@ -344,7 +346,7 @@ pub(super) fn sort(keys: &[Key]) -> Vec<usize> {
         if at > 0 && runs[at - 1].length < runs[at + 1].length {
             at -= 1;
         }
-        merge(&mut indices, &mut runs, at, keys, &mut threshold);
+        merge(&mut indices, &mut runs, at, &less, &mut threshold);
     }
     indices
 }

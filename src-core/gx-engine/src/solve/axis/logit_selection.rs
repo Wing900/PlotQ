@@ -70,3 +70,9 @@ pub fn select(
     };
     Ok(indices.split_off(start))
 }
+
+/// Sort declaration indices using the same partial-order comparison schedule.
+/// The host owns explicit user comparator callbacks and their error publication.
+pub fn sort_by(count: usize, less: impl Fn(usize, usize) -> bool) -> Vec<usize> {
+    sort::sort_by(count, less)
+}

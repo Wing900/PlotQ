@@ -16,7 +16,7 @@ use matplotlib_gx_core::{
 use pyo3::{
     exceptions::{PyAttributeError, PyOverflowError, PyTypeError},
     prelude::*,
-    types::{PyDict, PyInt},
+    types::{PyDict, PyFloat, PyInt},
 };
 
 struct Item {
@@ -36,7 +36,10 @@ fn integer_error(error: IntegerError) -> PyErr {
 
 fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
     match input.getattr("dtype") {
-        Ok(_) => {
+        Ok(dtype) => {
+            if dtype.getattr("kind")?.extract::<String>()? == "O" {
+                return Err(integer_error(IntegerError::UnsupportedFinite));
+            }
             let array = input
                 .py()
                 .import("numpy")?
@@ -89,12 +92,20 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
                     result: phase.result.map_err(integer_error),
                     diagnostics: phase.diagnostics,
                 })
-            } else {
+            } else if input.is_instance_of::<PyFloat>() {
+                if !input.get_type().is(input.py().get_type::<PyFloat>()) {
+                    return Ok(Item {
+                        result: super::objects::float_ideal(input),
+                        diagnostics: Vec::new(),
+                    });
+                }
                 let phase = logit_numeric::ideal(&[input.extract()?], Precision::F64, false);
                 Ok(Item {
                     result: phase.result.map_err(super::error),
                     diagnostics: phase.diagnostics,
                 })
+            } else {
+                Err(integer_error(IntegerError::UnsupportedFinite))
             }
         }
         Err(error) => Err(error),

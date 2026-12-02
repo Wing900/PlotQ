@@ -23,6 +23,16 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     let out = PyDict::new(d.py());
     out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
     match stage {
+        "predicate_object" => {
+            product(
+                &out,
+                Product::Mask(super::objects::compare(
+                    &required(d, "locations")?,
+                    &required(d, "bound")?,
+                    required(d, "lower")?.extract()?,
+                )?),
+            )?;
+        }
         "predicate_view" => {
             let view: [f64; 2] = required(d, "view")?.extract()?;
             out.set_item("indices", if view[1] < view[0] { [1, 0] } else { [0, 1] })?;
@@ -50,17 +60,26 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
             let Product::Bound(bound) = input.product else {
                 return Err(value("expected predicate bound"));
             };
+            let mut locations = Vec::new();
+            crate::numeric_array::visit(&required(d, "locations")?, |entry| {
+                locations.push(entry.arithmetic_float());
+                Ok(())
+            })?;
             product(
                 &out,
                 Product::Mask(predicate::compare_float(
-                    &required(d, "locations")?.extract::<Vec<f64>>()?,
+                    &locations,
                     bound,
                     required(d, "lower")?.extract()?,
                 )),
             )?;
         }
         "predicate_integer" => {
-            let locations: Vec<i128> = required(d, "locations")?.extract()?;
+            let mut locations = Vec::new();
+            crate::numeric_array::visit(&required(d, "locations")?, |entry| {
+                locations.push(entry.integer()?);
+                Ok(())
+            })?;
             let bound = required(d, "bound")?;
             let lower: bool = required(d, "lower")?.extract()?;
             let mask = match bound.extract::<i128>() {

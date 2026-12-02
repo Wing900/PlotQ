@@ -3,10 +3,10 @@ use crate::protocol::{required, value};
 use matplotlib_gx_core::solve::axis::{formatter_offset as offset, formatter_order as order};
 use pyo3::{prelude::*, types::PyDict};
 
-#[derive(Clone)]
 enum Product {
     Offset(offset::Candidate),
     Order(order::Visible),
+    ObjectOrder(Vec<Py<PyAny>>, [f64; 2]),
 }
 #[pyclass(frozen, module = "matplotlib_gx._native")]
 struct SelectionProduct {
@@ -18,12 +18,38 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
     match stage {
         "offset_candidate" | "offset_visible_candidate" => {
-            let locations: Vec<f64> = required(d, "locations")?.extract()?;
-            let result = if stage == "offset_visible_candidate" {
+            let source = required(d, "locations")?;
+            let mut object_sign = None;
+            let locations: Vec<f64> = if super::objects::is_object(&source)? {
+                let minimum = super::objects::reduce(&source, false)?;
+                let maximum = super::objects::reduce(&source, true)?;
+                match (minimum, maximum) {
+                    (Some(minimum), Some(maximum)) => {
+                        if minimum.eq(&maximum)? || (minimum.le(0)? && maximum.ge(0)?) {
+                            vec![]
+                        } else {
+                            let first = minimum.extract()?;
+                            let second = maximum.extract()?;
+                            // math.copysign converts the original minimum again.
+                            object_sign = Some(1_f64.copysign(minimum.extract()?));
+                            vec![first, second]
+                        }
+                    }
+                    _ => vec![],
+                }
+            } else {
+                source.extract()?
+            };
+            let mut result = if stage == "offset_visible_candidate" {
                 offset::candidate_visible(&locations)
             } else {
                 offset::candidate(&locations, required(d, "view")?.extract()?)
             };
+            if let (Some(sign), Some(offset::Candidate::Magnitude { sign: selected, .. })) =
+                (object_sign, result.candidate.as_mut())
+            {
+                *selected = sign;
+            }
             out.set_item(
                 "diagnostics",
                 result
@@ -75,6 +101,20 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
             let input = required(d, "locations")?;
             let kind: String = input.getattr("dtype")?.getattr("kind")?.extract()?;
             let view = required(d, "view")?.extract()?;
+            if kind == "O" {
+                let absolute = super::objects::absolute(&input)?;
+                out.set_item("empty", absolute.is_empty())?;
+                out.set_item(
+                    "product",
+                    Py::new(
+                        d.py(),
+                        SelectionProduct {
+                            product: Product::ObjectOrder(absolute, view),
+                        },
+                    )?,
+                )?;
+                return Ok(out);
+            }
             let visible = if kind == "i" || kind == "u" {
                 let bits: u32 = input
                     .getattr("dtype")?
@@ -118,14 +158,38 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
             };
             let input = required(d, "product")?;
             let product: PyRef<'_, SelectionProduct> = input.extract()?;
-            let Product::Order(visible) = product.product else {
-                return Err(value("expected visible location product"));
+            let has_offset = required(d, "offset")?.is_truthy()?;
+            let visible = match &product.product {
+                Product::Order(visible) => *visible,
+                Product::ObjectOrder(absolute, view) => {
+                    let maximum = if absolute.is_empty() {
+                        None
+                    } else if has_offset {
+                        Some(0.0)
+                    } else {
+                        let maximum = super::objects::reduce_values(
+                            absolute.iter().map(|v| Ok(v.bind(d.py()).clone())),
+                            true,
+                        )?
+                        .ok_or_else(|| value("empty object reduction"))?;
+                        Some(if maximum.eq(0)? {
+                            0.0
+                        } else {
+                            maximum.extract()?
+                        })
+                    };
+                    order::Visible {
+                        maximum,
+                        view: *view,
+                    }
+                }
+                _ => return Err(value("expected visible location product")),
             };
             return super::output(
                 d.py(),
                 order::magnitude(
                     visible,
-                    required(d, "offset")?.is_truthy()?,
+                    has_offset,
                     required(d, "numpy_view")?.extract()?,
                     precision,
                 ),

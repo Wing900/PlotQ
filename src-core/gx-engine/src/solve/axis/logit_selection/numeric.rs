@@ -21,7 +21,8 @@ fn event(events: &mut Vec<OperationEvent>, operation: &'static str, flags: Error
     }
 }
 
-fn decade(value: f64, precision: Precision) -> bool {
+/// Check a decimal power after the host has dispatched explicit scalar callbacks.
+pub fn decade(value: f64, precision: Precision) -> bool {
     if !value.is_finite() {
         return false;
     }

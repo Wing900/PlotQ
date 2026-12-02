@@ -3,6 +3,12 @@
 mod logit;
 #[path = "formatter_protocol/logit_checkpoint.rs"]
 mod logit_checkpoint;
+#[path = "formatter_protocol/object_format.rs"]
+mod object_format;
+#[path = "formatter_protocol/object_logit.rs"]
+mod object_logit;
+#[path = "formatter_protocol/objects.rs"]
+mod objects;
 #[path = "formatter_protocol/predicate.rs"]
 mod predicate;
 #[path = "formatter_protocol/selection.rs"]
@@ -75,6 +81,9 @@ fn write_product(out: &Bound<'_, PyDict>, product: Product) -> PyResult<()> {
 
 pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let stage: String = required(d, "stage")?.extract()?;
+    if stage.starts_with("object_") {
+        return object_format::query(d, &stage);
+    }
     if stage == "logit_ideal" {
         return logit_checkpoint::query(d);
     }
@@ -108,9 +117,14 @@ pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>>
             let Product::ScalarCast(scalar) = product.product else {
                 return Err(value("expected scalar cast product"));
             };
+            let mut locations = Vec::new();
+            crate::numeric_array::visit(&required(d, "locations")?, |entry| {
+                locations.push(entry.arithmetic_float());
+                Ok(())
+            })?;
             output(
                 d.py(),
-                stages::subtract_cast(&required(d, "locations")?.extract::<Vec<f64>>()?, scalar),
+                stages::subtract_cast(&locations, scalar),
                 |out, difference| write_product(out, Product::Difference(difference)),
             )
         }
