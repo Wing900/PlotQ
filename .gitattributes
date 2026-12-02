@@ -60,3 +60,4 @@ reports/native-color-empty-lut-checks/*.log -text whitespace=-blank-at-eof,cr-at
 reports/native-migration-checks/9d6350a/*.log -text whitespace=-blank-at-eof,cr-at-eol
 tests/fixtures/template-locales/*.json -text
 src-core/gx-engine/src/solve/date_reference.rs -text
+tests/fixtures/scientific-extended-oracle/* -text

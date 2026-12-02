@@ -12,12 +12,13 @@ class VectorParse:
     depth: float
     raw_glyphs: list
     rects: list
+    font_generation: int
 
     @property
     def glyphs(self):
         """Compatibility view; drawing consumes the native records directly."""
         return [(None, size, code, glyph, x, y)
-                for code, glyph, size, x, y in self.raw_glyphs]
+                for code, glyph, size, x, y, _face in self.raw_glyphs]
 
 
 def declarations(identity_cache):
@@ -66,8 +67,8 @@ def declarations(identity_cache):
 def layout(text, prop, native, quad_chains):
     family = prop.get_math_fontfamily()
     try:
-        width, height, depth, glyphs = native.measure_scientific(
+        width, height, depth, glyphs, rules, generation = native.measure_scientific(
             text, prop.get_size_in_points(), family, quad_chains[family])
     except (ValueError, KeyError) as error:
         raise UnsupportedProfileError(f"GX numeric scientific layout: {error}") from error
-    return VectorParse(width, height, depth, glyphs, [])
+    return VectorParse(width, height, depth, glyphs, rules, generation)

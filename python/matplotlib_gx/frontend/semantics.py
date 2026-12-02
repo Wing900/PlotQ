@@ -66,7 +66,8 @@ def _text(artist, renderer):
             continue
         if ismath:
             parsed = text_layout.scientific[line_index]
-            result.append(dict(kind='scientific_text', glyphs=parsed.raw_glyphs,
+            result.append(dict(kind='scientific_text', glyphs=parsed.raw_glyphs, rules=parsed.rects,
+                font_generation=parsed.font_generation,
                 position=point, color=_color(artist, artist.get_color()),
                 angle=artist.get_rotation(), clip=_clip(artist)))
             continue

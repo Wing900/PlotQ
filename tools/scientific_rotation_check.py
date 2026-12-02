@@ -32,7 +32,7 @@ def main():
             angle=math.radians(item['angle'])
             cosine,sine=math.cos(angle),math.sin(angle)
             x,y=item['position']
-            for code,glyph,size,ox,oy in item['glyphs']:
+            for code,glyph,size,ox,oy,_face in item['glyphs']:
                 result.append(dict(kind='text',text=chr(code),size=size,
                     position=(x+ox*cosine-oy*sine,y+ox*sine+oy*cosine),
                     ha='left',va='baseline',angle=item['angle'],

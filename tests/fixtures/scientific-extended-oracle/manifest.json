@@ -1,0 +1,11 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 804,
+  "texts": 67,
+  "fonts": 10,
+  "generator_sha256": "1bd4e95d853764a6e897977da90567a5e98801703d351cccf0056a749abf2dbe",
+  "cases_sha256": "706bf01fe087d737c88d7073935c6e121e4c3eb4faa1d7c6f46624218e675aa1",
+  "fractions_sha256": "e555fee624b34985f8360be5914a636440686c82c12fc8d35c6884f5be5a30de",
+  "numeric_cases": 192,
+  "numeric_sha256": "ab712eb40f42a709e0ef14fa24fd46a40292f36118a8a47c6a9fca24e56fa99f"
+}

@@ -305,10 +305,23 @@ impl FigureRenderer {
                     scene_payloads.push(parsed);
                 }
                 "scientific_text" => {
-                    let parsed = self.parse_scientific_labels(&d, u32::try_from(labels.len()).map_err(value)?)?;
+                    let parsed = self
+                        .parse_scientific_labels(&d, u32::try_from(labels.len()).map_err(value)?)?;
                     for label in parsed {
-                        items.push(FigureItem { primitive: FigurePrimitive::Text(label.id), clip: clipping });
+                        items.push(FigureItem {
+                            primitive: FigurePrimitive::Text(label.id),
+                            clip: clipping,
+                        });
                         labels.push(label);
+                    }
+                    for rule in self.parse_scientific_rules(&d)? {
+                        let index = u32::try_from(sources.len()).map_err(value)?;
+                        sources.push((false, decorations.len()));
+                        decorations.push(rule);
+                        items.push(FigureItem {
+                            primitive: FigurePrimitive::Stroke(index),
+                            clip: clipping,
+                        });
                     }
                 }
                 "text" => {

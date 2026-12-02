@@ -7,13 +7,13 @@ use matplotlib_gx_core::text::{
 };
 use pyo3::{prelude::*, types::PyDict};
 
-type ScientificGlyphs = Vec<(u32, u16, f64, f64, f64)>;
+use crate::text_scientific_protocol::{ScientificOutput, vector_output};
 pub(crate) type TextLayoutOutput = (
     [f64; 4],
     Vec<(f64, f64, f64, f64, f64)>,
     [f64; 2],
     [f64; 2],
-    Vec<Option<(f64, f64, f64, ScientificGlyphs)>>,
+    Vec<Option<ScientificOutput>>,
 );
 
 impl TextAuthority {
@@ -81,17 +81,7 @@ impl TextAuthority {
                     height: product.height,
                     descent: product.depth,
                 });
-                let mut glyphs = Vec::new();
-                glyphs
-                    .try_reserve_exact(product.glyphs.len())
-                    .map_err(value)?;
-                glyphs.extend(
-                    product
-                        .glyphs
-                        .into_iter()
-                        .map(|g| (g.character as u32, g.glyph_id, g.font_size_pt, g.x, g.y)),
-                );
-                scientific.push(Some((product.width, product.height, product.depth, glyphs)));
+                scientific.push(Some(vector_output(product, self.generation)?));
             } else {
                 let product = service.measure(text, text_style).map_err(value)?;
                 let metrics = &product.shaped.metrics;

@@ -26,6 +26,7 @@
 //! service never walks the glyph list on a hit.
 
 mod explicit;
+mod scientific_extended;
 
 use std::sync::Arc;
 
@@ -269,7 +270,13 @@ impl TextService {
         } else {
             ScientificMetric::Em(1.0)
         };
-        self.layout_scientific(text, style, family.parameters(quad))
+        let parameters = family.parameters(quad);
+        match self.layout_scientific(text, style, parameters) {
+            Err(super::scientific::ScientificError::UnsupportedSyntax) => {
+                self.layout_extended_default(text, style, family, parameters)
+            }
+            result => result,
+        }
     }
 
     /// Font-wide OS/2 typographic metrics, falling back to hhea, in pixels.

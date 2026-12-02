@@ -46,6 +46,8 @@ impl Default for ScientificParameters {
 /// One regular-font glyph, in the vector parser's upward-Y coordinates.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ScientificGlyph {
+    /// Exact glyph resource position in the verified TextService manifest.
+    pub face_index: usize,
     /// Unicode character, with ASCII hyphen normalized to U+2212.
     pub character: char,
     /// Glyph index in the bound face.
@@ -61,6 +63,8 @@ pub struct ScientificGlyph {
 /// Complete numeric box product; ownership/caching belongs to the caller.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ScientificLayout {
+    /// Native rule rectangles as left, bottom, width, height in physical pixels.
+    pub rules: Vec<[f64; 4]>,
     /// Ceiling of the mathematical box width.
     pub width: f64,
     /// Ceiled height above baseline plus ceiled depth below it.
@@ -138,6 +142,7 @@ pub(crate) fn layout(
         let multiply = face.glyph('\u{00d7}')?;
         base.width += quad * 0.2;
         glyphs.push(ScientificGlyph {
+            face_index: 0,
             character: '\u{00d7}',
             glyph_id: multiply.glyph,
             font_size_pt: style.font_size_pt,
@@ -187,6 +192,7 @@ pub(crate) fn layout(
         return Err(ScientificError::NumericLimit);
     }
     Ok(ScientificLayout {
+        rules: Vec::new(),
         width: base.width.ceil(),
         height: top + depth,
         depth,
@@ -216,6 +222,7 @@ fn run(
             result.width += quad * 0.2;
         }
         glyphs.push(ScientificGlyph {
+            face_index: 0,
             character: ch,
             glyph_id: m.glyph,
             font_size_pt: size,

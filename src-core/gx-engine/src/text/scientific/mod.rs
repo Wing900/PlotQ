@@ -5,6 +5,11 @@
 //! Metric policy is explicit so native font-set declarations can preserve
 //! math-font-family behavior independently of the actual regular glyph face.
 
+mod boxes;
+mod composition;
+mod numeric_extended;
+mod syntax;
+pub(crate) use numeric_extended::layout as layout_extended_default;
 mod family;
 mod grammar;
 mod layout;
@@ -55,3 +60,6 @@ mod fallback_tests;
 mod family_tests;
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod extended_tests;
