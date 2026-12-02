@@ -1,0 +1,73 @@
+{
+  "commit": "fceeeb819294ab5cccbd1c13d782cedcab516abe",
+  "scope": "Clean detached GX CPU release wheel with unchanged gx.12 static source wheel, extracted without source overlays",
+  "wheel_sha256": "c37e7fe0fae83df4ea8dd0a2a80ec79455306178a39e6dc013847f5a807722d9",
+  "facade_sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "aae2b3c78972b744cb3b59588c8269c07f5b7867065ac7d6643bde50f676a007"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "dfa36234595ce0282fd4dce2257e0e065a99d6e410c321db8836b8eb662693a0"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "c53df1475df1274620eb1892ee40921a01078a8f06de11053eeb9f32cbed80f6"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "5fbfd9ec16c6f477501c4195bf654c3876d65cf2286974c509cb4966dbcb7f15"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "5c5bc27b40ae3677e730b3a5692543982c8f2c8fdd82d414a5b22aebe1dc8f33"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "2e8c200a66518a9fc1eb7c7fd3d8d2d47b7bc0c509842af07bf4c821c9b51efa"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "422c2ce3755bd14324a1dc80524f03bc0c7b134ad426bc65a27f39cc25baf6b5"
+    },
+    {
+      "check": "product-4",
+      "exit_code": 0,
+      "log": "product-4.log",
+      "sha256": "1fd0e85611228a6bb785e013597576dd3484b7eda13616fb9be5861dabab3beb"
+    },
+    {
+      "check": "product-5",
+      "exit_code": 0,
+      "log": "product-5.log",
+      "sha256": "99dc10dcaa8130f1df38556c94bcf16dec35b24a067e581173e27adf63b18610"
+    }
+  ],
+  "summary": {
+    "cpu_tests": 133,
+    "multivar_policy_cases": 135,
+    "multivar_callback_boundary_tests": 2,
+    "multivar_values": 478,
+    "bivar_values": 656,
+    "bivar_boundary_tests": 6,
+    "autoscale_cases": 564,
+    "margin3d_cases": 300
+  },
+  "remaining": "Remaining numeric policies and APIs, DateFormatter/locator integration, derived artists, C7 deletion, C8 end-to-end performance acceptance"
+}
