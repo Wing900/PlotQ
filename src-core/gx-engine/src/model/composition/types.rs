@@ -1,15 +1,6 @@
 //! Borrowed snapshot and validated linear pass-plan contracts.
 
-/// Stable identity, scoped to a Figure session. Slot reuse increments generation.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct ViewId {
-    /// Nonzero Figure-session identity, allocated by the caller.
-    pub owner: u64,
-    /// Registry slot; unrelated to painter position.
-    pub slot: u32,
-    /// Nonzero slot generation; the registry must reject generation exhaustion.
-    pub generation: u64,
-}
+pub use crate::model::figure::ViewId;
 
 /// Supported adapter category; new categories require an explicit adapter.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

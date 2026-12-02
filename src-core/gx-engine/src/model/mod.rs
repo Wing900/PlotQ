@@ -15,3 +15,6 @@ mod point_refs_tests;
 
 /// Device-independent ordered Figure snapshots and pass planning.
 pub mod composition;
+
+/// Native Figure declarations, identities and accepted input revisions.
+pub mod figure;
