@@ -202,3 +202,30 @@ Autoscale/lazy-view replacement and typed multivariate/bivariate colors remain
 active implementation work. The final support matrix, removal of old numerical
 routes, complete GPU-completion performance matrix, 5 ms gate and final acceptance
 remain open.
+
+## Timezone resources and mixed-font/color products
+
+- `b9a14cc` supplies an immutable timezone declaration with explicit history,
+  offset/name identities and native recurring-rule evaluation. Its 10281 frozen
+  Python calendar products include ten real zones, five synthetic TZif rules
+  and two fractional fixed offsets. Ambiguous folds, negative DST, non-hour
+  shifts, adjacent-year rules and civil-date limits are covered. Clean CPU/text
+  verification passes 121 tests, with strict CPU clippy. This is a resource
+  kernel; DateFormatter/provider integration remains pending.
+- `3813660` closes the 612 Engineering mixed-font fixture cases pending after
+  `0fc44a2`. All 804 vectors and 4332 glyphs now match, including exact CM/STIX
+  face identity. The clean window wheel passes 48 mixed-font draw cases, all
+  168 prior rule-coverage cases, stale-resource rollback, locale provider checks
+  and 486 date-range cases. Evidence is in `native-migration-checks/3813660`.
+  Broader custom-unit/font-role declarations remain explicitly unaudited.
+- `8eb3c47` adds reusable typed color arithmetic and multivariate accumulation.
+  A real static facade wheel passes 478 independent cases plus seven mutation,
+  mask-sharing and byte-conversion boundaries; the typed core has 1440 frozen
+  arithmetic/cast cases. Bivariate colors, non-real/subclass dispatch and complete
+  floating-error publication remain under implementation.
+
+Standard numeric ticker direct calls and failure-time state publication are now
+being migrated independently of batch label generation. Autoscale/lazy-query
+static integration is in verification. Shared NumPy error diagnostics must retain
+warn/raise/call/log/print/ignore policies; they are a remaining compatibility gate.
+No final C7/C8 acceptance or mainline merge is implied by these component checks.
