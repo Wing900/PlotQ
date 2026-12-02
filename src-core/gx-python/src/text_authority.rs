@@ -33,6 +33,7 @@ pub(crate) struct TextAuthority {
     pub service: Option<TextService>,
     pub generation: u64,
     primary: Option<(String, String)>,
+    query_faces: Vec<FontFaceRecord>,
 }
 impl TextAuthority {
     pub(crate) fn measure_text(
@@ -57,7 +58,7 @@ impl TextAuthority {
         if self.primary.as_ref() == Some(&key) {
             return Ok(false);
         }
-        let manifest = FontManifest::new()
+        let mut manifest = FontManifest::new()
             .with_face(FontFaceRecord {
                 role: FontRole::Primary,
                 family: "DejaVu Sans".into(),
@@ -69,6 +70,9 @@ impl TextAuthority {
                 covers_han: false,
             })
             .map_err(value)?;
+        for face in &self.query_faces {
+            manifest = manifest.with_face(face.clone()).map_err(value)?;
+        }
         self.replace(&manifest)?;
         self.primary = Some(key);
         Ok(true)
@@ -99,11 +103,67 @@ impl TextAuthority {
                 })
                 .map_err(value)?;
         }
+        for face in &self.query_faces {
+            if !manifest.faces().contains(face) {
+                manifest = manifest.with_face(face.clone()).map_err(value)?;
+            }
+        }
         if service.fonts() == manifest.faces() {
             return Ok(false);
         }
         self.replace(&manifest)?;
         Ok(true)
+    }
+    pub(crate) fn declared_font_height(
+        &mut self,
+        font: MetricFont,
+        size: f64,
+        dpi: f64,
+    ) -> PyResult<Option<(f64, f64, f64)>> {
+        let (family, path, sha256, face_index, weight) = font;
+        let face = FontFaceRecord {
+            role: FontRole::Metrics,
+            family,
+            path: path.into(),
+            sha256,
+            face_index,
+            weight,
+            license: "caller-provided licensed font".into(),
+            covers_han: false,
+        };
+        let service = self
+            .service
+            .as_ref()
+            .ok_or_else(|| value("Figure fonts not configured"))?;
+        let position = service.fonts().iter().position(|existing| {
+            existing.path == face.path
+                && existing.sha256 == face.sha256
+                && existing.face_index == face.face_index
+        });
+        let position = if let Some(position) = position {
+            position
+        } else {
+            let mut manifest = FontManifest::new();
+            for old in service.fonts() {
+                manifest = manifest.with_face(old.clone()).map_err(value)?;
+            }
+            let position = manifest.faces().len();
+            manifest = manifest.with_face(face.clone()).map_err(value)?;
+            let add_record = !self.query_faces.contains(&face);
+            if add_record {
+                self.query_faces.try_reserve(1).map_err(value)?;
+            }
+            self.replace(&manifest)?;
+            if add_record {
+                self.query_faces.push(face);
+            }
+            position
+        };
+        Ok(self
+            .service_mut()?
+            .declared_font_height_metrics(position, style(size, dpi))
+            .map_err(value)?
+            .map(|font| (font.ascent, font.descent, font.gap)))
     }
     fn replace(&mut self, manifest: &FontManifest) -> PyResult<()> {
         let generation = self

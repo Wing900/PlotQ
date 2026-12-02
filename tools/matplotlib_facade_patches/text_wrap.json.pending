@@ -1,0 +1,9 @@
+{
+  "file": "matplotlib/text.py",
+  "methods": {
+    "Text._get_wrapped_text": "from matplotlib_gx.facade_text_wrap import get_wrapped_text\nreturn get_wrapped_text(self)",
+    "Text._get_wrap_line_width": "from matplotlib_gx.facade_text_wrap import get_wrap_line_width\nreturn get_wrap_line_width(self)",
+    "Text._get_dist_to_box": "from matplotlib_gx.facade_text_wrap import get_dist_to_box\nreturn get_dist_to_box(self, rotation, x0, y0, figure_box)",
+    "Text._get_rendered_text_width": "from matplotlib_gx.facade_text_wrap import get_rendered_text_width\nreturn get_rendered_text_width(self, text)"
+  }
+}

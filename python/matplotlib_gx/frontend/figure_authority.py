@@ -6,6 +6,7 @@ class FigureAuthority:
     def __init__(self, session):
         self.session = session
         self.views = {}
+        self.font_identities = {}
 
     def view(self, artist, kind):
         if artist not in self.views:

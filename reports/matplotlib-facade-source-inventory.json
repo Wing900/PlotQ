@@ -143,6 +143,21 @@
       "path": "matplotlib/axes/_base.py",
       "sha256": "ceff4d2fa9bd99eb1451a27812bef343902384dd592a9b8482f31b2eac55f36b",
       "symbols": {
+        "_AxesBase._unstale_viewLim": {
+          "line": 906,
+          "end_line": 918,
+          "source_sha256": "2d3c7e7a46446aae5a65c58e58539a64cd58b815df8d58f1b3b3ac796672c0f1"
+        },
+        "_AxesBase.apply_aspect": {
+          "line": 1982,
+          "end_line": 2144,
+          "source_sha256": "989064c1c5acb2401da239414ea3641114f6520b74ea6626b520b672f33d0faf"
+        },
+        "_AxesBase.autoscale_view": {
+          "line": 3092,
+          "end_line": 3229,
+          "source_sha256": "192c7acd6cd2e0b24c9706b0d3b7a4266478f24d903a8254cbe3304137298e7c"
+        },
         "_AxesBase._update_title_position": {
           "line": 3231,
           "end_line": 3304,

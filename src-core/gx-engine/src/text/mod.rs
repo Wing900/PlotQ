@@ -50,6 +50,7 @@ mod numeric;
 mod raster;
 mod scientific;
 pub mod line_layout;
+pub mod wrapping;
 mod service;
 mod types;
 

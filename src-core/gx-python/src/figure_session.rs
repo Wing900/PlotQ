@@ -161,6 +161,32 @@ impl NativeFigureSession {
         crate::axis_layout_protocol::query(py, declaration)
     }
     #[cfg(feature = "text")]
+    fn wrap_text(
+        slf: PyRef<'_, Self>,
+        text: &str,
+        width: f64,
+        measure: &Bound<'_, PyAny>,
+    ) -> PyResult<String> {
+        slf.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .ensure_open()?;
+        // Release both RefCell and PyO3 receiver borrows before user callbacks.
+        drop(slf);
+        crate::text_wrapping_protocol::wrap(text, width, measure)
+    }
+    #[cfg(feature = "text")]
+    fn compose_text(
+        &self,
+        description: &Bound<'_, PyDict>,
+    ) -> PyResult<crate::text_composition_protocol::CompositionOutput> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .ensure_open()?;
+        crate::text_composition_protocol::query(description)
+    }
+    #[cfg(feature = "text")]
     fn configure_fonts(&self, font_file: String, font_sha256: String) -> PyResult<()> {
         let text = self.text_authority()?;
         crate::text_authority::borrow_text(&text)?.configure_primary(font_file, font_sha256)?;
@@ -179,6 +205,16 @@ impl NativeFigureSession {
     fn measure_text(&self, text: &str, size_points: f64, dpi: f64) -> PyResult<(f64, f64, f64)> {
         let owner = self.text_authority()?;
         crate::text_authority::borrow_text(&owner)?.measure_text(text, size_points, dpi)
+    }
+    #[cfg(feature = "text")]
+    fn declared_font_height(
+        &self,
+        font: crate::text_authority::MetricFont,
+        size_points: f64,
+        dpi: f64,
+    ) -> PyResult<Option<(f64, f64, f64)>> {
+        let text = self.text_authority()?;
+        crate::text_authority::borrow_text(&text)?.declared_font_height(font, size_points, dpi)
     }
     #[cfg(feature = "text")]
     fn font_height_metrics(&self, size_points: f64, dpi: f64) -> PyResult<(f64, f64, f64)> {

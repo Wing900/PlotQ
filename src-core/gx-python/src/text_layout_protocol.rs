@@ -3,10 +3,7 @@ use crate::protocol::{required, value};
 use crate::text_authority::{TextAuthority, style};
 use matplotlib_gx_core::text::{
     ScientificFamily,
-    line_layout::{
-        self, FontHeight, HorizontalAlignment as H, LineLayoutOptions, LineMeasurement,
-        LineSpacing, RotationMode as R, VerticalAlignment as V,
-    },
+    line_layout::{self, FontHeight, LineMeasurement},
 };
 use pyo3::{prelude::*, types::PyDict};
 
@@ -18,15 +15,6 @@ pub(crate) type TextLayoutOutput = (
     [f64; 2],
     Vec<Option<(f64, f64, f64, ScientificGlyphs)>>,
 );
-
-fn horizontal(value_: &str) -> PyResult<H> {
-    match value_ {
-        "left" => Ok(H::Left),
-        "center" => Ok(H::Center),
-        "right" => Ok(H::Right),
-        _ => Err(value("unknown horizontal alignment")),
-    }
-}
 
 impl TextAuthority {
     pub(crate) fn font_height_metrics_impl(
@@ -65,32 +53,7 @@ impl TextAuthority {
                     .ok_or_else(|| value("invalid metric character"))
             })
             .collect::<PyResult<Vec<_>>>()?;
-        let horizontal_ = required(d, "ha")?.extract::<String>()?;
-        let multi = required(d, "malign")?.extract::<String>()?;
-        let vertical = match required(d, "va")?.extract::<String>()?.as_str() {
-            "top" => V::Top,
-            "bottom" => V::Bottom,
-            "center" => V::Center,
-            "baseline" => V::Baseline,
-            "center_baseline" => V::CenterBaseline,
-            _ => return Err(value("unknown vertical alignment")),
-        };
-        let mode = match required(d, "mode")?.extract::<String>()?.as_str() {
-            "default" => R::Default,
-            "anchor" => R::Anchor,
-            "xtick" => R::XTick,
-            "ytick" => R::YTick,
-            _ => return Err(value("unknown rotation mode")),
-        };
-        let spacing: Option<f64> = required(d, "spacing")?.extract()?;
-        let options = LineLayoutOptions {
-            angle: required(d, "angle")?.extract()?,
-            horizontal: horizontal(&horizontal_)?,
-            vertical,
-            multiline: horizontal(&multi)?,
-            rotation_mode: mode,
-            spacing: spacing.map_or(LineSpacing::Normal, LineSpacing::Multiple),
-        };
+        let options = crate::text_layout_options::decode(d)?;
         let text_style = style(size, dpi);
         let service = self
             .service

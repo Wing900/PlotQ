@@ -1,0 +1,7 @@
+{
+  "wrap_cases": 42,
+  "geometry_cases": 42,
+  "callback_order": true,
+  "callback_error_identity": true,
+  "reentrant_close": true
+}

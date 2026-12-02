@@ -28,7 +28,7 @@ TARGETS = {
         'XAxis': ['_update_label_position', '_update_offset_text_position'],
         'YAxis': ['_update_label_position', '_update_offset_text_position'],
     },
-    'matplotlib/axes/_base.py': {'_AxesBase': ['_update_title_position']},
+    'matplotlib/axes/_base.py': {'_AxesBase': ['_update_title_position', 'apply_aspect', '_unstale_viewLim', 'autoscale_view']},
     'matplotlib/spines.py': {'Spine': ['get_window_extent']},
     'matplotlib/text.py': {'Text': ['_get_layout']},
     'matplotlib/colors.py': {

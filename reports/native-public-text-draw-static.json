@@ -1,0 +1,6 @@
+{
+  "matplotlib": "3.11.2+gx.4",
+  "frames": 6,
+  "exact_pixels": true,
+  "oracle_sha256": "4320a6bf27d83b59154c3a3043ab95cc5afdb2fef21d9c08706bdd91c5accb09"
+}

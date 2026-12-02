@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/text.py",
+  "methods": {
+    "Text._get_layout": "from matplotlib_gx.facade_text import get_layout\nreturn get_layout(self, renderer)"
+  }
+}

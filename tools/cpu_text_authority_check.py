@@ -48,6 +48,15 @@ def main():
     assert session.text_stats()['font_generation']==second
     scientific=a.measure_scientific(r'$\mathdefault{1.2\times10^{-3}}$',12.,'dejavusans',chains['dejavusans'])
     assert scientific[0]>0 and scientific[3]
+    if hasattr(session,'declared_font_height'):
+        from matplotlib_gx.frontend.font_declarations import identity
+        extra=font_manager.findfont('DejaVu Sans Mono')
+        assert session.declared_font_height(identity(extra,{}),12.,72.) is not None
+        generation=session.text_stats()['font_generation']
+        assert generation>second
+        session.configure_scientific_fonts(records)
+        assert session.text_stats()['font_generation']==generation
+        assert a.measure_scientific(r'$\mathdefault{1.2\times10^{-3}}$',12.,'dejavusans',chains['dejavusans'])==scientific
     renderer_queries=False
     if hasattr(_native,'FigureRenderer'):
         lines=_native.LineSession()
@@ -79,6 +88,7 @@ def main():
     report=dict(native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),
         cpu_queries=True,font_transaction=True,independent_dpi=True,shared_shape_cache=True,
         renderer_queries=renderer_queries,gpu_target_created=False,close_lifetime=True)
+    report['query_faces_preserve_scientific_indices']=hasattr(session,'declared_font_height')
     args.report.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps(report,indent=2))
 

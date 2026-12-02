@@ -56,7 +56,8 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
         self.mpl_connect('scroll_event', self._gx_scroll3d)
         self._gx_font = font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans"))
         self._gx_font_hash = hashlib.sha256(Path(self._gx_font).read_bytes()).hexdigest()
-        self._gx_metric_font_identities = {}
+        from .figure_authority import authority
+        self._gx_metric_font_identities = authority(self.figure).font_identities
         self._gx_metric_signature = None
 
     def _configure(self):

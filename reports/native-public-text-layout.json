@@ -1,0 +1,7 @@
+{
+  "matplotlib": "3.11.2",
+  "actual_renderer": "Agg hinting retained",
+  "cases": 1440,
+  "native_sha256": "8f458eaec05f57b76153d42e88c526a0ea0523a8179b0ba696bf7d684b8a37b8",
+  "status": "direct public provider parity; static recipe not yet enabled"
+}

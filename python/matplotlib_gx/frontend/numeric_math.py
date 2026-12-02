@@ -1,10 +1,9 @@
 """Restricted scientific vectors from the shared native text service."""
 from collections import namedtuple
-import hashlib
-from pathlib import Path
 import matplotlib as mpl
 from matplotlib import font_manager
 from .errors import UnsupportedProfileError
+from .font_declarations import identity
 
 VectorParse = namedtuple("VectorParse", "width height depth glyphs rects")
 
@@ -19,16 +18,9 @@ def declarations(identity_cache):
 
     def face(spec):
         path = font_manager.findfont(spec)
-        stat = Path(path).stat()
-        stamp = (stat.st_size, stat.st_mtime_ns)
-        cached = identity_cache.get(path)
-        if cached is None or cached[0] != stamp:
-            prop = font_manager.FontProperties(fname=path)
-            cached = (stamp, (prop.get_name(), path,
-                             hashlib.sha256(Path(path).read_bytes()).hexdigest(), 0, 400))
-            identity_cache[path] = cached
+        record = identity(path, identity_cache)
         if path not in by_path:
-            records.append(cached[1])
+            records.append(record)
             by_path[path] = len(records)  # Native primary occupies position 0.
         return by_path[path]
 

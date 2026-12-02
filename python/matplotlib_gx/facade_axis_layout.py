@@ -31,7 +31,7 @@ def _furniture(axis, primary=(), secondary=(), aligned_primary=(),
                   primary=list(map(_box, primary)), secondary=list(map(_box, secondary)),
                   aligned_primary=list(map(_box, aligned_primary)),
                   aligned_secondary=list(map(_box, aligned_secondary)),
-                  offset_at_top=axis.axis_name == 'x' and axis._tick_position == 'top',
+                  offset_at_top=axis.axis_name == 'x' and getattr(axis, '_tick_position', 'bottom') == 'top',
                   label_pad_pt=axis.labelpad, offset_pad_pt=axis.OFFSETTEXTPAD,
                   dpi=axis.get_figure(root=True).dpi)
 

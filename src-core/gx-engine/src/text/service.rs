@@ -271,6 +271,34 @@ impl TextService {
     }
 
     /// Font-wide OS/2 typographic metrics, falling back to hhea, in pixels.
+    /// Return the declared face's table metrics without shaping fallback.
+    /// A renderer may apply its own `lp` measurement when both tables are absent.
+    pub fn declared_font_height_metrics(
+        &mut self,
+        position: usize,
+        style: TextStyle,
+    ) -> Result<Option<super::line_layout::FontHeight>, TextError> {
+        self.validate_request("", style)?;
+        if position >= self.fonts.faces().len() {
+            return Err(TextError::FontFaceMissing {
+                role: "metrics".into(),
+                face_index: 0,
+            });
+        }
+        Ok(self
+            .fonts
+            .vertical_units_at(position)
+            .map(|([ascent, descent, gap], units)| {
+                let scale = 1. / f64::from(units) * style.font_size_pt * style.dpi / 72.;
+                super::line_layout::FontHeight {
+                    ascent: f64::from(ascent) * scale,
+                    descent: -f64::from(descent) * scale,
+                    gap: f64::from(gap) * scale,
+                }
+            }))
+    }
+
+    /// Font-wide OS/2 typographic metrics, falling back to hhea, in pixels.
     /// The byte source is the same verified primary used by line shaping.
     pub fn font_height_metrics(
         &mut self,

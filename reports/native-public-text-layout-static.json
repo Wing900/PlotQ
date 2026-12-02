@@ -1,0 +1,12 @@
+{
+  "matplotlib": "3.11.2+gx.4",
+  "actual_renderer": "Agg hinting retained",
+  "cases": 1440,
+  "native_sha256": "6c3d85307fdb85bc957457e86770e1a949d842fb19a5201bd36ab65a17d50f66",
+  "status": "static public Text method parity",
+  "wheels": {
+    "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "a5d6d740786079d41900d62bede3459158911497e136871dc7f0ecf12b2a5b11",
+    "matplotlib-3.11.2+gx.4-cp312-cp312-win_amd64.whl": "70eff612420398085ec5dfccb1e577e093b1fd838bbfd56abb9dba9c488d5bfe"
+  },
+  "oracle_sha256": "ebeb67d54ff4ae974874fd417f00ef18f02edbd4934682f4dad2a958bb0566b2"
+}

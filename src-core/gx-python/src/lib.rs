@@ -11,9 +11,15 @@ mod axis_tick_protocol;
 #[cfg(feature = "text")]
 mod text_authority;
 #[cfg(feature = "text")]
+mod text_layout_options;
+#[cfg(feature = "text")]
+mod text_composition_protocol;
+#[cfg(feature = "text")]
 mod text_layout_protocol;
 #[cfg(feature = "text")]
 mod text_scientific_protocol;
+#[cfg(feature = "text")]
+mod text_wrapping_protocol;
 mod bindings;
 mod camera_protocol;
 mod navigation_protocol;
@@ -59,6 +65,8 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
+    #[cfg(feature = "text")]
+    module.add_function(wrap_pyfunction!(text_wrapping_protocol::text_wrap_geometry,module)?)?;
     #[cfg(feature = "render")]
     module.add_class::<collections::CollectionSession>()?;
     #[cfg(feature = "render")]

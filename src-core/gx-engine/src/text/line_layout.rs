@@ -153,10 +153,7 @@ pub fn compose_lines(
         return Err(LineLayoutError::NumericLimit);
     }
     let angle = options.angle.rem_euclid(360.);
-    if ![0., 90., 180., 270.].contains(&angle) {
-        return Err(LineLayoutError::UnsupportedRotation);
-    }
-    // Preserve upstream trigonometric rounding at quarter turns.
+    // Preserve upstream trigonometric rounding, including quarter turns.
     let (sin, cos) = angle.to_radians().sin_cos();
     let rotate = |[x, y]: [f64; 2]| {
         if angle == 0. {
@@ -216,10 +213,10 @@ pub fn compose_lines(
     let mut ha = options.horizontal;
     let mut va = options.vertical;
     if options.rotation_mode == RotationMode::XTick {
-        ha = HorizontalAlignment::Center;
+        ha = horizontal_for_tick_angle(angle, options.vertical);
     }
     if options.rotation_mode == RotationMode::YTick {
-        va = VerticalAlignment::Center;
+        va = vertical_for_tick_angle(angle, options.horizontal);
     }
     let offset = if options.rotation_mode == RotationMode::Anchor {
         rotate([
@@ -258,6 +255,43 @@ pub fn compose_lines(
         box_corner: corner,
         unrotated_size: [width, -y],
     })
+}
+
+fn horizontal_for_tick_angle(angle: f64, vertical: VerticalAlignment) -> HorizontalAlignment {
+    use HorizontalAlignment::{Center, Left, Right};
+    let bottom = vertical == VerticalAlignment::Bottom;
+    if angle <= 10.
+        || (85. ..=95.).contains(&angle)
+        || angle >= 350.
+        || (170. ..=190.).contains(&angle)
+        || (265. ..=275.).contains(&angle)
+    {
+        Center
+    } else if (angle > 10. && angle < 85.) || (angle > 190. && angle < 265.) {
+        if bottom { Left } else { Right }
+    } else if bottom {
+        Right
+    } else {
+        Left
+    }
+}
+fn vertical_for_tick_angle(angle: f64, horizontal: HorizontalAlignment) -> VerticalAlignment {
+    use VerticalAlignment::{Baseline, Center, Top};
+    let left = horizontal == HorizontalAlignment::Left;
+    if angle <= 10.
+        || angle >= 350.
+        || (170. ..=190.).contains(&angle)
+        || (80. ..=100.).contains(&angle)
+        || (260. ..=280.).contains(&angle)
+    {
+        Center
+    } else if (angle > 190. && angle < 260.) || (angle > 10. && angle < 80.) {
+        if left { Baseline } else { Top }
+    } else if left {
+        Top
+    } else {
+        Baseline
+    }
 }
 
 fn horizontal(alignment: HorizontalAlignment, min: f64, max: f64) -> f64 {
