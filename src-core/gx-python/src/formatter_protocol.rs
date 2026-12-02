@@ -1,0 +1,175 @@
+//! Ephemeral formatter phase products; no Figure/session state or cache.
+use crate::protocol::{required, value};
+use matplotlib_gx_core::{
+    numeric::Precision,
+    solve::axis::formatter_stages::{self as stages, Difference, Normalized, Stage, StageError},
+};
+use pyo3::{
+    exceptions::{PyOverflowError, PyTypeError, PyValueError},
+    prelude::*,
+    types::PyDict,
+};
+
+#[derive(Clone)]
+enum Product {
+    Difference(Difference),
+    Normalized(Normalized),
+}
+
+#[pyclass(frozen, module = "matplotlib_gx._native")]
+struct FormatterStageProduct {
+    product: Product,
+}
+
+fn error(error: StageError) -> PyErr {
+    match error {
+        StageError::MathDomain => PyValueError::new_err("math domain error"),
+        StageError::NanInteger => PyValueError::new_err("cannot convert float NaN to integer"),
+        StageError::InfiniteInteger => {
+            PyOverflowError::new_err("cannot convert float infinity to integer")
+        }
+        StageError::PowerOverflow => PyOverflowError::new_err((34, "Result too large")),
+        StageError::EmptyMaximum => PyValueError::new_err(
+            "zero-size array to reduction operation maximum which has no identity",
+        ),
+        StageError::IntegerStorage => PyValueError::new_err("invalid integer storage"),
+    }
+}
+fn output<'py, T>(
+    py: Python<'py>,
+    stage: Stage<T>,
+    write: impl FnOnce(&Bound<'py, PyDict>, T) -> PyResult<()>,
+) -> PyResult<Bound<'py, PyDict>> {
+    let out = PyDict::new(py);
+    out.set_item(
+        "diagnostics",
+        stage
+            .diagnostics
+            .iter()
+            .map(|e| (e.operation, e.flags.bits(), e.ignored_flags.bits()))
+            .collect::<Vec<_>>(),
+    )?;
+    match stage.result {
+        Ok(product) => write(&out, product)?,
+        Err(terminal) => out.set_item("error", error(terminal).value(py))?,
+    }
+    Ok(out)
+}
+fn write_product(out: &Bound<'_, PyDict>, product: Product) -> PyResult<()> {
+    out.set_item(
+        "product",
+        Py::new(out.py(), FormatterStageProduct { product })?,
+    )
+}
+
+pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
+    let stage: String = required(d, "stage")?.extract()?;
+    match stage.as_str() {
+        "subtract" => {
+            let dtype: String = required(d, "dtype")?.extract()?;
+            if dtype == "bool" {
+                return Err(PyTypeError::new_err(
+                    "numpy boolean subtract, the `-` operator, is not supported, use the bitwise_xor, the `^` operator, or the logical_xor function instead.",
+                ));
+            }
+            if let Some(bits) = dtype
+                .strip_prefix("uint")
+                .or_else(|| dtype.strip_prefix("int"))
+            {
+                let bits: u32 = bits.parse().map_err(|_| value("invalid integer dtype"))?;
+                if !matches!(bits, 8 | 16 | 32 | 64) {
+                    return Err(value("invalid integer dtype"));
+                }
+                let signed = dtype.starts_with("int");
+                let raw_offset = required(d, "offset")?;
+                let bounds_error = || {
+                    PyOverflowError::new_err(format!(
+                        "Python integer {} out of bounds for {dtype}",
+                        raw_offset
+                    ))
+                };
+                let weak: bool = required(d, "weak_offset")?.extract()?;
+                let conversion_error = || {
+                    PyOverflowError::new_err(if bits == 64 {
+                        "int too big to convert"
+                    } else {
+                        "Python int too large to convert to C long"
+                    })
+                };
+                let offset: i128 = raw_offset.extract().map_err(|_| conversion_error())?;
+                if weak {
+                    let intermediate_bits = if bits == 64 {
+                        64
+                    } else {
+                        std::os::raw::c_long::BITS
+                    };
+                    let intermediate_signed = signed || bits < 32 || offset < 0;
+                    if !stages::integer_fits(offset, intermediate_bits, intermediate_signed) {
+                        return Err(conversion_error());
+                    }
+                }
+                if weak && !stages::integer_fits(offset, bits, signed) {
+                    return Err(bounds_error());
+                }
+                let source = required(d, "locations")?;
+                let input_kind: String = source.getattr("dtype")?.getattr("kind")?.extract()?;
+                let locations: Vec<i128> = if input_kind == "b" {
+                    source
+                        .try_iter()?
+                        .map(|v| Ok(i128::from(v?.is_truthy()?)))
+                        .collect::<PyResult<_>>()?
+                } else {
+                    source.extract()?
+                };
+                return output(
+                    d.py(),
+                    stages::subtract_integers(&locations, offset, bits, signed),
+                    |out, v| write_product(out, Product::Difference(v)),
+                );
+            }
+            let locations: Vec<f64> = required(d, "locations")?.extract()?;
+            let offset: f64 = required(d, "offset")?.extract()?;
+            let precision = match dtype.as_str() {
+                "float16" => Precision::F16,
+                "float32" => Precision::F32,
+                "float64" => Precision::F64,
+                _ => {
+                    return Err(value("unsupported scalar stage dtype"));
+                }
+            };
+            output(
+                d.py(),
+                stages::subtract(&locations, offset, precision),
+                |out, v| write_product(out, Product::Difference(v)),
+            )
+        }
+        "normalize" => {
+            let input = required(d, "product")?;
+            let product: PyRef<'_, FormatterStageProduct> = input.extract()?;
+            let Product::Difference(difference) = &product.product else {
+                return Err(value("expected subtraction product"));
+            };
+            output(
+                d.py(),
+                stages::normalize(difference, required(d, "order")?.extract()?),
+                |out, v| write_product(out, Product::Normalized(v)),
+            )
+        }
+        "precision" => {
+            let input = required(d, "product")?;
+            let product: PyRef<'_, FormatterStageProduct> = input.extract()?;
+            let Product::Normalized(normalized) = &product.product else {
+                return Err(value("expected normalized product"));
+            };
+            output(
+                d.py(),
+                stages::precision(normalized, required(d, "trim")?.extract()?),
+                |out, digits| {
+                    out.set_item("plain", format!("%1.{digits}f"))?;
+                    out.set_item("math", format!("$\\mathdefault{{%1.{digits}f}}$"))
+                },
+            )
+        }
+        _ => Err(value("unknown scalar format stage")),
+    }
+}

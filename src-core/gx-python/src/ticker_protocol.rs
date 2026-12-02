@@ -16,6 +16,9 @@ pub(crate) fn ticker_query<'py>(
     declaration: &Bound<'py, PyDict>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let operation: String = required(declaration, "operation")?.extract()?;
+    if operation == "scalar_stage" {
+        return crate::formatter_protocol::query(declaration);
+    }
     if operation == "locator_prepare" {
         return crate::ticker_locator::prepare(declaration);
     }

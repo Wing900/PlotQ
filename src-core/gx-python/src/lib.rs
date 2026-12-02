@@ -45,6 +45,7 @@ mod images;
 mod protocol;
 mod ticker_protocol;
 mod ticker_locator;
+mod formatter_protocol;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
