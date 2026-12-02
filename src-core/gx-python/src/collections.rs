@@ -10,6 +10,8 @@ use pyo3::exceptions::{PyKeyError, PyMemoryError, PyRuntimeError, PyTypeError, P
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
 
+mod marker_selection;
+
 type Rgba = (u8, u8, u8, u8);
 
 #[derive(Clone, Copy)]
@@ -34,6 +36,20 @@ pub(crate) struct CollectionSession {
 
 #[pymethods]
 impl CollectionSession {
+    /// Select and compact finite marker coordinates without Python path solving.
+    fn select_markers<'py>(
+        &self,
+        py: Python<'py>,
+        points: PyReadonlyArray2<'py, f64>,
+        mode: &str,
+        parameters: &Bound<'py, PyAny>,
+        affine: [f64; 6],
+        axes_size: [f64; 2],
+    ) -> PyResult<Bound<'py, PyArray2<f64>>> {
+        self.require_open()?;
+        marker_selection::select(py, points, mode, parameters, affine, axes_size)
+    }
+
     #[new]
     #[pyo3(signature = (max_collections=None, max_points=None))]
     fn new(max_collections: Option<usize>, max_points: Option<usize>) -> Self {

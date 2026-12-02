@@ -26,6 +26,22 @@ cargo test --locked -p matplotlib-gx-core --lib geometry::markevery
 ```
 
 Additional assertions cover negative slices, mask/index errors, equal-distance
-ties, coincident vertices and nonfinite filtering. The core module is a C5
-component; `frontend/artists/linemarker.py` still uses the old sampler until C7
-integration. These checks do not establish frontend deletion or performance.
+ties, coincident vertices and nonfinite filtering.
+
+The CollectionSession bridge now accepts sampling declarations and returns an
+owned compact coordinate array. `frontend/artists/linemarker.py` delegates
+selection and finite filtering to it; its official `_mark_every_path` import and
+call are deleted. Python preserves slice/index type extraction (including huge
+integer slice endpoints), object identity and update dependency keys.
+
+Wheel verification used SHA-256
+`c92591c2fe3050c8900cb99778c256c9d355702cb9ea82e931cbab8d97ef9581`, built with
+the concurrent C6 camera integration. `tests/python/native_marker_selection.py`
+passed four tests: typed selectors/strides/ownership, errors/ties, close, and
+first draw plus data/range/style/DPI/steady redraw with the old official sampler
+poisoned. The existing `test_2d_c07_product.py` suite passed all 16 tests.
+
+Remaining C3/C5/C7 work includes replacing the nonaffine TransformedPath input,
+native source residency to avoid repeated boundary copies on changed selection,
+and eliminating Python array-key scans. This partial entry integration does not
+establish full frontend deletion or the performance gate.
