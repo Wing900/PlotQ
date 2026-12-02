@@ -3,6 +3,7 @@ import logging
 from matplotlib.transforms import Bbox
 from .facade import _scale
 from .frontend.figure_authority import authority
+from .frontend.scale_transforms import apply as transform_values
 
 _log = logging.getLogger('matplotlib.axes._base')
 
@@ -39,7 +40,7 @@ def apply_aspect(axes, position=None):
         for axis, scale, bounds in zip(axis_objects, scales, (axes.get_xbound, axes.get_ybound)):
             pair = bounds()
             if scale['kind'] == 'user_transformed':
-                pair = axis.get_transform().transform(pair)
+                pair = transform_values(axis.get_transform(), pair)
             pairs.append(pair)
         declaration.update(scales=scales, view=pairs,
                            clip=[getattr(axis.get_transform(), '_clip', False)
@@ -63,7 +64,7 @@ def apply_aspect(axes, position=None):
     data = [axes.dataLim.intervalx, axes.dataLim.intervaly]
     for index, (axis, scale) in enumerate(zip(axis_objects, declaration['scales'])):
         if scale['kind'] == 'user_transformed':
-            data[index] = axis.get_transform().transform(data[index])
+            data[index] = transform_values(axis.get_transform(), data[index])
     if all(declaration['shared']):
         raise RuntimeError("set_aspect(..., adjustable='datalim') or axis('equal') are not allowed when both axes are shared.  Try set_aspect(..., adjustable='box').")
     declaration.update(operation='solve', data=data)
@@ -75,5 +76,5 @@ def apply_aspect(axes, position=None):
     if result['fixed_limit_overridden'] is not None:
         _log.warning('Ignoring fixed %s limits to fulfill fixed data aspect with adjustable data limits.', 'xy'[index])
     if declaration['scales'][index]['kind'] == 'user_transformed':
-        limits = axis_objects[index].get_transform().inverted().transform(limits)
+        limits = transform_values(axis_objects[index].get_transform(), limits, inverse=True)
     (axes.set_xbound, axes.set_ybound)[index](limits)

@@ -22,3 +22,6 @@ pub mod scatter3d;
 
 #[cfg(test)]
 mod layout_tests;
+
+/// Directed transformed corner reductions.
+pub mod bounds;

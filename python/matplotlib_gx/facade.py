@@ -3,6 +3,7 @@ import math
 import numpy as np
 from matplotlib import scale as mscale
 from .frontend.figure_authority import authority
+from .frontend.scale_transforms import apply as transform_values
 
 PROVIDER_ABI = 1
 
@@ -15,6 +16,11 @@ def _scale(axis):
     try:
         kind = kinds[type(scale)]
     except KeyError:
+        return dict(kind='user_transformed')
+    from .frontend.scale_transforms import declaration
+    transform = getattr(scale, '_transform', None)
+    if ('get_transform' in vars(axis) or 'get_transform' in vars(scale)
+            or (transform is not None and declaration(transform) is None)):
         return dict(kind='user_transformed')
     result = dict(kind=kind)
     for name in dict(log=('base',), symlog=('base', 'linthresh', 'linscale'),
@@ -33,7 +39,7 @@ def get_proj(axes):
         values = getattr(axes, 'get_'+name+'lim3d')()
         if scale['kind'] == 'user_transformed':
             # Explicit user extension callback; built-in transforms stay native.
-            values = axis.get_transform().transform(values)
+            values = transform_values(axis.get_transform(), values)
         limits.append(values)
     query = owner.session.query_standard_camera(dict(
         limits=limits, scales=scales,

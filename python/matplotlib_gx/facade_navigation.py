@@ -4,6 +4,7 @@ import warnings
 from matplotlib import rcParams
 from .facade import _scale
 from .frontend.figure_authority import authority
+from .frontend.scale_transforms import apply as transform_values
 
 
 def _owner(axes):
@@ -27,7 +28,7 @@ def _state(axes, *, read_limits=True):
             values = getattr(axes, 'get_'+name+'lim3d')()
             reversed_bounds[index] = values[0] > values[1]
             if scale['kind'] == 'user_transformed':
-                values = axis.get_transform().transform(values)
+                values = transform_values(axis.get_transform(), values)
             limits.append(values)
     return owner, dict(view=view, limits=limits, scales=scales, bounds_reversed=reversed_bounds,
         minpos=[axes.xy_dataLim.minposx, axes.xy_dataLim.minposy, axes.zz_dataLim.minposx],
@@ -41,7 +42,7 @@ def _apply(axes, limits, *, auto=None):
     custom=[_scale(axis)['kind']=='user_transformed' for axis in axis_objects]
     for index,axis in enumerate(axis_objects):
         if custom[index]:
-            limits[index]=axis.get_transform().inverted().transform(limits[index])
+            limits[index]=transform_values(axis.get_transform(), limits[index], inverse=True)
     minimum=(axes.xy_dataLim.minposx,axes.xy_dataLim.minposy,axes.zz_dataLim.minposx)
     for index,axis in enumerate(axis_objects):
         if custom[index]:
@@ -163,5 +164,5 @@ def calc_coord(axes, x, y, renderer=None):
     location=result['point']
     for index,axis in enumerate((axes.xaxis,axes.yaxis,axes.zaxis)):
         if _scale(axis)['kind']=='user_transformed':
-            location[index]=axis.get_transform().inverted().transform([location[index]])[0]
+            location[index]=transform_values(axis.get_transform(), [location[index]], inverse=True)[0]
     return np.asarray(location),result['pane']

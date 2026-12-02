@@ -423,8 +423,17 @@ impl ScalarSource {
         {
             precision = self.source.precision;
         }
+        let linear_boundary = config
+            .get_item("inverse_linear_boundary")?
+            .map(|value| value.extract::<f64>())
+            .transpose()?;
         let samples = kind
-            .transformed_batch(&self.source.samples, inverse, masked_input)
+            .transformed_batch_with_boundary(
+                &self.source.samples,
+                inverse,
+                masked_input,
+                linear_boundary,
+            )
             .map_err(color_error)?;
         Ok(normalization::Normalized::samples(samples, precision))
     }

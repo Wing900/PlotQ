@@ -123,7 +123,7 @@ impl NativeFigureSession {
         let operation: String = crate::protocol::required(declaration, "operation")?.extract()?;
         match state.inputs.input(id).map_err(value)? {
             Declaration::View(view)
-                if operation == "event_point"
+                if matches!(operation.as_str(), "event_point" | "event_bounds")
                     || view.kind == matplotlib_gx_core::model::composition::ViewKind::Scene3d => {}
             _ => return Err(value("navigation requires a live scene3d view")),
         }

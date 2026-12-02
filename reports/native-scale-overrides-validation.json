@@ -1,0 +1,37 @@
+{
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-scale-overrides\\hook-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "24ea5eb031edd9e7f9bff9fed67bf909490851dc5b8e3fa55e5a7f3bbc67e257",
+  "source_sha256": {
+    "src-core/gx-engine/src/solve/bounds.rs": "7eae07bd2110333338ef21198b5e2281f800e42956fa8673cdf02e35914fa950",
+    "src-core/gx-engine/src/solve/mod.rs": "40ff49f5cdab4122f1cf4b541f5323e904c4c15377ef1db2ac68c9e6bf729d09",
+    "src-core/gx-engine/src/solve/scale/builtin.rs": "8d833f98260c7b54bba7f038e818ee3ae2c283788f36fa27ff8c1f71961d2d33",
+    "src-core/gx-engine/src/color/transform.rs": "2cc40de7f98da3fb30830462571df39f9cd935315f80bf53edc21a3a6d96bfe6",
+    "src-core/gx-python/src/color_mapping.rs": "4fe335185089e60be74c37a472b20cb1d800a23181cf8dec7b1d909aad8ae831",
+    "src-core/gx-python/src/navigation_protocol.rs": "72171499905b2bec25953646a71c2febeff17368c7b4d1c4b007a64670c918a0",
+    "src-core/gx-python/src/figure_session.rs": "96c7fe51ba1697a7d7ea9cdba895be1aa243d8d1fdab69b423d035af3a82048e",
+    "python/matplotlib_gx/frontend/scale_transforms.py": "421e7e64f17ece4c4b21f61292b29c161bfbae7e6731e3620a65a7d3a0c5f404",
+    "python/matplotlib_gx/facade.py": "32da61d6cbf9c726dd155912993eb53a59d2b9c2fa5fe90d549c1917fc8d8427",
+    "python/matplotlib_gx/facade_aspect.py": "27b999951eecbafc6abb89e1384425e75f464b4b72fee67f58cf59eb98d89480",
+    "python/matplotlib_gx/facade_navigation.py": "c660d9edf47b31075a463f4b61e14716da43721639cfcb53ed4d058a8dcb2836",
+    "python/matplotlib_gx/facade_events.py": "4c843b98b629fa95f45b8fb45362e22d4cc5e189fe886daec666c344bf7da0b0",
+    "tools/scale_override_oracle.py": "833cb85f2839c51c5cde5d44e1180cd66a60b78fc83decc3476176e544e56bee",
+    "tools/scale_caller_oracle.py": "6d1433fda9920722b9501e2229d77f7350673e9a03246ccbe31d79815cbcc8ce",
+    "tests/fixtures/scale-overrides.json": "fa3c87c16341e380a1eff44093dbabf6bb3c03667de827e3c6ceb70cecce259e",
+    "tests/fixtures/scale-callers.json": "2f5dec89334c3960a5d3a4176509cf142394cbdfc24d35facd754fbb09f9b1d2",
+    "tests/python/native_scale_overrides.py": "0b5ad897203a6096f26c7e27062e36715187bae5c0eff7e3dedca22fb2ccdd14"
+  },
+  "validation": {
+    "override_cases": 720,
+    "artist_cases": 180,
+    "contracts": 5,
+    "scale_regression_tests": 3,
+    "camera_tests": 4,
+    "aspect_cases": 160,
+    "navigation_cases": 78,
+    "event_cases": 290,
+    "event_points": 2320,
+    "bounds_core_tests": 1,
+    "strict_clippy": true
+  },
+  "matplotlib_source_site": "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-facade-autoscale/site"
+}

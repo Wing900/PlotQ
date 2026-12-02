@@ -10,6 +10,17 @@ impl NormKind {
         inverse: bool,
         masked_input: bool,
     ) -> Result<Vec<Sample>, ColorError> {
+        self.transformed_batch_with_boundary(samples, inverse, masked_input, None)
+    }
+
+    /// Evaluate with a callback-provided inverse symmetric-log linear boundary.
+    pub fn transformed_batch_with_boundary(
+        &self,
+        samples: &[Sample],
+        inverse: bool,
+        masked_input: bool,
+        linear_boundary: Option<f64>,
+    ) -> Result<Vec<Sample>, ColorError> {
         let linear = if let Self::SymLog {
             base,
             threshold,
@@ -18,7 +29,7 @@ impl NormKind {
         {
             let adjusted = scale / (1. - 1. / base);
             let boundary = if inverse {
-                threshold * adjusted
+                linear_boundary.unwrap_or(threshold * adjusted)
             } else {
                 threshold
             };
@@ -33,7 +44,29 @@ impl NormKind {
         samples
             .iter()
             .map(|&sample| {
-                let mut output = self.transformed(sample, inverse, masked_input)?;
+                let mut output = if inverse
+                    && linear_boundary.is_some()
+                    && let Self::SymLog {
+                        base,
+                        threshold,
+                        scale,
+                    } = *self
+                {
+                    let value = BuiltinTransform::SymLog {
+                        base,
+                        threshold,
+                        linear_scale: scale,
+                    }
+                    .inverse_data_with_linear_boundary(sample.value, linear_boundary)
+                    .map_err(|_| ColorError::NonInvertible)?;
+                    Sample {
+                        value,
+                        precision: Precision::F64,
+                        masked: sample.masked || (masked_input && !value.is_finite()),
+                    }
+                } else {
+                    self.transformed(sample, inverse, masked_input)?
+                };
                 if !masked_input && let Some((adjusted, boundary, all_inside)) = linear {
                     let p = sample.precision;
                     if sample.value.abs() <= boundary {

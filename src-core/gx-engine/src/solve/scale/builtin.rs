@@ -75,6 +75,16 @@ impl BuiltinTransform {
 
     /// Inverse metadata coordinates with IEEE outputs retained for the next API stage.
     pub fn inverse_data(self, value: f64) -> Result<f64, AxisError> {
+        self.inverse_data_with_linear_boundary(value, None)
+    }
+
+    /// Invert with an explicitly declared symmetric-log branch boundary.
+    /// User transform callbacks may supply this boundary before the native stage.
+    pub fn inverse_data_with_linear_boundary(
+        self,
+        value: f64,
+        linear_boundary: Option<f64>,
+    ) -> Result<f64, AxisError> {
         match self {
             Self::Separable(Scale::Linear) => Ok(value),
             Self::Separable(Scale::Log(log)) => Ok(log.base().powf(value)),
@@ -85,11 +95,13 @@ impl BuiltinTransform {
             } => {
                 self.forward(0.)?;
                 let adjustment = linear_scale / (1. - base.recip());
-                Ok(if value.abs() <= threshold * adjustment {
-                    value / adjustment
-                } else {
-                    value.signum() * threshold * base.powf(value.abs() / threshold - adjustment)
-                })
+                Ok(
+                    if value.abs() <= linear_boundary.unwrap_or(threshold * adjustment) {
+                        value / adjustment
+                    } else {
+                        value.signum() * threshold * base.powf(value.abs() / threshold - adjustment)
+                    },
+                )
             }
             Self::Asinh { width } => {
                 self.forward(0.)?;

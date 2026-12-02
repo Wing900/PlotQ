@@ -1,6 +1,8 @@
 """Native standard location-event inversion; explicit user transform callbacks."""
 from .facade import _scale
 from .frontend.figure_authority import authority
+from .frontend.scale_transforms import apply as transform_values
+import numpy as np
 
 
 def _standard_chain(axes):
@@ -31,15 +33,39 @@ def set_inaxes(event, axes, xy=None):
         limits=[[extents[0],extents[2]],[extents[1],extents[3]],[0.,1.]]
         scales=[dict(kind='linear') for _ in range(3)]
         if axes.name!='3d':
-            for index,axis in enumerate((axes.xaxis,axes.yaxis)):
-                scales[index]=_scale(axis)
-                if scales[index]['kind']=='user_transformed':
-                    limits[index]=axis.get_transform().transform(limits[index])
+            scales[:2]=[_scale(axis) for axis in (axes.xaxis,axes.yaxis)]
+        blended = axes.transScale._child
+        transforms = [getattr(blended, name, None) for name in ('_x','_y')]
+        transforms = [transform if transform is not None else axis.get_transform()
+                      for transform,axis in zip(transforms,(axes.xaxis,axes.yaxis))]
+        custom = (any(scale['kind']=='user_transformed' for scale in scales)
+                  or any('inverted' in vars(transform) for transform in transforms))
+        bbox = tuple(axes.bbox.extents)
+        inverses = None
+        if custom:
+            # Reuse the standard Artist's lazy transformed Bbox authority.
+            # Blended transforms call non_affine on four corner coordinates.
+            box = axes.transLimits._boxin
+            if box._invalid:
+                points=box._bbox.get_points()
+                corners=[[points[0,0],points[1,0],points[0,0],points[1,0]],
+                         [points[0,1],points[0,1],points[1,1],points[1,1]]]
+                transformed=transform_values(blended,np.asarray(corners).T)
+                values=[transformed[:,index] for index in (0,1)]
+                original=[[points[0,0],points[1,0]],[points[0,1],points[1,1]]]
+                bounds=owner.session.query_navigation(dict(operation='event_bounds',view=view,
+                    original=original,transformed=[np.ma.getdata(value) for value in values],
+                    masked=[np.ma.getmaskarray(value) for value in values]))['bounds']
+                box._points=np.asarray(bounds).T.copy()
+                box._invalid=0
+            points=box._points
+            limits[:2]=[[points[0,0],points[1,0]],[points[0,1],points[1,1]]]
+            scales=[dict(kind='linear') for _ in range(3)]
+            inverses=blended.inverted()
         location=owner.session.query_navigation(dict(operation='event_point',view=view,
-                  point=pixel,bbox=tuple(axes.bbox.extents),limits=limits,scales=scales))['point']
-        for index,axis in enumerate((axes.xaxis,axes.yaxis)):
-            if scales[index]['kind']=='user_transformed':
-                location[index]=axis.get_transform().inverted().transform([location[index]])[0]
+                  point=pixel,bbox=bbox,limits=limits,scales=scales))['point']
+        if inverses is not None:
+            location=transform_values(inverses,np.asarray([location]))[0]
         event.xdata,event.ydata=location
     except ValueError:
         pass

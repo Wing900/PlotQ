@@ -40,6 +40,15 @@ fn point(d: &Bound<'_, PyDict>, pixel: [f64; 2], inverse: bool) -> PyResult<[f64
 pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let operation: String = required(d, "operation")?.extract()?;
     let result = PyDict::new(py);
+    if operation == "event_bounds" {
+        let bounds = matplotlib_gx_core::solve::bounds::transformed_corners(
+            required(d, "original")?.extract()?,
+            required(d, "transformed")?.extract()?,
+            required(d, "masked")?.extract()?,
+        );
+        result.set_item("bounds", bounds)?;
+        return Ok(result);
+    }
     if operation == "event_point" {
         let scales = camera_protocol::scales(d)?;
         let limits = limits(d, scales)?;
