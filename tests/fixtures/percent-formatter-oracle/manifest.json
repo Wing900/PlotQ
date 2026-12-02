@@ -1,0 +1,7 @@
+{
+  "matplotlib": "3.11.2",
+  "source_sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+  "fixture_sha256": "46d2ac0d578f365b4c7990e2f26d6bba3fcf216e881ab3941c235915a9bfb18c",
+  "cases": 1440,
+  "labels": 11520
+}

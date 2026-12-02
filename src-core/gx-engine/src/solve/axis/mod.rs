@@ -17,6 +17,9 @@
 mod budget;
 pub use budget::TickBudget;
 
+mod plain_formatter;
+pub use plain_formatter::{PercentFormatter, PlainFormatter};
+
 mod logit;
 pub use logit::{LogitInterval, LogitLocator};
 
