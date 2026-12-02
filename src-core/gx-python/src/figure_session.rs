@@ -1,0 +1,213 @@
+//! CPU Figure authority, shared by standard queries and optional render targets.
+use crate::protocol::value;
+use matplotlib_gx_core::model::figure::{FigureInputs, declarations::Declaration};
+use pyo3::{prelude::*, types::PyDict};
+use std::{
+    cell::RefCell,
+    rc::Rc,
+    sync::atomic::{AtomicU64, Ordering},
+};
+pub(crate) const MAX_VIEWS: usize = 8192;
+pub(crate) const MAX_INPUTS: usize = MAX_VIEWS * 5;
+static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
+pub(crate) type SharedFigure = Rc<RefCell<FigureSessionState>>;
+pub(crate) struct FigureSessionState {
+    pub owner: u64,
+    pub inputs: FigureInputs<Declaration>,
+    closed: bool,
+}
+impl FigureSessionState {
+    pub(crate) fn create() -> PyResult<SharedFigure> {
+        let owner = NEXT_OWNER
+            .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
+            .map_err(|_| value("Figure owner identity exhausted"))?;
+        Ok(Rc::new(RefCell::new(Self {
+            owner,
+            inputs: FigureInputs::new(owner, MAX_INPUTS).map_err(value)?,
+            closed: false,
+        })))
+    }
+    pub(crate) fn ensure_open(&self) -> PyResult<()> {
+        if self.closed {
+            Err(value("Figure session closed"))
+        } else {
+            Ok(())
+        }
+    }
+}
+#[pyclass(unsendable, module = "matplotlib_gx._native")]
+pub(crate) struct NativeFigureSession {
+    pub(crate) state: SharedFigure,
+}
+#[pymethods]
+impl NativeFigureSession {
+    #[new]
+    fn new() -> PyResult<Self> {
+        Ok(Self {
+            state: FigureSessionState::create()?,
+        })
+    }
+    fn query_camera<'py>(
+        &self,
+        py: Python<'py>,
+        declaration: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .ensure_open()?;
+        let request = crate::camera_protocol::camera(declaration)?;
+        let camera = matplotlib_gx_core::solve::camera3d::solve_camera3d(request)
+            .map_err(|e| value(format!("camera: {e:?}")))?;
+        let result = PyDict::new(py);
+        result.set_item("matrix", camera.data_to_clip_matrix())?;
+        result.set_item(
+            "inverse_matrix",
+            camera
+                .inverse_matrix()
+                .map_err(|e| value(format!("camera inverse: {e:?}")))?,
+        )?;
+        let view = camera.view_matrix();
+        let basis: [[f64; 3]; 3] = std::array::from_fn(|r| std::array::from_fn(|c| view[r][c]));
+        result.set_item("view_basis", basis)?;
+        Ok(result)
+    }
+    fn identity<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?;
+        state.ensure_open()?;
+        let result = PyDict::new(py);
+        result.set_item("owner", state.owner)?;
+        result.set_item("input_revision", state.inputs.revision().value())?;
+        Ok(result)
+    }
+    fn close(&mut self) -> PyResult<()> {
+        let mut state = self
+            .state
+            .try_borrow_mut()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        state.inputs.close();
+        state.closed = true;
+        Ok(())
+    }
+    fn transition_views(
+        &mut self,
+        removed: Vec<(u64, u32, u64)>,
+        kinds: Vec<String>,
+    ) -> PyResult<Vec<(u64, u32, u64)>> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::transition(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            removed,
+            kinds,
+        )
+    }
+    fn allocate_views(&mut self, kinds: Vec<String>) -> PyResult<Vec<(u64, u32, u64)>> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::allocate(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            kinds,
+        )
+    }
+    fn release_views(&mut self, ids: Vec<(u64, u32, u64)>) -> PyResult<()> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::release(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            ids,
+        )
+    }
+    fn create_range_input(
+        &mut self,
+        expected_revision: u64,
+        declaration: &Bound<'_, PyDict>,
+    ) -> PyResult<(u64, u32, u64)> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::create_range(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            expected_revision,
+            declaration,
+        )
+    }
+    fn update_range_input(
+        &mut self,
+        expected_revision: u64,
+        id: (u64, u32, u64),
+        declaration: &Bound<'_, PyDict>,
+    ) -> PyResult<u64> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::update_range(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            expected_revision,
+            id,
+            declaration,
+        )
+    }
+    fn update_range_data(
+        &mut self,
+        expected_revision: u64,
+        declarations: &Bound<'_, pyo3::types::PyList>,
+    ) -> PyResult<u64> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::update_data(
+            &mut *self
+                .state
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            expected_revision,
+            declarations,
+        )
+    }
+    fn query_range_input<'py>(
+        &self,
+        py: Python<'py>,
+        id: (u64, u32, u64),
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        crate::figure_inputs::query_range(
+            &*self
+                .state
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?,
+            py,
+            id,
+        )
+    }
+}

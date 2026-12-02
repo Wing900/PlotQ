@@ -7,22 +7,12 @@ use matplotlib_gx_core::{
     text::{FontFaceRecord, FontManifest, FontRole, TextLimits, TextService, TextStyle, TextWrap},
 };
 use numpy::{IntoPyArray, PyArray3};
-use pyo3::{
-    exceptions::{PyRuntimeError, PyValueError},
-    prelude::*,
-    types::PyDict,
-};
+use pyo3::{exceptions::PyRuntimeError, prelude::*, types::PyDict};
 use std::sync::Arc;
 pub(super) fn runtime(e: impl std::fmt::Display) -> PyErr {
     PyRuntimeError::new_err(e.to_string())
 }
-pub(super) fn value(e: impl std::fmt::Display) -> PyErr {
-    PyValueError::new_err(e.to_string())
-}
-pub(super) fn required<'py>(d: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
-    d.get_item(key)?
-        .ok_or_else(|| value(format!("missing {key}")))
-}
+pub(crate) use crate::protocol::{required, value};
 pub(super) fn clip(d: &Bound<'_, PyDict>) -> PyResult<Option<ClipRect>> {
     let c = d.get_item("clip")?;
     match c {
@@ -89,12 +79,18 @@ impl FigureRenderer {
         self.draw_scene3d_impl(py, description)
     }
     #[new]
-    fn new(lines: &LineSession) -> PyResult<Self> {
+    #[pyo3(signature=(lines, figure=None))]
+    fn new(
+        lines: &LineSession,
+        figure: Option<&crate::figure_session::NativeFigureSession>,
+    ) -> PyResult<Self> {
         if lines.store.stats().closed {
             return Err(runtime("line session closed"));
         }
         Ok(Self {
-            composition: crate::composition::CompositionState::new()?,
+            composition: crate::composition::CompositionState::new(
+                figure.map(|figure| figure.state.clone()),
+            )?,
             owner: lines.owner.clone(),
             #[cfg(feature = "render")]
             collection_owner: None,
@@ -305,15 +301,37 @@ impl FigureRenderer {
         kinds: Vec<String>,
     ) -> PyResult<Vec<(u64, u32, u64)>> {
         self.ensure_open()?;
-        crate::figure_inputs::transition(&mut self.composition, removed, kinds)
+        crate::figure_inputs::transition(
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            removed,
+            kinds,
+        )
     }
     fn allocate_views(&mut self, kinds: Vec<String>) -> PyResult<Vec<(u64, u32, u64)>> {
         self.ensure_open()?;
-        crate::figure_inputs::allocate(&mut self.composition, kinds)
+        crate::figure_inputs::allocate(
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            kinds,
+        )
     }
     fn release_views(&mut self, ids: Vec<(u64, u32, u64)>) -> PyResult<()> {
         self.ensure_open()?;
-        crate::figure_inputs::release(&mut self.composition, ids)
+        crate::figure_inputs::release(
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            ids,
+        )
     }
     fn create_range_input(
         &mut self,
@@ -321,7 +339,15 @@ impl FigureRenderer {
         declaration: &Bound<'_, PyDict>,
     ) -> PyResult<(u64, u32, u64)> {
         self.ensure_open()?;
-        crate::figure_inputs::create_range(&mut self.composition, expected_revision, declaration)
+        crate::figure_inputs::create_range(
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            expected_revision,
+            declaration,
+        )
     }
     fn update_range_input(
         &mut self,
@@ -331,7 +357,11 @@ impl FigureRenderer {
     ) -> PyResult<u64> {
         self.ensure_open()?;
         crate::figure_inputs::update_range(
-            &mut self.composition,
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
             expected_revision,
             id,
             declaration,
@@ -343,7 +373,15 @@ impl FigureRenderer {
         declarations: &Bound<'_, pyo3::types::PyList>,
     ) -> PyResult<u64> {
         self.ensure_open()?;
-        crate::figure_inputs::update_data(&mut self.composition, expected_revision, declarations)
+        crate::figure_inputs::update_data(
+            &mut *self
+                .composition
+                .session
+                .try_borrow_mut()
+                .map_err(|_| value("Figure session already borrowed"))?,
+            expected_revision,
+            declarations,
+        )
     }
     fn query_range_input<'py>(
         &self,
@@ -351,7 +389,15 @@ impl FigureRenderer {
         id: (u64, u32, u64),
     ) -> PyResult<Bound<'py, PyDict>> {
         self.ensure_open()?;
-        crate::figure_inputs::query_range(&self.composition, py, id)
+        crate::figure_inputs::query_range(
+            &*self
+                .composition
+                .session
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?,
+            py,
+            id,
+        )
     }
     fn composition_identity<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
         self.ensure_open()?;
@@ -361,7 +407,16 @@ impl FigureRenderer {
         result.set_item("accepted_revision", self.composition.revision)?;
         result.set_item("max_views", crate::composition::MAX_VIEWS)?;
         result.set_item("max_slots", crate::composition::MAX_INPUTS)?;
-        result.set_item("input_revision", self.composition.inputs.revision().value())?;
+        result.set_item(
+            "input_revision",
+            self.composition
+                .session
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?
+                .inputs
+                .revision()
+                .value(),
+        )?;
         Ok(result)
     }
     fn readback_rgba<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<u8>>> {
@@ -436,7 +491,7 @@ impl FigureRenderer {
     fn close(&mut self) {
         self.composition.scenes.clear();
         self.composition.live.clear();
-        self.composition.inputs.close();
+
         #[cfg(feature = "window")]
         {
             self.surface = None;
@@ -468,6 +523,11 @@ impl FigureRenderer {
 }
 impl FigureRenderer {
     pub(super) fn ensure_open(&self) -> PyResult<()> {
+        self.composition
+            .session
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
         if self.closed {
             Err(runtime("figure renderer closed"))
         } else {

@@ -6,7 +6,7 @@ use matplotlib_gx_core::{
         backends::scene3d::Scene3dChange,
         primitives::stroke::{LineAppearance, LineCap, LineJoin, projected3d::Stroke3dStyle},
     },
-    solve::camera3d::{Camera3dRequest, Projection3d},
+    solve::camera3d::Camera3dRequest,
 };
 use numpy::{PyReadonlyArray1, PyReadonlyArray2};
 use pyo3::{
@@ -34,35 +34,7 @@ fn xyz(d: &Bound<'_, PyDict>) -> PyResult<Vec<[f64; 3]>> {
         .map(|r| [r[0], r[1], r[2]])
         .collect())
 }
-fn camera(d: &Bound<'_, PyDict>) -> PyResult<Camera3dRequest> {
-    let projection: String = get(d, "projection")?.extract()?;
-    let (box_aspect, zoom) = if let Some(aspect) = d.get_item("normalized_box_aspect")? {
-        if d.contains("zoom")? || d.contains("box_aspect")? {
-            return Err(err("ambiguous camera aspect declaration"));
-        }
-        let aspect: [f64; 3] = aspect.extract()?;
-        let zoom = matplotlib_gx_core::solve::camera3d::zoom_from_box_aspect(aspect)
-            .map_err(|e| err(format!("camera aspect: {e:?}")))?;
-        (aspect, zoom)
-    } else {
-        (get(d, "box_aspect")?.extract()?, get(d, "zoom")?.extract()?)
-    };
-
-    Ok(Camera3dRequest {
-        limits: get(d, "limits")?.extract()?,
-        box_aspect,
-        zoom,
-        elev_deg: get(d, "elev")?.extract()?,
-        azim_deg: get(d, "azim")?.extract()?,
-        roll_deg: 0.,
-        distance: get(d, "distance")?.extract()?,
-        projection: match projection.as_str() {
-            "ortho" => Projection3d::Orthographic,
-            "persp" => Projection3d::Perspective { focal_length: 1. },
-            _ => return Err(err("unsupported projection")),
-        },
-    })
-}
+use crate::camera_protocol::camera;
 
 pub(crate) struct ParsedScene {
     pub id: matplotlib_gx_core::render::chart::composition::ViewId,

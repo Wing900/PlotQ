@@ -1,0 +1,11 @@
+# CPU Figure authority extraction
+
+`NativeFigureSession` is available without render/window features. Its unsendable Python class owns one `Rc<RefCell<FigureSessionState>>`, containing the sole `FigureInputs<Declaration>` registry and process-unique owner. CPU declarations/ranges and optional `FigureRenderer(lines, figure=session)` use that same state. Composition retains accepted topology, frame revision, target generation and GPU resources separately. `try_borrow` failures become Python errors, including reentrant extraction callbacks; no RefCell panic crosses the ABI.
+
+FigureCanvas keeps the session on the standard Figure. `FigureAuthority` owns the Artist-to-native-ID mapping for that Figure lifetime; composition registries retain only scene adapters and accepted membership. Canvas close and reattachment preserve native identities. Removing/replacing an Axes on capture retires its input identity atomically and increments the reused slot generation. Accepted resources still retire through successful composition submission.
+
+Renderer close releases renderer resources, leaving a supplied CPU session usable. Session close explicitly retires CPU authority; attached renderers then reject further use. The legacy constructor creates the same session type internally. All session/renderer access stays on the creating Python thread. Session references keep inputs alive; no global per-Figure cache is introduced.
+
+`query_camera` uses the shared scene camera declaration parser and existing Rust camera solver. It returns matrix/inverse/basis without assigning Artist accepted matrices, changing input revisions or clearing render dirty. This intermediate ABI currently has the existing Z-vertical camera domain. Standard source-facade `get_proj`, arbitrary vertical axes and native scale transformation routing remain subsequent work; current standard Matplotlib methods are unchanged.
+
+Validation: four new Python lifecycle/reentrancy/camera contracts; three existing input contracts; legacy scissor and lifecycle revision 20; 32 guarded 3D cases / 12,724,704 pixels identical to the captured baseline; failed camera leaves accepted query/frame intact. CPU/window cargo check and bridge `clippy --no-deps -D warnings` pass. Exact wheel identity is recorded in `native-figure-session-validation.json`.

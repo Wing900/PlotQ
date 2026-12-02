@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "wheel": "output\\color-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "d1cf496a234d61ac74a74b2a832b444f78aca3d886d4b9b98f50ae01d562fee5",
+  "runtime": "baseline Python + wheel extracted into output/color-site via PYTHONPATH",
+  "checks": {
+    "session_contracts": 4,
+    "existing_input_contracts": 3,
+    "legacy_scissor": "passed",
+    "lifecycle_final_revision": 20,
+    "camera_guarded_cases": 32,
+    "exact_pixels": 12724704,
+    "failed_camera_preserves_queries": "passed",
+    "window_check": "passed",
+    "cpu_check": "passed",
+    "bridge_clippy_no_deps": "passed"
+  },
+  "limitations": [
+    "No standard facade replacement yet",
+    "GPU dependency clippy reports existing 32 diagnostics; no-deps bridge clippy passes",
+    "Old offscreen unsupported-serif regression omitted because concurrent font work broadens font support"
+  ]
+}

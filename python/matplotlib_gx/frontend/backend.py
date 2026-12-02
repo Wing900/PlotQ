@@ -20,7 +20,10 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
     def __init__(self, figure=None):
         super().__init__(figure)
         self._gx_session = _native.LineSession()
-        self._gx_renderer = _native.FigureRenderer(self._gx_session)
+        if not hasattr(self.figure, '_gx_figure_session'):
+            self.figure._gx_figure_session = _native.NativeFigureSession()
+        self._gx_renderer = _native.FigureRenderer(
+            self._gx_session, self.figure._gx_figure_session)
         self._gx_adapters = {}
         self._gx_collection_adapters = {}
         self._gx_line_marker_adapters = {}

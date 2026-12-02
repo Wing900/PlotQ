@@ -1,7 +1,8 @@
 //! Thin Python declarations for the Figure-owned native input registry.
 use crate::{
-    composition::{CompositionState, id_tuple, view_id},
-    rendering::{required, value},
+    figure_session::FigureSessionState,
+    protocol::{id_tuple, view_id},
+    protocol::{required, value},
 };
 use matplotlib_gx_core::{
     model::{
@@ -24,7 +25,7 @@ use pyo3::{
 use std::sync::Arc;
 
 pub(crate) fn transition(
-    state: &mut CompositionState,
+    state: &mut FigureSessionState,
     removed: Vec<(u64, u32, u64)>,
     kinds: Vec<String>,
 ) -> PyResult<Vec<(u64, u32, u64)>> {
@@ -60,12 +61,12 @@ pub(crate) fn transition(
 }
 
 pub(crate) fn allocate(
-    state: &mut CompositionState,
+    state: &mut FigureSessionState,
     kinds: Vec<String>,
 ) -> PyResult<Vec<(u64, u32, u64)>> {
     transition(state, Vec::new(), kinds)
 }
-pub(crate) fn release(state: &mut CompositionState, ids: Vec<(u64, u32, u64)>) -> PyResult<()> {
+pub(crate) fn release(state: &mut FigureSessionState, ids: Vec<(u64, u32, u64)>) -> PyResult<()> {
     transition(state, ids, Vec::new())?;
     Ok(())
 }
@@ -79,7 +80,7 @@ fn coordinate(name: &str) -> PyResult<(Coordinate, usize)> {
     }
 }
 
-fn expected(state: &CompositionState, revision: u64) -> PyResult<()> {
+fn expected(state: &FigureSessionState, revision: u64) -> PyResult<()> {
     if state.inputs.revision().value() != revision {
         Err(value("stale Figure input revision"))
     } else {
@@ -87,7 +88,7 @@ fn expected(state: &CompositionState, revision: u64) -> PyResult<()> {
     }
 }
 
-fn parse_range(state: &CompositionState, d: &Bound<'_, PyDict>) -> PyResult<Declaration> {
+fn parse_range(state: &FigureSessionState, d: &Bound<'_, PyDict>) -> PyResult<Declaration> {
     let members = required(d, "members")?.cast_into::<PyList>()?;
     let mut parsed = Vec::new();
     let mut seen = std::collections::HashSet::new();
@@ -128,7 +129,7 @@ fn parse_range(state: &CompositionState, d: &Bound<'_, PyDict>) -> PyResult<Decl
 }
 
 pub(crate) fn create_range(
-    state: &mut CompositionState,
+    state: &mut FigureSessionState,
     revision: u64,
     d: &Bound<'_, PyDict>,
 ) -> PyResult<(u64, u32, u64)> {
@@ -142,7 +143,7 @@ pub(crate) fn create_range(
 }
 
 pub(crate) fn update_range(
-    state: &mut CompositionState,
+    state: &mut FigureSessionState,
     revision: u64,
     id: (u64, u32, u64),
     d: &Bound<'_, PyDict>,
@@ -174,7 +175,7 @@ pub(crate) fn update_range(
 }
 
 pub(crate) fn update_data(
-    state: &mut CompositionState,
+    state: &mut FigureSessionState,
     revision: u64,
     declarations: &Bound<'_, PyList>,
 ) -> PyResult<u64> {
@@ -226,7 +227,7 @@ pub(crate) fn update_data(
 }
 
 pub(crate) fn query_range<'py>(
-    state: &CompositionState,
+    state: &FigureSessionState,
     py: Python<'py>,
     id: (u64, u32, u64),
 ) -> PyResult<Bound<'py, PyDict>> {

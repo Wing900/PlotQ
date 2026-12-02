@@ -1,7 +1,9 @@
 //! Figure protocol validation and accepted view identity history; no GPU submit.
+use crate::figure_session::{FigureSessionState, SharedFigure};
+pub(crate) use crate::figure_session::{MAX_INPUTS, MAX_VIEWS};
 use crate::rendering::{required, value};
 use matplotlib_gx_core::model::figure::{
-    FigureInputs, InputKind, InputMutation,
+    InputKind, InputMutation,
     declarations::{Declaration, ViewDeclaration},
 };
 use matplotlib_gx_core::render::{
@@ -15,24 +17,16 @@ use pyo3::{
     prelude::*,
     types::{PyDict, PyList},
 };
-use std::{
-    collections::HashMap,
-    sync::atomic::{AtomicU64, Ordering},
-};
-
-pub(crate) const MAX_VIEWS: usize = 8192;
-pub(crate) const MAX_SLOTS: usize = MAX_VIEWS * 2;
-pub(crate) const MAX_INPUTS: usize = MAX_SLOTS + MAX_VIEWS * 3;
+use std::collections::HashMap;
 const MAX_NODES: usize = 65536;
 const MAX_ITEMS: usize = 262144;
-static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
 
 pub(crate) struct CompositionState {
     pub owner: u64,
     pub target_generation: u64,
     pub revision: u64,
     pub live: HashMap<u32, LiveView>,
-    pub inputs: FigureInputs<Declaration>,
+    pub session: SharedFigure,
     legacy_id: Option<ViewId>,
     pub scenes: HashMap<ViewId, Scene3d>,
 }
@@ -48,17 +42,7 @@ pub(crate) struct Decoded<'py> {
     pub entries: Vec<Bound<'py, PyDict>>,
 }
 
-pub(crate) fn view_id(value_: &Bound<'_, PyAny>) -> PyResult<ViewId> {
-    let (owner, slot, generation) = value_.extract()?;
-    Ok(ViewId {
-        owner,
-        slot,
-        generation,
-    })
-}
-pub(crate) fn id_tuple(id: ViewId) -> (u64, u32, u64) {
-    (id.owner, id.slot, id.generation)
-}
+pub(crate) use crate::protocol::{id_tuple, view_id};
 fn kind(value_: &Bound<'_, PyAny>) -> PyResult<ViewKind> {
     match value_.extract::<String>()?.as_str() {
         "cartesian2d" => Ok(ViewKind::Cartesian2d),
@@ -77,16 +61,25 @@ fn rect(value_: &Bound<'_, PyAny>) -> PyResult<PhysicalRect> {
 }
 
 impl CompositionState {
-    pub fn new() -> PyResult<Self> {
-        let owner = NEXT_OWNER
-            .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
-            .map_err(|_| value("Figure owner identity exhausted"))?;
+    pub fn new(session: Option<SharedFigure>) -> PyResult<Self> {
+        let session = match session {
+            Some(session) => session,
+            None => FigureSessionState::create()?,
+        };
+        session
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .ensure_open()?;
+        let owner = session
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?
+            .owner;
         Ok(Self {
             owner,
             target_generation: 0,
             revision: 0,
             live: HashMap::new(),
-            inputs: FigureInputs::new(owner, MAX_INPUTS).map_err(value)?,
+            session,
             legacy_id: None,
             scenes: HashMap::new(),
         })
@@ -116,21 +109,29 @@ impl CompositionState {
         background: [u8; 4],
         dpi: f64,
     ) -> PyResult<Bound<'py, PyDict>> {
-        let reusable = self.legacy_id.filter(|id| matches!(self.inputs.input(*id), Ok(Declaration::View(view)) if view.kind == kind_));
+        let mut session = self
+            .session
+            .try_borrow_mut()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        let reusable = self.legacy_id.filter(|id| matches!(session.inputs.input(*id), Ok(Declaration::View(view)) if view.kind == kind_));
         let view_id = if let Some(id) = reusable {
             id
         } else {
             let mut changes = Vec::new();
-            if let Some(id) = self.legacy_id.filter(|id| self.inputs.input(*id).is_ok()) {
+            if let Some(id) = self
+                .legacy_id
+                .filter(|id| session.inputs.input(*id).is_ok())
+            {
                 changes.push(InputMutation::Remove(id));
             }
             changes.push(InputMutation::Create {
                 kind: InputKind::View,
                 input: Declaration::View(ViewDeclaration::empty(kind_)),
             });
-            let result = self
+            let expected_revision = session.inputs.revision();
+            let result = session
                 .inputs
-                .apply_batch(self.inputs.revision(), changes)
+                .apply_batch(expected_revision, changes)
                 .map_err(value)?;
             let id = result.created[0];
             self.legacy_id = Some(id);
@@ -216,7 +217,14 @@ impl CompositionState {
             let d = entry.cast_into::<PyDict>()?;
             let id = view_id(&required(&d, "id")?)?;
             let kind_ = kind(&required(&d, "kind")?)?;
-            match self.inputs.input(id).map_err(value)? {
+            match self
+                .session
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?
+                .inputs
+                .input(id)
+                .map_err(value)?
+            {
                 Declaration::View(view) if view.kind == kind_ => {}
                 _ => return Err(value("view declaration kind differs from native registry")),
             }

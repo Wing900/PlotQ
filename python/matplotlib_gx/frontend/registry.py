@@ -22,7 +22,7 @@ class AxesRegistry:
         self.accepted = set()
         self.revision = 0
 
-    def capture(self, axes):
+    def capture(self, axes, authority):
         live = tuple(axes)
         wanted = set(live)
         if len(live) > self.max_views or len(wanted) != len(live):
@@ -42,15 +42,14 @@ class AxesRegistry:
         removed = set(self.records) - wanted
         # Input membership commits atomically here. Accepted GPU scenes and the
         # previous framebuffer remain owned by native composition until submit.
-        identities = self.native.transition_views(
-            [self.records[ax].identity for ax in removed],
-            [kind for _, kind, _ in added])
+        identities = authority.capture([
+            (ax, 'scene3d' if type(ax) is Axes3D else 'cartesian2d') for ax in live])
         for ax in removed:
             record = self.records.pop(ax)
             if record.scene is not None:
                 record.scene.close()
-        for (ax, kind, scene), identity in zip(added, identities):
-            self.records[ax] = ViewRecord(tuple(identity), kind, scene)
+        for ax, kind, scene in added:
+            self.records[ax] = ViewRecord(identities[ax], kind, scene)
         self.revision += 1
         return live, self.revision
 

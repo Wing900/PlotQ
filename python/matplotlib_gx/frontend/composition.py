@@ -1,6 +1,7 @@
 """Official Figure layout -> ordered typed views -> one native transaction."""
 from matplotlib.text import Text
 from .registry import AxesRegistry
+from .figure_authority import authority
 from .semantics import (_drawn, _text, validate_support, describe_axes,
                         retire_adapters, authorities, validate_background)
 from .scene3d.scene import validate_axes as validate_axes3d
@@ -19,7 +20,7 @@ class Composition:
                 validate_axes3d(ax)
 
     def prepare(self, figure, renderer, adapters, session, native):
-        live, revision = self.registry.capture(figure.axes)
+        live, revision = self.registry.capture(figure.axes, authority(figure))
         # Official Figure method applies locators/aspect across shared siblings.
         artists = figure._get_draw_artists(renderer)
         views, order, decorations, pending, acknowledged = [], [], [], [], []

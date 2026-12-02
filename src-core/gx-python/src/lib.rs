@@ -5,18 +5,20 @@
 use pyo3::prelude::*;
 
 mod bindings;
+mod camera_protocol;
 #[cfg(feature = "render")]
 mod collections;
 #[cfg(feature = "render")]
 mod composition;
 #[cfg(feature = "render")]
 mod composition_scene;
-#[cfg(feature = "render")]
 mod figure_inputs;
+mod figure_session;
 #[cfg(feature = "render")]
 mod fills;
 #[cfg(feature = "render")]
 mod images;
+mod protocol;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
@@ -41,6 +43,7 @@ mod window;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_class::<bindings::LineSession>()?;
+    module.add_class::<figure_session::NativeFigureSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<collections::CollectionSession>()?;
     #[cfg(feature = "render")]
