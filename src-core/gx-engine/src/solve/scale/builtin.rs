@@ -1,6 +1,17 @@
 //! Built-in scale transforms, independent of locator/range policies.
 use super::{AxisError, Scale, finite};
 
+/// Scale domain limiting with scalar replacement metadata for source adapters.
+#[derive(Clone, Copy, Debug)]
+pub struct LimitedRange {
+    /// Limited endpoints, retaining their input order.
+    pub limits: [f64; 2],
+    /// Whether each endpoint was replaced by the scale's minimum-positive rule.
+    pub replaced: [bool; 2],
+    /// Whether the minimum-positive input required the builtin default.
+    pub minimum_defaulted: bool,
+}
+
 /// Raw parameter declaration for standard built-in transforms.
 #[derive(Clone, Copy, Debug)]
 pub enum BuiltinTransform {
@@ -59,9 +70,14 @@ impl BuiltinTransform {
     /// for the standard scale-domain limiting stage.
     pub fn inverse(self, value: f64) -> Result<f64, AxisError> {
         finite(value)?;
+        finite(self.inverse_data(value)?)
+    }
+
+    /// Inverse metadata coordinates with IEEE outputs retained for the next API stage.
+    pub fn inverse_data(self, value: f64) -> Result<f64, AxisError> {
         match self {
             Self::Separable(Scale::Linear) => Ok(value),
-            Self::Separable(Scale::Log(log)) => finite(log.base().powf(value)),
+            Self::Separable(Scale::Log(log)) => Ok(log.base().powf(value)),
             Self::SymLog {
                 base,
                 threshold,
@@ -69,7 +85,7 @@ impl BuiltinTransform {
             } => {
                 self.forward(0.)?;
                 let adjustment = linear_scale / (1. - base.recip());
-                finite(if value.abs() <= threshold * adjustment {
+                Ok(if value.abs() <= threshold * adjustment {
                     value / adjustment
                 } else {
                     value.signum() * threshold * base.powf(value.abs() / threshold - adjustment)
@@ -77,34 +93,61 @@ impl BuiltinTransform {
             }
             Self::Asinh { width } => {
                 self.forward(0.)?;
-                finite(width * (value / width).sinh())
+                Ok(width * (value / width).sinh())
             }
-            Self::Logit => finite(1. / (1. + 10_f64.powf(-value))),
+            Self::Logit => Ok(1. / (1. + 10_f64.powf(-value))),
         }
     }
     /// Apply the standard built-in scale domain limiter to a directed pair.
-    pub fn limit_range(self, mut limits: [f64; 2], minpos: f64) -> [f64; 2] {
+    pub fn limit_range(self, limits: [f64; 2], minpos: f64) -> [f64; 2] {
+        self.limit_range_typed(limits, minpos, crate::numeric::Precision::F64)
+            .limits
+    }
+
+    /// Apply domain limits while retaining the minpos scalar's arithmetic precision.
+    pub fn limit_range_typed(
+        self,
+        mut limits: [f64; 2],
+        minpos: f64,
+        precision: crate::numeric::Precision,
+    ) -> LimitedRange {
+        let mut replaced = [false; 2];
+        let mut minimum_defaulted = false;
         match self {
             Self::Separable(Scale::Log(_)) => {
-                let minimum = if minpos.is_finite() { minpos } else { 1e-300 };
-                for value in &mut limits {
+                minimum_defaulted = !minpos.is_finite();
+                let minimum = if minimum_defaulted { 1e-300 } else { minpos };
+                for (index, value) in limits.iter_mut().enumerate() {
                     if *value <= 0. {
                         *value = minimum;
+                        replaced[index] = true;
                     }
                 }
             }
             Self::Logit => {
-                let minimum = if minpos.is_finite() { minpos } else { 1e-7 };
+                minimum_defaulted = !minpos.is_finite();
+                let minimum = if minimum_defaulted { 1e-7 } else { minpos };
+                let precision = if minimum_defaulted {
+                    crate::numeric::Precision::F64
+                } else {
+                    precision
+                };
                 if limits[0] <= 0. {
                     limits[0] = minimum;
+                    replaced[0] = true;
                 }
                 if limits[1] >= 1. {
-                    limits[1] = 1. - minimum;
+                    limits[1] = precision.round(1. - minimum);
+                    replaced[1] = true;
                 }
             }
             _ => {}
         }
-        limits
+        LimitedRange {
+            limits,
+            replaced,
+            minimum_defaulted,
+        }
     }
     /// Transform a finite value, rejecting invalid parameters/domain.
     pub fn forward(self, value: f64) -> Result<f64, AxisError> {

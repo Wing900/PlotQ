@@ -25,11 +25,8 @@ pub(crate) fn log_nonsingular(
             .unwrap_or(1e-300);
     }
     if low == high {
-        let exponent = low.ln() / base.ln();
-        let below = base.powf(exponent.floor());
-        let above = base.powf(exponent.ceil());
-        low = if below == low { below / base } else { below };
-        high = if above == high { above * base } else { above };
+        low = decade_boundary(low, base, false, false);
+        high = decade_boundary(high, base, true, false);
     }
     if !low.is_finite() || !high.is_finite() || low <= 0.0 || high <= 0.0 {
         return Err(AxisError::NumericLimit {
@@ -39,6 +36,30 @@ pub(crate) fn log_nonsingular(
     Ok((low, high, false))
 }
 
+/// Signed base-power boundary shared by logarithmic locator policies.
+pub(crate) fn decade_boundary(value: f64, base: f64, upper: bool, inclusive: bool) -> f64 {
+    if value == 0. {
+        return value;
+    }
+    if value < 0. {
+        return -decade_boundary(-value, base, !upper, inclusive);
+    }
+    let exponent = value.ln() / base.ln();
+    let mut boundary = base.powf(if upper {
+        exponent.ceil()
+    } else {
+        exponent.floor()
+    });
+    if !inclusive && boundary == value {
+        boundary = if upper {
+            boundary * base
+        } else {
+            boundary / base
+        };
+    }
+    boundary
+}
+
 /// Shared LogLocator view-limit stage; retains locator output order.
 pub(crate) fn log_view_limits(
     view: super::AxisRange,
@@ -46,10 +67,25 @@ pub(crate) fn log_view_limits(
     minimum_positive: Option<f64>,
     round_numbers: bool,
 ) -> Result<super::AxisRange, AxisError> {
-    let (mut low, mut high, _) = log_nonsingular(view.min(), view.max(), base, minimum_positive)?;
+    log_view_limits_raw(
+        [view.min(), view.max()],
+        base,
+        minimum_positive,
+        round_numbers,
+    )
+}
+
+pub(crate) fn log_view_limits_raw(
+    limits: [f64; 2],
+    base: f64,
+    minimum_positive: Option<f64>,
+    round_numbers: bool,
+) -> Result<super::AxisRange, AxisError> {
+    let (mut low, mut high, _) = log_nonsingular(limits[0], limits[1], base, minimum_positive)?;
+
     if round_numbers {
-        low = base.powf((low.ln() / base.ln()).floor());
-        high = base.powf((high.ln() / base.ln()).ceil());
+        low = decade_boundary(low, base, false, true);
+        high = decade_boundary(high, base, true, true);
     }
     super::AxisRange::new(low, high)
 }

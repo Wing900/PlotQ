@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/axes/_base.py",
+  "methods": {
+    "_AxesBase.autoscale_view": "from matplotlib_gx.facade_autoscale import autoscale_view\nreturn autoscale_view(self, tight=tight, scalex=scalex, scaley=scaley)"
+  }
+}

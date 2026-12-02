@@ -6,8 +6,10 @@
 //! owns those lifetimes and publishes a solution only after frame acceptance.
 
 pub mod calendar;
-pub mod setter;
 pub mod limits;
+pub mod margin_integer;
+pub mod setter;
+pub mod stages;
 
 use super::{AxisError, AxisRange, axis::interval::nonsingular, scale::Scale};
 
@@ -119,34 +121,26 @@ pub fn autoscale(
         return Ok(unchanged);
     }
     let (mut low, mut high, warning) = initial_limits(bounds, request.scale)?;
-    let tolerance = 1e-5 * (high - low).abs();
-    let mut sticky_low = f64::NEG_INFINITY;
-    let mut sticky_high = f64::INFINITY;
-    if request.margin != 0.0 {
-        for &value in request.sticky {
-            if !value.is_finite() || matches!(request.scale, Scale::Log(_)) && value <= 0.0 {
-                continue;
-            }
-            if value < low + tolerance {
-                sticky_low = sticky_low.max(value);
-            }
-            if value >= high - tolerance {
-                sticky_high = sticky_high.min(value);
-            }
-        }
-    }
-    let transformed_low = request.scale.forward(low)?;
-    let transformed_high = request.scale.forward(high)?;
-    let delta = (transformed_high - transformed_low) * request.margin;
-    let delta = if delta.is_finite() { delta } else { 0.0 };
-    low = request
-        .scale
-        .inverse(transformed_low - delta)?
-        .max(sticky_low);
-    high = request
-        .scale
-        .inverse(transformed_high + delta)?
-        .min(sticky_high);
+    let sticky = if request.margin != 0.0 {
+        stages::sticky_bounds(
+            [low, high],
+            request.sticky,
+            matches!(request.scale, Scale::Log(_)),
+        )
+    } else {
+        [None, None]
+    };
+    let expanded = stages::scaled_margin(
+        [request.scale.forward(low)?, request.scale.forward(high)?],
+        request.margin,
+    );
+    [low, high] = stages::clamp_sticky(
+        [
+            request.scale.inverse(expanded[0])?,
+            request.scale.inverse(expanded[1])?,
+        ],
+        sticky,
+    );
     // set_bound preserves the existing orientation even when a decreasing
     // logarithm base makes the locator return descending nonsingular limits.
     if low > high {

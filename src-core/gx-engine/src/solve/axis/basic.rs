@@ -52,7 +52,20 @@ pub enum BasicLocator<'a> {
 impl BasicLocator<'_> {
     /// Locator-specific autolimit expansion with the explicit rc rounding mode.
     pub fn view_limits(self, view: AxisRange, round_numbers: bool) -> Result<AxisRange, AxisError> {
-        let (mut low, mut high) = view.sorted();
+        self.view_limits_raw([view.min(), view.max()], round_numbers)
+    }
+
+    /// Apply the locator view policy before requiring finite endpoints.
+    pub fn view_limits_raw(
+        self,
+        limits: [f64; 2],
+        round_numbers: bool,
+    ) -> Result<AxisRange, AxisError> {
+        let [mut low, mut high] = limits;
+        if high < low {
+            std::mem::swap(&mut low, &mut high);
+        }
+
         match self {
             Self::Linear { count, .. } => {
                 if low == high {
@@ -80,8 +93,8 @@ impl BasicLocator<'_> {
                 let edge = EdgeInteger::new(base, 0.)?;
                 // MultipleLocator applies its directed endpoints before the
                 // final nonsingular operation sorts them.
-                low = edge.le(view.min() - offset)? * base + offset;
-                high = edge.ge(view.max() - offset)? * base + offset;
+                low = edge.le(limits[0] - offset)? * base + offset;
+                high = edge.ge(limits[1] - offset)? * base + offset;
                 if low == high {
                     low -= 1.;
                     high += 1.;

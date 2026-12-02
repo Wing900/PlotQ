@@ -1,0 +1,253 @@
+{
+  "status": "validated finite autoscale and view-margin batch; floating error environment remains pending",
+  "source_manifest": {
+    "schema_version": 1,
+    "upstream_version": "3.11.2",
+    "product_version": "3.11.2+gx.10",
+    "inventory_sha256": "f4a3e63fd6435e7479d33ea981a4fb827bb119bf99ac1de5628ebf7dfb74e995",
+    "provider_abi": 1,
+    "upstream": {
+      "version": "3.11.2",
+      "filename": "matplotlib-3.11.2.tar.gz",
+      "sha256": "cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4",
+      "url": "https://files.pythonhosted.org/packages/e7/c8/9aa712a0afb882649424dd8de8ad9aa6235e796e84c6052e8f6dc1598d0d/matplotlib-3.11.2.tar.gz"
+    },
+    "status": "partial static cutover; remaining inventory methods retain upstream bodies",
+    "rewrites": [
+      {
+        "file": "matplotlib/axes/_base.py",
+        "methods": [
+          "_AxesBase.apply_aspect"
+        ],
+        "new_methods": [],
+        "sha256": "2e42ead3b187561dfd9a01c93ea1159e3f6972799e485c3353675b1efdc2cffc",
+        "patch_sha256": "02e47261c7196a73d43fc218f045091f262b358dc4d90c70c85516e0fd9104cb"
+      },
+      {
+        "file": "mpl_toolkits/mplot3d/axes3d.py",
+        "methods": [
+          "Axes3D.apply_aspect"
+        ],
+        "new_methods": [],
+        "sha256": "e5bb058856851ca67bda622b79cfc7f3e4fc163da1f6cf9bf06808dffbb3fe28",
+        "patch_sha256": "479180260977921fe096be521d7cf15ae98f9f1b7bd138c964756bcbe6851342"
+      },
+      {
+        "file": "matplotlib/axes/_base.py",
+        "methods": [
+          "_AxesBase.autoscale_view"
+        ],
+        "new_methods": [],
+        "sha256": "1d71b6524f5978c295bd559a4f6c53b76223e927a2ce6a713ed2ce0878bd79a2",
+        "patch_sha256": "279255242412159c98f42ea943cbeb18be764ef329e9716929411ba0c2c81b97"
+      },
+      {
+        "file": "mpl_toolkits/mplot3d/axes3d.py",
+        "methods": [
+          "Axes3D._autoscale_axis",
+          "Axes3D._set_lim3d"
+        ],
+        "new_methods": [],
+        "sha256": "46bc0756ea402d42987595fb8ab6c83bf2b58451dd74f658a907939cfa4786cc",
+        "patch_sha256": "aed87a95970501a5d8b7f02d9f7bc87a3093be3dff354bcd1b9e7d8b93d45caf"
+      },
+      {
+        "file": "matplotlib/axis.py",
+        "methods": [
+          "XAxis._update_label_position",
+          "XAxis._update_offset_text_position",
+          "YAxis._update_label_position",
+          "YAxis._update_offset_text_position"
+        ],
+        "new_methods": [],
+        "sha256": "1bf8c5ff8f25ec87643c14c0ff4f300374946c00f1152202b9d6ef7c08e82f74",
+        "patch_sha256": "7c9ae31638b1c01edf70f648f2d986798de5c9afe995bf05b82069156523bc2e"
+      },
+      {
+        "file": "matplotlib/spines.py",
+        "methods": [
+          "Spine.get_window_extent"
+        ],
+        "new_methods": [],
+        "sha256": "05e218e56a47ccd97ba38e765607bd3d6d4fe76e8790ade79ad7c87740f73e19",
+        "patch_sha256": "be6602ae6a4635d3930a16e8d1a8739e3530482c56510022d44117e676b75f5e"
+      },
+      {
+        "file": "matplotlib/axes/_base.py",
+        "methods": [
+          "_AxesBase._update_title_position"
+        ],
+        "new_methods": [],
+        "sha256": "d4d01646370049e182dff9044421f6ca35a2b364c5d0284fdc381bac51bc33d2",
+        "patch_sha256": "93f351aefb83134ae63f5271c806923d41e0782073472e9c082872f05498dfc3"
+      },
+      {
+        "file": "mpl_toolkits/mplot3d/axes3d.py",
+        "methods": [
+          "Axes3D.get_proj",
+          "Axes3D.set_box_aspect"
+        ],
+        "new_methods": [],
+        "sha256": "62af8b9d646e92b3fb3db20817be502f26d33551ab3d5f334fb3d63726509bf3",
+        "patch_sha256": "50f4cea62b51455c08cdb659a737c233cfc81bf09e61380099179bc34f2576d5"
+      },
+      {
+        "file": "matplotlib/colors.py",
+        "methods": [
+          "MultivarColormap.__call__"
+        ],
+        "new_methods": [],
+        "sha256": "adb540ef451f07bbb00974e52fe432e868520c5638346e1c8a6cf6d32203db75",
+        "patch_sha256": "bb1d896bcf53bcdae04e391548aad1d4e6a3652c5d8e71b4861cf7c5dc1521b8"
+      },
+      {
+        "file": "matplotlib/colors.py",
+        "methods": [
+          "_make_norm_from_scale.ScaleNorm.__call__",
+          "_make_norm_from_scale.ScaleNorm.autoscale_None",
+          "_make_norm_from_scale.ScaleNorm.inverse"
+        ],
+        "new_methods": [],
+        "sha256": "73af167595e1d30f3813db87ba4a23d27514221211822be7950642ff5fc79e3b",
+        "patch_sha256": "403f75de7aa251e72bd4293d3e83fcdee24007219fe6fa23b26ca2a3117a1304"
+      },
+      {
+        "file": "matplotlib/colorizer.py",
+        "methods": [
+          "Colorizer._pass_image_data",
+          "Colorizer.autoscale",
+          "Colorizer.autoscale_None",
+          "Colorizer.to_rgba"
+        ],
+        "new_methods": [],
+        "sha256": "469c0b3e4bdb8c1ec2bbed914998c214d6c7bd1980e8f094f19f5a399c880d11",
+        "patch_sha256": "24906861342b96e3160180281def685d5caf12a63ffdc443b4674e610ce2ab9e"
+      },
+      {
+        "file": "matplotlib/colors.py",
+        "methods": [
+          "BoundaryNorm.__call__",
+          "CenteredNorm.autoscale",
+          "CenteredNorm.autoscale_None",
+          "Colormap.__call__",
+          "Colormap._get_rgba_and_mask",
+          "Colormap._update_lut_extremes",
+          "LinearSegmentedColormap._init",
+          "LinearSegmentedColormap.set_gamma",
+          "ListedColormap._init",
+          "NoNorm.__call__",
+          "NoNorm.inverse",
+          "Normalize.__call__",
+          "Normalize.autoscale",
+          "Normalize.autoscale_None",
+          "Normalize.inverse",
+          "PowerNorm.__call__",
+          "PowerNorm.inverse",
+          "TwoSlopeNorm.__call__",
+          "TwoSlopeNorm.autoscale_None",
+          "TwoSlopeNorm.inverse"
+        ],
+        "new_methods": [],
+        "sha256": "2bc41ac9cc1dcc8c849f4bc74c03d474014c612ee2fda001c8474edd6b0339d3",
+        "patch_sha256": "b4a261797919a17a589424465fcb27776dfca93030ca11b199bd8cc61f644acd"
+      },
+      {
+        "file": "matplotlib/backend_bases.py",
+        "methods": [
+          "LocationEvent._set_inaxes"
+        ],
+        "new_methods": [],
+        "sha256": "05c97478b83629bf7eba0cbcb6f03133f3222772319e92e6722ce6e614e5e59b",
+        "patch_sha256": "a90cb613e6b001dbaedf358ad81f2bccb7f332ceb1c8e51a19e4bb62b25fd6c9"
+      },
+      {
+        "file": "mpl_toolkits/mplot3d/axes3d.py",
+        "methods": [
+          "Axes3D._calc_coord",
+          "Axes3D._get_camera_loc",
+          "Axes3D._on_move",
+          "Axes3D._scale_axis_limits",
+          "Axes3D._set_lims_from_transformed",
+          "Axes3D._set_view_from_bbox",
+          "Axes3D._zoom_data_limits",
+          "Axes3D.drag_pan"
+        ],
+        "new_methods": [
+          "Axes3D.start_pan"
+        ],
+        "sha256": "71be9a5c7d39167eaaaf4927544e3518df21f8dabaeea23ba23c8b86d03f5c7d",
+        "patch_sha256": "4bcbb4e27456576ae189318330efa12883bc590b8f5ba8ed3dea27d8c9d6820e"
+      },
+      {
+        "file": "matplotlib/quiver.py",
+        "methods": [],
+        "new_methods": [
+          "Quiver.get_paths"
+        ],
+        "sha256": "d4d7353f8e4749f6b3a626a6c27d7d4d0b74b950a6a1c74b452828fd475fef3b",
+        "patch_sha256": "939316d612c309aca840dd45be5671f87679838f4ea293b5af85892f5991810b"
+      },
+      {
+        "file": "matplotlib/axis.py",
+        "methods": [
+          "Axis._set_lim"
+        ],
+        "new_methods": [],
+        "sha256": "87151d1c18c781c451beb258ca902cffb6d95e801fe8bc5c94e2e97f43ad9a41",
+        "patch_sha256": "de7738753b339078496fd3555c90498982fb540354a3f493b7943931c90009b4"
+      },
+      {
+        "file": "matplotlib/text.py",
+        "methods": [
+          "Text._get_layout"
+        ],
+        "new_methods": [],
+        "sha256": "d143f9a976b61f6106f3fa07942322eaca71426cb1529d07910320b8871f2bf3",
+        "patch_sha256": "dacab593aaa8bf4b6b00e66784dcef3532006a16e7bbad14a466810f617557bf"
+      },
+      {
+        "file": "matplotlib/text.py",
+        "methods": [
+          "Text._get_dist_to_box",
+          "Text._get_rendered_text_width",
+          "Text._get_wrap_line_width",
+          "Text._get_wrapped_text"
+        ],
+        "new_methods": [],
+        "sha256": "47313f4d07a68f8810dc9e52911abc6231252b6ed6a1e1c29220036445f4dd36",
+        "patch_sha256": "d1033fe3e84399692120b5982791ca6487db88e5b674b0ac8dd278e1ef51e654"
+      }
+    ],
+    "dependencies": {
+      "freetype-2.14.3.tar.xz": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+      "harfbuzz-14.1.0.tar.xz": "ee0eb3a1da2c5a28147f12dff55f6c7d60aeeeb29ac7ef334eabe84c8476c105",
+      "libraqm-0.10.5.tar.gz": "7f3dd21b4b3bd28a36f2c911d31d91a9d69341697713923ef1aac65d56ebcafd",
+      "qhull-8.0.2.tgz": "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b",
+      "sheenbidi-3.0.0.tar.gz": "86c56014034739ba39a24c23eb00323b0bf6f737354f665786015fca842af786"
+    },
+    "wheels": {
+      "matplotlib-3.11.2+gx.10-cp312-cp312-win_amd64.whl": "86c9b01c82918b25a144c1770089cca5c85cf735ab3ba552c18e0fad4597486d"
+    },
+    "build_constraints_sha256": "b0f01d529aadb8a584c0f183096360a3167cfe446c7ce4dea7131b8eeded8a21"
+  },
+  "artifacts": {
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-autoscale\\wheels\\matplotlib-3.11.2+gx.10-cp312-cp312-win_amd64.whl": "86c9b01c82918b25a144c1770089cca5c85cf735ab3ba552c18e0fad4597486d",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-autoscale\\gx-typed-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "8ad4d7baf03738430dc4d9c7b6ecdd2c4f644b7cdcdbe732e72172f52e18705c"
+  },
+  "checks": {
+    "static_autoscale_transactions": 564,
+    "static_view_margin3d": 300,
+    "static_setter_regression": 888,
+    "static_aspect2d_regression": 160,
+    "static_aspect3d_regression": 96,
+    "date_range_lifecycle": 486,
+    "provider_autoscale": 519,
+    "provider_view_margin3d": 300,
+    "core_solve_tests": 42,
+    "strict_core_cpu_clippy": "passed"
+  },
+  "fixtures": {
+    "tests\\fixtures\\autoscale-facade.json": "293aa7d3f0affed767bc4f6fac74dc02d84d7ba6e99dfd5519968f8f9586211a",
+    "tests\\fixtures\\view-margin3d.json": "ffc246c9d88c37367cce7647f7699cd5684ca75369e2a47e80f15d1a923b15a8"
+  }
+}

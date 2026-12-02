@@ -1,0 +1,11102 @@
+[
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "error": null,
+      "limits": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.5099999979138374,
+            8.490000002086163
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "error": null,
+      "limits": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.490000002086163,
+            0.5099999979138374
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "error": null,
+      "limits": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.145833015441895,
+            0.8541666269302368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "error": null,
+      "limits": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8600000143051147,
+            8.140000343322754
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "error": null,
+      "limits": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.140000343322754,
+            0.8600000143051147
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "error": null,
+      "limits": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.5099999979138374,
+            8.490000002086163
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "error": null,
+      "limits": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.490000002086163,
+            0.5099999979138374
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1,
+        8
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.35419025941931,
+        0.9576032806985737
+      ],
+      "error": null,
+      "limits": [
+        8.35419025941931,
+        0.9576032806985737
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.35419025941931,
+            0.9576032806985737
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1,
+        8
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8,
+        1
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.9592641193252643,
+        8.339726086728971
+      ],
+      "error": null,
+      "limits": [
+        0.9592641193252643,
+        8.339726086728971
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9592641193252643,
+            8.339726086728971
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.339726086728971,
+        0.9592641193252643
+      ],
+      "error": null,
+      "limits": [
+        8.339726086728971,
+        0.9592641193252643
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.339726086728971,
+            0.9592641193252643
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8645372307720925,
+        9.253505476976901
+      ],
+      "error": null,
+      "limits": [
+        0.8645372307720925,
+        9.253505476976901
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8645372307720925,
+            9.253505476976901
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        9.253505476976901,
+        0.8645372307720925
+      ],
+      "error": null,
+      "limits": [
+        9.253505476976901,
+        0.8645372307720925
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.253505476976901,
+            0.8645372307720925
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.354190708949563,
+        0.9576032787249954
+      ],
+      "error": null,
+      "limits": [
+        8.354190708949563,
+        0.9576032787249954
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.354190708949563,
+            0.9576032787249954
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.9592641189084506,
+        8.339726664989822
+      ],
+      "error": null,
+      "limits": [
+        0.9592641189084506,
+        8.339726664989822
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9592641189084506,
+            8.339726664989822
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.339726664989822,
+        0.9592641189084506
+      ],
+      "error": null,
+      "limits": [
+        8.339726664989822,
+        0.9592641189084506
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.339726664989822,
+            0.9592641189084506
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8645372318470339,
+        9.253506380882628
+      ],
+      "error": null,
+      "limits": [
+        0.8645372318470339,
+        9.253506380882628
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8645372318470339,
+            9.253506380882628
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        9.253506380882628,
+        0.8645372318470339
+      ],
+      "error": null,
+      "limits": [
+        9.253506380882628,
+        0.8645372318470339
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.253506380882628,
+            0.8645372318470339
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.35419025941931,
+        0.9576032806985737
+      ],
+      "error": null,
+      "limits": [
+        8.35419025941931,
+        0.9576032806985737
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.35419025941931,
+            0.9576032806985737
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.9592641193252643,
+        8.339726086728971
+      ],
+      "error": null,
+      "limits": [
+        0.9592641193252643,
+        8.339726086728971
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9592641193252643,
+            8.339726086728971
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.339726086728971,
+        0.9592641193252643
+      ],
+      "error": null,
+      "limits": [
+        8.339726086728971,
+        0.9592641193252643
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.339726086728971,
+            0.9592641193252643
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8645372307720925,
+        9.253505476976901
+      ],
+      "error": null,
+      "limits": [
+        0.8645372307720925,
+        9.253505476976901
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8645372307720925,
+            9.253505476976901
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        9.253505476976901,
+        0.8645372307720925
+      ],
+      "error": null,
+      "limits": [
+        9.253505476976901,
+        0.8645372307720925
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.253505476976901,
+            0.8645372307720925
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.456817870582103,
+        0.9565894169918681
+      ],
+      "error": null,
+      "limits": [
+        8.456817870582103,
+        0.9565894169918681
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.456817870582103,
+            0.9565894169918681
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.9583258403121934,
+        8.438053952838416
+      ],
+      "error": null,
+      "limits": [
+        0.9583258403121934,
+        8.438053952838416
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9583258403121934,
+            8.438053952838416
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.438053952838416,
+        0.9583258403121934
+      ],
+      "error": null,
+      "limits": [
+        8.438053952838416,
+        0.9583258403121934
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.438053952838416,
+            0.9583258403121934
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8541404404716834,
+        9.641022038474107
+      ],
+      "error": null,
+      "limits": [
+        0.8541404404716834,
+        9.641022038474107
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8541404404716834,
+            9.641022038474107
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        9.641022038474107,
+        0.8541404404716834
+      ],
+      "error": null,
+      "limits": [
+        9.641022038474107,
+        0.8541404404716834
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.641022038474107,
+            0.8541404404716834
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.456817909163961,
+        0.9565894655759368
+      ],
+      "error": null,
+      "limits": [
+        8.456817909163961,
+        0.9565894655759368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.456817909163961,
+            0.9565894655759368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.9583258888602479,
+        8.438053991723411
+      ],
+      "error": null,
+      "limits": [
+        0.9583258888602479,
+        8.438053991723411
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9583258888602479,
+            8.438053991723411
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.438053991723411,
+        0.9583258888602479
+      ],
+      "error": null,
+      "limits": [
+        8.438053991723411,
+        0.9583258888602479
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.438053991723411,
+            0.9583258888602479
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8541404911805849,
+        9.641022056253146
+      ],
+      "error": null,
+      "limits": [
+        0.8541404911805849,
+        9.641022056253146
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8541404911805849,
+            9.641022056253146
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        9.641022056253146,
+        0.8541404911805849
+      ],
+      "error": null,
+      "limits": [
+        9.641022056253146,
+        0.8541404911805849
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.641022056253146,
+            0.8541404911805849
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.456817870582103,
+        0.9565894169918681
+      ],
+      "error": null,
+      "limits": [
+        8.456817870582103,
+        0.9565894169918681
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.456817870582103,
+            0.9565894169918681
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.9583258403121934,
+        8.438053952838416
+      ],
+      "error": null,
+      "limits": [
+        0.9583258403121934,
+        8.438053952838416
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9583258403121934,
+            8.438053952838416
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.438053952838416,
+        0.9583258403121934
+      ],
+      "error": null,
+      "limits": [
+        8.438053952838416,
+        0.9583258403121934
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.438053952838416,
+            0.9583258403121934
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8541404404716834,
+        9.641022038474107
+      ],
+      "error": null,
+      "limits": [
+        0.8541404404716834,
+        9.641022038474107
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8541404404716834,
+            9.641022038474107
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        9.641022038474107,
+        0.8541404404716834
+      ],
+      "error": null,
+      "limits": [
+        9.641022038474107,
+        0.8541404404716834
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.641022038474107,
+            0.8541404404716834
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.324626373142582,
+        0.944930097273951
+      ],
+      "error": null,
+      "limits": [
+        8.324626373142582,
+        0.944930097273951
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.324626373142582,
+            0.944930097273951
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.9471040457666203,
+        8.31139557712582
+      ],
+      "error": null,
+      "limits": [
+        0.9471040457666203,
+        8.31139557712582
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9471040457666203,
+            8.31139557712582
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.31139557712582,
+        0.9471040457666203
+      ],
+      "error": null,
+      "limits": [
+        8.31139557712582,
+        0.9471040457666203
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.31139557712582,
+            0.9471040457666203
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.820655912945408,
+        9.143148524985117
+      ],
+      "error": null,
+      "limits": [
+        0.820655912945408,
+        9.143148524985117
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.820655912945408,
+            9.143148524985117
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        9.143148524985117,
+        0.820655912945408
+      ],
+      "error": null,
+      "limits": [
+        9.143148524985117,
+        0.820655912945408
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.143148524985117,
+            0.820655912945408
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.324625968933105,
+        0.9449300765991211
+      ],
+      "error": null,
+      "limits": [
+        8.324625968933105,
+        0.9449300765991211
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.324625968933105,
+            0.9449300765991211
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.9471040368080139,
+        8.311395645141602
+      ],
+      "error": null,
+      "limits": [
+        0.9471040368080139,
+        8.311395645141602
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9471040368080139,
+            8.311395645141602
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.311395645141602,
+        0.9471040368080139
+      ],
+      "error": null,
+      "limits": [
+        8.311395645141602,
+        0.9471040368080139
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.311395645141602,
+            0.9471040368080139
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8206559419631958,
+        9.143148422241211
+      ],
+      "error": null,
+      "limits": [
+        0.8206559419631958,
+        9.143148422241211
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8206559419631958,
+            9.143148422241211
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        9.143148422241211,
+        0.8206559419631958
+      ],
+      "error": null,
+      "limits": [
+        9.143148422241211,
+        0.8206559419631958
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.143148422241211,
+            0.8206559419631958
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.324626373142582,
+        0.944930097273951
+      ],
+      "error": null,
+      "limits": [
+        8.324626373142582,
+        0.944930097273951
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.324626373142582,
+            0.944930097273951
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.9471040457666203,
+        8.31139557712582
+      ],
+      "error": null,
+      "limits": [
+        0.9471040457666203,
+        8.31139557712582
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.9471040457666203,
+            8.31139557712582
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.31139557712582,
+        0.9471040457666203
+      ],
+      "error": null,
+      "limits": [
+        8.31139557712582,
+        0.9471040457666203
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.31139557712582,
+            0.9471040457666203
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.820655912945408,
+        9.143148524985117
+      ],
+      "error": null,
+      "limits": [
+        0.820655912945408,
+        9.143148524985117
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.820655912945408,
+            9.143148524985117
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        9.143148524985117,
+        0.820655912945408
+      ],
+      "error": null,
+      "limits": [
+        9.143148524985117,
+        0.820655912945408
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            9.143148524985117,
+            0.820655912945408
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.2,
+        0.8
+      ],
+      "error": null,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8090820573127172,
+        0.19091794268728285
+      ],
+      "error": null,
+      "limits": [
+        0.8090820573127172,
+        0.19091794268728285
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8090820573127172,
+            0.19091794268728285
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.2,
+        0.8
+      ],
+      "error": null,
+      "limits": [
+        0.2,
+        0.8
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8,
+        0.2
+      ],
+      "error": null,
+      "limits": [
+        0.8,
+        0.2
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8,
+            0.2
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.19127509509556723,
+        0.8087249049044328
+      ],
+      "error": null,
+      "limits": [
+        0.19127509509556723,
+        0.8087249049044328
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.19127509509556723,
+            0.8087249049044328
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8087249049044328,
+        0.19127509509556723
+      ],
+      "error": null,
+      "limits": [
+        0.8087249049044328,
+        0.19127509509556723
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8087249049044328,
+            0.19127509509556723
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.26,
+        0.74
+      ],
+      "error": null,
+      "limits": [
+        0.26,
+        0.74
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.26,
+            0.74
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.74,
+        0.26
+      ],
+      "error": null,
+      "limits": [
+        0.74,
+        0.26
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.74,
+            0.26
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.17074229837374963,
+        0.8292577016262503
+      ],
+      "error": null,
+      "limits": [
+        0.17074229837374963,
+        0.8292577016262503
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.17074229837374963,
+            0.8292577016262503
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8292577016262503,
+        0.17074229837374963
+      ],
+      "error": null,
+      "limits": [
+        0.8292577016262503,
+        0.17074229837374963
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8292577016262503,
+            0.17074229837374963
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "error": null,
+      "limits": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.20000000298023224,
+            0.800000011920929
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.80908203125,
+        0.1909179389476776
+      ],
+      "error": null,
+      "limits": [
+        0.80908203125,
+        0.1909179389476776
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.80908203125,
+            0.1909179389476776
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "error": null,
+      "limits": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.20000000298023224,
+            0.800000011920929
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.800000011920929,
+        0.20000000298023224
+      ],
+      "error": null,
+      "limits": [
+        0.800000011920929,
+        0.20000000298023224
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.800000011920929,
+            0.20000000298023224
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.19127507507801056,
+        0.8087249398231506
+      ],
+      "error": null,
+      "limits": [
+        0.19127507507801056,
+        0.8087249398231506
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.19127507507801056,
+            0.8087249398231506
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8087249398231506,
+        0.19127507507801056
+      ],
+      "error": null,
+      "limits": [
+        0.8087249398231506,
+        0.19127507507801056
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8087249398231506,
+            0.19127507507801056
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.25999999046325684,
+        0.7400000095367432
+      ],
+      "error": null,
+      "limits": [
+        0.25999999046325684,
+        0.7400000095367432
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.25999999046325684,
+            0.7400000095367432
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.7400000095367432,
+        0.25999999046325684
+      ],
+      "error": null,
+      "limits": [
+        0.7400000095367432,
+        0.25999999046325684
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.7400000095367432,
+            0.25999999046325684
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.17074228823184967,
+        0.8292577266693115
+      ],
+      "error": null,
+      "limits": [
+        0.17074228823184967,
+        0.8292577266693115
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.17074228823184967,
+            0.8292577266693115
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8292577266693115,
+        0.17074228823184967
+      ],
+      "error": null,
+      "limits": [
+        0.8292577266693115,
+        0.17074228823184967
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8292577266693115,
+            0.17074228823184967
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "error": null,
+      "limits": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.20000000298023224,
+            0.800000011920929
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8090820690612672,
+        0.19091794244751656
+      ],
+      "error": null,
+      "limits": [
+        0.8090820690612672,
+        0.19091794244751656
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8090820690612672,
+            0.19091794244751656
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "error": null,
+      "limits": [
+        0.20000000298023224,
+        0.800000011920929
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.20000000298023224,
+            0.800000011920929
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.800000011920929,
+        0.20000000298023224
+      ],
+      "error": null,
+      "limits": [
+        0.800000011920929,
+        0.20000000298023224
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.800000011920929,
+            0.20000000298023224
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.19127509486506275,
+        0.8087249166601609
+      ],
+      "error": null,
+      "limits": [
+        0.19127509486506275,
+        0.8087249166601609
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.19127509486506275,
+            0.8087249166601609
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8087249166601609,
+        0.19127509486506275
+      ],
+      "error": null,
+      "limits": [
+        0.8087249166601609,
+        0.19127509486506275
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8087249166601609,
+            0.19127509486506275
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.25999999046325684,
+        0.7400000095367432
+      ],
+      "error": null,
+      "limits": [
+        0.25999999046325684,
+        0.7400000095367432
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.25999999046325684,
+            0.7400000095367432
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.7400000095367432,
+        0.25999999046325684
+      ],
+      "error": null,
+      "limits": [
+        0.7400000095367432,
+        0.25999999046325684
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.7400000095367432,
+            0.25999999046325684
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.17074229763530352,
+        0.8292577129139262
+      ],
+      "error": null,
+      "limits": [
+        0.17074229763530352,
+        0.8292577129139262
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.17074229763530352,
+            0.8292577129139262
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8292577129139262,
+        0.17074229763530352
+      ],
+      "error": null,
+      "limits": [
+        0.8292577129139262,
+        0.17074229763530352
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            0.8292577129139262,
+            0.17074229763530352
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.291666666666668
+            ],
+            [
+              -1.7083333333333335
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.72
+            ],
+            [
+              -16.28
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.28
+            ],
+            [
+              -1.72
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "error": null,
+      "limits": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.0199999958276749
+            ],
+            [
+              -16.980000004172325
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999979138374,
+            8.490000002086163
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "error": null,
+      "limits": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.980000004172325
+            ],
+            [
+              -1.0199999958276749
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.490000002086163,
+            0.5099999979138374
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "error": null,
+      "limits": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.29166603088379
+            ],
+            [
+              -1.7083332538604736
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833015441895,
+            0.8541666269302368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "error": null,
+      "limits": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.7200000286102295
+            ],
+            [
+              -16.280000686645508
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8600000143051147,
+            8.140000343322754
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "error": null,
+      "limits": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.280000686645508
+            ],
+            [
+              -1.7200000286102295
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140000343322754,
+            0.8600000143051147
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.291666666666668
+            ],
+            [
+              -1.7083333333333335
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.72
+            ],
+            [
+              -16.28
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.28
+            ],
+            [
+              -1.72
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "error": null,
+      "limits": [
+        0.5099999979138374,
+        8.490000002086163
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.0199999958276749
+            ],
+            [
+              -16.980000004172325
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999979138374,
+            8.490000002086163
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "error": null,
+      "limits": [
+        8.490000002086163,
+        0.5099999979138374
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.980000004172325
+            ],
+            [
+              -1.0199999958276749
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.490000002086163,
+            0.5099999979138374
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "error": null,
+      "limits": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.29166603088379
+            ],
+            [
+              -1.7083332538604736
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833015441895,
+            0.8541666269302368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "error": null,
+      "limits": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.7200000286102295
+            ],
+            [
+              -16.280000686645508
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8600000143051147,
+            8.140000343322754
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "error": null,
+      "limits": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.280000686645508
+            ],
+            [
+              -1.7200000286102295
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140000343322754,
+            0.8600000143051147
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "error": null,
+      "limits": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.29166603088379
+            ],
+            [
+              -1.7083332538604736
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833015441895,
+            0.8541666269302368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "error": null,
+      "limits": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.7200000286102295
+            ],
+            [
+              -16.280000686645508
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8600000143051147,
+            8.140000343322754
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "error": null,
+      "limits": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.280000686645508
+            ],
+            [
+              -1.7200000286102295
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140000343322754,
+            0.8600000143051147
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "error": null,
+      "limits": [
+        8.145833015441895,
+        0.8541666269302368
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.29166603088379
+            ],
+            [
+              -1.7083332538604736
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833015441895,
+            0.8541666269302368
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "error": null,
+      "limits": [
+        0.8600000143051147,
+        8.140000343322754
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.7200000286102295
+            ],
+            [
+              -16.280000686645508
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8600000143051147,
+            8.140000343322754
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "error": null,
+      "limits": [
+        8.140000343322754,
+        0.8600000143051147
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.280000686645508
+            ],
+            [
+              -1.7200000286102295
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140000343322754,
+            0.8600000143051147
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.1484375,
+        0.8544921875
+      ],
+      "error": null,
+      "limits": [
+        8.1484375,
+        0.8544921875
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.296875
+            ],
+            [
+              -1.708984375
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.1484375,
+            0.8544921875
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.85986328125,
+        8.140625
+      ],
+      "error": null,
+      "limits": [
+        0.85986328125,
+        8.140625
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -1.7197265625
+            ],
+            [
+              -16.28125
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.85986328125,
+            8.140625
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.140625,
+        0.85986328125
+      ],
+      "error": null,
+      "limits": [
+        8.140625,
+        0.85986328125
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.28125
+            ],
+            [
+              -1.7197265625
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140625,
+            0.85986328125
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.1484375,
+        0.8544921875
+      ],
+      "error": null,
+      "limits": [
+        8.1484375,
+        0.8544921875
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.296875
+            ],
+            [
+              -1.708984375
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.1484375,
+            0.8544921875
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.85986328125,
+        8.140625
+      ],
+      "error": null,
+      "limits": [
+        0.85986328125,
+        8.140625
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -1.7197265625
+            ],
+            [
+              -16.28125
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.85986328125,
+            8.140625
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.140625,
+        0.85986328125
+      ],
+      "error": null,
+      "limits": [
+        8.140625,
+        0.85986328125
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.28125
+            ],
+            [
+              -1.7197265625
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140625,
+            0.85986328125
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.1484375,
+        0.8544921875
+      ],
+      "error": null,
+      "limits": [
+        8.1484375,
+        0.8544921875
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.296875
+            ],
+            [
+              -1.708984375
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.1484375,
+            0.8544921875
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.85986328125,
+        8.140625
+      ],
+      "error": null,
+      "limits": [
+        0.85986328125,
+        8.140625
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -1.7197265625
+            ],
+            [
+              -16.28125
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.85986328125,
+            8.140625
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.140625,
+        0.85986328125
+      ],
+      "error": null,
+      "limits": [
+        8.140625,
+        0.85986328125
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float16",
+          [
+            [
+              -16.28125
+            ],
+            [
+              -1.7197265625
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.140625,
+            0.85986328125
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.291666666666668
+            ],
+            [
+              -1.7083333333333335
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.72
+            ],
+            [
+              -16.28
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.28
+            ],
+            [
+              -1.72
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.291666666666668
+            ],
+            [
+              -1.7083333333333335
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.72
+            ],
+            [
+              -16.28
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.28
+            ],
+            [
+              -1.72
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "error": null,
+      "limits": [
+        8.145833333333334,
+        0.8541666666666667
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.291666666666668
+            ],
+            [
+              -1.7083333333333335
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.145833333333334,
+            0.8541666666666667
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.86,
+        8.14
+      ],
+      "error": null,
+      "limits": [
+        0.86,
+        8.14
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -1.72
+            ],
+            [
+              -16.28
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.86,
+            8.14
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.14,
+        0.86
+      ],
+      "error": null,
+      "limits": [
+        8.14,
+        0.86
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              -16.28
+            ],
+            [
+              -1.72
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.14,
+            0.86
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "error": null,
+      "limits": [
+        0.5099999904632568,
+        8.489999771118164
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -1.0199999809265137
+            ],
+            [
+              -16.979999542236328
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.5099999904632568,
+            8.489999771118164
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "error": null,
+      "limits": [
+        8.489999771118164,
+        0.5099999904632568
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float32",
+          [
+            [
+              -16.979999542236328
+            ],
+            [
+              -1.0199999809265137
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.489999771118164,
+            0.5099999904632568
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1,
+        8
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.354190259419315,
+        0.9576032806985737
+      ],
+      "error": null,
+      "limits": [
+        8.354190259419315,
+        0.9576032806985737
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.70838051883863
+            ],
+            [
+              1.9152065613971474
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.354190259419315,
+            0.9576032806985737
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1,
+        8
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8,
+        1
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.9592641193252646,
+        8.339726086728973
+      ],
+      "error": null,
+      "limits": [
+        0.9592641193252646,
+        8.339726086728973
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.9185282386505291
+            ],
+            [
+              16.679452173457946
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.9592641193252646,
+            8.339726086728973
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.339726086728973,
+        0.9592641193252646
+      ],
+      "error": null,
+      "limits": [
+        8.339726086728973,
+        0.9592641193252646
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.679452173457946
+            ],
+            [
+              1.9185282386505291
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.339726086728973,
+            0.9592641193252646
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.7000000000000002,
+        7.3
+      ],
+      "error": null,
+      "limits": [
+        1.7000000000000002,
+        7.3
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000000000002,
+            7.3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        7.3,
+        1.7000000000000002
+      ],
+      "error": null,
+      "limits": [
+        7.3,
+        1.7000000000000002
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.3,
+            1.7000000000000002
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.8645372307720927,
+        9.253505476976903
+      ],
+      "error": null,
+      "limits": [
+        0.8645372307720927,
+        9.253505476976903
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              1
+            ],
+            [
+              8
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.7290744615441853
+            ],
+            [
+              18.507010953953806
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8645372307720927,
+            9.253505476976903
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "python",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        9.253505476976903,
+        0.8645372307720927
+      ],
+      "error": null,
+      "limits": [
+        9.253505476976903,
+        0.8645372307720927
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "int64",
+          [
+            [
+              8
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              18.507010953953806
+            ],
+            [
+              1.7290744615441853
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            9.253505476976903,
+            0.8645372307720927
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.354190411147002,
+        0.9576032897669282
+      ],
+      "error": null,
+      "limits": [
+        8.354190411147002,
+        0.9576032897669282
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.708380822294004
+            ],
+            [
+              1.9152065795338564
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.354190411147002,
+            0.9576032897669282
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        0.9592641793397786,
+        8.33972636770286
+      ],
+      "error": null,
+      "limits": [
+        0.9592641793397786,
+        8.33972636770286
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.9185283586795572
+            ],
+            [
+              16.67945273540572
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.9592641793397786,
+            8.33972636770286
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.33972636770286,
+        0.9592641793397786
+      ],
+      "error": null,
+      "limits": [
+        8.33972636770286,
+        0.9592641793397786
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.67945273540572
+            ],
+            [
+              1.9185283586795572
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.33972636770286,
+            0.9592641793397786
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.8645372603554051,
+        9.253507321017446
+      ],
+      "error": null,
+      "limits": [
+        0.8645372603554051,
+        9.253507321017446
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.7290745207108102
+            ],
+            [
+              18.507014642034893
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8645372603554051,
+            9.253507321017446
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "numpy32",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        9.253507321017446,
+        0.8645372603554051
+      ],
+      "error": null,
+      "limits": [
+        9.253507321017446,
+        0.8645372603554051
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float32",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              18.507014642034893
+            ],
+            [
+              1.7290745207108102
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            9.253507321017446,
+            0.8645372603554051
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": null,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        8.354190259419315,
+        0.9576032806985737
+      ],
+      "error": null,
+      "limits": [
+        8.354190259419315,
+        0.9576032806985737
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.70838051883863
+            ],
+            [
+              1.9152065613971474
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.354190259419315,
+            0.9576032806985737
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        1.0,
+        8.0
+      ],
+      "error": null,
+      "limits": [
+        1.0,
+        8.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.0,
+            8.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": 0,
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        8.0,
+        1.0
+      ],
+      "error": null,
+      "limits": [
+        8.0,
+        1.0
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            8.0,
+            1.0
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": false,
+      "reverse": false,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        0.9592641193252646,
+        8.339726086728973
+      ],
+      "error": null,
+      "limits": [
+        0.9592641193252646,
+        8.339726086728973
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.9185282386505291
+            ],
+            [
+              16.679452173457946
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.9592641193252646,
+            8.339726086728973
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": 0.02,
+      "automargin": true,
+      "reverse": true,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        8.339726086728973,
+        0.9592641193252646
+      ],
+      "error": null,
+      "limits": [
+        8.339726086728973,
+        0.9592641193252646
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              16.679452173457946
+            ],
+            [
+              1.9185282386505291
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            8.339726086728973,
+            0.9592641193252646
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": false,
+      "reverse": false,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "error": null,
+      "limits": [
+        1.7000000476837158,
+        7.300000190734863
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            1.7000000476837158,
+            7.300000190734863
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": -0.1,
+      "automargin": true,
+      "reverse": true,
+      "axis": "x"
+    },
+    "expected": {
+      "output": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "error": null,
+      "limits": [
+        7.300000190734863,
+        1.7000000476837158
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "callback",
+          [
+            7.300000190734863,
+            1.7000000476837158
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": false,
+      "reverse": false,
+      "axis": "y"
+    },
+    "expected": {
+      "output": [
+        0.8645372307720927,
+        9.253505476976903
+      ],
+      "error": null,
+      "limits": [
+        0.8645372307720927,
+        9.253505476976903
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              1.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              1.7290744615441853
+            ],
+            [
+              18.507010953953806
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            0.8645372307720927,
+            9.253505476976903
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "pair_type": "mixed",
+      "margin": "numpy32",
+      "automargin": true,
+      "reverse": true,
+      "axis": "z"
+    },
+    "expected": {
+      "output": [
+        9.253505476976903,
+        0.8645372307720927
+      ],
+      "error": null,
+      "limits": [
+        9.253505476976903,
+        0.8645372307720927
+      ],
+      "warnings": [],
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              8.0
+            ],
+            [
+              1.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              18.507010953953806
+            ],
+            [
+              1.7290744615441853
+            ]
+          ]
+        ],
+        [
+          "callback",
+          [
+            9.253505476976903,
+            0.8645372307720927
+          ]
+        ]
+      ]
+    }
+  }
+]

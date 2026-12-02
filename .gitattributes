@@ -70,3 +70,5 @@ tests/fixtures/color-multivar.json -text
 reports/native-migration-checks/b9a14cc/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/3813660/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/8eb3c47/*.log -text whitespace=-blank-at-eof,cr-at-eol
+tests/fixtures/autoscale-facade.json -text
+tests/fixtures/view-margin3d.json -text

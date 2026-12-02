@@ -10,9 +10,26 @@ impl MaxNLocator {
         view: AxisRange,
         round_numbers: bool,
     ) -> Result<AxisRange, AxisError> {
-        let (mut low, mut high) = view.sorted();
+        self.view_limits_raw([view.min(), view.max()], round_numbers)
+    }
+
+    /// Accept raw IEEE endpoints before this locator's nonsingular stage.
+    pub fn view_limits_raw(
+        &self,
+        limits: [f64; 2],
+        round_numbers: bool,
+    ) -> Result<AxisRange, AxisError> {
+        let [mut low, mut high] = limits;
+        if high < low {
+            std::mem::swap(&mut low, &mut high);
+        }
+
         if self.symmetric {
-            let magnitude = low.abs().max(high.abs());
+            let magnitude = if high.abs() > low.abs() {
+                high.abs()
+            } else {
+                low.abs()
+            };
             low = -magnitude;
             high = magnitude;
         }

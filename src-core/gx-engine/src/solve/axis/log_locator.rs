@@ -103,6 +103,21 @@ impl LogLocator {
         )
     }
 
+    /// Log view expansion accepting nonfinite inputs at the locator boundary.
+    pub fn view_limits_raw(
+        &self,
+        limits: [f64; 2],
+        minimum_positive: Option<f64>,
+        round_numbers: bool,
+    ) -> Result<AxisRange, AxisError> {
+        crate::solve::axis::interval::log_view_limits_raw(
+            limits,
+            self.base,
+            minimum_positive,
+            round_numbers,
+        )
+    }
+
     /// Compute locations, including the upstream out-of-view guard decades.
     ///
     /// `minimum_positive` is the native shared-range owner's minimum positive

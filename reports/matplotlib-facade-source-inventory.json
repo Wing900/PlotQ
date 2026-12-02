@@ -73,6 +73,16 @@
           "line": 2021,
           "end_line": 2046,
           "source_sha256": "820bee07a8393b44a37ec6138898220d89cd4dd85fe14c43705f47bf450292a1"
+        },
+        "Axes3D._autoscale_axis": {
+          "line": 676,
+          "end_line": 710,
+          "source_sha256": "cae762c6a7fe275289005240d745a4f45ab190ac76024d3e341828131a310de1"
+        },
+        "Axes3D._set_lim3d": {
+          "line": 851,
+          "end_line": 898,
+          "source_sha256": "aba021cdc057d6aeb419fb39d01155256bd912542d7f0193cc22ec4f00ea6138"
         }
       }
     },

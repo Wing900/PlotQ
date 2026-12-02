@@ -15,6 +15,39 @@ pub struct SymmetricalLogLocator<'a> {
 }
 
 impl SymmetricalLogLocator<'_> {
+    /// Apply signed-decade rounding followed by the standard view expansion.
+    pub fn view_limits(self, view: AxisRange, round_numbers: bool) -> Result<AxisRange, AxisError> {
+        self.view_limits_raw([view.min(), view.max()], round_numbers)
+    }
+
+    /// Signed-decade view expansion accepting raw IEEE metadata.
+    pub fn view_limits_raw(
+        self,
+        limits: [f64; 2],
+        round_numbers: bool,
+    ) -> Result<AxisRange, AxisError> {
+        use super::interval::{decade_boundary, nonsingular};
+        if !self.base.is_finite() || self.base <= 0. || self.base == 1. {
+            return Err(AxisError::InvalidParameter {
+                name: "symmetric log base",
+            });
+        }
+        let [mut low, mut high] = limits;
+        if high < low {
+            std::mem::swap(&mut low, &mut high);
+        }
+        if round_numbers {
+            low = decade_boundary(low, self.base, false, true);
+            high = decade_boundary(high, self.base, true, true);
+            if low == high {
+                low = decade_boundary(low, self.base, false, false);
+                high = decade_boundary(high, self.base, true, false);
+            }
+        }
+        let (low, high) = nonsingular(low, high, 0.001, 1e-15)?;
+        AxisRange::new(low, high)
+    }
+
     /// Locate ticks from the current view, independently of the installed scale.
     pub fn tick_values(self, view: AxisRange, budget: TickBudget) -> Result<Vec<f64>, AxisError> {
         let t = self.linear_threshold;

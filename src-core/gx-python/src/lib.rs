@@ -10,6 +10,8 @@ mod range_setter_protocol;
 mod aspect_protocol;
 mod scale_protocol;
 mod axis_protocol;
+mod locator_protocol;
+mod autoscale_protocol;
 mod axis_tick_protocol;
 #[cfg(feature = "text")]
 mod text_authority;

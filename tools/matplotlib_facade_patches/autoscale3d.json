@@ -1,0 +1,7 @@
+{
+  "file": "mpl_toolkits/mplot3d/axes3d.py",
+  "methods": {
+    "Axes3D._autoscale_axis": "from matplotlib_gx.facade_autoscale import autoscale_axis3d\nreturn autoscale_axis3d(self, axis, v0, v1, minpos, margin, set_bound, _tight)",
+    "Axes3D._set_lim3d": "from matplotlib_gx.facade_autoscale import set_lim3d\nreturn set_lim3d(self, axis, lower, upper, emit=emit, auto=auto, view_margin=view_margin, axmin=axmin, axmax=axmax, minpos=minpos)"
+  }
+}

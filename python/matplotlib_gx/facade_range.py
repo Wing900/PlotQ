@@ -6,21 +6,26 @@ from .facade import _scale
 from .frontend.figure_authority import authority
 
 
+def radial_zero_allowed(locator, session):
+    if getattr(locator._zero_in_bounds, '__func__', None) is not RadialLocator._zero_in_bounds:
+        zero_allowed = locator._zero_in_bounds()  # Explicit user override.
+    else:
+        scale_axis = locator.base.axis
+        scale = _scale_policy(scale_axis)
+        if scale is None:
+            zero_allowed = scale_axis._scale.limit_range_for_scale(0, 1, 1e-5)[0] == 0
+        else:
+            zero_allowed = session.query_limits(dict(operation='finalize', limits=[0., 1.],
+                scale=scale, minpos=1e-5, reversed=False))['limits'][0] == 0
+    return zero_allowed
+
+
 def _locator_policy(axis, limits, session, locator=None):
     if locator is None:
         locator = axis.get_major_locator()
     method = getattr(locator.nonsingular, '__func__', None)
     if method is RadialLocator.nonsingular:
-        if getattr(locator._zero_in_bounds, '__func__', None) is not RadialLocator._zero_in_bounds:
-            zero_allowed = locator._zero_in_bounds()  # Explicit user override.
-        else:
-            scale_axis = locator.base.axis
-            scale = _scale_policy(scale_axis)
-            if scale is None:
-                zero_allowed = scale_axis._scale.limit_range_for_scale(0, 1, 1e-5)[0] == 0
-            else:
-                zero_allowed = session.query_limits(dict(operation='finalize', limits=[0., 1.],
-                    scale=scale, minpos=1e-5, reversed=False))['limits'][0] == 0
+        zero_allowed = radial_zero_allowed(locator, session)
         if zero_allowed and tuple(limits) == (-math.inf, math.inf):
             return dict(kind='constant', limits=[0., 1.])
         return _locator_policy(axis, limits, session, locator.base)
@@ -69,6 +74,18 @@ def _scale_policy(axis):
     return None
 
 
+def expand_limits(axis, limits, session, locator=None):
+    policy = _locator_policy(axis, limits, session, locator)
+    if callable(policy):
+        return policy(*limits)
+    result = session.query_limits(dict(operation='expand', limits=limits, locator=policy))
+    if result['warning'] == 'positive':
+        _api.warn_external('Data has no positive values, and therefore cannot be log-scaled.')
+    elif result['warning'] == 'probability':
+        _api.warn_external('Data has no values between 0 and 1, and therefore cannot be logit-scaled.')
+    return result['limits']
+
+
 def set_lim(axis, v0, v1, *, emit=True, auto):
     name = axis._get_axis_name()
     axis.axes._process_unit_info([(name, (v0, v1))], convert=False)
@@ -92,18 +109,7 @@ def set_lim(axis, v0, v1, *, emit=True, auto):
         _api.warn_external(f'Attempting to set identical low and high {name}lims makes transformation singular; automatically expanding.')
     reversed_axis = bool(v0 > v1)
     session = authority(axis.get_figure(root=True)).session
-    locator = _locator_policy(axis, [v0, v1], session)
-    if callable(locator):
-        # An explicit locator extension owns its nonsingular callback.
-        limits = locator(v0, v1)
-    else:
-        result = session.query_limits(dict(operation='expand', limits=[v0, v1], locator=locator))
-        warning = result['warning']
-        if warning == 'positive':
-            _api.warn_external('Data has no positive values, and therefore cannot be log-scaled.')
-        elif warning == 'probability':
-            _api.warn_external('Data has no values between 0 and 1, and therefore cannot be logit-scaled.')
-        limits = result['limits']
+    limits = expand_limits(axis, [v0, v1], session)
     scale = _scale_policy(axis)
     if scale is None:
         limits = axis.limit_range_for_scale(*limits)
