@@ -1,0 +1,46 @@
+{
+  "status": "partial C3: standard rectilinear Axes.apply_aspect cutover; remaining range and 3D methods pending",
+  "facade_version": "3.11.2+gx.5",
+  "facade_wheel": {
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-aspect\\wheels\\matplotlib-3.11.2+gx.5-cp312-cp312-win_amd64.whl": "6d725b37e0cc44b986e1f44e06939a4aec5cec38851e3977bea3a5537b6bd871"
+  },
+  "native_wheel": {
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\public-text-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "944741a63d65f83aeefdcfb940fc37b4cb6f1b81f14c54e024b6b68979f996d4"
+  },
+  "source_sha256": {
+    "src-core/gx-engine/src/solve/aspect.rs": "b1875cecdfd0843ecd1940321dca741b35a0ad50f4e508243ab0f3de9c5c449c",
+    "src-core/gx-engine/src/solve/scale/builtin.rs": "f460185bf94f5832d10b710828d2a37139d840193fc1f0a1f115785852894332",
+    "src-core/gx-python/src/scale_protocol.rs": "0e065a7ff5cde145febb0dc57ba3366be1043deecbbb4e8361627c7008141b1d",
+    "src-core/gx-python/src/aspect_protocol.rs": "aa98ecd0c3cc2e31643ff93c69154d92b8603a77b9456d2bf4fc5a56f4b11dfc",
+    "src-core/gx-python/src/camera_protocol.rs": "217879107073295fad3b93f1e0a54e4eec666f597f87a30fdda46df636251a84",
+    "python/matplotlib_gx/facade_aspect.py": "f3f100c40052ab2abdbece6786b1f9ed77c48f0f7202e9b7bfc142b7a31cc6d1",
+    "tools/matplotlib_facade_patches/aspect.json": "02e47261c7196a73d43fc218f045091f262b358dc4d90c70c85516e0fd9104cb",
+    "tests/python/native_aspect_facade.py": "d30caedbed340ce3349f4cf571b25db859574f61e3c462201ce2bbd2d7806875",
+    "tests/fixtures/aspect-facade.json": "b164b1dd74fe6ba09b5c94c4fcd9aaeeb5abb488aa80529c3b4f531f409535b2"
+  },
+  "validation": {
+    "official_frozen_cases": 160,
+    "provider_cases": 160,
+    "static_standard_method_cases": 160,
+    "callback_traces": "matched",
+    "old_builtin_solver_guards": [
+      "LogTransform.transform_non_affine",
+      "SymmetricalLogTransform.transform_non_affine",
+      "AsinhTransform.transform_non_affine",
+      "LogitTransform.transform_non_affine",
+      "BboxBase.shrunk_to_aspect",
+      "BboxBase.anchored"
+    ],
+    "core_layout_tests": 5,
+    "checks": [
+      "CPU cargo check",
+      "CPU bridge strict clippy",
+      "core strict clippy"
+    ]
+  },
+  "limitations": [
+    "No full C3 completion claim: autoscale_view, Axis._set_lim and Axes3D.apply_aspect still pending.",
+    "FuncScaleLog composition is pending shared scale_transforms helper; pure FuncScale callback verified.",
+    "Parallel worktree wheel, requiring final clean-checkout integration verification."
+  ]
+}

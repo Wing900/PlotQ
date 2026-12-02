@@ -64,6 +64,62 @@ pub struct AspectSolution {
 
 /// Solve box/anchor and datalim aspect with Matplotlib's shared-axis rules.
 pub fn solve_aspect(request: AspectRequest) -> Result<AspectSolution, AxisError> {
+    solve_aspect_with_data_spans(
+        request,
+        request
+            .data
+            .map(|v| v.map_or(f64::NEG_INFINITY, |v| v.max() - v.min())),
+    )
+}
+
+/// Solve with directed transformed data spans, including IEEE empty/masked spans.
+/// Data extents can decrease under user transforms; their sign is meaningful.
+pub fn solve_aspect_with_data_spans(
+    request: AspectRequest,
+    spans: [f64; 2],
+) -> Result<AspectSolution, AxisError> {
+    let mut result = prepare_aspect(request)?;
+    let Some(ratio) = adjustment_ratio(request, result.position) else {
+        return Ok(result);
+    };
+    let xsize = request.view[0].span().max(1e-30);
+    let ysize = request.view[1].span().max(1e-30);
+    let y_expander = ratio * xsize / ysize - 1.0;
+
+    if request.shared == [true, true] {
+        return Err(AxisError::InvalidParameter {
+            name: "datalim aspect with both axes shared",
+        });
+    }
+    let xr = 1.05 * spans[0];
+    let yr = 1.05 * spans[1];
+    let target_y = ratio * xsize;
+    let target_x = ysize / ratio;
+    let adjust_y = !request.shared[1]
+        && (request.shared[0]
+            || if xsize - xr > 0.0 && ysize - yr > 0.0 {
+                (target_y - yr > 0.0 && y_expander < 0.0)
+                    || (target_x - xr < 0.0 && y_expander > 0.0)
+            } else {
+                y_expander > 0.0
+            });
+    let index = if adjust_y { 1 } else { 0 };
+    let target = if adjust_y { target_y } else { target_x };
+    let view = request.view[index];
+    let center = 0.5 * (view.min() + view.max());
+    let low = center - target / 2.0;
+    let high = center + target / 2.0;
+    result.view[index] = if view.is_reversed() {
+        AxisRange::new(high, low)?
+    } else {
+        AxisRange::new(low, high)?
+    };
+    result.fixed_limit_overridden = (!request.autoscale[index]).then_some(index);
+    Ok(result)
+}
+
+/// Resolve the active box before querying transformed data extents.
+pub fn prepare_aspect(request: AspectRequest) -> Result<AspectSolution, AxisError> {
     validate(request)?;
     let mut result = AspectSolution {
         position: request.position,
@@ -99,44 +155,25 @@ pub fn solve_aspect(request: AspectRequest) -> Result<AspectSolution, AxisError>
             request.anchor,
         )?;
     }
-    let Some(aspect) = request.data_aspect else {
-        return Ok(result);
-    };
-    let ratio = request.figure_aspect * result.position.height / result.position.width / aspect;
-    let y_expander = ratio * xsize / ysize - 1.0;
-    if y_expander.abs() < 0.005 {
-        return Ok(result);
-    }
-    if request.shared == [true, true] {
-        return Err(AxisError::InvalidParameter {
-            name: "datalim aspect with both axes shared",
-        });
-    }
-    let xr = request.data[0].map_or(f64::NEG_INFINITY, |v| 1.05 * (v.max() - v.min()));
-    let yr = request.data[1].map_or(f64::NEG_INFINITY, |v| 1.05 * (v.max() - v.min()));
-    let target_y = ratio * xsize;
-    let target_x = ysize / ratio;
-    let adjust_y = !request.shared[1]
-        && (request.shared[0]
-            || if xsize - xr > 0.0 && ysize - yr > 0.0 {
-                (target_y - yr > 0.0 && y_expander < 0.0)
-                    || (target_x - xr < 0.0 && y_expander > 0.0)
-            } else {
-                y_expander > 0.0
-            });
-    let index = if adjust_y { 1 } else { 0 };
-    let target = if adjust_y { target_y } else { target_x };
-    let view = request.view[index];
-    let center = 0.5 * (view.min() + view.max());
-    let low = center - target / 2.0;
-    let high = center + target / 2.0;
-    result.view[index] = if view.is_reversed() {
-        AxisRange::new(high, low)?
-    } else {
-        AxisRange::new(low, high)?
-    };
-    result.fixed_limit_overridden = (!request.autoscale[index]).then_some(index);
     Ok(result)
+}
+
+/// Determine whether data extents must be read after position publication.
+/// This staging preserves user transform callback order without a layout cache.
+pub fn requires_data(request: AspectRequest) -> Result<bool, AxisError> {
+    let prepared = prepare_aspect(request)?;
+    Ok(adjustment_ratio(request, prepared.position).is_some())
+}
+
+fn adjustment_ratio(request: AspectRequest, position: AxesBox) -> Option<f64> {
+    if request.adjustable == Adjustable::Box {
+        return None;
+    }
+    let aspect = request.data_aspect?;
+    let ratio = request.figure_aspect * position.height / position.width / aspect;
+    let expander =
+        ratio * request.view[0].span().max(1e-30) / request.view[1].span().max(1e-30) - 1.;
+    (expander.abs() >= 0.005).then_some(ratio)
 }
 
 fn shrink(

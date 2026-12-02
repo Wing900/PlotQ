@@ -1,0 +1,9000 @@
+[
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.184057971014493,
+          8.184057971014493
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.184057971014493,
+            8.184057971014493
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.184057971014493,
+          8.184057971014493
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.184057971014493,
+            8.184057971014493
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.184057971014493,
+          -2.184057971014493
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            8.184057971014493,
+            -2.184057971014493
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.184057971014493,
+          -2.184057971014493
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            8.184057971014493,
+            -2.184057971014493
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.2834835459241137,
+        0.17,
+        0.4230329081517727,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.42303290815177264,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          1.1264052631508634,
+          6.3920155875866875
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.3,
+            27.0
+          ],
+          [
+            1.1264052631508634,
+            6.3920155875866875
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          1.1264052631508634,
+          6.3920155875866875
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.3,
+            27.0
+          ],
+          [
+            1.1264052631508634,
+            6.3920155875866875
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          1.1264052631508634,
+          6.3920155875866875
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.3,
+            27.0
+          ],
+          [
+            1.1264052631508634,
+            6.3920155875866875
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.3,
+          27.0
+        ],
+        [
+          1.1264052631508634,
+          6.3920155875866875
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.3,
+            27.0
+          ],
+          [
+            1.1264052631508634,
+            6.3920155875866875
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.058625799657439207,
+          138.1644267085434
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.058625799657439207,
+            138.1644267085434
+          ],
+          [
+            0.6,
+            12.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.058625799657439207,
+          138.1644267085434
+        ],
+        [
+          0.6,
+          12.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.058625799657439207,
+            138.1644267085434
+          ],
+          [
+            0.6,
+            12.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          6.3920155875866875,
+          1.1264052631508634
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            27.0,
+            0.3
+          ],
+          [
+            6.3920155875866875,
+            1.1264052631508634
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          6.3920155875866875,
+          1.1264052631508634
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            27.0,
+            0.3
+          ],
+          [
+            6.3920155875866875,
+            1.1264052631508634
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          6.3920155875866875,
+          1.1264052631508634
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            27.0,
+            0.3
+          ],
+          [
+            6.3920155875866875,
+            1.1264052631508634
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          27.0,
+          0.3
+        ],
+        [
+          6.3920155875866875,
+          1.1264052631508634
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            27.0,
+            0.3
+          ],
+          [
+            6.3920155875866875,
+            1.1264052631508634
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          138.1644267085434,
+          0.058625799657439207
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            138.1644267085434,
+            0.058625799657439207
+          ],
+          [
+            12.0,
+            0.6
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          138.1644267085434,
+          0.058625799657439207
+        ],
+        [
+          12.0,
+          0.6
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            138.1644267085434,
+            0.058625799657439207
+          ],
+          [
+            12.0,
+            0.6
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27917944058388156,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4316411188322369,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.3221604470090508,
+          1.6391247133092772
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.3221604470090508,
+            1.6391247133092772
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.3221604470090508,
+          1.6391247133092772
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.3221604470090508,
+            1.6391247133092772
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.3221604470090508,
+          1.6391247133092772
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.3221604470090508,
+            1.6391247133092772
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.3221604470090508,
+          1.6391247133092772
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.3221604470090508,
+            1.6391247133092772
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -18.92909571567832,
+          75.71638286271332
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -18.92909571567832,
+            75.71638286271332
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -18.92909571567832,
+          75.71638286271332
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -18.92909571567832,
+            75.71638286271332
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6391247133092772,
+          -0.3221604470090508
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6391247133092772,
+            -0.3221604470090508
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6391247133092772,
+          -0.3221604470090508
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6391247133092772,
+            -0.3221604470090508
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6391247133092772,
+          -0.3221604470090508
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6391247133092772,
+            -0.3221604470090508
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6391247133092772,
+          -0.3221604470090508
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6391247133092772,
+            -0.3221604470090508
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          75.71638286271332,
+          -18.92909571567832
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            75.71638286271332,
+            -18.92909571567832
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          75.71638286271332,
+          -18.92909571567832
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            75.71638286271332,
+            -18.92909571567832
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.27488900683414014,
+        0.17,
+        0.4402219863317198,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.4402219863317197,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.35243444902956633,
+          1.6643270705761886
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.35243444902956633,
+            1.6643270705761886
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.35243444902956633,
+          1.6643270705761886
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.35243444902956633,
+            1.6643270705761886
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.35243444902956633,
+          1.6643270705761886
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.35243444902956633,
+            1.6643270705761886
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.35243444902956633,
+          1.6643270705761886
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.35243444902956633,
+            1.6643270705761886
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -8.465251854762847,
+          32.20224380398023
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -8.465251854762847,
+            32.20224380398023
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -8.465251854762847,
+          32.20224380398023
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -8.465251854762847,
+            32.20224380398023
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6643270705761886,
+          -0.35243444902956633
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6643270705761886,
+            -0.35243444902956633
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6643270705761886,
+          -0.35243444902956633
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6643270705761886,
+            -0.35243444902956633
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6643270705761886,
+          -0.35243444902956633
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6643270705761886,
+            -0.35243444902956633
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          1.6643270705761886,
+          -0.35243444902956633
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            1.6643270705761886,
+            -0.35243444902956633
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          32.20224380398023,
+          -8.465251854762847
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            32.20224380398023,
+            -8.465251854762847
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          32.20224380398023,
+          -8.465251854762847
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            32.20224380398023,
+            -8.465251854762847
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.15,
+          0.83
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.28567694154705037,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.41864611690589926,
+        0.69
+      ],
+      "limits": [
+        [
+          0.83,
+          0.15
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.04883432621604619,
+          0.9437619821364113
+        ],
+        [
+          0.2,
+          0.7
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.04883432621604619,
+            0.9437619821364113
+          ],
+          [
+            0.2,
+            0.7
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          0.9437619821364113,
+          0.04883432621604619
+        ],
+        [
+          0.7,
+          0.2
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.9437619821364113,
+            0.04883432621604619
+          ],
+          [
+            0.7,
+            0.2
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.14295918367346938,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "box",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.7040816326530612,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.184057971014493,
+          8.184057971014493
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "x",
+          [
+            [
+              -16.368115942028986
+            ],
+            [
+              4.368115942028986
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.184057971014493,
+            8.184057971014493
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.184057971014493,
+          8.184057971014493
+        ],
+        [
+          -1.0,
+          3.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "x",
+          [
+            [
+              -16.368115942028986
+            ],
+            [
+              4.368115942028986
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.184057971014493,
+            8.184057971014493
+          ],
+          [
+            -1.0,
+            3.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              0.4
+            ],
+            [
+              7.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              0.7
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              0.4
+            ],
+            [
+              7.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              0.7
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              -1.0
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -2.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": false,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          -2.0,
+          8.0
+        ],
+        [
+          -0.9289907743919485,
+          2.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              -1.0
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -2.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.0,
+            8.0
+          ],
+          [
+            -0.9289907743919485,
+            2.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.184057971014493,
+          -2.184057971014493
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "x",
+          [
+            [
+              -16.368115942028986
+            ],
+            [
+              4.368115942028986
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            8.184057971014493,
+            -2.184057971014493
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "empty",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.184057971014493,
+          -2.184057971014493
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              Infinity
+            ],
+            [
+              -Infinity
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "x",
+          [
+            [
+              -16.368115942028986
+            ],
+            [
+              4.368115942028986
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            8.184057971014493,
+            -2.184057971014493
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              0.4
+            ],
+            [
+              7.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              0.7
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              0.4
+            ],
+            [
+              7.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              0.7
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "C",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              -1.0
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -2.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "cross_domain",
+      "anchor": "SW",
+      "share": "",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": false
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          2.9289907743919485,
+          -0.9289907743919485
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "forward",
+          "x",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -1.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "x",
+          [
+            [
+              -1.0
+            ],
+            [
+              2.0
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "y",
+          [
+            [
+              -2.0
+            ],
+            [
+              3.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "y",
+          [
+            [
+              -5.857981548783897
+            ],
+            [
+              1.857981548783897
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            2.9289907743919485,
+            -0.9289907743919485
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "x",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          4.857981548783897,
+          -2.857981548783897
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            4.857981548783897,
+            -2.857981548783897
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "x",
+      "box_aspect": null,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "x",
+      "box_aspect": 0.7,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.5000000000000004,
+          -1.5000000000000004
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            3.5000000000000004,
+            -1.5000000000000004
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "x",
+      "box_aspect": 0.7,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "y",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          5.5920289855072465,
+          0.4079710144927535
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            5.5920289855072465,
+            0.4079710144927535
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "y",
+      "box_aspect": null,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "y",
+      "box_aspect": 0.7,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          6.999999999999999,
+          -0.9999999999999991
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            6.999999999999999,
+            -0.9999999999999991
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "y",
+      "box_aspect": 0.7,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "xy",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": [
+        "RuntimeError",
+        "set_aspect(..., adjustable='datalim') or axis('equal') are not allowed when both axes are shared.  Try set_aspect(..., adjustable='box')."
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "xy",
+      "box_aspect": null,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "xy",
+      "box_aspect": 0.7,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": [
+        "RuntimeError",
+        "set_aspect(..., adjustable='datalim') or axis('equal') are not allowed when both axes are shared.  Try set_aspect(..., adjustable='box')."
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "xy",
+      "box_aspect": 0.7,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "twin",
+      "box_aspect": null,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          4.857981548783897,
+          -2.857981548783897
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            8.0,
+            -2.0
+          ],
+          [
+            4.857981548783897,
+            -2.857981548783897
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "twin",
+      "box_aspect": null,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.17,
+        0.73,
+        0.69
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "twin",
+      "box_aspect": 0.7,
+      "aspect": 1.4,
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          6.999999999999999,
+          -0.9999999999999991
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            6.999999999999999,
+            -0.9999999999999991
+          ],
+          [
+            3.0,
+            -1.0
+          ]
+        ]
+      ],
+      "error": null
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "adjustable": "datalim",
+      "reverse": true,
+      "data": "finite",
+      "anchor": "NE",
+      "share": "twin",
+      "box_aspect": 0.7,
+      "aspect": "auto",
+      "subfigure": true
+    },
+    "expected": {
+      "position": [
+        0.13,
+        0.412875,
+        0.73,
+        0.447125
+      ],
+      "limits": [
+        [
+          8.0,
+          -2.0
+        ],
+        [
+          3.0,
+          -1.0
+        ]
+      ],
+      "sibling": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          1.0
+        ]
+      ],
+      "trace": [],
+      "error": null
+    }
+  }
+]

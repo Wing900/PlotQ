@@ -104,7 +104,7 @@ def assemble(source, output):
     metadata = pyproject.read_text(encoding='utf-8')
     metadata = metadata.replace('dependencies = [\n', 'dependencies = [\n    "matplotlib-gx == 0.1.0",\n', 1)
     pyproject.write_text(metadata, encoding='utf-8', newline='\n')
-    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.4',
+    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.5',
                     inventory_sha256=digest(INVENTORY.read_bytes()), provider_abi=1,
                     upstream=json.loads(UPSTREAM.read_text(encoding='utf-8')),
                     status='partial static cutover; remaining inventory methods retain upstream bodies',

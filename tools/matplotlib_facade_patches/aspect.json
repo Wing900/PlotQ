@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/axes/_base.py",
+  "methods": {
+    "_AxesBase.apply_aspect": "from matplotlib_gx.facade_aspect import apply_aspect\nreturn apply_aspect(self, position)"
+  }
+}

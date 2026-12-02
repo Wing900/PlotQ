@@ -6,6 +6,8 @@ use pyo3::prelude::*;
 
 #[cfg(feature = "text")]
 mod axis_layout_protocol;
+mod aspect_protocol;
+mod scale_protocol;
 mod axis_protocol;
 mod axis_tick_protocol;
 #[cfg(feature = "text")]

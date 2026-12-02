@@ -65,35 +65,5 @@ pub(crate) fn standard_camera(
 pub(crate) fn scales(
     d: &Bound<'_, PyDict>,
 ) -> PyResult<[matplotlib_gx_core::solve::scale::builtin::BuiltinTransform; 3]> {
-    use matplotlib_gx_core::solve::scale::{Scale, builtin::BuiltinTransform};
-    let values = required(d, "scales")?.cast_into::<pyo3::types::PyList>()?;
-    if values.len() != 3 {
-        return Err(value("expected three camera scales"));
-    }
-    let mut scales = [BuiltinTransform::Separable(Scale::Linear); 3];
-    for (index, item) in values.iter().enumerate() {
-        let item = item.cast_into::<PyDict>()?;
-        let kind: String = required(&item, "kind")?.extract()?;
-        scales[index] = match kind.as_str() {
-            "linear" | "user_transformed" => BuiltinTransform::Separable(Scale::Linear),
-            "log" => BuiltinTransform::Separable(
-                Scale::log(required(&item, "base")?.extract()?).map_err(value)?,
-            ),
-            "symlog" => BuiltinTransform::SymLog {
-                base: required(&item, "base")?.extract()?,
-                threshold: required(&item, "linthresh")?.extract()?,
-                linear_scale: required(&item, "linscale")?.extract()?,
-            },
-            "asinh" => BuiltinTransform::Asinh {
-                width: required(&item, "linear_width")?.extract()?,
-            },
-            "logit" => BuiltinTransform::Logit,
-            _ => {
-                return Err(value(
-                    "camera scale requires a native transform declaration",
-                ));
-            }
-        };
-    }
-    Ok(scales)
+    crate::scale_protocol::scales(d)
 }

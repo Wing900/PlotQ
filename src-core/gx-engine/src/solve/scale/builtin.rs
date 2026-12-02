@@ -24,6 +24,37 @@ pub enum BuiltinTransform {
     Logit,
 }
 impl BuiltinTransform {
+    /// Transform data metadata with standard IEEE and nonpositive policies.
+    /// Unlike range-domain limiting, clipping changes only transformed values.
+    pub fn forward_data(self, value: f64, clip: bool) -> Result<f64, AxisError> {
+        match self {
+            Self::Separable(Scale::Linear) => Ok(value),
+            Self::Separable(Scale::Log(log)) => {
+                if value <= 0. && clip {
+                    return Ok(-1000.);
+                }
+                Ok(if log.base() == 10. {
+                    value.log10()
+                } else if log.base() == 2. {
+                    value.log2()
+                } else {
+                    value.ln() / log.base().ln()
+                })
+            }
+            Self::Logit => {
+                if clip && value <= 0. {
+                    return Ok(-1000.);
+                }
+                if clip && value >= 1. {
+                    return Ok(1000.);
+                }
+                Ok((value / (1. - value)).log10())
+            }
+            _ if !value.is_finite() => Ok(value),
+            _ => self.forward(value),
+        }
+    }
+
     /// Invert finite transformed coordinates. Underflow endpoints are retained
     /// for the standard scale-domain limiting stage.
     pub fn inverse(self, value: f64) -> Result<f64, AxisError> {
