@@ -229,3 +229,40 @@ being migrated independently of batch label generation. Autoscale/lazy-query
 static integration is in verification. Shared NumPy error diagnostics must retain
 warn/raise/call/log/print/ignore policies; they are a remaining compatibility gate.
 No final C7/C8 acceptance or mainline merge is implied by these component checks.
+
+## Autoscale, categorical queries and floating-event integration
+
+- `8f7f10f` replaces standard 2D/3D autoscale and lazy view-limit computation.
+  Its clean release wheel paired with the original gx.10 static facade passes
+  564 autoscale cases, 300 3D margins, 888 setters, 160/96 aspect cases and 486
+  date policies. Strict CPU clippy and all 126 CPU/text tests pass. The public
+  integer precision declaration now rejects invalid widths and avoids unchecked
+  wide intermediates. Floating-event integration is a subsequent batch.
+- `86d4a16` adds stateless ticker queries and native categorical rounding/lookup.
+  A temporary mapping index avoids a category scan per tick. The actual source
+  facade passes 69 category cases; 486 direct formatter cases verify consumption
+  of published state without reselection. Numeric static entrypoints remain in
+  progress; these primitives do not close the direct-call support matrix.
+- `b831061` provides shared result/status classification and host error-policy
+  publication. Its frozen foundation has 4332 binary, 111 float-cast and 576
+  integer-cast outcomes, plus 43 subprocess policy cases. Further local-scope
+  callback observation/restoration checks are being integrated separately.
+- `e8cba4c` adds typed Bivar construction, clipping and lookup. The clean release
+  wheel passes 656 static API cases and six boundary groups, plus Multivar,
+  category, formatter-state, diagnostics and autoscale regressions. Strict CPU
+  clippy and 133 CPU/text tests pass. LUT display masks, resampling/export and
+  remaining warning/extension contracts are still outstanding.
+- `fceeeb8` publishes Multivar arithmetic errors between source operations,
+  writing before notification and rereading callback-mutable arrays afterward.
+  Its clean release wheel passes 135 policy/mutation cases and two additional
+  callback boundary checks, together with 478 Multivar and 656 Bivar regressions.
+  Other color stages require their own source synchronization points.
+
+Clean artifact identities and captured logs are retained under
+`native-migration-checks/8f7f10f`, `e8cba4c` and `fceeeb8`. These are original wheel
+extractions, not source overlays. The separately built static Matplotlib wheels
+retain their own hashes. Review also reproduced a mutable 0d-margin callback
+boundary: the later multiplication must reread the operand after the earlier
+error notification. That correction and local error-policy scope restoration
+remain separate follow-up commits. Complete date/ticker/artist cutover and the
+full GPU-completion performance gates remain open.
