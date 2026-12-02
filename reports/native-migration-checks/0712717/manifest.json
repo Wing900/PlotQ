@@ -1,0 +1,13 @@
+{
+  "commit": "07127176ed98d545defc9a4345e2451288163abc",
+  "scope": "Independent clean detached verification worktree; compilation/unit contracts, not full replacement or performance acceptance",
+  "checks": [
+    {
+      "command": "cargo test --locked --offline -p matplotlib-gx-core --no-default-features --features text --lib",
+      "exit_code": 0,
+      "result": "110 passed",
+      "log": "cpu.log",
+      "sha256": "7b6855886db1720b1d1db627a8900f9849a3da4ff096689473a2cae0644326bf"
+    }
+  ]
+}

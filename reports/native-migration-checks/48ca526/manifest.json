@@ -1,0 +1,20 @@
+{
+  "commit": "48ca5261e9f8522299ee3e7d84602b18551cdd23",
+  "scope": "Independent clean detached verification worktree; compilation/unit contracts, not full replacement or performance acceptance",
+  "checks": [
+    {
+      "command": "cargo test --locked --offline -p matplotlib-gx-core --features gpu-fill,gpu-image,gpu-marker,text --lib",
+      "exit_code": 0,
+      "result": "418 passed; 40 ignored",
+      "log": "core.log",
+      "sha256": "b38ff685508a819454b13cf61e629f0108b61824e6d535680275720e97376a89"
+    },
+    {
+      "command": "cargo check --locked --offline -p matplotlib-gx-python --features window",
+      "exit_code": 0,
+      "result": "passed",
+      "log": "window.log",
+      "sha256": "eac4c3edff099fdd0c9cbdb1a99c99afb8915b81dd013e3136d99d87476ae663"
+    }
+  ]
+}

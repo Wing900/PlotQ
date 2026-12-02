@@ -137,3 +137,40 @@ remaining geometry routes are still being migrated. Domain-specific dates and
 category tickers, typed FixedLocator edge cases and builtin format-string edges
 remain explicit compatibility obligations. C0–C9 is not complete. No final
 performance matrix, 5 ms GPU-completion gate, mainline merge or push has occurred.
+
+## Standard APIs and text placement: subsequent integration
+
+The following local commits extend the partial source facade and native products:
+
+- `003b050`: source-precision Scalar/Logit formatting and published state;
+  3296 cases, 21788 labels and eight expected errors, plus 19 state cases.
+- `19db8a0` and `d90ad35`: standard Text layout and wrapping through the existing
+  Figure text authority; 1440 layouts, six exact Agg frames and 84 wrap cases.
+- `48ca526`: native 3D hover panes and LocationEvent coordinates; independent
+  core verification passed 418 tests with 40 hardware tests ignored.
+- `7f3ae5d` and `c750832`: static standard color and generated ScaleNorm APIs;
+  106 initial API cases and 456 generated-scale cases. Zero-sized LUT and
+  multivariate/bivariate color contracts remain under implementation.
+- `d44f77c`: shared arbitrary-angle placement with the resident glyph atlas;
+  angle-only updates reuse glyph storage, and upload abort/retry retains exact
+  frame results. Scientific layout still requires expanded grammar and explicit
+  per-glyph font identity. Recorded wheel checks precede the final finite-angle
+  edge hardening; the acceptance report preserves this boundary.
+- `e8aa17a`: standard Axis range setters and 3D aspect; 888 official setter
+  transactions, 486 date policies, 96 3D aspect cases and 160 2D regressions.
+  Setter guards pre-resolve lazy views; the remaining autoscale route is explicit.
+- `0712717`: default integer formatting now emits the sign once; 264 independent
+  Python outputs cover integer boundaries, grouping, padding and alignment.
+
+Clean detached compilation passed at `48ca526`, `88db141` and `e8aa17a` with the
+window feature. The clean `0712717` CPU/text core suite passed all 110 tests.
+Exact commands, commit identities and unchanged log hashes are retained in the
+corresponding `native-migration-checks` directories. Component wheels produced
+while agents were implementing independent modules retain their own recorded
+source identities; these are separate from the clean detached checks.
+
+Outstanding work includes the complete standard ticker API, date/category
+generation, autoscale and lazy queries, remaining derived geometry, scientific
+glyph/rule rendering, invalidation ownership, and C7 removal of old solvers.
+The C8 full GPU-completion matrix has not run. No final 5 ms acceptance, mainline
+merge or push is claimed.

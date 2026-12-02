@@ -1,0 +1,13 @@
+{
+  "commit": "88db141fac512e1ac9dee453a6942a2c53e6c798",
+  "scope": "Independent clean detached verification worktree; compilation/unit contracts, not full replacement or performance acceptance",
+  "checks": [
+    {
+      "command": "cargo check --locked --offline -p matplotlib-gx-python --features window",
+      "exit_code": 0,
+      "result": "passed",
+      "log": "window.log",
+      "sha256": "7c86e38281e7031ee73cdad2826629a658607f3bc29a0e1a7a066b672b2e7895"
+    }
+  ]
+}
