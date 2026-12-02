@@ -1,3 +1,7 @@
+#[path = "log_formatter/styles.rs"]
+mod styles;
+pub use styles::{LogFormatter, LogLabelStyle};
+
 use super::{LogTickBudget, close_to_integer, validate_base};
 use crate::solve::axis::{AxisError, AxisRange};
 
@@ -13,6 +17,7 @@ pub struct LogFormatterSciNotation {
     minor_thresholds: (f64, f64),
     min_exponent: f64,
     budget: LogTickBudget,
+    linear_threshold: Option<f64>,
 }
 
 impl LogFormatterSciNotation {
@@ -25,7 +30,19 @@ impl LogFormatterSciNotation {
             minor_thresholds: (1.0, 0.4),
             min_exponent: 0.0,
             budget: LogTickBudget::default(),
+            linear_threshold: None,
         })
+    }
+
+    /// Supply a symlog threshold explicitly, including one resolved from the axis transform.
+    pub fn set_linear_threshold(&mut self, threshold: Option<f64>) -> Result<(), AxisError> {
+        if threshold.is_some_and(|t| !t.is_finite() || t <= 0.0) {
+            return Err(AxisError::InvalidParameter {
+                name: "log formatter linear threshold",
+            });
+        }
+        self.linear_threshold = threshold;
+        Ok(())
     }
 
     /// Configure an explicit output/workspace budget; default has no ceiling.
@@ -64,13 +81,23 @@ impl LogFormatterSciNotation {
     /// Format locations with the axis's current view-dependent minor policy.
     /// Empty strings represent suppressed labels; output order matches input.
     pub fn format(&self, locations: &[f64], view: AxisRange) -> Result<Vec<String>, AxisError> {
+        self.format_kind(locations, view, LogLabelStyle::Scientific, true)
+    }
+
+    fn format_kind(
+        &self,
+        locations: &[f64],
+        view: AxisRange,
+        kind: LogLabelStyle,
+        unicode_minus: bool,
+    ) -> Result<Vec<String>, AxisError> {
         let selection = self.selection(view)?;
         let mut result = self.budget.reserve(locations.len() as u128, "log labels")?;
         for (index, &x) in locations.iter().enumerate() {
             if !x.is_finite() {
                 return Err(AxisError::NonFiniteTick { index });
             }
-            result.push(self.label(x, &selection)?);
+            result.push(self.label(x, &selection, kind, Some(view), unicode_minus)?);
         }
         Ok(result)
     }
@@ -81,7 +108,13 @@ impl LogFormatterSciNotation {
         if !value.is_finite() {
             return Err(AxisError::NonFiniteTick { index: 0 });
         }
-        self.label(value, &Selection::Unfiltered)
+        self.label(
+            value,
+            &Selection::Unfiltered,
+            LogLabelStyle::Scientific,
+            None,
+            true,
+        )
     }
 
     fn selection(&self, view: AxisRange) -> Result<Selection, AxisError> {
@@ -89,18 +122,36 @@ impl LogFormatterSciNotation {
             return Ok(Selection::Unfiltered);
         }
         let (low, high) = view.sorted();
-        if low <= 0.0 {
+        if self.linear_threshold.is_none() && low <= 0.0 {
             return Ok(Selection::Powers);
         }
         // Formatter intentionally uses natural logs, unlike LogLocator's
         // specialized base-2/base-10 logarithm. Preserve that distinction.
-        let lmin = low.ln() / self.base.ln();
-        let lmax = high.ln() / self.base.ln();
-        let count = lmax.floor() - lmin.next_down().floor();
+        let (count, span) = if let Some(threshold) = self.linear_threshold {
+            let mut count = 0.0;
+            let mut span = 0.0;
+            if low < -threshold {
+                let rhs = high.min(-threshold);
+                count += (rhs.abs().ln() / self.base.ln()).floor()
+                    - (low.abs().ln() / self.base.ln()).next_down().floor();
+                span += (low / rhs).ln() / self.base.ln();
+            }
+            if high > threshold {
+                let lhs = low.max(threshold);
+                count += (high.ln() / self.base.ln()).floor()
+                    - (lhs.ln() / self.base.ln()).next_down().floor();
+                span += (high / lhs).ln() / self.base.ln();
+            }
+            (count, span)
+        } else {
+            let lmin = low.ln() / self.base.ln();
+            let lmax = high.ln() / self.base.ln();
+            (lmax.floor() - lmin.next_down().floor(), (lmax - lmin).abs())
+        };
         if count > self.minor_thresholds.0 {
             return Ok(Selection::Powers);
         }
-        if (lmax - lmin).abs() > self.minor_thresholds.1 {
+        if span > self.minor_thresholds.1 {
             let segments = (self.base.trunc() / 2.0).floor();
             let count = LogTickBudget::count(segments + 1.0, "log coefficient subset")?;
             let mut values = self.budget.reserve(count, "log coefficient subset")?;
@@ -118,9 +169,23 @@ impl LogFormatterSciNotation {
         }
     }
 
-    fn label(&self, value: f64, selection: &Selection) -> Result<String, AxisError> {
+    fn label(
+        &self,
+        value: f64,
+        selection: &Selection,
+        kind: LogLabelStyle,
+        view: Option<AxisRange>,
+        unicode_minus: bool,
+    ) -> Result<String, AxisError> {
         if value == 0.0 {
-            return Ok(r"$\mathdefault{0}$".to_owned());
+            return Ok(
+                if matches!(kind, LogLabelStyle::Plain | LogLabelStyle::Exponent) {
+                    "0"
+                } else {
+                    r"$\mathdefault{0}$"
+                }
+                .to_owned(),
+            );
         }
         let sign = if value < 0.0 { "-" } else { "" };
         let x = value.abs();
@@ -142,6 +207,9 @@ impl LogFormatterSciNotation {
         if self.label_only_base && !decade || !selection.contains(rounded) {
             return Ok(String::new());
         }
+        if matches!(kind, LogLabelStyle::Plain | LogLabelStyle::Exponent) {
+            return styles::plain_label(kind, x, fx, self.base, view, unicode_minus);
+        }
         let base = if self.base.fract() == 0.0 {
             format!("{:.0}", self.base)
         } else {
@@ -152,6 +220,8 @@ impl LogFormatterSciNotation {
             general_six(x)
         } else if decade {
             format!("{base}^{{{exponent:.0}}}")
+        } else if kind == LogLabelStyle::Mathtext {
+            format!("{base}^{{{fx:.2}}}")
         } else {
             let coefficient = if close_to_integer(coefficient) {
                 rounded
