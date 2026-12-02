@@ -3,6 +3,7 @@
 //! Numeric dtype, the mask and integer colormap indices are independent inputs.
 //! Renderers convert these straight colors to their target encoding afterwards.
 pub mod affine;
+pub mod masked;
 pub mod array;
 pub mod bivariate;
 pub mod composition;

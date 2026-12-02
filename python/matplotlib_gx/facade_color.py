@@ -101,6 +101,9 @@ def norm_call(norm, value, clip, kind):
 
 
 def norm_inverse(norm, value, kind):
+    if kind == 'linear':
+        from .facade_normalization_inverse import linear
+        return linear(norm, value)
     if kind == 'power':
         from .facade_normalization import power_inverse
         return power_inverse(norm, value)
@@ -108,10 +111,6 @@ def norm_inverse(norm, value, kind):
         raise ValueError('Not invertible until both vmin and vmax are set')
     scalar = not np.iterable(value)
     prepared = np.ma.asarray(value)
-    if kind == 'linear':
-        lo, _ = norm.process_value(norm.vmin)
-        hi, _ = norm.process_value(norm.vmax)
-        prepared = prepared.astype(np.result_type(prepared.dtype, lo.dtype, hi.dtype))
     query = _source(prepared).normalize(specification(norm, kind), inverse=True, scalar=scalar or kind == 'linear')
     values = query.query_values().reshape(prepared.shape)
     if kind == 'two_slope':

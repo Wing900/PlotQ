@@ -1,0 +1,6492 @@
+[
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in scalar multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 131008.0,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        131008.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in scalar multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": 6.805646932770577e+38,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        6.805646932770577e+38,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar multiply"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in scalar multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": Infinity,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_dimensional",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "float64",
+      "dtype": "float64",
+      "shape": [],
+      "values": NaN,
+      "mask": false
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "ignore",
+          "over": "call",
+          "under": "call",
+          "invalid": "ignore"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "array",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "ignore",
+          "over": "call",
+          "under": "call",
+          "invalid": "ignore"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in add"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "ignore",
+          "over": "call",
+          "under": "call",
+          "invalid": "ignore"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "ordinary",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_overflow",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in scalar subtract"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in scalar subtract"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "span_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in scalar subtract\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "ignore",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "warn",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "raise",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "call",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "masked_scalar",
+    "bounds": "add_invalid",
+    "policy": "log",
+    "output": {
+      "type": "MaskedConstant",
+      "dtype": "float64",
+      "shape": [],
+      "values": 0.0,
+      "mask": true
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "kind": "mutation",
+    "mutation": "span",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1e+308,
+        Infinity
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        },
+        {
+          "type": "MaskedArray",
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.5,
+            1.0
+          ],
+          "mask": [
+            false,
+            true
+          ]
+        }
+      ]
+    ],
+    "after": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.25,
+        0.75
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "mutation",
+    "mutation": "multiply",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.25,
+        1.0
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "divide": "ignore",
+          "over": "call",
+          "under": "call",
+          "invalid": "ignore"
+        },
+        {
+          "type": "MaskedArray",
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            1.7976931348623157e+308,
+            0.5
+          ],
+          "mask": [
+            false,
+            true
+          ]
+        }
+      ]
+    ],
+    "after": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.25,
+        0.75
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "kind": "mutation",
+    "mutation": "addition",
+    "output": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        -Infinity,
+        -1e+308
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        },
+        {
+          "type": "MaskedArray",
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            -1.0,
+            0.0
+          ],
+          "mask": [
+            false,
+            true
+          ]
+        }
+      ]
+    ],
+    "after": {
+      "type": "MaskedArray",
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.25,
+        0.75
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    }
+  }
+]

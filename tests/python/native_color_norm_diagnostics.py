@@ -7,6 +7,7 @@ import numpy as np
 import matplotlib
 from matplotlib.colors import Normalize, PowerNorm
 from matplotlib_gx.facade_normalization import linear, power, power_inverse
+from matplotlib_gx.facade_normalization_inverse import linear as linear_inverse
 
 
 class NormDiagnostics(unittest.TestCase):
@@ -136,7 +137,7 @@ class NormDiagnostics(unittest.TestCase):
     def test_linear_forward_policy(self):
         cases = json.loads((Path(__file__).parents[1] / 'fixtures/color-norm-diagnostics.json').read_text(encoding='utf-8'))
         for case in cases:
-            if case['scenario'] not in ('linear_span', 'linear_invalid', 'linear_clip', 'power_span', 'power_underflow', 'power_inverse', 'power_zero', 'power_clip'):
+            if case['scenario'] not in ('linear_span', 'linear_invalid', 'linear_clip', 'linear_inverse', 'power_span', 'power_underflow', 'power_inverse', 'power_zero', 'power_clip'):
                 continue
             with self.subTest(dtype=case['dtype'], scenario=case['scenario'], policy=case['policy']):
                 source = case['input']
@@ -145,6 +146,8 @@ class NormDiagnostics(unittest.TestCase):
                 norm = Normalize(-maximum, maximum) if case['scenario'] == 'linear_span' else Normalize(-np.inf, np.inf)
                 if case['scenario'] == 'linear_clip':
                     norm = Normalize(.1, .7, clip=case['clip'])
+                if case['scenario'] == 'linear_inverse':
+                    norm = Normalize(0, 2)
                 if case['scenario'] == 'power_span':
                     norm = PowerNorm(.5, -maximum, maximum)
                 if case['scenario'] == 'power_underflow':
@@ -170,7 +173,9 @@ class NormDiagnostics(unittest.TestCase):
                     with warnings.catch_warnings(record=True) as records, np.errstate(all=case['policy']):
                         warnings.simplefilter('always')
                         try:
-                            if case['scenario'] in ('power_inverse', 'power_zero'):
+                            if case['scenario'] == 'linear_inverse':
+                                output = norm.inverse(data) if '+gx.' in matplotlib.__version__ else linear_inverse(norm, data)
+                            elif case['scenario'] in ('power_inverse', 'power_zero'):
                                 output = norm.inverse(data) if '+gx.' in matplotlib.__version__ else power_inverse(norm, data)
                             else:
                                 output = norm(data) if '+gx.' in matplotlib.__version__ else (power if isinstance(norm, PowerNorm) else linear)(norm, data)

@@ -4,6 +4,7 @@ mod affine;
 mod builder;
 mod composition;
 mod lookup;
+mod masked;
 mod numeric;
 mod rgb;
 use matplotlib_gx_core::color::{
@@ -106,6 +107,21 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn inverse_difference<'py>(
+        py: Python<'py>,
+        high: &Bound<'py, PyAny>,
+        low: &Bound<'py, PyAny>,
+    ) -> PyResult<masked::ScalarResult<'py>> {
+        masked::difference(py, high, low)
+    }
+    #[staticmethod]
+    fn inverse_multiply(
+        data: &Bound<'_, PyAny>,
+        rhs: &Bound<'_, PyAny>,
+    ) -> PyResult<masked::MaskedAffine> {
+        masked::multiply(data, rhs)
+    }
     #[staticmethod]
     fn affine_values(value: &Bound<'_, PyAny>) -> PyResult<affine::AffineArray> {
         affine::prepare(value)

@@ -1,0 +1,29 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-inverse-diagnostics\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "4128f77f340b01e8c3fb9090e18e34f370d8cc71ce34ab3dc380659fdb5aa2c4"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-inverse-diagnostics.json",
+    "sha256": "f5e213002ac0a67db7a3c0f705d61779fc5d05614f4d75587e87a45aad9b877f"
+  },
+  "checks": {
+    "independent_inverse_cases": 303,
+    "previously_pending_inverse_cases": 15,
+    "norm_power_regression_cases": 675,
+    "provider_groups": 2,
+    "static_groups": 2,
+    "norm_power_groups": 4,
+    "standard_facade_groups": 2,
+    "color_facade_groups": 6,
+    "cpu_strict_clippy": "passed"
+  }
+}
