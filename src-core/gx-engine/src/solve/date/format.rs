@@ -70,22 +70,13 @@ pub fn format_windows(
     zone: DateZone<'_>,
     locale: &DateLocale,
 ) -> Result<String, DateFormatError> {
-    let days = civil_days(
-        i64::from(parts.year),
-        i64::from(parts.month),
-        i64::from(parts.day),
-    );
-    let midnight = civil_parts(days * 86_400_000_000).map_err(|_| DateFormatError::InvalidDate)?;
-    if midnight.year != parts.year
-        || midnight.month != parts.month
-        || midnight.day != parts.day
-        || parts.hour > 23
-        || parts.minute > 59
-        || parts.second > 59
-        || parts.microsecond > 999_999
-        || zone
-            .microseconds
-            .is_some_and(|v| v.unsigned_abs() >= 86_400_000_000)
+    let days = parts
+        .unix_microseconds()
+        .map_err(|_| DateFormatError::InvalidDate)?
+        .div_euclid(super::MICROS_PER_DAY);
+    if zone
+        .microseconds
+        .is_some_and(|v| v.unsigned_abs() >= 86_400_000_000)
     {
         return Err(DateFormatError::InvalidDate);
     }

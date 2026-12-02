@@ -1,7 +1,9 @@
-//! Calendar products from Matplotlib ordinal inputs. No timezone or cache owner.
+//! Calendar and timezone products from ordinal inputs, without a cache owner.
 const MICROS_PER_DAY: i128 = 86_400_000_000;
 pub mod format;
 mod timezone;
+#[cfg(test)]
+mod zoned_tests;
 pub use timezone::{
     AnnualRules, RuleDay, TransitionRule, ZoneOffset, ZoneTable, ZoneTail, ZoneTransition,
     ZonedDate,
@@ -38,11 +40,49 @@ pub struct DateParts {
     /// Microseconds in 0..=999999.
     pub microsecond: u32,
 }
+impl DateParts {
+    /// Validate civil fields and encode them on an unzoned Unix microsecond axis.
+    pub fn unix_microseconds(self) -> Result<i128, DateError> {
+        let days = crate::solve::range::calendar::civil_days(
+            i64::from(self.year),
+            i64::from(self.month),
+            i64::from(self.day),
+        );
+        let midnight = civil_parts(days * MICROS_PER_DAY)?;
+        if (midnight.year, midnight.month, midnight.day) != (self.year, self.month, self.day)
+            || self.hour > 23
+            || self.minute > 59
+            || self.second > 59
+            || self.microsecond > 999_999
+        {
+            return Err(DateError::CalendarRange);
+        }
+        Ok(days * MICROS_PER_DAY
+            + i128::from(self.hour) * 3_600_000_000
+            + i128::from(self.minute) * 60_000_000
+            + i128::from(self.second) * 1_000_000
+            + i128::from(self.microsecond))
+    }
+}
 
 /// Convert an ordinal to its UTC calendar fields using the upstream rounding
 /// boundaries. Epoch microseconds are a resource declaration, parsed by the shared
 /// range/calendar helper. Timezone conversion remains a separate stage.
 pub fn utc_parts(ordinal: f64, epoch_unix_microseconds: i128) -> Result<DateParts, DateError> {
+    let value = ordinal_microseconds(ordinal, epoch_unix_microseconds)?;
+    let parts = civil_parts(value)?;
+    if ordinal.abs() <= 70. * 365. {
+        return Ok(parts);
+    }
+    let rounded = (f64::from(parts.microsecond) / 20.).round_ties_even() as i128 * 20;
+    civil_parts(value - i128::from(parts.microsecond) + rounded)
+}
+
+/// Decode the UTC ordinal before local-calendar rounding.
+pub fn ordinal_microseconds(
+    ordinal: f64,
+    epoch_unix_microseconds: i128,
+) -> Result<i128, DateError> {
     let micros = (ordinal * MICROS_PER_DAY as f64).round_ties_even();
     if !micros.is_finite() {
         return Err(DateError::NonFinite);
@@ -55,14 +95,33 @@ pub fn utc_parts(ordinal: f64, epoch_unix_microseconds: i128) -> Result<DatePart
     let value = epoch_unix_microseconds
         .checked_add(micros as i128)
         .ok_or(DateError::Overflow)?;
-    let parts = civil_parts(value)?;
-    if ordinal.abs() <= 70. * 365. {
-        return Ok(parts);
+    civil_parts(value)?;
+    Ok(value)
+}
+
+/// Convert UTC to local time before applying Matplotlib's distant-date rounding.
+/// A wall-time carry resets fold and resolves the timezone again, as datetime
+/// arithmetic does, including imaginary and ambiguous local times.
+pub fn zoned_parts(
+    ordinal: f64,
+    epoch_unix_microseconds: i128,
+    zone: &ZoneTable,
+) -> Result<ZonedDate, DateError> {
+    let raw = ordinal_microseconds(ordinal, epoch_unix_microseconds)?;
+    let mut local = zone.from_utc(raw)?;
+    if ordinal.abs() > 70. * 365. {
+        let rounded = (f64::from(local.parts.microsecond) / 20.).round_ties_even() as u32 * 20;
+        if rounded == 1_000_000 {
+            local.parts = civil_parts(
+                local.parts.unix_microseconds()? - i128::from(local.parts.microsecond) + 1_000_000,
+            )?;
+            local.fold = false;
+        } else {
+            local.parts.microsecond = rounded;
+        }
     }
-    // At distant epochs Matplotlib rounds to the nearest twenty microseconds
-    // after conversion; carry into the next second/day uses the same calendar.
-    let rounded = (f64::from(parts.microsecond) / 20.).round_ties_even() as i128 * 20;
-    civil_parts(value - i128::from(parts.microsecond) + rounded)
+    local.offset = zone.local_offset(local.parts, local.fold)?;
+    Ok(local)
 }
 
 fn civil_parts(microseconds: i128) -> Result<DateParts, DateError> {

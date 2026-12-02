@@ -133,6 +133,7 @@ pub struct ZoneTable {
     before: usize,
     transitions: Vec<ZoneTransition>,
     tail: ZoneTail,
+    first_local_offset: i64,
 }
 impl ZoneTable {
     /// Validate the complete declaration before publishing it to an owner.
@@ -171,16 +172,131 @@ impl ZoneTable {
         if !valid_tail {
             return Err(DateError::InvalidZone);
         }
+        let first_local_offset = offsets[before].microseconds;
         Ok(Self {
             offsets,
             before,
             transitions,
             tail,
+            first_local_offset,
         })
     }
     /// Borrow verified offset/name declarations without rebuilding them per tick.
     pub fn offsets(&self) -> &[ZoneOffset] {
         &self.offsets
+    }
+
+    /// Declare TZif time-type zero for the first wall-transition boundary.
+    /// This can differ from the pre-history offset used by UTC conversion.
+    pub fn with_first_local_offset(mut self, microseconds: i64) -> Result<Self, DateError> {
+        if microseconds.unsigned_abs() >= 86_400_000_000 {
+            return Err(DateError::InvalidZone);
+        }
+        self.first_local_offset = microseconds;
+        Ok(self)
+    }
+
+    fn local_boundary(&self, index: usize, fold: bool) -> i128 {
+        let previous = index.checked_sub(1).map_or(self.first_local_offset, |i| {
+            self.offsets[self.transitions[i].offset].microseconds
+        });
+        let current = self.offsets[self.transitions[index].offset].microseconds;
+        let offset = if fold {
+            previous.min(current)
+        } else {
+            previous.max(current)
+        };
+        i128::from(self.transitions[index].unix_seconds) * 1_000_000 + i128::from(offset)
+    }
+
+    fn annual_local(&self, rules: AnnualRules, second: i128, year: i64, fold: bool) -> usize {
+        let year_start = civil_days(year, 1, 1) * 86400;
+        let year_end = civil_days(year + 1, 1, 1) * 86400;
+        let standard = self.offsets[rules.standard].microseconds;
+        let daylight = self.offsets[rules.daylight].microseconds;
+        if second < year_start + 864_000 || second >= year_end - 864_000 {
+            let mut valid = [false; 2];
+            for (i, offset) in [rules.standard, rules.daylight].into_iter().enumerate() {
+                let utc = second - i128::from(self.offsets[offset].microseconds / 1_000_000);
+                let utc_year = civil_parts(utc * 1_000_000)
+                    .map_or(if utc < 0 { 1 } else { 9999 }, |parts| {
+                        i64::from(parts.year)
+                    });
+                valid[i] = self.annual(rules, utc, utc_year).0 == offset;
+            }
+            match valid {
+                [true, false] => return rules.standard,
+                [false, true] => return rules.daylight,
+                _ => {}
+            }
+            let (smaller, larger) = if standard < daylight {
+                (rules.standard, rules.daylight)
+            } else {
+                (rules.daylight, rules.standard)
+            };
+            return if valid[0] != fold { larger } else { smaller };
+        }
+        let mut start = rules.start.local_second(year);
+        let mut end = rules.end.local_second(year);
+        let difference = i128::from((daylight - standard) / 1_000_000);
+        if fold == (difference >= 0) {
+            end -= difference;
+        } else {
+            start += difference;
+        }
+        let active = if start < end {
+            start <= second && second < end
+        } else {
+            !(end <= second && second < start)
+        };
+        if active {
+            rules.daylight
+        } else {
+            rules.standard
+        }
+    }
+
+    /// Resolve wall fields and fold without constructing or querying a host datetime.
+    pub fn local_offset(&self, parts: DateParts, fold: bool) -> Result<usize, DateError> {
+        // dateutil's local timestamp query uses whole calendar seconds.
+        let local = parts.unix_microseconds()?.div_euclid(1_000_000) * 1_000_000;
+        if !self.transitions.is_empty() && local < self.local_boundary(0, fold) {
+            return Ok(self.before);
+        }
+        let last = self.transitions.len().checked_sub(1);
+        if last.is_none_or(|i| local > self.local_boundary(i, fold)) {
+            let result = match self.tail {
+                ZoneTail::Offset(offset) => offset,
+                ZoneTail::Annual(rules) => {
+                    self.annual_local(rules, local / 1_000_000, i64::from(parts.year), fold)
+                }
+            };
+            if matches!(self.tail, ZoneTail::Annual(_))
+                && let Some(i) = last
+            {
+                let previous = self.transitions[i].offset;
+                if self.offsets[result].microseconds != self.offsets[previous].microseconds
+                    && local - i128::from(self.offsets[result].microseconds)
+                        < i128::from(self.transitions[i].unix_seconds) * 1_000_000
+                {
+                    return Ok(previous);
+                }
+            }
+            return Ok(result);
+        }
+        let mut low = 0;
+        let mut high = self.transitions.len();
+        while low < high {
+            let middle = low + (high - low) / 2;
+            if self.local_boundary(middle, fold) <= local {
+                low = middle + 1;
+            } else {
+                high = middle;
+            }
+        }
+        low.checked_sub(1)
+            .map(|i| self.transitions[i].offset)
+            .ok_or(DateError::InvalidZone)
     }
 
     fn annual(&self, rules: AnnualRules, second: i128, year: i64) -> (usize, bool) {

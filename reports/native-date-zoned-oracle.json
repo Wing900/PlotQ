@@ -1,0 +1,10 @@
+{
+  "dateutil": "4.0.0",
+  "matplotlib": "3.11.2",
+  "wall_cases": 41578,
+  "ordinal_cases": 32301,
+  "timezone_source_sha256": "110e22545b66375a8c15365f7a388cefd69a1d3a89322926d3fd52adfe52ba7c",
+  "date_source_sha256": "fb8d673fbc57c2499f2dd138c87c6c9520a59b38b60b01a6d59d5eb6540ef233",
+  "fixture_sha256": "4055ffb6513883b1da01932847c8f0323c9c77cda0747242336bb463163dc1e0",
+  "scope": "Native wall offset/fold and local ordinal rounding; facade and locale resource integration pending"
+}
