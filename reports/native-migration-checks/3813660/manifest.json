@@ -1,0 +1,43 @@
+{
+  "commit": "38136602453a7c1d98df1dfa6aff2a8400531bbb",
+  "scope": "Clean detached worktree; component checks only, full C7/C8 acceptance remains pending",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "fe992c369caa923e95e71115b94e40c3f3312aa724eabb42138c44fa0f11c01c"
+    },
+    {
+      "check": "window-wheel",
+      "exit_code": 0,
+      "log": "window-wheel.log",
+      "sha256": "756f410989cf4767449f2d1c17e0a75b632ebc89a21b3353094109207e5a7758"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "3a0a96ba8cc95491d968016ba960783d154bf7cb1cb1b919a0c2e312b8e17961"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "45557a70d5e192401650e693149fb456db396736b8be18ac34d4e4b5e27c2275"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "eac2c9c4315eb7a41d0c5d52f68915179b18c47c32bb70ce1517b5ca2286ad08"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "4995f248d12758f6eb470f0ebf62045d512eacda69d1ce954096df88a17a37fb"
+    }
+  ],
+  "wheel_sha256": "9ee09f73fb936d706807f905cf284517b77b7f31a586e24cf90219a64f60a416"
+}

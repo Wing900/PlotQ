@@ -67,3 +67,5 @@ src-core/gx-engine/src/solve/date/timezone_reference.rs -text
 src-core/gx-engine/src/text/scientific/font_tables.rs -text
 src-core/gx-engine/src/color/typed_reference.rs -text
 tests/fixtures/color-multivar.json -text
+reports/native-migration-checks/b9a14cc/*.log -text whitespace=-blank-at-eof,cr-at-eol
+reports/native-migration-checks/3813660/*.log -text whitespace=-blank-at-eof,cr-at-eol

@@ -1,0 +1,1942 @@
+{
+  "vectors": 192,
+  "rule_cases": 168,
+  "exact_rule_cases": 168,
+  "max_rule_channel_error": 0,
+  "stale_resource_rollback": true,
+  "native_sha256": "7057bf1be9d99adb7f965efd35448adb44b55dab0bc7e0fe73401af40b06ba40",
+  "coverage": [
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 0.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 17.3,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 45.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 90.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 123.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 180.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 0.625,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 1.4193142361111113,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 255,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": null,
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": false,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    },
+    {
+      "angle": 270.0,
+      "height": 2.5,
+      "alpha": 128,
+      "clip": [
+        38.0,
+        42.0,
+        55.0,
+        54.0
+      ],
+      "front": true,
+      "differing_channels": 0,
+      "maximum_channel_error": 0
+    }
+  ]
+}

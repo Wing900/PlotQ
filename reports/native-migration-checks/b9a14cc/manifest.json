@@ -1,0 +1,18 @@
+{
+  "commit": "b9a14cc66320fb442045f13603214301a50d0938",
+  "scope": "Clean detached worktree; component checks only, full C7/C8 acceptance remains pending",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "d78a8b7d45a9b1948731c09872c70c31177bbd4f1bb7b1d4cd685d8fb5a4632e"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "f40ff03f3ed472c82ef24052156c7a1781c8b8422cb3600c3fa7cec2248472a2"
+    }
+  ]
+}
