@@ -85,3 +85,4 @@ src-core/gx-engine/src/numeric/diagnostics/unary_reference_cases.rs -text
 tests/fixtures/color-lut-diagnostics.json -text
 
 src-core/gx-numeric-runtime/tests/reference_cases.rs -text
+src-core/gx-engine/src/solve/date/format_reference.rs -text

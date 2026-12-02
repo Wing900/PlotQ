@@ -1,5 +1,6 @@
 //! Calendar products from Matplotlib ordinal inputs. No timezone or cache owner.
 const MICROS_PER_DAY: i128 = 86_400_000_000;
+pub mod format;
 mod timezone;
 pub use timezone::{
     AnnualRules, RuleDay, TransitionRule, ZoneOffset, ZoneTable, ZoneTail, ZoneTransition,

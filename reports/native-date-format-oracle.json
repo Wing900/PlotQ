@@ -1,0 +1,8 @@
+{
+  "python": "3.12.1",
+  "platform": "win32",
+  "locale": "C",
+  "cases": 42400,
+  "fixture_sha256": "76ca698ef748c66cb5012f2eff7a6db247290678608c3fced73a80d2ffa86616",
+  "scope": "Windows datetime formatting component with explicit locale/zone inputs; public DateFormatter integration pending"
+}
