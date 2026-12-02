@@ -1,0 +1,28 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-norm-diagnostics\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "77cc0d1e5681e4d59777f951cd8060bc8b75db2a6d89a6f437bbfd50da07d41e"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-norm-diagnostics.json",
+    "sha256": "7c8edf3d3cd1fcde708141831cd20be133c688c76c785544f7906b82a58331fc"
+  },
+  "checks": {
+    "independent_forward_cases": 40,
+    "captured_future_cases": 60,
+    "provider_groups": 2,
+    "static_groups": 2,
+    "core_color_aggregates": 10,
+    "standard_facade_regression_groups": 2,
+    "color_facade_regression_groups": 6,
+    "cpu_strict_clippy": "passed"
+  }
+}

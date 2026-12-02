@@ -85,14 +85,12 @@ def _source(value):
 
 
 def norm_call(norm, value, clip, kind):
+    if kind == 'linear':
+        from .facade_normalization import linear
+        return linear(norm, value, clip)
     prepared, scalar = norm.process_value(value)
     if kind in ('power', 'two_slope') or norm.vmin is None or norm.vmax is None:
         norm.autoscale_None(prepared)
-    effective_clip = norm.clip if clip is None else clip
-    if kind == 'linear' and effective_clip and norm.vmin != norm.vmax:
-        lo, _ = norm.process_value(norm.vmin)
-        hi, _ = norm.process_value(norm.vmax)
-        prepared = prepared.astype(np.result_type(prepared.dtype, lo.dtype, hi.dtype))
     query = _source(prepared).normalize(specification(norm, kind, clip))
     result = np.ma.array(query.query_values().reshape(prepared.shape),
                          mask=query.query_mask().reshape(prepared.shape), copy=False)

@@ -439,11 +439,37 @@ pub fn affine_sample(
     inverse: bool,
     mask_invalid: bool,
 ) -> Sample {
+    use super::affine::assignment;
+    use crate::numeric::diagnostics::BinaryOperation;
     let p = sample.precision;
+    let span = assignment(
+        BinaryOperation::Subtract,
+        Precision::F64,
+        Precision::F64,
+        high,
+        low,
+    )
+    .value;
     sample.value = if inverse {
-        p.round(low + p.round(sample.value * (high - low)))
+        let product = assignment(
+            BinaryOperation::Multiply,
+            Precision::F64,
+            p,
+            sample.value,
+            span,
+        )
+        .value;
+        assignment(BinaryOperation::Add, Precision::F64, p, low, product).value
     } else {
-        p.round(p.round(sample.value - low) / (high - low))
+        let offset = assignment(
+            BinaryOperation::Subtract,
+            Precision::F64,
+            p,
+            sample.value,
+            low,
+        )
+        .value;
+        assignment(BinaryOperation::Divide, Precision::F64, p, offset, span).value
     };
     if mask_invalid {
         sample.masked |= !sample.value.is_finite();

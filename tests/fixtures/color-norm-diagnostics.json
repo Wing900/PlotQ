@@ -1,0 +1,5643 @@
+[
+  {
+    "dtype": "float16",
+    "scenario": "linear_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_invalid",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_invalid",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_invalid",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in divide"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_invalid",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_invalid",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        131008.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        131008.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        131008.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        131008.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        131008.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_underflow",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_underflow",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in power"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_underflow",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in power"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_underflow",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "underflow",
+        4,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_underflow",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in power\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010004043579101562,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in power"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in power"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in power\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        65504.0,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_invalid",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_invalid",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_invalid",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in divide"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_invalid",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_invalid",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        6.805646932770577e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        6.805646932770577e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        6.805646932770577e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        6.805646932770577e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        6.805646932770577e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_underflow",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_underflow",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in power"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_underflow",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in power"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_underflow",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "underflow",
+        4,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_underflow",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in power\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0010000000474974513,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in power"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in power"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in power\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        3.4028234663852886e+38,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in scalar subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in scalar subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_invalid",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_invalid",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_invalid",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in divide"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_invalid",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_invalid",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        NaN,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "ignore",
+          "over": "call",
+          "under": "call",
+          "invalid": "ignore"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_span",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_span",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in divide"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_span",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_span",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      [
+        "call",
+        "invalid value",
+        8,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_span",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        NaN,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in divide\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_underflow",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.000000000000002e-300,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_underflow",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.000000000000002e-300,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_underflow",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.000000000000002e-300,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_underflow",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.000000000000002e-300,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_underflow",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.000000000000002e-300,
+        7.888609052210118e-31,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.001,
+        0.5,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_inverse",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_inverse",
+    "policy": "warn",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in power"
+      ]
+    ],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_inverse",
+    "policy": "raise",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in power"
+    ],
+    "warnings": [],
+    "events": [],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_inverse",
+    "policy": "call",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "overflow",
+        2,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_inverse",
+    "policy": "log",
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        Infinity,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in power\n"
+      ]
+    ],
+    "after": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        1.7976931348623157e+308,
+        0.0,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.300048828125,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.5,
+        0.33349609375,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.300048828125,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.3334147135416667,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.30000001192092896,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.499999761581421,
+        0.3333333730697632,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.30000001192092896,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.3333333532015483,
+        0.9999999801317851
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.3,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.5000000000000004,
+        0.3333333333333333,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "scenario": "linear_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.3,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.3333333333333333,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "scenario": "linear_callback",
+    "policy": "call",
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        0.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            Infinity,
+            1e+308
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ],
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float64",
+          "shape": [
+            2
+          ],
+          "values": [
+            0.5,
+            0.25
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        0.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "scenario": "linear_callback",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "events": [],
+    "prepared": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        Infinity,
+        1e+308
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "scenario": "linear_clip_callback",
+    "policy": "call",
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2
+      ],
+      "values": [
+        2.5e-11,
+        1.0
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float16",
+          "shape": [
+            2
+          ],
+          "values": [
+            2.0,
+            3.0
+          ],
+          "mask": [
+            true,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.25,
+        0.5
+      ],
+      "mask": [
+        false,
+        true
+      ]
+    }
+  },
+  {
+    "scenario": "linear_clip_callback",
+    "policy": "raise",
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in cast"
+    ],
+    "events": [],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        2.0,
+        3.0
+      ],
+      "mask": [
+        true,
+        false
+      ]
+    }
+  }
+]

@@ -1,5 +1,6 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
 mod bivariate;
+mod affine;
 mod builder;
 mod composition;
 mod lookup;
@@ -105,6 +106,10 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn affine_values(value: &Bound<'_, PyAny>) -> PyResult<affine::AffineArray> {
+        affine::prepare(value)
+    }
     #[staticmethod]
     fn rgb_alpha(value: &Bound<'_, PyAny>, mode: &str) -> PyResult<rgb::RgbAlpha> {
         rgb::alpha(value, mode)
