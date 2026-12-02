@@ -79,6 +79,59 @@ pub fn float_repr(x: f64) -> String {
     }
 }
 
+fn typed_repr(x: f64, prefix: &str) -> String {
+    let (digits, threshold) = match prefix {
+        "np.float16" => (5, 1e3),
+        "np.float32" => (9, 1e6),
+        _ => return float_repr(x),
+    };
+    if !x.is_finite() || x == 0.0 {
+        return float_repr(x);
+    }
+    let mut chosen = (digits, x);
+    for p in 1..=digits {
+        let rounded = general(x, p, false, false, false)
+            .parse::<f64>()
+            .unwrap_or(x);
+        let step = 10.0_f64.powf(x.abs().log10().floor() - p as f64 + 1.0);
+        let mut matching: Vec<f64> = [rounded, rounded - step, rounded + step]
+            .into_iter()
+            .filter_map(|v| {
+                let candidate = general(v, p, false, false, false).parse::<f64>().ok()?;
+                let same = if digits == 5 {
+                    half::f16::from_f64(candidate).to_bits() == half::f16::from_f64(x).to_bits()
+                } else {
+                    (candidate as f32).to_bits() == (x as f32).to_bits()
+                };
+                same.then_some(candidate)
+            })
+            .collect();
+        matching.sort_by(|a, b| (a - x).abs().total_cmp(&(b - x).abs()));
+        if let Some(&candidate) = matching.first() {
+            chosen = (p, candidate);
+            break;
+        }
+    }
+    let (precision, rounded) = chosen;
+    let scientific = format!("{:.*e}", precision - 1, rounded);
+    if x.abs() < 1e-4 || x.abs() >= threshold {
+        let (mantissa, e) = scientific.split_once('e').unwrap_or((&scientific, "0"));
+        let e = e.parse::<i32>().unwrap_or(0);
+        format!("{}e{e:+03}", trim(mantissa.to_owned()))
+    } else {
+        let e = scientific
+            .split_once('e')
+            .and_then(|(_, e)| e.parse::<i32>().ok())
+            .unwrap_or(0);
+        let decimals = (precision as i32 - 1 - e).max(0) as usize;
+        let mut fixed = trim(format!("{rounded:.decimals$}"));
+        if !fixed.contains('.') {
+            fixed.push_str(".0");
+        }
+        fixed
+    }
+}
+
 #[derive(Clone, Debug)]
 struct Spec {
     fill: char,
@@ -224,11 +277,11 @@ fn grouped(text: &str, separator: char, size: usize) -> String {
 /// Format a float or an integer position using Python's numeric mini-language.
 pub fn format_number(
     value: f64,
-    integer: Option<usize>,
+    integer: Option<i128>,
     specification: &str,
 ) -> Result<String, AxisError> {
     let spec = Spec::parse(specification)?;
-    let mut negative = value.is_sign_negative();
+    let mut negative = integer.map_or_else(|| value.is_sign_negative(), |n| n < 0);
     let magnitude = value.abs();
     let mut prefix = "";
     let mut body = match spec.kind {
@@ -236,7 +289,7 @@ pub fn format_number(
             if spec.precision.is_some() || spec.negative_zero {
                 return Err(invalid());
             }
-            let n = integer.ok_or_else(invalid)?;
+            let n = integer.ok_or_else(invalid)?.unsigned_abs();
             if spec.alternative {
                 prefix = match spec.kind {
                     'b' => "0b",
@@ -366,15 +419,25 @@ pub fn brace_template(
     x: f64,
     pos: usize,
     repr_prefix: &str,
+    input_integer: Option<i128>,
     unicode_minus: bool,
 ) -> Result<String, AxisError> {
-    brace_level(template, x, pos, repr_prefix, unicode_minus, 0)
+    brace_level(
+        template,
+        x,
+        pos,
+        repr_prefix,
+        input_integer,
+        unicode_minus,
+        0,
+    )
 }
 fn brace_level(
     template: &str,
     x: f64,
     pos: usize,
     repr_prefix: &str,
+    input_integer: Option<i128>,
     unicode_minus: bool,
     depth: usize,
 ) -> Result<String, AxisError> {
@@ -414,8 +477,8 @@ fn brace_level(
                 .map_or((name, None), |(a, b)| (a, Some(b)));
             let (root, attribute) = name.split_once('.').unwrap_or((name, ""));
             let (mut number, mut integer) = match root {
-                "x" => (x, None),
-                "pos" => (pos as f64, Some(pos)),
+                "x" => (x, input_integer),
+                "pos" => (pos as f64, Some(pos as i128)),
                 _ => return Err(invalid()),
             };
             match attribute {
@@ -431,13 +494,22 @@ fn brace_level(
                 }
                 _ => return Err(invalid()),
             }
-            let spec = brace_level(spec, x, pos, repr_prefix, unicode_minus, depth + 1)?;
+            let spec = brace_level(
+                spec,
+                x,
+                pos,
+                repr_prefix,
+                input_integer,
+                unicode_minus,
+                depth + 1,
+            )?;
             let rendered = if let Some(conversion) = conversion {
                 if !matches!(conversion, "s" | "r" | "a") {
                     return Err(invalid());
                 }
-                let raw = integer.map_or_else(|| float_repr(number), |n| n.to_string());
-                let raw = if integer.is_none() && conversion != "s" && !repr_prefix.is_empty() {
+                let raw =
+                    integer.map_or_else(|| typed_repr(number, repr_prefix), |n| n.to_string());
+                let raw = if root == "x" && conversion != "s" && !repr_prefix.is_empty() {
                     format!("{repr_prefix}({raw})")
                 } else {
                     raw
@@ -463,7 +535,12 @@ fn brace_level(
     Ok(out)
 }
 /// Render an old-style percent template with its single floating-point argument.
-pub fn percent_template(template: &str, x: f64, repr_prefix: &str) -> Result<String, AxisError> {
+pub fn percent_template(
+    template: &str,
+    x: f64,
+    repr_prefix: &str,
+    input_integer: Option<i128>,
+) -> Result<String, AxisError> {
     let mut out = String::new();
     let mut used = false;
     let mut chars = template.chars().peekable();
@@ -527,7 +604,8 @@ pub fn percent_template(template: &str, x: f64, repr_prefix: &str) -> Result<Str
         };
         let rendered = match kind {
             's' | 'r' | 'a' => {
-                let raw = float_repr(x);
+                let raw =
+                    input_integer.map_or_else(|| typed_repr(x, repr_prefix), |n| n.to_string());
                 let raw = if kind != 's' && !repr_prefix.is_empty() {
                     format!("{repr_prefix}({raw})")
                 } else {
@@ -535,11 +613,23 @@ pub fn percent_template(template: &str, x: f64, repr_prefix: &str) -> Result<Str
                 };
                 string_format(&raw, &format!("{}{width}{p}", if left { "<" } else { ">" }))?
             }
-            'd' | 'i' | 'u' => {
+            'd' | 'i' | 'u' | 'o' | 'x' | 'X' => {
                 if !x.is_finite() {
                     return Err(invalid());
                 }
-                let magnitude = format!("{:.0}", x.abs().trunc());
+                let magnitude = if matches!(kind, 'o' | 'x' | 'X') {
+                    let n = input_integer.ok_or_else(invalid)?.unsigned_abs();
+                    match kind {
+                        'o' => format!("{n:o}"),
+                        'x' => format!("{n:x}"),
+                        _ => format!("{n:X}"),
+                    }
+                } else {
+                    input_integer.map_or_else(
+                        || format!("{:.0}", x.abs().trunc()),
+                        |n| n.unsigned_abs().to_string(),
+                    )
+                };
                 let digits = if precision == "none" {
                     0
                 } else {
@@ -551,7 +641,31 @@ pub fn percent_template(template: &str, x: f64, repr_prefix: &str) -> Result<Str
                     magnitude
                 );
                 let s = Spec::parse(&format!("{align}{sign}{zero}{width}"))?;
-                s.pad(body, if x.trunc() < 0.0 { "-" } else { sign }, "")?
+                s.pad(
+                    body,
+                    if input_integer.map_or_else(|| x.trunc() < 0.0, |n| n < 0) {
+                        "-"
+                    } else {
+                        sign
+                    },
+                    if flags.contains('#') {
+                        match kind {
+                            'o' => "0o",
+                            'x' => "0x",
+                            'X' => "0X",
+                            _ => "",
+                        }
+                    } else {
+                        ""
+                    },
+                )?
+            }
+            'c' => {
+                let n = input_integer.ok_or_else(invalid)?;
+                let text = char::from_u32(n.try_into().map_err(|_| invalid())?)
+                    .ok_or_else(invalid)?
+                    .to_string();
+                string_format(&text, &format!("{}{width}", if left { "<" } else { ">" }))?
             }
             'f' | 'F' | 'e' | 'E' | 'g' | 'G' => format_number(
                 x,

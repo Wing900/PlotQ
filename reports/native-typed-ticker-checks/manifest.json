@@ -1,0 +1,9 @@
+{
+  "scope": "Integration wheel, concurrent changes present; no clean checkout identity claimed.",
+  "wheel_sha256": "f5807b3e8fb0d16d3607691c31dd8a18c1db7ab900f820a2ff0c82a3fac991fd",
+  "formatter_cases": 2808,
+  "labels": 19968,
+  "typed_repr_values": 75457,
+  "axis_update_provider_cases": 48,
+  "locator_provider_cases": 54
+}

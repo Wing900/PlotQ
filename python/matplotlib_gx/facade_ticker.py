@@ -62,8 +62,14 @@ def format_ticks(axis, formatter, locations):
     declaration = formatter_declaration(formatter)
     if declaration is None:
         return formatter.format_ticks(locations)  # Explicit extension callback.
+    dtype = getattr(locations, 'dtype', None)
+    declaration['value_type'] = (dtype.name if dtype is not None else
+        'python_' + (type(locations[0]).__name__ if len(locations) else 'float'))
+    locator = dict(kind='fixed', locations=locations)
+    if dtype is not None and dtype.kind in 'iu':
+        locator['integer_locations'] = locations
     result = _session(axis).query_axis(dict(view=tuple(axis.get_view_interval()),
-        locator=dict(kind='fixed', locations=locations),
+        locator=locator,
         formatter=declaration))
     for name, value in result.get('formatter_state', {}).items():
         if name == '_locs':
@@ -95,7 +101,10 @@ def locator_declaration(locator):
     if kind is ticker.NullLocator:
         return dict(kind='null')
     if kind is ticker.FixedLocator:
-        return dict(kind='fixed', locations=locator.locs, bins=locator.nbins)
+        result = dict(kind='fixed', locations=locator.locs, bins=locator.nbins)
+        if locator.locs.dtype.kind in 'iu':
+            result['integer_locations'] = locator.locs
+        return result
     if kind is ticker.MultipleLocator:
         return dict(kind='multiple', base=locator._edge.step, offset=locator._offset)
     if kind is ticker.LinearLocator:
@@ -151,7 +160,8 @@ def locate(axis, locator):
     if declaration['kind'] == 'index':
         request['data'] = tuple(axis.get_data_interval())
     result = _session(axis).query_axis(request)
-    locations = np.asarray(result['locations'])
+    dtype = locator.locs.dtype if type(locator) is ticker.FixedLocator else None
+    locations = np.asarray(result['locations'], dtype=dtype)
     return locator.raise_if_exceeds(locations)
 
 

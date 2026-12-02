@@ -31,11 +31,43 @@ pub(crate) fn query<'py>(
     } else {
         view
     };
-    let locations = locate(&locator, view, data, space, budget)?;
+    let integers = if locator_kind == "fixed" {
+        locator
+            .get_item("integer_locations")?
+            .map(|values| {
+                let signed_bits = match values.getattr("dtype") {
+                    Ok(dtype) if dtype.getattr("kind")?.extract::<String>()? == "i" => {
+                        Some(dtype.getattr("itemsize")?.extract::<u32>()? * 8)
+                    }
+                    _ => None,
+                };
+                let values = values.extract::<Vec<i128>>()?;
+                let indices = fixed_integer_indices(
+                    &values,
+                    field!(&locator, "bins", None),
+                    budget,
+                    signed_bits,
+                )
+                .map_err(value)?;
+                Ok::<Vec<i128>, PyErr>(indices.into_iter().map(|i| values[i]).collect())
+            })
+            .transpose()?
+    } else {
+        None
+    };
+    let locations = match &integers {
+        Some(values) => values.iter().map(|&v| v as f64).collect(),
+        None => locate(&locator, view, data, space, budget)?,
+    };
     let formatter = required(decl, "formatter")?.cast_into::<PyDict>()?;
-    let (labels, offset, state) = format(&formatter, &locations, view, budget)?;
+    let (labels, offset, state) =
+        format(&formatter, &locations, integers.as_deref(), view, budget)?;
     let output = PyDict::new(py);
-    output.set_item("locations", locations)?;
+    if let Some(values) = integers {
+        output.set_item("locations", values)?;
+    } else {
+        output.set_item("locations", locations)?;
+    }
     output.set_item("labels", labels)?;
     output.set_item("offset", offset)?;
     output.set_item("formatter_state", state)?;
@@ -174,12 +206,17 @@ fn locate(
 fn format<'py>(
     d: &Bound<'py, PyDict>,
     locations: &[f64],
+    integers: Option<&[i128]>,
     view: AxisRange,
     budget: TickBudget,
 ) -> PyResult<(Vec<String>, String, Bound<'py, PyDict>)> {
     let kind: String = required(d, "kind")?.extract()?;
     let state = PyDict::new(d.py());
-    state.set_item("_locs", locations)?;
+    if let Some(values) = integers {
+        state.set_item("_locs", values)?;
+    } else {
+        state.set_item("_locs", locations)?;
+    }
     let offset: String = field!(d, "offset", String::new());
     let unicode: bool = field!(d, "unicode_minus", true);
     let labels = match kind.as_str() {
@@ -196,9 +233,16 @@ fn format<'py>(
                 .enumerate()
                 .map(|(pos, &x)| {
                     let label = if kind == "format_str" {
-                        percent_template(&template, x, &prefix)
+                        percent_template(&template, x, &prefix, integers.map(|v| v[pos]))
                     } else {
-                        brace_template(&template, x, pos, &prefix, unicode)
+                        brace_template(
+                            &template,
+                            x,
+                            pos,
+                            &prefix,
+                            integers.map(|v| v[pos]),
+                            unicode,
+                        )
                     }
                     .map_err(value)?;
                     Ok(label)

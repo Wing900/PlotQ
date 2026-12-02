@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import unittest
+import numpy as np
 from matplotlib_gx import _native
 
 class ExtendedFormatters(unittest.TestCase):
@@ -9,7 +10,11 @@ class ExtendedFormatters(unittest.TestCase):
         cases=json.loads((Path(__file__).resolve().parents[1]/'fixtures/extended-formatter-oracle/cases.json').read_text(encoding='utf-8'))
         session=_native.NativeFigureSession()
         for i,c in enumerate(cases):
-            result=session.query_axis(dict(view=tuple(c['view']),locator=dict(kind='fixed',locations=c['locations']),formatter=c['formatter']))
+            locator=dict(kind='fixed',locations=c['locations'])
+            if 'integer_dtype' in c:
+                locator.update(integer_locations=np.asarray(c['locations'],dtype=c['integer_dtype']),bins=c['bins'])
+            result=session.query_axis(dict(view=tuple(c['view']),locator=locator,formatter=c['formatter']))
+            if 'expected_locations' in c:self.assertEqual(result['locations'],c['expected_locations'],(i,c))
             self.assertEqual(result['labels'],c['labels'],(i,c))
             self.assertEqual(result['offset'],c['offset'],(i,c))
             for k,v in c['state'].items():

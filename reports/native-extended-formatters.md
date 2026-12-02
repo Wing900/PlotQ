@@ -34,3 +34,24 @@ Remaining compatibility work before enabling the pending tick source recipes:
 
 C4/C7 remain incomplete. These CPU/wheel checks do not establish full product
 cutover or the end-to-end GPU-completion performance gate.
+
+
+## Typed tick increment
+
+Fixed integer declarations now enter Rust as i128 values, preserving all signed
+and unsigned NumPy 64-bit inputs. Fixed subsampling uses original integer
+magnitudes (including NumPy signed-minimum abs overflow semantics), then returns
+exact integer values. Numeric templates and repr consume those integers directly.
+The frontend forwards the source array and dtype metadata without an N-value
+Python conversion. Float16/32 repr selects the shortest round-tripping decimal
+with the pinned NumPy scalar notation thresholds.
+
+Expanded checks: 2808 formatter cases / 19968 labels, including 128 integer
+subsampling/format cases; all finite float16 bit patterns plus seeded float32
+samples, totaling 75457 exact repr outputs. 48 Axis update-provider cases and 54
+locator-provider cases pass on the same wheel. Strict core Clippy passes.
+`native-typed-ticker-checks` records wheel identity and results.
+
+This closes the listed typed template and repr gap, not all typed ScalarFormatter
+arithmetic or FixedLocator array alias/identity semantics. Format-language errors,
+locale n, direct calls and remaining domain-specific tickers remain open.

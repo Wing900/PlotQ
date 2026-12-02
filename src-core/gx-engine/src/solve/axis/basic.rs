@@ -104,28 +104,10 @@ impl BasicLocator<'_> {
             Self::Null => Ok(Vec::new()),
             Self::Fixed { locations, bins } => {
                 finite(locations)?;
-                let step = match bins {
-                    Some(0) => {
-                        return Err(AxisError::InvalidParameter {
-                            name: "fixed locator bins",
-                        });
-                    }
-                    Some(bins) => locations.len().div_ceil(bins).max(1),
-                    None => 1,
-                };
-                let mut phase = 0;
-                let mut minimum = f64::INFINITY;
-                for (index, &value) in locations.iter().enumerate() {
-                    let magnitude = value.abs();
-                    if magnitude < minimum || magnitude == minimum && index % step < phase {
-                        minimum = magnitude;
-                        phase = index % step;
-                    }
-                }
-                let mut result =
-                    budget.reserve(locations.len().div_ceil(step) as u128, "fixed ticks")?;
-                result.extend(locations.iter().skip(phase).step_by(step).copied());
-                Ok(result)
+                Ok(fixed_indices_by(locations, bins, budget, |v| v.abs())?
+                    .into_iter()
+                    .map(|i| locations[i])
+                    .collect())
             }
             Self::Linear { count, presets } => {
                 let (low, high) = view.sorted();
@@ -229,6 +211,62 @@ impl BasicLocator<'_> {
             }
         }
     }
+}
+
+/// Select fixed integer locations without converting magnitude comparisons to f64.
+pub fn fixed_integer_indices(
+    locations: &[i128],
+    bins: Option<usize>,
+    budget: TickBudget,
+    signed_bits: Option<u32>,
+) -> Result<Vec<usize>, AxisError> {
+    let minimum = signed_bits.and_then(|bits| {
+        (1..=128).contains(&bits).then(|| {
+            if bits == 128 {
+                i128::MIN
+            } else {
+                -(1_i128 << (bits - 1))
+            }
+        })
+    });
+    fixed_indices_by(locations, bins, budget, |&v| {
+        if Some(v) == minimum {
+            v
+        } else {
+            v.saturating_abs()
+        }
+    })
+}
+fn fixed_indices_by<T, M: PartialOrd>(
+    locations: &[T],
+    bins: Option<usize>,
+    budget: TickBudget,
+    magnitude: impl Fn(&T) -> M,
+) -> Result<Vec<usize>, AxisError> {
+    let step = match bins {
+        Some(0) => {
+            return Err(AxisError::InvalidParameter {
+                name: "fixed locator bins",
+            });
+        }
+        Some(b) => locations.len().div_ceil(b).max(1),
+        None => 1,
+    };
+    let mut phase = 0;
+    let mut minimum = None;
+    for (index, value) in locations.iter().enumerate() {
+        let current = magnitude(value);
+        if minimum
+            .as_ref()
+            .is_none_or(|min| current < *min || current == *min && index % step < phase)
+        {
+            minimum = Some(current);
+            phase = index % step;
+        }
+    }
+    let mut indices = budget.reserve(locations.len().div_ceil(step) as u128, "fixed ticks")?;
+    indices.extend((phase..locations.len()).step_by(step));
+    Ok(indices)
 }
 
 fn arange(start: f64, stop: f64, step: f64, budget: TickBudget) -> Result<Vec<f64>, AxisError> {

@@ -66,6 +66,16 @@ def main():
             f=(ticker.FormatStrFormatter if kind=='format_str' else ticker.StrMethodFormatter)(template)
             with matplotlib.rc_context({'axes.unicode_minus':minus}):labels=f.format_ticks(np.array(values))
             cases.append(dict(view=(-1.,1.),locations=values,formatter=dict(kind=kind,format=template,unicode_minus=minus),labels=labels,offset='',state={}))
+    integer_groups=[('int64',[-2**63,2**63-1,2**53+1,-2**53-3,3,-2,0]),
+                    ('uint64',[2**64-1,2**63+1,2**53+3,0,1,3]),
+                    ('int32',[-2**31,2**31-1,1,4,-3]),('int8',[-128,127,-3,0,2])]
+    for (dtype,values),bins,kind,template in itertools.product(integer_groups,[None,2,3,8],['format_str','str_method'],['d','r','s','x']):
+        source=np.asarray(values,dtype=dtype)
+        positions=ticker.FixedLocator(source,nbins=bins).tick_values(-1.,1.)
+        template=('%'+template if kind=='format_str' else ('{x!'+template+'}' if template in ('r','s') else '{x:'+template+'}'))
+        f=(ticker.FormatStrFormatter if kind=='format_str' else ticker.StrMethodFormatter)(template)
+        with matplotlib.rc_context({'axes.unicode_minus':True}):labels=f.format_ticks(positions)
+        cases.append(dict(view=(-1.,1.),locations=values,integer_dtype=dtype,bins=bins,expected_locations=positions.tolist(),formatter=dict(kind=kind,format=template,unicode_minus=True,value_type=dtype),labels=labels,offset='',state={}))
     OUT.mkdir(parents=True,exist_ok=True)
     text=json.dumps(cases,ensure_ascii=False,indent=2)+'\n'
     (OUT/'cases.json').write_text(text,encoding='utf-8',newline='\n')
