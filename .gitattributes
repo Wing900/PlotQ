@@ -9,3 +9,5 @@ experiments/2026-11-12-c04-order-clip/scenes/*.json -text
 src-core/gx-engine/src/solve/**/reference_cases.rs -text
 src-core/gx-engine/src/solve/**/*_reference.rs -text
 reports/native-migration-checks/** -text whitespace=-blank-at-eof,cr-at-eol
+src-core/gx-engine/src/geometry/**/*_reference.rs -text
+src-core/gx-engine/src/geometry/**/reference_cases.rs -text

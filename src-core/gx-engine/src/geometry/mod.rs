@@ -1,6 +1,6 @@
 //! Data-space preparation independent of devices, Python and render resources.
 //!
-//! Only finite-run segmentation remains here. The deleted CPU/lyon stroke
+//! Finite-run segmentation and native marker selection live here. The deleted CPU/lyon stroke
 //! tessellator is not replaced by a compatibility mesh or a hidden fallback;
 //! GPU line preparation lives in [`crate::render::line`] under the `gpu`
 //! feature.
@@ -17,3 +17,6 @@ pub fn finite_runs(data: &LineData) -> impl Iterator<Item = &[Point2]> {
         .split(|point| !point[0].is_finite() || !point[1].is_finite())
         .filter(|run| run.len() >= 2)
 }
+
+/// Native marker sampling from source indices and display distances.
+pub mod markevery;
