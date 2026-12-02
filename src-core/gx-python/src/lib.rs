@@ -46,6 +46,7 @@ mod protocol;
 mod ticker_protocol;
 mod ticker_locator;
 mod formatter_protocol;
+mod date_protocol;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
@@ -72,6 +73,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<bindings::LineSession>()?;
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;
+    module.add_class::<date_protocol::NativeDateInputs>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
     module.add_function(wrap_pyfunction!(ticker_protocol::ticker_query, module)?)?;
     #[cfg(feature = "text")]

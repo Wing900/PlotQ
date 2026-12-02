@@ -14,6 +14,60 @@ from typing import Literal, NotRequired, TypedDict
 import numpy as np
 from numpy.typing import NDArray
 
+class DateMonthWeekdayRule(TypedDict):
+    kind: Literal['month_weekday']
+    month: int
+    week: int
+    weekday: int
+    at_seconds: int
+
+class DateOrdinalRule(TypedDict):
+    kind: Literal['day']
+    number: int
+    julian: bool
+    at_seconds: int
+
+class DateFixedTail(TypedDict):
+    kind: Literal['fixed']
+    offset: int
+
+class DateAnnualTail(TypedDict):
+    kind: Literal['annual']
+    standard: int
+    daylight: int
+    start: DateMonthWeekdayRule | DateOrdinalRule
+    end: DateMonthWeekdayRule | DateOrdinalRule
+
+class DateZoneDeclaration(TypedDict):
+    offsets: list[tuple[int, int, str]]
+    before: int
+    first_local: int
+    transitions: list[tuple[int, int]]
+    tail: DateFixedTail | DateAnnualTail
+
+class DateLocaleDeclaration(TypedDict):
+    abbreviated_weekdays: list[str]
+    weekdays: list[str]
+    abbreviated_months: list[str]
+    months: list[str]
+    periods: list[str]
+    date: str
+    time: str
+    date_time: str
+    long_date: str
+    long_date_time: str
+
+class NativeDateInputs:
+    """Immutable calendar input resource; caller owns revision and lifetime.
+
+    Queries perform no host datetime/strftime call and retain no result cache.
+    The current bridge oracle covers Windows C locale and valid ordinals;
+    broader locale ingestion and public DateFormatter activation remain pending.
+    """
+    def __init__(self, zone_declaration: DateZoneDeclaration, locale_declaration: DateLocaleDeclaration, process_zones: list[tuple[str, str]], unknown_dst: bool = False) -> None: ...
+    def format(self, ordinal: float, epoch: str, pattern: str, usetex: bool = False) -> str: ...
+    def format_many(self, ordinals: list[float], epoch: str, pattern: str, usetex: bool = False) -> list[str]: ...
+
 class RenderGridInfo(TypedDict):
     id: int
     revision: int

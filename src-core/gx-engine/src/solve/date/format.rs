@@ -62,6 +62,28 @@ impl std::fmt::Display for DateFormatError {
 }
 impl std::error::Error for DateFormatError {}
 
+/// Apply Matplotlib's date-label TeX wrapper with ASCII word boundaries.
+pub fn wrap_tex(text: &str) -> String {
+    let mut body = String::new();
+    let mut in_word = false;
+    for c in text.chars() {
+        if c.is_ascii_alphabetic() != in_word {
+            body.push_str(if in_word { "$\\mathdefault{" } else { "}$" });
+            in_word = !in_word;
+        }
+        match c {
+            '-' => body.push_str("{-}"),
+            ':' => body.push_str("{:}"),
+            ' ' => body.push_str("\\;"),
+            _ => body.push(c),
+        }
+    }
+    if in_word {
+        body.push_str("$\\mathdefault{");
+    }
+    format!("$\\mathdefault{{{body}}}$").replace("$\\mathdefault{}$", "")
+}
+
 /// Format a Windows CPython datetime product without consulting process state.
 /// Locale/timezone resources belong to the caller's input authority.
 pub fn format_windows(
