@@ -378,19 +378,6 @@ impl FillRenderer {
     ) -> Result<bool, FillError> {
         self.encode_inner(pass, batch, size, None)
     }
-    pub fn encode_figure(
-        &self,
-        pass: &mut wgpu::RenderPass<'_>,
-        ordinal: usize,
-        size: [u32; 2],
-        clip: ScissorAction,
-    ) -> Result<bool, FillError> {
-        let batch = *self
-            .batch_of
-            .get(ordinal)
-            .ok_or(FillError::Invalid("fill ordinal"))?;
-        self.encode_inner(pass, batch, size, Some(clip))
-    }
     fn encode_inner(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
@@ -402,10 +389,52 @@ impl FillRenderer {
             .batches
             .get(batch)
             .ok_or(FillError::Invalid("fill batch"))?;
-        let ScissorAction::Set(rect) = clip.unwrap_or(b.clip) else {
+        self.encode_range(pass, b.range.clone(), size, clip.unwrap_or(b.clip))
+    }
+
+    /// Draw adjacent Figure fills in painter order using per-vertex object ids.
+    /// The coordinator supplies their common effective clip and cannot cross
+    /// another primitive. Source index ranges must also be contiguous.
+    pub fn encode_figure_run(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        ordinal: usize,
+        count: usize,
+        size: [u32; 2],
+        clip: ScissorAction,
+    ) -> Result<bool, FillError> {
+        if count == 0 {
+            return Ok(false);
+        }
+        let end = ordinal
+            .checked_add(count)
+            .ok_or(FillError::Invalid("fill run"))?;
+        let order = self
+            .order
+            .get(ordinal..end)
+            .ok_or(FillError::Invalid("fill run"))?;
+        let mut range = self.ranges[order[0].slot as usize].clone();
+        for handle in &order[1..] {
+            let next = &self.ranges[handle.slot as usize];
+            if range.end != next.start {
+                return Err(FillError::Invalid("noncontiguous fill run"));
+            }
+            range.end = next.end;
+        }
+        self.encode_range(pass, range, size, clip)
+    }
+
+    fn encode_range(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        range: std::ops::Range<u32>,
+        size: [u32; 2],
+        clip: ScissorAction,
+    ) -> Result<bool, FillError> {
+        let ScissorAction::Set(rect) = clip else {
             return Ok(false);
         };
-        if b.range.is_empty() {
+        if range.is_empty() {
             return Ok(false);
         }
         let (Some(binding), Some(vertices), Some(indices)) =
@@ -420,7 +449,7 @@ impl FillRenderer {
         pass.set_bind_group(0, binding, &[]);
         pass.set_vertex_buffer(0, vertices.slice(..));
         pass.set_index_buffer(indices.slice(..), wgpu::IndexFormat::Uint32);
-        pass.draw_indexed(b.range.clone(), 0, 0..1);
+        pass.draw_indexed(range, 0, 0..1);
         Ok(true)
     }
     pub fn commit(&mut self) {

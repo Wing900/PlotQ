@@ -876,7 +876,6 @@ impl ResidentText {
         Ok(start..end)
     }
 
-    #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
     pub(crate) fn has_submission_room(&mut self) -> bool {
         self.recycle();
         self.atlas.has_submission_room()

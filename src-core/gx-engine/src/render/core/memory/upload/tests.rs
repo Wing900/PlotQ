@@ -83,7 +83,11 @@ fn repeated_commit_and_abort_are_no_ops() {
 /// had already been unmapped, so the texture rows were never written. This
 /// stages the mixed work and checks the call succeeds and the slot is handed
 /// off exactly once.
-#[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
+#[cfg(any(
+    feature = "gpu-image",
+    feature = "gpu-text",
+    all(feature = "gpu", feature = "text")
+))]
 #[test]
 #[ignore = "requires DX12 hardware; run with --ignored"]
 fn mixed_buffer_and_texture_recovery_fills_one_window() -> Result<(), Box<dyn std::error::Error>> {
@@ -321,19 +325,25 @@ fn an_exhausted_pool_parks_the_frame_and_reports_it() -> Result<(), Box<dyn std:
 
     // Fill every slot record and hand each one to a submission that never
     // completes: `MAX_SLOTS` submitted slots leave no room and no free slot.
+    let mut pending_encoders = Vec::new();
     for raw in 0..MAX_SLOTS {
         let token = token(raw as u64 + 1);
         uploads.begin_frame(token, &device);
         uploads.write(&queue, &target, 0, &[1, 2, 3, 4]);
-        let mut encoder =
-            device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
-        // The flush acquires and fills a slot, but the encoder is dropped
-        // instead of submitted, so the callback never runs.
+        let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor::default());
+        // Keep the encoder alive without submitting it. Dropping an encoder
+        // can deliver a map cancellation callback and turn its slot Lost,
+        // which would test eviction instead of Submitted-pool exhaustion.
         let outcome = uploads.flush(token, &mut encoder);
-        assert_eq!(outcome, FlushOutcome::Encoded, "round {raw} acquired a slot");
+        assert_eq!(
+            outcome,
+            FlushOutcome::Encoded,
+            "round {raw} acquired a slot"
+        );
         // Commit closes the transaction without waiting, so the slot stays
         // `Submitted` until a callback that never runs.
         uploads.commit(token);
+        pending_encoders.push(encoder);
     }
     assert_eq!(uploads.slots.len(), MAX_SLOTS);
     assert_eq!(uploads.pool_budget().free, 0);
@@ -358,8 +368,11 @@ fn an_exhausted_pool_parks_the_frame_and_reports_it() -> Result<(), Box<dyn std:
     );
 
     // The bytes are recovery work, not lost work.
-    let work = uploads.take_recovery().ok_or("parked bytes are recoverable")?;
+    let work = uploads
+        .take_recovery()
+        .ok_or("parked bytes are recoverable")?;
     assert!(!work.is_empty());
+    drop(pending_encoders);
     Ok(())
 }
 

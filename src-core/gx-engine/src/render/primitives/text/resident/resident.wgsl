@@ -87,6 +87,7 @@ struct VertexOutput {
     // performs arithmetic on infinities and can produce NaN on the GPU.
     @location(3) @interpolate(flat) clip: vec4<f32>,
     @location(4) @interpolate(flat) visible: u32,
+    @location(5) @interpolate(flat) bitmap: vec4<u32>,
 };
 
 // WGSL round uses ties-to-even; Rust f32::round uses ties away from zero.
@@ -116,7 +117,6 @@ fn vs_main(
         local = vec2<f32>(f32(binned.x)-label.origin.x+f32(descriptor.bearing.x),instance.local.y+f32(descriptor.bearing.y));
     }
     let size = vec2<f32>(descriptor.size);
-    let uv = vec2<f32>(descriptor.atlas_xy);
     let valid = !blank && descriptor.generation == (instance.descriptor >> 16u) && all(size>vec2<f32>(0.0));
     // Two triangles from one 4-corner strip: corner is (0,0), (1,0), (0,1), (1,1).
     let corner = vec2<f32>(f32(vertex_index & 1u), f32((vertex_index >> 1u) & 1u));
@@ -149,10 +149,11 @@ fn vs_main(
         0.0,
         1.0,
     );
-    let atlas_size = vec2<f32>(textureDimensions(mask_texture));
-    // R8 masks are single channel, so the sample coordinate is the bitmap's
-    // top-left plus the corner offset, divided by the atlas edge.
-    out.uv = (uv + corner * size) / atlas_size;
+    // Interpolate within the glyph, independently of atlas placement. MSAA
+    // edge fragments may evaluate outside this rectangle; never sample a
+    // neighboring allocation there.
+    out.uv = corner * size;
+    out.bitmap = vec4<u32>(descriptor.atlas_xy, descriptor.size);
     let c = label.color;
     out.color = vec4<f32>(
         f32(c & 0xffu) / 255.0,
@@ -178,7 +179,14 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     {
         discard;
     }
-    let mask = textureSample(mask_texture, mask_sampler, in.uv).x;
+    // Quad edges sit at pixel centres, so fragment-centre coordinates are
+    // integral texel indices. Round away interpolation error at those exact
+    // boundaries instead of selecting the previous row/column with floor.
+    let pixel = vec2<i32>(round(in.uv));
+    var mask = 0.0;
+    if all(pixel >= vec2<i32>(0)) && all(pixel < vec2<i32>(in.bitmap.zw)) {
+        mask = textureLoad(mask_texture, vec2<i32>(in.bitmap.xy) + pixel, 0).x;
+    }
     // Straight Source-over: the hardware multiplies rgb by alpha, matching the
     // stroke pass' premultiplied resolve.
     return vec4<f32>(in.color.rgb, in.color.a * mask);

@@ -124,7 +124,11 @@ impl FrameUploads {
     /// A region or frame above [`MAX_TEXTURE_FRAME_BYTES`], or a frame above
     /// [`MAX_TEXTURE_OPERATIONS`], is rejected before any byte is staged, so a
     /// rejected operation cannot leave a half-recorded frame behind.
-    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
+    #[cfg(any(
+        feature = "gpu-image",
+        feature = "gpu-text",
+        all(feature = "gpu", feature = "text")
+    ))]
     pub(crate) fn write_texture_region(
         &mut self,
         queue: &wgpu::Queue,
@@ -203,13 +207,21 @@ impl FrameUploads {
     }
 
     /// Packed texture bytes staged for the current transaction.
-    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
+    #[cfg(any(
+        feature = "gpu-image",
+        feature = "gpu-text",
+        all(feature = "gpu", feature = "text")
+    ))]
     pub(crate) fn texture_byte_count(&self) -> u64 {
         self.texture_bytes
     }
 
     /// Texture operations recorded for the current transaction.
-    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
+    #[cfg(any(
+        feature = "gpu-image",
+        feature = "gpu-text",
+        all(feature = "gpu", feature = "text")
+    ))]
     pub(crate) fn texture_op_count(&self) -> u64 {
         self.textures.len() as u64
     }
@@ -253,7 +265,11 @@ impl FrameUploads {
     /// Known before the encoder runs, for the same reason as
     /// [`Self::copy_count`]. Texture copies are reported apart from buffer
     /// copies so "zero buffer copies" cannot be read as "zero uploads".
-    #[cfg(any(feature = "gpu-image", feature = "gpu-text", all(feature = "gpu", feature = "text")))]
+    #[cfg(any(
+        feature = "gpu-image",
+        feature = "gpu-text",
+        all(feature = "gpu", feature = "text")
+    ))]
     pub(crate) fn texture_copy_count(&self) -> u64 {
         self.textures.len() as u64
     }
@@ -397,22 +413,18 @@ impl FrameUploads {
 
     /// Device-free snapshot of the staging pool.
     ///
-    /// The arena is what a frame stages into, so the byte fields describe it.
-    /// `total_capacity` is `slots * MAX_SLOT_BYTES`, the ceiling a single write
-    /// may not exceed; `staged_bytes` is what the open transaction holds. The
-    /// slot counters were reporting zero beside a staged frame because the
-    /// arena is not slot-allocated, so they are derived from it instead.
+    /// Pool allocation and CPU staging are independent: preparation can stage
+    /// bytes before flush allocates the first mapped slot. Never infer physical
+    /// slot counts or capacity from the arena's payload length.
     pub(crate) fn pool_budget(&mut self) -> PoolBudget {
         self.drain();
-        let ceiling = super::MAX_SLOT_BYTES;
         let staged = self.arena.len() as u64;
-        let slots = staged.div_ceil(ceiling).max(1) as usize;
         let mut budget = PoolBudget {
-            slots,
+            slots: self.slots.len(),
             free: 0,
             submitted: 0,
             lost: 0,
-            total_capacity: slots as u64 * ceiling,
+            total_capacity: self.slots.iter().map(|slot| slot.capacity).sum(),
             staged_bytes: staged,
         };
         for slot in &self.slots {

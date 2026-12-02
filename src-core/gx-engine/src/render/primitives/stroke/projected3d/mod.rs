@@ -20,7 +20,7 @@ pub struct Stroke3dStyle {
     pub width_px: f32,
     /// Opaque RGB in sRGB encoding.
     pub rgb_srgb: [f32; 3],
-    /// Butt cap and miter or bevel join.
+    /// Standard solid cap and join styles, including round tessellation.
     pub appearance: LineAppearance,
     /// Matplotlib projected coordinate ranges mapped to the full target.
     pub projected_bounds: [[f64; 2]; 2],
@@ -116,6 +116,8 @@ pub struct ProjectedStroke3d {
     blocks: u32,
     buffer_bytes: u64,
     init_uniform_bytes: u64,
+    round_cap: bool,
+    round_join: bool,
     #[cfg(feature = "test-hooks")]
     edges: u32,
 }
@@ -138,9 +140,7 @@ impl ProjectedStroke3d {
             });
         }
         style.appearance.validate()?;
-        if style.appearance.cap != LineCap::Butt
-            || style.appearance.join == LineJoin::Round
-            || !style.rgb_srgb.into_iter().all(|c| (0.0..=1.0).contains(&c))
+        if !style.rgb_srgb.into_iter().all(|c| (0.0..=1.0).contains(&c))
             || target.width == 0
             || target.height == 0
             || target.sample_count != pipeline.sample_count
@@ -199,11 +199,16 @@ impl ProjectedStroke3d {
         );
         let local = make("GX edge-local prefixes", edges * 8, storage);
         let block = make("GX block prefixes", u64::from(blocks) * 8, storage);
-        let args = make(
-            "GX stroke indirect arguments",
-            16,
-            storage | wgpu::BufferUsages::INDIRECT,
-        );
+        let arcs = arc_segments_for_half_width(f64::from(half_width))?;
+        let mut arguments = [0u32; 14];
+        arguments[12] = super::round_geometry::cap_vertex_stride(arcs) as u32;
+        arguments[13] = super::round_geometry::join_vertex_stride(arcs) as u32;
+        let argument_bytes: Vec<_> = arguments.into_iter().flat_map(u32::to_le_bytes).collect();
+        let args = device.create_buffer_init(&wgpu::util::BufferInitDescriptor {
+            label: Some("GX stroke indirect arguments"),
+            contents: &argument_bytes,
+            usage: storage | wgpu::BufferUsages::INDIRECT,
+        });
         let bind = |label, layout: &wgpu::BindGroupLayout, buffers: &[&wgpu::Buffer]| {
             let entries = buffers
                 .iter()
@@ -241,6 +246,8 @@ impl ProjectedStroke3d {
             blocks,
             buffer_bytes,
             init_uniform_bytes: uniform.size(),
+            round_cap: style.appearance.cap == LineCap::Round,
+            round_join: style.appearance.join == LineJoin::Round,
             #[cfg(feature = "test-hooks")]
             edges: edges as u32,
         })
@@ -312,5 +319,13 @@ impl ProjectedStroke3d {
         pass.draw_indirect(&self.args, 0);
         pass.set_pipeline(&self.pipeline.stroke.join);
         pass.draw_indirect(&self.args, 0);
+        if self.round_cap {
+            pass.set_pipeline(&self.pipeline.stroke.disc_cap);
+            pass.draw_indirect(&self.args, 16);
+        }
+        if self.round_join {
+            pass.set_pipeline(&self.pipeline.stroke.disc_join);
+            pass.draw_indirect(&self.args, 32);
+        }
     }
 }

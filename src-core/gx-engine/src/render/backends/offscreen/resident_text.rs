@@ -31,6 +31,24 @@ use crate::render::{OffscreenRenderer, RenderError, TARGET_FORMAT};
 use crate::text::TextService;
 
 impl OffscreenRenderer {
+    /// Deliver completed callbacks and check text capacity without waiting.
+    /// Shared by 2D Figure and managed 3D scene transactions before mutation.
+    pub(crate) fn poll_text_submission_room(
+        &mut self,
+        has_labels: bool,
+    ) -> Result<(), RenderError> {
+        self.device
+            .poll(wgpu::PollType::Poll)
+            .map_err(|error| RenderError::Poll(error.to_string()))?;
+        if let Some(overlay) = self.resident_text.as_mut() {
+            overlay.recycle();
+            if has_labels && !overlay.has_submission_room() {
+                return Err(RenderError::FrameBusy);
+            }
+        }
+        Ok(())
+    }
+
     /// The device the renderer created.
     ///
     /// A coordinator that owns its own encoder needs the same device; this

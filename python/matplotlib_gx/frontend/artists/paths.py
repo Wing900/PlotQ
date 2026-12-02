@@ -1,14 +1,14 @@
 """Official simple linear Path ownership; loops are over paths, never vertices."""
 import numpy as np
 from matplotlib.path import Path
-from matplotlib.patches import Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle
+from matplotlib.patches import Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch
 from matplotlib.contour import QuadContourSet
 from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPolyCollection, PolyQuadMesh
 from ... import _native
 from .axesimage import ranges
 from ..errors import UnsupportedProfileError
 
-PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle)
+PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch)
 COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet, PolyQuadMesh)
 
 
@@ -24,7 +24,7 @@ def _linear(path):
     return codes is not None and len(codes) > 0 and codes[-1] == Path.CLOSEPOLY
 
 
-def profile(artist):
+def profile(artist, *, geometry=True):
     if type(artist) not in (*PATCH_TYPES, *COLLECTION_TYPES, FillBetweenPolyCollection):
         _fail('unsupported exact Artist type')
     if artist.get_hatch() or artist.get_path_effects() or artist.get_agg_filter() or artist.get_rasterized() or artist.get_sketch_params():
@@ -32,11 +32,15 @@ def profile(artist):
     if artist.get_snap() is True:
         _fail('forced pixel snapping unsupported')
     if type(artist) in PATCH_TYPES:
-        paths = (artist.get_path(),)
+        if type(artist) is FancyArrowPatch:
+            # FancyArrowPatch.draw installs this before resolving display-unit
+            # mutation_scale / shrink. The native backend consumes its Path.
+            artist._dpi_cor = artist.figure.dpi / 72
+        paths = (artist.get_path(),) if geometry else ()
         if not artist.get_antialiased(): _fail('antialiasing required')
         if artist.get_linestyle() not in ('solid','-','None','none','', ' '):
             _fail('dashed boundaries unsupported')
-        if artist.get_joinstyle() != 'miter':
+        if artist.get_joinstyle() != 'miter' and type(artist) is not FancyArrowPatch:
             _fail('patch boundary requires miter join')
     else:
         artist.update_scalarmappable()
@@ -48,7 +52,7 @@ def profile(artist):
             _fail('offset transform unsupported')
         if any(dash[1] is not None for dash in artist.get_linestyles()):
             _fail('dashed collections unsupported')
-        paths = tuple(artist.get_paths())
+        paths = tuple(artist.get_paths()) if geometry else ()
     return paths
 
 
@@ -170,6 +174,12 @@ class _PathsAdapter:
         else:
             faces = [] if type(self.artist) in (LineCollection,FillBetweenPolyCollection) else self.artist.get_facecolors()
             edges,widths = self.artist.get_edgecolors(),self.artist.get_linewidths()
+        result = self._sync_geometry(paths, scale, faces, edges, widths,
+            force_coded=type(self.artist) in (PathPatch, Wedge, Ellipse, Circle, QuadContourSet, FancyArrowPatch))
+        return result
+
+    def _sync_geometry(self, paths, scale, faces, edges, widths, *, force_coded=False):
+        """Reusable resident ownership after an adapter resolves official geometry."""
         if not np.isfinite(widths).all() or np.any(np.asarray(widths) < 0): _fail('invalid widths')
         while len(self.records) < len(paths): self.records.append(None)
         result = []
@@ -177,7 +187,7 @@ class _PathsAdapter:
             face = _rgba(faces[index % len(faces)]) if len(faces) else None
             edge = _rgba(edges[index % len(edges)]) if len(edges) else (0.,0.,0.,0.)
             width = float(widths[index % len(widths)]) if len(widths) else 0.
-            coded = type(self.artist) in (PathPatch, Wedge, Ellipse, Circle, QuadContourSet) or (path.codes is not None and np.any(~np.isin(path.codes[1:], [Path.LINETO, Path.CLOSEPOLY])))
+            coded = force_coded or (path.codes is not None and np.any(~np.isin(path.codes[1:], [Path.LINETO, Path.CLOSEPOLY])))
             cls = _CodedPath if coded else _OwnedPath
             record = self.records[index]
             if record is None or type(record) is not cls:

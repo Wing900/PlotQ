@@ -350,6 +350,12 @@ impl LineRenderer {
             )?),
             instancing,
         );
+        for (index, request) in requests.iter().enumerate() {
+            plan.set_slot_alpha(plan.line_slot(index)?, request.line.style().color[3]);
+        }
+        for (index, request) in paths.iter().enumerate() {
+            plan.set_slot_alpha(plan.path_slot(index)?, request.path.style().color[3]);
+        }
         // Every arena line reads the same uniform buffer, so the plan holds
         // the handle once and each span carries only its offset.
         #[cfg(feature = "experimental-depth")]

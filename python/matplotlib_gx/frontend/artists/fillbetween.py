@@ -54,14 +54,14 @@ class _FillAdapter:
             # Per-Path descriptors only: no Python traversal of user vertices.
             vertices = [path.vertices for path in paths]
         if self._id is None:
-            self._id = self._session.create_collection(vertices, color)
+            self._id = self._session.create_collection(vertices, color, allow_collapsed=True)
             self._paths, self._color = paths, color
         else:
             current = self._session.info(self._id)
             if current['revision'] != self._revision:
                 raise ValueError('GX fill revision conflict')
             if changed:
-                current = self._session.set_paths(self._id,self._revision,vertices)
+                current = self._session.set_paths(self._id,self._revision,vertices,allow_collapsed=True)
                 self._revision, self._paths = current['revision'], paths
             if color != self._color:
                 current = self._session.set_color(self._id,self._revision,color)

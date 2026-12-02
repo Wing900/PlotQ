@@ -264,8 +264,8 @@ fn copy_data(
         out.try_reserve_exact(bytes / 4)
             .map_err(|_| PyMemoryError::new_err("image allocation failed"))?;
         for &v in array.as_array().iter() {
-            if !v.is_finite() {
-                return Err(err("image scalar must be finite"));
+            if v.is_infinite() {
+                return Err(err("image scalar must be finite or a NaN mask sentinel"));
             }
             out.push(v);
         }

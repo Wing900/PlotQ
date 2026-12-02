@@ -434,7 +434,9 @@ impl LineRenderer {
     ///
     /// Index refers to this plan's sorted slot sequence. Every invocation
     /// revalidates plan owner/generation/target and preserves the same clip and
-    /// alpha rules as encode-all. Figure coordinators use it to interleave text.
+    /// alpha rules per slot. An opaque slot in a mixed-alpha, non-instanced
+    /// plan can use the ordinary color route. Transparent slots still require
+    /// coverage or depth. Figure coordinators use it to interleave primitives.
     pub fn encode_slot_tracked(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
@@ -442,7 +444,7 @@ impl LineRenderer {
         draw_index: usize,
     ) -> Result<LineEncodeStats, LineError> {
         self.validate_plan(plan)?;
-        if plan.alpha_mode() == FrameAlphaMode::Experimental {
+        if plan.alpha_mode() == FrameAlphaMode::Experimental && !plan.opaque_at(draw_index) {
             return Err(LineError::ExperimentalFrameRequiresCoverage);
         }
         let stages = Stages::Color {

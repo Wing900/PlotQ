@@ -165,8 +165,13 @@ fn bind_groups_match_the_layout_functions() {
 fn mask_is_sampled_as_single_channel() {
     let source = shader();
     assert!(
-        source.contains("textureSample(mask_texture, mask_sampler, in.uv).x"),
-        "the R8 mask must be sampled on its single channel"
+        source.contains("textureLoad(mask_texture, vec2<i32>(in.bitmap.xy) + pixel, 0).x"),
+        "the R8 mask must load its single channel at the glyph's atlas pixel"
+    );
+    assert!(
+        source.contains("all(pixel >= vec2<i32>(0))")
+            && source.contains("all(pixel < vec2<i32>(in.bitmap.zw))"),
+        "glyph-local bounds must prevent reads from neighboring atlas allocations"
     );
 }
 
@@ -200,11 +205,16 @@ fn instance_quads_use_a_triangle_strip() {
 }
 
 #[test]
-fn uv_uses_the_bitmap_top_left_plus_the_corner() {
+fn uv_is_glyph_local_and_bitmap_carries_atlas_bounds() {
     let source = shader();
     assert!(
-        source.contains("(uv + corner * size) / atlas_size"),
-        "UV must be the bitmap origin plus the corner, in atlas pixels"
+        source.contains("out.uv = corner * size;"),
+        "UV must interpolate glyph-local pixel coordinates"
+    );
+    assert!(
+        source.contains("out.bitmap = vec4<u32>(descriptor.atlas_xy, descriptor.size);")
+            && source.contains("@location(5) @interpolate(flat) bitmap: vec4<u32>"),
+        "atlas origin and bitmap size must reach the fragment stage without interpolation"
     );
 }
 

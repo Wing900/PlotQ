@@ -109,6 +109,8 @@ pub struct LineFramePlan {
     frame_id: u64,
     target: LineTargetInfo,
     alpha: FrameAlphaMode,
+    /// Validated source alpha, captured per slot during preparation.
+    opaque_slots: Vec<bool>,
     #[cfg(feature = "experimental-depth")]
     instances: Vec<InstanceDescriptor>,
     #[cfg(feature = "experimental-depth")]

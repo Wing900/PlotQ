@@ -6,6 +6,7 @@ mod path;
 mod pipeline;
 mod resources;
 mod scene;
+mod simple_ring;
 
 pub use error::FillError;
 pub use mesh::FillMesh;

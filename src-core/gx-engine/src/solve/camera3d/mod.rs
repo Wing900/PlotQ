@@ -69,6 +69,42 @@ pub struct Camera3d {
 }
 
 impl Camera3d {
+    /// Map projected bounds to the canonical ±0.125 native scene viewport.
+    /// Only X/Y rows change; homogeneous W and depth ordering stay intact.
+    pub fn with_projected_bounds(mut self, bounds: [[f64; 2]; 2]) -> Result<Self, Camera3dError> {
+        for (axis, [lo, hi]) in bounds.into_iter().enumerate() {
+            let scale = 0.25 / (hi - lo);
+            let offset = -0.125 - lo * scale;
+            if !lo.is_finite()
+                || !hi.is_finite()
+                || hi <= lo
+                || !scale.is_finite()
+                || scale <= 0.
+                || !offset.is_finite()
+            {
+                return Err(Camera3dError::InvalidParameter {
+                    field: "projected_bounds",
+                });
+            }
+            for matrix in [&mut self.data_to_clip, &mut self.local_to_clip] {
+                let weights = matrix[3];
+                for (value, weight) in matrix[axis].iter_mut().zip(weights) {
+                    *value = scale * *value + offset * weight;
+                }
+            }
+        }
+        if !self
+            .data_to_clip
+            .into_iter()
+            .chain(self.local_to_clip)
+            .flatten()
+            .all(f64::is_finite)
+        {
+            return Err(Camera3dError::NonFiniteTransform);
+        }
+        Ok(self)
+    }
+
     /// Maps absolute data coordinates to normalized box coordinates.
     pub fn world_matrix(&self) -> [[f64; 4]; 4] {
         self.world

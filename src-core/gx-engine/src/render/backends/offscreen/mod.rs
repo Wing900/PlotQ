@@ -130,7 +130,9 @@ impl OffscreenRenderer {
             sample_count: 1,
             dimension: wgpu::TextureDimension::D2,
             format: TARGET_FORMAT,
-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
+            usage: wgpu::TextureUsages::RENDER_ATTACHMENT
+                | wgpu::TextureUsages::COPY_SRC
+                | wgpu::TextureUsages::TEXTURE_BINDING,
             view_formats: &[wgpu::TextureFormat::Rgba8Unorm],
         });
         let resolved_view = resolved.create_view(&wgpu::TextureViewDescriptor::default());
@@ -158,6 +160,10 @@ impl OffscreenRenderer {
                     .into(),
         };
         Ok(Self {
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            instance,
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            adapter,
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,
             info,

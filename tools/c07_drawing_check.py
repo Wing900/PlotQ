@@ -106,7 +106,8 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
         'test_shared_axes_resize_and_view_only_upload',
         'test_hidden_remove_clear_close',
         'test_refusal_preserves_pixels_and_correction_matches_cold',
-        'test_masks_float_rgb_and_nonfinite_rejected',
+        'test_float_rgb_and_masked_rgb_rejected',
+        'test_scalar_mask_uses_bad_color_and_stable_frame_reuses_matrix',
         'test_missing_foreign_closed_and_duplicate_image_authority',
         'test_noninteger_texel_centers_and_rectangular_clip',
         'test_lut_under_over_clip_and_resize_failure',
@@ -171,7 +172,7 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
             not all(f'(test_image_c07_boundary.ImageBoundary.{name}) ... ok' in boundary_log for name in boundary_required))
         print(boundary_log, end='')
     after = inventory()
-    minimum = len(required_2d) if two_d else 8 if fills else 12 if images else 9 if bars else 9 if scatter else 36
+    minimum = len(required_2d) if two_d else 8 if fills else len(required_images) if images else 9 if bars else 9 if scatter else 36
     code = result.returncode or boundary_code or int(count < minimum or skipped or not essentials or before != after)
     metadata.update(command=command, returncode=code, image_boundary_test_count=boundary_count, test_count=count, skipped=skipped,
                     baseline_unchanged=before == after, baseline_inventory=before,

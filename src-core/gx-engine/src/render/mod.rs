@@ -128,6 +128,9 @@ pub enum RenderError {
     Line(LineError),
     /// Figure descriptor, text transaction or ordered-frame encoding failed.
     Figure(String),
+    /// A bounded resource is still owned by earlier GPU submissions; no frame
+    /// was prepared or submitted. The caller may retry after completion.
+    FrameBusy,
     /// Resident 3D line setup or frame validation failed.
     Line3d(String),
     /// Experimental scatter setup or frame validation failed.
@@ -184,6 +187,10 @@ impl fmt::Display for RenderError {
             ),
             Self::Line(error) => write!(f, "GPU line: {error}"),
             Self::Figure(message) => write!(f, "GPU Figure: {message}"),
+            Self::FrameBusy => write!(
+                f,
+                "GPU Figure busy: resident text submissions are still in flight"
+            ),
             Self::Line3d(message) => write!(f, "GPU 3D line: {message}"),
             Self::Mesh3d(message) => write!(f, "GPU 3D mesh: {message}"),
             Self::Scatter3d(message) => write!(f, "GPU 3D scatter: {message}"),

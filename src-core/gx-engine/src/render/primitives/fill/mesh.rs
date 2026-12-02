@@ -38,23 +38,10 @@ impl FillMesh {
             .iter()
             .map(|p| [p[0] - origin[0], p[1] - origin[1]])
             .collect();
-        for i in 0..local.len() {
-            for j in i + 1..local.len() {
-                if j == i + 1 || (i == 0 && j + 1 == local.len()) {
-                    continue;
-                }
-                // Translating nearby source points by a distant first vertex
-                // can round distinct vertices onto one local f64 coordinate.
-                // Test source-space edges; orient() takes local differences.
-                if intersects(
-                    ring[i],
-                    ring[(i + 1) % ring.len()],
-                    ring[j],
-                    ring[(j + 1) % ring.len()],
-                ) {
-                    return Err(FillError::Invalid("self-intersecting polygon"));
-                }
-            }
+        // Predicates stay in source coordinates; a broad phase only excludes
+        // provably disjoint edge bounds before invoking the same predicate.
+        if !super::simple_ring::is_simple(&ring) {
+            return Err(FillError::Invalid("self-intersecting polygon"));
         }
         let area: f64 = local
             .iter()

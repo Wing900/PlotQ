@@ -252,6 +252,46 @@ fn figure_fills_authority_empty_and_resize() {
     draw(&mut gpu, &mut service, &scene, &fresh, &items);
     assert_eq!(gpu.readback().unwrap().rgba.len(), 256 * 128 * 4);
 }
+
+#[test]
+fn adjacent_fill_batch_matches_separate_draws_at_sample1_and_sample4() {
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let (mut gpu, mut service) = setup(aa);
+        let mut scene = FillScene::new();
+        let a = insert(&mut scene, [255, 0, 0, 128]);
+        let b = insert(&mut scene, [0, 0, 255, 128]);
+        let requests = [
+            FigureFill {
+                handle: a,
+                transform: view(false),
+            },
+            FigureFill {
+                handle: b,
+                transform: view(false),
+            },
+        ];
+        let batched = [
+            item(FigurePrimitive::Fill(0)),
+            item(FigurePrimitive::Fill(1)),
+        ];
+        let receipt = draw(&mut gpu, &mut service, &scene, &requests, &batched);
+        assert_eq!(receipt.fills.unwrap().draws, 1);
+        let expected = gpu.readback().unwrap().rgba;
+        // A transparent rectangle is a real painter-order barrier without
+        // changing the image. It forces two independent fill draws.
+        let separated = [
+            batched[0],
+            item(FigurePrimitive::Rect(FigureRect {
+                bounds: [0., 0., 128., 64.],
+                color: [0.; 4],
+            })),
+            batched[1],
+        ];
+        let receipt = draw(&mut gpu, &mut service, &scene, &requests, &separated);
+        assert_eq!(receipt.fills.unwrap().draws, 2);
+        assert_eq!(gpu.readback().unwrap().rgba, expected);
+    }
+}
 #[test]
 fn figure_fills_prepare_failure_retry_matches_cold() {
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {

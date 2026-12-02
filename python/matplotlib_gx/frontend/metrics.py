@@ -10,18 +10,33 @@ class MetricsRenderer(RendererBase):
         self.native = native
         self.width, self.height, self.dpi = width, height, dpi
         self.font_file = font_file
+        self._validated_fonts = set()
+
+    def begin_frame(self):
+        """Font-manager changes between draws must be observed on the next draw."""
+        self._validated_fonts.clear()
 
     def check_font(self, prop):
+        if prop in self._validated_fonts:
+            return
         if (font_manager.findfont(prop) != self.font_file
                 or prop.get_style() != "normal"
                 or prop.get_weight() not in ("normal", "regular", 400)):
             raise UnsupportedProfileError("GX initial text profile requires DejaVu Sans Regular")
+        # FontProperties is mutable; cache a detached value, never the caller's
+        # object. The cache only lives for this synchronous frame.
+        self._validated_fonts.add(prop.copy())
 
     def get_text_width_height_descent(self, s, prop, ismath):
-        if ismath:
-            raise UnsupportedProfileError("GX initial text profile does not support math/TeX")
         self.check_font(prop)
+        if ismath:
+            parsed = self.numeric_math(s, prop)
+            return parsed.width, parsed.height, parsed.depth
         return self.native.measure_text(s, prop.get_size_in_points())
+
+    def numeric_math(self, s, prop):
+        from .numeric_math import layout
+        return layout(s, prop, self.dpi, self.font_file)
 
     def points_to_pixels(self, points):
         return points * self.dpi / 72.0

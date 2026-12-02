@@ -13,7 +13,9 @@ def profile(artist):
     if artist.get_snap()is None:fail('automatic snap=None unsupported; select standard snap=True/False')
     coordinates=artist.get_coordinates()
     if np.ma.isMaskedArray(coordinates)and np.any(np.ma.getmaskarray(coordinates)):fail('masked coordinates require pcolor/PolyQuadMesh')
-    if artist.get_hatch()or artist.get_path_effects()or artist.get_agg_filter()or artist.get_rasterized()or artist.get_sketch_params():fail('hatch/effects/filter/rasterization/sketch unsupported')
+    # Rasterized affects vector export only. GX's Surface and RGBA outputs are
+    # already raster, including the flag set automatically by Colorbar solids.
+    if artist.get_hatch()or artist.get_path_effects()or artist.get_agg_filter()or artist.get_sketch_params():fail('hatch/effects/filter/sketch unsupported')
     if np.any(artist.get_offsets()!=0)or len(artist.get_transforms()):fail('offsets/per-cell transforms unsupported')
     transform=artist.get_offset_transform()
     if not transform.is_affine or not np.array_equal(transform.get_affine().get_matrix(),np.eye(3)):fail('offset transform unsupported')

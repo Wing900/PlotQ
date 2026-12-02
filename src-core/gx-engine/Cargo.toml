@@ -269,6 +269,11 @@ name = "c09_camera3d_contract"
 path = "../../tests/unit/c09_camera3d.rs"
 
 [[test]]
+name = "m6_scene3d_contract"
+path = "../../tests/unit/m6_scene3d.rs"
+required-features = ["experimental-depth", "text"]
+
+[[test]]
 name = "gpu_projection3d_contract"
 path = "../../tests/unit/gpu_projection3d.rs"
 required-features = ["gpu"]

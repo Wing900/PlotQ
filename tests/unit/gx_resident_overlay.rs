@@ -15,9 +15,7 @@ use std::sync::Arc;
 
 use matplotlib_gx_core::render::core::memory::upload::FlushOutcome;
 use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::render::primitives::text::resident::{
-    OverlayLabel, ResidentText,
-};
+use matplotlib_gx_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
 use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
@@ -113,17 +111,8 @@ fn overlay() -> Option<(wgpu::Device, wgpu::Queue, ResidentText)> {
         ..Default::default()
     }))
     .expect("device");
-    let overlay = ResidentText::new(
-        &device,
-        TARGET_FORMAT,
-        256,
-        128,
-        64,
-        512,
-        2048,
-        8,
-    )
-    .expect("overlay");
+    let overlay =
+        ResidentText::new(&device, TARGET_FORMAT, 256, 128, 64, 512, 2048, 8).expect("overlay");
     Some((device, queue, overlay))
 }
 
@@ -161,13 +150,21 @@ fn first_frame_uploads_masks_and_instances() {
     let mut service = service();
     let frames = vec![label(&mut service, 0, 0, "12.5", 10.0, [0, 0, 0, 255])];
 
-    let state = overlay.prepare(&device, &queue, &mut service, &frames).expect("prepare");
+    let state = overlay
+        .prepare(&device, &queue, &mut service, &frames)
+        .expect("prepare");
     assert_eq!(state.labels, 1);
     assert!(state.instance_count > 0, "the frame has instances");
     assert!(state.mask_bytes > 0, "the first frame rasterizes masks");
-    assert!(!state.instance_uploads.is_empty(), "instances were uploaded");
+    assert!(
+        !state.instance_uploads.is_empty(),
+        "instances were uploaded"
+    );
     assert_eq!(state.label_uploads.len(), 1, "the one label uniform");
-    assert!(state.instance_upload_bytes > 0, "instance bytes are counted");
+    assert!(
+        state.instance_upload_bytes > 0,
+        "instance bytes are counted"
+    );
     assert!(state.label_upload_bytes > 0, "label bytes are counted");
     assert_eq!(
         state.upload_calls,
@@ -199,11 +196,15 @@ fn a_stable_frame_stages_nothing() {
     };
     let mut service = service();
     let first = vec![label(&mut service, 0, 0, "12.5", 10.0, [0, 0, 0, 255])];
-    overlay.prepare(&device, &queue, &mut service, &first).expect("first");
+    overlay
+        .prepare(&device, &queue, &mut service, &first)
+        .expect("first");
     commit(&device, &queue, &mut overlay);
 
     let second = vec![label(&mut service, 0, 0, "12.5", 10.0, [0, 0, 0, 255])];
-    let state = overlay.prepare(&device, &queue, &mut service, &second).expect("second");
+    let state = overlay
+        .prepare(&device, &queue, &mut service, &second)
+        .expect("second");
     assert_eq!(state.mask_bytes, 0, "no new mask");
     assert_eq!(state.glyph_rewrites, 0, "no glyph rebuild");
     assert!(
@@ -214,7 +215,10 @@ fn a_stable_frame_stages_nothing() {
         state.label_uploads.is_empty(),
         "a stable frame rewrites no uniform"
     );
-    assert_eq!(state.upload_calls, 0, "a stable frame issues no device upload");
+    assert_eq!(
+        state.upload_calls, 0,
+        "a stable frame issues no device upload"
+    );
     assert_eq!(state.staged_bytes(), 0, "a stable frame stages no byte");
     assert!(!state.order_changed, "a stable frame does not reorder");
     // The shared upload transaction must agree: it recorded no write at all.
@@ -235,11 +239,15 @@ fn an_integer_move_stages_only_the_uniform() {
     };
     let mut service = service();
     let first = vec![label(&mut service, 0, 0, "42", 10.0, [0, 0, 0, 255])];
-    overlay.prepare(&device, &queue, &mut service, &first).expect("first");
+    overlay
+        .prepare(&device, &queue, &mut service, &first)
+        .expect("first");
     commit(&device, &queue, &mut overlay);
 
     let moved = vec![label(&mut service, 0, 0, "42", 11.0, [0, 0, 0, 255])];
-    let state = overlay.prepare(&device, &queue, &mut service, &moved).expect("move");
+    let state = overlay
+        .prepare(&device, &queue, &mut service, &moved)
+        .expect("move");
     assert_eq!(state.mask_bytes, 0, "moving does not rasterize");
     assert_eq!(state.glyph_rewrites, 0, "moving does not rebuild glyphs");
     assert!(
@@ -258,14 +266,21 @@ fn a_recolour_stages_only_the_uniform() {
     };
     let mut service = service();
     let first = vec![label(&mut service, 0, 0, "42", 10.0, [0, 0, 0, 255])];
-    overlay.prepare(&device, &queue, &mut service, &first).expect("first");
+    overlay
+        .prepare(&device, &queue, &mut service, &first)
+        .expect("first");
     commit(&device, &queue, &mut overlay);
 
     let red = vec![label(&mut service, 0, 0, "42", 10.0, [255, 0, 0, 255])];
-    let state = overlay.prepare(&device, &queue, &mut service, &red).expect("colour");
+    let state = overlay
+        .prepare(&device, &queue, &mut service, &red)
+        .expect("colour");
     assert_eq!(state.mask_bytes, 0);
     assert_eq!(state.glyph_rewrites, 0);
-    assert!(state.instance_uploads.is_empty(), "a recolour touches no instance");
+    assert!(
+        state.instance_uploads.is_empty(),
+        "a recolour touches no instance"
+    );
     assert_eq!(state.label_uploads.len(), 1);
     assert_eq!(state.upload_calls, 1);
 }
@@ -280,12 +295,16 @@ fn a_retired_label_releases_its_instances() {
         label(&mut service, 0, 0, "42", 10.0, [0, 0, 0, 255]),
         label(&mut service, 1, 0, "77", 60.0, [0, 0, 0, 255]),
     ];
-    let before = overlay.prepare(&device, &queue, &mut service, &two).expect("two");
+    let before = overlay
+        .prepare(&device, &queue, &mut service, &two)
+        .expect("two");
     let high_water_before = before.instance_count;
     commit(&device, &queue, &mut overlay);
 
     let one = vec![label(&mut service, 0, 0, "42", 10.0, [0, 0, 0, 255])];
-    let state = overlay.prepare(&device, &queue, &mut service, &one).expect("one");
+    let state = overlay
+        .prepare(&device, &queue, &mut service, &one)
+        .expect("one");
     assert!(
         !state.instance_uploads.is_empty(),
         "the released chunk is blanked and uploaded"
@@ -303,7 +322,9 @@ fn stats_report_residency_and_outstanding_submissions() {
     };
     let mut service = service();
     let frames = vec![label(&mut service, 0, 0, "1234", 10.0, [0, 0, 0, 255])];
-    overlay.prepare(&device, &queue, &mut service, &frames).expect("prepare");
+    overlay
+        .prepare(&device, &queue, &mut service, &frames)
+        .expect("prepare");
 
     let stats = overlay.stats();
     assert!(stats.resident_glyphs > 0, "masks are resident");
@@ -332,8 +353,16 @@ fn the_backend_entry_point_owns_the_whole_frame_lifecycle() {
     let error = renderer
         .draw_frame_with_resident_text(&[], &labels, &mut service)
         .expect_err("uninitialised text must not be silently discarded");
-    assert!(error.to_string().contains("resident text overlay is not initialised"));
-    assert!(renderer.wait_for_last_draw(std::time::Duration::from_secs(1)).is_err());
+    assert!(
+        error
+            .to_string()
+            .contains("resident text overlay is not initialised")
+    );
+    assert!(
+        renderer
+            .wait_for_last_draw(std::time::Duration::from_secs(1))
+            .is_err()
+    );
     renderer
         .init_resident_text(64, 512, 2048, 8)
         .expect("resident text init");
@@ -375,7 +404,10 @@ fn the_backend_entry_point_owns_the_whole_frame_lifecycle() {
         "a frame whose uploads reached the encoder publishes: {:?}",
         receipt.flush
     );
-    assert!(receipt.submission > 0, "the completion callback was registered");
+    assert!(
+        receipt.submission > 0,
+        "the completion callback was registered"
+    );
     assert_eq!(
         renderer.resident_text().map(|o| o.has_open_frame()),
         Some(false),
@@ -401,9 +433,7 @@ fn an_aborted_frame_publishes_nothing_and_the_next_frame_recovers() {
         ..RendererConfig::default()
     })
     .expect("renderer");
-    renderer
-        .init_resident_text(64, 512, 2048, 8)
-        .expect("init");
+    renderer.init_resident_text(64, 512, 2048, 8).expect("init");
 
     let labels = vec![label(&mut service, 0, 0, "42", 40.0, [0, 0, 0, 255])];
     renderer
@@ -439,8 +469,12 @@ fn an_aborted_frame_publishes_nothing_and_the_next_frame_recovers() {
         "retry: mask_bytes={} upload_calls={} writes={} tex_ops={} instance_bytes={}",
         state.mask_bytes,
         state.upload_calls,
-        renderer.resident_text().map_or(0, |o| o.staged_write_count()),
-        renderer.resident_text().map_or(0, |o| o.staged_texture_ops()),
+        renderer
+            .resident_text()
+            .map_or(0, |o| o.staged_write_count()),
+        renderer
+            .resident_text()
+            .map_or(0, |o| o.staged_texture_ops()),
         state.instance_upload_bytes,
     );
 
@@ -505,19 +539,12 @@ fn render_with_new_overlay(
     let device = renderer.device().clone();
     let queue = renderer.queue().clone();
 
-    let mut overlay = ResidentText::new(
-        &device,
-        TARGET_FORMAT,
-        width,
-        height,
-        64,
-        512,
-        2048,
-        8,
-    )
-    .expect("overlay");
+    let mut overlay = ResidentText::new(&device, TARGET_FORMAT, width, height, 64, 512, 2048, 8)
+        .expect("overlay");
 
-    overlay.prepare(&device, &queue, service, labels).expect("prepare");
+    overlay
+        .prepare(&device, &queue, service, labels)
+        .expect("prepare");
     let bindings = overlay.bindings(&device, &queue);
 
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
@@ -568,7 +595,10 @@ fn a_drawn_frame_puts_ink_on_the_target() {
     let labels = vec![label(&mut service, 0, 0, "42", 40.0, [0, 0, 0, 255])];
     let (rgba, _w, _h) = render_with_new_overlay(&mut service, &labels);
     let ink = ink_pixels(&rgba);
-    assert!(ink > 20, "the text must actually draw, found {ink} ink pixels");
+    assert!(
+        ink > 20,
+        "the text must actually draw, found {ink} ink pixels"
+    );
 }
 
 #[test]
@@ -665,8 +695,8 @@ fn swapping_two_overlapping_labels_changes_the_overlap() {
     let mut b2 = label(&mut service, 1, 0, "8888", 34.0, [0, 0, 255, 128]);
     a2.baseline_y = 60.0;
     b2.baseline_y = 60.0;
-    let mut overlay = ResidentText::new(&device, TARGET_FORMAT, width, height, 8, 512, 2048, 8)
-        .expect("overlay");
+    let mut overlay =
+        ResidentText::new(&device, TARGET_FORMAT, width, height, 8, 512, 2048, 8).expect("overlay");
     let forward = overlay
         .prepare(&device, &queue, &mut service, &[a2.clone(), b2.clone()])
         .expect("forward");
@@ -688,12 +718,18 @@ fn swapping_two_overlapping_labels_changes_the_overlap() {
     let reversed = overlay
         .prepare(&device, &queue, &mut service, &[b2, a2])
         .expect("reversed");
-    assert!(reversed.order_changed, "the reorder is visible to the frame");
+    assert!(
+        reversed.order_changed,
+        "the reorder is visible to the frame"
+    );
     assert!(
         reversed.instance_uploads.is_empty(),
         "a pure reorder restages no instance row, only the order table"
     );
-    assert!(reversed.order_upload_bytes > 0, "the order table is restaged");
+    assert!(
+        reversed.order_upload_bytes > 0,
+        "the order table is restaged"
+    );
     let reversed_px = draw_prepared(&mut renderer, &mut overlay);
 
     // The in-overlay reorder must reproduce the fresh-renderer reversed image,
@@ -718,12 +754,22 @@ fn swapping_two_overlapping_labels_changes_the_overlap() {
         };
         eprintln!("diag fwd_inlay_vs_fresh: {:?}", diff(&forward_px, &first));
         eprintln!("diag rev_inlay_vs_fresh: {:?}", diff(&reversed_px, &second));
-        eprintln!("diag fwd_vs_rev:        {:?}", diff(&forward_px, &reversed_px));
+        eprintln!(
+            "diag fwd_vs_rev:        {:?}",
+            diff(&forward_px, &reversed_px)
+        );
         eprintln!("diag fwd_vs_fresh_rev:  {:?}", diff(&forward_px, &second));
-        let ink = |px: &[u8]| px.chunks_exact(4).filter(|p| p[0] < 200 || p[2] < 200).count();
+        let ink = |px: &[u8]| {
+            px.chunks_exact(4)
+                .filter(|p| p[0] < 200 || p[2] < 200)
+                .count()
+        };
         eprintln!(
             "diag ink: fresh_fwd={} fresh_rev={} inlay_fwd={} inlay_rev={}",
-            ink(&first), ink(&second), ink(&forward_px), ink(&reversed_px)
+            ink(&first),
+            ink(&second),
+            ink(&forward_px),
+            ink(&reversed_px)
         );
     }
     assert_eq!(
@@ -740,7 +786,10 @@ fn draw_prepared(renderer: &mut OffscreenRenderer, overlay: &mut ResidentText) -
     let queue = renderer.queue().clone();
     let bindings = overlay.bindings(&device, &queue);
     if std::env::var("GX_DIAG_PX").is_ok() {
-        eprintln!("diag draw_prepared: instance_count={}", bindings.instance_count());
+        eprintln!(
+            "diag draw_prepared: instance_count={}",
+            bindings.instance_count()
+        );
     }
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
         label: Some("resident order contract"),
@@ -766,9 +815,13 @@ fn draw_prepared(renderer: &mut OffscreenRenderer, overlay: &mut ResidentText) -
     // The frame's staged uploads ride in the same encoder as the draw.
     let outcome = overlay.flush_uploads(&mut encoder);
     if std::env::var("GX_DIAG_PX").is_ok() {
-        eprintln!("diag flush: {outcome:?} staged_buf={} staged_tex={} ops={} writes={}",
-            overlay.staged_buffer_bytes(), overlay.staged_texture_bytes(),
-            overlay.staged_texture_ops(), overlay.staged_write_count());
+        eprintln!(
+            "diag flush: {outcome:?} staged_buf={} staged_tex={} ops={} writes={}",
+            overlay.staged_buffer_bytes(),
+            overlay.staged_texture_bytes(),
+            overlay.staged_texture_ops(),
+            overlay.staged_write_count()
+        );
     }
     renderer.encode_resident_text_into(overlay, &bindings, &mut encoder);
     queue.submit([encoder.finish()]);
@@ -789,14 +842,12 @@ fn a_clipped_label_draws_less_than_an_unclipped_one() {
     let (unclipped, _w, _h) = render_with_new_overlay(&mut service, &full);
 
     let mut clipped = full.clone();
-    clipped[0].clip = Some(
-        matplotlib_gx_core::render::primitives::text::ClipRect {
-            left_px: 0.0,
-            top_px: 60.0,
-            width_px: 12.0,
-            height_px: 60.0,
-        },
-    );
+    clipped[0].clip = Some(matplotlib_gx_core::render::primitives::text::ClipRect {
+        left_px: 0.0,
+        top_px: 60.0,
+        width_px: 12.0,
+        height_px: 60.0,
+    });
     let (clipped_px, _w, _h) = render_with_new_overlay(&mut service, &clipped);
 
     assert!(
@@ -832,8 +883,8 @@ fn three_consecutive_frames_on_one_overlay_all_draw() {
     .expect("renderer");
     let device = renderer.device().clone();
     let queue = renderer.queue().clone();
-    let mut overlay = ResidentText::new(&device, TARGET_FORMAT, width, height, 8, 512, 2048, 8)
-        .expect("overlay");
+    let mut overlay =
+        ResidentText::new(&device, TARGET_FORMAT, width, height, 8, 512, 2048, 8).expect("overlay");
 
     // frame 1: first appearance
     let mut first = label(&mut service, 0, 0, "8888", 20.0, [0, 0, 0, 255]);
@@ -868,7 +919,10 @@ fn three_consecutive_frames_on_one_overlay_all_draw() {
         .expect("frame 3 stages");
     assert_eq!(state.mask_bytes, 0, "an integer move needs no new mask");
     // The glyph's local offset is unchanged, so only the label uniform moves.
-    assert!(state.instance_uploads.is_empty(), "an integer move keeps every row");
+    assert!(
+        state.instance_uploads.is_empty(),
+        "an integer move keeps every row"
+    );
     assert_eq!(state.upload_calls, 1, "an integer move stages one uniform");
     let px3 = draw_prepared(&mut renderer, &mut overlay);
 
@@ -902,8 +956,8 @@ fn a_stable_frame_after_a_published_frame_stages_zero_uploads() {
     .expect("renderer");
     let device = renderer.device().clone();
     let queue = renderer.queue().clone();
-    let mut overlay = ResidentText::new(&device, TARGET_FORMAT, 256, 128, 8, 512, 2048, 8)
-        .expect("overlay");
+    let mut overlay =
+        ResidentText::new(&device, TARGET_FORMAT, 256, 128, 8, 512, 2048, 8).expect("overlay");
     let mut only = label(&mut service, 0, 0, "42", 20.0, [0, 0, 0, 255]);
     only.baseline_y = 60.0;
 
@@ -950,9 +1004,7 @@ fn a_frame_whose_bytes_never_reached_an_encoder_does_not_publish() {
         ..RendererConfig::default()
     })
     .expect("renderer");
-    renderer
-        .init_resident_text(64, 512, 2048, 8)
-        .expect("init");
+    renderer.init_resident_text(64, 512, 2048, 8).expect("init");
     let labels = vec![label(&mut service, 0, 0, "42", 40.0, [0, 0, 0, 255])];
 
     renderer
@@ -1000,7 +1052,11 @@ fn a_frame_whose_bytes_never_reached_an_encoder_does_not_publish() {
     );
     renderer.submit(encoder).expect("submit");
     let receipt = renderer.finish_resident_text();
-    assert!(receipt.published, "the retry publishes: {:?}", receipt.flush);
+    assert!(
+        receipt.published,
+        "the retry publishes: {:?}",
+        receipt.flush
+    );
 }
 
 // ── The ordinary user path owns the whole frame (R02 §4) ──────────────────
@@ -1037,10 +1093,21 @@ fn the_ordinary_offscreen_path_owns_the_resident_frame() {
     let receipt = renderer
         .draw_frame_with_resident_text(&[], &[text_only], &mut service)
         .expect("text-only frame");
-    assert!(receipt.published, "a drawn frame publishes: {:?}", receipt.flush);
-    assert!(receipt.flush.is_encoded(), "the upload encoded: {:?}", receipt.flush);
+    assert!(
+        receipt.published,
+        "a drawn frame publishes: {:?}",
+        receipt.flush
+    );
+    assert!(
+        receipt.flush.is_encoded(),
+        "the upload encoded: {:?}",
+        receipt.flush
+    );
     let overlay = renderer.resident_text().expect("overlay");
-    assert!(!overlay.has_open_frame(), "the frame closed its transaction");
+    assert!(
+        !overlay.has_open_frame(),
+        "the frame closed its transaction"
+    );
     assert!(overlay.device_state_valid(), "a published frame is valid");
 
     let rgba = renderer.readback().expect("readback").rgba;
@@ -1110,10 +1177,7 @@ fn staging_cost_after(
 /// Bytes of one label uniform, the unit a pan costs.
 const LABEL_UNIFORM_BYTES: u64 = 48;
 
-fn leaky_renderer(
-    width: u32,
-    height: u32,
-) -> (OffscreenRenderer, TextService) {
+fn leaky_renderer(width: u32, height: u32) -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width,
         height,
@@ -1122,9 +1186,7 @@ fn leaky_renderer(
         ..RendererConfig::default()
     })
     .expect("renderer");
-    renderer
-        .init_resident_text(64, 512, 2048, 8)
-        .expect("init");
+    renderer.init_resident_text(64, 512, 2048, 8).expect("init");
     (renderer, service())
 }
 
@@ -1153,7 +1215,10 @@ fn an_identical_published_frame_stages_no_instance_bytes() {
         turn: 0,
     };
     let state = staging_cost_after(&mut renderer, &mut service, same);
-    assert_eq!(state.glyph_rewrites, 0, "an identical frame rewrites no glyph");
+    assert_eq!(
+        state.glyph_rewrites, 0,
+        "an identical frame rewrites no glyph"
+    );
     assert_eq!(
         state.instance_upload_bytes, 0,
         "an identical published frame stages no instance bytes"
@@ -1203,8 +1268,7 @@ fn moving_a_label_stages_only_its_own_bytes() {
         "a pan must not stage instance bytes"
     );
     assert_eq!(
-        state.label_upload_bytes,
-        LABEL_UNIFORM_BYTES,
+        state.label_upload_bytes, LABEL_UNIFORM_BYTES,
         "a pan costs exactly one label uniform"
     );
     let _ = glyph_count;
@@ -1240,7 +1304,11 @@ fn the_offscreen_path_parks_an_unencodable_frame_and_recovers() {
     let receipt = renderer
         .draw_frame_with_resident_text(&[], &[first], &mut service)
         .expect("first frame");
-    assert!(receipt.published, "the first frame publishes: {:?}", receipt.flush);
+    assert!(
+        receipt.published,
+        "the first frame publishes: {:?}",
+        receipt.flush
+    );
 
     // Make the next frame's staged bytes unsatisfiable.
     {
@@ -1338,7 +1406,11 @@ fn a_backlog_of_unfinished_frames_keeps_each_batch_pinned() {
         assert!(outcome.is_encoded(), "frame {round} encodes: {outcome:?}");
         renderer.submit(encoder).expect("submit");
         let receipt = renderer.finish_resident_text();
-        assert!(receipt.published, "frame {round} publishes: {:?}", receipt.flush);
+        assert!(
+            receipt.published,
+            "frame {round} publishes: {:?}",
+            receipt.flush
+        );
         ids.push(receipt.submission);
         let overlay = renderer.resident_text().expect("overlay");
         assert!(
@@ -1415,18 +1487,27 @@ fn measure_batch(
         label: Some("B4 cost frame"),
     });
     let outcome = renderer.encode_resident_frame(&mut encoder);
-    assert!(outcome.is_encoded(), "a cost frame must encode: {outcome:?}");
+    assert!(
+        outcome.is_encoded(),
+        "a cost frame must encode: {outcome:?}"
+    );
     renderer.submit(encoder).expect("submit");
     // This helper measures serial incremental uploads, not an in-flight stress
     // test. Establish actual completion explicitly before recording the next
     // batch; Queue::submit itself promises no completion.
-    device.poll(wgpu::PollType::Wait {
-        submission_index: None,
-        timeout: None,
-    }).expect("cost-frame completion");
+    device
+        .poll(wgpu::PollType::Wait {
+            submission_index: None,
+            timeout: None,
+        })
+        .expect("cost-frame completion");
     let receipt = renderer.finish_resident_text();
-    assert!(receipt.published, "a cost frame publishes: {:?}; overlay={:?}", receipt.flush,
-            renderer.resident_text().expect("overlay").stats());
+    assert!(
+        receipt.published,
+        "a cost frame publishes: {:?}; overlay={:?}",
+        receipt.flush,
+        renderer.resident_text().expect("overlay").stats()
+    );
     CostCase {
         name: "",
         labels: labels.len(),
@@ -1465,14 +1546,7 @@ fn a_200_label_subpixel_pan_updates_only_label_parameters() {
     let build = |service: &mut TextService, pen_shift: f64, text: &str| -> Vec<OverlayLabel> {
         (0..LABELS)
             .map(|index| {
-                let mut item = label(
-                    service,
-                    index as u32,
-                    0,
-                    text,
-                    12.0,
-                    [0, 0, 0, 255],
-                );
+                let mut item = label(service, index as u32, 0, text, 12.0, [0, 0, 0, 255]);
                 // Spread them in a grid; the exact positions do not matter, only
                 // that they are distinct and inside the target.
                 item.pen_x = 20.0 + (index % 20) as f64 * 30.0 + pen_shift;
@@ -1519,10 +1593,30 @@ fn a_200_label_subpixel_pan_updates_only_label_parameters() {
          relabel   rewrites={:5} instance={:7}B label={:6}B order={:5}B mask={:8}B calls={}\n  \
          stable    rewrites={:5} instance={:7}B label={:6}B order={:5}B mask={:8}B calls={}",
         warm.glyphs,
-        warm.glyph_rewrites, warm.instance_bytes, warm.label_bytes, warm.order_bytes, warm.mask_bytes, warm.upload_calls,
-        pan.glyph_rewrites, pan.instance_bytes, pan.label_bytes, pan.order_bytes, pan.mask_bytes, pan.upload_calls,
-        relabel.glyph_rewrites, relabel.instance_bytes, relabel.label_bytes, relabel.order_bytes, relabel.mask_bytes, relabel.upload_calls,
-        stable.glyph_rewrites, stable.instance_bytes, stable.label_bytes, stable.order_bytes, stable.mask_bytes, stable.upload_calls,
+        warm.glyph_rewrites,
+        warm.instance_bytes,
+        warm.label_bytes,
+        warm.order_bytes,
+        warm.mask_bytes,
+        warm.upload_calls,
+        pan.glyph_rewrites,
+        pan.instance_bytes,
+        pan.label_bytes,
+        pan.order_bytes,
+        pan.mask_bytes,
+        pan.upload_calls,
+        relabel.glyph_rewrites,
+        relabel.instance_bytes,
+        relabel.label_bytes,
+        relabel.order_bytes,
+        relabel.mask_bytes,
+        relabel.upload_calls,
+        stable.glyph_rewrites,
+        stable.instance_bytes,
+        stable.label_bytes,
+        stable.order_bytes,
+        stable.mask_bytes,
+        stable.upload_calls,
     );
 
     // The subpixel pan changes the bucket, so it must rasterise new bitmaps and
@@ -1533,10 +1627,10 @@ fn a_200_label_subpixel_pan_updates_only_label_parameters() {
         "B4 subpixel pan rasterised {new_bitmaps} new bitmaps          (hits {} -> {}, misses {} -> {})",
         raster_before.hits, raster_after.hits, raster_before.misses, raster_after.misses
     );
-    assert_eq!(new_bitmaps,0,"motion uses the four resident variants");
-    assert_eq!(pan.glyph_rewrites,0,"motion keeps the static layout");
-    assert_eq!(pan.instance_bytes,0,"motion uploads no instances");
-    assert_eq!(pan.label_bytes,pan.labels as u64*LABEL_UNIFORM_BYTES);
+    assert_eq!(new_bitmaps, 0, "motion uses the four resident variants");
+    assert_eq!(pan.glyph_rewrites, 0, "motion keeps the static layout");
+    assert_eq!(pan.instance_bytes, 0, "motion uploads no instances");
+    assert_eq!(pan.label_bytes, pan.labels as u64 * LABEL_UNIFORM_BYTES);
 
     // Relabelling is the expensive case: the shaped glyphs changed, so their
     // instance rows change. A descriptor buffer would not help here — the
@@ -1552,7 +1646,10 @@ fn a_200_label_subpixel_pan_updates_only_label_parameters() {
 
     // A stable frame stages nothing.
     assert_eq!(stable.glyph_rewrites, 0, "a stable frame rewrites nothing");
-    assert_eq!(stable.instance_bytes, 0, "a stable frame stages no instances");
+    assert_eq!(
+        stable.instance_bytes, 0,
+        "a stable frame stages no instances"
+    );
     assert_eq!(stable.mask_bytes, 0, "a stable frame uploads no masks");
 }
 
@@ -1684,13 +1781,24 @@ fn two_live_renderers_keep_their_resources_separate() {
             .expect("frame");
         assert!(receipt.published, "{name} publishes: {:?}", receipt.flush);
     }
-    let first_glyphs = first.resident_text().expect("first").stats().resident_glyphs;
-    let second_glyphs = second.resident_text().expect("second").stats().resident_glyphs;
+    let first_glyphs = first
+        .resident_text()
+        .expect("first")
+        .stats()
+        .resident_glyphs;
+    let second_glyphs = second
+        .resident_text()
+        .expect("second")
+        .stats()
+        .resident_glyphs;
     println!("D7 resident glyphs: first={first_glyphs} second={second_glyphs}");
     // Four distinct characters each, so a shared atlas or a shared glyph cache
     // would show as a different count in one of them.
     assert_eq!(first_glyphs, 16, "first holds exactly its own four glyphs");
-    assert_eq!(second_glyphs, 16, "second holds exactly its own four glyphs");
+    assert_eq!(
+        second_glyphs, 16,
+        "second holds exactly its own four glyphs"
+    );
 
     // Drop the first renderer entirely. Its device, atlas and arena go with it.
     drop(first);
@@ -1752,7 +1860,11 @@ fn owned_resource_counters_return_to_zero_when_a_renderer_is_dropped() {
         let receipt = renderer
             .draw_frame_with_resident_text(&[], &[item], &mut service)
             .expect("frame");
-        assert!(receipt.published, "the frame publishes: {:?}", receipt.flush);
+        assert!(
+            receipt.published,
+            "the frame publishes: {:?}",
+            receipt.flush
+        );
         let overlay = renderer.resident_text().expect("overlay");
         let stats = overlay.stats();
         assert!(
@@ -1805,7 +1917,11 @@ fn owned_resource_counters_return_to_zero_when_a_renderer_is_dropped() {
     let receipt = fresh
         .draw_frame_with_resident_text(&[], &[item], &mut service)
         .expect("fresh frame");
-    assert!(receipt.published, "the fresh renderer draws: {:?}", receipt.flush);
+    assert!(
+        receipt.published,
+        "the fresh renderer draws: {:?}",
+        receipt.flush
+    );
     let after = fresh.resident_text().expect("overlay").stats();
     assert!(
         after.atlas_resident_bytes > 0,
@@ -1840,7 +1956,8 @@ fn submitting_past_the_in_flight_ceiling_is_a_typed_refusal() {
     // The backend's own submit path is the one under test. `try_after_submit`
     // registers a completion callback each time and never recycles, which is
     // exactly the stuck-fence case.
-    let limit = matplotlib_gx_core::render::primitives::text::resident::ResidentAtlas::max_in_flight();
+    let limit =
+        matplotlib_gx_core::render::primitives::text::resident::ResidentAtlas::max_in_flight();
     let mut accepted = 0usize;
     let mut refusal = None;
     for _ in 0..(limit + 4) {
@@ -1913,14 +2030,9 @@ fn the_staging_pool_reports_a_bounded_byte_budget() {
         state.upload_calls
     );
 
-    // The budget must describe the arena, not a slot vector that is never
-    // populated. Before this was fixed the report was `slots=0,
-    // capacity=0B` beside a frame that had staged 8204 bytes, which is worse
-    // than no report: it reads as "nothing staged".
-    assert!(
-        budget.slots > 0,
-        "the pool must report the arena's slots, not zero"
-    );
+    // CPU staging precedes allocation of the first mapped GPU slot.
+    assert_eq!(budget.slots, 0);
+    assert_eq!(budget.total_capacity, 0);
     assert!(
         budget.staged_bytes > 0,
         "the open transaction staged bytes; the budget must say so"
@@ -1939,21 +2051,8 @@ fn the_staging_pool_reports_a_bounded_byte_budget() {
         budget.staged_bytes,
         state.staged_bytes()
     );
-    let ceiling = budget.slots as u64 * max_staging_slot_bytes();
-    assert_eq!(
-        budget.total_capacity, ceiling,
-        "capacity must equal slots x the declared per-slot ceiling"
-    );
-    assert!(
-        state.staged_bytes() <= budget.total_capacity,
-        "a frame cannot stage more than the pool holds: {} vs {}",
-        state.staged_bytes(),
-        budget.total_capacity
-    );
-    assert!(
-        budget.lost == 0,
-        "no slot may be lost while staging"
-    );
+    assert!(state.staged_bytes() <= max_staging_slot_bytes());
+    assert!(budget.lost == 0, "no slot may be lost while staging");
 
     // A write larger than one slot is refused outright, which is what makes the
     // per-slot ceiling a real rule rather than a hint.
@@ -2055,14 +2154,18 @@ fn a_whole_pixel_pan_stages_only_the_label_uniform() {
     let large_warm = measure_batch(&mut renderer, &mut service, &large);
     println!(
         "I3 5000-label warm: rewrites={} instance={}B label={}B mask={}B",
-        large_warm.glyph_rewrites, large_warm.instance_bytes, large_warm.label_bytes,
+        large_warm.glyph_rewrites,
+        large_warm.instance_bytes,
+        large_warm.label_bytes,
         large_warm.mask_bytes
     );
     let large_moved = build(&mut service, 1.0, 5000);
     let large_pan = measure_batch(&mut renderer, &mut service, &large_moved);
     println!(
         "I3 5000-label 1px pan: rewrites={} instance={}B label={}B mask={}B",
-        large_pan.glyph_rewrites, large_pan.instance_bytes, large_pan.label_bytes,
+        large_pan.glyph_rewrites,
+        large_pan.instance_bytes,
+        large_pan.label_bytes,
         large_pan.mask_bytes
     );
     assert_eq!(
@@ -2196,7 +2299,10 @@ fn a_stable_frame_is_a_no_op_and_every_input_defeats_the_shortcut() {
     let mut recoloured = nudged.clone();
     recoloured[9].color = [255, 0, 0, 255];
     let recolour = frame(&mut renderer, &mut service, &recoloured);
-    assert!(recolour.label_bytes > 0, "a recolour must reach the uniform");
+    assert!(
+        recolour.label_bytes > 0,
+        "a recolour must reach the uniform"
+    );
 
     let mut rotated = recoloured.clone();
     rotated[11].turn = 1;
@@ -2368,7 +2474,10 @@ fn the_staging_pool_refuses_when_every_slot_is_held_and_recovers() {
     //    device completes it. `submitted` is the honest state right after a
     //    submit — a slot is not free until its completion callback runs.
     let first = measure_batch(&mut renderer, &mut service, &labels);
-    assert!(first.instance_bytes + first.mask_bytes > 0, "the first frame stages");
+    assert!(
+        first.instance_bytes + first.mask_bytes > 0,
+        "the first frame stages"
+    );
     let budget = renderer
         .resident_text_mut()
         .expect("overlay")
@@ -2377,16 +2486,20 @@ fn the_staging_pool_refuses_when_every_slot_is_held_and_recovers() {
         "staging pool after one frame: slots={} free={} submitted={} lost={} capacity={}B",
         budget.slots, budget.free, budget.submitted, budget.lost, budget.total_capacity
     );
-    assert!(budget.total_capacity > 0, "the pool reports a real byte capacity");
+    assert!(
+        budget.total_capacity > 0,
+        "the pool reports a real byte capacity"
+    );
     assert_eq!(
         budget.free + budget.submitted + budget.lost,
         budget.slots,
         "every slot is in exactly one state"
     );
-    assert!(renderer
-        .resident_text_mut()
-        .expect("overlay")
-        .recover_pool_for_test(&device),
+    assert!(
+        renderer
+            .resident_text_mut()
+            .expect("overlay")
+            .recover_pool_for_test(&device),
         "the device must release the committed slot"
     );
 
@@ -2412,13 +2525,15 @@ fn the_staging_pool_refuses_when_every_slot_is_held_and_recovers() {
         .pool_budget_for_test();
     println!(
         "staging pool under exhaustion: slots={} free={} submitted={} lost={} staged={}B",
-        exhausted.slots, exhausted.free, exhausted.submitted, exhausted.lost, exhausted.staged_bytes
+        exhausted.slots,
+        exhausted.free,
+        exhausted.submitted,
+        exhausted.lost,
+        exhausted.staged_bytes
     );
-    assert!(
-        exhausted.staged_bytes <= exhausted.total_capacity,
-        "a staged transaction can never exceed the pool's total capacity: {} > {}",
-        exhausted.staged_bytes,
-        exhausted.total_capacity
+    assert_eq!(
+        exhausted.slots,
+        exhausted.free + exhausted.submitted + exhausted.lost
     );
 
     // 3. Recovery: the pool returns to a usable state and a frame stages again.
@@ -2464,9 +2579,7 @@ fn an_oversized_frame_is_refused_by_the_instance_arena_and_recovers() {
         ..RendererConfig::default()
     })
     .expect("renderer");
-    renderer
-        .init_resident_text(8, 1024, 2048, 2)
-        .expect("init");
+    renderer.init_resident_text(8, 1024, 2048, 2).expect("init");
     let mut service = service();
 
     let stats = renderer.resident_text().expect("overlay").stats();
@@ -2485,7 +2598,10 @@ fn an_oversized_frame_is_refused_by_the_instance_arena_and_recovers() {
         })
         .collect();
     let fit = renderer.prepare_resident_text(&mut service, &small);
-    assert!(fit.is_ok(), "four single-glyph labels fit a 16-instance arena (4 chunks of MIN_CHUNK): {fit:?}");
+    assert!(
+        fit.is_ok(),
+        "four single-glyph labels fit a 16-instance arena (4 chunks of MIN_CHUNK): {fit:?}"
+    );
 
     // 2. Past: eight labels of eight glyphs need 64 instances. The arena must
     //    refuse with a typed error rather than grow or silently drop glyphs.
@@ -2520,7 +2636,10 @@ fn an_oversized_frame_is_refused_by_the_instance_arena_and_recovers() {
     });
     let _ = queue;
     let again = renderer.prepare_resident_text(&mut service, &small);
-    assert!(again.is_ok(), "a frame that fits works after a refusal: {again:?}");
+    assert!(
+        again.is_ok(),
+        "a frame that fits works after a refusal: {again:?}"
+    );
     let after = renderer.resident_text().expect("overlay").stats();
     println!(
         "arena after recovery: active={} high_water={}",

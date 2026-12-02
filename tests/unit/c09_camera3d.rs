@@ -56,6 +56,42 @@ fn preserves_signed_limits_and_projection_w() {
 }
 
 #[test]
+fn projected_bounds_preserve_depth_and_map_xy() {
+    let bounds = [[-0.25, 0.5], [-0.3, 0.2]];
+    for case in CASES {
+        let camera = solve_camera3d(case.request).unwrap();
+        let mapped = camera.with_projected_bounds(bounds).unwrap();
+        for point in case.points {
+            let original = camera.project_homogeneous(point).unwrap();
+            let actual = mapped.project_homogeneous(point).unwrap();
+            close(
+                [actual[2], actual[3]],
+                [original[2], original[3]],
+                case.name,
+            );
+            for axis in 0..2 {
+                let [lo, hi] = bounds[axis];
+                let expected =
+                    0.25 * (original[axis] - lo * original[3]) / (hi - lo) - 0.125 * original[3];
+                close([actual[axis]], [expected], case.name);
+            }
+        }
+    }
+    for bounds in [
+        [[0., 0.], [-1., 1.]],
+        [[1., -1.], [-1., 1.]],
+        [[f64::NAN, 1.], [-1., 1.]],
+    ] {
+        assert!(
+            solve_camera3d(CASES[0].request)
+                .unwrap()
+                .with_projected_bounds(bounds)
+                .is_err()
+        );
+    }
+}
+
+#[test]
 fn rejects_invalid_camera() {
     let request = CASES[1].request;
     for invalid in [

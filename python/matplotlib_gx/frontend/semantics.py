@@ -2,14 +2,17 @@
 import math
 import numpy as np
 from matplotlib.colors import to_rgba
-from matplotlib.lines import Line2D
+from matplotlib.lines import Line2D, AxLine
 from matplotlib.collections import PathCollection, FillBetweenPolyCollection, PolyCollection, LineCollection, QuadMesh
 from matplotlib_gx import _native
 from .artists.pathcollection import profile as collection_profile, ranges as collection_ranges, _ScatterAdapter
-from matplotlib.text import Text
+from matplotlib.text import Text, Annotation
+from .artists.annotation import profile as annotation_profile, prepare as prepare_annotation
 from matplotlib.axis import Axis
 from matplotlib.spines import Spine
-from matplotlib.patches import Rectangle
+from matplotlib.colorbar import _ColorbarSpine
+from matplotlib.patches import Rectangle, FancyArrowPatch
+from .artists.arrow import _ArrowAdapter
 from matplotlib.markers import MarkerStyle
 from .errors import UnsupportedProfileError
 from .artists.rectangle import describe_rectangle
@@ -19,6 +22,10 @@ from .artists.fillbetween import profile as fill_profile, ranges as fill_ranges,
 from matplotlib.image import AxesImage
 from .artists.axesimage import profile as image_profile, ranges as image_ranges, _ImageAdapter
 from .artists.quadmesh import profile as grid_profile, ranges as grid_ranges, _GridAdapter
+from matplotlib.quiver import Quiver
+from .artists.quiver import profile as quiver_profile, _QuiverAdapter
+from .axis_layout import prepare_axis, log_layout_frame
+from .scales import validate_axes, validate_line, line_affine
 
 
 def _drawn(artist):
@@ -42,6 +49,8 @@ def _color(artist, color):
 def _text(artist, renderer):
     if not _drawn(artist) or not artist.get_text():
         return []
+    if type(artist) is Annotation and not prepare_annotation(artist, renderer):
+        return []
     if artist.get_usetex() or artist.get_path_effects() or artist.get_bbox_patch() is not None:
         raise UnsupportedProfileError("GX initial text profile excludes TeX, effects and text boxes")
     renderer.check_font(artist.get_fontproperties())
@@ -53,10 +62,18 @@ def _text(artist, renderer):
     result = []
     for line, _, (x, y) in info:
         clean, ismath = artist._preprocess_math(line)
-        if ismath:
-            raise UnsupportedProfileError("GX initial text profile excludes math")
         point = (float(position[0] + x), float(position[1] + y))
         if not all(math.isfinite(v) for v in point):
+            continue
+        if ismath:
+            parsed = renderer.numeric_math(clean, artist.get_fontproperties())
+            angle = math.radians(artist.get_rotation())
+            cosine, sine = math.cos(angle), math.sin(angle)
+            for _, size, codepoint, _, ox, oy in parsed.glyphs:
+                result.append(dict(kind='text', text=chr(codepoint),
+                    position=(point[0]+ox*cosine-oy*sine, point[1]+ox*sine+oy*cosine),
+                    size=size, color=_color(artist, artist.get_color()), ha='left', va='baseline',
+                    angle=artist.get_rotation(), clip=_clip(artist)))
             continue
         result.append(dict(kind="text", text=clean, position=point,
                            size=artist.get_fontsize(), color=_color(artist, artist.get_color()),
@@ -89,9 +106,9 @@ def _decoration_line(line, renderer):
     return result
 
 
-def _axis(axis, renderer):
+def _axis(axis, renderer, ticks):
     result = []
-    for tick in axis._update_ticks():
+    for tick in ticks:
         if not tick.get_visible():
             continue
         for line in (tick.gridline, tick.tick1line, tick.tick2line):
@@ -117,28 +134,32 @@ def validate_support(figure):
         if patch.get_linewidth() and patch.get_edgecolor()[3]:
             raise UnsupportedProfileError("GX initial background profile excludes patch borders; use standard spines")
     for text in [*figure.texts, *(t for ax in figure.axes if _drawn(ax) for t in ax.texts)]:
-        if _drawn(text) and type(text) is not Text:
-            raise UnsupportedProfileError("GX initial text profile requires exact plain Text; annotations are unsupported")
+        if _drawn(text):
+            if type(text) is Annotation:
+                annotation_profile(text)
+            elif type(text) is not Text:
+                raise UnsupportedProfileError("GX text profile requires Text or supported Annotation")
     for ax in figure.axes:
         if not _drawn(ax):
             continue
         if any(_drawn(child) for child in ax.child_axes):
             raise UnsupportedProfileError("GX initial profile excludes nested child/inset Axes")
-        if ax.name != "rectilinear" or ax.get_xscale() != "linear" or ax.get_yscale() != "linear":
-            raise UnsupportedProfileError("GX initial Axes profile requires rectilinear linear axes")
+        validate_axes(ax)
         for collection in ax.collections:
             if _drawn(collection):
-                if type(collection) is FillBetweenPolyCollection:
+                if type(collection) is Quiver:
+                    quiver_profile(collection)
+                elif type(collection) is FillBetweenPolyCollection:
                     if not hasattr(_native, 'FillSession'):
                         raise UnsupportedProfileError('GX fill_between requires a fill-enabled render wheel')
                     fill_profile(collection)
-                    paths_profile(collection)
+                    paths_profile(collection, geometry=False)
                     fill_ranges(collection, figure.bbox.width, figure.bbox.height)
                 elif type(collection) is QuadMesh:
                     grid_profile(collection)
                     grid_ranges(collection, figure.bbox.width, figure.bbox.height)
                 elif type(collection) in COLLECTION_TYPES:
-                    paths_profile(collection)
+                    paths_profile(collection, geometry=False)
                     paths_ranges(collection, figure.bbox.width, figure.bbox.height)
                 else:
                     if not hasattr(_native, 'CollectionSession'):
@@ -149,8 +170,9 @@ def validate_support(figure):
         for patch in ax.patches:
             if _drawn(patch):
                 if type(patch) in PATCH_TYPES:
-                    paths_profile(patch)
-                    paths_ranges(patch, figure.bbox.width, figure.bbox.height)
+                    paths_profile(patch, geometry=False)
+                    if type(patch) is not FancyArrowPatch:
+                        paths_ranges(patch, figure.bbox.width, figure.bbox.height)
                     _clip(patch)
                 else:
                     describe_rectangle(patch, _clip(patch), figure.dpi)
@@ -167,9 +189,11 @@ def validate_support(figure):
         for line in ax.lines:
             if not _drawn(line):
                 continue
-            if type(line) is not Line2D:
-                raise UnsupportedProfileError("GX line profile requires exact Line2D")
+            if type(line) not in (Line2D, AxLine):
+                raise UnsupportedProfileError("GX line profile requires Line2D or AxLine")
             marker = line_marker_profile(line, figure.dpi)
+            if type(line) is AxLine and marker is not None:
+                raise UnsupportedProfileError("GX AxLine profile excludes endpoint markers")
             if marker is not None and not hasattr(_native, 'CollectionSession'):
                 raise UnsupportedProfileError('GX line markers require marker-enabled render')
             if line.get_path_effects() or line.get_sketch_params() or line.get_gapcolor() is not None:
@@ -179,8 +203,7 @@ def validate_support(figure):
                 if line.get_solid_capstyle() not in ("butt", "round", "projecting") or line.get_solid_joinstyle() not in ("miter", "round", "bevel"):
                     raise UnsupportedProfileError("unsupported cap/join")
             transform = line.get_transform()
-            if not transform.is_affine:
-                raise UnsupportedProfileError("GX initial line profile requires affine transforms")
+            validate_line(line)
             _clip(line)
 
 
@@ -189,7 +212,7 @@ def describe(figure, renderer, adapters, session):
     result = []
     # Membership and visibility are distinct. Hidden lines retain their adapter
     # and monotonic identity without recaching data; removal releases ownership.
-    live = {line for ax in figure.axes for line in ax.lines if type(line) is Line2D}
+    live = {line for ax in figure.axes for line in ax.lines if type(line) in (Line2D, AxLine)}
     if figure.patch.get_visible():
         result.append(dict(kind="rect", bounds=tuple(map(float, figure.bbox.extents)),
                            color=tuple(figure.patch.get_facecolor()), clip=None))
@@ -207,14 +230,13 @@ def describe(figure, renderer, adapters, session):
         # per-Axes locator pass after resolving stale shared view limits.
         locator = ax.get_axes_locator()
         ax.apply_aspect(locator(ax, renderer) if locator else None)
+        axis_ticks = {}
         if ax.axison:
-            # This runs official deferred locator/formatter/label positioning,
-            # with all renderer draw entrypoints disabled. No full Figure.draw.
-            with renderer._draw_disabled():
+            with log_layout_frame(ax):
                 for axis in (ax.xaxis, ax.yaxis):
                     if axis.get_visible():
-                        axis.draw(renderer)
-            ax._update_title_position(renderer)
+                        axis_ticks[axis] = prepare_axis(axis, renderer)
+                ax._update_title_position(renderer)
         if ax.axison and ax.get_frame_on() and ax.patch.get_visible() and ax.patch.get_fill():
             if type(ax.patch) is not Rectangle:
                 raise UnsupportedProfileError("GX requires rectangular Axes background")
@@ -226,18 +248,31 @@ def describe(figure, renderer, adapters, session):
                 continue
             if isinstance(child, Axis):
                 if ax.axison:
-                    result.extend(_axis(child, renderer))
+                    result.extend(_axis(child, renderer, axis_ticks[child]))
             elif isinstance(child, Spine):
                 if ax.axison and ax.get_frame_on():
                     if child.get_linestyle() not in ("solid", "-") or child.get_path_effects():
                         raise UnsupportedProfileError("GX initial spines require solid strokes without effects")
-                    child._adjust_location()
+                    # Colorbar owns an explicit outline Path and intentionally
+                    # bypasses Spine's axis-dependent location adjustment.
+                    if type(child) is not _ColorbarSpine:
+                        child._adjust_location()
                     xy = child.get_transform().transform(child.get_path().vertices)
                     result.append(_stroke(xy, child, child.get_edgecolor(), child.get_linewidth(), _clip(child)))
             elif isinstance(child, Text):
                 result.extend(_text(child, renderer))
             elif type(child) is Rectangle:
                 result.extend(describe_rectangle(child, _clip(child), figure.dpi))
+            elif type(child) is Quiver:
+                path_adapters = renderer.canvas._gx_path_adapters
+                adapter = path_adapters.get(child)
+                if adapter is None:
+                    adapter = path_adapters[child] = _QuiverAdapter(child, session, renderer.canvas._gx_fills)
+                for kind, native_id in adapter.sync():
+                    item = dict(kind=kind, id=native_id, ranges=(0., renderer.width, 0., renderer.height), clip=_clip(child))
+                    if kind == 'line':
+                        item.update(cap=child.get_capstyle() or 'butt', join=child.get_joinstyle() or 'round')
+                    result.append(item)
             elif type(child) is QuadMesh:
                 path_adapters = renderer.canvas._gx_path_adapters
                 adapter = path_adapters.get(child)
@@ -249,8 +284,10 @@ def describe(figure, renderer, adapters, session):
                 path_adapters = renderer.canvas._gx_path_adapters
                 adapter = path_adapters.get(child)
                 if adapter is None:
-                    adapter = path_adapters[child] = _PathsAdapter(child, session, renderer.canvas._gx_fills)
-                view = paths_ranges(child, renderer.width, renderer.height)
+                    adapter_type = _ArrowAdapter if type(child) is FancyArrowPatch else _PathsAdapter
+                    adapter = path_adapters[child] = adapter_type(child, session, renderer.canvas._gx_fills)
+                view = ((0., renderer.width, 0., renderer.height) if type(child) is FancyArrowPatch
+                        else paths_ranges(child, renderer.width, renderer.height))
                 for kind, native_id in adapter.sync():
                     item = dict(kind=kind, id=native_id, ranges=view, clip=_clip(child))
                     if kind == 'line':
@@ -287,18 +324,20 @@ def describe(figure, renderer, adapters, session):
                 result.append(dict(kind='marker', id=collection_id,
                                    ranges=collection_ranges(child, renderer.width, renderer.height),
                                    clip=_clip(child)))
-            elif type(child) is Line2D:
+            elif type(child) in (Line2D, AxLine):
                 adapter = adapters.get(child)
                 if adapter is None:
                     adapter = adapters[child] = _LineAdapter(child, session, canvas_markers=True)
                 line_id = adapter.sync()
-                matrix = child.get_transform().get_affine().get_matrix()
+                transform = line_affine(child) if type(child) is Line2D else None
+                matrix = transform.get_affine().get_matrix() if transform is not None else np.eye(3)
                 if matrix[0, 1] != 0 or matrix[1, 0] != 0 or matrix[0, 0] == 0 or matrix[1, 1] == 0:
                     raise UnsupportedProfileError("GX initial transforms require independent finite x/y affine scales")
                 # Invert the official affine at the four viewport edges. No
                 # user-point traversal or replacement autoscale/tick algorithm.
-                inverse = child.get_transform().inverted()
-                edges = inverse.transform([[0, 0], [renderer.width, renderer.height]])
+                edges = np.array([[0, 0], [renderer.width, renderer.height]], dtype=float)
+                if transform is not None:
+                    edges = transform.inverted().transform(edges)
                 dashed = child.is_dashed() and child.get_linewidth() > 0
                 item = dict(kind="line", id=line_id,
                             ranges=(float(edges[0, 0]), float(edges[1, 0]), float(edges[0, 1]), float(edges[1, 1])),
@@ -328,7 +367,7 @@ def describe(figure, renderer, adapters, session):
         marker_adapters.pop(removed).close()
     path_adapters = renderer.canvas._gx_path_adapters
     live_paths = {c for ax in figure.axes for c in [*ax.patches,*ax.collections]
-                  if type(c) in (*PATCH_TYPES,*COLLECTION_TYPES,FillBetweenPolyCollection,QuadMesh)}
+                  if type(c) in (*PATCH_TYPES,*COLLECTION_TYPES,FillBetweenPolyCollection,QuadMesh,Quiver)}
     for removed in set(path_adapters) - live_paths:
         path_adapters.pop(removed).close()
     collection_adapters = renderer.canvas._gx_collection_adapters

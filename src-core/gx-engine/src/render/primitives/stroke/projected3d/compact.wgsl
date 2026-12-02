@@ -11,7 +11,7 @@ struct Edge {
 @group(0) @binding(2) var<storage, read_write> runs: array<u32>;
 @group(0) @binding(3) var<storage, read_write> local_prefix: array<vec2<u32>>;
 @group(0) @binding(4) var<storage, read_write> block_prefix: array<vec2<u32>>;
-@group(0) @binding(5) var<storage, read_write> args: array<u32, 4>;
+@group(0) @binding(5) var<storage, read_write> args: array<u32, 14>;
 
 const BLOCK: u32 = 128u;
 var<workgroup> scan: array<vec2<u32>, BLOCK>;
@@ -77,6 +77,17 @@ fn scan_blocks(@builtin(local_invocation_index) lane: u32) {
         args[1] = 1u;
         args[2] = 0u;
         args[3] = 0u;
+        args[4] = args[12] * base.x;
+        args[5] = 1u;
+        args[6] = 0u;
+        args[7] = 0u;
+        args[8] = args[13] * base.x;
+        args[9] = 1u;
+        args[10] = 0u;
+        args[11] = 0u;
+        // Compaction capacity can exceed this frame's point count. Terminate
+        // the final run before stale tail nodes from an earlier projection.
+        if base.x < arrayLength(&runs) { runs[base.x] = 0u; }
         // Stroke can inspect one neighbor beyond the last submitted node.
         if base.x < arrayLength(&runs) { runs[base.x] = 0u; }
     }

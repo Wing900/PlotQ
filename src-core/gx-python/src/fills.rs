@@ -46,13 +46,19 @@ impl FillSession {
             accepted_data_bytes: 0,
         }
     }
-    fn create_collection(&mut self, paths: &Bound<'_, PyList>, color: [u8; 4]) -> PyResult<u64> {
+    #[pyo3(signature = (paths, color, *, allow_collapsed=false))]
+    fn create_collection(
+        &mut self,
+        paths: &Bound<'_, PyList>,
+        color: [u8; 4],
+        allow_collapsed: bool,
+    ) -> PyResult<u64> {
         self.require_open()?;
         let next = self
             .next_id
             .checked_add(1)
             .ok_or_else(|| error("fill ID overflow"))?;
-        let (meshes, bytes) = meshes(paths)?;
+        let (meshes, bytes) = meshes(paths, allow_collapsed)?;
         let accepted = self
             .accepted_data_bytes
             .checked_add(bytes)
@@ -74,12 +80,14 @@ impl FillSession {
         self.accepted_data_bytes = accepted;
         Ok(id)
     }
+    #[pyo3(signature = (id, expected_revision, paths, *, allow_collapsed=false))]
     fn set_paths<'py>(
         &mut self,
         py: Python<'py>,
         id: u64,
         expected_revision: u64,
         paths: &Bound<'py, PyList>,
+        allow_collapsed: bool,
     ) -> PyResult<Bound<'py, PyDict>> {
         let entry = self.checked(id, expected_revision)?;
         if self.bulk_entries.contains(&id) {
@@ -90,7 +98,7 @@ impl FillSession {
             .checked_add(1)
             .ok_or_else(|| error("fill revision overflow"))?;
         let color = entry.color;
-        let (meshes, bytes) = meshes(paths)?;
+        let (meshes, bytes) = meshes(paths, allow_collapsed)?;
         let accepted = self
             .accepted_data_bytes
             .checked_add(bytes)
@@ -238,7 +246,7 @@ impl FillSession {
         Ok(handles)
     }
 }
-fn meshes(paths: &Bound<'_, PyList>) -> PyResult<(Vec<FillMesh>, u64)> {
+fn meshes(paths: &Bound<'_, PyList>, allow_collapsed: bool) -> PyResult<(Vec<FillMesh>, u64)> {
     let mut result = Vec::new();
     result
         .try_reserve_exact(paths.len())
@@ -266,7 +274,17 @@ fn meshes(paths: &Bound<'_, PyList>) -> PyResult<(Vec<FillMesh>, u64)> {
         for row in array.as_array().outer_iter() {
             points.push([row[0], row[1]]);
         }
-        result.push(FillMesh::polygon(&points).map_err(error)?);
+        // A zero-width/height interval has no filled area. Only this explicit
+        // FillBetween profile opts in; general polygons remain strict. Finite
+        // coordinates are required so invalid data cannot disappear silently.
+        let collapsed = allow_collapsed
+            && points.iter().flatten().all(|v| v.is_finite())
+            && points.first().is_some_and(|first| {
+                points.iter().all(|p| p[0] == first[0]) || points.iter().all(|p| p[1] == first[1])
+            });
+        if !collapsed {
+            result.push(FillMesh::polygon(&points).map_err(error)?);
+        }
     }
     Ok((result, bytes))
 }

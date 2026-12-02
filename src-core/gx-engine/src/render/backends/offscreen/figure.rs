@@ -58,6 +58,25 @@ impl OffscreenRenderer {
         service: &mut TextService,
         resources: FigureResources<'_>,
     ) -> Result<FigureFrameReceipt, RenderError> {
+        self.draw_figure_transaction(
+            frame,
+            service,
+            resources,
+            #[cfg(feature = "experimental-depth")]
+            None,
+        )
+    }
+
+    pub(crate) fn draw_figure_transaction(
+        &mut self,
+        frame: FigureFrame<'_>,
+        service: &mut TextService,
+        resources: FigureResources<'_>,
+        #[cfg(feature = "experimental-depth")] output: Option<(
+            &crate::render::backends::FigureSurface,
+            &wgpu::SurfaceTexture,
+        )>,
+    ) -> Result<FigureFrameReceipt, RenderError> {
         #[cfg(feature = "gpu-marker")]
         let markers = resources.markers;
         #[cfg(feature = "gpu-image")]
@@ -66,6 +85,10 @@ impl OffscreenRenderer {
         let fills = resources.fills;
         let _ = resources._lifetime;
         let metadata = frame.prepare(self.width, self.height)?;
+        // Deliver completed mapping/submission callbacks before retaining the
+        // next text frame. Poll is nonblocking: ordinary draws never wait for
+        // GPU completion, and only confirmed work can release atlas pins.
+        self.poll_text_submission_room(!frame.labels.is_empty())?;
         #[cfg(feature = "gpu-image")]
         let image_items = super::figure_images::preflight(
             &frame,
@@ -357,20 +380,28 @@ impl OffscreenRenderer {
                 let mut fill_index = 0;
                 let mut cursor = 0;
                 let mut first = true;
-                // Empty Figures still clear once. Opaque Figures use one chunk;
-                // alpha Figures give each stroke its own cleared sample-depth.
+                // Only transparent strokes need their own sample-depth union.
+                // Opaque strokes and other primitives retain painter order in
+                // the surrounding ordinary chunks, even in a mixed Figure.
+                let needs_depth = |index: usize| {
+                    alpha_frame
+                        && frame
+                            .items
+                            .get(index)
+                            .is_some_and(|item| match item.primitive {
+                                FigurePrimitive::Stroke(stroke) => {
+                                    frame.strokes[stroke as usize].line.style().color[3] != 1.0
+                                }
+                                _ => false,
+                            })
+                };
                 while first || cursor < frame.items.len() {
-                    let depth_stroke = alpha_frame
-                        && frame.items.get(cursor).is_some_and(|item| {
-                            matches!(item.primitive, FigurePrimitive::Stroke(_))
-                        });
+                    let depth_stroke = needs_depth(cursor);
                     let end = if depth_stroke {
                         cursor + 1
                     } else if alpha_frame {
                         (cursor..frame.items.len())
-                            .find(|&index| {
-                                matches!(frame.items[index].primitive, FigurePrimitive::Stroke(_))
-                            })
+                            .find(|&index| needs_depth(index))
                             .unwrap_or(frame.items.len())
                     } else {
                         frame.items.len()
@@ -449,7 +480,7 @@ impl OffscreenRenderer {
                                 let stats = {
                                     #[cfg(feature = "experimental-depth")]
                                     {
-                                        if alpha_frame {
+                                        if depth_stroke {
                                             let mut stats = LineEncodeStats::default();
                                             stats.record(
                                                 self.line.encode_slot_depth(
@@ -532,9 +563,10 @@ impl OffscreenRenderer {
                                     .ok_or_else(|| {
                                         RenderError::Figure("missing prepared fills".into())
                                     })?
-                                    .encode_figure(
+                                    .encode_figure_run(
                                         &mut pass,
                                         fill_index,
+                                        fill_items[fill_index].run,
                                         [self.width, self.height],
                                         fill_items[fill_index].clip,
                                     )
@@ -572,6 +604,11 @@ impl OffscreenRenderer {
             // All fallible encoding finished. Claim recovery after current
             // slot acquisition, then execute its prefix before current uploads.
             // Multiple command buffers still reach ONE Queue::submit call.
+            #[cfg(feature = "experimental-depth")]
+            if let Some((surface, texture)) = output {
+                surface.encode(&mut encoder, texture)?;
+                render_passes += 1;
+            }
             let frame_commands = encoder.finish();
             let recovery =
                 upload_recovery::prepare_upload_recovery(&mut self.line, &self.device, &self.queue);

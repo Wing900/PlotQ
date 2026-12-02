@@ -12,6 +12,7 @@ impl LineFramePlan {
         instancing: LineInstancing,
     ) -> Self {
         let prepared = vec![None; frame.len()];
+        let opaque_slots = vec![false; frame.len()];
         #[cfg(feature = "experimental-depth")]
         let instance_of = vec![None; frame.len()];
         #[cfg(feature = "experimental-depth")]
@@ -21,6 +22,7 @@ impl LineFramePlan {
             items: Vec::new(),
             curves: Vec::new(),
             prepared,
+            opaque_slots,
             stats: LineDrawStats::default(),
             instance,
             frame_id,
@@ -46,6 +48,16 @@ impl LineFramePlan {
 
     pub(crate) fn alpha_mode(&self) -> FrameAlphaMode {
         self.alpha
+    }
+
+    pub(crate) fn set_slot_alpha(&mut self, slot: u32, alpha: f32) {
+        self.opaque_slots[slot as usize] = alpha == 1.0;
+    }
+
+    pub(crate) fn opaque_at(&self, draw_index: usize) -> bool {
+        self.slot_at(draw_index)
+            .is_some_and(|slot| self.opaque_slots[slot as usize])
+            && self.instancing == LineInstancing::Off
     }
 
     /// Renderer instance this plan was prepared by.

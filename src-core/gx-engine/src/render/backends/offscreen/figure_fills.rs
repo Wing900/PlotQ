@@ -7,6 +7,8 @@ use std::collections::HashSet;
 pub(super) struct PreparedFill {
     pub request: FigureFill,
     pub clip: ScissorAction,
+    /// Contiguous Figure fills sharing this effective clip; zero on followers.
+    pub run: usize,
 }
 
 pub(super) fn preflight(
@@ -19,9 +21,11 @@ pub(super) fn preflight(
     let target = ClipTarget::new(size[0], size[1]).map_err(|e| error(&e.to_string()))?;
     let mut used = vec![false; fills.map_or(0, |source| source.requests.len())];
     let mut handles = HashSet::new();
-    let mut result = Vec::new();
+    let mut result: Vec<PreparedFill> = Vec::new();
+    let mut run_start: Option<usize> = None;
     for (item, action) in frame.items.iter().zip(actions) {
         let FigurePrimitive::Fill(index) = item.primitive else {
+            run_start = None;
             continue;
         };
         let source = fills.ok_or_else(|| error("fill item requires FigureFills authority"))?;
@@ -70,9 +74,16 @@ pub(super) fn preflight(
             }
             _ => ScissorAction::SkipDraw,
         };
+        let continuation = run_start.filter(|&start| result[start].clip == intersection);
+        if let Some(start) = continuation {
+            result[start].run += 1;
+        } else {
+            run_start = Some(result.len());
+        }
         result.push(PreparedFill {
             request: *request,
             clip: intersection,
+            run: usize::from(continuation.is_none()),
         });
     }
     if used.iter().any(|used| !used) {

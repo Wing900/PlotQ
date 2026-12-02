@@ -6,7 +6,7 @@ use matplotlib_gx_core::render::{
     primitives::text::{TextLabelId, resident::OverlayLabel},
 };
 use matplotlib_gx_core::{
-    model::{Line2D, LineData, LineId, LineStyle},
+    model::LineId,
     render::{
         Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer,
         RendererConfig,
@@ -61,40 +61,57 @@ fn style(size: f64, dpi: f64) -> TextStyle {
 
 #[pyclass(unsendable, module = "matplotlib_gx._native")]
 pub(crate) struct FigureRenderer {
+    pub(super) scene3d: Option<matplotlib_gx_core::render::backends::scene3d::Scene3d>,
     owner: Arc<()>,
     #[cfg(feature = "render")]
     collection_owner: Option<Arc<()>>,
     image_owner: Option<Arc<()>>,
     fill_owner: Option<Arc<()>>,
-    renderer: Option<OffscreenRenderer>,
-    service: Option<TextService>,
+    pub(super) renderer: Option<OffscreenRenderer>,
+    #[cfg(feature = "window")]
+    pub(super) surface: Option<matplotlib_gx_core::render::backends::FigureSurface>,
+    #[cfg(feature = "window")]
+    window: Option<Arc<winit::window::Window>>,
+    pub(super) service: Option<TextService>,
     closed: bool,
-    valid: bool,
+    pub(super) valid: bool,
     width: u32,
     height: u32,
-    dpi: f64,
+    pub(super) dpi: f64,
     background: [u8; 4],
     font: Option<(String, String)>,
-    frame_count: u64,
+    pub(super) frame_count: u64,
     readback_count: u64,
-    text_resources: crate::render_text::TextResources,
-    decoration_ids: Vec<LineId>,
+    pub(super) text_resources: crate::render_text::TextResources,
+    decorations: crate::render_decorations::Decorations,
     user_ids: Vec<LineId>,
 }
 #[pymethods]
 impl FigureRenderer {
+    fn draw_scene3d<'py>(
+        &mut self,
+        py: Python<'py>,
+        description: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.draw_scene3d_impl(py, description)
+    }
     #[new]
     fn new(lines: &LineSession) -> PyResult<Self> {
         if lines.store.stats().closed {
             return Err(runtime("line session closed"));
         }
         Ok(Self {
+            scene3d: None,
             owner: lines.owner.clone(),
             #[cfg(feature = "render")]
             collection_owner: None,
             image_owner: None,
             fill_owner: None,
             renderer: None,
+            #[cfg(feature = "window")]
+            surface: None,
+            #[cfg(feature = "window")]
+            window: None,
             service: None,
             closed: false,
             valid: false,
@@ -106,7 +123,7 @@ impl FigureRenderer {
             frame_count: 0,
             readback_count: 0,
             text_resources: Default::default(),
-            decoration_ids: Vec::new(),
+            decorations: Default::default(),
             user_ids: Vec::new(),
         })
     }
@@ -190,7 +207,7 @@ impl FigureRenderer {
             self.text_resources = Default::default();
         }
         let resized = [self.width, self.height] != [width_px, height_px];
-        if self.renderer.is_none() || background != self.background {
+        if self.renderer.is_none() {
             let renderer = OffscreenRenderer::new(RendererConfig {
                 width: width_px,
                 height: height_px,
@@ -199,10 +216,18 @@ impl FigureRenderer {
                 ..RendererConfig::default()
             })
             .map_err(runtime)?;
+            #[cfg(feature = "window")]
+            if let Some(window) = self.window.as_ref() {
+                self.surface = Some(
+                    renderer
+                        .create_figure_surface(window.clone())
+                        .map_err(runtime)?,
+                );
+            }
             self.renderer = Some(renderer);
             self.text_resources = Default::default();
             self.valid = false;
-            self.decoration_ids.clear();
+            self.decorations.clear();
             self.user_ids.clear();
         } else if resized {
             self.renderer
@@ -211,6 +236,13 @@ impl FigureRenderer {
                 .resize_target(width_px, height_px)
                 .map_err(runtime)?;
             self.text_resources = Default::default();
+            self.valid = false;
+        }
+        if background != self.background {
+            self.renderer
+                .as_mut()
+                .ok_or_else(|| runtime("missing renderer"))?
+                .set_background(background);
             self.valid = false;
         }
         self.width = width_px;
@@ -542,30 +574,9 @@ impl FigureRenderer {
             }
         }
         let user_ids: Vec<_> = user_specs.iter().map(|(line, _, _, _)| line.id()).collect();
-        let mut decoration_models = Vec::new();
-        let mut next = u64::MAX;
-        for (xy, color, width_points) in decorations {
-            while user_ids.contains(&LineId::new(next)) {
-                next = next
-                    .checked_sub(1)
-                    .ok_or_else(|| value("decoration ID overflow"))?;
-            }
-            decoration_models.push(
-                Line2D::new(
-                    LineId::new(next),
-                    LineData::from_points(xy),
-                    LineStyle {
-                        color,
-                        width_points,
-                        visible: true,
-                    },
-                )
-                .map_err(value)?,
-            );
-            next = next
-                .checked_sub(1)
-                .ok_or_else(|| value("decoration ID overflow"))?;
-        }
+        self.decorations.sync(decorations, &user_ids)?;
+        let retired_decorations = self.decorations.take_retired();
+        let decoration_models = self.decorations.lines();
         let display = LineView::from_ranges(
             [0., f64::from(self.width)],
             [0., f64::from(self.height)],
@@ -598,7 +609,7 @@ impl FigureRenderer {
             .renderer
             .as_mut()
             .ok_or_else(|| runtime("target not configured"))?;
-        for id in self.decoration_ids.drain(..) {
+        for id in retired_decorations {
             renderer.remove_line(id);
         }
         for id in &self.user_ids {
@@ -607,10 +618,7 @@ impl FigureRenderer {
             }
         }
         self.text_resources.prepare(renderer, &labels)?;
-        // Track every possibly prepared ID even when the frame is refused.
-        // A later retry must remove transient revision-zero decoration models
-        // before recreating them; otherwise native cache identity could stale.
-        self.decoration_ids = decoration_models.iter().map(|l| l.id()).collect();
+        // Retained models keep revisions even when a later native prepare fails.
         self.user_ids = user_ids;
         let frame = FigureFrame {
             strokes: &requests,
@@ -643,20 +651,54 @@ impl FigureRenderer {
             }),
             ..Default::default()
         };
-        let receipt = renderer
-            .draw_figure_with_resources(frame, service, resources)
-            .map_err(runtime)?;
+        #[cfg(feature = "window")]
+        let receipt = if let Some(surface) = self.surface.as_mut() {
+            renderer
+                .draw_figure_on_surface(surface, frame, service, resources)
+                .map_err(runtime)?
+        } else {
+            Some(
+                renderer
+                    .draw_figure_with_resources(frame, service, resources)
+                    .map_err(runtime)?,
+            )
+        };
+        #[cfg(not(feature = "window"))]
+        let receipt = Some(
+            renderer
+                .draw_figure_with_resources(frame, service, resources)
+                .map_err(runtime)?,
+        );
+        let Some(receipt) = receipt else {
+            let result = PyDict::new(py);
+            result.set_item("submitted", false)?;
+            result.set_item("submissions", 0)?;
+            return Ok(result);
+        };
         if receipt.resident.is_some_and(|r| !r.published) {
             self.valid = false;
-            return Err(runtime("resident text frame did not publish"));
+            return Err(runtime(format!(
+                "resident text frame did not publish: {:?}",
+                receipt.resident
+            )));
         }
+        self.scene3d = None;
         self.valid = true;
         self.frame_count += 1;
         let result = PyDict::new(py);
+        result.set_item("submitted", true)?;
         result.set_item("frame_count", self.frame_count)?;
         result.set_item("submissions", receipt.frame_submissions)?;
         result.set_item("render_passes", receipt.render_passes)?;
         result.set_item("command_buffers", receipt.command_buffers)?;
+        result.set_item(
+            "stroke_point_bytes",
+            receipt.strokes.prepared.point_upload_bytes,
+        )?;
+        result.set_item(
+            "stroke_points_scanned",
+            receipt.strokes.prepared.data_point_scans,
+        )?;
         #[cfg(feature = "render")]
         if let Some(markers) = receipt.markers {
             result.set_item("marker_point_bytes", markers.point_bytes)?;
@@ -740,17 +782,38 @@ impl FigureRenderer {
         Ok(d)
     }
     fn close(&mut self) {
+        self.scene3d = None;
+        #[cfg(feature = "window")]
+        {
+            self.surface = None;
+            self.window = None;
+        }
         self.renderer = None;
         self.service = None;
         self.text_resources = Default::default();
         self.closed = true;
         self.valid = false;
-        self.decoration_ids.clear();
+        self.decorations.clear();
         self.user_ids.clear();
+    }
+
+    #[cfg(feature = "window")]
+    fn attach_window(&mut self, window: &crate::window::NativeWindow) -> PyResult<()> {
+        self.ensure_open()?;
+        let renderer = self
+            .renderer
+            .as_ref()
+            .ok_or_else(|| runtime("configure target before window attachment"))?;
+        let surface = renderer
+            .create_figure_surface(window.window.clone())
+            .map_err(runtime)?;
+        self.surface = Some(surface);
+        self.window = Some(window.window.clone());
+        Ok(())
     }
 }
 impl FigureRenderer {
-    fn ensure_open(&self) -> PyResult<()> {
+    pub(super) fn ensure_open(&self) -> PyResult<()> {
         if self.closed {
             Err(runtime("figure renderer closed"))
         } else {

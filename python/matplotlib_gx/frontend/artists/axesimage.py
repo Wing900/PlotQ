@@ -76,14 +76,16 @@ class _ImageAdapter:
         data, config, key, extent, alpha = profile(self._artist)
         changed = data is not self._data
         if changed:
-            if np.ma.isMaskedArray(data) and np.any(np.ma.getmaskarray(data)):
-                raise UnsupportedProfileError('GX image profile excludes masked/nonfinite pixels')
             plain = np.asarray(data)
             if plain.ndim == 2:
                 with np.errstate(over='ignore', invalid='ignore'):
-                    plain = np.asarray(plain, dtype=np.float32)
-                if not np.isfinite(plain).all():
+                    # Matplotlib owns the invalid-value mask. NaN is the native
+                    # scalar image bad-color sentinel, independent of norm.clip.
+                    plain = np.asarray(np.ma.filled(np.ma.asarray(data, dtype=np.float64), np.nan), dtype=np.float32)
+                if np.isinf(plain).any():
                     raise UnsupportedProfileError('GX scalar image requires finite f32-representable pixels')
+            elif np.ma.isMaskedArray(data) and np.any(np.ma.getmaskarray(data)):
+                raise UnsupportedProfileError('GX RGB/RGBA image profile excludes masked channels')
         if self._id is None:
             self._id = self._session.create_image(plain, config)
             self._data, self._key = data, key

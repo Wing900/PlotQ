@@ -23,6 +23,10 @@ use crate::render::primitives::text::{TextRenderStats, TextResources};
 /// Reusable offscreen target: one instance, adapter, device, queue, line entry
 /// and fixed-size target textures live for the renderer's whole lifetime.
 pub struct OffscreenRenderer {
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) instance: wgpu::Instance,
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) adapter: wgpu::Adapter,
     #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
     pub(crate) scene: Option<crate::render::backends::scene::SceneResources>,
     pub(crate) info: RendererInfo,
@@ -90,6 +94,12 @@ pub struct OffscreenRenderer {
 }
 
 impl OffscreenRenderer {
+    /// Change the clear color without replacing device-owned Figure resources.
+    pub fn set_background(&mut self, background_srgb8: [u8; 4]) {
+        self.background_srgb8 = background_srgb8;
+        self.background = crate::render::srgb8_to_linear(background_srgb8);
+    }
+
     /// Identity of the adapter, format, AA mode and coordinate mapping.
     pub fn info(&self) -> &RendererInfo {
         &self.info

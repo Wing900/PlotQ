@@ -12,11 +12,17 @@ mod fills;
 #[cfg(feature = "render")]
 mod images;
 #[cfg(feature = "render")]
+mod render_decorations;
+#[cfg(feature = "render")]
 mod render_text;
 #[cfg(feature = "render")]
 mod rendering;
+#[cfg(feature = "render")]
+mod scene3d;
 #[doc(hidden)]
 pub mod store;
+#[cfg(feature = "window")]
+mod window;
 
 /// Initialize dependencies before rust-numpy can enter its lazy C-API path.
 #[pymodule]
@@ -27,6 +33,11 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<collections::CollectionSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<rendering::FigureRenderer>()?;
+    #[cfg(feature = "window")]
+    {
+        module.add_class::<window::WindowHost>()?;
+        module.add_class::<window::NativeWindow>()?;
+    }
     #[cfg(feature = "render")]
     module.add_class::<images::ImageSession>()?;
     #[cfg(feature = "render")]

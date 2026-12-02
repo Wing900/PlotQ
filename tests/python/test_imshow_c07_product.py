@@ -145,13 +145,27 @@ class ImshowContracts(unittest.TestCase):
         cold.canvas.draw()
         np.testing.assert_array_equal(retry,cold.canvas.buffer_rgba())
 
-    def test_masks_float_rgb_and_nonfinite_rejected(self):
-        for data in [np.ma.array([[0.,1.]],mask=[[0,1]]), np.full((2,2,3),.5), [[0.,np.nan]]]:
+    def test_float_rgb_and_masked_rgb_rejected(self):
+        for data in [np.full((2,2,3),.5), np.ma.array(np.ones((2,2,3), dtype=np.uint8), mask=True)]:
             fig,ax = self.figure()
             ax.imshow(data,interpolation='nearest')
             with self.assertRaises(UnsupportedProfileError):
                 fig.canvas.draw()
             plt.close(fig)
+
+    def test_scalar_mask_uses_bad_color_and_stable_frame_reuses_matrix(self):
+        fig, ax = self.figure()
+        cmap = ListedColormap(['red', 'blue']).with_extremes(bad='lime')
+        image = ax.imshow(np.ma.array([[0., .5, 1.]], mask=[[0, 1, 0]]),
+                          vmin=0, vmax=1, cmap=cmap, interpolation='nearest')
+        fig.canvas.draw()
+        self.color(fig, ax, (1, 0), [0, 255, 0])
+        fig.canvas.draw()
+        self.assertEqual(fig.canvas._gx_receipt['image_matrix_bytes'], 0)
+        image.set_data([[0., np.nan, 1.]])
+        image.norm.clip = True
+        fig.canvas.draw()
+        self.color(fig, ax, (1, 0), [0, 255, 0])
 
     def test_missing_foreign_closed_and_duplicate_image_authority(self):
         from matplotlib_gx import _native
@@ -206,7 +220,7 @@ class ImshowContracts(unittest.TestCase):
         self.color(fig,ax,(0,0),[255,0,0]);self.color(fig,ax,(4,0),[0,0,255])
         self.assertEqual(fig.canvas._gx_receipt['image_matrix_bytes'],0)
         fig.set_dpi(100)
-        image.set_data([[0.,np.nan]])
+        image.set_data([[0.,1e100]])
         with self.assertRaises(UnsupportedProfileError):
             fig.canvas.draw()
         with self.assertRaises(RuntimeError):
