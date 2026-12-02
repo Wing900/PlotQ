@@ -51,3 +51,6 @@ pub mod half_storage;
 
 #[cfg(test)]
 mod half_storage_tests;
+
+/// Exact signaling-preserving float storage widening.
+pub mod float_storage;

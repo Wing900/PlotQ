@@ -58,8 +58,9 @@ pub struct Outcome {
     pub flags: ErrorFlags,
 }
 
-fn signaling(value: f64) -> bool {
-    value.is_nan() && value.to_bits() & (1_u64 << 51) == 0
+pub(super) fn signaling(value: f64) -> bool {
+    let magnitude = value.to_bits() & 0x7fffffffffffffff;
+    magnitude > 0x7ff0000000000000 && magnitude & (1_u64 << 51) == 0
 }
 fn minimum_normal(precision: Precision) -> f64 {
     match precision {
@@ -251,3 +252,16 @@ pub fn cast_integer(value: f64, domain: IntegerCast) -> ErrorFlags {
 
 #[cfg(test)]
 mod tests;
+
+/// Coerce a weak Python scalar before a ufunc; only overflow is published.
+pub fn weak_operand(value: f64, precision: Precision) -> Outcome {
+    let converted = cast_float(value, precision);
+    Outcome {
+        value: converted.value,
+        flags: if value.is_finite() && converted.value.is_infinite() {
+            ErrorFlags::OVERFLOW
+        } else {
+            ErrorFlags::NONE
+        },
+    }
+}
