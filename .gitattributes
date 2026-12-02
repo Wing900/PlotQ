@@ -62,3 +62,4 @@ tests/fixtures/template-locales/*.json -text
 src-core/gx-engine/src/solve/date_reference.rs -text
 tests/fixtures/scientific-extended-oracle/* -text
 reports/native-migration-checks/f1bc86c/*.log -text whitespace=-blank-at-eof,cr-at-eol
+reports/native-migration-checks/0fc44a2/*.log -text whitespace=-blank-at-eof,cr-at-eol

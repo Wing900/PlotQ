@@ -1,0 +1,69 @@
+{
+  "commit": "0fc44a2f1386e5fa37657e73d514723b24b46f5a",
+  "scope": "Clean detached core CPU/text tests, strict CPU clippy, window release wheel and unchanged-wheel GPU product checks",
+  "wheel_sha256": "dfb12f9a6791f6fbb16db4775d9673da1fc94dd16267302ccb94a1da75d6ded5",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "01c61e0d7accc1417bc44670542ebf9b48ccea7a11a26d6d44f9a8d943e70983"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "62d6562122f8f9ad08d190e243f513445def40a2e31ded1a8202c072930c8d16"
+    },
+    {
+      "check": "window-wheel",
+      "exit_code": 0,
+      "log": "window-wheel.log",
+      "sha256": "97a76bec273c6fa1feecbfe77267dd1516a684712a241633e9255467926bb104"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "835caa65ac6220104e884443eb8f5e8caaae463e393644738ac26f5276110fc6"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "46d49fa5a7a0d62d26e33e32e66713705133cf29fa6b27fafe359e2aecd3767f"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "4995f248d12758f6eb470f0ebf62045d512eacda69d1ce954096df88a17a37fb"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "723786d417fd0d044c32a7a8cb5595382e83db3a20de1a5ca14f4374eb0d2aa2"
+    }
+  ],
+  "summary": {
+    "cpu_tests": 118,
+    "official_vectors": 192,
+    "pixel_exact_rule_cases": 168,
+    "stale_font_rollback": true,
+    "rotation_frames": 8,
+    "date_range_cases": 486,
+    "locale_cases": 3040,
+    "locale_provider_cases": 400
+  },
+  "commands": [
+    "cargo clippy --locked --offline -p matplotlib-gx-python -- -D warnings",
+    "cargo test --locked --offline -p matplotlib-gx-core --no-default-features --features text --lib",
+    "maturin build --release --locked --offline --features window -i .venv-baseline/Scripts/python.exe",
+    "python tools/scientific_rules_check.py --site <unchanged-wheel-site> --report <output.json>",
+    "python tools/scientific_rotation_check.py --site <unchanged-wheel-site> --report <output.json>",
+    "python tests/python/native_date_range.py",
+    "python tests/python/native_template_locales.py"
+  ],
+  "remaining": "Complete mixed-font Engineering grammar, C7 old-solver deletion and C8 full GPU-completion acceptance matrix"
+}
