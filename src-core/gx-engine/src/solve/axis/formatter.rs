@@ -1,7 +1,4 @@
-use super::{AxisError, AxisRange, MAX_POWER_OF_TEN, MIN_POWER_OF_TEN, power_of_ten};
-
-/// Maximum number of fractional digits emitted in one label.
-pub(crate) const MAX_FORMAT_DECIMALS: i32 = 100;
+use super::{AxisError, AxisRange, MAX_POWER_OF_TEN, power_of_ten};
 
 /// Offset selection for [`ScalarFormatter`].
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -200,79 +197,20 @@ impl ScalarFormatter {
         locations: &[f64],
         view: AxisRange,
     ) -> Result<f64, AxisError> {
-        let (vmin, vmax) = view.sorted();
-        let (vmin, vmax) = if self.weak_view {
-            (self.precision.round(vmin), self.precision.round(vmax))
+        let (low, high) = view.sorted();
+        let bounds = if self.weak_view {
+            [self.precision.round(low), self.precision.round(high)]
         } else {
-            (vmin, vmax)
+            [low, high]
         };
-        let mut visible_min = f64::INFINITY;
-        let mut visible_max = f64::NEG_INFINITY;
-        let mut any = false;
-        for &location in locations {
-            if location >= vmin && location <= vmax {
-                any = true;
-                visible_min = visible_min.min(location);
-                visible_max = visible_max.max(location);
-            }
-        }
-        if !any || visible_min == visible_max || (visible_min <= 0.0 && visible_max >= 0.0) {
-            return Ok(0.0);
-        }
-
-        let abs_min = visible_min.abs().min(visible_max.abs());
-        let abs_max = visible_min.abs().max(visible_max.abs());
-        let sign = if visible_min.is_sign_negative() {
-            -1.0
-        } else {
-            1.0
+        let selected = super::formatter_offset::candidate(locations, bounds);
+        let Some(candidate) = selected.candidate else {
+            return Err(AxisError::NumericLimit {
+                operation: "offset precision search",
+            });
         };
-
-        let Some(differing) = find_differing_power(abs_min, abs_max) else {
-            return Ok(0.0);
-        };
-        let mut oom = differing + 1;
-
-        let needs_integer_boundary = match power_of_ten(oom) {
-            Ok(scale) => (abs_max - abs_min) / scale <= 1e-2,
-            Err(_) => true,
-        };
-        if needs_integer_boundary {
-            let Some(second) = find_integer_boundary(abs_min, abs_max) else {
-                return Ok(0.0);
-            };
-            oom = second + 1;
-        }
-
-        let scale = match power_of_ten(oom) {
-            Ok(scale) => scale,
-            Err(_) => return Ok(0.0),
-        };
-        let digits = (abs_max / scale).floor();
-        if !digits.is_finite() {
-            return Ok(0.0);
-        }
-        let threshold = if self.offset_threshold == 0 {
-            0.1
-        } else {
-            let required_digits = self.offset_threshold - 1;
-            match i32::try_from(required_digits)
-                .ok()
-                .and_then(|exponent| power_of_ten(exponent).ok())
-            {
-                Some(threshold) => threshold,
-                None => return Ok(0.0),
-            }
-        };
-        if digits < threshold {
-            return Ok(0.0);
-        }
-        let offset = sign * digits * scale;
-        if offset.is_finite() {
-            Ok(if offset == 0.0 { 0.0 } else { offset })
-        } else {
-            Ok(0.0)
-        }
+        let threshold = i32::try_from(self.offset_threshold).unwrap_or(i32::MAX);
+        Ok(super::formatter_offset::finish(candidate, threshold).value)
     }
 
     fn order_of_magnitude(
@@ -287,43 +225,34 @@ impl ScalarFormatter {
         if self.power_limits.0 == self.power_limits.1 && self.power_limits.0 != 0 {
             return Ok(self.power_limits.0);
         }
-
-        let (vmin, vmax) = view.sorted();
-        let (vmin, vmax) = if self.weak_view {
-            (self.precision.round(vmin), self.precision.round(vmax))
+        let (low, high) = view.sorted();
+        let bounds = if self.weak_view {
+            [self.precision.round(low), self.precision.round(high)]
         } else {
-            (vmin, vmax)
+            [low, high]
         };
-        let mut any = false;
-        let mut largest_abs = 0.0_f64;
-        for &location in locations {
-            if location >= vmin && location <= vmax {
-                any = true;
-                largest_abs = largest_abs.max(location.abs());
-            }
-        }
-        if !any {
+        let mut visible = super::formatter_order::visible(locations, bounds);
+        if visible.maximum.is_none() {
             return Ok(0);
         }
-
-        let oom = if offset != 0.0 {
-            let span = view.span();
-            if span > 0.0 {
-                decimal_exponent(span)?
+        visible.view = [low, high];
+        let order = super::formatter_order::magnitude(
+            visible,
+            offset != 0.0,
+            false,
+            crate::numeric::Precision::F64,
+        )
+        .result
+        .map_err(|_| AxisError::NumericLimit {
+            operation: "decimal exponent",
+        })?;
+        Ok(
+            if order <= self.power_limits.0 || order >= self.power_limits.1 {
+                order
             } else {
                 0
-            }
-        } else if largest_abs == 0.0 {
-            0
-        } else {
-            decimal_exponent(largest_abs)?
-        };
-
-        if oom <= self.power_limits.0 || oom >= self.power_limits.1 {
-            Ok(oom)
-        } else {
-            Ok(0)
-        }
+            },
+        )
     }
 
     pub(super) fn format_labels(
@@ -333,15 +262,13 @@ impl ScalarFormatter {
         offset: f64,
         order_of_magnitude: i32,
     ) -> Result<(Vec<String>, usize), AxisError> {
-        let (vmin, vmax) = view.sorted();
-        let scale = power_of_ten(order_of_magnitude)?;
+        use super::formatter_stages as stages;
+        let (low, high) = view.sorted();
         let mut values = locations.to_vec();
         let augmented = values.len() < 2;
         if augmented {
-            values.push(vmin);
-            values.push(vmax);
+            values.extend([low, high]);
         }
-
         let source_precision = if matches!(self.use_offset, OffsetMode::Auto) && offset != 0.0 {
             crate::numeric::Precision::F64
         } else {
@@ -352,86 +279,30 @@ impl ScalarFormatter {
         } else {
             source_precision
         };
-        let normalize = |value: f64, p: crate::numeric::Precision| {
-            p.round(p.round(value - p.round(offset)) / p.round(scale))
-        };
-        let mut normalized = Vec::with_capacity(values.len());
-        for &value in &values {
-            let adjusted = normalize(value, precision);
-            if !adjusted.is_finite() {
-                return Err(AxisError::NumericLimit {
-                    operation: "normalized tick label",
-                });
-            }
-            normalized.push(adjusted);
-        }
-
-        let mut range = normalized
-            .iter()
-            .fold(f64::NEG_INFINITY, |acc, value| acc.max(*value))
-            - normalized
-                .iter()
-                .fold(f64::INFINITY, |acc, value| acc.min(*value));
-        range = precision.round(range);
-        if !range.is_finite() {
-            return Err(AxisError::NumericLimit {
-                operation: "tick label range",
-            });
-        }
-        if range == 0.0 {
-            range = normalized
-                .iter()
-                .fold(0.0_f64, |acc, value| acc.max(value.abs()));
-        }
-        if range == 0.0 {
-            range = 1.0;
-        }
-
-        let range_oom = decimal_exponent(range)?;
-        let threshold = 1e-3 * power_of_ten(range_oom)?;
-        let precision_slice = if augmented {
-            &normalized[..normalized.len() - 2]
-        } else {
-            &normalized[..]
-        };
-        let mut sigfigs = (3 - range_oom).max(0);
-        while sigfigs >= 0 {
-            let mut largest_error = 0.0_f64;
-            for &value in precision_slice {
-                let rounded = if precision == crate::numeric::Precision::F64 {
-                    round_decimal(value, sigfigs)?
-                } else {
-                    let factor = precision.round(10.0_f64.powi(sigfigs));
-                    precision.round(precision.round(value * factor).round_ties_even() / factor)
-                };
-                let error = precision.round(value - rounded).abs();
-                if error.is_nan() {
-                    largest_error = f64::NAN;
-                    break;
-                }
-                largest_error = largest_error.max(error);
-            }
-            if largest_error < threshold {
-                sigfigs -= 1;
-            } else {
-                break;
-            }
-        }
-        sigfigs += 1;
-        if sigfigs > MAX_FORMAT_DECIMALS {
-            return Err(AxisError::NumericLimit {
+        let difference = stages::subtract(&values, offset, precision)
+            .result
+            .map_err(|_| AxisError::NumericLimit {
+                operation: "tick label subtraction",
+            })?;
+        let normalized = stages::normalize(&difference, order_of_magnitude)
+            .result
+            .map_err(|_| AxisError::NumericLimit {
+                operation: "normalized tick label",
+            })?;
+        let decimals = stages::precision(&normalized, augmented)
+            .result
+            .map_err(|_| AxisError::NumericLimit {
                 operation: "tick label precision",
-            });
-        }
-        let decimals = sigfigs.max(0) as usize;
-
+            })?;
+        let scale = 10_f64.powf(f64::from(order_of_magnitude));
         let mut labels = Vec::with_capacity(locations.len());
         for &location in locations {
-            let adjusted = normalize(location, source_precision);
+            let p = source_precision;
+            let adjusted = p.round(p.round(location - p.round(offset)) / p.round(scale));
             let value = if adjusted.abs() < 1e-8 { 0.0 } else { adjusted };
             let mut label = format!("{value:.decimals$}");
             if self.unicode_minus {
-                label = label.replace('-', "\u{2212}");
+                label = label.replace('-', "−");
             }
             labels.push(label);
         }
@@ -497,37 +368,6 @@ impl Default for ScalarFormatter {
             offset_threshold: 4,
             unicode_minus: true,
         }
-    }
-}
-
-fn find_differing_power(abs_min: f64, abs_max: f64) -> Option<i32> {
-    let start = upper_power(abs_max);
-    for exponent in (MIN_POWER_OF_TEN..=start).rev() {
-        let scale = power_of_ten(exponent).ok()?;
-        if (abs_min / scale).floor() != (abs_max / scale).floor() {
-            return Some(exponent);
-        }
-    }
-    None
-}
-
-fn find_integer_boundary(abs_min: f64, abs_max: f64) -> Option<i32> {
-    let start = upper_power(abs_max);
-    for exponent in (MIN_POWER_OF_TEN..=start).rev() {
-        let scale = power_of_ten(exponent).ok()?;
-        if (abs_max / scale).floor() - (abs_min / scale).floor() > 1.0 {
-            return Some(exponent);
-        }
-    }
-    None
-}
-
-fn upper_power(value: f64) -> i32 {
-    let exponent = value.log10().ceil();
-    if exponent.is_finite() {
-        exponent.clamp(f64::from(MIN_POWER_OF_TEN), f64::from(MAX_POWER_OF_TEN)) as i32
-    } else {
-        MAX_POWER_OF_TEN
     }
 }
 

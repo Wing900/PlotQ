@@ -1,0 +1,8 @@
+{
+  "cases": 3296,
+  "scalar_cases": 1032,
+  "fixture_sha256": "68e72bcccb54d3c844c5ece27c7e58c6675ed2816446a188d85cfa0651b7a4a7",
+  "native_sha256": "e14fa2b8b3490cbf1f2d8f6134b2bfede58e1e64c9a4e40719a72be3945d4c2d",
+  "formatter_source_sha256": "f154874e06287789bd8068a98c92f55a62e33f728ebcb8735fd0d16514edb2bb",
+  "axis_contract_tests": 24
+}
