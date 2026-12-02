@@ -8,6 +8,10 @@ pub struct IntegerPrecision {
     signed: bool,
 }
 impl IntegerPrecision {
+    /// Validated source storage width, for selecting NumPy arithmetic loops.
+    pub fn bits(self) -> u32 {
+        self.bits
+    }
     /// Construct a supported NumPy storage width before performing arithmetic.
     pub fn new(bits: u32, signed: bool) -> Option<Self> {
         matches!(bits, 8 | 16 | 32 | 64).then_some(Self { bits, signed })

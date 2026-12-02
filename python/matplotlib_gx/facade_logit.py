@@ -9,8 +9,10 @@ def logit_set_locs(formatter, locs):
     if not formatter._minor:
         return
     iterator = iter(locs)
+    continuation = None
     while True:
-        phase = _stage(stage='logit_ideal', locations=iterator)
+        phase = _stage(stage='logit_ideal', locations=iterator, continuation=continuation)
+        continuation = phase.get('continuation')
         if phase['resume']:
             continue
         if phase['ideal']:

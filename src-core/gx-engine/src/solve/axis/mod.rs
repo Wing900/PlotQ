@@ -147,3 +147,6 @@ pub(crate) fn power_of_ten(exp: i32) -> Result<f64, AxisError> {
     }
 }
 pub mod tick_selection;
+
+#[path="logit_selection/array.rs"]
+pub mod logit_array;

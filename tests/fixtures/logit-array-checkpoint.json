@@ -1,0 +1,8427 @@
+[
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0999755859375",
+    "locs": "[0.0999755859375]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0999755859375",
+    "locs": "[0.0999755859375]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0999755859375",
+    "locs": "[0.0999755859375]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375]",
+    "locs": "[[0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375]",
+    "locs": "[[0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375]",
+    "locs": "[[0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375, 0.0999755859375]",
+    "locs": "[[0.0999755859375, 0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375, 0.0999755859375]",
+    "locs": "[[0.0999755859375, 0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0999755859375, 0.0999755859375]",
+    "locs": "[[0.0999755859375, 0.0999755859375]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1300048828125",
+    "locs": "[0.1300048828125]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1300048828125",
+    "locs": "[0.1300048828125]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1300048828125",
+    "locs": "[0.1300048828125]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125]",
+    "locs": "[[0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125]",
+    "locs": "[[0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125]",
+    "locs": "[[0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125, 0.1300048828125]",
+    "locs": "[[0.1300048828125, 0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125, 0.1300048828125]",
+    "locs": "[[0.1300048828125, 0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1300048828125, 0.1300048828125]",
+    "locs": "[[0.1300048828125, 0.1300048828125]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "65504.0",
+    "locs": "[65504.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "1.0",
+    "locs": "[65504.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "65504.0",
+    "locs": "[65504.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[65504.0]",
+    "locs": "[[65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[1.0]",
+    "locs": "[[65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[65504.0]",
+    "locs": "[[65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[65504.0, 65504.0]",
+    "locs": "[[65504.0, 65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[65504.0, 65504.0]",
+    "locs": "[[65504.0, 65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float16",
+    "value": "65504.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[65504.0, 65504.0]",
+    "locs": "[[65504.0, 65504.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.10000000149011612",
+    "locs": "[0.10000000149011612]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.10000000149011612",
+    "locs": "[0.10000000149011612]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.10000000149011612",
+    "locs": "[0.10000000149011612]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612]",
+    "locs": "[[0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612]",
+    "locs": "[[0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612]",
+    "locs": "[[0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612, 0.10000000149011612]",
+    "locs": "[[0.10000000149011612, 0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612, 0.10000000149011612]",
+    "locs": "[[0.10000000149011612, 0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.10000000149011612, 0.10000000149011612]",
+    "locs": "[[0.10000000149011612, 0.10000000149011612]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842",
+    "locs": "[0.12999999523162842]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842",
+    "locs": "[0.12999999523162842]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842",
+    "locs": "[0.12999999523162842]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842]",
+    "locs": "[[0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842]",
+    "locs": "[[0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842]",
+    "locs": "[[0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842, 0.12999999523162842]",
+    "locs": "[[0.12999999523162842, 0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842, 0.12999999523162842]",
+    "locs": "[[0.12999999523162842, 0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842, 0.12999999523162842]",
+    "locs": "[[0.12999999523162842, 0.12999999523162842]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "3.4028234663852886e+38",
+    "locs": "[3.4028234663852886e+38]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "1.0",
+    "locs": "[3.4028234663852886e+38]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "3.4028234663852886e+38",
+    "locs": "[3.4028234663852886e+38]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[3.4028234663852886e+38]",
+    "locs": "[[3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[1.0]",
+    "locs": "[[3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[3.4028234663852886e+38]",
+    "locs": "[[3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[3.4028234663852886e+38, 3.4028234663852886e+38]",
+    "locs": "[[3.4028234663852886e+38, 3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[3.4028234663852886e+38, 3.4028234663852886e+38]",
+    "locs": "[[3.4028234663852886e+38, 3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float32",
+    "value": "3.4028234663852886e+38",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[3.4028234663852886e+38, 3.4028234663852886e+38]",
+    "locs": "[[3.4028234663852886e+38, 3.4028234663852886e+38]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.0",
+    "locs": "[0.0]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0]",
+    "locs": "[[0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.0, 0.0]",
+    "locs": "[[0.0, 0.0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1",
+    "locs": "[0.1]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1",
+    "locs": "[0.1]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.1",
+    "locs": "[0.1]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1]",
+    "locs": "[[0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1]",
+    "locs": "[[0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1]",
+    "locs": "[[0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1, 0.1]",
+    "locs": "[[0.1, 0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1, 0.1]",
+    "locs": "[[0.1, 0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.1, 0.1]",
+    "locs": "[[0.1, 0.1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13",
+    "locs": "[0.13]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13",
+    "locs": "[0.13]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13",
+    "locs": "[0.13]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13]",
+    "locs": "[[0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13]",
+    "locs": "[[0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13]",
+    "locs": "[[0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13, 0.13]",
+    "locs": "[[0.13, 0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13, 0.13]",
+    "locs": "[[0.13, 0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13, 0.13]",
+    "locs": "[[0.13, 0.13]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0.5",
+    "locs": "[0.5]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5]",
+    "locs": "[[0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.5, 0.5]",
+    "locs": "[[0.5, 0.5]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "nan",
+    "locs": "[nan]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan]",
+    "locs": "[[nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[nan, nan]",
+    "locs": "[[nan, nan]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "inf",
+    "locs": "[inf]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf]",
+    "locs": "[[inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[inf, inf]",
+    "locs": "[[inf, inf]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "1.7976931348623157e+308",
+    "locs": "[1.7976931348623157e+308]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "OverflowError",
+      "cannot convert float infinity to integer"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "1.0",
+    "locs": "[1.7976931348623157e+308]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "1.7976931348623157e+308",
+    "locs": "[1.7976931348623157e+308]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1.7976931348623157e+308]",
+    "locs": "[[1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[1.0]",
+    "locs": "[[1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "warnings": [],
+    "source": "[1.7976931348623157e+308]",
+    "locs": "[[1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1.7976931348623157e+308, 1.7976931348623157e+308]",
+    "locs": "[[1.7976931348623157e+308, 1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1.7976931348623157e+308, 1.7976931348623157e+308]",
+    "locs": "[[1.7976931348623157e+308, 1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "float64",
+    "value": "1.7976931348623157e+308",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1.7976931348623157e+308, 1.7976931348623157e+308]",
+    "locs": "[[1.7976931348623157e+308, 1.7976931348623157e+308]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "1",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "-128",
+    "locs": "[-128]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "1",
+    "locs": "[-128]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "-128",
+    "locs": "[-128]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-128]",
+    "locs": "[[-128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[-128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[-128]",
+    "locs": "[[-128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-128, -128]",
+    "locs": "[[-128, -128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-128, -128]",
+    "locs": "[[-128, -128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int8",
+    "value": "-128",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-128, -128]",
+    "locs": "[[-128, -128]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "-32768",
+    "locs": "[-32768]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "1",
+    "locs": "[-32768]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "-32768",
+    "locs": "[-32768]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-32768]",
+    "locs": "[[-32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[-32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[-32768]",
+    "locs": "[[-32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-32768, -32768]",
+    "locs": "[[-32768, -32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-32768, -32768]",
+    "locs": "[[-32768, -32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int16",
+    "value": "-32768",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-32768, -32768]",
+    "locs": "[[-32768, -32768]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "-2147483648",
+    "locs": "[-2147483648]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "1",
+    "locs": "[-2147483648]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "-2147483648",
+    "locs": "[-2147483648]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-2147483648]",
+    "locs": "[[-2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[-2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[-2147483648]",
+    "locs": "[[-2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-2147483648, -2147483648]",
+    "locs": "[[-2147483648, -2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-2147483648, -2147483648]",
+    "locs": "[[-2147483648, -2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int32",
+    "value": "-2147483648",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-2147483648, -2147483648]",
+    "locs": "[[-2147483648, -2147483648]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "unhashable type: 'numpy.ndarray'"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "-9223372036854775808",
+    "locs": "[-9223372036854775808]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "1",
+    "locs": "[-9223372036854775808]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "-9223372036854775808",
+    "locs": "[-9223372036854775808]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-9223372036854775808]",
+    "locs": "[[-9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[-9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[-9223372036854775808]",
+    "locs": "[[-9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-9223372036854775808, -9223372036854775808]",
+    "locs": "[[-9223372036854775808, -9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-9223372036854775808, -9223372036854775808]",
+    "locs": "[[-9223372036854775808, -9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "int64",
+    "value": "-9223372036854775808",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[-9223372036854775808, -9223372036854775808]",
+    "locs": "[[-9223372036854775808, -9223372036854775808]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0",
+    "locs": "[0]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0]",
+    "locs": "[[0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0, 0]",
+    "locs": "[[0, 0]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1",
+    "locs": "[1]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1]",
+    "locs": "[[1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1, 1]",
+    "locs": "[[1, 1]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "10",
+    "locs": "[10]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[10]",
+    "locs": "[[10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "uint64",
+    "value": "10",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[10, 10]",
+    "locs": "[[10, 10]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.10000000149011612+0j)",
+    "locs": "[(0.10000000149011612+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.10000000149011612+0j)",
+    "locs": "[(0.10000000149011612+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.10000000149011612+0j)",
+    "locs": "[(0.10000000149011612+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j), (0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j), (0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j), (0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j), (0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.10000000149011612+0j), (0.10000000149011612+0j)]",
+    "locs": "[[(0.10000000149011612+0j), (0.10000000149011612+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.12999999523162842+0j)",
+    "locs": "[(0.12999999523162842+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.12999999523162842+0j)",
+    "locs": "[(0.12999999523162842+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.12999999523162842+0j)",
+    "locs": "[(0.12999999523162842+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j), (0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j), (0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j), (0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j), (0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.12999999523162842+0j), (0.12999999523162842+0j)]",
+    "locs": "[[(0.12999999523162842+0j), (0.12999999523162842+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(inf+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "(1+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "(inf+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[(1+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[(inf+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842j",
+    "locs": "[0.12999999523162842j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842j",
+    "locs": "[0.12999999523162842j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex64 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.12999999523162842j",
+    "locs": "[0.12999999523162842j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j, 0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j, 0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j, 0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j, 0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex64",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.12999999523162842j, 0.12999999523162842j]",
+    "locs": "[[0.12999999523162842j, 0.12999999523162842j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "0j",
+    "locs": "[0j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j]",
+    "locs": "[[0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.0",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0j, 0j]",
+    "locs": "[[0j, 0j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.1+0j)",
+    "locs": "[(0.1+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.1+0j)",
+    "locs": "[(0.1+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.1+0j)",
+    "locs": "[(0.1+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j)]",
+    "locs": "[[(0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j)]",
+    "locs": "[[(0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j)]",
+    "locs": "[[(0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j), (0.1+0j)]",
+    "locs": "[[(0.1+0j), (0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j), (0.1+0j)]",
+    "locs": "[[(0.1+0j), (0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.1",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.1+0j), (0.1+0j)]",
+    "locs": "[[(0.1+0j), (0.1+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.13+0j)",
+    "locs": "[(0.13+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.13+0j)",
+    "locs": "[(0.13+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.13+0j)",
+    "locs": "[(0.13+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j)]",
+    "locs": "[[(0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j)]",
+    "locs": "[[(0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j)]",
+    "locs": "[[(0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j), (0.13+0j)]",
+    "locs": "[[(0.13+0j), (0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j), (0.13+0j)]",
+    "locs": "[[(0.13+0j), (0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.13+0j), (0.13+0j)]",
+    "locs": "[[(0.13+0j), (0.13+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(0.5+0j)",
+    "locs": "[(0.5+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j)]",
+    "locs": "[[(0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.5",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(0.5+0j), (0.5+0j)]",
+    "locs": "[[(0.5+0j), (0.5+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(nan+0j)",
+    "locs": "[(nan+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j)]",
+    "locs": "[[(nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "nan",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(nan+0j), (nan+0j)]",
+    "locs": "[[(nan+0j), (nan+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "(inf+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "(1+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "(inf+0j)",
+    "locs": "[(inf+0j)]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[(1+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "RuntimeError",
+      "array diagnostic sentinel"
+    ],
+    "identity": true,
+    "trace": [
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "warnings": [],
+    "source": "[(inf+0j)]",
+    "locs": "[[(inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "inf",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[(inf+0j), (inf+0j)]",
+    "locs": "[[(inf+0j), (inf+0j)]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "1j",
+    "locs": "[1j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": null,
+    "identity": null,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j]",
+    "locs": "[[1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "1j",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[1j, 1j]",
+    "locs": "[[1j, 1j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13j",
+    "locs": "[0.13j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13j",
+    "locs": "[0.13j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.complex128 doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "0.13j",
+    "locs": "[0.13j]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "ignore",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j]",
+    "locs": "[[0.13j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j]",
+    "locs": "[[0.13j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      1
+    ],
+    "policy": "call-raise",
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j]",
+    "locs": "[[0.13j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "ignore",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j, 0.13j]",
+    "locs": "[[0.13j, 0.13j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "call-mutate",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j, 0.13j]",
+    "locs": "[[0.13j, 0.13j]]",
+    "labelled": []
+  },
+  {
+    "dtype": "complex128",
+    "value": "0.13j",
+    "shape": [
+      2
+    ],
+    "policy": "call-raise",
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "trace": [],
+    "warnings": [],
+    "source": "[0.13j, 0.13j]",
+    "locs": "[[0.13j, 0.13j]]",
+    "labelled": []
+  }
+]

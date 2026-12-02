@@ -1,0 +1,11 @@
+{
+  "src-core/gx-engine/src/solve/axis/logit_selection/array.rs": "e6c90e8643ce0605a786155986481dc467106e17fb37bc2fef5facd69abda722",
+  "src-core/gx-python/src/numeric_array/complex.rs": "c5c1ab1c6d0b8cbc82d515b6a064d5d282084202af68963fe820e3d71225c065",
+  "src-core/gx-python/src/formatter_protocol/logit_array.rs": "b0cc424fa1a1dd148fab2e64c0a29d639d4be7e67ac22bcafd7c70ae7df3018f",
+  "src-core/gx-engine/src/solve/range/margin_integer.rs": "38ebd40402cc3c0bc63ebf52b58872635def7204b91c7a256917559961a46851",
+  "src-core/gx-engine/src/solve/axis/mod.rs": "b25b269a9c1cdb934e893946da678b3ef533a3b6a5cf173130af3a7a95a691e7",
+  "src-core/gx-python/src/numeric_array.rs": "3f072c3bd67172ed824d4823bf48df2d12004bc8613082da3bb12a9b321a6c9c",
+  "src-core/gx-python/src/formatter_protocol/logit_checkpoint.rs": "35135c323791cb147a0285d406966ffdbd06d7de5dde83f27cb6ccb56ecdbd66",
+  "src-core/gx-python/src/formatter_protocol.rs": "332b2d30322c212b71002c355f1090e57020d901bc97a5a5fc628a08da495ada",
+  "python/matplotlib_gx/facade_logit.py": "3f460ab27b26a024fca4eb901cbfaca78aca55477e03273c270a65b3e43f33c3"
+}

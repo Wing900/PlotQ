@@ -1,4 +1,7 @@
-//! Shared real ndarray transport; floating storage bits survive declaration.
+//! Shared ndarray storage transport; real and complex entrypoints stay explicit.
+#[path = "numeric_array/complex.rs"]
+mod complex;
+pub(crate) use complex::{ComplexScalar, visit_complex};
 use matplotlib_gx_core::numeric::{Float16, Precision};
 use numpy::{PyReadonlyArrayDyn, PyUntypedArray, PyUntypedArrayMethods};
 use pyo3::{
@@ -121,37 +124,13 @@ fn visit_endian(
     }
     // The builtin serializer exposes storage only; custom tobytes overrides and
     // NumPy casts are not involved in endian transport.
-    let bytes = data
-        .py()
-        .import("numpy")?
-        .getattr("ndarray")?
-        .getattr("tobytes")?
-        .call1((data,))?;
+    let bytes = serialized_storage(data)?;
     let storage = bytes.cast::<PyBytes>()?.as_bytes();
     if storage.len() / width != array.len() || storage.len() % width != 0 {
         return Err(PyValueError::new_err("invalid ndarray storage length"));
     }
     for chunk in storage.chunks_exact(width) {
-        let mut raw = [0_u8; 8];
-        let bits = if order == ">" || (order == "=" && cfg!(target_endian = "big")) {
-            raw[8 - width..].copy_from_slice(chunk);
-            u64::from_be_bytes(raw)
-        } else {
-            raw[..width].copy_from_slice(chunk);
-            u64::from_le_bytes(raw)
-        };
-        let scalar = match kind.as_str() {
-            "i" => {
-                let shift = 64 - width * 8;
-                Scalar::Integer(i128::from(((bits as i64) << shift) >> shift))
-            }
-            "u" => Scalar::Integer(i128::from(bits)),
-            _ => match width {
-                2 => Scalar::Half(Float16::from_bits(bits as u16)),
-                4 => Scalar::Single(f32::from_bits(bits as u32)),
-                _ => Scalar::Double(f64::from_bits(bits)),
-            },
-        };
+        let scalar = storage_component(chunk, &order, &kind);
         apply(scalar)?;
     }
     Ok(Declaration {
@@ -165,4 +144,36 @@ fn visit_endian(
         },
         bytes: width,
     })
+}
+
+fn serialized_storage<'py>(data: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+    data.py()
+        .import("numpy")?
+        .getattr("ndarray")?
+        .getattr("tobytes")?
+        .call1((data,))
+}
+
+fn storage_component(chunk: &[u8], order: &str, kind: &str) -> Scalar {
+    let width = chunk.len();
+    let mut raw = [0_u8; 8];
+    let bits = if order == ">" || (order == "=" && cfg!(target_endian = "big")) {
+        raw[8 - width..].copy_from_slice(chunk);
+        u64::from_be_bytes(raw)
+    } else {
+        raw[..width].copy_from_slice(chunk);
+        u64::from_le_bytes(raw)
+    };
+    match kind {
+        "i" => {
+            let shift = 64 - width * 8;
+            Scalar::Integer(i128::from(((bits as i64) << shift) >> shift))
+        }
+        "u" => Scalar::Integer(i128::from(bits)),
+        _ => match width {
+            2 => Scalar::Half(Float16::from_bits(bits as u16)),
+            4 => Scalar::Single(f32::from_bits(bits as u32)),
+            _ => Scalar::Double(f64::from_bits(bits)),
+        },
+    }
 }

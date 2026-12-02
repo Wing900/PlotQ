@@ -22,6 +22,7 @@ use pyo3::{
 struct Item {
     result: PyResult<bool>,
     diagnostics: Vec<OperationEvent>,
+    continuation: Option<Py<super::logit_array::Checkpoint>>,
 }
 fn integer_error(error: IntegerError) -> PyErr {
     match error {
@@ -35,6 +36,14 @@ fn integer_error(error: IntegerError) -> PyErr {
 }
 
 fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
+    if input.cast::<numpy::PyUntypedArray>().is_ok() {
+        let outcome = super::logit_array::start(input)?;
+        return Ok(Item {
+            result: outcome.result,
+            diagnostics: outcome.diagnostics,
+            continuation: outcome.continuation,
+        });
+    }
     match input.getattr("dtype") {
         Ok(dtype) => {
             if dtype.getattr("kind")?.extract::<String>()? == "O" {
@@ -64,6 +73,7 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
                 return Ok(Item {
                     result: phase.result.map_err(integer_error),
                     diagnostics: phase.diagnostics,
+                    continuation: None,
                 });
             }
             let precision = declaration
@@ -73,6 +83,7 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
             Ok(Item {
                 result: phase.result.map_err(super::error),
                 diagnostics: phase.diagnostics,
+                continuation: None,
             })
         }
         Err(error) if error.is_instance_of::<PyAttributeError>(input.py()) => {
@@ -83,6 +94,7 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
                         return Ok(Item {
                             result: Err(integer_error(IntegerError::UnsupportedFinite)),
                             diagnostics: Vec::new(),
+                            continuation: None,
                         });
                     }
                     Err(error) => return Err(error),
@@ -91,18 +103,21 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
                 Ok(Item {
                     result: phase.result.map_err(integer_error),
                     diagnostics: phase.diagnostics,
+                    continuation: None,
                 })
             } else if input.is_instance_of::<PyFloat>() {
                 if !input.get_type().is(input.py().get_type::<PyFloat>()) {
                     return Ok(Item {
                         result: super::objects::float_ideal(input),
                         diagnostics: Vec::new(),
+                        continuation: None,
                     });
                 }
                 let phase = logit_numeric::ideal(&[input.extract()?], Precision::F64, false);
                 Ok(Item {
                     result: phase.result.map_err(super::error),
                     diagnostics: phase.diagnostics,
+                    continuation: None,
                 })
             } else {
                 Err(integer_error(IntegerError::UnsupportedFinite))
@@ -123,17 +138,27 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>>
     let mut terminal = Item {
         result: Ok(true),
         diagnostics: Vec::new(),
+        continuation: None,
     };
     let mut resume = false;
-    for source in required(d, "locations")?.try_iter()? {
-        terminal = item(&source?)?;
-        if !terminal.diagnostics.is_empty() {
-            resume = matches!(terminal.result, Ok(true));
-            break;
+    if let Some(checkpoint) = d.get_item("continuation")?.filter(|x| !x.is_none()) {
+        let outcome = super::logit_array::resume(&checkpoint)?;
+        terminal = Item {
+            result: outcome.result,
+            diagnostics: outcome.diagnostics,
+            continuation: outcome.continuation,
+        };
+    }
+    if terminal.diagnostics.is_empty() && matches!(terminal.result, Ok(true)) {
+        for source in required(d, "locations")?.try_iter()? {
+            terminal = item(&source?)?;
+            if !terminal.diagnostics.is_empty() || !matches!(terminal.result, Ok(true)) {
+                break;
+            }
         }
-        if !matches!(terminal.result, Ok(true)) {
-            break;
-        }
+    }
+    if !terminal.diagnostics.is_empty() {
+        resume = matches!(terminal.result, Ok(true));
     }
     let out = PyDict::new(d.py());
     out.set_item(
@@ -145,6 +170,7 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>>
             .collect::<Vec<_>>(),
     )?;
     out.set_item("resume", resume)?;
+    out.set_item("continuation", terminal.continuation)?;
     match terminal.result {
         Ok(ideal) => out.set_item("ideal", ideal)?,
         Err(error) => out.set_item("error", error.value(d.py()))?,
