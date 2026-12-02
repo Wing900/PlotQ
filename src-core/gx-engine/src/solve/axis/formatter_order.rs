@@ -47,6 +47,30 @@ pub fn visible_integer(locations: &[i128], view: [f64; 2], precision: IntegerPre
     Visible { maximum, view }
 }
 
+/// Floating reduction after the host has completed staged visibility predicates.
+pub fn selected(locations: &[f64], view: [f64; 2]) -> Visible {
+    Visible {
+        maximum: locations.iter().copied().map(f64::abs).reduce(f64::max),
+        view,
+    }
+}
+
+/// Typed integer reduction after staged predicates, without a second comparison.
+pub fn selected_integer(
+    locations: &[i128],
+    view: [f64; 2],
+    precision: IntegerPrecision,
+) -> Visible {
+    Visible {
+        maximum: locations
+            .iter()
+            .map(|&v| precision.wrap(precision.wrap(v).abs()))
+            .max()
+            .map(|v| v as f64),
+        view,
+    }
+}
+
 /// Compute the unbounded decimal exponent before rereading owner power limits.
 pub fn magnitude(
     visible: Visible,

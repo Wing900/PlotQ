@@ -1,4 +1,6 @@
 //! Ephemeral formatter phase products; no Figure/session state or cache.
+#[path = "formatter_protocol/predicate.rs"]
+mod predicate;
 #[path = "formatter_protocol/selection.rs"]
 mod selection;
 use crate::protocol::{required, value};
@@ -69,6 +71,9 @@ fn write_product(out: &Bound<'_, PyDict>, product: Product) -> PyResult<()> {
 
 pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let stage: String = required(d, "stage")?.extract()?;
+    if stage.starts_with("predicate_") {
+        return predicate::query(d, &stage);
+    }
     if stage.starts_with("offset_") || stage.starts_with("order_") {
         return selection::query(d, &stage);
     }

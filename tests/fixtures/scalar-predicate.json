@@ -1,0 +1,7529 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": [
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            20.0,
+            21.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": false,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "error": "RuntimeError",
+        "args": [
+          "predicate callback sentinel"
+        ],
+        "sentinel": true,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            20.0,
+            21.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": false,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "error": "RuntimeError",
+        "args": [
+          "predicate callback sentinel"
+        ],
+        "sentinel": true,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_compute_offset",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            20.0,
+            21.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": false,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "error": "RuntimeError",
+        "args": [
+          "predicate callback sentinel"
+        ],
+        "sentinel": true,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float16",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float16"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            NaN
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            20.0,
+            21.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": false,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": [
+          "overflow encountered in cast",
+          "overflow encountered in cast"
+        ]
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "error": "FloatingPointError",
+        "args": [
+          "overflow encountered in cast"
+        ],
+        "sentinel": false,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "error": "RuntimeError",
+        "args": [
+          "predicate callback sentinel"
+        ],
+        "sentinel": true,
+        "offset": 0,
+        "order": 19,
+        "trace": [
+          "view",
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float32",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float32"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "python",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "none",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-first",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "nan-second",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "replace-owner",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "warn",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "raise",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "call",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    },
+    {
+      "method": "_set_order_of_magnitude",
+      "dtype": "float64",
+      "view_kind": "numpy64",
+      "mutation": "raise",
+      "policy": "ignore",
+      "outcome": {
+        "offset": 0,
+        "order": 0,
+        "trace": [
+          "view"
+        ],
+        "original": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "locations": {
+          "array": [
+            1.0,
+            2.0
+          ],
+          "dtype": "float64"
+        },
+        "same_array": true,
+        "warnings": []
+      }
+    }
+  ]
+}

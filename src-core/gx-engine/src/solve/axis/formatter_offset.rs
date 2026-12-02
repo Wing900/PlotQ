@@ -107,6 +107,17 @@ pub fn candidate(locations: &[f64], view: [f64; 2]) -> CandidateStage {
             maximum = maximum.max(value);
         }
     }
+    extrema(minimum, maximum)
+}
+
+/// Select from a previously prepared visibility product, without comparing twice.
+pub fn candidate_visible(locations: &[f64]) -> CandidateStage {
+    let minimum = locations.iter().copied().fold(f64::INFINITY, f64::min);
+    let maximum = locations.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+    extrema(minimum, maximum)
+}
+
+fn extrema(minimum: f64, maximum: f64) -> CandidateStage {
     if minimum == f64::INFINITY || minimum == maximum || (minimum <= 0.0 && maximum >= 0.0) {
         return CandidateStage {
             candidate: Some(Candidate::Zero),

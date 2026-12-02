@@ -17,9 +17,13 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     let out = PyDict::new(d.py());
     out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
     match stage {
-        "offset_candidate" => {
+        "offset_candidate" | "offset_visible_candidate" => {
             let locations: Vec<f64> = required(d, "locations")?.extract()?;
-            let result = offset::candidate(&locations, required(d, "view")?.extract()?);
+            let result = if stage == "offset_visible_candidate" {
+                offset::candidate_visible(&locations)
+            } else {
+                offset::candidate(&locations, required(d, "view")?.extract()?)
+            };
             out.set_item(
                 "diagnostics",
                 result
@@ -67,7 +71,7 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
             out.set_item("offset", result.value)?;
             out.set_item("numpy_scalar", result.numpy_scalar)?;
         }
-        "order_visible" => {
+        "order_visible" | "order_selected" => {
             let input = required(d, "locations")?;
             let kind: String = input.getattr("dtype")?.getattr("kind")?.extract()?;
             let view = required(d, "view")?.extract()?;
@@ -83,9 +87,17 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
                         kind == "i",
                     )
                     .ok_or_else(|| value("invalid integer storage width"))?;
-                order::visible_integer(&input.extract::<Vec<i128>>()?, view, precision)
+                if stage == "order_selected" {
+                    order::selected_integer(&input.extract::<Vec<i128>>()?, view, precision)
+                } else {
+                    order::visible_integer(&input.extract::<Vec<i128>>()?, view, precision)
+                }
             } else {
-                order::visible(&input.extract::<Vec<f64>>()?, view)
+                if stage == "order_selected" {
+                    order::selected(&input.extract::<Vec<f64>>()?, view)
+                } else {
+                    order::visible(&input.extract::<Vec<f64>>()?, view)
+                }
             };
             out.set_item("empty", visible.maximum.is_none())?;
             out.set_item(

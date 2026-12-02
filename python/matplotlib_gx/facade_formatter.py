@@ -33,10 +33,29 @@ def scalar_set_format(formatter):
         formatter._format = formats['math']
 
 
+def _visible_locations(locations, view):
+    view = tuple(view)
+    order = _stage(stage='predicate_view', view=view)['indices']
+    view = (view[order[0]], view[order[1]])
+    locations = np.asarray(locations)
+    def mask(bound, lower):
+        dtype = np.result_type(locations.dtype, bound)
+        if dtype.kind in 'iub':
+            return _stage(stage='predicate_integer', locations=locations, bound=bound, lower=lower)['product']
+        cast = _stage(stage='predicate_cast', bound=bound, dtype=dtype.name,
+                      weak=type(bound) in (int, float, bool))['product']
+        return _stage(stage='predicate_compare', locations=locations, product=cast, lower=lower)['product']
+    left = mask(view[0], True)
+    right = mask(view[1], False)
+    indices = _stage(stage='predicate_select', left=left, right=right)['indices']
+    return locations[np.asarray(indices, dtype=np.intp)], view
+
+
 def scalar_compute_offset(formatter):
     locations = formatter._locs
     view = formatter.axis.get_view_interval()
-    candidate = _stage(stage='offset_candidate', locations=np.asarray(locations), view=view)
+    locations, view = _visible_locations(locations, view)
+    candidate = _stage(stage='offset_visible_candidate', locations=locations)
     if candidate['zero']:
         formatter.offset = 0
         return
@@ -52,7 +71,8 @@ def scalar_set_order(formatter):
         formatter._orderOfMagnitude = formatter._powerlimits[0]
         return
     view = formatter.axis.get_view_interval()
-    visible = _stage(stage='order_visible', locations=np.asarray(formatter._locs), view=view)
+    locations, view = _visible_locations(formatter._locs, view)
+    visible = _stage(stage='order_selected', locations=locations, view=view)
     if visible['empty']:
         formatter._orderOfMagnitude = 0
         return

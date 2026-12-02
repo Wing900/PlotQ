@@ -47,6 +47,7 @@ mod formatter;
 pub mod formatter_stages;
 pub mod formatter_offset;
 pub mod formatter_order;
+pub mod formatter_predicate;
 pub(crate) mod interval;
 pub use interval::nonsingular as nonsingular_interval;
 mod locator;
