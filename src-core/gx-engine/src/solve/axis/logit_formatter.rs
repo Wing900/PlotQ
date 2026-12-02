@@ -46,51 +46,28 @@ impl LogitFormatter<'_> {
     pub fn format(&self, locations: &[f64], budget: TickBudget) -> Result<LogitLabels, AxisError> {
         budget.check::<String>(locations.len() as u128, "logit labels")?;
         let mut labelled = Vec::new();
-        if self.minor
-            && !locations.iter().all(|&x| {
-                decade(x, self.precision)
-                    || decade(self.precision.round(1.0 - x), self.precision)
-                    || (close_integer(2.0 * x) && (2.0 * x).round_ties_even() == 1.0)
-            })
-            && locations.len() < self.minor_threshold
-        {
-            if locations.len() < self.minor_number {
-                labelled.extend_from_slice(locations);
-            } else {
-                let logit: Vec<_> = locations
-                    .iter()
-                    .map(|x| {
-                        -self
-                            .precision
-                            .ln(self.precision.round(self.precision.round(1.0 / x) - 1.0))
-                    })
-                    .collect();
-                let diff: Vec<_> = logit
-                    .windows(2)
-                    .map(|w| self.precision.round(w[1] - w[0]))
-                    .collect();
-                let mut indices: Vec<_> = (0..locations.len()).collect();
-                let key = |i: usize| {
-                    let left = i.checked_sub(1).map(|j| diff[j]);
-                    let right = diff.get(i).copied();
-                    (
-                        left.unwrap_or(f64::INFINITY)
-                            .min(right.unwrap_or(f64::INFINITY)),
-                        left.unwrap_or(0.0) + right.unwrap_or(0.0),
-                    )
-                };
-                indices.sort_by(|&a, &b| {
-                    let (a0, a1) = key(a);
-                    let (b0, b1) = key(b);
-                    a0.total_cmp(&b0).then_with(|| a1.total_cmp(&b1))
-                });
-                // Python [-0:] selects the entire sequence.
-                let start = if self.minor_number == 0 {
-                    0
+        if self.minor {
+            let ideal = super::logit_numeric::ideal(locations, self.precision, true)
+                .result
+                .map_err(|_| AxisError::NumericLimit {
+                    operation: "logit ideal integer conversion",
+                })?;
+            if !ideal && locations.len() < self.minor_threshold {
+                if locations.len() < self.minor_number {
+                    labelled.extend_from_slice(locations);
                 } else {
-                    indices.len().saturating_sub(self.minor_number)
-                };
-                labelled.extend(indices[start..].iter().map(|&i| locations[i]));
+                    let keys = super::logit_numeric::spacing(locations, self.precision)
+                        .result
+                        .map_err(|_| AxisError::NumericLimit {
+                            operation: "logit selection spacing",
+                        })?;
+                    let indices =
+                        super::logit_selection::select(&keys, locations.len(), self.minor_number)
+                            .map_err(|_| AxisError::NumericLimit {
+                            operation: "logit selection indices",
+                        })?;
+                    labelled.extend(indices.into_iter().map(|index| locations[index]));
+                }
             }
         }
         let labels = locations
