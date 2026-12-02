@@ -11,10 +11,14 @@ Copyright (c) 2002-2011 John D. Hunter; All Rights Reserved.
 The full license is retained in
 [LICENSE-matplotlib.txt](../../solve/axis/LICENSE-matplotlib.txt).
 
-Changes: only the existing frontend numeric grammar is parsed. The tree-based
-general math parser becomes a pure numeric box solver with explicit metric
-policy. Font bytes come from the existing verified TextService; `ttf-parser`
-supplies design metrics, quantized to the unhinted FreeType numerical policy.
-Python callbacks, global font configuration and fallback are absent. Invalid
+Changes: a restricted iterative grammar covers scientific notation, fractions,
+overlines and mixed plain/math spans emitted by standard numeric formatters.
+The box solver consumes explicit metric and font-role declarations. Pinned
+`_mathtext_data.py` tables supply Computer Modern and STIX Sans character
+selection; their source hash is recorded in generated `font_tables.rs`.
+Font bytes and exact glyph resources come from the existing verified
+TextService; `ttf-parser` supplies metrics and kerning quantized to FreeType's
+numeric policy. Declared native fallback follows the selected font family.
+There is no runtime Python MathText parser or separate font cache. Invalid
 syntax, unsupported faces, numeric limits and allocation failures are typed
 errors. Independent official vector output is frozen as Rust fixtures.

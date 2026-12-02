@@ -232,15 +232,17 @@ impl FigureRenderer {
         self.ensure_open()?;
         self.configure_scientific_fonts_impl(fonts)
     }
+    #[pyo3(signature=(text,size_points,family,quad_candidates,fonts=None))]
     fn measure_scientific(
         &mut self,
         text: &str,
         size_points: f64,
         family: &str,
         quad_candidates: Vec<(usize, u32)>,
+        fonts: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<crate::render_labels::scientific::ScientificOutput> {
         self.ensure_open()?;
-        self.measure_scientific_impl(text, size_points, family, quad_candidates)
+        self.measure_scientific_impl(text, size_points, family, quad_candidates, fonts)
     }
     fn font_height_metrics(&mut self, size_points: f64) -> PyResult<(f64, f64, f64)> {
         self.ensure_open()?;

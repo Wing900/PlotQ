@@ -48,13 +48,13 @@ mod glyph;
 mod metrics;
 mod numeric;
 mod raster;
-mod scientific;
 mod rotation;
+mod scientific;
 pub use rotation::TextRotation;
 pub mod line_layout;
-pub mod wrapping;
 mod service;
 mod types;
+pub mod wrapping;
 
 pub use cache::{ShapeCacheStats, ShapeCacheStatus};
 pub use error::TextError;
@@ -70,8 +70,8 @@ pub use raster::{
     RasterStatus,
 };
 pub use scientific::{
-    ScientificError, ScientificExpression, ScientificFamily, ScientificGlyph, ScientificLayout,
-    ScientificMetric, ScientificParameters,
+    ScientificError, ScientificExpression, ScientificFamily, ScientificFontBindings,
+    ScientificGlyph, ScientificLayout, ScientificMetric, ScientificParameters,
 };
 pub use service::{
     DEFAULT_RASTER_BYTES, DEFAULT_SHAPE_CAPACITY, LayoutOutput, TextLimits, TextService,

@@ -1,8 +1,9 @@
 //! CPU restricted scientific text declarations.
+use crate::protocol::required;
 use crate::protocol::value;
 use crate::text_authority::{TextAuthority, style};
 use matplotlib_gx_core::text::ScientificFamily;
-use pyo3::prelude::*;
+use pyo3::{prelude::*, types::PyDict};
 pub(crate) type ScientificGlyphs = Vec<(u32, u16, f64, f64, f64, usize)>;
 pub(crate) type ScientificOutput = (f64, f64, f64, ScientificGlyphs, Vec<[f64; 4]>, u64);
 pub(crate) fn vector_output(
@@ -32,6 +33,33 @@ pub(crate) fn vector_output(
         generation,
     ))
 }
+pub(crate) fn scientific_product(
+    service: &mut matplotlib_gx_core::text::TextService,
+    text: &str,
+    style: matplotlib_gx_core::text::TextStyle,
+    family: ScientificFamily,
+    candidates: &[(usize, char)],
+    fonts: Option<&Bound<'_, PyDict>>,
+) -> PyResult<matplotlib_gx_core::text::ScientificLayout> {
+    match service.layout_scientific_candidates(text, style, family, candidates) {
+        Err(matplotlib_gx_core::text::ScientificError::UnsupportedSyntax) => {}
+        result => return result.map_err(value),
+    }
+    let fonts = fonts.ok_or_else(|| value("mixed math text requires declared font roles"))?;
+    let default: String = required(fonts, "default")?.extract()?;
+    let fallback: Option<String> = required(fonts, "fallback")?.extract()?;
+    let mut bindings =
+        matplotlib_gx_core::text::ScientificFontBindings::new(&default, fallback.as_deref())
+            .map_err(value)?;
+    let faces: std::collections::HashMap<String, usize> = required(fonts, "faces")?.extract()?;
+    for (name, position) in faces {
+        bindings.bind(&name, position).map_err(value)?;
+    }
+    service
+        .layout_scientific_resources(text, style, family, candidates, &bindings)
+        .map_err(value)
+}
+
 impl TextAuthority {
     pub(crate) fn measure_scientific_impl(
         &mut self,
@@ -40,6 +68,7 @@ impl TextAuthority {
         size: f64,
         family: &str,
         quad_candidates: Vec<(usize, u32)>,
+        fonts: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<ScientificOutput> {
         let family: ScientificFamily = family.parse().map_err(value)?;
         let candidates = quad_candidates
@@ -50,12 +79,12 @@ impl TextAuthority {
                     .ok_or_else(|| value("invalid metrics codepoint"))
             })
             .collect::<PyResult<Vec<_>>>()?;
-        let output = self
+        let service = self
             .service
             .as_mut()
-            .ok_or_else(|| value("Figure fonts not configured"))?
-            .layout_scientific_candidates(text, style(size, dpi), family, &candidates)
-            .map_err(value)?;
+            .ok_or_else(|| value("Figure fonts not configured"))?;
+        let output =
+            scientific_product(service, text, style(size, dpi), family, &candidates, fonts)?;
         vector_output(output, self.generation)
     }
 }

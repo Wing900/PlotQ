@@ -1,0 +1,11 @@
+{
+  "vectors": 804,
+  "glyphs": 4332,
+  "exact_face_identity": true,
+  "python_math_parser_calls": 0,
+  "mixed_font_draw_cases": 48,
+  "repeated_draw_pixel_identity": true,
+  "python_glyph_loop_calls": 0,
+  "native_sha256": "0395e11052d6d5125ae43dc03a5b2c3bff12db48948d88241f8eed8aaf7dae2c",
+  "oracle_sha256": "706bf01fe087d737c88d7073935c6e121e4c3eb4faa1d7c6f46624218e675aa1"
+}

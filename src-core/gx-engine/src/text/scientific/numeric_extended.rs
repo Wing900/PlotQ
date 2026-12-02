@@ -49,10 +49,10 @@ impl Resources for NumericResources<'_> {
     }
     fn kern(
         &mut self,
-        _left: &ScientificGlyph,
-        _right: &ScientificGlyph,
+        left: &ScientificGlyph,
+        right: &ScientificGlyph,
     ) -> Result<f64, ScientificError> {
-        Ok(0.)
+        Ok(self.face.kerning(left.glyph_id, right.glyph_id))
     }
 }
 

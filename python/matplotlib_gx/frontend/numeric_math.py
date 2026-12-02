@@ -64,11 +64,11 @@ def declarations(identity_cache):
     return records, chains
 
 
-def layout(text, prop, native, quad_chains):
+def layout(text, prop, native, quad_chains, fonts=None):
     family = prop.get_math_fontfamily()
     try:
         width, height, depth, glyphs, rules, generation = native.measure_scientific(
-            text, prop.get_size_in_points(), family, quad_chains[family])
+            text, prop.get_size_in_points(), family, quad_chains[family], fonts)
     except (ValueError, KeyError) as error:
         raise UnsupportedProfileError(f"GX numeric scientific layout: {error}") from error
     return VectorParse(width, height, depth, glyphs, rules, generation)

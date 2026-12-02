@@ -5,15 +5,15 @@
 //! Metric policy is explicit so native font-set declarations can preserve
 //! math-font-family behavior independently of the actual regular glyph face.
 
-mod boxes;
-mod composition;
+pub(crate) mod boxes;
+pub(crate) mod composition;
 mod numeric_extended;
-mod syntax;
+pub(crate) mod syntax;
 pub(crate) use numeric_extended::layout as layout_extended_default;
 mod family;
 mod grammar;
 mod layout;
-mod metrics;
+pub(crate) mod metrics;
 
 use super::TextError;
 pub use family::ScientificFamily;
@@ -63,3 +63,7 @@ mod tests;
 
 #[cfg(test)]
 mod extended_tests;
+
+pub(crate) mod font_bindings;
+pub(crate) mod font_selection;
+pub use font_bindings::ScientificFontBindings;

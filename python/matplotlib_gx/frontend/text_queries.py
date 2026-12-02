@@ -16,8 +16,8 @@ class TextQueries:
     def font_height_metrics(self, size):
         return self.session.font_height_metrics(size, self.dpi)
 
-    def measure_scientific(self, text, size, family, candidates):
-        return self.session.measure_scientific(text, size, self.dpi, family, candidates)
+    def measure_scientific(self, text, size, family, candidates, fonts=None):
+        return self.session.measure_scientific(text, size, self.dpi, family, candidates, fonts)
 
     def layout_text(self, description):
         return self.session.layout_text(description, self.dpi)

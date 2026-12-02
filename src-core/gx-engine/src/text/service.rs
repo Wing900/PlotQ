@@ -27,6 +27,7 @@
 
 mod explicit;
 mod scientific_extended;
+mod scientific_mixed;
 
 use std::sync::Arc;
 
@@ -233,6 +234,21 @@ impl TextService {
         family: super::scientific::ScientificFamily,
         quad_candidates: &[(usize, char)],
     ) -> Result<super::scientific::ScientificLayout, super::scientific::ScientificError> {
+        let parameters = self.scientific_parameters(style, family, quad_candidates)?;
+        match self.layout_scientific(text, style, parameters) {
+            Err(super::scientific::ScientificError::UnsupportedSyntax) => {
+                self.layout_extended_default(text, style, family, parameters)
+            }
+            result => result,
+        }
+    }
+
+    fn scientific_parameters(
+        &mut self,
+        style: TextStyle,
+        family: super::scientific::ScientificFamily,
+        quad_candidates: &[(usize, char)],
+    ) -> Result<super::scientific::ScientificParameters, super::scientific::ScientificError> {
         use super::scientific::{NumericFace, ScientificError, ScientificMetric};
         let quad = if family.needs_quad_face() {
             let mut advance = None;
@@ -270,13 +286,7 @@ impl TextService {
         } else {
             ScientificMetric::Em(1.0)
         };
-        let parameters = family.parameters(quad);
-        match self.layout_scientific(text, style, parameters) {
-            Err(super::scientific::ScientificError::UnsupportedSyntax) => {
-                self.layout_extended_default(text, style, family, parameters)
-            }
-            result => result,
-        }
+        Ok(family.parameters(quad))
     }
 
     /// Font-wide OS/2 typographic metrics, falling back to hhea, in pixels.

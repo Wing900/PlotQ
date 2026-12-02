@@ -16,6 +16,7 @@ def layout(artist, renderer):
     family = artist.get_fontproperties().get_math_fontfamily()
     description = dict(lines=prepared, size=artist.get_fontsize(), family=family,
         quad_candidates=renderer.scientific_quad_chains[family],
+        scientific_fonts=renderer.scientific_fonts,
         angle=artist.get_rotation(), ha=artist.get_horizontalalignment(),
         va=artist.get_verticalalignment(), malign=artist._get_multialignment(),
         mode=artist.get_rotation_mode(),

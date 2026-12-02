@@ -53,6 +53,10 @@ impl TextAuthority {
                     .ok_or_else(|| value("invalid metric character"))
             })
             .collect::<PyResult<Vec<_>>>()?;
+        let fonts = d
+            .get_item("scientific_fonts")?
+            .map(|value| value.cast_into::<PyDict>())
+            .transpose()?;
         let options = crate::text_layout_options::decode(d)?;
         let text_style = style(size, dpi);
         let service = self
@@ -73,9 +77,14 @@ impl TextAuthority {
                 });
                 scientific.push(None);
             } else if *math {
-                let product = service
-                    .layout_scientific_candidates(text, text_style, family, &candidates)
-                    .map_err(value)?;
+                let product = crate::text_scientific_protocol::scientific_product(
+                    service,
+                    text,
+                    text_style,
+                    family,
+                    &candidates,
+                    fonts.as_ref(),
+                )?;
                 measured.push(LineMeasurement {
                     width: product.width,
                     height: product.height,

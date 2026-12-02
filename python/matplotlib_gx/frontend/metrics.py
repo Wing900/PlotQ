@@ -45,7 +45,7 @@ class MetricsRenderer(RendererBase):
 
     def numeric_math(self, s, prop):
         from .numeric_math import layout
-        return layout(s, prop, self.native, self.scientific_quad_chains)
+        return layout(s, prop, self.native, self.scientific_quad_chains, self.scientific_fonts)
 
     def points_to_pixels(self, points):
         return points * self.dpi / 72.0

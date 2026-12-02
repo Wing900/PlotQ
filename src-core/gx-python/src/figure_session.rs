@@ -222,6 +222,7 @@ impl NativeFigureSession {
         crate::text_authority::borrow_text(&text)?.font_height_metrics_impl(size_points, dpi)
     }
     #[cfg(feature = "text")]
+    #[pyo3(signature=(text,size_points,dpi,family,quad_candidates,fonts=None))]
     fn measure_scientific(
         &self,
         text: &str,
@@ -229,6 +230,7 @@ impl NativeFigureSession {
         dpi: f64,
         family: &str,
         quad_candidates: Vec<(usize, u32)>,
+        fonts: Option<&Bound<'_,PyDict>>,
     ) -> PyResult<crate::text_scientific_protocol::ScientificOutput> {
         let owner = self.text_authority()?;
         crate::text_authority::borrow_text(&owner)?.measure_scientific_impl(
@@ -237,6 +239,7 @@ impl NativeFigureSession {
             size_points,
             family,
             quad_candidates,
+            fonts,
         )
     }
     #[cfg(feature = "text")]

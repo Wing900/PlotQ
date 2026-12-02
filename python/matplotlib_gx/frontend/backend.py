@@ -69,11 +69,12 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
             raise UnsupportedProfileError("GX initial Figure background requires opaque alpha")
         self._gx_renderer.configure_target(width, height, self.figure.dpi, background,
                                            self._gx_font, self._gx_font_hash)
-        from .numeric_math import declarations
-        metric_fonts, quad_chains = declarations(self._gx_metric_font_identities)
+        from .scientific_fonts import extended_declarations
+        metric_fonts, quad_chains, scientific_fonts = extended_declarations(self._gx_metric_font_identities)
         self._gx_renderer.configure_scientific_fonts(metric_fonts)
         metric_signature = (tuple(metric_fonts),
-                            tuple((family, tuple(chain)) for family, chain in quad_chains.items()))
+                            tuple((family, tuple(chain)) for family, chain in quad_chains.items()),
+                            tuple(sorted(scientific_fonts["faces"].items())),scientific_fonts["default"],scientific_fonts["fallback"])
         if metric_signature != self._gx_metric_signature:
             # Matplotlib's metrics memo keys on renderer identity. Rotate that
             # identity with the native resource policy, retaining it otherwise.
@@ -86,6 +87,7 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
             self._gx_metrics = MetricsRenderer(queries, width, height, self.figure.dpi, self._gx_font)
             self._gx_metrics.canvas = self
         self._gx_metrics.scientific_quad_chains = quad_chains
+        self._gx_metrics.scientific_fonts = scientific_fonts
         return self._gx_metrics
 
     def get_renderer(self):
