@@ -61,6 +61,31 @@ impl ColorTable {
 #[pymethods]
 impl ColorTable {
     #[staticmethod]
+    fn update_extremes(
+        mut array: numpy::PyReadwriteArray2<'_, f64>,
+        sentinels: &Bound<'_, PyDict>,
+    ) -> PyResult<()> {
+        let mut array = array.as_array_mut();
+        if array.ncols() != 4 || array.nrows() < 4 {
+            return Err(error("colormap requires RGBA rows and sentinels"));
+        }
+        let count = array.nrows() - 3;
+        let colors: Vec<[f64; 4]> = array
+            .rows()
+            .into_iter()
+            .take(count)
+            .map(|r| [r[0], r[1], r[2], r[3]])
+            .collect();
+        let table = table::listed(count, &colors, extremes(sentinels)?).map_err(error)?;
+        for i in count..count + 3 {
+            for j in 0..4 {
+                array[[i, j]] = table.rows()[i][j];
+            }
+        }
+        Ok(())
+    }
+
+    #[staticmethod]
     fn listed(
         count: usize,
         colors: PyReadonlyArray2<'_, f64>,

@@ -1,0 +1,9 @@
+{
+  "file": "matplotlib/colorizer.py",
+  "methods": {
+    "Colorizer.to_rgba": "from matplotlib_gx.facade_color import to_rgba\nreturn to_rgba(self, x, alpha, bytes, norm)",
+    "Colorizer._pass_image_data": "from matplotlib_gx.facade_color import image_rgba\nreturn image_rgba(x, alpha, bytes, norm)",
+    "Colorizer.autoscale": "from matplotlib_gx.facade_color import colorizer_autoscale\nreturn colorizer_autoscale(self, A)",
+    "Colorizer.autoscale_None": "from matplotlib_gx.facade_color import colorizer_autoscale\nreturn colorizer_autoscale(self, A, missing=True)"
+  }
+}

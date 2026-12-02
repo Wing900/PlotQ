@@ -160,6 +160,169 @@
           "source_sha256": "c2b9e0d1e6e5f4730271cb6c264f84531d85eefd90fcabdfcf3ef15875defd09"
         }
       }
+    },
+    {
+      "path": "matplotlib/text.py",
+      "sha256": "0e1f015d7843f27af6cbe909bbce36dc8f602fcf3ae07df6c3e33ae54caf0b9b",
+      "symbols": {
+        "Text._get_layout": {
+          "line": 416,
+          "end_line": 601,
+          "source_sha256": "4c79896b10ada77680332682d777c57902f6c7031e324e1e4758c58b29360366"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/colors.py",
+      "sha256": "ef4173f9e8310bc75714e32c3855719c27916c6c651b5c94e39f00163842cf04",
+      "symbols": {
+        "Colormap.__call__": {
+          "line": 764,
+          "end_line": 790,
+          "source_sha256": "57ea645aff4c20a4e575e483b76ad46632444be5f22f51ca9af09c1304bdc58e"
+        },
+        "Colormap._get_rgba_and_mask": {
+          "line": 792,
+          "end_line": 859,
+          "source_sha256": "da94f7298d0fab563d7cd7a5073abb6274a4dd86deea35afcdd0df15ae80672a"
+        },
+        "Colormap._update_lut_extremes": {
+          "line": 954,
+          "end_line": 964,
+          "source_sha256": "9a3fb132553754d688ad0c064de316cbe3143b96bbedd2acd1a6d3c01a4b5360"
+        },
+        "ListedColormap._init": {
+          "line": 1374,
+          "end_line": 1380,
+          "source_sha256": "7475244e5e8d020f22ee5328cdaee5cd26d8f1022cad9b8f5120a856ac81bc50"
+        },
+        "LinearSegmentedColormap._init": {
+          "line": 1172,
+          "end_line": 1186,
+          "source_sha256": "27cfe77d20e6e18f00cf5b9592e1970fad7666d6c7b26034703a4a716c97c296"
+        },
+        "LinearSegmentedColormap.set_gamma": {
+          "line": 1188,
+          "end_line": 1191,
+          "source_sha256": "1a6ded941f590c63aff3ac8985e5fdf34db98fa93cff3e4a3f65db6878e77a91"
+        },
+        "Normalize.__call__": {
+          "line": 2536,
+          "end_line": 2564,
+          "source_sha256": "6dd0300689e29c6da66f90bd2f977a3019e80f965dca946dbb56a2d5cbc84437"
+        },
+        "Normalize.inverse": {
+          "line": 2566,
+          "end_line": 2585,
+          "source_sha256": "aa96fe1b4b96ea3e864ceb6ea2eb2f8751539e6d994a58d9e2a9d3029c55eced"
+        },
+        "Normalize.autoscale": {
+          "line": 2587,
+          "end_line": 2594,
+          "source_sha256": "203d9bf7352b7dfb4ed2d567996d5665b4e17f8f96756f28320399285420baac"
+        },
+        "Normalize.autoscale_None": {
+          "line": 2596,
+          "end_line": 2608,
+          "source_sha256": "f5f16d30571f2e45923d350838bb79e3d36b0f82e0bd00d7ccc2324cb872f397"
+        },
+        "TwoSlopeNorm.autoscale_None": {
+          "line": 2680,
+          "end_line": 2692,
+          "source_sha256": "4aa1e4e59663f8ca89062b5fee677ebafd1e44c90369b7054c03ed3373ea7157"
+        },
+        "TwoSlopeNorm.__call__": {
+          "line": 2694,
+          "end_line": 2710,
+          "source_sha256": "20387ec12ce09846fe7500da094159679a425753b7cfdd8ccc607661fa5161a7"
+        },
+        "TwoSlopeNorm.inverse": {
+          "line": 2712,
+          "end_line": 2720,
+          "source_sha256": "760838a4b1d31a1850366ad3cc4a0e471ec720d7c68b9e175295fea58c5d9a84"
+        },
+        "CenteredNorm.autoscale": {
+          "line": 2775,
+          "end_line": 2781,
+          "source_sha256": "e7a1af8af55eb8d56b692f484cf32a5a7143d55fb7d55ebaa15b74655e3e5168"
+        },
+        "CenteredNorm.autoscale_None": {
+          "line": 2783,
+          "end_line": 2787,
+          "source_sha256": "f70613c414a82692d062918ac40047632b30009d4917b961b819d050c4ae5bea"
+        },
+        "PowerNorm.__call__": {
+          "line": 3160,
+          "end_line": 3186,
+          "source_sha256": "f82bde54672f801234e5a5c7e8f718e97e74fdf57c7aec1ec8817cf8a93435e2"
+        },
+        "PowerNorm.inverse": {
+          "line": 3188,
+          "end_line": 3205,
+          "source_sha256": "e9fa87d241d2bd560165ceaf120836577f8086c76ba95e44c7a94d4e04b744f7"
+        },
+        "BoundaryNorm.__call__": {
+          "line": 3285,
+          "end_line": 3325,
+          "source_sha256": "8fe832658a0793c8c175771d073eb5599bee191f9b4f1f73251a1ac27a947680"
+        },
+        "NoNorm.__call__": {
+          "line": 3343,
+          "end_line": 3346,
+          "source_sha256": "31ddea7b8410955ef8ff97aa9b41b5c67814e3d3da9678069ef1a091263afa38"
+        },
+        "NoNorm.inverse": {
+          "line": 3348,
+          "end_line": 3351,
+          "source_sha256": "3810e936e8ff6632d6e4471880eabe095a65ad2fd8102d78d65d92d165859e47"
+        },
+        "_make_norm_from_scale.ScaleNorm.__call__": {
+          "line": 2942,
+          "end_line": 2961,
+          "source_sha256": "87aeae8003e0097ed8ee514f5b8d7d0f0f7f6bbffb8894295b2de1a459382117"
+        },
+        "_make_norm_from_scale.ScaleNorm.inverse": {
+          "line": 2963,
+          "end_line": 2978,
+          "source_sha256": "8d8e95ce1ee6cb3da21c0a4f10fa3678dd79d8f06c19988d12154fb21bc08615"
+        },
+        "_make_norm_from_scale.ScaleNorm.autoscale_None": {
+          "line": 2980,
+          "end_line": 2985,
+          "source_sha256": "9edc138d7c09551b25e5767b29f7806826884645aa2d007ef28f8990932441b8"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/colorizer.py",
+      "sha256": "f96873348d3e895b9cb46ef61d29fa0a19b2eb4f28d2ad890762d80b76b77868",
+      "symbols": {
+        "Colorizer.to_rgba": {
+          "line": 108,
+          "end_line": 147,
+          "source_sha256": "01bc402c851979cb7e931ea6652fbbaad66843383954ccb1375f9377797832eb"
+        },
+        "Colorizer._pass_image_data": {
+          "line": 149,
+          "end_line": 190,
+          "source_sha256": "3d6ba2533bb4a4de8fdf5e496423ab2eddf161583ad5829d16b6f706066ecf71"
+        },
+        "Colorizer.autoscale": {
+          "line": 192,
+          "end_line": 201,
+          "source_sha256": "35abf476579119651a039998676defaa29d633580e85506c33cb7a56877558f9"
+        },
+        "Colorizer.autoscale_None": {
+          "line": 203,
+          "end_line": 212,
+          "source_sha256": "3f0f75213ef581265f8ec1a03287925804d983f1f38d46152cadae870790f542"
+        },
+        "_ColorizerInterface.to_rgba": {
+          "line": 328,
+          "end_line": 358,
+          "source_sha256": "76a89f2c091b2daf17906c1ff2662ad527794062e37bc5aab174c044b8586f3d"
+        }
+      }
     }
   ]
 }

@@ -9,6 +9,7 @@ import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
+from matplotlib_facade_build import resolve_symbol
 
 
 TARGETS = {
@@ -29,6 +30,23 @@ TARGETS = {
     },
     'matplotlib/axes/_base.py': {'_AxesBase': ['_update_title_position']},
     'matplotlib/spines.py': {'Spine': ['get_window_extent']},
+    'matplotlib/text.py': {'Text': ['_get_layout']},
+    'matplotlib/colors.py': {
+        'Colormap': ['__call__', '_get_rgba_and_mask', '_update_lut_extremes'],
+        'ListedColormap': ['_init'],
+        'LinearSegmentedColormap': ['_init', 'set_gamma'],
+        'Normalize': ['__call__', 'autoscale', 'autoscale_None', 'inverse'],
+        'TwoSlopeNorm': ['__call__', 'autoscale_None', 'inverse'],
+        'CenteredNorm': ['autoscale', 'autoscale_None'],
+        'PowerNorm': ['__call__', 'inverse'],
+        'BoundaryNorm': ['__call__'],
+        'NoNorm': ['__call__', 'inverse'],
+        '_make_norm_from_scale.ScaleNorm': ['__call__', 'autoscale_None', 'inverse'],
+    },
+    'matplotlib/colorizer.py': {
+        'Colorizer': ['to_rgba', '_pass_image_data', 'autoscale', 'autoscale_None'],
+        '_ColorizerInterface': ['to_rgba'],
+    },
 }
 
 
@@ -47,14 +65,13 @@ def main():
         lines = source.splitlines(keepends=True)
         tree = ast.parse(source)
         found = {}
-        for cls in tree.body:
-            if not isinstance(cls, ast.ClassDef) or cls.name not in classes:
-                continue
+        for class_name in classes:
+            cls = resolve_symbol(tree, class_name)
             for node in cls.body:
-                if isinstance(node, ast.FunctionDef) and node.name in classes[cls.name]:
+                if isinstance(node, ast.FunctionDef) and node.name in classes[class_name]:
                     start = min([node.lineno, *[d.lineno for d in node.decorator_list]])
                     segment = ''.join(lines[start-1:node.end_lineno]).encode('utf-8')
-                    found[f'{cls.name}.{node.name}'] = dict(
+                    found[f'{class_name}.{node.name}'] = dict(
                         line=start, end_line=node.end_lineno,
                         source_sha256=hashlib.sha256(segment).hexdigest())
         expected = {f'{cls}.{method}' for cls, methods in classes.items() for method in methods}

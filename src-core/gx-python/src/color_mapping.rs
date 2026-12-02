@@ -1,11 +1,12 @@
 //! CPU-owned ScalarMappable computation, independent of rendering sessions.
+mod normalization;
 mod rgb;
 use matplotlib_gx_core::color::{
     ColorError, ColorLut, Float16, Lookup, NormKind, NormSpec, Precision, Sample,
 };
 use numpy::{PyArray2, PyReadonlyArray2, PyReadonlyArrayDyn};
 use pyo3::{
-    exceptions::{PyTypeError, PyValueError},
+    exceptions::{PyTypeError, PyValueError, PyZeroDivisionError},
     prelude::*,
     types::PyDict,
 };
@@ -17,6 +18,8 @@ fn error(value: impl std::fmt::Display) -> PyErr {
 fn color_error(value: ColorError) -> PyErr {
     if value == ColorError::Unscaled {
         PyTypeError::new_err(value.to_string())
+    } else if value == ColorError::ZeroDivision {
+        PyZeroDivisionError::new_err(value.to_string())
     } else {
         error(value)
     }
@@ -65,14 +68,17 @@ fn required<'py>(dict: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, Py
 struct Source {
     samples: Vec<Sample>,
     indices: Option<Vec<i128>>,
+    precision: Precision,
 }
 impl Source {
     fn read(data: &Bound<'_, PyAny>, mask: &Bound<'_, PyAny>) -> PyResult<Self> {
         let mut samples = Vec::new();
         let mut indices = None;
+        let mut precision = Precision::F64;
         macro_rules! floats {
             ($type:ty, $precision:expr) => {
                 if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, $type>>() {
+                    precision = $precision;
                     samples.extend(array.as_array().iter().map(|&v| Sample {
                         value: v as f64,
                         masked: false,
@@ -87,6 +93,7 @@ impl Source {
         macro_rules! integers {
             ($type:ty, $precision:expr) => {
                 if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, $type>>() {
+                    precision = $precision;
                     let values = array.as_array();
                     indices = Some(values.iter().map(|&v| v as i128).collect());
                     samples.extend(values.iter().map(|&v| Sample {
@@ -101,6 +108,7 @@ impl Source {
             };
         }
         let half = if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, Float16>>() {
+            precision = Precision::F16;
             samples.extend(array.as_array().iter().map(|&value| Sample {
                 value: value.to_f64(),
                 masked: false,
@@ -141,7 +149,11 @@ impl Source {
                 sample.masked = *masked;
             }
         }
-        Ok(Self { samples, indices })
+        Ok(Self {
+            samples,
+            indices,
+            precision,
+        })
     }
 }
 
@@ -197,13 +209,16 @@ pub(crate) struct ScalarMapping {
 #[pymethods]
 impl ScalarMapping {
     #[staticmethod]
+    #[pyo3(signature = (data, mask, alpha, masked_array, bytes=false, norm=true))]
     fn rgb(
         data: &Bound<'_, PyAny>,
         mask: &Bound<'_, PyAny>,
         alpha: PyReadonlyArrayDyn<'_, f64>,
         masked_array: bool,
+        bytes: bool,
+        norm: bool,
     ) -> PyResult<rgb::RgbMapping> {
-        rgb::RgbMapping::create(data, mask, alpha, masked_array)
+        rgb::RgbMapping::create(data, mask, alpha, masked_array, bytes, norm)
     }
     #[staticmethod]
     fn prepare(data: &Bound<'_, PyAny>, mask: &Bound<'_, PyAny>) -> PyResult<ScalarSource> {
@@ -331,6 +346,44 @@ pub(crate) struct ScalarSource {
 
 #[pymethods]
 impl ScalarSource {
+    fn lookup<'py>(
+        &self,
+        py: Python<'py>,
+        lut: PyReadonlyArray2<'py, f64>,
+        alpha: PyReadonlyArrayDyn<'py, f64>,
+        bytes: bool,
+    ) -> PyResult<(Bound<'py, PyAny>, Bound<'py, numpy::PyArray1<bool>>)> {
+        normalization::lookup(py, &self.source, lut, alpha, bytes)
+    }
+
+    #[pyo3(signature = (config, inverse=false, scalar=false))]
+    fn normalize(
+        &self,
+        config: &Bound<'_, PyDict>,
+        inverse: bool,
+        scalar: bool,
+    ) -> PyResult<normalization::Normalized> {
+        normalization::Normalized::create(&self.source, config, inverse, scalar)
+    }
+    fn centered_halfrange(&self, center: f64) -> PyResult<Option<f64>> {
+        if self.source.samples.is_empty() {
+            return Err(error(
+                "zero-size array to reduction operation minimum which has no identity",
+            ));
+        }
+        let any = self.source.samples.iter().any(|sample| !sample.masked);
+        if !any {
+            return Ok(None);
+        }
+        let spec = NormSpec {
+            kind: NormKind::Centered { center },
+            vmin: None,
+            vmax: None,
+            clip: false,
+        };
+        let (lo, hi) = spec.resolve_bounds(&self.source.samples);
+        Ok(Some((hi.unwrap_or(center) - lo.unwrap_or(center)) / 2.))
+    }
     fn resolve_limits(&self, config: &Bound<'_, PyDict>) -> PyResult<(Option<f64>, Option<f64>)> {
         Ok(norm(config)?.resolve_bounds(&self.source.samples))
     }

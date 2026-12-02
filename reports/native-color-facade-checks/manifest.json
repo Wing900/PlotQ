@@ -1,0 +1,20 @@
+{
+  "direct": {
+    "exit_code": 0,
+    "script": "native_color_facade.py",
+    "site": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\color-facade-site"
+  },
+  "static": {
+    "exit_code": 0,
+    "script": "native_color_source_facade.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-facade\\site-v4"
+  },
+  "gx_wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\color-facade-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "bcf842be83f87ba84568c34306490e05630a00d0a1498824371c466b93df9186",
+  "fixture_sha256": "9facbbcb02ba6f4d1158c0e6a3ea4ca1f9b83f32a08e2c85877b360f36e27a95",
+  "fixed_api_cases": 106,
+  "rgb_modes": 64,
+  "source_manifest": "source-build.json",
+  "core": "cargo test --locked -p matplotlib-gx-core --lib color:: \u2014 4 passed",
+  "clippy": "CPU bridge --no-deps -D warnings passed"
+}

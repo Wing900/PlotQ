@@ -1,0 +1,8204 @@
+{
+  "upstream": "3.11.2",
+  "numpy": "2.5.4",
+  "cases": [
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.1666259765625,
+        0.0,
+        0.333251953125,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float16"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.19970703125,
+        -2.0,
+        -0.19970703125,
+        4.0,
+        5.201171875
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.19970703125,
+        -2.0,
+        -0.19970703125,
+        4.0,
+        5.201171875
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.1666666716337204,
+        0.0,
+        0.3333333432674408,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float32"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2000000178813934,
+        -2.0,
+        -0.19999992847442627,
+        4.0,
+        5.200000286102295
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2000000178813934,
+        -2.0,
+        -0.19999992847442627,
+        4.0,
+        5.200000286102295
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.16666666666666666,
+        0.0,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.3333333333333333,
+        0.5,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2,
+        -2.0,
+        -0.20000000000000018,
+        4.0,
+        5.199999999999999
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "Normalize",
+      "args": [
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2,
+        -2.0,
+        -0.20000000000000018,
+        4.0,
+        5.199999999999999
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.1666259765625,
+        0.0,
+        0.46337890625,
+        0.61572265625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float16"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.46337890625,
+        0.61572265625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float16"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.19921875,
+        -2.0,
+        -0.92578125,
+        4.0,
+        5.7890625
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float16"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.19921875,
+        -2.0,
+        -0.92578125,
+        4.0,
+        5.7890625
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float16"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.1666666716337204,
+        0.0,
+        0.46346306800842285,
+        0.6155722141265869,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float32"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.46346306800842285,
+        0.6155722141265869,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float32"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.200000047683716,
+        -2.0,
+        -0.9255613088607788,
+        4.0,
+        5.785156726837158
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float32"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.200000047683716,
+        -2.0,
+        -0.9255613088607788,
+        4.0,
+        5.785156726837158
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float32"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -0.16666666666666666,
+        0.0,
+        0.4634630567719698,
+        0.6155722066724582,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0.0,
+        1.0,
+        0.4634630567719698,
+        0.6155722066724582,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2,
+        -2.0,
+        -0.9255613703665173,
+        4.0,
+        5.785155941266629
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "PowerNorm",
+      "args": [
+        0.7,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -3.2,
+        -2.0,
+        -0.9255613703665173,
+        4.0,
+        5.785155941266629
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.7998046875,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float16",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.199951171875,
+        0.0,
+        0.300048828125,
+        1.0,
+        1.2001953125
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.7998046875,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.7999999523162842,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float32",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.20000000298023224,
+        0.0,
+        0.30000001192092896,
+        1.0,
+        1.2000000476837158
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.7999999523162842,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        0.0,
+        0.5,
+        0.625,
+        1.0
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": false,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.8,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "TwoSlopeNorm",
+      "args": [
+        0,
+        -2,
+        4
+      ],
+      "dtype": "float64",
+      "inverse": true,
+      "clip": true,
+      "input": [
+        -0.2,
+        0.0,
+        0.3,
+        1.0,
+        1.2
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -Infinity,
+        -2.0,
+        -0.8,
+        4.0,
+        Infinity
+      ],
+      "result_mask": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "float64"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -1,
+        5,
+        2,
+        4,
+        5
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float16",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0,
+        4,
+        2,
+        4,
+        4
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -1,
+        5,
+        2,
+        4,
+        5
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float32",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0,
+        4,
+        2,
+        4,
+        4
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": false,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        -1,
+        5,
+        2,
+        4,
+        5
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "norm",
+      "name": "BoundaryNorm",
+      "args": [
+        [
+          -2,
+          0,
+          1,
+          4
+        ],
+        5
+      ],
+      "dtype": "float64",
+      "inverse": false,
+      "clip": true,
+      "input": [
+        -3.0,
+        -2.0,
+        0.0,
+        1.0,
+        4.0
+      ],
+      "mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result": [
+        0,
+        4,
+        2,
+        4,
+        4
+      ],
+      "result_mask": [
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "result_dtype": "int16"
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.7001953125
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.7001953125
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.7001953125
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.7001953125
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float16",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.0
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            50,
+            127,
+            229,
+            101
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float16",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            50,
+            127,
+            229,
+            101
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.0999755859375,
+            0.300048828125,
+            0.7001953125,
+            0.7998046875
+          ],
+          [
+            0.199951171875,
+            0.5,
+            0.89990234375,
+            0.39990234375
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.699999988079071
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.699999988079071
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.699999988079071
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.699999988079071
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float32",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.10000000149011612,
+            0.30000001192092896,
+            0.699999988079071,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.5,
+            0.8999999761581421,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.7
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.7
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.7
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.7
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7
+          ],
+          [
+            0.2,
+            0.5,
+            0.9
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": true,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.0
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "float64",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            0,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            0.1,
+            0.3,
+            0.7,
+            0.8
+          ],
+          [
+            0.2,
+            0.5,
+            0.9,
+            0.4
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.6980392336845398
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.6980392336845398
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.6980392336845398
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.6980392336845398
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            178
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.6980392336845398
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.0
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.6980392336845398
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            178
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178
+          ],
+          [
+            51,
+            127,
+            229
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false
+          ],
+          [
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921729326248,
+            0.2980392277240753,
+            0.6980392336845398,
+            0.800000011920929
+          ],
+          [
+            0.20000000298023224,
+            0.49803921580314636,
+            0.8980392217636108,
+            0.4000000059604645
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float32",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": true,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": false,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": true,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            false,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": false,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921568627451,
+            76.0,
+            0.6980392156862745,
+            0.0
+          ],
+          [
+            0.2,
+            0.4980392156862745,
+            0.8980392156862745,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": false,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            0.09803921568627451,
+            76.0,
+            0.6980392156862745,
+            0.0
+          ],
+          [
+            0.2,
+            0.4980392156862745,
+            0.8980392156862745,
+            0.4
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "float64",
+      "identity": false,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": true,
+      "norm": false,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": true,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    },
+    {
+      "kind": "rgb",
+      "dtype": "uint8",
+      "masked": true,
+      "bytes": true,
+      "norm": true,
+      "input": [
+        [
+          [
+            25,
+            76,
+            178,
+            204
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "result_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ],
+      "result_dtype": "uint8",
+      "identity": true,
+      "source": [
+        [
+          [
+            25,
+            76,
+            178,
+            0
+          ],
+          [
+            51,
+            127,
+            229,
+            102
+          ]
+        ]
+      ],
+      "source_mask": [
+        [
+          [
+            false,
+            true,
+            false,
+            false
+          ],
+          [
+            false,
+            false,
+            false,
+            false
+          ]
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "file": "matplotlib/colors.py",
+  "methods": {
+    "ListedColormap._init": "from matplotlib_gx.facade_color import initialize\nreturn initialize(self, 'listed')",
+    "LinearSegmentedColormap._init": "from matplotlib_gx.facade_color import initialize\nreturn initialize(self, 'segmented')",
+    "LinearSegmentedColormap.set_gamma": "from matplotlib_gx.facade_color import set_gamma\nreturn set_gamma(self, gamma)",
+    "Colormap._update_lut_extremes": "from matplotlib_gx.facade_color import update_extremes\nreturn update_extremes(self)",
+    "Colormap.__call__": "from matplotlib_gx.facade_color import colormap_call\nreturn colormap_call(self, X, alpha, bytes)",
+    "Colormap._get_rgba_and_mask": "from matplotlib_gx.facade_color import lookup\nreturn lookup(self, X, alpha, bytes)",
+    "Normalize.__call__": "from matplotlib_gx.facade_color import norm_call\nreturn norm_call(self, value, clip, 'linear')",
+    "Normalize.inverse": "from matplotlib_gx.facade_color import norm_inverse\nreturn norm_inverse(self, value, 'linear')",
+    "PowerNorm.__call__": "from matplotlib_gx.facade_color import norm_call\nreturn norm_call(self, value, clip, 'power')",
+    "PowerNorm.inverse": "from matplotlib_gx.facade_color import norm_inverse\nreturn norm_inverse(self, value, 'power')",
+    "TwoSlopeNorm.__call__": "from matplotlib_gx.facade_color import norm_call\nreturn norm_call(self, value, clip, 'two_slope')",
+    "TwoSlopeNorm.inverse": "from matplotlib_gx.facade_color import norm_inverse\nreturn norm_inverse(self, value, 'two_slope')",
+    "BoundaryNorm.__call__": "from matplotlib_gx.facade_color import norm_call\nreturn norm_call(self, value, clip, 'boundary')",
+    "NoNorm.__call__": "from matplotlib_gx.facade_color import identity\nreturn identity(value)",
+    "NoNorm.inverse": "from matplotlib_gx.facade_color import identity\nreturn identity(value)",
+    "Normalize.autoscale": "from matplotlib_gx.facade_color import autoscale\nreturn autoscale(self, A)",
+    "Normalize.autoscale_None": "from matplotlib_gx.facade_color import autoscale_none\nreturn autoscale_none(self, A)",
+    "TwoSlopeNorm.autoscale_None": "from matplotlib_gx.facade_color import two_slope_autoscale\nreturn two_slope_autoscale(self, A)",
+    "CenteredNorm.autoscale": "from matplotlib_gx.facade_color import centered_autoscale\nreturn centered_autoscale(self, A)",
+    "CenteredNorm.autoscale_None": "from matplotlib_gx.facade_color import centered_autoscale_none\nreturn centered_autoscale_none(self, A)"
+  }
+}

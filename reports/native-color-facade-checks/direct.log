@@ -1,0 +1,11 @@
+test_autoscale_callback_order (__main__.ColorFacade.test_autoscale_callback_order) ... ok
+test_initialization_and_gamma (__main__.ColorFacade.test_initialization_and_gamma) ... ok
+test_inverse_queries (__main__.ColorFacade.test_inverse_queries) ... ok
+test_lut_queries (__main__.ColorFacade.test_lut_queries) ... ok
+test_normalized_queries (__main__.ColorFacade.test_normalized_queries) ... ok
+test_rgb_modes (__main__.ColorFacade.test_rgb_modes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.182s
+
+OK

@@ -3,6 +3,9 @@
 //! Numeric dtype, the mask and integer colormap indices are independent inputs.
 //! Renderers convert these straight colors to their target encoding afterwards.
 mod lut;
+mod inverse;
+#[cfg(test)]
+mod norm_query_reference;
 mod norm;
 pub mod rgb;
 #[cfg(test)]
@@ -21,6 +24,12 @@ pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample};
 #[derive(Clone, Debug, PartialEq)]
 /// Validation or allocation failure before publishing a mapped color buffer.
 pub enum ColorError {
+    /// The requested normalization has no inverse.
+    NonInvertible,
+    /// Inverse normalization requires previously resolved limits.
+    MissingLimits,
+    /// A reciprocal exponent has a zero denominator.
+    ZeroDivision,
     /// RGB input has an invalid channel count or incomplete pixel.
     RgbShape,
     /// Floating RGB channels or supplied alpha exceed their accepted range.

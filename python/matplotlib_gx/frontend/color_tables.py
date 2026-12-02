@@ -5,17 +5,17 @@ from matplotlib.colors import ListedColormap, LinearSegmentedColormap, to_rgba_a
 from .. import _native
 
 
-def colormap_lut(cmap):
+def colormap_lut(cmap, *, family=None):
     """Return the standard compatibility LUT, initializing built-ins natively."""
-    if cmap._isinit:
+    if family is None and cmap._isinit:
         return cmap._lut
     sentinels = dict(bad=cmap._rgba_bad, under=cmap._rgba_under, over=cmap._rgba_over)
-    if type(cmap) is ListedColormap:
+    if family == 'listed' or type(cmap) is ListedColormap:
         # Color-language parsing (named colors, hex strings, 'none', tuples)
         # is declaration preparation. Repetition/sentinels are native.
         parsed = np.asarray(to_rgba_array(cmap.colors), dtype=np.float64)
         table = _native.ColorTable.listed(cmap.N, parsed, sentinels)
-    elif type(cmap) is LinearSegmentedColormap:
+    elif family == 'segmented' or type(cmap) is LinearSegmentedColormap:
         channels = []
         for name in ('red', 'green', 'blue', 'alpha'):
             data = cmap._segmentdata.get(name, ((0., 1., 1.), (1., 1., 1.)))

@@ -29,10 +29,34 @@ pub fn map_rgb(
     alpha: &[f64],
     masked_array: bool,
 ) -> Result<RgbColors, ColorError> {
+    map_rgb_options(
+        samples,
+        channels,
+        encoding,
+        alpha,
+        masked_array,
+        false,
+        true,
+    )
+}
+
+/// Standard Colorizer options: bytes controls output encoding; norm validates ranges.
+pub fn map_rgb_options(
+    samples: &[Sample],
+    channels: usize,
+    encoding: RgbEncoding,
+    alpha: &[f64],
+    masked_array: bool,
+    bytes: bool,
+    norm: bool,
+) -> Result<RgbColors, ColorError> {
     if !matches!(channels, 3 | 4) || !samples.len().is_multiple_of(channels) {
         return Err(ColorError::RgbShape);
     }
     let count = samples.len() / channels;
+    if count == 0 && norm && matches!(encoding, RgbEncoding::Float(_)) {
+        return Err(ColorError::RgbShape);
+    }
     if channels == 3 && !alpha.is_empty() && alpha.len() != 1 && alpha.len() != count {
         return Err(ColorError::AlphaShape);
     }
@@ -98,10 +122,31 @@ pub fn map_rgb(
                 }
             }
         }
-        if outside && !nan {
+        if norm && outside && !nan {
             return Err(ColorError::RgbRange);
         }
-    } else {
+        if bytes {
+            let multiply_precision = if channels == 4 && masked_array {
+                Precision::F64
+            } else {
+                precision
+            };
+            for (pixel, mask) in values.iter_mut().zip(&masks) {
+                for (value, masked) in pixel.iter_mut().zip(mask) {
+                    let scaled = if *masked {
+                        *value
+                    } else {
+                        multiply_precision.round(*value * 255.)
+                    };
+                    *value = if scaled.is_finite() {
+                        scaled.trunc().rem_euclid(256.)
+                    } else {
+                        0.
+                    };
+                }
+            }
+        }
+    } else if !bytes {
         for (pixel, mask) in values.iter_mut().zip(&masks) {
             for (value, masked) in pixel.iter_mut().zip(mask) {
                 if *masked {

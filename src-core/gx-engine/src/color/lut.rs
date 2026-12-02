@@ -90,12 +90,52 @@ impl ColorLut {
 
     /// Matplotlib bytes=True truncates; this is distinct from renderer RGBA rounding.
     pub fn bytes(&self, lookup: Lookup, alpha: Option<f64>) -> [u8; 4] {
-        self.color(lookup, alpha)
-            .map(|channel| (channel * 255.) as u8)
+        let index = self.index(lookup);
+        let mut color = self.rows[index].map(|channel| (channel * 255.) as u8);
+        let transparent_bad = index == self.bins + 2 && color == [0; 4];
+        if let Some(alpha) = alpha {
+            color[3] = (alpha.clamp(0., 1.) * 255.) as u8;
+            if transparent_bad {
+                color = [0; 4];
+            }
+        }
+        color
     }
 
     /// Map a batch with absent, scalar or one-alpha-per-sample opacity.
     pub fn map(&self, samples: &[Lookup], alpha: &[f64]) -> Result<Vec<[f64; 4]>, ColorError> {
+        if !alpha.is_empty() && alpha.len() != 1 && alpha.len() != samples.len() {
+            return Err(ColorError::AlphaShape);
+        }
+        self.map_with(samples, alpha, |sample, a| self.color(sample, a))
+    }
+
+    /// Map a batch after quantizing the LUT, including transparent bad-row rules.
+    pub fn map_bytes(&self, samples: &[Lookup], alpha: &[f64]) -> Result<Vec<[u8; 4]>, ColorError> {
+        self.map_with(samples, alpha, |sample, a| self.bytes(sample, a))
+    }
+
+    /// Explicit masks take precedence over inferred NaN masks for the whole batch.
+    pub fn bad_mask(samples: &[Lookup]) -> Vec<bool> {
+        let explicit = samples.iter().any(|v| match v {
+            Lookup::Normalized(v) => v.masked,
+            Lookup::Index { masked, .. } => *masked,
+        });
+        samples
+            .iter()
+            .map(|v| match v {
+                Lookup::Normalized(v) => v.masked || (!explicit && v.value.is_nan()),
+                Lookup::Index { masked, .. } => *masked,
+            })
+            .collect()
+    }
+
+    fn map_with<T>(
+        &self,
+        samples: &[Lookup],
+        alpha: &[f64],
+        color: impl Fn(Lookup, Option<f64>) -> T,
+    ) -> Result<Vec<T>, ColorError> {
         if !alpha.is_empty() && alpha.len() != 1 && alpha.len() != samples.len() {
             return Err(ColorError::AlphaShape);
         }
@@ -125,7 +165,7 @@ impl ColorLut {
             } else {
                 Some(alpha[if alpha.len() == 1 { 0 } else { i }])
             };
-            colors.push(self.color(sample, a));
+            colors.push(color(sample, a));
         }
         Ok(colors)
     }

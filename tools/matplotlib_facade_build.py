@@ -27,6 +27,18 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def resolve_symbol(tree, symbol):
+    """Resolve a reviewed class/function scope, including generated norm classes."""
+    scope = tree
+    for name in symbol.split('.'):
+        matches = [node for node in scope.body
+                   if isinstance(node, (ast.ClassDef, ast.FunctionDef)) and node.name == name]
+        if len(matches) != 1:
+            raise ValueError(f'expected one static scope for {symbol}, found {len(matches)} at {name}')
+        scope = matches[0]
+    return scope
+
+
 def assemble(source, output):
     source, output = source.resolve(), output.resolve()
     if output.exists() or source == output or source in output.parents:
@@ -48,43 +60,37 @@ def assemble(source, output):
         tree = ast.parse(original)
         replacements = []
         for symbol, body in spec['methods'].items():
-            class_name, method_name = symbol.split('.')
-            cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
-            method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == method_name)
+            method = resolve_symbol(tree, symbol)
             # Preserve signature, decorators and documentation, replace executable body.
             statements = method.body
             if isinstance(statements[0], ast.Expr) and isinstance(statements[0].value, ast.Constant) and isinstance(statements[0].value.value, str):
                 statements = statements[1:]
             start, end = statements[0].lineno - 1, method.end_lineno
-            replacement = ''.join('        ' + line + '\n' for line in body.splitlines())
+            replacement = ''.join(' ' * (method.col_offset + 4) + line + '\n' for line in body.splitlines())
             replacements.append((start, end, replacement))
         for symbol, definition in spec.get('new_methods', {}).items():
-            class_name, method_name = symbol.split('.')
-            cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+            class_name, method_name = symbol.rsplit('.', 1)
+            cls = resolve_symbol(tree, class_name)
             if any(isinstance(node, ast.FunctionDef) and node.name == method_name for node in cls.body):
                 raise ValueError(f'new facade method already exists: {symbol}')
             method = ast.parse(definition).body[0]
             if not isinstance(method, ast.FunctionDef) or method.name != method_name:
                 raise ValueError(f'invalid new facade method: {symbol}')
-            inserted = '\n' + ''.join('    ' + line + '\n' for line in definition.splitlines())
+            inserted = '\n' + ''.join(' ' * (cls.col_offset + 4) + line + '\n' for line in definition.splitlines())
             replacements.append((cls.end_lineno, cls.end_lineno, inserted))
         for start, end, replacement in sorted(replacements, reverse=True):
             lines[start:end] = [replacement]
         transformed = ''.join(lines).encode('utf-8')
         checked = ast.parse(transformed)
         for symbol, body in spec['methods'].items():
-            class_name, method_name = symbol.split('.')
-            cls = next(node for node in checked.body if isinstance(node, ast.ClassDef) and node.name == class_name)
-            method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == method_name)
+            method = resolve_symbol(checked, symbol)
             statements = method.body
             if isinstance(statements[0], ast.Expr) and isinstance(statements[0].value, ast.Constant) and isinstance(statements[0].value.value, str):
                 statements = statements[1:]
             if [ast.dump(node) for node in statements] != [ast.dump(node) for node in ast.parse(body).body]:
                 raise ValueError(f'facade body deletion verification failed: {symbol}')
         for symbol, definition in spec.get('new_methods', {}).items():
-            class_name, method_name = symbol.split('.')
-            cls = next(node for node in checked.body if isinstance(node, ast.ClassDef) and node.name == class_name)
-            method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == method_name)
+            method = resolve_symbol(checked, symbol)
             if ast.dump(method) != ast.dump(ast.parse(definition).body[0]):
                 raise ValueError(f'new facade method verification failed: {symbol}')
         sources[rel] = transformed
@@ -98,7 +104,7 @@ def assemble(source, output):
     metadata = pyproject.read_text(encoding='utf-8')
     metadata = metadata.replace('dependencies = [\n', 'dependencies = [\n    "matplotlib-gx == 0.1.0",\n', 1)
     pyproject.write_text(metadata, encoding='utf-8', newline='\n')
-    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.3',
+    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.4',
                     inventory_sha256=digest(INVENTORY.read_bytes()), provider_abi=1,
                     upstream=json.loads(UPSTREAM.read_text(encoding='utf-8')),
                     status='partial static cutover; remaining inventory methods retain upstream bodies',

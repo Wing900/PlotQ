@@ -111,7 +111,7 @@ pub struct ResolvedNorm {
 }
 
 impl NormKind {
-    fn transform(&self, x: f64, p: Precision) -> f64 {
+    pub(super) fn transform(&self, x: f64, p: Precision) -> f64 {
         match *self {
             Self::Log => p.round(x.log10()),
             Self::Asinh { width } => (x / width).asinh() * width,

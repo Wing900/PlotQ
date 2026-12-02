@@ -1,8 +1,15 @@
 use super::*;
-use matplotlib_gx_core::color::rgb::{RgbColors, RgbEncoding, map_rgb};
+use matplotlib_gx_core::color::rgb::{RgbColors, RgbEncoding, map_rgb_options};
 use numpy::{
     PyArrayDyn, PyReadwriteArrayDyn, PyUntypedArray, PyUntypedArrayMethods, ndarray::IxDyn,
 };
+
+#[derive(Clone, Copy)]
+struct RgbMode {
+    masked_array: bool,
+    bytes: bool,
+    norm: bool,
+}
 
 #[pyclass(module = "matplotlib_gx._native")]
 pub(crate) struct RgbMapping {
@@ -11,6 +18,8 @@ pub(crate) struct RgbMapping {
     width: usize,
     encoding: RgbEncoding,
     masked_array: bool,
+    bytes: bool,
+    norm: bool,
     colors: RgbColors,
     query: Option<Py<PyAny>>,
     mask_query: Option<Py<PyArray2<bool>>>,
@@ -22,6 +31,8 @@ impl RgbMapping {
         mask: &Bound<'_, PyAny>,
         alpha: PyReadonlyArrayDyn<'_, f64>,
         masked_array: bool,
+        bytes: bool,
+        norm: bool,
     ) -> PyResult<Self> {
         let array = data.cast::<PyUntypedArray>()?;
         let shape = array.shape();
@@ -44,7 +55,11 @@ impl RgbMapping {
             shape[2],
             shape[1],
             encoding,
-            masked_array,
+            RgbMode {
+                masked_array,
+                bytes,
+                norm,
+            },
             alpha.as_array().iter().copied().collect(),
         )
     }
@@ -54,17 +69,32 @@ impl RgbMapping {
         channels: usize,
         width: usize,
         encoding: RgbEncoding,
-        masked_array: bool,
+        mode: RgbMode,
         alpha: Vec<f64>,
     ) -> PyResult<Self> {
-        let colors = map_rgb(&source.samples, channels, encoding, &alpha, masked_array)
-            .map_err(color_error)?;
+        let RgbMode {
+            masked_array,
+            bytes,
+            norm,
+        } = mode;
+        let colors = map_rgb_options(
+            &source.samples,
+            channels,
+            encoding,
+            &alpha,
+            masked_array,
+            bytes,
+            norm,
+        )
+        .map_err(color_error)?;
         Ok(Self {
             source,
             channels,
             width,
             encoding,
             masked_array,
+            bytes,
+            norm,
             colors,
             query: None,
             mask_query: None,
@@ -74,13 +104,27 @@ impl RgbMapping {
 
 #[pymethods]
 impl RgbMapping {
+    fn shares_input(&self) -> bool {
+        self.channels == 4
+            && (matches!(self.encoding, RgbEncoding::Bytes) == self.bytes)
+            && !self
+                .source
+                .samples
+                .iter()
+                .any(|s| !s.masked && s.value.is_nan())
+    }
+
     fn restyle(&self, alpha: PyReadonlyArrayDyn<'_, f64>) -> PyResult<Self> {
         Self::build(
             Arc::clone(&self.source),
             self.channels,
             self.width,
             self.encoding,
-            self.masked_array,
+            RgbMode {
+                masked_array: self.masked_array,
+                bytes: self.bytes,
+                norm: self.norm,
+            },
             alpha.as_array().iter().copied().collect(),
         )
     }
@@ -104,10 +148,14 @@ impl RgbMapping {
                     }
                 }};
             }
-            self.query = Some(match self.colors.precision {
-                Precision::F16 => array!(Float16, |v| Float16::from_f64(*v)),
-                Precision::F32 => array!(f32, |v| *v as f32),
-                Precision::F64 => array!(f64, |v| *v),
+            self.query = Some(if self.bytes {
+                array!(u8, |v| *v as u8)
+            } else {
+                match self.colors.precision {
+                    Precision::F16 => array!(Float16, |v| Float16::from_f64(*v)),
+                    Precision::F32 => array!(f32, |v| *v as f32),
+                    Precision::F64 => array!(f64, |v| *v),
+                }
             });
         }
         Ok(self
@@ -144,12 +192,7 @@ impl RgbMapping {
     ) -> PyResult<()> {
         if self.channels != 4
             || !self.masked_array
-            || matches!(self.encoding, RgbEncoding::Bytes)
-            || self
-                .source
-                .samples
-                .iter()
-                .any(|s| !s.masked && s.value.is_nan())
+            || !self.shares_input()
             || !self.source.samples.iter().any(|s| s.masked)
         {
             return Ok(());
