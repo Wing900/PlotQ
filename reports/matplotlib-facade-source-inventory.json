@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "status": "inventory only; no rewrite applied",
+  "upstream_distribution": "matplotlib",
+  "upstream_version": "3.11.2",
+  "provider_abi": 1,
+  "files": [
+    {
+      "path": "mpl_toolkits/mplot3d/axes3d.py",
+      "sha256": "6823b0e69fe54255ee82de392aeefac5e2813f23204eec8b1ad540a0357aee35",
+      "symbols": {
+        "Axes3D.__init__": {
+          "line": 85,
+          "end_line": 218,
+          "source_sha256": "90a2169197c508d50844ce8ccc1574f0ba438f2b92828c71bc510631e002f306"
+        },
+        "Axes3D.set_box_aspect": {
+          "line": 416,
+          "end_line": 455,
+          "source_sha256": "bbf725f6d310f594d3a8e03fc500cea8ce712478197bf544ed271cea835c9978"
+        },
+        "Axes3D.view_init": {
+          "line": 1265,
+          "end_line": 1340,
+          "source_sha256": "c20e87d1f91db8fcf32ebb4bb43a16213b45390285dbaaad7acd3954c168c975"
+        },
+        "Axes3D._set_lims_from_transformed": {
+          "line": 1422,
+          "end_line": 1451,
+          "source_sha256": "37da5fd1fd0b7fe1f6e6c21251f9979b968e389c6e66dff1751c4d361115a14a"
+        },
+        "Axes3D.get_proj": {
+          "line": 1453,
+          "end_line": 1509,
+          "source_sha256": "55b6f86a94d2deb2cba45830f839a74f368ca95e347707bd767ce148e58cc445"
+        },
+        "Axes3D._get_camera_loc": {
+          "line": 1693,
+          "end_line": 1706,
+          "source_sha256": "452a809b00a31cb8ed07fc53f424299d3de226863a5cbfa0b1722cf71caea5d3"
+        },
+        "Axes3D._calc_coord": {
+          "line": 1708,
+          "end_line": 1742,
+          "source_sha256": "f7810e3af49a86e15c42dbd41a9ae82139f0d540079b54b79167ad83e5ec3a60"
+        },
+        "Axes3D._on_move": {
+          "line": 1777,
+          "end_line": 1874,
+          "source_sha256": "1177d17eec8d6b07e24fad4d7fd338ce5e773f646a7506b0636fddd0c6aa6a7c"
+        },
+        "Axes3D.drag_pan": {
+          "line": 1876,
+          "end_line": 1911,
+          "source_sha256": "6b3fc8b317807d7b69d39221b68b9f02cf8cf502361ee076a6c85fbc1164dbbe"
+        },
+        "Axes3D._set_view_from_bbox": {
+          "line": 1935,
+          "end_line": 1981,
+          "source_sha256": "ca660dcf4b685e468ea53a4bd1d895cbbdd2ea35258798dcbfe492cc719fa15c"
+        },
+        "Axes3D._zoom_data_limits": {
+          "line": 1983,
+          "end_line": 2019,
+          "source_sha256": "d8b89bb760d107655e50466509b387498c632ab6a53c1d1a6025bbabdc41ed55"
+        },
+        "Axes3D._scale_axis_limits": {
+          "line": 2021,
+          "end_line": 2046,
+          "source_sha256": "820bee07a8393b44a37ec6138898220d89cd4dd85fe14c43705f47bf450292a1"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/backend_bases.py",
+      "sha256": "a2b147fb149d8862fad874991f79a61cf76da3477dfd58af99755a8f9f80c074",
+      "symbols": {
+        "LocationEvent.__init__": {
+          "line": 1279,
+          "end_line": 1297,
+          "source_sha256": "126a5b28514a84375d2d3e98182ae628d14bf1eaa60158320eb9cf72962cdd42"
+        },
+        "LocationEvent._set_inaxes": {
+          "line": 1305,
+          "end_line": 1312,
+          "source_sha256": "4bdaa0c852d12adc9026ec43e3a554fe811777c1f74dd74ceefa01464c42f5d2"
+        },
+        "FigureCanvasBase.inaxes": {
+          "line": 1901,
+          "end_line": 1923,
+          "source_sha256": "b85648651c4babe81ec8bc6031aa359f32f5b7b5496cc9c2f5af56b24d90513c"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/figure.py",
+      "sha256": "b440ab0a5be03cb39b13529a2fec497d2d96deb083e3e56d6220593e3ec567da",
+      "symbols": {
+        "FigureBase.__init__": {
+          "line": 123,
+          "end_line": 154,
+          "source_sha256": "72d62a798836f9330cf17596d4131279c6524f4bdc74b815c709fd4d1348b255"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/axis.py",
+      "sha256": "f7bff99d2cffae77e75eea0fb942a2dd0d0fc28c702eccb540691bca736432b0",
+      "symbols": {
+        "Axis._set_lim": {
+          "line": 1242,
+          "end_line": 1316,
+          "source_sha256": "12fd330de248f8abb3a12db8b8f3c1dcde0f06d31a1d2eca2c295e2d167e9264"
+        }
+      }
+    }
+  ]
+}

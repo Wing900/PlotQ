@@ -1,0 +1,67 @@
+"""Inventory exact upstream source boundaries for the planned facade build.
+
+Run with the independent official Matplotlib environment. This tool only reads
+source and writes hashes/symbol locations; it never patches or vendors a package.
+"""
+import argparse
+import ast
+import hashlib
+import importlib.metadata
+import json
+from pathlib import Path
+
+
+TARGETS = {
+    'mpl_toolkits/mplot3d/axes3d.py': {
+        'Axes3D': ['__init__', 'get_proj', 'set_box_aspect', 'view_init', '_on_move',
+                   'drag_pan', '_calc_coord', '_get_camera_loc', '_set_view_from_bbox',
+                   '_zoom_data_limits', '_scale_axis_limits', '_set_lims_from_transformed'],
+    },
+    'matplotlib/backend_bases.py': {
+        'LocationEvent': ['__init__', '_set_inaxes'],
+        'FigureCanvasBase': ['inaxes'],
+    },
+    'matplotlib/figure.py': {'FigureBase': ['__init__']},
+    'matplotlib/axis.py': {'Axis': ['_set_lim']},
+}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    distribution = importlib.metadata.distribution('matplotlib')
+    if distribution.version != '3.11.2':
+        raise SystemExit(f'expected unchanged Matplotlib 3.11.2, found {distribution.version}')
+    files = []
+    for relative, classes in TARGETS.items():
+        path = Path(distribution.locate_file(relative))
+        data = path.read_bytes()
+        source = data.decode('utf-8')
+        lines = source.splitlines(keepends=True)
+        tree = ast.parse(source)
+        found = {}
+        for cls in tree.body:
+            if not isinstance(cls, ast.ClassDef) or cls.name not in classes:
+                continue
+            for node in cls.body:
+                if isinstance(node, ast.FunctionDef) and node.name in classes[cls.name]:
+                    start = min([node.lineno, *[d.lineno for d in node.decorator_list]])
+                    segment = ''.join(lines[start-1:node.end_lineno]).encode('utf-8')
+                    found[f'{cls.name}.{node.name}'] = dict(
+                        line=start, end_line=node.end_lineno,
+                        source_sha256=hashlib.sha256(segment).hexdigest())
+        expected = {f'{cls}.{method}' for cls, methods in classes.items() for method in methods}
+        if set(found) != expected:
+            raise SystemExit(f'missing symbols in {relative}: {expected-set(found)}')
+        files.append(dict(path=relative, sha256=hashlib.sha256(data).hexdigest(), symbols=found))
+    manifest = dict(schema_version=1, status='inventory only; no rewrite applied',
+                    upstream_distribution='matplotlib', upstream_version=distribution.version,
+                    provider_abi=1, files=files)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    print(f'{len(files)} files; {sum(len(f["symbols"]) for f in files)} source boundaries frozen')
+
+
+if __name__ == '__main__':
+    main()
