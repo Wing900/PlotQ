@@ -1,6 +1,9 @@
 //! Device-independent f64 camera for linear mplot3d axes (Z vertical).
 
 mod matrix;
+mod query;
+
+pub use query::{AxisDecoration3d, DecorationMetrics3d, solve_axis_decorations3d};
 
 use matrix::{Matrix, apply, mul};
 

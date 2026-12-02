@@ -1,0 +1,491 @@
+   Compiling unicode-ident v1.0.27
+   Compiling windows-link v0.2.1
+   Compiling foldhash v0.2.0
+   Compiling equivalent v1.0.3
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.35
+   Compiling once_cell v1.21.4
+   Compiling smallvec v1.16.5
+   Compiling rustc-hash v1.1.0
+   Compiling bit-vec v0.9.1
+   Compiling num-traits v0.2.19
+   Compiling unicode-width v0.2.3
+   Compiling libm v0.2.16
+   Compiling arrayvec v0.7.8
+   Compiling allocator-api2 v0.2.21
+   Compiling static_assertions v1.1.0
+   Compiling scopeguard v1.2.0
+   Compiling typenum v1.20.1
+   Compiling presser v0.3.1
+   Compiling range-alloc v0.1.5
+   Compiling proc-macro2 v1.0.107
+   Compiling windows-strings v0.5.1
+   Compiling windows-result v0.4.1
+   Compiling hashbrown v0.17.1
+   Compiling windows-threading v0.2.1
+   Compiling lock_api v0.4.14
+   Compiling codespan-reporting v0.13.1
+   Compiling libloading v0.8.9
+   Compiling bit-set v0.10.0
+   Compiling parking_lot_core v0.9.12
+   Compiling renderdoc-sys v1.1.0
+   Compiling profiling v1.0.18
+   Compiling slotmap v1.1.1
+   Compiling memmap2 v0.9.12
+   Compiling tinyvec v1.13.3
+   Compiling yazi v0.2.2
+   Compiling zeno v0.3.3
+   Compiling hashbrown v0.16.1
+   Compiling rustc-hash v2.1.3
+   Compiling sys-locale v0.3.2
+   Compiling cpufeatures v0.2.17
+   Compiling unicode-bidi v0.3.18
+   Compiling unicode-linebreak v0.1.5
+   Compiling linebender_resource_handle v0.1.1
+   Compiling quote v1.0.47
+   Compiling parking_lot v0.12.5
+   Compiling rangemap v1.8.0
+   Compiling smol_str v0.3.7
+   Compiling self_cell v1.3.0
+   Compiling indexmap v2.14.2
+   Compiling unicode-script v0.5.9
+   Compiling pollster v0.4.0
+   Compiling generic-array v0.14.7
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling core_maths v0.1.1
+   Compiling ttf-parser v0.25.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling ordered-float v5.5.1
+   Compiling earcut v0.4.12
+   Compiling sha2 v0.10.9
+   Compiling bytemuck_derive v1.12.1
+   Compiling thiserror-impl v2.0.21
+   Compiling fontdb v0.23.0
+   Compiling windows-interface v0.59.3
+   Compiling windows-implement v0.60.2
+   Compiling zerocopy-derive v0.8.63
+   Compiling bytemuck v1.25.2
+   Compiling thiserror v2.0.21
+   Compiling naga-types v30.0.1
+   Compiling wgpu-types v30.0.1
+   Compiling font-types v0.12.7
+   Compiling font-types v0.11.3
+   Compiling read-fonts v0.37.0
+   Compiling read-fonts v0.41.0
+   Compiling windows-core v0.62.2
+   Compiling windows-future v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows-collections v0.3.2
+   Compiling zerocopy v0.8.63
+   Compiling windows v0.62.2
+   Compiling half v2.7.1
+   Compiling naga v30.0.1
+   Compiling skrifa v0.40.0
+   Compiling harfrust v0.5.2
+   Compiling skrifa v0.44.0
+   Compiling swash v0.2.10
+   Compiling cosmic-text v0.19.0
+   Compiling wgpu-naga-bridge v30.0.1
+   Compiling gpu-allocator v0.28.0
+   Compiling wgpu-hal v30.0.1
+   Compiling wgpu-core-deps-windows-linux-android v30.0.1
+   Compiling wgpu-core v30.0.1
+   Compiling wgpu v30.0.1
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+warning: method `total_capacity` is never used
+ --> src-core\gx-engine\src\render\core\memory\upload\pool.rs:7:19
+  |
+5 | impl FrameUploads {
+  | ----------------- method in this implementation
+6 |     #[cfg(test)]
+7 |     pub(super) fn total_capacity(&self) -> u64 {
+  |                   ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `matplotlib-gx-core` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 48.54s
+     Running unittests src\lib.rs (output\build\cargo\debug\deps\matplotlib_gx_core-6f586f64865b1085.exe)
+
+running 375 tests
+test interaction::edit::exhausted_request_ids_are_not_reused ... ok
+test interaction::motion_tests::burst_keeps_latest_and_one_consumption ... ok
+test interaction::motion_tests::invalid_motion_preserves_latest ... ok
+test interaction::motion_tests::cancellation_cannot_replay_motion ... ok
+test interaction::tests::invalid_preview_and_exhausted_versions ... ok
+test interaction::tests::cancel_then_late_ack_preserves_new_edit ... ok
+test interaction::tests::rejection_and_duplicate_ack ... ok
+test interaction::tests::preview_pending_and_corrected_ack ... ok
+test interaction::tests::same_revision_with_changed_data_is_invalidated ... ok
+test interaction::tests::unknown_ack_during_drag_preserves_capture ... ok
+test interaction::screen_index_tests::rejects_invalid_duplicate_and_budget ... ok
+test interaction::tests::malformed_ack_cannot_commit ... ok
+test interaction::tests::candidate_order_is_data_identity_not_draw_slot ... ok
+test interaction::tests::empty_and_duplicate_candidates ... ok
+test model::point_refs_tests::fanout_and_empty_replacement_release_claims ... ok
+test interaction::tests::stale_and_deleted_targets ... ok
+test interaction::screen_index_tests::tile_edges_and_radius_match_scan ... ok
+test interaction::tests::snapshot_change_cancels_drag_or_pending ... ok
+test render::backends::offscreen::arena_protocol_tests::churn_5000_artists_converges_and_recovers ... ignored, requires DX12 hardware; run with --ignored
+test model::point_refs_tests::rejected_replacements_leave_both_maps_unchanged ... ok
+test render::backends::offscreen::depth::present::tests::a_non_srgb_surface_copies_the_encoded_byte ... ok
+test model::composition::tests::protocol_identity_order_clipping_and_budgets ... ok
+test render::backends::offscreen::depth::present::tests::an_srgb_surface_uses_the_decoding_entry_points ... ok
+test render::backends::offscreen::depth::rank_cap_contract::rank_cap_is_the_instance_descriptor_cap ... ok
+test render::backends::offscreen::depth::route::tests::opaque_background_clear_is_the_straight_value ... ok
+test render::backends::offscreen::depth::route::tests::partial_background_clear_is_premultiplied ... ok
+test render::backends::offscreen::depth::route::tests::transparent_background_clear_is_zero ... ok
+test render::backends::offscreen::depth::select::tests::line_dash_is_supported_by_the_depth_route ... ok
+test render::backends::offscreen::depth::select::tests::sample_count_is_checked_first ... ok
+test render::backends::offscreen::depth::select::tests::slot_count_must_match_the_artist_count ... ok
+test render::backends::offscreen::depth::select::tests::transparent_background_is_supported ... ok
+test render::backends::offscreen::depth::targets::tests::demultiply_is_exact_at_full_alpha ... ok
+test render::backends::offscreen::depth::targets::tests::demultiply_recovers_what_the_premultiply_kept ... ok
+test render::backends::offscreen::depth::targets::tests::demultiply_saturates_instead_of_wrapping ... ok
+test render::backends::offscreen::depth::targets::tests::half_alpha_doubles_the_encoded_channels ... ok
+test render::backends::offscreen::depth::targets::tests::opaque_pixels_pass_through_unchanged ... ok
+test render::backends::offscreen::depth::targets::tests::zero_alpha_becomes_transparent_black ... ok
+test render::backends::offscreen::draw::tests::dash_a_b_a_cap_growth_match_direct_draw ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::draw::tests::completion_accepts_only_finished_wait_statuses ... ok
+test render::backends::offscreen::draw::tests::dash_a_b_a_offset_preserves_resident_draw ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::draw::tests::dash_a_b_a_pattern_preserves_resident_draw ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::draw::tests::dash_a_b_c_pattern_and_cap_match_direct_draw ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::draw::tests::dash_two_prepares_before_first_encode_match_direct_draw ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::figure_recovery_tests::figure_single_submit_recovers_arena_uploads ... ignored, requires explicitly authorized DX12 hardware
+test render::backends::offscreen::draw::tests::poll_timeout_is_a_typed_rendering_error ... ok
+test render::backends::offscreen::figure_recovery_tests::figure_single_submit_recovers_independent_uploads ... ignored, requires explicitly authorized DX12 hardware
+test render::backends::offscreen::figure_recovery_tests::figure_single_submit_recovers_msaa_arena_uploads ... ignored, requires explicitly authorized DX12 hardware
+test render::backends::offscreen::figure_recovery_tests::figure_single_submit_recovers_msaa_independent_uploads ... ignored, requires explicitly authorized DX12 hardware
+test render::backends::offscreen::upload_tests::upload_abort_storm_bounds_the_pool_and_recovers ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_abort_storm_bounds_the_pool_and_recovers_arena ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_abort_then_product_draw_does_not_alias_recovery_slot_arena ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_foreign_plan_is_rejected_before_state_change ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_late_commit_of_previous_frame_matches_control ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_late_commit_of_previous_frame_matches_control_arena ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_over_budget_frame_falls_back_and_matches_control ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_over_budget_frame_falls_back_and_matches_control_arena ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_stale_transaction_survives_clear_and_rebuild ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::offscreen::upload_tests::upload_stale_transaction_survives_clear_and_rebuild_arena ... ignored, requires DX12 hardware; run with --ignored
+test render::backends::surface::tests::a_lost_or_invalid_surface_is_a_typed_surface_error ... ok
+test render::backends::surface::tests::a_skipped_frame_never_submits ... ok
+test render::backends::surface::tests::only_a_live_surface_draws_the_frame ... ok
+test render::backends::surface::tests::a_skipped_reaction_never_claims_a_commit ... ok
+test render::backends::surface::tests::only_an_outdated_or_suboptimal_surface_requests_a_reconfigure ... ok
+test render::core::memory::arena::shadow::tests::a_claim_past_the_mirrored_capacity_is_rejected ... ok
+test render::core::memory::arena::shadow::tests::a_fresh_shadow_owns_nothing ... ok
+test render::core::memory::arena::shadow::tests::a_payload_into_unowned_bytes_is_rejected ... ok
+test render::core::memory::arena::shadow::tests::a_payload_that_exceeds_its_lease_is_rejected ... ok
+test render::core::memory::arena::shadow::tests::a_released_range_blocks_a_merge_that_used_to_be_legal ... ok
+test render::core::memory::arena::shadow::tests::a_sparse_frame_keeps_one_span_per_owned_run ... ok
+test render::core::memory::arena::shadow::tests::adjacent_windows_merge_into_one_span ... ok
+test render::core::memory::arena::shadow::tests::an_unowned_gap_keeps_two_spans_and_is_counted ... ok
+test render::core::memory::arena::shadow::tests::claiming_a_lease_marks_payload_pending_until_restored ... ok
+test render::core::memory::arena::shadow::tests::merge_counters_reset_on_the_next_merge ... ok
+test render::core::memory::arena::shadow::tests::pending_live_payload_blocks_merge_after_shadow_rebuild ... ok
+test render::core::memory::arena::shadow::tests::rebuilding_drops_every_owner_and_dirty_window ... ok
+test render::core::memory::arena::shadow::tests::releasing_a_lease_returns_it_to_unowned ... ok
+test render::core::memory::arena::shadow::tests::span_bytes_reads_exactly_the_merged_range ... ok
+test render::core::memory::arena::shadow::tests::writing_a_payload_marks_it_dirty_and_owned ... ok
+test render::core::memory::arena::tests::uniform_writes_are_frame_scoped ... ok
+test render::core::memory::upload::budget::tests::budget_accepts_an_exact_fill ... ok
+test render::core::memory::upload::budget::tests::budget_evicts_the_oldest_lost_slot_first ... ok
+test render::core::memory::upload::budget::tests::budget_is_full_when_every_slot_is_submitted ... ok
+test render::core::memory::upload::budget::tests::budget_prefers_lost_over_free_at_the_slot_limit ... ok
+test render::core::memory::upload::budget::tests::budget_refuses_when_no_evictable_slot_exists ... ok
+test render::core::memory::upload::budget::tests::budget_reuses_a_free_slot_that_fits ... ok
+test render::core::memory::upload::tests::an_exhausted_pool_parks_the_frame_and_reports_it ... ignored, requires DX12 hardware; run with --ignored
+test render::core::memory::arena::shadow::tests::a_dense_frame_of_short_lines_merges_into_one_span ... ok
+test render::core::memory::upload::budget::tests::lost_capacity_counts_towards_the_total_budget ... ok
+test render::core::memory::upload::tests::mixed_buffer_and_texture_recovery_fills_one_window ... ignored, requires DX12 hardware; run with --ignored
+test render::core::memory::upload::tests::copy_count_reports_the_spans_the_flush_will_encode ... ok
+test render::core::memory::upload::tests::old_frame_abort_keeps_current_arena ... ok
+test render::core::memory::upload::tests::old_frame_commit_keeps_current_arena_and_token ... ok
+test render::core::memory::upload::tests::has_uploads_is_false_for_an_empty_frame ... ok
+test render::core::memory::upload::tests::recorded_bytes_counts_every_targeted_span ... ok
+test render::core::memory::upload::tests::repeated_commit_and_abort_are_no_ops ... ok
+test render::core::memory::upload::tests::stale_callback_cannot_change_a_reused_slot ... ignored, requires DX12 hardware; run with --ignored
+test render::core::memory::upload::tests::trace_is_off_by_default_and_taking_it_clears_it ... ok
+test render::core::memory::upload::tests::trace_records_write_order_source_and_payload ... ok
+test render::core::memory::upload::transaction::tests::new_begin_rejects_the_previous_token ... ok
+test render::core::memory::upload::transaction::tests::mismatched_close_leaves_an_open_transaction_intact ... ok
+test render::core::memory::upload::transaction::tests::same_token_flush_is_idempotent ... ok
+test render::core::target::clear::tests::opaque_background_clear_is_the_straight_value ... ok
+test render::core::target::clear::tests::partial_background_clear_is_premultiplied ... ok
+test render::core::target::clear::tests::transparent_background_clear_is_zero ... ok
+test render::core::target::export::tests::a_malformed_length_is_rejected ... ok
+test render::core::target::export::tests::a_straight_target_exports_in_the_straight_mode ... ok
+test render::core::target::export::tests::a_target_exports_with_its_own_representation ... ok
+test render::core::target::export::tests::a_partial_alpha_pixel_is_not_divided_again ... ok
+test render::core::target::export::tests::a_premultiplied_target_exports_in_the_premultiplied_mode ... ok
+test render::core::target::export::tests::a_zero_alpha_pixel_loses_its_colour ... ok
+test render::core::target::export::tests::a_zero_sized_target_is_rejected ... ok
+test render::core::target::export::tests::the_premultiplied_mode_divides_once ... ok
+test render::core::target::export::tests::an_opaque_image_round_trips_byte_for_byte ... ok
+test render::core::target::text_blend::tests::no_convention_premultiplies_on_the_cpu ... ok
+test render::core::target::text_blend::tests::the_default_target_selects_the_premultiplied_convention ... ok
+test render::core::target::text_blend::tests::the_premultiplied_convention_needs_no_conversion_pass ... ok
+test render::core::target::text_blend::tests::the_straight_convention_matches_a_straight_target ... ok
+test render::primitives::fill::path::tests::closed_outline_seam_preserves_corners ... ok
+test render::primitives::fill::path::tests::cubic_loop_and_collinear_overshoot ... ok
+test render::primitives::fill::path::tests::crossing_touching_rejected ... ok
+test render::primitives::fill::path::tests::codes_dummy_stop_and_empty ... ok
+test render::primitives::fill::path::tests::disconnected_islands ... ok
+test render::primitives::fill::path::tests::invalid_scale_and_error ... ok
+test render::primitives::fill::path::tests::holes_islands_order_and_nonzero ... ok
+test render::primitives::fill::path::tests::malformed_groups_and_nonfinite_rejected ... ok
+test render::primitives::fill::path::tests::quadratic_scale_and_signed_view ... ok
+test render::primitives::fill::path::tests::translation_must_not_collapse_distinct_contour_vertices ... ok
+test render::primitives::fill::pipeline::target_tests::depthless_fill_target_sample1 ... ignored, explicit depthless sRGB Fill target hardware gate
+test render::primitives::fill::pipeline::target_tests::depthless_fill_target_sample4 ... ignored, explicit depthless sRGB Fill target hardware gate
+test render::primitives::image::colors::tests::clip_folds_infinities_onto_the_bounds ... ok
+test render::primitives::image::colors::tests::color_of_uses_the_sentinel_rows ... ok
+test render::primitives::image::colors::tests::degenerate_range_maps_to_bin_zero ... ok
+test render::primitives::image::colors::tests::lut_rejects_out_of_range_bins_and_length ... ok
+test render::primitives::image::colors::tests::every_interior_bin_edge_belongs_to_the_upper_bin ... ok
+test render::primitives::image::colors::tests::quantize_decides_under_before_truncation ... ok
+test render::primitives::image::colors::tests::quantize_nan_is_bad ... ok
+test render::primitives::image::colors::tests::quantize_pulls_exact_one_back_and_flags_over ... ok
+test render::primitives::image::dirty_rect::tests::adjacent_quadrants_merge_to_the_square ... ok
+test render::primitives::image::dirty_rect::tests::disjoint_rects_stay_separate ... ok
+test render::primitives::image::dirty_rect::tests::merged_plan_counts_the_whole_region_once ... ok
+test render::primitives::image::dirty_rect::tests::one_pixel_column_pads_to_one_aligned_row ... ok
+test render::primitives::image::dirty_rect::tests::out_of_bounds_rects_are_clamped_away ... ok
+test render::primitives::image::dirty_rect::tests::overlapping_rects_merge ... ok
+test render::primitives::image::pipeline::target_tests::depthless_image_target_sample1 ... ignored, explicit image depthless sRGB target GPU acceptance
+test render::primitives::image::pipeline::target_tests::depthless_image_target_sample4 ... ignored, explicit image depthless sRGB target GPU acceptance
+test render::primitives::image::pipeline::tests::empty_quad_is_rejected ... ok
+test render::primitives::image::pipeline::tests::fullscreen_quad_maps_the_whole_image ... ok
+test render::primitives::image::pipeline::tests::params_layout_is_64_bytes ... ok
+test render::primitives::image::pipeline::tests::partial_quad_maps_the_whole_image_across_its_own_span ... ok
+test render::primitives::image::pipeline::tests::reversed_extent_mirrors_the_scale ... ok
+test render::primitives::fill::simple_ring::tests::interval_candidates_match_exhaustive_predicates ... ok
+test render::primitives::image::pipeline::tests::rgba_path_selects_the_direct_mode ... ok
+test render::primitives::image::pipeline::tests::texel_rect_helpers_are_consistent ... ok
+test render::primitives::image::pipeline::tests::upper_origin_negates_the_y_scale ... ok
+test render::primitives::image::precision::tests::bin_index_error_stays_far_below_half_a_step ... ok
+test render::primitives::image::precision::tests::tolerance_is_half_a_step ... ok
+test render::primitives::image::request::tests::length_contracts_are_exact ... ok
+test render::primitives::image::request::tests::oversized_declaration_is_a_typed_reject ... ok
+test render::primitives::image::request::tests::rejects_bilinear_on_both_paths ... ok
+test render::primitives::fill::simple_ring::tests::long_monotone_band_and_nonadjacent_touch ... ok
+test render::primitives::image::request::tests::rejects_vmin_above_vmax_and_non_finite ... ok
+test render::primitives::image::request::tests::rejects_zero_dims_on_both_contracts ... ok
+test render::primitives::image::request::tests::reversed_extent_becomes_ordered_bounds_with_flip_flags ... ok
+test render::primitives::image::request::tests::rgba8_payload_on_scalar_path_is_a_typed_reject ... ok
+test render::primitives::image::request::tests::scalar_payload_on_rgba_path_is_a_typed_reject ... ok
+test render::primitives::image::request::tests::zero_width_extent_is_rejected ... ok
+test render::primitives::image::scene::tests::a_full_replacement_restarts_the_journal_for_every_consumer ... ok
+test render::primitives::image::scene::tests::dirty_journal_stays_bounded_and_serves_a_stale_consumer_the_whole_image ... ok
+test render::primitives::image::scene::tests::handle_owner_and_generation_are_checked ... ok
+test render::primitives::image::scene::tests::insert_rejects_a_payload_that_does_not_fill_the_dims ... ok
+test render::primitives::image::scene::tests::set_values_keeps_dims_and_bumps_the_data_revision ... ok
+test render::primitives::image::scene::tests::style_change_bumps_only_the_style_revision ... ok
+test render::primitives::image::scene::tests::switching_payload_kind_is_rejected_when_the_style_cannot_apply ... ok
+test render::primitives::marker::descriptor::tests::descriptor_byte_layout_matches_wgsl_offsets ... ok
+test render::primitives::marker::descriptor::tests::descriptor_stride_is_64_bytes ... ok
+test render::primitives::marker::descriptor::tests::rank_cap_matches_the_depth_route ... ok
+test render::primitives::marker::descriptor::tests::the_uniform_carries_no_data_origin ... ok
+test render::primitives::marker::descriptor::tests::uniform_byte_layout_matches_wgsl_offsets ... ok
+test render::primitives::marker::descriptor::tests::uniform_stride_is_64_bytes ... ok
+test render::primitives::marker::pipeline::tests::depthless_marker_target_sample1 ... ignored, explicit GPU depthless marker target acceptance
+test render::primitives::marker::pipeline::tests::depthless_marker_target_sample4 ... ignored, explicit GPU depthless marker target acceptance
+test render::primitives::marker::error::tests::every_variant_names_its_input_class ... ok
+test render::primitives::marker::precision::tests::anchor_is_the_bounding_box_centre ... ok
+test render::primitives::marker::precision::tests::empty_set_anchors_at_origin ... ok
+test render::primitives::marker::precision::tests::encoded_local_round_trips_within_the_budget ... ok
+test render::primitives::marker::precision::tests::huge_offset_exceeds_a_tight_budget ... ok
+test render::primitives::marker::precision::tests::negative_or_non_finite_size_is_rejected ... ok
+test render::primitives::marker::precision::tests::screen_sized_points_fit_the_screen_budget ... ok
+test render::primitives::marker::precision::tests::size_budget_rejects_an_absurd_scale ... ok
+test render::primitives::marker::precision::tests::size_scale_is_sqrt_s_times_dpi_over_72 ... ok
+test render::primitives::marker::precision::transform_budget_tests::a_scale_that_cannot_be_represented_on_the_gpu_is_rejected ... ok
+test render::primitives::marker::precision::transform_budget_tests::zoom_scales_local_rounding_error_into_pixel_units ... ok
+test render::primitives::marker::resources::encode::tests::a_non_empty_collection_draws ... ok
+test render::primitives::marker::resources::encode::tests::a_zero_point_collection_draws_nothing ... ok
+test render::primitives::marker::resources::encode::tests::an_empty_clip_draws_nothing ... ok
+test render::primitives::marker::resources::layout::tests::a_point_index_overflow_is_typed ... ok
+test render::primitives::marker::resources::layout::tests::a_three_point_collection_owns_its_real_range ... ok
+test render::primitives::marker::resources::layout::tests::an_empty_collection_occupies_no_points ... ok
+test render::primitives::marker::resources::layout::tests::two_collections_get_disjoint_ranges ... ok
+test render::primitives::marker::resources::resident::range_ownership_tests::a_hidden_collection_loses_its_claim_to_reusable_gpu_ranges ... ok
+test render::primitives::marker::resources::resident::tests::a_late_abort_does_not_touch_a_newer_frame ... ok
+test render::primitives::marker::resources::resident::tests::a_late_commit_from_an_older_frame_is_ignored ... ok
+test render::primitives::marker::resources::resident::tests::abort_drops_pending_and_distrusts_committed ... ok
+test render::primitives::marker::resources::resident::tests::an_equal_length_change_still_compares_against_committed ... ok
+test render::primitives::marker::resources::resident::tests::staging_leaves_the_committed_record_alone ... ok
+test render::primitives::marker::scene::tests::a_handle_from_another_scene_is_stale ... ok
+test render::primitives::marker::scene::tests::empty_collection_is_legal ... ok
+test render::primitives::marker::scene::tests::insert_returns_a_live_handle ... ok
+test render::primitives::marker::scene::tests::negative_size_is_rejected ... ok
+test render::primitives::marker::scene::tests::non_finite_position_is_rejected ... ok
+test render::primitives::marker::scene::tests::removed_handle_is_stale_and_slot_is_reused ... ok
+test render::primitives::marker::scene::tests::revisions_separate_data_style_and_shape ... ok
+test render::primitives::marker::shape::tests::quad_covers_the_shape_the_stroke_and_the_feather ... ok
+test render::primitives::marker::shape::tests::sagitta_shrinks_with_more_segments ... ok
+test render::primitives::marker::shape::tests::zero_size_still_has_the_feather ... ok
+test render::primitives::marker::style::tests::collection_alpha_multiplies_once ... ok
+test render::primitives::marker::style::tests::linear_conversion_matches_the_stroke_kernel ... ok
+test render::primitives::marker::style::tests::only_three_marker_codes_are_accepted ... ok
+test render::primitives::marker::style::tests::shape_codes_match_the_descriptor_encoding ... ok
+test render::primitives::marker::style::tests::style_validation_rejects_out_of_range_alpha ... ok
+test render::primitives::marker::style::tests::transparent_face_is_no_fill ... ok
+test render::primitives::marker::style::tests::visible_extents_follow_matplotlib ... ok
+test render::primitives::marker::style::tests::zero_linewidth_is_no_stroke ... ok
+test render::primitives::path_geometry::tests::closing_then_line_resumes_from_subpath_origin ... ok
+test render::primitives::path_geometry::tests::fill_wrapper_preserves_existing_errors_and_outline_bytes ... ok
+test render::primitives::path_geometry::tests::malformed_commands_and_nonfinite_are_typed ... ok
+test render::primitives::path_geometry::tests::owned_curve_and_close_dummy ... ok
+test render::primitives::path_geometry::tests::scale_error_budget_and_empty_path ... ok
+test render::primitives::path_geometry::tests::stop_preserves_open_subpath_and_ignores_suffix ... ok
+test render::primitives::stroke::curve::prepare::tests::cap_endpoints_after_close_keep_the_next_subpath_intact ... ok
+test render::primitives::stroke::curve::prepare::tests::cap_endpoints_follow_the_topology_left_by_close ... ok
+test render::primitives::stroke::curve::prepare::tests::capacity_limit_is_typed ... ok
+test render::primitives::stroke::curve::prepare::tests::closed_curve_and_line_mix_uses_one_seam_join ... ok
+test render::primitives::stroke::curve::prepare::tests::closed_seam_is_added_when_the_last_vertex_differs_from_the_start ... ok
+test render::primitives::stroke::curve::prepare::tests::closed_subpath_returning_to_its_start_is_stroked_open ... ok
+test render::primitives::stroke::curve::prepare::tests::closed_triangle_repeats_its_ends_and_has_no_caps ... ok
+test render::primitives::stroke::curve::prepare::tests::draw_after_close_restarts_at_the_subpath_start ... ok
+test render::primitives::stroke::curve::prepare::tests::empty_and_single_move_paths_produce_no_draw ... ok
+test render::primitives::stroke::curve::prepare::tests::duplicate_start_is_dropped_before_closing ... ok
+test render::primitives::stroke::curve::prepare::tests::line_and_quad_commands_become_cubic_records ... ok
+test render::primitives::stroke::curve::prepare::tests::mixed_open_and_closed_subpaths_cap_only_the_open_runs ... ok
+test render::primitives::stroke::curve::prepare::tests::multiple_open_subpaths_keep_run_ids_and_caps ... ok
+test render::primitives::stroke::curve::prepare::tests::pan_reuses_bounds_and_scan_while_zoom_recomputes ... ok
+test render::primitives::stroke::curve::prepare::tests::single_point_and_collapsed_subpaths_draw_nothing ... ok
+test render::primitives::stroke::curve::prepare::tests::two_point_closed_subpath_matches_the_open_segment ... ok
+test render::primitives::stroke::curve::prepare::tests::zero_length_lines_collapse_without_caps ... ok
+test render::primitives::stroke::curve::resources::tests::aborted_args_pass_keeps_the_resident_expansion ... ok
+test render::primitives::stroke::curve::resources::tests::aborted_expansion_is_encoded_again_on_the_same_revision ... ok
+test render::primitives::stroke::curve::resources::tests::cap_vertices_cover_every_arc_segment ... ok
+test render::primitives::stroke::curve::resources::tests::command_stride_matches_wgsl_layout ... ok
+test render::primitives::stroke::curve::resources::tests::parameter_block_is_48_bytes ... ok
+test render::primitives::stroke::curve::resources::tests::status_bits_are_independent ... ok
+test render::primitives::stroke::dash::resources::tests::aborted_compute_is_encoded_again_on_the_same_revision ... ok
+test render::primitives::stroke::dash::resources::tests::pattern_pack_places_prefix_after_fixed_interval_slots ... ok
+test render::primitives::stroke::dash::resources::tests::repeated_prepare_keeps_unencoded_compute_resident ... ok
+test render::primitives::stroke::dash::resources::tests::uniform_bytes_match_wgsl_offsets ... ok
+test render::primitives::stroke::dash::tests::device_dash_capacity_bypasses_legacy_caps_but_keeps_phase_budget ... ok
+test render::primitives::stroke::dash::tests::interval_boundary_selects_following_interval ... ok
+test render::primitives::stroke::dash::tests::negative_and_periodic_offsets_use_matplotlib_positive_modulo ... ok
+test render::primitives::stroke::dash::tests::odd_pattern_is_repeated_once ... ok
+test render::primitives::stroke::dash::tests::phase_scan_key_is_independent_of_offset_and_cap ... ok
+test render::primitives::stroke::dash::tests::rejects_invalid_patterns_and_limits ... ok
+test render::primitives::stroke::dash::tests::scale_matches_matplotlib_points_and_linewidth ... ok
+test render::primitives::stroke::curve::prepare::tests::close_with_512_commands_keeps_run_order ... ok
+test render::primitives::stroke::dash::tests::vertex_bound_scales_with_pattern_and_rejects_huge_inputs ... ok
+test render::primitives::stroke::frame::plan::tests::allocated_instances_are_distinct ... ok
+test render::primitives::stroke::frame::plan::tests::empty_clip_is_not_counted_as_a_draw ... ok
+test render::primitives::stroke::frame::plan::tests::encoded_slot_counts_draws_and_indirect_draws_separately ... ok
+test render::primitives::stroke::frame::plan::tests::foreign_instance_is_rejected_even_with_equal_generation_and_size ... ok
+test render::primitives::stroke::frame::plan::tests::instance_identity_survives_value_moves ... ok
+test render::primitives::stroke::frame::plan::tests::matching_binding_is_accepted ... ok
+test render::primitives::stroke::frame::plan::tests::owner_check_ignores_generation_and_target ... ok
+test render::primitives::stroke::frame::plan::tests::prepared_slots_report_the_geometry_the_ordered_route_schedules ... ok
+test render::primitives::stroke::frame::plan::tests::slot_and_draw_counts_cover_both_kinds ... ok
+test render::primitives::stroke::frame::plan::tests::stale_generation_is_rejected ... ok
+test render::primitives::stroke::frame::plan::tests::unprepared_slots_report_no_kind_or_draws ... ok
+test render::primitives::stroke::frame::plan::tests::target_change_is_rejected ... ok
+test render::primitives::stroke::frame::plan::tests::unprepared_visible_slot_sets_a_scissor_and_emits_nothing ... ok
+test render::primitives::stroke::instanced::classify::tests::a_dash_request_never_qualifies ... ok
+test render::primitives::stroke::instanced::classify::tests::a_round_cap_keeps_the_line_on_the_per_artist_path ... ok
+test render::primitives::stroke::instanced::classify::tests::a_three_point_line_keeps_the_line_on_the_per_artist_path ... ok
+test render::primitives::stroke::instanced::classify::tests::a_two_point_butt_line_qualifies ... ok
+test render::primitives::stroke::instanced::classify::tests::a_zero_length_line_keeps_the_line_on_the_per_artist_path ... ok
+test render::primitives::stroke::instanced::classify::tests::an_out_of_range_alpha_keeps_the_line_on_the_per_artist_path ... ok
+test render::primitives::stroke::instanced::classify::tests::off_never_draws_instanced_even_with_descriptors ... ok
+test render::primitives::stroke::instanced::classify::tests::on_with_descriptors_draws_only_the_slots_the_plan_mapped ... ok
+test render::primitives::stroke::instanced::classify::tests::on_without_descriptors_falls_back_to_the_per_artist_encoder ... ok
+test render::primitives::stroke::instanced::descriptor::tests::byte_layout_matches_wgsl_offsets ... ok
+test render::primitives::stroke::instanced::descriptor::tests::descriptor_stride_is_64_bytes ... ok
+test render::primitives::stroke::instanced::descriptor::tests::rank_cap_matches_the_depth_route ... ok
+test render::primitives::stroke::instanced::resources::tests::abort_of_the_owning_token_clears_pending_and_residency ... ok
+test render::primitives::stroke::instanced::resources::tests::aborted_changed_data_does_not_restore_an_older_resident_identity ... ok
+test render::primitives::stroke::instanced::resources::tests::late_abort_of_an_older_frame_keeps_the_newer_staged_list ... ok
+test render::primitives::stroke::instanced::resources::tests::late_commit_of_an_older_frame_keeps_the_newer_staged_list ... ok
+test render::primitives::stroke::instanced::resources::tests::only_the_matching_token_commits_a_staged_list ... ok
+test render::primitives::stroke::instanced::resources::tests::packing_reuses_its_buffer_and_drops_a_longer_frames_tail ... ok
+test render::primitives::stroke::instanced::resources::tests::repeated_abort_of_the_same_token_is_a_no_op ... ok
+test render::primitives::stroke::instanced::resources::tests::resident_tracks_the_last_committed_frame_across_a_revisit ... ok
+test render::primitives::stroke::instanced::resources::tests::staged_descriptors_are_not_resident_until_their_own_commit ... ok
+test render::primitives::stroke::renderer::batch::tests::a_new_frame_clears_the_scratch_without_shrinking_it ... ok
+test render::primitives::stroke::renderer::batch::tests::packed_points_are_little_endian_pairs ... ok
+test render::primitives::stroke::renderer::batch::tests::packing_reuses_the_buffer_and_keeps_its_capacity ... ok
+test render::primitives::stroke::renderer::compute::tests::foreign_abort_with_equal_frame_id_keeps_pending_and_generation ... ok
+test render::primitives::stroke::renderer::compute::tests::foreign_commit_with_equal_frame_id_keeps_pending ... ok
+test render::primitives::stroke::renderer::compute::tests::owned_abort_restores_then_retry_and_commit_work ... ok
+test render::primitives::stroke::renderer::compute::tests::owned_older_generation_abort_restores_nothing ... ok
+test render::primitives::stroke::renderer::compute::tests::owned_older_generation_commit_leaves_the_newer_record ... ok
+test render::primitives::stroke::renderer::prepare::tests::experimental_policy_accepts_finite_unit_interval_alpha ... ok
+test render::primitives::stroke::renderer::prepare::tests::experimental_policy_rejects_non_finite_or_out_of_range_alpha ... ok
+test render::primitives::stroke::renderer::prepare::tests::opaque_policy_rejects_non_unit_alpha ... ok
+test render::primitives::stroke::renderer::store::tests::a_foreign_reference_never_resolves ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::a_fresh_store_owns_nothing ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::a_rebuild_keeps_the_painter_order_and_slot_maps ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::a_reordered_slot_list_changes_the_layout_key ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::a_reused_slot_invalidates_the_old_reference ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::an_exhausted_generation_retires_the_slot ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::a_rebuild_does_not_disturb_a_plan_already_handed_out ... ok
+test render::primitives::stroke::renderer::store::tests::clear_runs_the_release_hook_for_every_line ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::an_invalid_structure_is_rejected_twice_and_keeps_the_old_layout ... ok
+test render::primitives::stroke::renderer::store::tests::clear_then_insert_rejects_the_old_reference ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::inserting_the_same_id_twice_returns_the_same_slot ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::removal_returns_the_resources_and_frees_the_slot ... ignored, requires DX12 hardware; run with --ignored
+test render::primitives::stroke::renderer::store::tests::two_consecutive_hits_leave_the_cached_plan_unchanged ... ok
+test render::primitives::stroke::resources::encoding::tests::arc_segments_track_half_width_and_stay_bounded ... ok
+test render::primitives::stroke::resources::encoding::tests::uniform_byte_layout_matches_wgsl_offsets ... ok
+test render::primitives::stroke::resources::encoding::tests::uniform_round_modes_and_arc_segments_are_encoded ... ok
+test render::primitives::stroke::resources::encoding::tests::uniform_square_cap_encodes_mode_two_without_disc_pass ... ok
+test render::primitives::stroke::round_geometry::tests::cap_and_join_strides_are_distinct ... ok
+test render::primitives::stroke::round_geometry::tests::cap_range_decodes_only_the_target_node ... ok
+test render::primitives::stroke::round_geometry::tests::cap_range_rejects_u32_node_overflow ... ok
+test render::primitives::stroke::round_geometry::tests::join_range_decodes_exactly_the_internal_nodes ... ok
+test render::primitives::stroke::round_geometry::tests::sagitta_boundary_is_documented ... ok
+test render::primitives::stroke::round_geometry::tests::shader_uses_the_same_stride_formulas ... ok
+test render::primitives::stroke::tests::butt_round_has_only_join_ranges ... ok
+test render::primitives::stroke::tests::closed_runs_are_marked_in_the_generated_run_id ... ok
+test render::primitives::stroke::tests::multi_run_cap_and_join_ranges_match_resource_stats ... ok
+test render::primitives::stroke::tests::closed_seam_join_wraps_to_the_next_node_of_the_run_start ... ok
+test render::primitives::stroke::tests::round_cap_with_butt_miter_bevel_and_round_join_keeps_ranges_consistent ... ok
+test render::primitives::stroke::tests::shader_extends_square_cap_only_at_open_run_ends ... ok
+test render::primitives::stroke::tests::stale_frame_plan_is_rejected ... ok
+test render::primitives::stroke::tests::two_point_cap_ranges_scale_with_arc_segments ... ok
+test render::primitives::stroke::tests::two_point_cap_ranges_use_cap_stride_and_do_not_leak ... ok
+test render::primitives::text::adapt::tests::a_fractional_baseline_rounds_where_truncation_would_drop ... ok
+test render::primitives::text::adapt::tests::a_label_on_the_bottom_edge_lands_at_the_target_bottom ... ok
+test render::primitives::text::adapt::tests::baseline_anchor_flips_and_offsets_by_ascent ... ok
+test render::primitives::text::adapt::tests::snapping_a_gx_row_round_trips_through_the_glyphon_rule ... ok
+test render::primitives::text::adapt::tests::the_baseline_row_matches_the_glyphon_rounding ... ok
+test render::primitives::text::adapt::tests::top_left_anchor_only_flips ... ok
+test render::primitives::text::clip::tests::a_clip_touching_the_bottom_starts_at_the_target_bottom ... ok
+test render::primitives::text::clip::tests::full_target_covers_every_pixel ... ok
+test render::primitives::text::clip::tests::gx_clip_flips_exactly_once ... ok
+test render::primitives::text::clip::tests::positive_clip_is_not_empty ... ok
+test render::primitives::text::clip::tests::zero_extent_clips_are_empty ... ok
+test render::primitives::text::resident::descriptor::tests::binding_checks_the_synchronized_atlas_generation ... ok
+test render::primitives::text::resident::descriptor::tests::descriptor_capacity_is_bounded ... ok
+test render::primitives::text::resident::descriptor::tests::reused_family_slot_rejects_old_generation ... ok
+test render::primitives::text::resident::descriptor::tests::unchanged_families_stage_nothing_but_recovery_restages ... ok
+test render::primitives::text::resident::gpu::tests::instance_bytes_match_the_declared_stride ... ok
+test render::primitives::text::resident::gpu::tests::label_bytes_match_the_declared_stride ... ok
+test render::primitives::text::resident::gpu::tests::mask_format_is_single_channel_coverage ... ok
+test render::primitives::text::resident::mask_upload::tests::merging_regions_preserves_a_resident_mask_in_the_gap ... ok
+test render::primitives::text::resident::overlay::recovery_tests::a_frame_without_an_abandoned_target_parks_nothing ... ok
+test render::primitives::text::resident::overlay::recovery_tests::an_abort_parks_recovery_that_a_backend_encoder_can_encode ... ok
+test render::primitives::text::resident::overlay::recovery_tests::an_exhausted_pool_parks_the_frame_and_the_next_frame_recovers ... ok
+test render::primitives::text::resident::rotate::tests::a_glyph_y_offset_moves_the_placed_box ... ok
+test render::primitives::text::resident::rotate::tests::a_quarter_turn_adds_the_ascent_to_the_rotated_axis ... ok
+test render::primitives::text::resident::rotate::tests::a_vertical_bar_becomes_horizontal_left_to_right ... ok
+test render::primitives::text::resident::rotate::tests::four_turns_return_the_original_bitmap ... ok
+test render::primitives::text::resident::rotate::tests::odd_turns_swap_the_extents_and_even_turns_keep_them ... ok
+test render::primitives::text::resident::rotate::tests::placement_matches_the_rotated_box ... ok
+test render::primitives::text::resident::rotate::tests::turn_zero_is_the_identity ... ok
+test solve::scatter3d::tests::near_ties_cache_and_invalid_w ... ok
+test solve::scatter3d::tests::position_patch_preserves_identity_and_invalidates_only_changes ... ok
+test interaction::screen_index_tests::seeded_grid_queries_and_dense_overlap ... ok
+
+test result: ok. 335 passed; 0 failed; 40 ignored; 0 measured; 0 filtered out; finished in 0.10s
+

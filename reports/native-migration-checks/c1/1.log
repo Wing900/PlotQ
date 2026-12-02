@@ -1,0 +1,44 @@
+   Compiling pin-project-lite v0.2.17
+   Compiling tracing-core v0.1.36
+   Compiling smol_str v0.2.2
+   Compiling raw-window-handle v0.6.2
+   Compiling bitflags v2.13.2
+   Compiling dpi v0.1.2
+   Compiling cursor-icon v1.2.0
+   Compiling unicode-segmentation v1.13.3
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling windows-targets v0.52.6
+   Compiling windows-sys v0.52.0
+   Compiling tracing v0.1.44
+   Compiling winit v0.30.12
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.27s
+     Running unittests src\lib.rs (output\build\cargo\debug\deps\matplotlib_gx_core-2aed28c712cb1152.exe)
+
+running 23 tests
+test interaction::motion_tests::burst_keeps_latest_and_one_consumption ... ok
+test interaction::tests::candidate_order_is_data_identity_not_draw_slot ... ok
+test interaction::screen_index_tests::rejects_invalid_duplicate_and_budget ... ok
+test interaction::motion_tests::cancellation_cannot_replay_motion ... ok
+test model::point_refs_tests::fanout_and_empty_replacement_release_claims ... ok
+test interaction::tests::cancel_then_late_ack_preserves_new_edit ... ok
+test interaction::screen_index_tests::tile_edges_and_radius_match_scan ... ok
+test interaction::tests::empty_and_duplicate_candidates ... ok
+test interaction::tests::invalid_preview_and_exhausted_versions ... ok
+test interaction::tests::malformed_ack_cannot_commit ... ok
+test interaction::edit::exhausted_request_ids_are_not_reused ... ok
+test interaction::tests::rejection_and_duplicate_ack ... ok
+test interaction::tests::same_revision_with_changed_data_is_invalidated ... ok
+test interaction::tests::unknown_ack_during_drag_preserves_capture ... ok
+test interaction::tests::snapshot_change_cancels_drag_or_pending ... ok
+test model::composition::tests::protocol_identity_order_clipping_and_budgets ... ok
+test interaction::motion_tests::invalid_motion_preserves_latest ... ok
+test interaction::tests::stale_and_deleted_targets ... ok
+test interaction::tests::preview_pending_and_corrected_ack ... ok
+test model::point_refs_tests::rejected_replacements_leave_both_maps_unchanged ... ok
+test solve::scatter3d::tests::position_patch_preserves_identity_and_invalidates_only_changes ... ok
+test solve::scatter3d::tests::near_ties_cache_and_invalid_w ... ok
+test interaction::screen_index_tests::seeded_grid_queries_and_dense_overlap ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+

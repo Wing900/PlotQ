@@ -19,11 +19,14 @@ source identities recorded in their own manifests, not subsequent commits.
 
 | Step | State | Evidence / outstanding work |
 | --- | --- | --- |
-| C0 | In progress | Source snapshot frozen; function/operation and supported-capability inventory being reviewed. Runtime counts/bytes/time remain unmeasured where explicitly null. |
-| C1 | In progress | Existing composition/bridge source imported; CPU planner moved to `model/composition`, with compatibility re-export and normal core dependency in the metadata probe. Dedicated protocol test added. Clean candidate validation pending. |
-| C2 | In progress | Native domain revisions, owned immutable snapshots and partial consumption acceptance under implementation. Frontend wiring pending. |
-| C3 | In progress | Native finite/minpos bounds, linear/log autoscale and scale transforms under implementation. Layout/subplot/shared integration pending. |
-| C4–C9 | Pending | Full axis/text/geometry/navigation replacement, frontend cutover, deletion guards, full performance and clean-checkout acceptance remain required. |
+| C0 | Static inventory committed | `3cf2919`, `6657a85`: 2,239 source paths, 28 frontend modules/148 functions, 242 Python test functions. Runtime counts/bytes/time remain unmeasured where explicitly null. |
+| C1 | Candidate verified | `95f4331`: CPU planner in `model/composition`, unified native transaction and Python bridge. Independent clean checkout checks and GPU rollback guards pass; evidence below. |
+| C2 | Foundation committed | `5541e6c`: bounded identities, eight domains, immutable snapshots, atomic updates and prevalidated acceptance. 13 tests passed. Structural batches/typed inputs/bridge wiring continue. |
+| C3 | Foundation committed | `00cb4e1`: native bounds/minpos, shared-source merge, linear/log autoscale and reversible transforms. 440 official cases passed. Locator rounding/layout integration continue. |
+| C4 | In progress | Native log ticks/formatter oracle work; text and complete layout remain outstanding. |
+| C5 | Pending | Native derived artist computation and geometry/normalization migration. |
+| C6 | In progress | Native inverse/unprojection and axis label positioning validated against 24 official cases. Navigation and frontend/query integration outstanding. |
+| C7–C9 | Pending | Frontend cutover, deletion guards, full performance and final clean-checkout acceptance remain required. |
 
 ## Preliminary checks (integration worktree, before candidate commits)
 
@@ -39,3 +42,26 @@ source identities recorded in their own manifests, not subsequent commits.
 
 These checks provide component evidence only. They do not establish frontend
 cutover, GPU recovery, window behavior, equivalent rendering or the 5 ms gate.
+
+## C1 clean candidate verification
+
+`reports/native-migration-checks/c1` records commands, exit codes, complete logs,
+source identity `95f43318463d8c9d5edd9927f26b4efc99d0b2c8`, toolchain, log and GPU
+binary hashes. Verification used `matplotlib-GX-verify`, with empty git status
+and its own Cargo target directory. Cross-worktree shared-target preliminary
+runs are superseded by this independently built evidence.
+
+- Python window bridge check: exit 0.
+- Core default unit tests: 23 passed, no failures.
+- Core full primitive/text unit tests: 335 passed, 40 existing hardware tests
+  ignored, no failures.
+- Changed Rust files: `rustfmt --edition 2024 --check --config skip_children=true`
+  passed for the complete C1 changed-file list.
+- Release native `--features hooks -- --guards-only`: exit 0 on Intel Iris Xe,
+  DX12 driver 31.0.101.4502. Both sample1 and sample4 preserve accepted pixels
+  after last-view refusal and upload-pressure refusal, recover to the cold
+  result, and pass depth/order/preparation rollback guards.
+
+The hook checks exercise deterministic refusal; natural memory pressure,
+Surface/device loss, full frontend/window support and performance remain open.
+No mainline merge or complete replacement claim has been made.

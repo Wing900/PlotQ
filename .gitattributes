@@ -4,3 +4,8 @@
 tests/fixtures/**/*.json -text
 experiments/2026-11-12-c03-resources/specs/*.json -text
 experiments/2026-11-12-c04-order-clip/scenes/*.json -text
+
+# Native numerical oracle fixtures retain their hashed bytes in clean checkouts.
+src-core/gx-engine/src/solve/**/reference_cases.rs -text
+src-core/gx-engine/src/solve/**/*_reference.rs -text
+reports/native-migration-checks/** -text whitespace=-blank-at-eof,cr-at-eol

@@ -1,0 +1,120 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libm v0.2.16
+   Compiling windows-link v0.2.1
+   Compiling cfg_aliases v0.2.2
+   Compiling version_check v0.9.5
+   Compiling foldhash v0.2.0
+   Compiling autocfg v1.5.1
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling cfg-if v1.0.5
+   Compiling log v0.4.35
+   Compiling once_cell v1.21.4
+   Compiling bitflags v2.13.2
+   Compiling zerocopy v0.8.63
+   Compiling smallvec v1.16.5
+   Compiling rustc-hash v1.1.0
+   Compiling bit-vec v0.9.1
+   Compiling parking_lot_core v0.9.12
+   Compiling windows-result v0.4.1
+   Compiling windows-strings v0.5.1
+   Compiling naga v30.0.1
+   Compiling windows-threading v0.2.1
+   Compiling unicode-width v0.2.3
+   Compiling hashbrown v0.17.1
+   Compiling scopeguard v1.2.0
+   Compiling allocator-api2 v0.2.21
+   Compiling raw-window-handle v0.6.2
+   Compiling generic-array v0.14.7
+   Compiling bit-set v0.10.0
+   Compiling codespan-reporting v0.13.1
+   Compiling arrayvec v0.7.8
+   Compiling static_assertions v1.1.0
+   Compiling lock_api v0.4.14
+   Compiling wgpu-hal v30.0.1
+   Compiling num-traits v0.2.19
+   Compiling presser v0.3.1
+   Compiling typenum v1.20.1
+   Compiling slotmap v1.1.1
+   Compiling libloading v0.8.9
+   Compiling hashbrown v0.16.1
+   Compiling indexmap v2.14.2
+   Compiling profiling v1.0.18
+   Compiling range-alloc v0.1.5
+   Compiling renderdoc-sys v1.1.0
+   Compiling wgpu-core v30.0.1
+   Compiling litrs v1.0.1
+   Compiling wgpu v30.0.1
+   Compiling tinyvec v1.13.3
+   Compiling yazi v0.2.2
+   Compiling memmap2 v0.9.12
+   Compiling zeno v0.3.3
+   Compiling linebender_resource_handle v0.1.1
+   Compiling unicode-bidi v0.3.18
+   Compiling parking_lot v0.12.5
+   Compiling sys-locale v0.3.2
+   Compiling smol_str v0.3.7
+   Compiling self_cell v1.3.0
+   Compiling rangemap v1.8.0
+   Compiling rustc-hash v2.1.3
+   Compiling unicode-linebreak v0.1.5
+   Compiling document-features v0.2.12
+   Compiling unicode-script v0.5.9
+   Compiling unicode-segmentation v1.13.3
+   Compiling cpufeatures v0.2.17
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling pollster v0.4.0
+   Compiling core_maths v0.1.1
+   Compiling ttf-parser v0.25.1
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling ordered-float v5.5.1
+   Compiling earcut v0.4.12
+   Compiling sha2 v0.10.9
+   Compiling bytemuck_derive v1.12.1
+   Compiling thiserror-impl v2.0.21
+   Compiling windows-implement v0.60.2
+   Compiling windows-interface v0.59.3
+   Compiling zerocopy-derive v0.8.63
+   Compiling fontdb v0.23.0
+   Compiling bytemuck v1.25.2
+   Compiling naga-types v30.0.1
+   Compiling wgpu-types v30.0.1
+   Compiling font-types v0.11.3
+   Compiling font-types v0.12.7
+   Compiling read-fonts v0.41.0
+   Compiling windows-core v0.62.2
+   Compiling read-fonts v0.37.0
+   Compiling windows-future v0.3.2
+   Compiling windows-collections v0.3.2
+   Compiling windows-numerics v0.3.1
+   Compiling windows v0.62.2
+   Compiling half v2.7.1
+   Compiling skrifa v0.40.0
+   Compiling harfrust v0.5.2
+   Compiling skrifa v0.44.0
+   Compiling swash v0.2.10
+   Compiling wgpu-naga-bridge v30.0.1
+   Compiling cosmic-text v0.19.0
+   Compiling gpu-allocator v0.28.0
+   Compiling wgpu-core-deps-windows-linux-android v30.0.1
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+   Compiling gx-mixed-axes-gpu v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\experiments\mixed-axes-gpu)
+    Finished `release` profile [optimized] target(s) in 1m 32s
+     Running `output\build\cargo\release\gx-mixed-axes-gpu.exe --guards-only`
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 1, antialiasing: "none", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+sample1: AfterView(1) preserved pixels and recovered to cold result
+sample1: UploadPressure preserved pixels and recovered to cold result
+sample1: native depth/order/prepare failure/cold recovery guards passed
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 4, antialiasing: "msaa4-gpu-resolve", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 4, antialiasing: "msaa4-gpu-resolve", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+native composition adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8UnormSrgb", sample_count: 4, antialiasing: "msaa4-gpu-resolve", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+sample4: AfterView(1) preserved pixels and recovered to cold result
+sample4: UploadPressure preserved pixels and recovered to cold result
+sample4: native depth/order/prepare failure/cold recovery guards passed

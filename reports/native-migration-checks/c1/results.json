@@ -1,0 +1,62 @@
+{
+  "head": "95f43318463d8c9d5edd9927f26b4efc99d0b2c8",
+  "results": [
+    {
+      "command": [
+        "cargo",
+        "check",
+        "--locked",
+        "-p",
+        "matplotlib-gx-python",
+        "--features",
+        "window"
+      ],
+      "exit_code": 0,
+      "seconds": 30.302032709121704
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "matplotlib-gx-core",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 6.741787910461426
+    },
+    {
+      "command": [
+        "cargo",
+        "test",
+        "--locked",
+        "-p",
+        "matplotlib-gx-core",
+        "--features",
+        "gpu-fill,gpu-image,gpu-marker,text",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 48.86936831474304
+    },
+    {
+      "command": [
+        "cargo",
+        "run",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "experiments/mixed-axes-gpu/Cargo.toml",
+        "--features",
+        "hooks",
+        "--",
+        "--guards-only"
+      ],
+      "exit_code": 0,
+      "seconds": 105.06825923919678
+    }
+  ],
+  "status": ""
+}

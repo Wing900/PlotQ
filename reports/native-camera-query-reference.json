@@ -1,0 +1,10 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "cases": 24,
+  "sources": {
+    "axes3d.py": "6823b0e69fe54255ee82de392aeefac5e2813f23204eec8b1ad540a0357aee35",
+    "proj3d.py": "4a524a92589a521b802785630d4d7130ff15f898996dc22ceae82d81051344cd"
+  },
+  "fixture_sha256": "0c74f62fa1341c1aecd31967eb90fc5ac7c26237432b2bf26b7bf3d21c2d6b2d"
+}

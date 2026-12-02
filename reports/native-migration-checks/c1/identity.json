@@ -1,0 +1,14 @@
+{
+  "head": "95f43318463d8c9d5edd9927f26b4efc99d0b2c8",
+  "status": "",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "logs": {
+    "0.log": "b967df5b269655a63c16e3fdc5f40fdf8dd3561745d9f8198273336cc7d278a3",
+    "1.log": "501bfac7e2ea460aaff58c7b25c2497985174ced2b55019bc0ffe1616e85fe19",
+    "2.log": "2112fe23599d9c737a8c3a56c7a4ad194d83a405b614fd403948a9a4597577db",
+    "3.log": "7dfc1c487fcb1d9ec5d43e2b58121e847087fa0a6f7420122ad3ced930ad6840",
+    "results.json": "7abf1e082a0417272ea88f326eed3de5330e05773d106cd091d1265c6e193c4e"
+  },
+  "gpu_binary_sha256": "f332b4d4dc5fa56c24799702d1d724daadd453cbbe9ab1ed16112ad33d48a03f"
+}
