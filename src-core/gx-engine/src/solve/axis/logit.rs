@@ -15,7 +15,7 @@ pub struct LogitLocator {
 /// Domain expansion and its observable warning request.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct LogitInterval {
-    /// Validated open-probability view.
+    /// Finite expanded view; rounding may reach a domain endpoint before scale limiting.
     pub view: AxisRange,
     /// The input contained no value between zero and one.
     pub warn_no_probability_data: bool,
@@ -45,11 +45,6 @@ impl LogitLocator {
                 hi = 1.0 - lo;
             }
         }
-        if lo <= 0.0 || hi >= 1.0 || hi <= 0.0 || lo >= 1.0 {
-            return Err(AxisError::InvalidParameter {
-                name: "logit minimum positive",
-            });
-        }
         Ok(LogitInterval {
             view: AxisRange::new(lo, hi)?,
             warn_no_probability_data: warning,
@@ -63,6 +58,14 @@ impl LogitLocator {
         }
         let view = self.nonsingular(view.min(), view.max())?.view;
         let (lo, hi) = (view.min(), view.max());
+        // Axis setters apply their scale limiter after nonsingular expansion.
+        // Only tick generation requires the expanded interval to remain open.
+        if lo <= 0.0 || hi >= 1.0 || hi <= 0.0 || lo >= 1.0 {
+            return Err(AxisError::InvalidParameter {
+                name: "logit minimum positive",
+            });
+        }
+
         let lower = if lo < 0.5 {
             lo.log10().floor()
         } else if lo < 0.9 {

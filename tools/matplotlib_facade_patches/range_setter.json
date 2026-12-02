@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/axis.py",
+  "methods": {
+    "Axis._set_lim": "from matplotlib_gx.facade_range import set_lim\nreturn set_lim(self, v0, v1, emit=emit, auto=auto)"
+  }
+}

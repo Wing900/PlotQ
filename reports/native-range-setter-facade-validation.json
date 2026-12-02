@@ -1,0 +1,48 @@
+{
+  "status": "C3 setter and 3D aspect cutover; autoscale pipeline remains pending",
+  "facade_version": "3.11.2+gx.8",
+  "facade_wheels": {
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-ranges\\wheels\\matplotlib-3.11.2+gx.8-cp312-cp312-win_amd64.whl": "642bea6a66df3a364b2e520931f0f85dae39911a0fa2a9b8b7b389e2727c5744"
+  },
+  "native_wheels": {
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-ranges\\gx-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "757510b9f8cabffc1b40336ffe79fd3afc9ca2a840402f244f10ba50466ca170"
+  },
+  "source_sha256": {
+    "src-core/gx-engine/src/solve/range/mod.rs": "fa881e7c5f1dfec3ef362c4cf73597b1ab6d2ae72f2831f8dfb9689dbdcf609f",
+    "src-core/gx-engine/src/solve/range/setter.rs": "919c9b4aa0c21c8b225bd3ef9aa7aa927bd43292858d558a526828ea5b0e8ba8",
+    "src-core/gx-engine/src/solve/range/calendar.rs": "4d5f6cf46b033c263212b9e97dce253415ef1912b0747ade8416495330068903",
+    "src-core/gx-engine/src/solve/axis/logit.rs": "518fb732ac6a899bff10a03d86e904a24a6068b773327288d63b56bb9fa51334",
+    "src-core/gx-python/src/range_setter_protocol.rs": "3f5a791a7dd52f059e6233d6e0c13b1eb25855a3306cefe703316ba3ca046fa5",
+    "python/matplotlib_gx/facade_range.py": "521e5d1783553bd6435293a19eadd865f8c69ef4591fcf1d97131a4e5f90cd6c",
+    "python/matplotlib_gx/facade_aspect3d.py": "6d120ca84d0e90454d47bd8fc5209cb7998fd7168568e9461362da3f10448d94",
+    "tools/matplotlib_facade_patches/range_setter.json": "de7738753b339078496fd3555c90498982fb540354a3f493b7943931c90009b4",
+    "tools/matplotlib_facade_patches/aspect3d.json": "479180260977921fe096be521d7cf15ae98f9f1b7bd138c964756bcbe6851342",
+    "tests/python/native_range_setter_facade.py": "4d45a899a2dfb52b7439bce90db542d05b80842f0a80b56febb7aa5e0830b4a9",
+    "tests/python/native_date_range.py": "764af2a28a4eadfddc9ff55d1bfd9417d49f8056916901d0296934158dd623b9",
+    "tests/python/native_aspect3d_facade.py": "08f0d98b65c2af2d6bff7f6cfdae9246b942eef29983033268664174b1d43d97",
+    "tests/fixtures/range-setter-facade.json": "7a103896900304a6dfd9d302e48920b7f4fe78404bd7480c9fd81a2fc0e03aaf",
+    "tests/fixtures/date-range.json": "95ac12651f840b775ea4d27cd61fa3f0ad61fc6704f44c8bc879203b42898231",
+    "tests/fixtures/aspect3d-facade.json": "59e88ada169136fd336a9381edf733633fea97296f961aa4af4c519a929ae90f"
+  },
+  "validation": {
+    "setter_official_transactions": 888,
+    "static_setter_transactions": 888,
+    "date_policy_cases": 486,
+    "date_query_lifecycle": "unchanged revision and closed-session rejection passed",
+    "aspect3d_cases": 96,
+    "static_aspect2d_regression": 160,
+    "core_logit_tests": 2,
+    "core_logit_reference_cases": 480,
+    "checks": [
+      "CPU cargo check",
+      "core strict clippy",
+      "CPU bridge strict clippy"
+    ]
+  },
+  "boundary_notes": [
+    "Setter oracle pre-resolves all lazy view state before installing old-locator guards. Category uncovered an old autoscale_view(y) invocation via Axis.set_view_interval\u2192viewLim; that separate pipeline remains the next C3 batch.",
+    "Dates/category and polar RadialLocator range policies are included; full date tick generation/formatting remains separate C4 work.",
+    "No runtime patching in product: methods are replaced in pinned upstream source before wheel compilation. Test-only guards replace old numerical methods to fail on invocation.",
+    "Parallel source snapshot; final clean-checkout integrated verification remains required."
+  ]
+}

@@ -45,3 +45,6 @@ reports/native-fixed-locator-checks/*.log -text whitespace=-blank-at-eof,cr-at-e
 reports/native-ticker-precision-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
 tests/fixtures/color-scale-facade.json -text
 reports/native-color-scale-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+tests/fixtures/range-setter-facade.json -text
+tests/fixtures/date-range.json -text
+tests/fixtures/aspect3d-facade.json -text

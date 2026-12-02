@@ -1,0 +1,9128 @@
+[
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1970-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1970-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-01-01T12:34:56",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      -10957.524259259259,
+      -10956.524259259259
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-01-01T12:34:56"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1858-11-17",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      40587.0,
+      40588.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1858-11-17"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "0000-01-01",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      719528.0,
+      719529.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "0000-01-01"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "-0010-03-01T03:04:05",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      723120.8721643519,
+      723121.8721643519
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "-0010-03-01T03:04:05"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2033-05-02T00:00:00.123456789",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      -23132.0,
+      -23131.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2033-05-02T00:00:00.123456789"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2010-02-04T12:34:56+05:30",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      -14644.295092592592,
+      -14643.295092592592
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2010-02-04T12:34:56+05:30"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "1999",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      -10592.0,
+      -10591.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "1999"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 0,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -2189.0,
+      2191.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 1,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -179.0,
+      181.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 2,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -41.0,
+      43.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 3,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -5.0,
+      7.000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.25000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 4,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.75,
+      1.250001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666666666667
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041666766666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 5,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9958333333333333,
+      1.0041676666666666
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694444444445
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000694544444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 6,
+        "interval": 3
+      }
+    },
+    "expected": [
+      0.9999305555555555,
+      1.0000704444444444
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000000010162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "date",
+        "epoch": "2000-02",
+        "frequency": 7,
+        "interval": 7
+      }
+    },
+    "expected": [
+      0.999999999837963,
+      1.000001000162037
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        -Infinity,
+        Infinity
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        NaN,
+        2.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      -10988.0,
+      -10987.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      -729.0,
+      731.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        2.0,
+        1.0
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.00000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      1.0,
+      1.00000001
+    ]
+  },
+  {
+    "declaration": {
+      "operation": "expand",
+      "limits": [
+        1.0,
+        1.000001
+      ],
+      "locator": {
+        "kind": "auto_date",
+        "epoch": "2000-02"
+      }
+    },
+    "expected": [
+      1.0,
+      1.000001
+    ]
+  }
+]

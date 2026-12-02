@@ -5,6 +5,8 @@
 //! This module owns no objects, revisions or cache; the Figure input transaction
 //! owns those lifetimes and publishes a solution only after frame acceptance.
 
+pub mod calendar;
+pub mod setter;
 pub mod limits;
 
 use super::{AxisError, AxisRange, axis::interval::nonsingular, scale::Scale};
