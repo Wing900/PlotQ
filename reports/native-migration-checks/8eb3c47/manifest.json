@@ -1,0 +1,76 @@
+{
+  "commit": "8eb3c47a497133a520edf6bd6750796332bb07f9",
+  "scope": "Clean detached GX CPU release wheel plus unchanged earlier static facade snapshot containing the same Multivar recipe; archives unpacked unchanged",
+  "wheel_sha256": "63673621cec27efec889e4de091fb8c5b5786d3b840afef578dbef86c9a279f3",
+  "facade_sha256": "2e6a8165077efe35b0f51c7676dab394392235c029ffb09eed888895ce34b4cc",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "103d274c2682df1d2009835d4dd5194b5e99b08786e0ddbb7d515aefd07cb107"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "bf5148f60c65cc6b1ba77a4a9b3155721f60bd7617c482d2f3e06e1565492c5f"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "af6391a793d497caf3114489c1fc872599de5044f83fdc5ebdbb94f49795fdda"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "5c5bc27b40ae3677e730b3a5692543982c8f2c8fdd82d414a5b22aebe1dc8f33"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "793a2310debca563cebf870e1ad065d3ccf4b2bc6827b107fd195cb8cc4158ca"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "ac09631cd4ea4daf52f8d98d8eba4dec1ba777fa619a0473a0f81c895c691b92"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "4e3cab7a99d70dd04e28552fbc812a4aeb1d035218a69ce4239fdd8d5c9c7490"
+    },
+    {
+      "check": "product-4",
+      "exit_code": 0,
+      "log": "product-4.log",
+      "sha256": "4995f248d12758f6eb470f0ebf62045d512eacda69d1ce954096df88a17a37fb"
+    }
+  ],
+  "summary": {
+    "cpu_tests": 124,
+    "multivar_cases": 478,
+    "typed_boundary_tests": 7,
+    "empty_lut_groups": 3,
+    "locale_outcomes": 3040,
+    "locale_provider_cases": 400,
+    "date_range_cases": 486
+  },
+  "commands": [
+    "cargo clippy --locked --offline -p matplotlib-gx-python -- -D warnings",
+    "cargo test --locked --offline -p matplotlib-gx-core --no-default-features --features text --lib",
+    "maturin build --release --locked --offline -i .venv-baseline/Scripts/python.exe",
+    "python tools/color_multivar_oracle.py --static",
+    "python tests/python/native_color_typed.py",
+    "python tests/python/native_color_empty_lut_source.py",
+    "python tests/python/native_template_locales.py",
+    "python tests/python/native_date_range.py"
+  ],
+  "remaining": "Bivar, non-real/subclass dispatch, shared floating diagnostics, full C7/C8 acceptance"
+}
