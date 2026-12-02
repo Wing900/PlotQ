@@ -58,3 +58,6 @@ mod half_storage_tests;
 pub mod float_storage;
 pub mod integer;
 pub mod broadcast;
+
+mod runtime_status;
+pub mod fused;

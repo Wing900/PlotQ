@@ -12,6 +12,7 @@
 #pragma STDC FENV_ACCESS ON
 #endif
 
+
 enum {
     GX_LN = 1,
     GX_LOG2 = 2,
@@ -73,35 +74,73 @@ static float evaluate_f32(uint32_t operation, float x, float y) {
     }
 }
 
+/* Unary, binary and ternary calls share exactly one environment lifecycle. */
+typedef struct {
+    fenv_t saved;
+    int saved_errno;
+} gx_scope;
+
+static int gx_scope_begin(gx_scope *scope) {
+    scope->saved_errno = errno;
+    if (feholdexcept(&scope->saved) != 0) {
+        errno = scope->saved_errno;
+        return GX_SAVE_ENV;
+    }
+    return GX_OK;
+}
+
+static int gx_scope_finish(gx_scope *scope, uint32_t *flags) {
+    int pending = fetestexcept(FE_ALL_EXCEPT);
+    int restored = fesetenv(&scope->saved);
+    errno = scope->saved_errno;
+    *flags = status_bits(pending);
+    return restored == 0 ? GX_OK : GX_RESTORE_ENV;
+}
+
 #define DEFINE_BATCH(SUFFIX, TYPE)                                               \
 int gx_numeric_##SUFFIX(                                                         \
     uint32_t operation, const TYPE *left, const TYPE *right,                      \
     size_t count, TYPE *output, uint32_t *flags                                   \
 ) {                                                                             \
-    fenv_t saved;                                                               \
-    int pending, restore_status;                                                \
+    gx_scope scope;                                                             \
+    int status;                                                                 \
     size_t index;                                                               \
-    int saved_errno = errno;                                                    \
-    if (!flags || operation < GX_LN || operation > GX_POWER ||                   \
+    if (!flags || operation < GX_LN || operation > GX_POWER ||                \
         (count && (!left || !output || (operation == GX_POWER && !right)))) {     \
         return GX_DECLARATION;                                                  \
     }                                                                           \
     *flags = 0;                                                                 \
-    if (feholdexcept(&saved) != 0) {                                             \
-        errno = saved_errno;                                                    \
-        return GX_SAVE_ENV;                                                     \
-    }                                                                           \
+    status = gx_scope_begin(&scope);                                            \
+    if (status != GX_OK) return status;                                          \
     for (index = 0; index < count; ++index) {                                     \
         output[index] = evaluate_##SUFFIX(                                       \
             operation, left[index], operation == GX_POWER ? right[index] : 0     \
         );                                                                      \
     }                                                                           \
-    pending = fetestexcept(FE_ALL_EXCEPT);                                        \
-    restore_status = fesetenv(&saved);                                           \
-    errno = saved_errno;                                                        \
-    *flags = status_bits(pending);                                               \
-    return restore_status == 0 ? GX_OK : GX_RESTORE_ENV;                          \
+    return gx_scope_finish(&scope, flags);                                      \
+}
+
+#define DEFINE_FMA(SUFFIX, TYPE, FUNCTION)                                       \
+int gx_numeric_fma_##SUFFIX(                                                     \
+    const TYPE *left, const TYPE *right, const TYPE *addend,                      \
+    size_t count, TYPE *output, uint32_t *flags                                   \
+) {                                                                             \
+    gx_scope scope;                                                             \
+    int status;                                                                 \
+    size_t index;                                                               \
+    if (!flags || (count && (!left || !right || !addend || !output))) {            \
+        return GX_DECLARATION;                                                  \
+    }                                                                           \
+    *flags = 0;                                                                 \
+    status = gx_scope_begin(&scope);                                            \
+    if (status != GX_OK) return status;                                          \
+    for (index = 0; index < count; ++index) {                                     \
+        output[index] = FUNCTION(left[index], right[index], addend[index]);       \
+    }                                                                           \
+    return gx_scope_finish(&scope, flags);                                      \
 }
 
 DEFINE_BATCH(f64, double)
 DEFINE_BATCH(f32, float)
+DEFINE_FMA(f64, double, fma)
+DEFINE_FMA(f32, float, fmaf)

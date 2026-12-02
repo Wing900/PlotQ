@@ -39,17 +39,7 @@ impl Operation {
         }
     }
 }
-fn flags(status: runtime::Status) -> ErrorFlags {
-    [
-        ErrorFlags::DIVIDE,
-        ErrorFlags::OVERFLOW,
-        ErrorFlags::UNDERFLOW,
-        ErrorFlags::INVALID,
-    ]
-    .into_iter()
-    .filter(|flag| status.bits() & flag.bits() != 0)
-    .fold(ErrorFlags::NONE, ErrorFlags::union)
-}
+use super::runtime_status::flags;
 /// Evaluate a native f64 batch once, preserving the caller's floating environment.
 pub fn evaluate_f64(
     operation: Operation,

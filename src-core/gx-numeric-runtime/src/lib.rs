@@ -88,6 +88,26 @@ pub fn evaluate_f32(
     ffi::evaluate_f32(operation, left, right, output)
 }
 
+/// Evaluate each binary32 fused multiply-add once with scoped floating status.
+pub fn evaluate_fma_f32(
+    left: &[f32],
+    right: &[f32],
+    addend: &[f32],
+    output: &mut [f32],
+) -> Result<Status, RuntimeError> {
+    ffi::evaluate_fma_f32(left, right, addend, output)
+}
+
+/// Evaluate each binary64 fused multiply-add once with scoped floating status.
+pub fn evaluate_fma_f64(
+    left: &[f64],
+    right: &[f64],
+    addend: &[f64],
+    output: &mut [f64],
+) -> Result<Status, RuntimeError> {
+    ffi::evaluate_fma_f64(left, right, addend, output)
+}
+
 #[cfg(test)]
 mod tests;
 
@@ -98,3 +118,7 @@ mod tests;
 pub fn verify_environment<F: FnOnce()>(mode: u8, action: F) -> i32 {
     ffi::verify_closure(mode, action)
 }
+
+
+#[cfg(test)]
+mod fma_tests;

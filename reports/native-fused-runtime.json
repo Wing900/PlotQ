@@ -1,0 +1,20 @@
+{
+  "files": {
+    "src-core/gx-numeric-runtime/native/math.c": "05fc14441b982529df551735049cb83523b2704e7385f0af0f1db9a7f26a64bf",
+    "src-core/gx-numeric-runtime/src/lib.rs": "e84b69456c6ba303553b30cee713c9d6739f4e1bddbd1e35c07a1bb77983c9d2",
+    "src-core/gx-numeric-runtime/src/ffi.rs": "71b0db306c1d6e7b9f58eca6516c30a8a2ebf7efdf313c34cf8c4680ff575b94",
+    "src-core/gx-numeric-runtime/src/fma_tests.rs": "44548d8a863b0027de483e6a684427026e5cfff0c584340d1b6ea2e0efb67b42",
+    "src-core/gx-engine/src/numeric/fused.rs": "f316bf0d793e0d0aec78c5e33b7403f9560ae96d7622679d6489840bc49cbbc9",
+    "src-core/gx-engine/src/numeric/runtime_status.rs": "9d3485a0ba612d26cdc00536d00ac55c473a33be20fe0d77e7709ea557a91dee",
+    "src-core/gx-engine/src/numeric/transcendental.rs": "6f05507a7e1fa9e5bb9e3f5ae454f39df28532e1df5ed9bf21254f7a0ef8de8e",
+    "src-core/gx-engine/src/numeric.rs": "0156f00893c6f29bbad697677a4938119f83519de5dab2e1b36dddd74dda1f40",
+    "reports/native-fused-runtime.md": "69780a091bcb8b455c9803dee864d53f1ea71ae1455a82c4ed9d97f6d0001c8a"
+  },
+  "verification": {
+    "runtime_tests": 9,
+    "whole_core_wrapper_fenv_tests": 1,
+    "fenv_modes": 8,
+    "cpu_strict_clippy": "passed"
+  },
+  "excluded": "LnFma32 and source header/build.rs/license/oracles remain isolated. numeric.rs stages only runtime_status/fused exports; concurrent color exports excluded."
+}

@@ -2,6 +2,22 @@
 #![allow(unsafe_code)]
 use crate::{Operation, RuntimeError, Status};
 unsafe extern "C" {
+    fn gx_numeric_fma_f64(
+        left: *const f64,
+        right: *const f64,
+        addend: *const f64,
+        count: usize,
+        output: *mut f64,
+        flags: *mut u32,
+    ) -> i32;
+    fn gx_numeric_fma_f32(
+        left: *const f32,
+        right: *const f32,
+        addend: *const f32,
+        count: usize,
+        output: *mut f32,
+        flags: *mut u32,
+    ) -> i32;
     fn gx_numeric_f64(
         operation: u32,
         left: *const f64,
@@ -74,6 +90,39 @@ macro_rules! batch {
 }
 batch!(evaluate_f64, gx_numeric_f64, f64);
 batch!(evaluate_f32, gx_numeric_f32, f32);
+
+macro_rules! ternary {
+    ($name:ident,$native:ident,$ty:ty) => {
+        pub(crate) fn $name(
+            left: &[$ty],
+            right: &[$ty],
+            addend: &[$ty],
+            output: &mut [$ty],
+        ) -> Result<Status, RuntimeError> {
+            if left.len() != right.len() || left.len() != addend.len() || left.len() != output.len()
+            {
+                return Err(RuntimeError::Length);
+            }
+            let mut flags = 0_u32;
+            // SAFETY: all four initialized slices have equal lengths, output is
+            // uniquely borrowed, and the synchronous C call retains no pointer.
+            // The checked C entry never dereferences empty slices and scopes FENV.
+            let code = unsafe {
+                $native(
+                    left.as_ptr(),
+                    right.as_ptr(),
+                    addend.as_ptr(),
+                    left.len(),
+                    output.as_mut_ptr(),
+                    &mut flags,
+                )
+            };
+            response(code, flags)
+        }
+    };
+}
+ternary!(evaluate_fma_f32, gx_numeric_fma_f32, f32);
+ternary!(evaluate_fma_f64, gx_numeric_fma_f64, f64);
 #[cfg(all(test, feature = "test-hooks"))]
 pub(crate) fn verify_environment(operation: u32, mode: i32) -> i32 {
     // SAFETY: the native probe owns all buffers and restores its test environment
