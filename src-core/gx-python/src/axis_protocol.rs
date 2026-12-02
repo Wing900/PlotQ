@@ -31,6 +31,7 @@ pub(crate) fn query<'py>(
     } else {
         view
     };
+    let mut fixed_slice = None;
     let integers = if locator_kind == "fixed" {
         locator
             .get_item("integer_locations")?
@@ -42,14 +43,15 @@ pub(crate) fn query<'py>(
                     _ => None,
                 };
                 let values = values.extract::<Vec<i128>>()?;
-                let indices = fixed_integer_indices(
+                let (phase, stride) = fixed_integer_selection(
                     &values,
                     field!(&locator, "bins", None),
                     budget,
                     signed_bits,
                 )
                 .map_err(value)?;
-                Ok::<Vec<i128>, PyErr>(indices.into_iter().map(|i| values[i]).collect())
+                fixed_slice = Some((phase, stride));
+                Ok::<Vec<i128>, PyErr>(values.into_iter().skip(phase).step_by(stride).collect())
             })
             .transpose()?
     } else {
@@ -57,6 +59,13 @@ pub(crate) fn query<'py>(
     };
     let locations = match &integers {
         Some(values) => values.iter().map(|&v| v as f64).collect(),
+        None if locator_kind == "fixed" => {
+            let raw: Vec<f64> = field!(&locator, "locations", Vec::new());
+            let (phase, stride) =
+                fixed_selection(&raw, field!(&locator, "bins", None), budget).map_err(value)?;
+            fixed_slice = Some((phase, stride));
+            raw.into_iter().skip(phase).step_by(stride).collect()
+        }
         None => locate(&locator, view, data, space, budget)?,
     };
     let formatter = required(decl, "formatter")?.cast_into::<PyDict>()?;
@@ -68,6 +77,7 @@ pub(crate) fn query<'py>(
     } else {
         output.set_item("locations", locations)?;
     }
+    output.set_item("fixed_slice", fixed_slice)?;
     output.set_item("labels", labels)?;
     output.set_item("offset", offset)?;
     output.set_item("formatter_state", state)?;

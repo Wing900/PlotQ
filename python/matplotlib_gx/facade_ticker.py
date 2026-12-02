@@ -160,8 +160,11 @@ def locate(axis, locator):
     if declaration['kind'] == 'index':
         request['data'] = tuple(axis.get_data_interval())
     result = _session(axis).query_axis(request)
-    dtype = locator.locs.dtype if type(locator) is ticker.FixedLocator else None
-    locations = np.asarray(result['locations'], dtype=dtype)
+    if type(locator) is ticker.FixedLocator:
+        phase, stride = result['fixed_slice']
+        locations = locator.locs if locator.nbins is None else locator.locs[phase::stride]
+    else:
+        locations = np.asarray(result['locations'])
     return locator.raise_if_exceeds(locations)
 
 

@@ -41,3 +41,4 @@ src-core/gx-engine/src/solve/camera3d/pane_reference_cases.rs -text
 src-core/gx-engine/src/color/norm_query_reference.rs -text
 tests/fixtures/color-facade.json -text
 reports/native-color-facade-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+reports/native-fixed-locator-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol

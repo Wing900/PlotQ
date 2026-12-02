@@ -1,0 +1,12 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-native\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.27s
+     Running unittests src\lib.rs (output/build/cargo\debug\deps\matplotlib_gx_core-b509becb40a8e826.exe)
+
+running 4 tests
+test solve::axis::basic::tests::automatic_minor_uses_sorted_unique_major_locations ... ok
+test solve::axis::basic::tests::fixed_phase_presets_and_optional_budgets ... ok
+test solve::axis::basic::tests::minor_and_view_limit_references ... ok
+test solve::axis::basic::tests::linear_multiple_and_index_match_fixed_official_reference ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.00s
+

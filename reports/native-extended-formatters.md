@@ -55,3 +55,18 @@ locator-provider cases pass on the same wheel. Strict core Clippy passes.
 This closes the listed typed template and repr gap, not all typed ScalarFormatter
 arithmetic or FixedLocator array alias/identity semantics. Format-language errors,
 locale n, direct calls and remaining domain-specific tickers remain open.
+
+
+## FixedLocator alias and nonfinite semantics
+
+Native fixed selection now returns phase/stride metadata. The standard provider
+returns the original declaration ndarray when bins is None and a basic slice
+view when subsampling. Caller edits, dtype and read-only flags retain their
+standard meaning. NaN-containing candidate phases follow reference min/selection
+behavior; Inf and empty inputs retain standard fixed-locator behavior.
+
+52 independent alias/mutation/readonly/nonfinite declarations, 2808 formatter
+cases and four existing BasicLocator core tests pass; strict core Clippy passes.
+Evidence: `native-fixed-locator-checks`. FixedLocator alias semantics are closed
+for these declarations; typed Scalar arithmetic and the other formatter/API
+obligations above remain open.

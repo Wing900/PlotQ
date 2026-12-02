@@ -1,0 +1,7 @@
+{
+  "wheel_sha256": "0c6e73ef9504e6d269e8d20ae8385ef2418c22a6bd371f99f0e10194d078873f",
+  "scope": "Integration wheel with concurrent changes; no clean checkout identity claimed.",
+  "alias_cases": 52,
+  "formatter_cases": 2808,
+  "core_tests": 4
+}

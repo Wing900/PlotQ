@@ -35,7 +35,7 @@ mod symmetric;
 pub use symmetric::{AsinhLocator, SymmetricalLogLocator};
 
 mod basic;
-pub use basic::{BasicLocator, fixed_integer_indices};
+pub use basic::{BasicLocator, fixed_integer_selection, fixed_selection};
 
 mod error;
 mod formatter;
