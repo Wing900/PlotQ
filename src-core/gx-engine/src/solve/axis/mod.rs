@@ -14,6 +14,12 @@
 //! No global matplotlib state, font metrics, renderer or Python object is
 //! accessed. The caller supplies `AutoLocator`'s tick capacity explicitly.
 
+mod budget;
+pub use budget::TickBudget;
+
+mod basic;
+pub use basic::BasicLocator;
+
 mod error;
 mod formatter;
 pub(crate) mod interval;

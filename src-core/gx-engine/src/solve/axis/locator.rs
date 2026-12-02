@@ -363,13 +363,13 @@ fn scale_range(vmin: f64, vmax: f64, nbins: usize) -> Result<(f64, f64), AxisErr
     Ok((power_of_ten(exponent as i32)?, offset))
 }
 
-struct EdgeInteger {
+pub(super) struct EdgeInteger {
     step: f64,
     offset_abs: f64,
 }
 
 impl EdgeInteger {
-    fn new(step: f64, offset: f64) -> Result<Self, AxisError> {
+    pub(super) fn new(step: f64, offset: f64) -> Result<Self, AxisError> {
         if !step.is_finite() || step <= 0.0 || !offset.is_finite() {
             return Err(AxisError::InvalidParameter { name: "edge step" });
         }
@@ -395,7 +395,7 @@ impl EdgeInteger {
         }
     }
 
-    fn le(&self, x: f64) -> Result<f64, AxisError> {
+    pub(super) fn le(&self, x: f64) -> Result<f64, AxisError> {
         let (floor, remainder) = floor_div_mod(x, self.step)?;
         if ((remainder / self.step) - 1.0).abs() < self.tolerance() {
             Ok(floor + 1.0)
@@ -404,7 +404,7 @@ impl EdgeInteger {
         }
     }
 
-    fn ge(&self, x: f64) -> Result<f64, AxisError> {
+    pub(super) fn ge(&self, x: f64) -> Result<f64, AxisError> {
         let (floor, remainder) = floor_div_mod(x, self.step)?;
         if (remainder / self.step).abs() < self.tolerance() {
             Ok(floor)
@@ -420,7 +420,7 @@ impl EdgeInteger {
 /// `(x / step).floor()` differs by one whenever the quotient rounds across an
 /// integer. This follows CPython's `_float_div_mod`: fmod, sign correction,
 /// then floor adjustment.
-fn floor_div_mod(x: f64, divisor: f64) -> Result<(f64, f64), AxisError> {
+pub(super) fn floor_div_mod(x: f64, divisor: f64) -> Result<(f64, f64), AxisError> {
     if !x.is_finite() || !divisor.is_finite() || divisor <= 0.0 {
         return Err(AxisError::NumericLimit {
             operation: "floor division",

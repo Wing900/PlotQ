@@ -11,9 +11,7 @@ mod formatter;
 #[path = "log_locator.rs"]
 mod locator;
 
-#[path = "log_budget.rs"]
-mod budget;
-pub use budget::LogTickBudget;
+pub use super::budget::TickBudget as LogTickBudget;
 pub use formatter::LogFormatterSciNotation;
 pub use locator::{LogLocator, LogSubs};
 

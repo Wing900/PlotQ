@@ -1,0 +1,8 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 174,
+  "view_limit_cases": 204,
+  "minor_cases": 64,
+  "ticker_sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+  "fixture_sha256": "b57acfcd8cecab1c69360c25083fd479405e84aadb528228bc508f7444dde915"
+}
