@@ -1,0 +1,47 @@
+{
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-asinh-masked-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "b94e2c486835ef2e12a28b5c86ac14b3d1a3be921d8ed8836ab4a6cc86fd00b6",
+  "full_files": {
+    "src-core/gx-engine/src/numeric/mask.rs": "ea65ce167aac473cb6e90e9fecddd6773468be2de96c592392caef376ea36987",
+    "src-core/gx-engine/src/numeric/half_storage.rs": "3abbd7e81ef48110a5db1dcca43c9b990679822d90a4e629ac07c3e97274ed57",
+    "src-core/gx-engine/src/numeric/half_storage_tests.rs": "5c7c36801ca1ff3efae714a1acf4302521e322eb6adba12328f0e358ecaea83c",
+    "src-core/gx-engine/src/numeric/transcendental/half_double_cast_reference.bin": "421b9345f40996deb111fb76d51d54e97a0ce40070d13d2df11159aa7cdadf36",
+    "src-core/gx-python/src/numeric_masks.rs": "7089e74d63f5ce525018acd2d8b5b11e0440f60f9662d3afbc82fbf9f220ff67",
+    "src-core/gx-python/src/numeric_copy.rs": "fb1b4d502a7076e722eb64f15ade1f3cfb44f05a55ef5da2468519bc6d083ea9",
+    "python/matplotlib_gx/frontend/masked_scale_stages.py": "96d84b0f2816be71703569fe65d8eeaa586e6d1257f438292485202093d91f9b",
+    "tools/masked_asinh_oracle.py": "ed93a0b7346f7961e7693079655a5e4d6fa717a2c547a4b7d20e263b495b671b",
+    "tools/masked_scale_callback_oracle.py": "7e8c27768ba7a26f53ba5c7c0ebd0d78b1fdd30b6b368da9997fb846bf351a57",
+    "tools/numeric_half_double_storage_oracle.py": "26d95411aa20927c6ccb5ca77f71c53ed0f78eaabef401793c7e2de61d011d95",
+    "tests/fixtures/masked-asinh.json": "8364b18e1a15dbbad8bd0b4e614cb6af48157118cc87b386abd02fca1a61551c",
+    "tests/fixtures/masked-scale-stage-callbacks.json": "89c08e4804287e7101d22539c205f90a7e9cb17eec29a25b790206f4516ca54b",
+    "tests/python/native_masked_scale_stages.py": "c55856a8711efa5dea899dd8392206d6f369c30cb1e953cca561d011b207a7e5",
+    "reports/native-half-double-storage-oracle.json": "4d8da4d6f51a5c3584effa26360525e74d732d02903f1d2cbb8b263d62af4c64",
+    "reports/native-masked-asinh-stages.md": "43d9d3fdc2c8ed6297ae76cb07831cd042d689330ed432d93ca17d0d1eb2debb"
+  },
+  "shared_files": {
+    "src-core/gx-engine/src/numeric.rs": "40555e63b5d97e87b557a74482081acc2ae5a290758f3a7c5c5fe2b25b6aba71",
+    "src-core/gx-python/src/lib.rs": "2b3387eba6f4b6307430c02f8371a86658c984c158b7c011562198b9c3265d18",
+    "src-core/gx-python/src/numeric_operations.rs": "e4ea6adc81a12f44c5a20c8f8ab3a213daf789213e309f5a79b7ef35449cad2f",
+    "python/matplotlib_gx/frontend/scale_stages.py": "8b6d9edfecb83af3638a7f08c52204ecdd9943feec3d84a155faf9ddad8339a6",
+    "python/matplotlib_gx/frontend/scale_transforms.py": "19a6079010e296d335790a429b84ddf0543ab48eff71664ee703c38ecb3021ef",
+    "python/matplotlib_gx/_native.pyi": "5a0d6904ffabda1b8d89c5e0bb9e88c3b40740ea6efd66496322837fdbbe20f0"
+  },
+  "shared_exclusions": [
+    "numeric.rs::broadcast belongs to concurrent color batch",
+    "lib.rs existing axis_layout module reordering need not be included"
+  ],
+  "verification": {
+    "masked_oracle": 7392,
+    "masked_callbacks": 112,
+    "selected_copy_and_guard_contracts": 2,
+    "double_half_cast_oracle": 190476,
+    "single_half_cast_regression": 190472,
+    "fenv_modes": 8,
+    "plain_oracle": 1764,
+    "plain_callbacks": 96,
+    "override_oracle": 720,
+    "actualcaller_oracle": 180,
+    "camera_contracts": 4,
+    "strict_cpu_clippy": "passed"
+  }
+}

@@ -98,3 +98,5 @@ reports/native-migration-checks/f0bba85/*.log -text whitespace=-blank-at-eof,cr-
 
 src-core/gx-engine/src/solve/date/format_bytes_locales.rs -text
 src-core/gx-engine/src/solve/date/format_bytes_reference.rs -text
+
+src-core/gx-engine/src/numeric/transcendental/half_double_cast_reference.bin binary

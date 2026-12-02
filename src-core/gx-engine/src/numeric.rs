@@ -1,6 +1,7 @@
 //! Numeric storage semantics shared by independent solve and color domains.
 
 pub mod diagnostics;
+pub mod mask;
 pub mod float_string;
 pub mod ratio;
 pub mod linspace;

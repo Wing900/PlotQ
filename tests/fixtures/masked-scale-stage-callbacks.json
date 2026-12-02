@@ -1,0 +1,7634 @@
+[
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "00000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "00000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "00000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "00000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040000000000000004000000000000000400000000000000040",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "0000000000000040",
+      "current_width": "0000000000000040",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "59f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea50159f3f8c21f6ea501",
+        "mask": [
+          [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "strong",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "overflow",
+          10,
+          {
+            "divide": "ignore",
+            "over": "call",
+            "under": "call",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "result": null,
+      "error": [
+        "RuntimeError",
+        "stop source stage"
+      ],
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "59f3f8c21f6ea501",
+      "current_width": "59f3f8c21f6ea501",
+      "input": "ffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7fffff7f7f0100807f"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": false,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 16,
+      "matrix": true,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          16
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": false,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "callback",
+          "underflow",
+          4,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "replace"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "array"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "00000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "width"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "0000000000000040",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "buffer"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  },
+  {
+    "case": {
+      "kind": "weak",
+      "size": 17,
+      "matrix": true,
+      "inverse": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "callback",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "result": {
+        "shape": [
+          1,
+          17
+        ],
+        "dtype": "float64",
+        "bits": "0000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef400000000000fcef409c7500883ce4377e",
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ]
+        ],
+        "type": "MaskedArray"
+      },
+      "error": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "width": "9c7500883ce4377e",
+      "current_width": "9c7500883ce4377e",
+      "input": "ff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7bff7b017c"
+    }
+  }
+]

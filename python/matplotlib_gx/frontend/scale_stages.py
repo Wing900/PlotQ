@@ -43,7 +43,8 @@ def binary(left, right, operation):
 def asinh(transform, values, *, inverse=False):
     """Capture source operands before callbacks; each operation reads live data."""
     if isinstance(values, np.ma.MaskedArray) or isinstance(transform.linear_width, np.ma.MaskedArray):
-        raise TypeError('plain scale stages require unmasked declarations')
+        from .masked_scale_stages import asinh as masked_asinh
+        return masked_asinh(transform, values, inverse=inverse)
     outer_width = transform.linear_width
     inner_width = transform.linear_width
     divided = binary(values, inner_width, 'divide')

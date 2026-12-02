@@ -56,8 +56,7 @@ def _native_non_affine(transform, values):
     inverse = type(transform) in (scale.InvertedLogTransform,
         scale.InvertedSymmetricalLogTransform, scale.InvertedAsinhTransform,
         scale.LogisticTransform)
-    if (type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform)
-            and not masked and not isinstance(transform.linear_width, np.ma.MaskedArray)):
+    if type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform):
         from .scale_stages import asinh
         return asinh(transform, values, inverse=inverse)
     spec = _declaration(transform, masked_input=masked)

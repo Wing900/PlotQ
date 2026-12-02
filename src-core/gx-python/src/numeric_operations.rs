@@ -11,7 +11,7 @@ use numpy::{
 use pyo3::{exceptions::PyValueError, prelude::*};
 
 type Event = (&'static str, u8, u8);
-type Query<'py> = (Bound<'py, PyAny>, Event);
+pub(crate) type Query<'py> = (Bound<'py, PyAny>, Event);
 fn error(value: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(value.to_string())
 }
@@ -92,6 +92,7 @@ pub(crate) fn numeric_binary<'py>(
     let p = precision(dtype)?;
     let (operation, name) = match operation {
         "divide" => (BinaryOperation::Divide, "divide"),
+        "add" => (BinaryOperation::Add, "add"),
         "multiply" => (BinaryOperation::Multiply, "multiply"),
         _ => return Err(error("unsupported numeric array operation")),
     };

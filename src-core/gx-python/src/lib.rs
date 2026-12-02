@@ -49,6 +49,8 @@ mod formatter_protocol;
 mod date_protocol;
 mod numeric_array;
 mod numeric_operations;
+mod numeric_masks;
+mod numeric_copy;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
@@ -72,6 +74,9 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(numeric_masks::numeric_mask, module)?)?;
+    module.add_function(wrap_pyfunction!(numeric_masks::numeric_masked_integer, module)?)?;
+    module.add_function(wrap_pyfunction!(numeric_copy::numeric_copy, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_unary, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_binary, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_weak_operand, module)?)?;
