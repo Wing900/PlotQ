@@ -844,5 +844,423 @@
       },
       "stderr": "Warning: divide by zero encountered in divide\n"
     }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 0,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": false,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ],
+          [
+            "after",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "divide by zero encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 0,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": true,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "after",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "RuntimeError",
+          "user callback stopped"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": false,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "ignore",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ],
+          [
+            "after",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": true,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "ignore",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "after",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "RuntimeError",
+          "user callback stopped"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": false,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "ignore"
+            },
+            "original"
+          ],
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ],
+          [
+            "after",
+            {
+              "divide": "raise",
+              "over": "raise",
+              "under": "raise",
+              "invalid": "raise"
+            },
+            "replacement"
+          ]
+        ],
+        "warnings": [],
+        "error": null
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 8,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "callback_raises": true,
+      "following_operation": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "divide by zero",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "ignore"
+            },
+            "original"
+          ],
+          [
+            "after",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "RuntimeError",
+          "user callback stopped"
+        ]
+      },
+      "stderr": ""
+    }
+  },
+  {
+    "case": {
+      "mode": "call",
+      "flags": 9,
+      "operation": "divide",
+      "ignored": 1,
+      "observe_context": true,
+      "callback_mutates": true,
+      "callback_replaces": true,
+      "shared_scope": true
+    },
+    "expected": {
+      "result": {
+        "events": [
+          [
+            "call",
+            "invalid value",
+            9
+          ],
+          [
+            "context",
+            {
+              "divide": "ignore",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ],
+          [
+            "after",
+            {
+              "divide": "call",
+              "over": "call",
+              "under": "call",
+              "invalid": "call"
+            },
+            "original"
+          ]
+        ],
+        "warnings": [],
+        "error": [
+          "FloatingPointError",
+          "divide by zero encountered in divide"
+        ]
+      },
+      "stderr": ""
+    }
   }
 ]

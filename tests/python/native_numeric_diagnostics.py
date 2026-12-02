@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import warnings
+from contextlib import nullcontext
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -17,10 +18,19 @@ def worker(case, provider):
     class Sink:
         def write(self, text):
             events.append(['log', text])
+    def replacement(description, flags):
+        events.append(['replacement',description,flags])
+    def callback_name():
+        current=np.geterrcall()
+        return 'original' if current is callback else 'replacement' if current is replacement else type(current).__name__
     def callback(description, flags):
         events.append(['call', description, flags])
+        if case.get('observe_context'):
+            events.append(['context',np.geterr(),callback_name()])
         if case.get('callback_mutates'):
             np.seterr(all='raise')
+        if case.get('callback_replaces'):
+            np.seterrcall(replacement)
         if case.get('callback_raises'):
             raise RuntimeError('user callback stopped')
     policy = dict(all=case['mode'])
@@ -32,12 +42,20 @@ def worker(case, provider):
         spec = importlib.util.spec_from_file_location('diagnostics_provider', ROOT/'python/matplotlib_gx/frontend/numeric_diagnostics.py')
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        execute = lambda: module.publish([(case['operation'], case['flags'], case.get('ignored', 0))])
+        def execute():
+            ignored=case.get('ignored',0)
+            if case.get('shared_scope'):
+                with module.local_policy(ignored):
+                    module.publish([(case['operation'],case['flags'],0)]*2)
+            else:
+                module.publish([(case['operation'],case['flags'],ignored)])
+                if case.get('following_operation'):
+                    module.publish([('divide',9,0)])
     else:
         def execute():
             ignored = case.get('ignored',0)
             local = {name:'ignore' for bit,name in ((1,'divide'),(2,'over'),(4,'under'),(8,'invalid')) if ignored&bit}
-            with np.errstate(**local):
+            def raw_operation():
                 if case['flags'] == 9:
                     np.divide([1., 0.], [0., 0.])
                 elif case['flags'] == 10:
@@ -46,6 +64,11 @@ def worker(case, provider):
                     np.multiply([1e-300, np.inf], [1e-300, 0.])
                 else:
                     raise AssertionError('unknown operation fixture')
+            with np.errstate(**local) if local else nullcontext():
+                raw_operation()
+                if case.get('shared_scope'):raw_operation()
+            if case.get('following_operation'):
+                np.divide([1.,0.],[0.,0.])
     error = None
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter('error' if case.get('warning_error') else 'always')
@@ -53,6 +76,8 @@ def worker(case, provider):
             execute()
         except Exception as exc:
             error = [type(exc).__name__, str(exc)]
+    if case.get('observe_context'):
+        events.append(['after',np.geterr(),callback_name()])
     return dict(events=events, warnings=[[type(w.message).__name__, str(w.message)] for w in caught],error=error)
 
 
@@ -69,6 +94,15 @@ def cases():
     yield dict(mode='warn',flags=9,operation='divide',warning_error=True)
     yield dict(mode='call',flags=9,operation='divide',policy=dict(divide='ignore'))
     yield dict(mode='print',flags=9,operation='divide',policy=dict(invalid='raise'))
+
+
+    for ignored in (0,1,8):
+        for raises in (False,True):
+            yield dict(mode='call',flags=9,operation='divide',ignored=ignored,
+                observe_context=True,callback_mutates=True,callback_replaces=True,
+                callback_raises=raises,following_operation=True)
+    yield dict(mode='call',flags=9,operation='divide',ignored=1,observe_context=True,
+        callback_mutates=True,callback_replaces=True,shared_scope=True)
 
 
 def evaluate(case, provider):
