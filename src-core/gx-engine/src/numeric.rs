@@ -1,0 +1,37 @@
+//! Numeric storage semantics shared by independent solve and color domains.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Floating-point storage precision for explicit intermediate rounding.
+pub enum Precision {
+    /// IEEE binary16 source arrays.
+    F16,
+    /// IEEE binary32 storage.
+    F32,
+    /// IEEE binary64 storage.
+    F64,
+}
+impl Precision {
+    /// Natural logarithm evaluated at the source arithmetic precision.
+    pub fn ln(self, value: f64) -> f64 {
+        match self {
+            Self::F64 => value.ln(),
+            Self::F32 => f64::from((value as f32).ln()),
+            Self::F16 => self.round(f64::from((value as f32).ln())),
+        }
+    }
+    /// Base-ten logarithm evaluated at the source arithmetic precision.
+    pub fn log10(self, value: f64) -> f64 {
+        match self {
+            Self::F64 => value.log10(),
+            Self::F32 => f64::from((value as f32).log10()),
+            Self::F16 => self.round(f64::from((value as f32).log10())),
+        }
+    }
+    /// Round one intermediate result to its original storage precision.
+    pub fn round(self, value: f64) -> f64 {
+        match self {
+            Self::F16 => half::f16::from_f64(value).to_f64(),
+            Self::F32 => f64::from(value as f32),
+            Self::F64 => value,
+        }
+    }
+}

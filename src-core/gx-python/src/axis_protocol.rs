@@ -222,10 +222,15 @@ fn format<'py>(
 ) -> PyResult<(Vec<String>, String, Bound<'py, PyDict>)> {
     let kind: String = required(d, "kind")?.extract()?;
     let state = PyDict::new(d.py());
-    if let Some(values) = integers {
-        state.set_item("_locs", values)?;
-    } else {
-        state.set_item("_locs", locations)?;
+    if !matches!(
+        kind.as_str(),
+        "log" | "log_exponent" | "log_mathtext" | "log_scientific"
+    ) {
+        if let Some(values) = integers {
+            state.set_item("_locs", values)?;
+        } else {
+            state.set_item("_locs", locations)?;
+        }
     }
     let offset: String = field!(d, "offset", String::new());
     let unicode: bool = field!(d, "unicode_minus", true);
@@ -312,6 +317,13 @@ fn format<'py>(
                 },
             };
             let mut f = ScalarFormatter::new();
+            f.set_weak_view(field!(d, "weak_view", false));
+            let value_type: String = field!(d, "value_type", String::from("float64"));
+            f.set_precision(match value_type.as_str() {
+                "float16" => matplotlib_gx_core::numeric::Precision::F16,
+                "float32" => matplotlib_gx_core::numeric::Precision::F32,
+                _ => matplotlib_gx_core::numeric::Precision::F64,
+            });
             let mode: String = field!(d, "offset_mode", String::from("auto"));
             f.set_use_offset(match mode.as_str() {
                 "auto" => OffsetMode::Auto,
@@ -397,7 +409,13 @@ fn format<'py>(
         }
         "logit" => {
             let half: String = field!(d, "one_half", String::from(r"\frac{1}{2}"));
+            let value_type: String = field!(d, "value_type", String::from("float64"));
             let f = LogitFormatter {
+                precision: match value_type.as_str() {
+                    "float16" => matplotlib_gx_core::numeric::Precision::F16,
+                    "float32" => matplotlib_gx_core::numeric::Precision::F32,
+                    _ => matplotlib_gx_core::numeric::Precision::F64,
+                },
                 use_overline: field!(d, "use_overline", false),
                 one_half: &half,
                 minor: field!(d, "minor", false),

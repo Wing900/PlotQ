@@ -1,7 +1,8 @@
 {
   "upstream": "3.11.2",
   "source_sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
-  "cases": 2808,
-  "labels": 19968,
-  "fixture_sha256": "3af7a7ed641c7877120462413d58703be49a908780cf02db753c11edd730eb69"
+  "cases": 3296,
+  "labels": 21788,
+  "errors": 8,
+  "fixture_sha256": "68e72bcccb54d3c844c5ece27c7e58c6675ed2816446a188d85cfa0651b7a4a7"
 }

@@ -16,6 +16,7 @@ pub mod draw;
 pub mod geometry;
 pub mod interaction;
 pub mod model;
+pub mod numeric;
 #[cfg(feature = "gpu")]
 pub mod render;
 pub mod solve;

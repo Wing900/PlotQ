@@ -73,9 +73,15 @@ def format_ticks(axis, formatter, locations):
         formatter=declaration))
     for name, value in result.get('formatter_state', {}).items():
         if name == '_locs':
-            value = np.asarray(value)
-        elif name in ('_sublabels', '_labelled') and value is not None:
+            value = np.array(locations) if type(formatter) is ticker.LogitFormatter else locations
+        elif name == '_labelled':
+            formatter._labelled.clear()
+            formatter._labelled.update(value)
+            continue
+        elif name == '_sublabels' and value is not None:
             value = set(value)
+        elif name == 'offset' and declaration.get('offset_mode') == 'auto' and value:
+            value = np.float64(value)
         setattr(formatter, name, value)
     return result['labels']
 

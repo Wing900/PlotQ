@@ -1,5 +1,6 @@
 """Frozen official outputs; execute only the native implementation under test."""
 import json
+import builtins
 from pathlib import Path
 import unittest
 import numpy as np
@@ -13,6 +14,10 @@ class ExtendedFormatters(unittest.TestCase):
             locator=dict(kind='fixed',locations=c['locations'])
             if 'integer_dtype' in c:
                 locator.update(integer_locations=np.asarray(c['locations'],dtype=c['integer_dtype']),bins=c['bins'])
+            if 'expected_error' in c:
+                with self.assertRaises(getattr(builtins,c['expected_error']),msg=str(i)):
+                    session.query_axis(dict(view=tuple(c['view']),locator=locator,formatter=c['formatter']))
+                continue
             result=session.query_axis(dict(view=tuple(c['view']),locator=locator,formatter=c['formatter']))
             if 'expected_locations' in c:self.assertEqual(result['locations'],c['expected_locations'],(i,c))
             self.assertEqual(result['labels'],c['labels'],(i,c))

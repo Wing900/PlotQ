@@ -75,6 +75,8 @@ impl FormattedTicks {
 /// formatting or `axes.formatter.min_exponent`.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ScalarFormatter {
+    precision: crate::numeric::Precision,
+    weak_view: bool,
     use_offset: OffsetMode,
     scientific: bool,
     power_limits: (i32, i32),
@@ -86,6 +88,16 @@ impl ScalarFormatter {
     /// Create a formatter with Matplotlib's non-classic defaults.
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Set source array precision used by NumPy-compatible scalar arithmetic.
+    pub fn set_precision(&mut self, precision: crate::numeric::Precision) {
+        self.precision = precision;
+    }
+
+    /// Preserve weak Python view scalars when the standard Axis declares them.
+    pub fn set_weak_view(&mut self, weak: bool) {
+        self.weak_view = weak;
     }
 
     /// Select automatic, disabled or forced additive-offset behavior.
@@ -189,6 +201,11 @@ impl ScalarFormatter {
         view: AxisRange,
     ) -> Result<f64, AxisError> {
         let (vmin, vmax) = view.sorted();
+        let (vmin, vmax) = if self.weak_view {
+            (self.precision.round(vmin), self.precision.round(vmax))
+        } else {
+            (vmin, vmax)
+        };
         let mut visible_min = f64::INFINITY;
         let mut visible_max = f64::NEG_INFINITY;
         let mut any = false;
@@ -272,6 +289,11 @@ impl ScalarFormatter {
         }
 
         let (vmin, vmax) = view.sorted();
+        let (vmin, vmax) = if self.weak_view {
+            (self.precision.round(vmin), self.precision.round(vmax))
+        } else {
+            (vmin, vmax)
+        };
         let mut any = false;
         let mut largest_abs = 0.0_f64;
         for &location in locations {
@@ -285,7 +307,7 @@ impl ScalarFormatter {
         }
 
         let oom = if offset != 0.0 {
-            let span = vmax - vmin;
+            let span = view.span();
             if span > 0.0 {
                 decimal_exponent(span)?
             } else {
@@ -320,9 +342,22 @@ impl ScalarFormatter {
             values.push(vmax);
         }
 
+        let source_precision = if matches!(self.use_offset, OffsetMode::Auto) && offset != 0.0 {
+            crate::numeric::Precision::F64
+        } else {
+            self.precision
+        };
+        let precision = if augmented {
+            crate::numeric::Precision::F64
+        } else {
+            source_precision
+        };
+        let normalize = |value: f64, p: crate::numeric::Precision| {
+            p.round(p.round(value - p.round(offset)) / p.round(scale))
+        };
         let mut normalized = Vec::with_capacity(values.len());
         for &value in &values {
-            let adjusted = (value - offset) / scale;
+            let adjusted = normalize(value, precision);
             if !adjusted.is_finite() {
                 return Err(AxisError::NumericLimit {
                     operation: "normalized tick label",
@@ -337,6 +372,7 @@ impl ScalarFormatter {
             - normalized
                 .iter()
                 .fold(f64::INFINITY, |acc, value| acc.min(*value));
+        range = precision.round(range);
         if !range.is_finite() {
             return Err(AxisError::NumericLimit {
                 operation: "tick label range",
@@ -362,8 +398,18 @@ impl ScalarFormatter {
         while sigfigs >= 0 {
             let mut largest_error = 0.0_f64;
             for &value in precision_slice {
-                let rounded = round_decimal(value, sigfigs)?;
-                largest_error = largest_error.max((value - rounded).abs());
+                let rounded = if precision == crate::numeric::Precision::F64 {
+                    round_decimal(value, sigfigs)?
+                } else {
+                    let factor = precision.round(10.0_f64.powi(sigfigs));
+                    precision.round(precision.round(value * factor).round_ties_even() / factor)
+                };
+                let error = precision.round(value - rounded).abs();
+                if error.is_nan() {
+                    largest_error = f64::NAN;
+                    break;
+                }
+                largest_error = largest_error.max(error);
             }
             if largest_error < threshold {
                 sigfigs -= 1;
@@ -380,7 +426,8 @@ impl ScalarFormatter {
         let decimals = sigfigs.max(0) as usize;
 
         let mut labels = Vec::with_capacity(locations.len());
-        for &adjusted in &normalized[..locations.len()] {
+        for &location in locations {
+            let adjusted = normalize(location, source_precision);
             let value = if adjusted.abs() < 1e-8 { 0.0 } else { adjusted };
             let mut label = format!("{value:.decimals$}");
             if self.unicode_minus {
@@ -442,6 +489,8 @@ impl ScalarFormatter {
 impl Default for ScalarFormatter {
     fn default() -> Self {
         Self {
+            precision: crate::numeric::Precision::F64,
+            weak_view: false,
             use_offset: OffsetMode::Auto,
             scientific: true,
             power_limits: (-5, 6),

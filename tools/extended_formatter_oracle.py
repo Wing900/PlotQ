@@ -76,10 +76,31 @@ def main():
         f=(ticker.FormatStrFormatter if kind=='format_str' else ticker.StrMethodFormatter)(template)
         with matplotlib.rc_context({'axes.unicode_minus':True}):labels=f.format_ticks(positions)
         cases.append(dict(view=(-1.,1.),locations=values,integer_dtype=dtype,bins=bins,expected_locations=positions.tolist(),formatter=dict(kind=kind,format=template,unicode_minus=True,value_type=dtype),labels=labels,offset='',state={}))
+    for dtype,view,mode,count,math,weak in itertools.product(
+            ['float16','float32'],[(-10.,10.),(1000.,1003.),(.001,.1),(1e-6,9e-6),(1.,1.001)],
+            ['disabled','auto','fixed'],[1,2,7],[False,True],[False,True]):
+        positions=np.linspace(*view,count).astype(dtype)
+        f=ticker.ScalarFormatter(useOffset={'disabled':False,'auto':True,'fixed':.125}[mode],useMathText=math,usetex=False)
+        f.create_dummy_axis();f.axis.set_view_interval(*(view if weak else np.asarray(view)))
+        case=dict(view=view,locations=positions.astype(np.float64).tolist(),formatter=dict(kind='scalar',value_type=dtype,weak_view=weak,offset_mode=mode,offset_value=.125,math_text=math))
+        with matplotlib.rc_context({'axes.unicode_minus':True}),np.errstate(all='ignore'):
+            try:labels=f.format_ticks(positions);edge=f.get_offset()
+            except Exception as error:case['expected_error']=type(error).__name__
+            else:case.update(labels=labels,offset=edge,state=dict(offset=float(f.offset),_orderOfMagnitude=f._orderOfMagnitude,_format=f._format))
+        cases.append(case)
+    for dtype,locs,minor,overline,number in itertools.product(['float16','float32'],groups,[False,True],[False,True],[3,6]):
+        positions=np.asarray(locs,dtype=dtype)
+        f=ticker.LogitFormatter(minor=minor,use_overline=overline,minor_number=number)
+        case=dict(view=(0.,1.),locations=positions.astype(np.float64).tolist(),formatter=dict(kind='logit',value_type=dtype,minor=minor,use_overline=overline,minor_number=number))
+        with np.errstate(all='ignore'):
+            try:labels=f.format_ticks(positions)
+            except Exception as error:case['expected_error']=type(error).__name__
+            else:case.update(labels=labels,offset='',state=dict(_labelled=sorted(map(float,f._labelled))))
+        cases.append(case)
     OUT.mkdir(parents=True,exist_ok=True)
     text=json.dumps(cases,ensure_ascii=False,indent=2)+'\n'
     (OUT/'cases.json').write_text(text,encoding='utf-8',newline='\n')
-    manifest=dict(upstream=matplotlib.__version__,source_sha256=hashlib.sha256(Path(ticker.__file__).read_bytes()).hexdigest(),cases=len(cases),labels=sum(len(c['labels']) for c in cases),fixture_sha256=hashlib.sha256(text.encode()).hexdigest())
+    manifest=dict(upstream=matplotlib.__version__,source_sha256=hashlib.sha256(Path(ticker.__file__).read_bytes()).hexdigest(),cases=len(cases),labels=sum(len(c.get('labels',[])) for c in cases),errors=sum('expected_error' in c for c in cases),fixture_sha256=hashlib.sha256(text.encode()).hexdigest())
     (OUT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps(manifest))
 

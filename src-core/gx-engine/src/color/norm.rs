@@ -1,25 +1,6 @@
 use super::{ColorError, Lookup};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-/// Floating-point storage precision after Normalize.process_value promotion.
-pub enum Precision {
-    /// IEEE binary16 source arrays.
-    F16,
-    /// Float32 and promoted bool/int8/int16 buffers.
-    F32,
-    /// Float64 and promoted int32/int64 buffers.
-    F64,
-}
-impl Precision {
-    /// Round one intermediate result to its original storage precision.
-    pub fn round(self, value: f64) -> f64 {
-        match self {
-            Self::F16 => half::f16::from_f64(value).to_f64(),
-            Self::F32 => f64::from(value as f32),
-            Self::F64 => value,
-        }
-    }
-}
+pub use crate::numeric::Precision;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 /// One normalized source value with independent invalid-data metadata.

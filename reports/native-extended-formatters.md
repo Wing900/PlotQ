@@ -70,3 +70,25 @@ cases and four existing BasicLocator core tests pass; strict core Clippy passes.
 Evidence: `native-fixed-locator-checks`. FixedLocator alias semantics are closed
 for these declarations; typed Scalar arithmetic and the other formatter/API
 obligations above remain open.
+
+
+## Scalar / Logit storage precision and public state
+
+Source precision moved to `numeric::Precision`; the public `color::Precision`
+path remains a re-export, and color arithmetic is unchanged. Scalar normalization,
+precision selection and Logit label spacing now round at source precision.
+Strong NumPy view limits and weak Python view scalars remain explicit declarations;
+source promotion and float16 overflow/NaN during decimal rounding follow the
+reference behavior. Common logarithm helpers evaluate at source precision.
+
+The provider preserves the original `_locs` input alias for ordinary formatters,
+copies it for Logit, preserves Logit's mutable `_labelled` set identity, and
+leaves LogFormatter's ignored locs state untouched. Automatic offsets retain
+NumPy scalar promotion semantics for subsequent standard direct calls.
+
+3296 independent formatter declarations, 21788 exact labels and eight expected
+errors pass on the actual CPU wheel; 19 public formatter state cases pass.
+Strict core Clippy passes. `native-ticker-precision-checks` records artifact
+identity. This extends typed Scalar/Logit coverage; it does not close all format
+errors, typed Eng fixed-offset behavior, failure-time partial formatter state,
+direct public native entry points or the remaining date/category domain work.

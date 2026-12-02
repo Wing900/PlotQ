@@ -4,6 +4,8 @@ use super::{AxisError, TickBudget};
 /// Explicit declarations for the builtin probability formatter.
 #[derive(Clone, Debug)]
 pub struct LogitFormatter<'a> {
+    /// Precision of input values and their intermediate arithmetic.
+    pub precision: crate::numeric::Precision,
     /// Render complements using an overline.
     pub use_overline: bool,
     /// MathText body for one half.
@@ -29,14 +31,14 @@ fn close_integer(x: f64) -> bool {
     let rounded = x.round_ties_even();
     (x - rounded).abs() <= 1e-9 * x.abs().max(rounded.abs())
 }
-fn decade(x: f64) -> bool {
+fn decade(x: f64, precision: crate::numeric::Precision) -> bool {
     if !x.is_finite() {
         return false;
     }
     if x == 0.0 {
         return true;
     }
-    let log = x.abs().ln() / 10.0_f64.ln();
+    let log = precision.ln(x.abs()) / 10.0_f64.ln();
     (log - log.round_ties_even()).abs() <= 1e-8 + 1e-7 * log.round_ties_even().abs()
 }
 impl LogitFormatter<'_> {
@@ -46,8 +48,8 @@ impl LogitFormatter<'_> {
         let mut labelled = Vec::new();
         if self.minor
             && !locations.iter().all(|&x| {
-                decade(x)
-                    || decade(1.0 - x)
+                decade(x, self.precision)
+                    || decade(self.precision.round(1.0 - x), self.precision)
                     || (close_integer(2.0 * x) && (2.0 * x).round_ties_even() == 1.0)
             })
             && locations.len() < self.minor_threshold
@@ -55,8 +57,18 @@ impl LogitFormatter<'_> {
             if locations.len() < self.minor_number {
                 labelled.extend_from_slice(locations);
             } else {
-                let logit: Vec<_> = locations.iter().map(|x| -(1.0 / x - 1.0).ln()).collect();
-                let diff: Vec<_> = logit.windows(2).map(|w| w[1] - w[0]).collect();
+                let logit: Vec<_> = locations
+                    .iter()
+                    .map(|x| {
+                        -self
+                            .precision
+                            .ln(self.precision.round(self.precision.round(1.0 / x) - 1.0))
+                    })
+                    .collect();
+                let diff: Vec<_> = logit
+                    .windows(2)
+                    .map(|w| self.precision.round(w[1] - w[0]))
+                    .collect();
                 let mut indices: Vec<_> = (0..locations.len()).collect();
                 let key = |i: usize| {
                     let left = i.checked_sub(1).map(|j| diff[j]);
@@ -89,20 +101,28 @@ impl LogitFormatter<'_> {
                 }
                 let body = if close_integer(2.0 * x) && (2.0 * x).round_ties_even() == 1.0 {
                     self.one_half.to_owned()
-                } else if x < 0.5 && decade(x) {
+                } else if x < 0.5 && decade(x, self.precision) {
                     format!("10^{{{:.0}}}", x.log10().round_ties_even())
-                } else if x > 0.5 && decade(1.0 - x) {
+                } else if x > 0.5 && decade(self.precision.round(1.0 - x), self.precision) {
                     self.complement(&format!(
                         "10^{{{:.0}}}",
                         (1.0 - x).log10().round_ties_even()
                     ))
-                } else if x < 0.1 {
-                    value(x, locations, true)?
-                } else if x > 0.9 {
-                    let complement: Vec<_> = locations.iter().map(|v| 1.0 - v).collect();
-                    self.complement(&value(1.0 - x, &complement, true)?)
+                } else if x < self.precision.round(0.1) {
+                    value(x, locations, true, self.precision)?
+                } else if x > self.precision.round(0.9) {
+                    let complement: Vec<_> = locations
+                        .iter()
+                        .map(|v| self.precision.round(1.0 - v))
+                        .collect();
+                    self.complement(&value(
+                        self.precision.round(1.0 - x),
+                        &complement,
+                        true,
+                        self.precision,
+                    )?)
                 } else {
-                    value(x, locations, false)?
+                    value(x, locations, false, self.precision)?
                 };
                 Ok(format!("$\\mathdefault{{{body}}}$"))
             })
@@ -117,9 +137,14 @@ impl LogitFormatter<'_> {
         }
     }
 }
-fn value(x: f64, locations: &[f64], scientific: bool) -> Result<String, AxisError> {
+fn value(
+    x: f64,
+    locations: &[f64],
+    scientific: bool,
+    storage: crate::numeric::Precision,
+) -> Result<String, AxisError> {
     let exponent = if scientific {
-        x.log10().floor() as i32
+        storage.log10(x).floor() as i32
     } else {
         0
     };
@@ -127,9 +152,12 @@ fn value(x: f64, locations: &[f64], scientific: bool) -> Result<String, AxisErro
     let precision = if locations.len() < 2 {
         minimum
     } else {
-        let mut distances: Vec<_> = locations.iter().map(|v| (v - x).abs()).collect();
+        let mut distances: Vec<_> = locations
+            .iter()
+            .map(|v| storage.round(v - x).abs())
+            .collect();
         distances.sort_by(f64::total_cmp);
-        let p = -distances[1].log10() + f64::from(exponent);
+        let p = storage.round(-storage.log10(distances[1]) + f64::from(exponent));
         if !p.is_finite() {
             return Err(AxisError::NumericLimit {
                 operation: "logit label precision",
@@ -142,7 +170,7 @@ fn value(x: f64, locations: &[f64], scientific: bool) -> Result<String, AxisErro
         })
         .max(minimum)
     } as usize;
-    let number = x * 10.0_f64.powf(-f64::from(exponent));
+    let number = storage.round(x * storage.round(10.0_f64.powf(-f64::from(exponent))));
     let mantissa = format!("{number:.precision$}");
     Ok(if scientific {
         format!("{mantissa}\\cdot10^{{{exponent}}}")
