@@ -4,6 +4,8 @@
 
 use pyo3::prelude::*;
 
+#[cfg(feature = "text")]
+mod axis_layout_protocol;
 mod axis_protocol;
 mod bindings;
 mod camera_protocol;

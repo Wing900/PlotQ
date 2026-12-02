@@ -111,6 +111,53 @@
           "line": 1242,
           "end_line": 1316,
           "source_sha256": "12fd330de248f8abb3a12db8b8f3c1dcde0f06d31a1d2eca2c295e2d167e9264"
+        },
+        "Axis._get_ticklabel_bboxes": {
+          "line": 1402,
+          "end_line": 1409,
+          "source_sha256": "0d1fefd4bb2262bcce9b271fde9bdfc6d4109c9569500746cdde530009a2f118"
+        },
+        "XAxis._update_label_position": {
+          "line": 2605,
+          "end_line": 2629,
+          "source_sha256": "2ee6dc104a2a3c0070db699a38eea08f9241ce5e0a7fd811a1a2e8cc7be536e0"
+        },
+        "XAxis._update_offset_text_position": {
+          "line": 2631,
+          "end_line": 2653,
+          "source_sha256": "5724a9f1b148985a4c43de1e802884d8368c68c57e073a3e7bc252b95cac5627"
+        },
+        "YAxis._update_label_position": {
+          "line": 2832,
+          "end_line": 2856,
+          "source_sha256": "d23b285b08af1c634a2a497cafb9814c611afbd7cafaafcf408d16a5fcf287c4"
+        },
+        "YAxis._update_offset_text_position": {
+          "line": 2858,
+          "end_line": 2872,
+          "source_sha256": "f82cf04ecb55422b694997ee1b216799aae9340fa33480fd4c470b063d05188e"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/axes/_base.py",
+      "sha256": "ceff4d2fa9bd99eb1451a27812bef343902384dd592a9b8482f31b2eac55f36b",
+      "symbols": {
+        "_AxesBase._update_title_position": {
+          "line": 3231,
+          "end_line": 3304,
+          "source_sha256": "de96ff5792dab70edcd7a416fe86c9c4eacc05a9e9733bcb84e17c9723cbf5d1"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/spines.py",
+      "sha256": "443a8d8354a87c2e04aa441b7d67f0d0d7cf4d3befdd8475737bb928e3192744",
+      "symbols": {
+        "Spine.get_window_extent": {
+          "line": 142,
+          "end_line": 198,
+          "source_sha256": "c2b9e0d1e6e5f4730271cb6c264f84531d85eefd90fcabdfcf3ef15875defd09"
         }
       }
     }

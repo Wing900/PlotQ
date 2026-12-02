@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/spines.py",
+  "methods": {
+    "Spine.get_window_extent": "from matplotlib_gx.facade_axis_layout import spine_window_extent\nreturn spine_window_extent(self, renderer)"
+  }
+}

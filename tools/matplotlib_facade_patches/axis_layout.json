@@ -1,0 +1,9 @@
+{
+  "file": "matplotlib/axis.py",
+  "methods": {
+    "XAxis._update_label_position": "from matplotlib_gx.facade_axis_layout import update_label_position\nreturn update_label_position(self, renderer)",
+    "YAxis._update_label_position": "from matplotlib_gx.facade_axis_layout import update_label_position\nreturn update_label_position(self, renderer)",
+    "XAxis._update_offset_text_position": "from matplotlib_gx.facade_axis_layout import update_offset_position\nreturn update_offset_position(self, bboxes, bboxes2)",
+    "YAxis._update_offset_text_position": "from matplotlib_gx.facade_axis_layout import update_offset_position\nreturn update_offset_position(self, bboxes, bboxes2)"
+  }
+}

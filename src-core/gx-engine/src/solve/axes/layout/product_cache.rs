@@ -176,14 +176,24 @@ pub struct ChartProductStats {
 /// One instance serves one chart across frames. It stores the last product
 /// and its key; a hit returns the [`Arc`] clone without constructing round
 /// work, without calling the measurer, and without re-assembling.
-#[derive(Debug, Default)]
-pub struct ChartProductCache {
-    key: Option<ChartProductKey>,
-    product: Option<Arc<ChartLayout>>,
+#[derive(Debug)]
+pub struct ChartProductCache<K = ChartProductKey, P = ChartLayout> {
+    key: Option<K>,
+    product: Option<Arc<P>>,
     stats: ChartProductStats,
 }
 
-impl ChartProductCache {
+impl<K, P> Default for ChartProductCache<K, P> {
+    fn default() -> Self {
+        Self {
+            key: None,
+            product: None,
+            stats: ChartProductStats::default(),
+        }
+    }
+}
+
+impl<K: PartialEq, P> ChartProductCache<K, P> {
     /// Empty cache: the first request always misses.
     pub fn new() -> Self {
         Self::default()
@@ -195,7 +205,7 @@ impl ChartProductCache {
     }
 
     /// The resident key, if a product has been solved.
-    pub fn key(&self) -> Option<&ChartProductKey> {
+    pub fn key(&self) -> Option<&K> {
         self.key.as_ref()
     }
 
@@ -203,7 +213,7 @@ impl ChartProductCache {
     ///
     /// A hit returns the resident [`Arc`] and counts `hits`; the caller must
     /// not touch the measurer or any round work afterwards.
-    pub fn resolve(&mut self, key: &ChartProductKey) -> Option<Arc<ChartLayout>> {
+    pub fn resolve(&mut self, key: &K) -> Option<Arc<P>> {
         if self.key.as_ref() == Some(key)
             && let Some(product) = self.product.clone()
         {
@@ -215,7 +225,7 @@ impl ChartProductCache {
     }
 
     /// Store a freshly solved product under its key.
-    pub fn store(&mut self, key: ChartProductKey, product: Arc<ChartLayout>) {
+    pub fn store(&mut self, key: K, product: Arc<P>) {
         self.key = Some(key);
         self.product = Some(product);
     }

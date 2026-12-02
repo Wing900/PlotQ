@@ -10,7 +10,9 @@ name = "_native"
 crate-type = ["cdylib", "rlib"]
 
 [features]
-render = ["matplotlib-gx-core/gpu", "matplotlib-gx-core/text", "matplotlib-gx-core/gpu-image", "matplotlib-gx-core/gpu-fill", "matplotlib-gx-core/gpu-marker"]
+default = ["text"]
+text = ["matplotlib-gx-core/text"]
+render = ["text", "matplotlib-gx-core/gpu", "matplotlib-gx-core/gpu-image", "matplotlib-gx-core/gpu-fill", "matplotlib-gx-core/gpu-marker"]
 scatter = ["render"]
 window = ["render", "dep:winit"]
 

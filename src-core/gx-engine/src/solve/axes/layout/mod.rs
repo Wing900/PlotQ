@@ -51,6 +51,7 @@ pub mod margins;
 pub mod measure;
 pub mod product_cache;
 pub mod state;
+pub mod standard;
 
 pub use assembly::{ChartLayoutSolver, ChartRequest, TickStepHint, layout_chart_once};
 pub use axis_work::{AxisRoundWork, AxisText, label_box};

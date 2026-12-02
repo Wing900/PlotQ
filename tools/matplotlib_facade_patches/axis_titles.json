@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/axes/_base.py",
+  "methods": {
+    "_AxesBase._update_title_position": "from matplotlib_gx.facade_axis_layout import update_title_position\nreturn update_title_position(self, renderer)"
+  }
+}

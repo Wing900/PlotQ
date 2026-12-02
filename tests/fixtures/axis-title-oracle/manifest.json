@@ -1,0 +1,8 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 768,
+  "source_sha256": "ceff4d2fa9bd99eb1451a27812bef343902384dd592a9b8482f31b2eac55f36b",
+  "fixture_sha256": "518c4cada75cbf2367794b336c8e87b55f3e5f616e6d4eb1679315d93c437b88",
+  "rust_fixture_sha256": "a9a7ade05231c75df0ec25d76e20d2fa428b35ff5d135511d9001db21cf5e78c",
+  "method": "official title orchestration with explicit independent boxes and transforms; no GX import"
+}

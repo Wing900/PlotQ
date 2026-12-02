@@ -22,7 +22,13 @@ TARGETS = {
         'FigureCanvasBase': ['inaxes'],
     },
     'matplotlib/figure.py': {'FigureBase': ['__init__']},
-    'matplotlib/axis.py': {'Axis': ['_set_lim']},
+    'matplotlib/axis.py': {
+        'Axis': ['_set_lim', '_get_ticklabel_bboxes'],
+        'XAxis': ['_update_label_position', '_update_offset_text_position'],
+        'YAxis': ['_update_label_position', '_update_offset_text_position'],
+    },
+    'matplotlib/axes/_base.py': {'_AxesBase': ['_update_title_position']},
+    'matplotlib/spines.py': {'Spine': ['get_window_extent']},
 }
 
 
@@ -59,7 +65,7 @@ def main():
                     upstream_distribution='matplotlib', upstream_version=distribution.version,
                     provider_abi=1, files=files)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(manifest, indent=2), encoding='utf-8')
+    args.output.write_text(json.dumps(manifest, indent=2), encoding='utf-8', newline='\n')
     print(f'{len(files)} files; {sum(len(f["symbols"]) for f in files)} source boundaries frozen')
 
 

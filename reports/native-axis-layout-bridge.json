@@ -1,0 +1,11 @@
+{
+  "matplotlib": "3.11.2",
+  "native_sha256": "d5e73e711f8de6350fe6011194331054759f81b079565420855771dcd085be6a",
+  "provider_sha256": "f3ce71d48ec8d51ee0bd675c00678a1d7ef68a301a2fe623f2385461140402e2",
+  "provider_source": "explicit current source overlay on built CPU wheel",
+  "furniture": 432,
+  "spines": 2304,
+  "titles": 768,
+  "actual_artist_scenarios": 72,
+  "status": "CPU bridge and direct provider parity; static wheel draw cutover not validated"
+}

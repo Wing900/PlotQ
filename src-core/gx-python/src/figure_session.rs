@@ -104,6 +104,19 @@ impl NativeFigureSession {
         result.set_item("view_basis", query.basis)?;
         Ok(result)
     }
+    #[cfg(feature = "text")]
+    fn query_axis_layout<'py>(
+        &self,
+        py: Python<'py>,
+        declaration: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        state.ensure_open()?;
+        crate::axis_layout_protocol::query(py, declaration)
+    }
     fn query_axis<'py>(
         &self,
         py: Python<'py>,

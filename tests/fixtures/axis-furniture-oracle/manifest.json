@@ -1,0 +1,10 @@
+{
+  "matplotlib": "3.11.2",
+  "furniture_cases": 432,
+  "spine_cases": 2304,
+  "axis_source_sha256": "f7bff99d2cffae77e75eea0fb942a2dd0d0fc28c702eccb540691bca736432b0",
+  "spine_source_sha256": "443a8d8354a87c2e04aa441b7d67f0d0d7cf4d3befdd8475737bb928e3192744",
+  "fixture_sha256": "1bbee73e99743ca6ee91ea3aebc4dfd1536209b2cc7e99ff274379ab5f13f681",
+  "rust_fixture_sha256": "402743a1b311a91e4f1d8fc9401150fed662dcd66295049a4de1c75bb88e3cb0",
+  "method": "official methods with explicit independent measurement inputs; no GX import"
+}
