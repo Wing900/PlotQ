@@ -1,0 +1,44 @@
+{
+  "base": "470908b",
+  "files": [
+    {
+      "path": "src-core/gx-engine/src/color/typed.rs",
+      "sha256": "a7a11da98596582bbccd4e9c4c5c89dfbafeb71bc452686c8b7495f95acb7e2d",
+      "mode": "exact-base-snapshot"
+    },
+    {
+      "path": "src-core/gx-engine/src/numeric/typed.rs",
+      "sha256": "96d9b1dd75f4e80b0f2b8e6ce6e84b114f0dfd1579695e8f2ba9c1a744bf5f77",
+      "mode": "exact-base-snapshot"
+    },
+    {
+      "path": "src-core/gx-engine/src/numeric.rs",
+      "sha256": "a5f941a061342c211f13866357d71134acb09d2585a95196491e0f76b593a262",
+      "mode": "hunk-only"
+    },
+    {
+      "path": "src-core/gx-python/src/color_table/difference.rs",
+      "sha256": "89ddfde2be5e3f54daf80749119786d9141130ca720904e03294719dab4c0458",
+      "mode": "exact-base-snapshot"
+    },
+    {
+      "path": "src-core/gx-python/src/color_table/numeric.rs",
+      "sha256": "fcac9d8f33ea6cdd5e76b812f11fc9abc4425af266dbce3540239802128bc655",
+      "mode": "exact-base-snapshot"
+    },
+    {
+      "path": "src-core/gx-python/src/numeric_storage.rs",
+      "sha256": "3e8b6b97c5c29386b7386793183b381b19770dfa2d2e1d79bd84916d0ffb5123",
+      "mode": "exact-base-snapshot"
+    },
+    {
+      "path": "src-core/gx-python/src/lib.rs",
+      "sha256": "16bf198be859fbb66acae20a5c45a791118371930a7f03a514df8d144befe090",
+      "mode": "hunk-only"
+    }
+  ],
+  "validation": [
+    "CPU no-default strict Clippy",
+    "3 independent typed arithmetic/byte cast/assignment tests"
+  ]
+}
