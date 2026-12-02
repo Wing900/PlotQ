@@ -4,7 +4,7 @@ use matplotlib_gx_core::color::{
     typed::{Buffer, Operation, Scalar, Storage, TypedError},
 };
 use numpy::{
-    IntoPyArray, PyReadonlyArrayDyn, PyReadwriteArrayDyn,
+    IntoPyArray, PyReadwriteArrayDyn,
     ndarray::{ArrayD, IxDyn},
 };
 use pyo3::{
@@ -60,48 +60,45 @@ pub(super) fn array<'py>(
 }
 
 pub(super) fn read(value: &Bound<'_, PyAny>) -> PyResult<Buffer> {
+    read_with_nan_mode(value, false)
+}
+pub(super) fn read_preserving_nan(value: &Bound<'_, PyAny>) -> PyResult<Buffer> {
+    read_with_nan_mode(value, true)
+}
+fn read_with_nan_mode(value: &Bound<'_, PyAny>, preserve: bool) -> PyResult<Buffer> {
     let dtype = value.getattr("dtype")?;
-    if !dtype.getattr("isnative")?.extract::<bool>()? {
-        let native = dtype.call_method1("newbyteorder", ("=",))?;
-        return read(&value.call_method1("astype", (native,))?);
-    }
-    macro_rules! read {
-        ($ty:ty,$storage:expr,$convert:expr) => {
-            if let Ok(values) = value.extract::<PyReadonlyArrayDyn<'_, $ty>>() {
-                let values = values.as_array();
-                return Ok(Buffer {
-                    storage: $storage,
-                    shape: values.shape().to_vec(),
-                    values: values.iter().copied().map($convert).collect(),
-                });
-            }
-        };
-    }
-    read!(bool, Storage::Bool, |v| Scalar::Integer(i128::from(v)));
-    read!(i8, Storage::Signed(8), |v| Scalar::Integer(i128::from(v)));
-    read!(i16, Storage::Signed(16), |v| Scalar::Integer(i128::from(v)));
-    read!(i32, Storage::Signed(32), |v| Scalar::Integer(i128::from(v)));
-    read!(i64, Storage::Signed(64), |v| Scalar::Integer(i128::from(v)));
-    read!(u8, Storage::Unsigned(8), |v| Scalar::Integer(i128::from(v)));
-    read!(u16, Storage::Unsigned(16), |v| Scalar::Integer(i128::from(
-        v
-    )));
-    read!(u32, Storage::Unsigned(32), |v| Scalar::Integer(i128::from(
-        v
-    )));
-    read!(u64, Storage::Unsigned(64), |v| Scalar::Integer(i128::from(
-        v
-    )));
-    read!(Float16, Storage::Float(Precision::F16), |v: Float16| {
-        Scalar::Float(v.to_f64())
-    });
-    read!(f32, Storage::Float(Precision::F32), |v| Scalar::Float(
-        f64::from(v)
-    ));
-    read!(f64, Storage::Float(Precision::F64), Scalar::Float);
-    Err(PyTypeError::new_err(
-        "color declaration requires a real numeric ndarray",
-    ))
+    let kind = dtype.getattr("kind")?.extract::<char>()?;
+    let width = dtype.getattr("itemsize")?.extract::<u8>()?;
+    let storage = match (kind, width) {
+        ('b', 1) => Storage::Bool,
+        ('i', 1 | 2 | 4 | 8) => Storage::Signed(width * 8),
+        ('u', 1 | 2 | 4 | 8) => Storage::Unsigned(width * 8),
+        ('f', 2) => Storage::Float(Precision::F16),
+        ('f', 4) => Storage::Float(Precision::F32),
+        ('f', 8) => Storage::Float(Precision::F64),
+        _ => {
+            return Err(PyTypeError::new_err(
+                "color declaration requires a real numeric ndarray",
+            ));
+        }
+    };
+    let mut values = Vec::new();
+    let declaration = crate::numeric_array::visit(value, |value| {
+        values.push(match value {
+            crate::numeric_array::Scalar::Integer(integer) => Scalar::Integer(integer),
+            value => Scalar::Float(if preserve {
+                value.float_preserving_nan()
+            } else {
+                value.float()
+            }),
+        });
+        Ok(())
+    })?;
+    Ok(Buffer {
+        storage,
+        shape: declaration.shape,
+        values,
+    })
 }
 
 pub(super) fn query<'py>(py: Python<'py>, buffer: &Buffer) -> PyResult<Bound<'py, PyAny>> {

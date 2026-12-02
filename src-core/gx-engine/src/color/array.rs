@@ -41,6 +41,27 @@ pub fn multiply_bytes(values: &mut Buffer) -> Result<OperationEvent, TypedError>
     }
     Ok(event("multiply", flags))
 }
+/// Masked in-place byte scaling uses a strong integer factor and one on masked data.
+pub fn multiply_masked_bytes(
+    values: &mut Buffer,
+    mask: &[bool],
+) -> Result<OperationEvent, TypedError> {
+    if mask.len() != values.values.len() {
+        return Err(TypedError::Shape);
+    }
+    let mut flags = ErrorFlags::NONE;
+    for (value, masked) in values.values.iter_mut().zip(mask) {
+        let outcome = values.storage.inplace_outcome(
+            *value,
+            Scalar::Integer(if *masked { 1 } else { 255 }),
+            Storage::Signed(64),
+            Operation::Multiply,
+        )?;
+        *value = outcome.value;
+        flags = flags.union(outcome.flags);
+    }
+    Ok(event("multiply", flags))
+}
 /// Explicit array casting with independently publishable status.
 pub fn cast(values: &mut Buffer, target: Storage) -> OperationEvent {
     let mut flags = ErrorFlags::NONE;
@@ -102,6 +123,29 @@ pub fn assign_alpha(colors: &mut Buffer, alpha: &Buffer) -> Result<OperationEven
         let value = alpha.values[if alpha.values.len() == 1 { 0 } else { i }];
         flags = flags.union(colors.storage.cast_flags(value));
         pixel[3] = colors.storage.cast(value);
+    }
+    Ok(event("cast", flags))
+}
+/// Assign a live RGBA declaration to selected rows, returning conversion status.
+pub fn assign_rows(
+    colors: &mut Buffer,
+    rows: &[bool],
+    rgba: &Buffer,
+) -> Result<OperationEvent, TypedError> {
+    if colors.shape.last() != Some(&4)
+        || rows.len().checked_mul(4) != Some(colors.values.len())
+        || rgba.values.len() != 4
+    {
+        return Err(TypedError::Shape);
+    }
+    let mut flags = ErrorFlags::NONE;
+    for (pixel, selected) in colors.values.as_chunks_mut::<4>().0.iter_mut().zip(rows) {
+        if *selected {
+            for (target, value) in pixel.iter_mut().zip(&rgba.values) {
+                flags = flags.union(colors.storage.cast_flags(*value));
+                *target = colors.storage.cast(*value);
+            }
+        }
     }
     Ok(event("cast", flags))
 }

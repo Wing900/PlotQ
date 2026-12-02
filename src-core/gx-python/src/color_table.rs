@@ -1,5 +1,6 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
 mod bivariate;
+mod bivariate_stages;
 mod affine;
 mod difference;
 mod builder;
@@ -175,6 +176,19 @@ impl ColorTable {
         bins: [usize; 2],
     ) -> PyResult<(Bound<'py, PyAny>, Bound<'py, PyAny>)> {
         bivariate::clip(py, first, second, shape, bins)
+    }
+    #[staticmethod]
+    fn bivariate_axis(value: &Bound<'_, PyAny>) -> bivariate_stages::BivariateAxis {
+        bivariate_stages::axis(value)
+    }
+    #[staticmethod]
+    fn bivariate_indices(
+        py: Python<'_>,
+        first: &Bound<'_, PyAny>,
+        second: &Bound<'_, PyAny>,
+        bins: [usize; 2],
+    ) -> PyResult<bivariate_stages::BivariateIndices> {
+        bivariate_stages::indices(py, first, second, bins)
     }
     #[staticmethod]
     fn bivariate_map<'py>(

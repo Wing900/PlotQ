@@ -14,7 +14,7 @@ use pyo3::{
     prelude::*,
 };
 
-fn error(py: Python<'_>, error: lookup::Error) -> PyErr {
+pub(super) fn error(py: Python<'_>, error: lookup::Error) -> PyErr {
     match error {
         lookup::Error::Typed(e) => numeric::error(py, e),
         lookup::Error::Index { axis, index, size } => PyIndexError::new_err(format!(
@@ -22,12 +22,12 @@ fn error(py: Python<'_>, error: lookup::Error) -> PyErr {
         )),
     }
 }
-fn coordinate<'py>(
+pub(super) fn coordinate<'py>(
     py: Python<'py>,
     data: &Bound<'py, PyAny>,
     mask: &Bound<'py, PyAny>,
 ) -> PyResult<Coordinate> {
-    let data = numeric::read(data)?;
+    let data = numeric::read_preserving_nan(data)?;
     let mask = numeric::read(&numeric::broadcast(
         py,
         &numeric::array(py, mask)?,
@@ -39,7 +39,7 @@ fn coordinate<'py>(
     .collect();
     Ok(Coordinate { data, mask })
 }
-fn compatible(py: Python<'_>, first: &Coordinate, second: &Coordinate) -> PyResult<()> {
+pub(super) fn compatible(py: Python<'_>, first: &Coordinate, second: &Coordinate) -> PyResult<()> {
     if first.data.shape != second.data.shape {
         py.import("numpy")?
             .getattr("broadcast_shapes")?

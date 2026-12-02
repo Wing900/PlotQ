@@ -117,6 +117,11 @@ pub(crate) struct ColorValues {
     values: Buffer,
     dtype: Option<Py<PyAny>>,
 }
+impl ColorValues {
+    pub(super) fn data(&self) -> &Buffer {
+        &self.values
+    }
+}
 pub(super) fn values(value: &Bound<'_, PyAny>) -> PyResult<ColorValues> {
     let dtype = value.getattr("dtype")?;
     let nonnative = !dtype.getattr("isnative")?.extract::<bool>()?;
@@ -142,6 +147,24 @@ impl ColorValues {
     fn cast_bytes(&mut self) -> (&'static str, u8, u8) {
         self.dtype = None;
         event(array::cast(&mut self.values, Storage::Unsigned(8)))
+    }
+    fn multiply_masked_bytes(
+        &mut self,
+        py: Python<'_>,
+        mask: &Bound<'_, PyAny>,
+    ) -> PyResult<(&'static str, u8, u8)> {
+        let mask = numeric::read(&numeric::broadcast(
+            py,
+            &numeric::array(py, mask)?,
+            &self.values.shape,
+        )?)?
+        .values
+        .into_iter()
+        .map(|v| v.integer() != 0)
+        .collect::<Vec<_>>();
+        array::multiply_masked_bytes(&mut self.values, &mask)
+            .map(event)
+            .map_err(|e| numeric::error(py, e))
     }
 }
 #[pyclass(module = "matplotlib_gx._native")]

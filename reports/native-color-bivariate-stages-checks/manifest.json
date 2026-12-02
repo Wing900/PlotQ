@@ -1,0 +1,33 @@
+{
+  "baseline": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "cases": 192,
+  "files": [
+    {
+      "path": "tests\\fixtures\\color-bivariate-diagnostics.json",
+      "sha256": "8618375feddb704d0236bcfe09f7ddb7a129213401846c4b8c89600a2a239d92"
+    },
+    {
+      "path": "tools\\color_bivariate_diagnostics_oracle.py",
+      "sha256": "ac2f682991fda306d8c3908d4d4cc05dbd6f9ef2a1d8d1156d14a4b13014aae8"
+    },
+    {
+      "path": "tests\\python\\native_color_bivariate_diagnostics.py",
+      "sha256": "ff9209896d97ad03b58e018fc5168f94afca4c08829918e6202383c1974cc662"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-bivar-stages\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "2581e611442493049cff380c1c05551ab481c6af6d8037fcc969559c1af5cdf9"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+      "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+      "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+    }
+  ]
+}

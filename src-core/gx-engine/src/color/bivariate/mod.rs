@@ -2,6 +2,7 @@
 #[cfg(test)]
 mod coordinate_reference;
 pub mod coordinates;
+pub mod indexing;
 pub mod lookup;
 #[cfg(test)]
 mod lookup_reference;
