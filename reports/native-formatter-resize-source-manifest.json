@@ -1,0 +1,13 @@
+{
+  "files": {
+    "src-core/gx-engine/src/solve/axis/formatter_predicate.rs": "4e6dc102bf144a4bfbbecff9f439daaab4389baa55d700af6a358d4e992ec6f2",
+    "src-core/gx-engine/src/solve/axis/formatter_predicate/selection.rs": "4b7d354dad9e5c978c8cc4209a74b5a093e94356680276e26b6ae87820a7eeda",
+    "src-core/gx-python/src/formatter_protocol/predicate.rs": "6b13a42316d4b7473dbd1e595e7bc3d02943a62788f2403fe6063948328f6afe",
+    "src-core/gx-python/src/formatter_protocol/gather.rs": "c864ad0b1206e2bc79bfc0f8ce18484ef355308b8ca9eada10c310083e940bbe",
+    "src-core/gx-python/src/numeric_array.rs": "e6b4a1fe42eb9be73f882afe160619bdaac3665878e5c00d6b3c1b7093d75e82",
+    "python/matplotlib_gx/facade_formatter.py": "2ba019b6ce1abc04aefe589da3407e583c6563443d9cb71551cdfa5ca892666d"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\resize-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "268dca747410c45958feb0b5377fe7d58a5af47363bb3779cb6bdc28b0552c9d",
+  "native_sha256": "7679cc114b3802742fcc62f252ad352b614dbdcf1734439f2d81966145269e97"
+}

@@ -1,0 +1,7762 @@
+[
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (0,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (2,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (4,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (0,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (2,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (4,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,1) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_compute_offset",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (0,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (2,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (4,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (0,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (2,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (4,) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (1,3) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "too many indices for array: array is 1-dimensional, but 2 were indexed"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "operands could not be broadcast together with shapes (3,1) (2,2) "
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "IndexError",
+      "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_order_of_magnitude",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "zero-size array to reduction operation maximum which has no identity"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      3,
+      1
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      1,
+      3
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [],
+    "error": [
+      "ValueError",
+      "setting an array element with a sequence. The requested array has an inhomogeneous shape after 1 dimensions. The detected shape was (3,) + inhomogeneous part."
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "zero-size array to reduction operation maximum which has no identity"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "empty",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      0
+    ],
+    "locs": ""
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "single",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1
+    ],
+    "locs": "003c"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "two",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "003c0040"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "grow",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      4
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "matrix",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2,
+      2
+    ],
+    "locs": "003c004000420000"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "reshape",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [
+      "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+    ],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      1,
+      3
+    ],
+    "locs": "003c00400042"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 1,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  },
+  {
+    "method": "_set_format",
+    "shape": [
+      3,
+      1
+    ],
+    "action": "replace",
+    "when": 2,
+    "policy": "mutate_raise",
+    "trace": [
+      [
+        "overflow",
+        2
+      ],
+      [
+        "invalid value",
+        8
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "resize callback sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "offset": "10000000000.0",
+    "order": "0",
+    "format": "sentinel",
+    "locs_shape": [
+      2
+    ],
+    "locs": "80480049"
+  }
+]

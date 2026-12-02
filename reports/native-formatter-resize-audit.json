@@ -1,0 +1,2066 @@
+{
+  "cases": 252,
+  "differences": [
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,1) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1,
+          3
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_compute_offset",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1,
+          3
+        ],
+        "locs": "003c00400042"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (1,3) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 1; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          1,
+          3
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          3,
+          1
+        ],
+        "locs": "003c00400042"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "empty",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (0,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          0
+        ],
+        "locs": ""
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "single",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "index 1 is out of bounds for axis 0 with size 1"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1
+        ],
+        "locs": "003c"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "two",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (2,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2
+        ],
+        "locs": "003c0040"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "too many indices for array: array is 1-dimensional, but 2 were indexed"
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "grow",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          4
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,1) (2,2) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "matrix",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "ValueError",
+          "operands could not be broadcast together with shapes (3,) (4,) "
+        ],
+        "identity": false,
+        "warnings": [],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          2,
+          2
+        ],
+        "locs": "003c004000420000"
+      }
+    },
+    {
+      "expected": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": [
+          "IndexError",
+          "boolean index did not match indexed array along axis 0; size of axis is 1 but size of corresponding boolean axis is 3"
+        ],
+        "identity": false,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1,
+          3
+        ],
+        "locs": "003c00400042"
+      },
+      "actual": {
+        "method": "_set_order_of_magnitude",
+        "shape": [
+          3,
+          1
+        ],
+        "action": "reshape",
+        "when": 2,
+        "policy": "mutate",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "overflow",
+            2
+          ]
+        ],
+        "error": null,
+        "identity": null,
+        "warnings": [
+          "Setting the shape on a NumPy array has been deprecated in NumPy 2.5.\nAs an alternative, you can create a new view using np.reshape (with copy=False if needed)."
+        ],
+        "offset": "0",
+        "order": "0",
+        "format": "sentinel",
+        "locs_shape": [
+          1,
+          3
+        ],
+        "locs": "003c00400042"
+      }
+    }
+  ],
+  "accepted": false,
+  "fixture_sha256": "c0175ae5dfea9170b704ce2af7d631dee7088566789199de563b68c1e957fb11",
+  "native_sha256": "24270e5b93f418b3def71ac9eb220ff77c0350b459394c3e2aea64ded1130901"
+}

@@ -93,3 +93,5 @@ pub fn selected(left: &[bool], right: &[bool]) -> Result<Vec<usize>, MaskShape> 
         })
         .collect())
 }
+#[path = "formatter_predicate/selection.rs"]
+pub mod selection;

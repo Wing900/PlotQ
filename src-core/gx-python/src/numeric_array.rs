@@ -146,7 +146,7 @@ fn visit_endian(
     })
 }
 
-fn serialized_storage<'py>(data: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
+pub(crate) fn serialized_storage<'py>(data: &Bound<'py, PyAny>) -> PyResult<Bound<'py, PyAny>> {
     data.py()
         .import("numpy")?
         .getattr("ndarray")?

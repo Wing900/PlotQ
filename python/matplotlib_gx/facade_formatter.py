@@ -52,8 +52,8 @@ def _visible_locations(locations, view):
         return _stage(stage='predicate_compare', locations=locations, product=cast, lower=lower)['product']
     left = mask(view[0], True)
     right = mask(view[1], False)
-    indices = _stage(stage='predicate_select', left=left, right=right)['indices']
-    return locations.ravel()[np.asarray(indices, dtype=np.intp)], view
+    selected = _stage(stage='predicate_select', left=left, right=right, locations=locations)['locations']
+    return selected, view
 
 
 def scalar_compute_offset(formatter):

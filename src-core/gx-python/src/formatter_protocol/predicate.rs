@@ -1,12 +1,15 @@
 //! One-bound casts and comparisons publish before the next live-array read.
+#[path = "gather.rs"]
+mod gather;
 use crate::protocol::{required, value};
 use matplotlib_gx_core::{numeric::Precision, solve::axis::formatter_predicate as predicate};
+use predicate::selection::{Mask, select};
 use pyo3::{prelude::*, types::PyDict};
 
 #[derive(Clone)]
 enum Product {
     Bound(predicate::FloatBound),
-    Mask(Vec<bool>),
+    Mask(Mask),
 }
 #[pyclass(frozen, module = "matplotlib_gx._native")]
 struct PredicateProduct {
@@ -24,13 +27,21 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     out.set_item("diagnostics", Vec::<(String, u8, u8)>::new())?;
     match stage {
         "predicate_object" => {
+            let locations = required(d, "locations")?;
+            let shape = locations.getattr("shape")?.extract()?;
             product(
                 &out,
-                Product::Mask(super::objects::compare(
-                    &required(d, "locations")?,
-                    &required(d, "bound")?,
-                    required(d, "lower")?.extract()?,
-                )?),
+                Product::Mask(
+                    Mask::new(
+                        super::objects::compare(
+                            &locations,
+                            &required(d, "bound")?,
+                            required(d, "lower")?.extract()?,
+                        )?,
+                        shape,
+                    )
+                    .map_err(gather::error)?,
+                ),
             )?;
         }
         "predicate_view" => {
@@ -61,22 +72,28 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
                 return Err(value("expected predicate bound"));
             };
             let mut locations = Vec::new();
-            crate::numeric_array::visit(&required(d, "locations")?, |entry| {
+            let declaration = crate::numeric_array::visit(&required(d, "locations")?, |entry| {
                 locations.push(entry.arithmetic_float());
                 Ok(())
             })?;
             product(
                 &out,
-                Product::Mask(predicate::compare_float(
-                    &locations,
-                    bound,
-                    required(d, "lower")?.extract()?,
-                )),
+                Product::Mask(
+                    Mask::new(
+                        predicate::compare_float(
+                            &locations,
+                            bound,
+                            required(d, "lower")?.extract()?,
+                        ),
+                        declaration.shape,
+                    )
+                    .map_err(gather::error)?,
+                ),
             )?;
         }
         "predicate_integer" => {
             let mut locations = Vec::new();
-            crate::numeric_array::visit(&required(d, "locations")?, |entry| {
+            let declaration = crate::numeric_array::visit(&required(d, "locations")?, |entry| {
                 locations.push(entry.integer()?);
                 Ok(())
             })?;
@@ -92,7 +109,10 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
                 }
                 Err(error) => return Err(error),
             };
-            product(&out, Product::Mask(mask))?;
+            product(
+                &out,
+                Product::Mask(Mask::new(mask, declaration.shape).map_err(gather::error)?),
+            )?;
         }
         "predicate_select" => {
             let left = required(d, "left")?;
@@ -103,13 +123,10 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
             else {
                 return Err(value("expected comparison masks"));
             };
-            let indices = predicate::selected(left, right).map_err(|shape| {
-                pyo3::exceptions::PyValueError::new_err(format!(
-                    "operands could not be broadcast together with shapes ({},) ({},) ",
-                    shape.left, shape.right
-                ))
-            })?;
-            out.set_item("indices", indices)?;
+            let locations = required(d, "locations")?;
+            let shape: Vec<usize> = locations.getattr("shape")?.extract()?;
+            let selection = select(left, right, &shape).map_err(gather::error)?;
+            out.set_item("locations", gather::selected(&locations, selection)?)?;
         }
         _ => return Err(value("unknown predicate stage")),
     }
