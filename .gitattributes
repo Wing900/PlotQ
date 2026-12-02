@@ -37,3 +37,4 @@ reports/native-color-integration-checks/*.log -text whitespace=-blank-at-eof,cr-
 reports/native-migration-checks/07111f9/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-extended-formatter-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-typed-ticker-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+src-core/gx-engine/src/solve/camera3d/pane_reference_cases.rs -text

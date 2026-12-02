@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "facade_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-hover\\wheels\\matplotlib-3.11.2+gx.3-cp312-cp312-win_amd64.whl",
+  "facade_sha256": "1fe4dad9d07b0685557a4a34fbe1ffd9be08328ed0b34b1c07301b61f0b81eb6",
+  "gx_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-hover\\gx-accepted-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "74598efe1096a192256b60564576e7057fd4eed31df553300fbea71b8947396b",
+  "runtime": "unmodified wheels extracted under C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-facade-hover/site and gx-accepted-site; baseline Python3.12.1",
+  "checks": {
+    "pane_cases": 216,
+    "pane_points": 648,
+    "location_cases": 290,
+    "location_events": 2320,
+    "navigation_scenarios": 78,
+    "gpu_contracts": 2,
+    "guarded_3d_cases": 32,
+    "exact_pixels": 12724704,
+    "failed_camera_preserves_queries_and_frame": true,
+    "core_pane_oracle_cases": 216,
+    "core_standard_camera_oracle_cases": 60,
+    "strict_core_clippy": "passed",
+    "window_check": "passed"
+  },
+  "guards": [
+    "Axis.active_pane poisoned",
+    "proj3d.inv_transform poisoned",
+    "Axes3D._get_w_centers_ranges poisoned",
+    "builtin axes.transData.inverted poisoned"
+  ],
+  "fixtures": {
+    "pane-facade.json": "950be285985ddeeb51ca071b51c5ec93e3fb74724d675c60c8edaa390bcfafa0",
+    "location-event-facade.json": "9f771313e0cdac473f5371b0d3d5484c6b478b7f33adc5ecade3a2e356cae672",
+    "navigation-facade.json": "545805450ed97df487463e25d84750dd1b560eab9aabb9ccc0edd11178d2760b"
+  },
+  "tolerance": {
+    "pane": "atol=rtol=3e-11, fixed before first run",
+    "location": "atol=rtol=3e-12, fixed before first run"
+  },
+  "fixed_issue": "Orthographic 1e9 eye-location multiplier amplified tiny public view_w cancellation differences. Restored official eye-center basis arithmetic, used by standard queries and accepted scene receipts; retained original tolerance. GPU transform math unchanged.",
+  "domain": "standard rectilinear and3d event paths; custom scales/transData/projection classes explicitly retain user callbacks; builtin polar/geo remain outside original GX supported profile",
+  "artifact_scope": "parallel-worktree integration validation snapshot, includes complete CPUText integration; final clean-checkout acceptance parent-owned"
+}

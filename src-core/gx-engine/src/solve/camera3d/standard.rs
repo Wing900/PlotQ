@@ -49,6 +49,61 @@ pub fn normalize_box_aspect(
     let scaled = aspect.map(|v| v * factor);
     Ok(std::array::from_fn(|i| scaled[(i + vertical + 1) % 3]))
 }
+/// Standard public view basis, preserving explicit eye-minus-center arithmetic.
+/// Tiny cancellation terms are observable in orthographic eye queries (1e9).
+pub fn standard_view_basis(
+    request: StandardCamera3dRequest,
+) -> Result<[[f64; 3]; 3], Camera3dError> {
+    fn unit(value: [f64; 3]) -> Result<[f64; 3], Camera3dError> {
+        let norm = value.into_iter().map(|v| v * v).sum::<f64>().sqrt();
+        if !norm.is_finite() || norm == 0. {
+            return Err(Camera3dError::DegenerateBasis);
+        }
+        Ok(value.map(|v| v / norm))
+    }
+    fn cross(a: [f64; 3], b: [f64; 3]) -> [f64; 3] {
+        [
+            a[1] * b[2] - a[2] * b[1],
+            a[2] * b[0] - a[0] * b[2],
+            a[0] * b[1] - a[1] * b[0],
+        ]
+    }
+    if request.vertical_axis>2 {return Err(Camera3dError::InvalidParameter{field:"vertical axis"});}
+    let vertical = request.vertical_axis;
+    let elev = request.angles[0].to_radians();
+    let azim = request.angles[1].to_radians();
+    let direction = [elev.cos() * azim.cos(), elev.cos() * azim.sin(), elev.sin()];
+    let center: [f64; 3] =
+        std::array::from_fn(|i| request.stored_box_aspect[(i + 2 - vertical) % 3] * 0.5);
+    let eye: [f64; 3] =
+        std::array::from_fn(|i| center[i] + request.distance * direction[(i + 2 - vertical) % 3]);
+    let w = unit(std::array::from_fn(|i| eye[i] - center[i]))?;
+    let wrapped = (request.angles[0] + 180.).rem_euclid(360.) - 180.;
+    let mut up = [0.; 3];
+    up[vertical] = if wrapped.abs() > 90. { -1. } else { 1. };
+    let mut u = unit(cross(up, w))?;
+    let mut v = cross(w, u);
+    let roll = ((request.angles[2] + 180.).rem_euclid(360.) - 180.).to_radians();
+    if roll != 0. {
+        let axis = unit(w)?;
+        let angle = -roll;
+        let sin = angle.sin();
+        let cos = angle.cos();
+        let t = 2. * (angle / 2.).sin().powi(2);
+        let [x, y, z] = axis;
+        let rotation = [
+            [t * x * x + cos, t * x * y - z * sin, t * x * z + y * sin],
+            [t * y * x + z * sin, t * y * y + cos, t * y * z - x * sin],
+            [t * z * x - y * sin, t * z * y + x * sin, t * z * z + cos],
+        ];
+        let apply = |value: [f64; 3]| {
+            rotation.map(|row| row.into_iter().zip(value).map(|(a, b)| a * b).sum())
+        };
+        u = apply(u);
+        v = apply(v);
+    }
+    Ok([u, v, w])
+}
 /// Solve all standard axis permutations through the single canonical camera.
 pub fn solve_standard_camera3d(
     request: StandardCamera3dRequest,
@@ -98,6 +153,7 @@ pub fn solve_standard_camera3d(
             output[original[axis]] = source[axis];
         }
     }
+    result.basis = standard_view_basis(request)?;
     Ok(result)
 }
 

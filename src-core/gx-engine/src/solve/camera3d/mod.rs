@@ -1,6 +1,7 @@
 //! Device-independent f64 camera for linear mplot3d axes (Z vertical).
 
 mod matrix;
+pub mod pane;
 pub mod standard;
 mod query;
 mod viewport;

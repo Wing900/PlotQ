@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "upstream_version": "3.11.2",
+  "product_version": "3.11.2+gx.3",
+  "inventory_sha256": "89070a9531c14e0f957abd7dc4b98364a698d0be9b2f7164a04ba31f1adcfb5c",
+  "provider_abi": 1,
+  "upstream": {
+    "version": "3.11.2",
+    "filename": "matplotlib-3.11.2.tar.gz",
+    "sha256": "cec596316640f2b394b8f0daa0ea61a8eae82d017b620b9f202befb972a59ea4",
+    "url": "https://files.pythonhosted.org/packages/e7/c8/9aa712a0afb882649424dd8de8ad9aa6235e796e84c6052e8f6dc1598d0d/matplotlib-3.11.2.tar.gz"
+  },
+  "status": "partial static cutover; remaining inventory methods retain upstream bodies",
+  "rewrites": [
+    {
+      "file": "matplotlib/axis.py",
+      "methods": [
+        "XAxis._update_label_position",
+        "XAxis._update_offset_text_position",
+        "YAxis._update_label_position",
+        "YAxis._update_offset_text_position"
+      ],
+      "new_methods": [],
+      "sha256": "1bf8c5ff8f25ec87643c14c0ff4f300374946c00f1152202b9d6ef7c08e82f74",
+      "patch_sha256": "7c9ae31638b1c01edf70f648f2d986798de5c9afe995bf05b82069156523bc2e"
+    },
+    {
+      "file": "matplotlib/spines.py",
+      "methods": [
+        "Spine.get_window_extent"
+      ],
+      "new_methods": [],
+      "sha256": "05e218e56a47ccd97ba38e765607bd3d6d4fe76e8790ade79ad7c87740f73e19",
+      "patch_sha256": "be6602ae6a4635d3930a16e8d1a8739e3530482c56510022d44117e676b75f5e"
+    },
+    {
+      "file": "matplotlib/axes/_base.py",
+      "methods": [
+        "_AxesBase._update_title_position"
+      ],
+      "new_methods": [],
+      "sha256": "5c1c99930ef232b7311e58dd3d2806b0b8a9d993b0e8eca9408195d953934c07",
+      "patch_sha256": "93f351aefb83134ae63f5271c806923d41e0782073472e9c082872f05498dfc3"
+    },
+    {
+      "file": "mpl_toolkits/mplot3d/axes3d.py",
+      "methods": [
+        "Axes3D.get_proj",
+        "Axes3D.set_box_aspect"
+      ],
+      "new_methods": [],
+      "sha256": "f03ff4fcebcc8a15eb0c55d7005f8e9c6ddd93e09e4d0cd3edad8978d7c16476",
+      "patch_sha256": "50f4cea62b51455c08cdb659a737c233cfc81bf09e61380099179bc34f2576d5"
+    },
+    {
+      "file": "matplotlib/backend_bases.py",
+      "methods": [
+        "LocationEvent._set_inaxes"
+      ],
+      "new_methods": [],
+      "sha256": "05c97478b83629bf7eba0cbcb6f03133f3222772319e92e6722ce6e614e5e59b",
+      "patch_sha256": "a90cb613e6b001dbaedf358ad81f2bccb7f332ceb1c8e51a19e4bb62b25fd6c9"
+    },
+    {
+      "file": "mpl_toolkits/mplot3d/axes3d.py",
+      "methods": [
+        "Axes3D._calc_coord",
+        "Axes3D._get_camera_loc",
+        "Axes3D._on_move",
+        "Axes3D._scale_axis_limits",
+        "Axes3D._set_lims_from_transformed",
+        "Axes3D._set_view_from_bbox",
+        "Axes3D._zoom_data_limits",
+        "Axes3D.drag_pan"
+      ],
+      "new_methods": [
+        "Axes3D.start_pan"
+      ],
+      "sha256": "188dc8e141fe13d33853554feae53e2e748db383138e780e1a9e8940452f253f",
+      "patch_sha256": "4bcbb4e27456576ae189318330efa12883bc590b8f5ba8ed3dea27d8c9d6820e"
+    }
+  ],
+  "dependencies": {
+    "freetype-2.14.3.tar.xz": "36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f",
+    "harfbuzz-14.1.0.tar.xz": "ee0eb3a1da2c5a28147f12dff55f6c7d60aeeeb29ac7ef334eabe84c8476c105",
+    "libraqm-0.10.5.tar.gz": "7f3dd21b4b3bd28a36f2c911d31d91a9d69341697713923ef1aac65d56ebcafd",
+    "qhull-8.0.2.tgz": "8774e9a12c70b0180b95d6b0b563c5aa4bea8d5960c15e18ae3b6d2521d64f8b",
+    "sheenbidi-3.0.0.tar.gz": "86c56014034739ba39a24c23eb00323b0bf6f737354f665786015fca842af786"
+  },
+  "wheels": {
+    "matplotlib-3.11.2+gx.3-cp312-cp312-win_amd64.whl": "1fe4dad9d07b0685557a4a34fbe1ffd9be08328ed0b34b1c07301b61f0b81eb6"
+  },
+  "build_constraints_sha256": "b0f01d529aadb8a584c0f183096360a3167cfe446c7ce4dea7131b8eeded8a21"
+}

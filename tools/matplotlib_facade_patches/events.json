@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/backend_bases.py",
+  "methods": {
+    "LocationEvent._set_inaxes": "from matplotlib_gx.facade_events import set_inaxes\nreturn set_inaxes(self, inaxes, xy)"
+  }
+}

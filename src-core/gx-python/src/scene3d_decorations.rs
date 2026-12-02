@@ -34,14 +34,31 @@ pub(crate) struct SceneDecorationSolution {
     pub axes_enabled: bool,
 }
 
-fn query(camera: &Camera3d) -> PyResult<CameraQuery3d> {
-    let view = camera.view_matrix();
+fn query(
+    camera: &Camera3d,
+    request: Camera3dRequest,
+    stored_box_aspect: [f64; 3],
+) -> PyResult<CameraQuery3d> {
+    use matplotlib_gx_core::solve::{
+        camera3d::standard::{StandardCamera3dRequest, standard_view_basis},
+        scale::{Scale, builtin::BuiltinTransform},
+    };
+    let basis = standard_view_basis(StandardCamera3dRequest {
+        limits: request.limits,
+        scales: [BuiltinTransform::Separable(Scale::Linear); 3],
+        stored_box_aspect,
+        vertical_axis: 2,
+        angles: [request.elev_deg, request.azim_deg, request.roll_deg],
+        distance: request.distance,
+        projection: request.projection,
+    })
+    .map_err(|e| value(format!("camera basis: {e:?}")))?;
     Ok(CameraQuery3d {
         matrix: camera.data_to_clip_matrix(),
         inverse: camera
             .inverse_matrix()
             .map_err(|e| value(format!("camera inverse: {e:?}")))?,
-        basis: std::array::from_fn(|row| std::array::from_fn(|col| view[row][col])),
+        basis,
     })
 }
 
@@ -54,7 +71,19 @@ pub(crate) fn solve(
     service: &mut TextService,
 ) -> PyResult<SceneDecorationSolution> {
     let camera = solve_camera3d(request).map_err(|e| value(format!("camera: {e:?}")))?;
-    let query = query(&camera)?;
+    let camera_declaration = required(description, "camera")?.cast_into::<PyDict>()?;
+    let stored_box_aspect =
+        if let Some(aspect) = camera_declaration.get_item("normalized_box_aspect")? {
+            aspect.extract()?
+        } else {
+            matplotlib_gx_core::solve::camera3d::standard::normalize_box_aspect(
+                Some(request.box_aspect),
+                request.zoom,
+                2,
+            )
+            .map_err(|e| value(format!("camera aspect: {e:?}")))?
+        };
+    let query = query(&camera, request, stored_box_aspect)?;
     let Some(viewport) = description.get_item("viewport_input")? else {
         // The old native ABI already supplies bounds/clip; it forwards the same
         // native camera and frame protocol without frontend computation.

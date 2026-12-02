@@ -6,7 +6,9 @@
     "Axes3D._scale_axis_limits": "from matplotlib_gx.facade_navigation import scale_axis_limits\nreturn scale_axis_limits(self, scale_x, scale_y, scale_z)",
     "Axes3D._zoom_data_limits": "from matplotlib_gx.facade_navigation import zoom_data_limits\nreturn zoom_data_limits(self, scale_u, scale_v, scale_w)",
     "Axes3D._set_lims_from_transformed": "from matplotlib_gx.facade_navigation import set_lims_from_transformed\nreturn set_lims_from_transformed(self, xmin_t, xmax_t, ymin_t, ymax_t, zmin_t, zmax_t)",
-    "Axes3D._set_view_from_bbox": "from matplotlib_gx.facade_navigation import set_view_from_bbox\nreturn set_view_from_bbox(self, bbox, direction, mode, twinx, twiny)"
+    "Axes3D._set_view_from_bbox": "from matplotlib_gx.facade_navigation import set_view_from_bbox\nreturn set_view_from_bbox(self, bbox, direction, mode, twinx, twiny)",
+    "Axes3D._get_camera_loc": "from matplotlib_gx.facade_navigation import camera_location\nreturn camera_location(self)",
+    "Axes3D._calc_coord": "from matplotlib_gx.facade_navigation import calc_coord\nreturn calc_coord(self, xv, yv, renderer)"
   },
   "new_methods": {
     "Axes3D.start_pan": "def start_pan(self, x, y, button):\n    from matplotlib_gx.facade_navigation import start_pan\n    return start_pan(self, x, y, button)"

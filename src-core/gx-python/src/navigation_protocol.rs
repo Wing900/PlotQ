@@ -40,6 +40,24 @@ fn point(d: &Bound<'_, PyDict>, pixel: [f64; 2], inverse: bool) -> PyResult<[f64
 pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let operation: String = required(d, "operation")?.extract()?;
     let result = PyDict::new(py);
+    if operation == "event_point" {
+        let scales = camera_protocol::scales(d)?;
+        let limits = limits(d, scales)?;
+        let bbox: [f64; 4] = required(d, "bbox")?.extract()?;
+        let pixel: [f64; 2] = required(d, "point")?.extract()?;
+        let mut location = viewport_point(
+            pixel,
+            bbox,
+            [limits[0][0], limits[1][0], limits[0][1], limits[1][1]],
+            true,
+        )
+        .map_err(value)?;
+        for (coordinate, scale) in location.iter_mut().zip(scales) {
+            *coordinate = scale.inverse(*coordinate).map_err(value)?;
+        }
+        result.set_item("point", location)?;
+        return Ok(result);
+    }
     if operation == "project" || operation == "unproject" {
         result.set_item(
             "point",
@@ -96,6 +114,39 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
         return Ok(result);
     }
     let limits = limits(d, scales)?;
+    if operation == "camera_location" || operation == "pane" {
+        use matplotlib_gx_core::solve::camera3d::pane::{camera_location, pane_intersection};
+        let basis: [[f64; 3]; 3] = required(d, "basis")?.extract()?;
+        let focal: f64 = required(d, "focal_length")?.extract()?;
+        let eye = camera_location(
+            limits,
+            basis[2],
+            required(d, "distance")?.extract()?,
+            required(d, "box_aspect")?.extract()?,
+            focal,
+        )
+        .map_err(|e| value(format!("camera location: {e:?}")))?;
+        if operation == "camera_location" {
+            result.set_item("point", eye)?;
+        } else {
+            let (mut location, index) = pane_intersection(
+                required(d, "matrix")?.extract()?,
+                required(d, "inverse_matrix")?.extract()?,
+                limits,
+                required(d, "bounds_reversed")?.extract()?,
+                eye,
+                required(d, "point")?.extract()?,
+                focal,
+            )
+            .map_err(|e| value(format!("pane query: {e:?}")))?;
+            for (coordinate, scale) in location.iter_mut().zip(scales) {
+                *coordinate = scale.inverse(*coordinate).map_err(value)?;
+            }
+            result.set_item("point", location)?;
+            result.set_item("pane", index)?;
+        }
+        return Ok(result);
+    }
     let linear = [Scale::Linear; 3];
     let proposed = match operation.as_str() {
         "scale" => {

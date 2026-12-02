@@ -8,6 +8,24 @@ from matplotlib_gx.frontend.backend import FigureCanvasGX
 
 
 class NativeNavigationGPU(unittest.TestCase):
+    def test_accepted_orthographic_basis_matches_hover_oracle(self):
+        import json
+        from pathlib import Path
+        fixture=json.loads((Path(__file__).resolve().parents[1]/'fixtures/pane-facade.json').read_text())
+        reference=next(case['result'] for case in fixture['cases'] if case['inputs']==[2,'linear','ortho',[90.,0.,0.],False])
+        figure=Figure(figsize=(6,4),dpi=100);canvas=FigureCanvasGX(figure)
+        axes=figure.add_subplot(projection='3d')
+        axes.view_init(90.,0.,0.);axes.set_box_aspect((2.,3.,5.));axes.set_proj_type('ortho')
+        axes.set(xlim=(-3.,7.),ylim=(-3.,7.),zlim=(-3.,7.))
+        try:
+            canvas.draw()
+            np.testing.assert_allclose(axes._get_camera_loc(),reference['eye'],rtol=3e-11,atol=3e-11)
+            for (x,y),(point,pane) in zip([(-.08,.06),(0.,0.),(.09,-.04)],reference['points']):
+                actual,index=axes._calc_coord(x,y)
+                self.assertEqual(index,pane)
+                np.testing.assert_allclose(actual,point,rtol=3e-11,atol=3e-11)
+        finally:canvas.close()
+
     def test_default_arcball_window_dispatch_and_failed_draw(self):
         figure=Figure(figsize=(6,4),dpi=100)
         canvas=FigureCanvasGX(figure)

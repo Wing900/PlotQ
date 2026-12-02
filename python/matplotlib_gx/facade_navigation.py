@@ -20,14 +20,16 @@ def _state(axes, *, read_limits=True):
     axis_objects = (axes.xaxis, axes.yaxis, axes.zaxis)
     scales = [_scale(axis) for axis in axis_objects]
     limits = [[0., 1.]] * 3
+    reversed_bounds = [False] * 3
     if read_limits:
         limits = []
-        for name, axis, scale in zip('xyz', axis_objects, scales):
+        for index, (name, axis, scale) in enumerate(zip('xyz', axis_objects, scales)):
             values = getattr(axes, 'get_'+name+'lim3d')()
+            reversed_bounds[index] = values[0] > values[1]
             if scale['kind'] == 'user_transformed':
                 values = axis.get_transform().transform(values)
             limits.append(values)
-    return owner, dict(view=view, limits=limits, scales=scales,
+    return owner, dict(view=view, limits=limits, scales=scales, bounds_reversed=reversed_bounds,
         minpos=[axes.xy_dataLim.minposx, axes.xy_dataLim.minposy, axes.zz_dataLim.minposx],
         basis=[axes._view_u, axes._view_v, axes._view_w],
         box_aspect=axes._box_aspect, distance=axes._dist, **_viewport(axes))
@@ -143,3 +145,23 @@ def wheel(axes, step):
     if 'limits' in result:
         _apply(axes,result['limits'],auto=False)
         axes.get_figure(root=True).canvas.draw_idle()
+
+
+def camera_location(axes):
+    import numpy as np
+    owner,declaration=_state(axes)
+    declaration.update(operation='camera_location',focal_length=axes._focal_length)
+    return np.asarray(owner.session.query_navigation(declaration)['point'])
+
+
+def calc_coord(axes, x, y, renderer=None):
+    import numpy as np
+    owner,declaration=_state(axes)
+    declaration.update(operation='pane',point=[x,y],focal_length=axes._focal_length,
+                       matrix=axes.M,inverse_matrix=axes.invM)
+    result=owner.session.query_navigation(declaration)
+    location=result['point']
+    for index,axis in enumerate((axes.xaxis,axes.yaxis,axes.zaxis)):
+        if _scale(axis)['kind']=='user_transformed':
+            location[index]=axis.get_transform().inverted().transform([location[index]])[0]
+    return np.asarray(location),result['pane']
