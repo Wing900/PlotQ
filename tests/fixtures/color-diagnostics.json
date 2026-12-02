@@ -1,0 +1,6146 @@
+[
+  {
+    "dtype": "float16",
+    "kind": "add_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "add_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "add_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "add_overflow",
+    "policy": "call",
+    "left": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "add_overflow",
+    "policy": "log",
+    "left": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        65504.0,
+        65504.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        65504.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        65504.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        65504.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        65504.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        65504.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        6.103515625e-05
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        6.103515625e-05
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        6.103515625e-05
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        6.103515625e-05
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        6.103515625e-05
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_invalid",
+    "policy": "call",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "alpha_invalid",
+    "policy": "log",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "combined",
+    "policy": "ignore",
+    "left": [
+      [
+        65504.0,
+        Infinity,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        -Infinity,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "combined",
+    "policy": "warn",
+    "left": [
+      [
+        65504.0,
+        Infinity,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        -Infinity,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "combined",
+    "policy": "raise",
+    "left": [
+      [
+        65504.0,
+        Infinity,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        -Infinity,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "combined",
+    "policy": "call",
+    "left": [
+      [
+        65504.0,
+        Infinity,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        -Infinity,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        10
+      ],
+      [
+        "call",
+        "invalid value",
+        10
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "combined",
+    "policy": "log",
+    "left": [
+      [
+        65504.0,
+        Infinity,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        65504.0,
+        -Infinity,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "cast_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        NaN,
+        0.300048828125,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "cast_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        NaN,
+        0.300048828125,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ],
+    "written": [
+      [
+        NaN,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "cast_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        NaN,
+        0.300048828125,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "cast_invalid",
+    "policy": "call",
+    "left": [
+      [
+        NaN,
+        0.300048828125,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "cast_invalid",
+    "policy": "log",
+    "left": [
+      [
+        NaN,
+        0.300048828125,
+        0.39990234375,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.39990234375,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        65504.0
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 6.103515625e-05,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 6.103515625e-05,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 6.103515625e-05,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 6.103515625e-05,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "opacity_underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.199951171875,
+        0.300048828125,
+        0.39990234375,
+        6.103515625e-05
+      ]
+    ],
+    "right": [
+      [
+        0.0999755859375,
+        0.0999755859375,
+        0.0999755859375,
+        1.0
+      ]
+    ],
+    "alpha": 6.103515625e-05,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.2998046875,
+        0.39990234375,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "subtract_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        -65504.0,
+        -65504.0,
+        -65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "subtract_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        -65504.0,
+        -65504.0,
+        -65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in subtract"
+      ]
+    ],
+    "written": [
+      [
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "subtract_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        -65504.0,
+        -65504.0,
+        -65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in subtract"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "subtract_overflow",
+    "policy": "call",
+    "left": [
+      [
+        -65504.0,
+        -65504.0,
+        -65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "subtract_overflow",
+    "policy": "log",
+    "left": [
+      [
+        -65504.0,
+        -65504.0,
+        -65504.0,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in subtract\n"
+      ]
+    ],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -Infinity,
+        -Infinity,
+        -Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "add_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "add_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "add_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "add_overflow",
+    "policy": "call",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "add_overflow",
+    "policy": "log",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        3.4028234663852886e+38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        3.4028234663852886e+38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        3.4028234663852886e+38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        3.4028234663852886e+38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        3.4028234663852886e+38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.1754943508222875e-38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.1754943508222875e-38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.1754943508222875e-38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.1754943508222875e-38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.1754943508222875e-38
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_invalid",
+    "policy": "call",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "alpha_invalid",
+    "policy": "log",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "combined",
+    "policy": "ignore",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        Infinity,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        -Infinity,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "combined",
+    "policy": "warn",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        Infinity,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        -Infinity,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "combined",
+    "policy": "raise",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        Infinity,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        -Infinity,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "combined",
+    "policy": "call",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        Infinity,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        -Infinity,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        10
+      ],
+      [
+        "call",
+        "invalid value",
+        10
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "combined",
+    "policy": "log",
+    "left": [
+      [
+        3.4028234663852886e+38,
+        Infinity,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        3.4028234663852886e+38,
+        -Infinity,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "cast_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        NaN,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "cast_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        NaN,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ],
+    "written": [
+      [
+        NaN,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "cast_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        NaN,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "cast_invalid",
+    "policy": "call",
+    "left": [
+      [
+        NaN,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "cast_invalid",
+    "policy": "log",
+    "left": [
+      [
+        NaN,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4000000059604645,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        3.4028234663852886e+38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 1.1754943508222875e-38,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 1.1754943508222875e-38,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 1.1754943508222875e-38,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 1.1754943508222875e-38,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "opacity_underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.20000000298023224,
+        0.30000001192092896,
+        0.4000000059604645,
+        1.1754943508222875e-38
+      ]
+    ],
+    "right": [
+      [
+        0.10000000149011612,
+        0.10000000149011612,
+        0.10000000149011612,
+        1.0
+      ]
+    ],
+    "alpha": 1.1754943508222875e-38,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "subtract_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "subtract_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "subtract_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "subtract_overflow",
+    "policy": "call",
+    "left": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "subtract_overflow",
+    "policy": "log",
+    "left": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        -3.4028234663852886e+38,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "add_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "add_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "add_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "add_overflow",
+    "policy": "call",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "add_overflow",
+    "policy": "log",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        Infinity,
+        Infinity,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.7976931348623157e+308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.7976931348623157e+308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.7976931348623157e+308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.7976931348623157e+308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.7976931348623157e+308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        2.2250738585072014e-308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        2.2250738585072014e-308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        2.2250738585072014e-308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        2.2250738585072014e-308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        2.2250738585072014e-308
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_invalid",
+    "policy": "call",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "alpha_invalid",
+    "policy": "log",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        Infinity
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        0.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        NaN
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "combined",
+    "policy": "ignore",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        Infinity,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        -Infinity,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "combined",
+    "policy": "warn",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        Infinity,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        -Infinity,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in add"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in add"
+      ]
+    ],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "combined",
+    "policy": "raise",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        Infinity,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        -Infinity,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in add"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "combined",
+    "policy": "call",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        Infinity,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        -Infinity,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        10
+      ],
+      [
+        "call",
+        "invalid value",
+        10
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "combined",
+    "policy": "log",
+    "left": [
+      [
+        1.7976931348623157e+308,
+        Infinity,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        1.7976931348623157e+308,
+        -Infinity,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in add\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in add\n"
+      ]
+    ],
+    "output": [
+      [
+        1.0,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        Infinity,
+        NaN,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "cast_invalid",
+    "policy": "ignore",
+    "left": [
+      [
+        NaN,
+        0.3,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "cast_invalid",
+    "policy": "warn",
+    "left": [
+      [
+        NaN,
+        0.3,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ],
+    "written": [
+      [
+        NaN,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "cast_invalid",
+    "policy": "raise",
+    "left": [
+      [
+        NaN,
+        0.3,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "cast_invalid",
+    "policy": "call",
+    "left": [
+      [
+        NaN,
+        0.3,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "cast_invalid",
+    "policy": "log",
+    "left": [
+      [
+        NaN,
+        0.3,
+        0.4,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": [
+      [
+        0,
+        102,
+        127,
+        255
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        NaN,
+        0.4,
+        0.5,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_overflow",
+    "policy": "call",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_overflow",
+    "policy": "log",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        1.7976931348623157e+308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.0,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        Infinity
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_underflow",
+    "policy": "ignore",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.2250738585072014e-308,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_underflow",
+    "policy": "warn",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.2250738585072014e-308,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "underflow encountered in multiply"
+      ]
+    ],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_underflow",
+    "policy": "raise",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.2250738585072014e-308,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "underflow encountered in multiply"
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_underflow",
+    "policy": "call",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.2250738585072014e-308,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "call",
+        "underflow",
+        4
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "opacity_underflow",
+    "policy": "log",
+    "left": [
+      [
+        0.2,
+        0.3,
+        0.4,
+        2.2250738585072014e-308
+      ]
+    ],
+    "right": [
+      [
+        0.1,
+        0.1,
+        0.1,
+        1.0
+      ]
+    ],
+    "alpha": 2.2250738585072014e-308,
+    "clip": false,
+    "components": 2,
+    "mode": "sRGB_add",
+    "events": [
+      [
+        "log",
+        "Warning: underflow encountered in multiply\n"
+      ]
+    ],
+    "output": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "subtract_overflow",
+    "policy": "ignore",
+    "left": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "subtract_overflow",
+    "policy": "warn",
+    "left": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "subtract_overflow",
+    "policy": "raise",
+    "left": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "subtract_overflow",
+    "policy": "call",
+    "left": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "subtract_overflow",
+    "policy": "log",
+    "left": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ],
+    "right": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "alpha": null,
+    "clip": true,
+    "components": 33,
+    "mode": "sRGB_sub",
+    "events": [],
+    "output": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "warnings": [],
+    "written": [
+      [
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        -1.7976931348623157e+308,
+        1.0
+      ]
+    ]
+  }
+]

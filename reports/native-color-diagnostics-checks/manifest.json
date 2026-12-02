@@ -1,0 +1,22 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-diagnostics\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "4ed721027de49c2b9668965775be8f174ebb1ca6a5601a26aec58acfb6cf0e20"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-diagnostics.json",
+    "sha256": "c62373995032ea9a66775761333e980bf538715cd034c5e84cf69c02b5dc0e93"
+  },
+  "checks": {
+    "policy_cases": 135,
+    "provider_groups": 3,
+    "static_groups": 3,
+    "core_color_aggregates": 10,
+    "multivar_value_regression_cases": 478,
+    "cpu_strict_clippy": "passed"
+  }
+}

@@ -1,0 +1,11 @@
+tests/python/native_color_diagnostics.py (provider + unchanged gx.12 static source)
+3 groups passed in each environment: 135 official policy/writeback cases and two callback transaction boundaries
+
+tools/color_multivar_oracle.py
+478 cases passed
+
+cargo test --locked -p matplotlib-gx-core --lib color:: -- --nocapture
+10 aggregates passed; 105 filtered out
+
+cargo clippy --locked -p matplotlib-gx-python --no-default-features -- -D warnings
+Passed

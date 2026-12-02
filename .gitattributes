@@ -77,3 +77,4 @@ tests/fixtures/category-ticker.json -text
 src-core/gx-engine/src/numeric/**/reference_cases.rs -text
 src-core/gx-engine/src/color/bivariate/*_reference.rs -text
 tests/fixtures/color-bivariate.json -text
+tests/fixtures/color-diagnostics.json -text

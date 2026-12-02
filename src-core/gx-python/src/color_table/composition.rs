@@ -10,6 +10,22 @@ use pyo3::{
     types::{PyFloat, PyInt},
 };
 
+fn publish(
+    py: Python<'_>,
+    event: matplotlib_gx_core::numeric::diagnostics::OperationEvent,
+) -> PyResult<()> {
+    if event.flags.bits() != 0 {
+        py.import("matplotlib_gx.frontend.numeric_diagnostics")?
+            .getattr("publish")?
+            .call1((vec![(
+                event.operation,
+                event.flags.bits(),
+                event.ignored_flags.bits(),
+            )],))?;
+    }
+    Ok(())
+}
+
 #[pyclass(module = "matplotlib_gx._native")]
 pub(crate) struct ColorComposition {
     rgba: Py<PyAny>,
@@ -41,10 +57,15 @@ impl ColorComposition {
         bad: &Bound<'_, PyAny>,
     ) -> PyResult<()> {
         let target = self.rgba.bind(py);
-        let mut current = numeric::read(target)?;
-        let next = numeric::read(&numeric::broadcast(py, rgba, &current.shape)?)?;
-        composition::accumulate(&mut current, &next).map_err(|e| numeric::error(py, e))?;
-        numeric::write(py, target, &current)?;
+        for alpha in [false, true] {
+            let mut current = numeric::read(target)?;
+            let next = numeric::read(&numeric::broadcast(py, rgba, &current.shape)?)?;
+            let event = composition::accumulate_part(&mut current, &next, alpha)
+                .map_err(|e| numeric::error(py, e))?;
+            numeric::write(py, target, &current)?;
+            publish(py, event)?;
+        }
+        let current = numeric::read(target)?;
         let shape = &current.shape[..current.shape.len() - 1];
         let mut masks = self.masks(py, shape)?;
         let next = numeric::read(&numeric::broadcast(py, &numeric::array(py, bad)?, shape)?)?;
@@ -70,21 +91,12 @@ impl ColorComposition {
         let target = self.rgba.bind(py);
         let mut current = numeric::read(target)?;
         let shape = current.shape[..current.shape.len().saturating_sub(1)].to_vec();
-        let masks = self
-            .masks(py, &shape)?
-            .values
-            .into_iter()
-            .map(|v| v.integer() != 0)
-            .collect::<Vec<_>>();
-        composition::prepare(
-            &mut current,
-            &vec![false; masks.len()],
-            self.components,
-            subtract,
-            [0.; 4],
-        )
-        .map_err(|e| numeric::error(py, e))?;
-        numeric::write(py, target, &current)?;
+        if subtract {
+            let event = composition::subtract_event(&mut current, self.components)
+                .map_err(|e| numeric::error(py, e))?;
+            numeric::write(py, target, &current)?;
+            publish(py, event)?;
+        }
         let bad_color = bad_color.call0()?.extract::<[f64; 4]>()?;
         current = numeric::read(target)?;
         let masks = self
@@ -135,16 +147,23 @@ impl ColorComposition {
             if !clip {
                 current = numeric::read(target)?;
             }
-            composition::opacity(&mut current, &alpha, clip).map_err(|e| numeric::error(py, e))?;
+            let event = composition::opacity_event(&mut current, &alpha, clip)
+                .map_err(|e| numeric::error(py, e))?;
             if !clip {
                 numeric::write(py, target, &current)?;
             }
+            publish(py, event)?;
         }
         if bytes {
             if !clip {
                 return Err(numeric::error(py, TypedError::ClipBytes));
             }
-            current = composition::bytes(&current).map_err(|e| numeric::error(py, e))?;
+            let (output, events) =
+                composition::bytes_events(&current).map_err(|e| numeric::error(py, e))?;
+            for event in events {
+                publish(py, event)?;
+            }
+            current = output;
         }
         if clip {
             numeric::query(py, &current)

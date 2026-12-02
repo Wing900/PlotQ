@@ -1,5 +1,6 @@
 //! Real ndarray storage and arithmetic semantics for multivariate color operations.
 use super::Precision;
+use crate::numeric::diagnostics::{self, BinaryOperation, ErrorFlags, IntegerCast};
 
 /// Lossless scalar storage for every supported real NumPy dtype.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -24,6 +25,15 @@ impl Scalar {
             Self::Float(v) => v as i128,
         }
     }
+}
+
+/// One typed arithmetic result and its native IEEE statuses.
+#[derive(Clone, Copy, Debug)]
+pub struct Outcome {
+    /// Rounded result in the output storage.
+    pub value: Scalar,
+    /// Full operation status before host-local suppression.
+    pub flags: ErrorFlags,
 }
 
 /// Numeric dtype independent of array shape and channel interpretation.
@@ -152,6 +162,21 @@ impl Storage {
             }),
         }
     }
+    /// IEEE status for a real storage conversion, separate from integer wrapping.
+    pub fn cast_flags(self, value: Scalar) -> ErrorFlags {
+        let Scalar::Float(value) = value else {
+            return ErrorFlags::NONE;
+        };
+        match self {
+            Self::Float(p) => diagnostics::cast_float(value, p).flags,
+            Self::Bool => ErrorFlags::NONE,
+            Self::Unsigned(64) => diagnostics::cast_integer(value, IntegerCast::Unsigned64),
+            Self::Signed(64) | Self::Unsigned(32) => {
+                diagnostics::cast_integer(value, IntegerCast::Signed64)
+            }
+            _ => diagnostics::cast_integer(value, IntegerCast::Signed32),
+        }
+    }
     /// Clamp a typed channel without changing storage precision.
     pub fn clip_unit(self, value: Scalar) -> Scalar {
         if value.float() < 0. {
@@ -215,6 +240,17 @@ impl Storage {
         right_storage: Self,
         operation: Operation,
     ) -> Result<Scalar, TypedError> {
+        self.inplace_outcome(left, right, right_storage, operation)
+            .map(|result| result.value)
+    }
+    /// Apply the same arithmetic while retaining per-operation floating status.
+    pub fn inplace_outcome(
+        self,
+        left: Scalar,
+        right: Scalar,
+        right_storage: Self,
+        operation: Operation,
+    ) -> Result<Outcome, TypedError> {
         let result = self.promoted(right_storage);
         if result.kind() > self.kind() || (result == Self::Bool && operation == Operation::Subtract)
         {
@@ -224,14 +260,20 @@ impl Storage {
                 target: self,
             });
         }
+        let mut flags = result.cast_flags(left).union(result.cast_flags(right));
         let left = result.cast(left);
         let right = result.cast(right);
         let value = match result {
-            Self::Float(p) => Scalar::Float(p.round(match operation {
-                Operation::Add => left.float() + right.float(),
-                Operation::Subtract => left.float() - right.float(),
-                Operation::Multiply => left.float() * right.float(),
-            })),
+            Self::Float(p) => {
+                let operation = match operation {
+                    Operation::Add => BinaryOperation::Add,
+                    Operation::Subtract => BinaryOperation::Subtract,
+                    Operation::Multiply => BinaryOperation::Multiply,
+                };
+                let outcome = diagnostics::binary(operation, p, left.float(), right.float());
+                flags = flags.union(outcome.flags);
+                Scalar::Float(outcome.value)
+            }
             Self::Bool => Scalar::Integer(i128::from(match operation {
                 Operation::Add => left.integer() != 0 || right.integer() != 0,
                 Operation::Multiply => left.integer() != 0 && right.integer() != 0,
@@ -243,7 +285,11 @@ impl Storage {
                 Operation::Multiply => left.integer().wrapping_mul(right.integer()),
             })),
         };
-        Ok(self.cast(value))
+        flags = flags.union(self.cast_flags(value));
+        Ok(Outcome {
+            value: self.cast(value),
+            flags,
+        })
     }
     /// Python integer operands are weak scalars and must fit the destination integer dtype.
     pub fn weak_integer(
