@@ -1,0 +1,32 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running ..\..\tests\unit\axis_ticks.rs (C:/Users/曾艺彬/AppData/Local/Temp/gx-clean-verify-cargo\debug\deps\axis_ticks_contract-457cb569bfb84926.exe)
+
+running 24 tests
+test cross_zero_range_includes_zero_and_expected_edge_tick ... ok
+test formatter_disables_offset_without_disabling_shared_precision ... ok
+test formatter_extracts_scientific_notation_for_small_values ... ok
+test max_n_locator_respects_bin_count_and_steps ... ok
+test auto_locator_produces_nice_ticks_for_positive_range ... ok
+test degenerate_range_matches_official_floor_division_locations ... ok
+test formatter_rejects_nonfinite_locations ... ok
+test formatter_keeps_adjacent_f64_values_distinct_at_high_precision ... ok
+test formatter_unicode_minus_applies_to_axis_offset ... ok
+test formatter_scientific_switch_preserves_offset_text ... ok
+test integer_mode_returns_integer_ticks ... ok
+test formatter_handles_empty_locations ... ok
+test invalid_locator_parameters_are_rejected_without_mutating_state ... ok
+test negative_range_returns_nice_ticks ... ok
+test nonfinite_and_overflowing_ranges_are_rejected ... ok
+test formatter_rejects_nonfinite_fixed_offset_without_mutating_state ... ok
+test formatter_reports_axis_offset_and_shared_precision ... ok
+test formatter_switches_unicode_minus_in_labels ... ok
+test formatter_supports_fixed_offset ... ok
+test formatter_uses_fractional_precision_for_tiny_span ... ok
+test prune_both_removes_edge_ticks ... ok
+test reversed_view_returns_ascending_locations ... ok
+test symmetric_mode_includes_zero_symmetrically ... ok
+test tick_budgets_are_explicit_and_preserve_the_unbounded_default ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

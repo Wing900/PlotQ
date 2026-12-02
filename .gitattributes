@@ -108,3 +108,5 @@ src-core/gx-locale-runtime/src/encode_reference.rs -text
 src-core/gx-locale-runtime/src/decode_reference.rs -text
 
 src-core/gx-engine/src/numeric/transcendental/log_cast_reference.bin binary
+
+reports/native-migration-checks/08e9b7b/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
