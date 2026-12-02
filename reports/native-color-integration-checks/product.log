@@ -1,0 +1,12 @@
+Command: baseline python -m unittest -v test_native_rgb_colors test_native_color_tables test_native_scalar_colors test_image_c07_boundary test_imshow_c07_product test_grid_c07_product test_native_quiver_product
+Artifact: output/color-complete-site (unmodified extracted wheel)
+Final process output chunk; initial verbose per-test lines omitted.
+ok
+test_external_revision_conflict_precedes_batch_replacement (test_native_quiver_product.NativeQuiverProduct.test_external_revision_conflict_precedes_batch_replacement) ... ok
+test_invalid_style_preserves_resources_and_recovers (test_native_quiver_product.NativeQuiverProduct.test_invalid_style_preserves_resources_and_recovers) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 9.955s
+
+OK
+

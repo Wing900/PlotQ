@@ -1,4 +1,5 @@
 //! CPU-owned ScalarMappable computation, independent of rendering sessions.
+mod rgb;
 use matplotlib_gx_core::color::{
     ColorError, ColorLut, Float16, Lookup, NormKind, NormSpec, Precision, Sample,
 };
@@ -19,6 +20,42 @@ fn color_error(value: ColorError) -> PyErr {
     } else {
         error(value)
     }
+}
+
+/// Shared scalar declaration decoding for the resident GPU image path.
+#[cfg(feature = "render")]
+pub(crate) fn image_scalars(
+    data: &Bound<'_, PyAny>,
+    mask: &Bound<'_, PyAny>,
+) -> PyResult<Vec<f32>> {
+    Source::read(data, mask)?
+        .samples
+        .into_iter()
+        .map(|sample| {
+            let value = if sample.masked {
+                f32::NAN
+            } else {
+                sample.value as f32
+            };
+            if value.is_infinite() {
+                Err(error("image scalar must be finite or a NaN mask sentinel"))
+            } else {
+                Ok(value)
+            }
+        })
+        .collect()
+}
+
+#[cfg(feature = "render")]
+pub(crate) fn has_mask(mask: &Bound<'_, PyAny>) -> PyResult<bool> {
+    if let Ok(value) = mask.extract::<bool>() {
+        return Ok(value);
+    }
+    Ok(mask
+        .extract::<PyReadonlyArrayDyn<'_, bool>>()?
+        .as_array()
+        .iter()
+        .any(|value| *value))
 }
 fn required<'py>(dict: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
     dict.get_item(key)?
@@ -159,6 +196,15 @@ pub(crate) struct ScalarMapping {
 
 #[pymethods]
 impl ScalarMapping {
+    #[staticmethod]
+    fn rgb(
+        data: &Bound<'_, PyAny>,
+        mask: &Bound<'_, PyAny>,
+        alpha: PyReadonlyArrayDyn<'_, f64>,
+        masked_array: bool,
+    ) -> PyResult<rgb::RgbMapping> {
+        rgb::RgbMapping::create(data, mask, alpha, masked_array)
+    }
     #[staticmethod]
     fn prepare(data: &Bound<'_, PyAny>, mask: &Bound<'_, PyAny>) -> PyResult<ScalarSource> {
         Ok(ScalarSource {

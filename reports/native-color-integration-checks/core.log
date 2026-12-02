@@ -1,0 +1,62 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-native\src-core\gx-engine)
+warning: missing documentation for a struct field
+ --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:7:5
+  |
+7 |     pub use_overline: bool,
+  |     ^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: requested on the command line with `-W missing-docs`
+
+warning: missing documentation for a struct field
+ --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:8:5
+  |
+8 |     pub one_half: &'a str,
+  |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+ --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:9:5
+  |
+9 |     pub minor: bool,
+  |     ^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:10:5
+   |
+10 |     pub minor_threshold: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:11:5
+   |
+11 |     pub minor_number: usize,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:17:5
+   |
+17 |     pub labels: Vec<String>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+  --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:18:5
+   |
+18 |     pub labelled: Vec<f64>,
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a method
+  --> src-core\gx-engine\src\solve\axis\logit_formatter.rs:32:5
+   |
+32 |     pub fn format(&self, locations: &[f64], budget: TickBudget) -> Result<LogitLabels, AxisError> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `matplotlib-gx-core` (lib test) generated 8 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.98s
+     Running unittests src\lib.rs (output/build/cargo\debug\deps\matplotlib_gx_core-b509becb40a8e826.exe)
+
+running 3 tests
+test color::rgb_reference::independent_rgb_passthrough ... ok
+test color::tests::reference_cases::independent_matplotlib_oracle ... ok
+test color::table_reference::independent_colormap_initialization ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.00s
+

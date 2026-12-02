@@ -31,3 +31,6 @@ tools/matplotlib_facade_patches/*.json -text
 tools/matplotlib_facade_build_requirements.txt -text
 tests/fixtures/axis-furniture-oracle/cases.rs -text
 tests/fixtures/axis-title-oracle/cases.rs -text
+src-core/gx-engine/src/color/table_reference.rs -text
+src-core/gx-engine/src/color/rgb_reference.rs -text
+reports/native-color-integration-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol

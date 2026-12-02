@@ -5,6 +5,15 @@ from matplotlib.image import AxesImage
 from matplotlib.colors import Normalize, ListedColormap, LinearSegmentedColormap
 from matplotlib.colorizer import Colorizer
 from ..errors import UnsupportedProfileError
+from ..color_tables import colormap_lut
+from ... import _native
+
+
+def _accept_data(method, *args):
+    try:
+        return method(*args)
+    except _native.ImageProfileError as error:
+        raise UnsupportedProfileError(str(error)) from error
 
 
 def profile(artist):
@@ -40,9 +49,7 @@ def profile(artist):
             raise UnsupportedProfileError('GX image requires a standard discrete colormap')
         if not 2 <= cmap.N <= 4096:
             raise UnsupportedProfileError('GX image LUT requires 2..4096 bins')
-        # The official colormap owns its exact bins and under/over/bad colors.
-        lut = np.vstack((cmap(np.arange(cmap.N), bytes=True),
-                         cmap(np.array([-1., 2., np.nan]), bytes=True)))
+        lut = colormap_lut(cmap)
         norm = (float(lo), float(hi), bool(artist.norm.clip))
     else:
         norm = (0., 1., False)
@@ -76,25 +83,17 @@ class _ImageAdapter:
         data, config, key, extent, alpha = profile(self._artist)
         changed = data is not self._data
         if changed:
-            plain = np.asarray(data)
-            if plain.ndim == 2:
-                with np.errstate(over='ignore', invalid='ignore'):
-                    # Matplotlib owns the invalid-value mask. NaN is the native
-                    # scalar image bad-color sentinel, independent of norm.clip.
-                    plain = np.asarray(np.ma.filled(np.ma.asarray(data, dtype=np.float64), np.nan), dtype=np.float32)
-                if np.isinf(plain).any():
-                    raise UnsupportedProfileError('GX scalar image requires finite f32-representable pixels')
-            elif np.ma.isMaskedArray(data) and np.any(np.ma.getmaskarray(data)):
-                raise UnsupportedProfileError('GX RGB/RGBA image profile excludes masked channels')
+            key_name = 'scalar' if data.ndim == 2 else 'rgb'
+            plain = {key_name: np.asarray(np.ma.getdata(data)), 'mask': np.ma.getmask(data)}
         if self._id is None:
-            self._id = self._session.create_image(plain, config)
+            self._id = _accept_data(self._session.create_image, plain, config)
             self._data, self._key = data, key
         else:
             current = self._session.info(self._id)
             if current['revision'] != self._revision:
                 raise ValueError('GX image revision conflict')
             if changed:
-                current = self._session.set_data(self._id, self._revision, plain)
+                current = _accept_data(self._session.set_data, self._id, self._revision, plain)
                 self._revision, self._data = current['revision'], data
             if key != self._key:
                 current = self._session.set_style(self._id, self._revision, config)

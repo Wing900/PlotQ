@@ -3,7 +3,7 @@ import numpy as np
 from matplotlib.collections import PathCollection
 from matplotlib.markers import MarkerStyle
 from ..errors import UnsupportedProfileError
-from ..scalar_colors import update_scalarmappable
+from ..scalar_colors import mapping_owner, update_scalarmappable
 
 _CANONICAL = {}
 for _code in ('o', 's', '^', '_', '|'):
@@ -55,8 +55,11 @@ def profile(artist, dpi, *, vector=False):
     def color(values):
         if len(values) == 0:
             return (0, 0, 0, 0)
-        if values.ndim != 2 or values.shape[1] != 4 or (not vector and len(values) != 1) or not np.all(np.isfinite(values)) or np.any((values < 0) | (values > 1)):
+        if values.ndim != 2 or values.shape[1] != 4 or (not vector and len(values) != 1):
             _fail('requires finite RGBA colors')
+        if not (vector and mapping_owner(artist) is not None):
+            if not np.all(np.isfinite(values)) or np.any((values < 0) | (values > 1)):
+                _fail('requires finite RGBA colors')
         return tuple(int(round(float(v) * 255)) for v in values[0])
 
     return (shape, float(sizes[0]) if len(sizes) else 0., float(dpi)), (

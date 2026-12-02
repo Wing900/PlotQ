@@ -2,13 +2,16 @@
 use matplotlib_gx_core::render::primitives::image::{
     ImageData, ImageHandle, ImageScene, ImageStyle, InterpMode, LutSpec, Origin,
 };
-use numpy::{IntoPyArray, PyReadonlyArray2, PyReadonlyArray3, PyUntypedArrayMethods};
+use numpy::{
+    IntoPyArray, PyReadonlyArray2, PyReadonlyArray3, PyUntypedArray, PyUntypedArrayMethods,
+};
 use pyo3::{
     exceptions::{PyKeyError, PyMemoryError, PyRuntimeError, PyTypeError, PyValueError},
     prelude::*,
     types::PyDict,
 };
 use std::{collections::HashMap, sync::Arc};
+pyo3::create_exception!(matplotlib_gx._native, ImageProfileError, PyValueError);
 
 fn err(e: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(e.to_string())
@@ -244,6 +247,38 @@ fn copy_data(
     data: &Bound<'_, PyAny>,
     budget: impl FnOnce(usize) -> PyResult<()>,
 ) -> PyResult<((u32, u32), ImageData, u64)> {
+    let declared_rgb;
+    let data = if let Ok(declaration) = data.cast::<PyDict>() {
+        let mask = required(declaration, "mask")?;
+        if let Some(raw) = declaration.get_item("scalar")? {
+            let array = raw.cast::<PyUntypedArray>()?;
+            let shape = array.shape();
+            if shape.len() != 2 {
+                return Err(err("scalar image requires two dimensions"));
+            }
+            let dims = (
+                u32::try_from(shape[0]).map_err(err)?,
+                u32::try_from(shape[1]).map_err(err)?,
+            );
+            let bytes = storage_bytes(dims)?;
+            if bytes == 0 {
+                return Err(err("empty image"));
+            }
+            budget(bytes)?;
+            let values = crate::color_mapping::image_scalars(&raw, &mask)
+                .map_err(|error| ImageProfileError::new_err(error.to_string()))?;
+            return Ok((dims, ImageData::Scalar(values), bytes as u64));
+        }
+        if crate::color_mapping::has_mask(&mask)? {
+            return Err(ImageProfileError::new_err(
+                "GX RGB/RGBA image profile excludes masked channels",
+            ));
+        }
+        declared_rgb = required(declaration, "rgb")?;
+        &declared_rgb
+    } else {
+        data
+    };
     if data.hasattr("mask")? {
         return Err(PyTypeError::new_err(
             "private image ABI requires an unmasked ndarray",
@@ -341,19 +376,47 @@ fn parse_style(config: &Bound<'_, PyDict>) -> PyResult<ImageStyle> {
         ));
     }
     let object = required(config, "lut")?;
-    let array = object.extract::<PyReadonlyArray2<'_, u8>>()?;
-    let shape = array.shape();
-    if shape[1] != 4 || !(5..=4099).contains(&shape[0]) {
+    let rows: Vec<[u8; 4]> = if let Ok(array) = object.extract::<PyReadonlyArray2<'_, f64>>() {
+        let array = array.as_array();
+        if array.ncols() != 4 {
+            return Err(err("image LUT requires four channels"));
+        }
+        let shared = matplotlib_gx_core::color::ColorLut::new(
+            array
+                .rows()
+                .into_iter()
+                .map(|r| [r[0], r[1], r[2], r[3]])
+                .collect(),
+        )
+        .map_err(err)?;
+        shared
+            .rows()
+            .iter()
+            .map(|r| r.map(|v| (v * 255.) as u8))
+            .collect()
+    } else {
+        let array = object.extract::<PyReadonlyArray2<'_, u8>>()?;
+        let array = array.as_array();
+        if array.ncols() != 4 {
+            return Err(err("image LUT requires four channels"));
+        }
+        array
+            .rows()
+            .into_iter()
+            .map(|r| [r[0], r[1], r[2], r[3]])
+            .collect()
+    };
+    if !(5..=4099).contains(&rows.len()) {
         return Err(err("image LUT requires (N+3,4), N=2..4096"));
     }
-    let mut bytes = Vec::with_capacity(shape[0] * 4);
-    for row in array.as_array().outer_iter() {
-        for c in 0..3 {
-            bytes.push(premultiply(row[c], row[3]));
+    let mut bytes = Vec::with_capacity(rows.len() * 4);
+    for row in &rows {
+        for &channel in &row[..3] {
+            bytes.push(premultiply(channel, row[3]));
         }
         bytes.push(row[3]);
     }
-    let lut = LutSpec::from_packed((shape[0] - 3) as u32, bytes)
+    let lut = LutSpec::from_packed((rows.len() - 3) as u32, bytes)
         .ok_or_else(|| err("invalid image LUT"))?;
     Ok(ImageStyle {
         vmin,

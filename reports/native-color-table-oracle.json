@@ -1,0 +1,6 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "cases": 47,
+  "fixture_sha256": "a392cc7ed973b5be616b2185d6678e5c46e3894d86a9df124ab36443a50dc085"
+}

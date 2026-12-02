@@ -4,6 +4,12 @@
 //! Renderers convert these straight colors to their target encoding afterwards.
 mod lut;
 mod norm;
+pub mod rgb;
+#[cfg(test)]
+mod rgb_reference;
+pub mod table;
+#[cfg(test)]
+mod table_reference;
 #[cfg(test)]
 mod tests;
 
@@ -15,6 +21,10 @@ pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample};
 #[derive(Clone, Debug, PartialEq)]
 /// Validation or allocation failure before publishing a mapped color buffer.
 pub enum ColorError {
+    /// RGB input has an invalid channel count or incomplete pixel.
+    RgbShape,
+    /// Floating RGB channels or supplied alpha exceed their accepted range.
+    RgbRange,
     /// An empty input left required automatic limits unresolved.
     Unscaled,
     /// Limits are in descending order or do not straddle the requested center.
