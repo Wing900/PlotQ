@@ -4,9 +4,11 @@
 
 use pyo3::prelude::*;
 
+mod axis_protocol;
 mod bindings;
 mod camera_protocol;
 mod color_mapping;
+mod color_table;
 #[cfg(feature = "render")]
 mod collections;
 #[cfg(feature = "render")]
@@ -45,6 +47,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_class::<bindings::LineSession>()?;
     module.add_class::<color_mapping::ScalarMapping>()?;
+    module.add_class::<color_table::ColorTable>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<collections::CollectionSession>()?;
@@ -57,6 +60,8 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     }
     #[cfg(feature = "render")]
     module.add_class::<images::ImageSession>()?;
+    #[cfg(feature = "render")]
+    module.add("ImageProfileError", module.py().get_type::<images::ImageProfileError>())?;
     #[cfg(feature = "render")]
     module.add_class::<fills::FillSession>()?;
     #[cfg(feature = "render")]

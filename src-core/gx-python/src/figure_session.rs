@@ -47,6 +47,18 @@ impl NativeFigureSession {
             state: FigureSessionState::create()?,
         })
     }
+    fn query_axis<'py>(
+        &self,
+        py: Python<'py>,
+        declaration: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        state.ensure_open()?;
+        crate::axis_protocol::query(py, declaration)
+    }
     fn query_camera<'py>(
         &self,
         py: Python<'py>,

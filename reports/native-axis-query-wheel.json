@@ -1,0 +1,12 @@
+{
+  "wheel_sha256": "15deae24fad4df21784e408603aa429b62a59c8fe46e558a77f048497bd757d9",
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "native_axis_queries"
+  ],
+  "exit_code": 0,
+  "source_scope": "integration worktree; no clean-commit identity claim"
+}
