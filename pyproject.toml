@@ -7,6 +7,11 @@ name = "matplotlib-gx"
 version = "0.1.0"
 description = "Experimental GX owned-line bridge and opt-in offscreen Matplotlib backend"
 requires-python = ">=3.12,<3.13"
+license-files = [
+    "src-core/gx-engine/src/**/LICENSE*.txt",
+    "src-core/gx-engine/src/**/NOTICE.md",
+    "src-core/gx-numeric-runtime/native/*LICENSE*.txt",
+]
 dependencies = ["matplotlib==3.11.2", "numpy==2.5.4"]
 
 [tool.maturin]
