@@ -25,6 +25,8 @@
 //! string once, converts the glyph list to GX orientation and stores it. The
 //! service never walks the glyph list on a hit.
 
+mod explicit;
+
 use std::sync::Arc;
 
 use cosmic_text::{Attrs, Buffer, Family, Hinting, Metrics, Shaping, Style, Weight, Wrap};

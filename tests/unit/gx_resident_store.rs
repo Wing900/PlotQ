@@ -44,6 +44,7 @@ fn shaped(n: usize, tag: u8) -> Arc<ShapedText> {
     Arc::new(ShapedText {
         text: Arc::from("12.5"),
         style: StyleKey {
+            source: matplotlib_gx_core::text::ShapeSource::Text,
             font_revision: 0,
             font_size_px_bits: 13.0_f64.to_bits(),
             weight: 400,

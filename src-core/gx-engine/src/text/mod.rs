@@ -76,4 +76,4 @@ pub use scientific::{
 pub use service::{
     DEFAULT_RASTER_BYTES, DEFAULT_SHAPE_CAPACITY, LayoutOutput, TextLimits, TextService,
 };
-pub use types::{FontKey, ShapeKey, StyleKey, TextStyle, TextWrap};
+pub use types::{FontKey, ShapeKey, ShapeSource, StyleKey, TextStyle, TextWrap};

@@ -93,6 +93,21 @@ pub struct FontKey {
     pub italic: bool,
 }
 
+/// Input identity within the single shared shape cache.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
+pub enum ShapeSource {
+    /// Unicode text shaped by the declared font chain.
+    #[default]
+    Text,
+    /// Exact glyph resource selected by native mathematical layout.
+    Glyph {
+        /// Position in the verified font manifest.
+        face: u8,
+        /// Glyph index in that face.
+        glyph: u16,
+    },
+}
+
 /// Stable identity of one text style.
 ///
 /// This is the key a consumer outside the service uses to tell two styles
@@ -105,6 +120,8 @@ pub struct FontKey {
 /// weights are different keys even when the label string is identical.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct StyleKey {
+    /// Typed shaping input, independent of its display string.
+    pub source: ShapeSource,
     /// Font database revision from [`super::ResolvedFonts::revision`].
     pub font_revision: u64,
     /// Physical font size in pixels, as raw `f64` bits.
@@ -122,6 +139,7 @@ impl StyleKey {
     pub fn new(font_revision: u64, style: TextStyle) -> Self {
         let font = style.key_bits();
         Self {
+            source: ShapeSource::Text,
             font_revision,
             font_size_px_bits: font.font_size_px_bits,
             weight: font.weight,
@@ -163,6 +181,8 @@ impl StyleKey {
 /// Color, position and z-order are intentionally not part of the key.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub struct ShapeKey {
+    /// Typed shaping input; shares the same capacity and eviction queue.
+    pub source: ShapeSource,
     /// Label text exactly as supplied.
     pub text: Arc<str>,
     /// Font database revision from [`super::ResolvedFonts::revision`].
@@ -177,6 +197,7 @@ impl ShapeKey {
     /// Build a key from its parts.
     pub fn new(text: &str, font_revision: u64, font: FontKey, wrap: TextWrap) -> Self {
         Self {
+            source: ShapeSource::Text,
             text: Arc::from(text),
             font_revision,
             font,
@@ -190,6 +211,7 @@ impl ShapeKey {
     /// layout, so a consumer can recover the key from a shaped handle.
     pub fn style_key(&self) -> StyleKey {
         StyleKey {
+            source: self.source,
             font_revision: self.font_revision,
             font_size_px_bits: self.font.font_size_px_bits,
             weight: self.font.weight,
