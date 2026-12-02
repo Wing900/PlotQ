@@ -1,0 +1,7 @@
+{
+  "file": "matplotlib/quiver.py",
+  "methods": {},
+  "new_methods": {
+    "Quiver.get_paths": "def get_paths(self):\n    from matplotlib_gx.facade_quiver import get_paths\n    return get_paths(self)"
+  }
+}

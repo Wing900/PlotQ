@@ -363,6 +363,17 @@
           "source_sha256": "76a89f2c091b2daf17906c1ff2662ad527794062e37bc5aab174c044b8586f3d"
         }
       }
+    },
+    {
+      "path": "matplotlib/quiver.py",
+      "sha256": "5bece2c435a70aced09c3489090794b82c673776f89d562f25d532d25707e381",
+      "symbols": {
+        "Quiver.draw": {
+          "line": 588,
+          "end_line": 594,
+          "source_sha256": "137fb080e02f6d8e103127849f9c37f58c136db8dc739d963a4fb25919a9d1b6"
+        }
+      }
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "scope": "Actual statically patched Matplotlib gx.9 wheel with unchanged render binary; two explicit Python source overlay files for the new adapter/getter; clean packaged integration remains a subsequent gate",
+  "wheels": {
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-quiver-list\\wheels\\matplotlib-3.11.2+gx.9-cp312-cp312-win_amd64.whl": "9a33ee9d91f1978ccf08a1c7dc4c5ebfabe72264a6ab69f80f0300e2034dfe42",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-text-rotation\\wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "617ab64d6010d2c77ac5bacafe0492e0214788e9b4ae4750bda4ac62836721dd"
+  },
+  "overlays": [
+    "python/matplotlib_gx/facade_quiver.py",
+    "python/matplotlib_gx/frontend/artists/quiver.py"
+  ],
+  "source_sha256": {
+    "python/matplotlib_gx/facade_quiver.py": "c4dae6f56de3c721f1b290a2dae6d3635ec05b8683e806ae723117f8e9975e12",
+    "python/matplotlib_gx/frontend/artists/quiver.py": "c871fe2ef0a5ea9065ef979b63300aefa6ae6e3701f28a2934327281f3cb66b4",
+    "tools/matplotlib_facade_patches/quiver_paths.json": "939316d612c309aca840dd45be5671f87679838f4ea293b5af85892f5991810b",
+    "reports/matplotlib-facade-source-inventory.json": "92be121a7c19762cbb3ff16e20ee0c8800dd10f02619d142d842aa856877874e",
+    "tests/python/native_quiver_path_list.py": "927cb9fcad6f4918e9bba793847520f4fbbc60e6abd2129e784d94b033527937"
+  },
+  "checks": [
+    "native_quiver_path_list: one contract passed",
+    "test_native_quiver_product: three existing product contracts passed"
+  ],
+  "behavior": [
+    "Before first GX draw: standard list",
+    "After draw: explicit query materializes list and preserves repeated query identity",
+    "Native Path objects retain identity through slicing",
+    "Data updates produce new list and Path objects; old references remain unchanged",
+    "Unqueried snapshot remains queryable after renderer close",
+    "Legacy Quiver geometry solver guarded during contract"
+  ]
+}

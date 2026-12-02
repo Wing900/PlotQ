@@ -118,6 +118,7 @@ class _QuiverAdapter:
                 a._dpi_at_last_init = a.figure.dpi
                 # Native sequence constructs compatibility Path objects only on query.
                 a._paths = self.native.paths()
+                a._gx_quiver_paths = a._paths
                 self.solve_ns = perf_counter_ns() - started
             self._sources, self._source_key = source, source_key
             self._geometry_key = self._key()
