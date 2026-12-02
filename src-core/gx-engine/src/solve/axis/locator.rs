@@ -37,6 +37,7 @@ pub struct MaxNLocator {
     extended_steps: Vec<f64>,
     integer: bool,
     symmetric: bool,
+    legacy_3d: bool,
     prune: Prune,
     min_n_ticks: usize,
 }
@@ -65,6 +66,7 @@ impl MaxNLocator {
             extended_steps,
             integer: false,
             symmetric: false,
+            legacy_3d: false,
             prune: Prune::None,
             min_n_ticks: 2,
         })
@@ -79,6 +81,7 @@ impl MaxNLocator {
             extended_steps,
             integer: false,
             symmetric: false,
+            legacy_3d: false,
             prune: Prune::None,
             min_n_ticks: 2,
         }
@@ -93,6 +96,7 @@ impl MaxNLocator {
             extended_steps,
             integer: false,
             symmetric: false,
+            legacy_3d: false,
             prune: Prune::None,
             min_n_ticks: 2,
         }
@@ -119,6 +123,28 @@ impl MaxNLocator {
     /// Make the effective range symmetric around zero.
     pub fn set_symmetric(&mut self, symmetric: bool) {
         self.symmetric = symmetric;
+    }
+
+    /// Preserve the standard 3D raw-step adjustment (multiply by 23, divide by 24).
+    pub fn set_legacy_3d(&mut self, enabled: bool) {
+        self.legacy_3d = enabled;
+    }
+
+    /// Generate the unpruned locations from a previously prepared interval.
+    pub fn raw_tick_values(
+        &self,
+        view: AxisRange,
+        round_numbers: bool,
+    ) -> Result<Vec<f64>, AxisError> {
+        // Public source `_raw_ticks` evaluates the sum before division. Keep
+        // that IEEE boundary even though the internal range solver uses a
+        // compensated mean to avoid intermediate overflow.
+        if !(view.min() + view.max()).is_finite() {
+            return Err(AxisError::NumericLimit {
+                operation: "direct locator arange",
+            });
+        }
+        self.raw_ticks(view.min(), view.max(), self.nbins, round_numbers)
     }
 
     /// Select which edge locations to remove.
@@ -173,7 +199,10 @@ impl MaxNLocator {
             }
         }
 
-        let raw_step = (shifted_vmax - shifted_vmin) / nbins as f64;
+        let mut raw_step = (shifted_vmax - shifted_vmin) / nbins as f64;
+        if self.legacy_3d {
+            raw_step = raw_step * 23.0 / 24.0;
+        }
         if !raw_step.is_finite() || raw_step <= 0.0 {
             return Err(AxisError::NumericLimit {
                 operation: "raw tick step",

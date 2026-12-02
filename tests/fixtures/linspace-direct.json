@@ -1,0 +1,1169 @@
+{
+  "numpy": "2.5.4",
+  "cases": [
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": [
+        "overflow encountered in subtract"
+      ]
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": [
+        "overflow encountered in subtract",
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": [
+        "overflow encountered in subtract",
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": [
+        "overflow encountered in subtract",
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": [
+        "overflow encountered in subtract",
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.6499999999999999e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.61e+308,
+        1.62e+308,
+        1.63e+308,
+        1.64e+308,
+        1.6499999999999999e+308,
+        1.66e+308,
+        1.67e+308,
+        1.6799999999999999e+308,
+        1.69e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": [
+        "underflow encountered in scalar divide",
+        "underflow encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": [
+        "underflow encountered in scalar divide",
+        "underflow encountered in multiply"
+      ]
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": [
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": [
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": [
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": [
+        "invalid value encountered in multiply"
+      ]
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "overflow encountered in subtract",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "overflow encountered in subtract",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "overflow encountered in subtract",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "overflow encountered in subtract",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "overflow encountered in subtract",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.6499999999999999e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.61e+308,
+        1.62e+308,
+        1.63e+308,
+        1.64e+308,
+        1.6499999999999999e+308,
+        1.66e+308,
+        1.67e+308,
+        1.6799999999999999e+308,
+        1.69e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "underflow encountered in scalar divide",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "underflow encountered in scalar divide",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "invalid value encountered in multiply",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "invalid value encountered in multiply",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "invalid value encountered in multiply",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "error": "FloatingPointError",
+      "message": "invalid value encountered in multiply",
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [
+        [
+          "overflow",
+          2
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [
+        [
+          "overflow",
+          2
+        ],
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1e+308
+      ],
+      "callbacks": [
+        [
+          "overflow",
+          2
+        ],
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [
+        [
+          "overflow",
+          2
+        ],
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [
+        [
+          "overflow",
+          2
+        ],
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.6499999999999999e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.61e+308,
+        1.62e+308,
+        1.63e+308,
+        1.64e+308,
+        1.6499999999999999e+308,
+        1.66e+308,
+        1.67e+308,
+        1.6799999999999999e+308,
+        1.69e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        5e-324
+      ],
+      "callbacks": [
+        [
+          "underflow",
+          4
+        ],
+        [
+          "underflow",
+          4
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "callbacks": [
+        [
+          "underflow",
+          4
+        ],
+        [
+          "underflow",
+          4
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "callbacks": [
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [
+        [
+          "invalid value",
+          8
+        ]
+      ],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.1,
+        0.2,
+        0.30000000000000004,
+        0.4,
+        0.5,
+        0.6000000000000001,
+        0.7000000000000001,
+        0.8,
+        0.9,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        1e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.6499999999999999e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        1.6e+308,
+        1.61e+308,
+        1.62e+308,
+        1.63e+308,
+        1.64e+308,
+        1.6499999999999999e+308,
+        1.66e+308,
+        1.67e+308,
+        1.6799999999999999e+308,
+        1.69e+308,
+        1.7e+308
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324,
+        5e-324
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        NaN,
+        1.0
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": []
+    },
+    {
+      "values": [
+        NaN,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "callbacks": [],
+      "warnings": []
+    }
+  ]
+}

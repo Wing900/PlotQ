@@ -143,6 +143,7 @@ def locator_declaration(locator):
                     steps=locator._steps, symmetric=locator._symmetric,
                     integer=locator._integer, prune=locator._prune or '',
                     min_n_ticks=locator._min_n_ticks,
+                    legacy_3d=hasattr(axis, 'axes') and axis.axes.name == '3d',
                     round_numbers=rcParams['axes.autolimit_mode'] == 'round_numbers')
     if kind is ticker.LogLocator:
         subs = locator._subs

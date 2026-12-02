@@ -140,6 +140,7 @@ pub(crate) fn max_n(
     locator.set_min_n_ticks(minimum);
     locator.set_integer(field!(d, "integer", false));
     locator.set_symmetric(field!(d, "symmetric", false));
+    locator.set_legacy_3d(field!(d, "legacy_3d", false));
     locator.set_budget(budget);
     let prune: String = field!(d, "prune", String::new());
     locator.set_prune(match prune.as_str() {

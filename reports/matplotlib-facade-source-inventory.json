@@ -6,6 +6,49 @@
   "provider_abi": 1,
   "files": [
     {
+      "path": "matplotlib/ticker.py",
+      "sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+      "symbols": {
+        "LinearLocator.tick_values": {
+          "line": 1949,
+          "end_line": 1959,
+          "source_sha256": "be9e56c97ad8c4abec609a175bda901ce9cb733bd294a8b59a219f770e27f394"
+        },
+        "MaxNLocator._raw_ticks": {
+          "line": 2228,
+          "end_line": 2295,
+          "source_sha256": "c8e48741cc862d840ba963778c1acd67318902349cf5467fdc7cf9d075bbeba8"
+        },
+        "MaxNLocator.tick_values": {
+          "line": 2301,
+          "end_line": 2316,
+          "source_sha256": "ae78ab16cc2dc2b3ab799e38e753a6d242ae007a84727de9c979e904f105c3ac"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/category.py",
+      "sha256": "52c67cadb003007f7a61fa630fe3750cb4dc4bf710c25b332084366516a25a6e",
+      "symbols": {
+        "StrCategoryFormatter.format_ticks": {
+          "line": 154,
+          "end_line": 157,
+          "source_sha256": "1f116343c1189d9b0fc62786b8c9d0f55c20acd37356ad6b3016b08072de57f5"
+        }
+      }
+    },
+    {
+      "path": "matplotlib/quiver.py",
+      "sha256": "5bece2c435a70aced09c3489090794b82c673776f89d562f25d532d25707e381",
+      "symbols": {
+        "Quiver.draw": {
+          "line": 588,
+          "end_line": 594,
+          "source_sha256": "137fb080e02f6d8e103127849f9c37f58c136db8dc739d963a4fb25919a9d1b6"
+        }
+      }
+    },
+    {
       "path": "mpl_toolkits/mplot3d/axes3d.py",
       "sha256": "6823b0e69fe54255ee82de392aeefac5e2813f23204eec8b1ad540a0357aee35",
       "symbols": {
@@ -23,6 +66,16 @@
           "line": 457,
           "end_line": 472,
           "source_sha256": "23851fde2ac5b91200aa7a06e4032ba47c3197fc731a62aafc60fdada8f79cab"
+        },
+        "Axes3D._autoscale_axis": {
+          "line": 676,
+          "end_line": 710,
+          "source_sha256": "cae762c6a7fe275289005240d745a4f45ab190ac76024d3e341828131a310de1"
+        },
+        "Axes3D._set_lim3d": {
+          "line": 851,
+          "end_line": 898,
+          "source_sha256": "aba021cdc057d6aeb419fb39d01155256bd912542d7f0193cc22ec4f00ea6138"
         },
         "Axes3D.view_init": {
           "line": 1265,
@@ -73,16 +126,6 @@
           "line": 2021,
           "end_line": 2046,
           "source_sha256": "820bee07a8393b44a37ec6138898220d89cd4dd85fe14c43705f47bf450292a1"
-        },
-        "Axes3D._autoscale_axis": {
-          "line": 676,
-          "end_line": 710,
-          "source_sha256": "cae762c6a7fe275289005240d745a4f45ab190ac76024d3e341828131a310de1"
-        },
-        "Axes3D._set_lim3d": {
-          "line": 851,
-          "end_line": 898,
-          "source_sha256": "aba021cdc057d6aeb419fb39d01155256bd912542d7f0193cc22ec4f00ea6138"
         }
       }
     },
@@ -246,6 +289,31 @@
           "end_line": 1380,
           "source_sha256": "7475244e5e8d020f22ee5328cdaee5cd26d8f1022cad9b8f5120a856ac81bc50"
         },
+        "MultivarColormap.__call__": {
+          "line": 1473,
+          "end_line": 1541,
+          "source_sha256": "9955296181d690511433c08738c9b3c9c8cad69ce90610537dcb9a4140998a81"
+        },
+        "BivarColormap.__call__": {
+          "line": 1739,
+          "end_line": 1834,
+          "source_sha256": "06df034cfd2cb52db0060e8b6de59786e5f8cb0ae7a94adc43bb98a5a3af9522"
+        },
+        "BivarColormap._clip": {
+          "line": 2045,
+          "end_line": 2099,
+          "source_sha256": "d6641416aa6c1a3d554c95b79086a43faa44e2ad7b363dfd8cb9cb0caf10f198"
+        },
+        "BivarColormapFromImage.__init__": {
+          "line": 2288,
+          "end_line": 2308,
+          "source_sha256": "b7f004d39142fee868e47e6252e2c0f312d5faf1293f7b0f3d089208b53eada7"
+        },
+        "SegmentedBivarColormap._init": {
+          "line": 2226,
+          "end_line": 2258,
+          "source_sha256": "0a07ef04455986b0ccfe1fe9604cfd7bd559390788fa97af14af8daf2ae73760"
+        },
         "LinearSegmentedColormap._init": {
           "line": 1172,
           "end_line": 1186,
@@ -340,31 +408,6 @@
           "line": 2980,
           "end_line": 2985,
           "source_sha256": "9edc138d7c09551b25e5767b29f7806826884645aa2d007ef28f8990932441b8"
-        },
-        "MultivarColormap.__call__": {
-          "line": 1473,
-          "end_line": 1541,
-          "source_sha256": "9955296181d690511433c08738c9b3c9c8cad69ce90610537dcb9a4140998a81"
-        },
-        "BivarColormapFromImage.__init__": {
-          "line": 2288,
-          "end_line": 2308,
-          "source_sha256": "b7f004d39142fee868e47e6252e2c0f312d5faf1293f7b0f3d089208b53eada7"
-        },
-        "SegmentedBivarColormap._init": {
-          "line": 2226,
-          "end_line": 2258,
-          "source_sha256": "0a07ef04455986b0ccfe1fe9604cfd7bd559390788fa97af14af8daf2ae73760"
-        },
-        "BivarColormap._clip": {
-          "line": 2045,
-          "end_line": 2099,
-          "source_sha256": "d6641416aa6c1a3d554c95b79086a43faa44e2ad7b363dfd8cb9cb0caf10f198"
-        },
-        "BivarColormap.__call__": {
-          "line": 1739,
-          "end_line": 1834,
-          "source_sha256": "06df034cfd2cb52db0060e8b6de59786e5f8cb0ae7a94adc43bb98a5a3af9522"
         }
       }
     },
@@ -396,28 +439,6 @@
           "line": 328,
           "end_line": 358,
           "source_sha256": "76a89f2c091b2daf17906c1ff2662ad527794062e37bc5aab174c044b8586f3d"
-        }
-      }
-    },
-    {
-      "path": "matplotlib/quiver.py",
-      "sha256": "5bece2c435a70aced09c3489090794b82c673776f89d562f25d532d25707e381",
-      "symbols": {
-        "Quiver.draw": {
-          "line": 588,
-          "end_line": 594,
-          "source_sha256": "137fb080e02f6d8e103127849f9c37f58c136db8dc739d963a4fb25919a9d1b6"
-        }
-      }
-    },
-    {
-      "path": "matplotlib/category.py",
-      "sha256": "52c67cadb003007f7a61fa630fe3750cb4dc4bf710c25b332084366516a25a6e",
-      "symbols": {
-        "StrCategoryFormatter.format_ticks": {
-          "line": 154,
-          "end_line": 157,
-          "source_sha256": "1f116343c1189d9b0fc62786b8c9d0f55c20acd37356ad6b3016b08072de57f5"
         }
       }
     }

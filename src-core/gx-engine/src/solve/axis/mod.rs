@@ -45,6 +45,7 @@ pub use basic::{BasicLocator, fixed_integer_selection, fixed_selection};
 mod error;
 mod formatter;
 pub(crate) mod interval;
+pub use interval::nonsingular as nonsingular_interval;
 mod locator;
 mod log;
 

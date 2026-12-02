@@ -16,6 +16,15 @@ pub(crate) fn ticker_query<'py>(
     declaration: &Bound<'py, PyDict>,
 ) -> PyResult<Bound<'py, PyDict>> {
     let operation: String = required(declaration, "operation")?.extract()?;
+    if operation == "locator_prepare" {
+        return crate::ticker_locator::prepare(declaration);
+    }
+    if operation == "locator_raw" {
+        return crate::ticker_locator::raw(declaration);
+    }
+    if operation == "locator_linear" {
+        return crate::ticker_locator::linear(declaration);
+    }
     if operation == "category" {
         let source = required(declaration, "mapping")?.cast_into::<PyDict>()?;
         let mapping = source

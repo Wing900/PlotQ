@@ -90,7 +90,8 @@ pub(crate) fn log_view_limits_raw(
     super::AxisRange::new(low, high)
 }
 
-pub(crate) fn nonsingular(
+/// Expand a raw interval using the shared Matplotlib nonsingular policy.
+pub fn nonsingular(
     vmin: f64,
     vmax: f64,
     expander: f64,

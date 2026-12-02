@@ -1,0 +1,8 @@
+{
+  "file": "matplotlib/ticker.py",
+  "methods": {
+    "LinearLocator.tick_values": "from matplotlib_gx.facade_locator import linear_values\nreturn linear_values(self, vmin, vmax)",
+    "MaxNLocator.tick_values": "from matplotlib_gx.facade_locator import max_n_values\nreturn max_n_values(self, vmin, vmax)",
+    "MaxNLocator._raw_ticks": "from matplotlib_gx.facade_locator import max_n_raw\nreturn max_n_raw(self, vmin, vmax)"
+  }
+}

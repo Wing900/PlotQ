@@ -13,6 +13,7 @@ from matplotlib_facade_build import resolve_symbol
 
 
 TARGETS = {
+    'matplotlib/ticker.py': {'LinearLocator': ['tick_values'], 'MaxNLocator': ['tick_values', '_raw_ticks']},
     'matplotlib/category.py': {'StrCategoryFormatter': ['format_ticks']},
     'matplotlib/quiver.py': {'Quiver': ['draw']},
     'mpl_toolkits/mplot3d/axes3d.py': {
