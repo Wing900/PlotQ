@@ -1,0 +1,33 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-power-modes\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "dcaf8fd71877324e88ab67f626f199a40c94f183fbe082c89249707007383d6f"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-power-modes.json",
+    "sha256": "e8ae46e5529c2cca6eb4fadf54d733f5253ec8535b0019aac0b8e8b610b0e814"
+  },
+  "core_fixture": {
+    "path": "src-core\\gx-engine\\src\\color\\power_reference.rs",
+    "sha256": "2164ab23c56187451a54646dc824e6d6adb3373676484ee22466bdde1406af8d"
+  },
+  "checks": {
+    "core_mode_cases": 756,
+    "provider_mode_cases": 216,
+    "static_mode_cases": 216,
+    "old_power_poison": "passed",
+    "core_color_aggregates": 11,
+    "norm_power_regression_cases": 675,
+    "inverse_regression_cases": 303,
+    "standard_facade_groups": 2,
+    "cpu_strict_clippy": "passed"
+  }
+}

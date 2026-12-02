@@ -1,0 +1,5836 @@
+[
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08,
+        0.000244140625,
+        0.25,
+        1.0,
+        2.0,
+        65504.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08,
+        0.000244140625,
+        0.25,
+        1.0,
+        2.0,
+        65504.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08,
+        0.000244140625,
+        0.25,
+        1.0,
+        2.0,
+        65504.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08,
+        0.000244140625,
+        0.25,
+        1.0,
+        2.0,
+        65504.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity,
+        4096.0,
+        4.0,
+        1.0,
+        0.5,
+        1.52587890625e-05,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity,
+        4096.0,
+        4.0,
+        1.0,
+        0.5,
+        1.52587890625e-05,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity,
+        4096.0,
+        4.0,
+        1.0,
+        0.5,
+        1.52587890625e-05,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity,
+        4096.0,
+        4.0,
+        1.0,
+        0.5,
+        1.52587890625e-05,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625,
+        0.015625,
+        0.5,
+        1.0,
+        1.4140625,
+        255.875,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        5.960464477539063e-08,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625,
+        0.015625,
+        0.5,
+        1.0,
+        1.4140625,
+        255.875,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        5.960464477539063e-08,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        5.960464477539063e-08,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625,
+        0.015625,
+        0.5,
+        1.0,
+        1.4140625,
+        255.875,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        5.960464477539063e-08,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625,
+        0.015625,
+        0.5,
+        1.0,
+        1.4140625,
+        255.875,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.003910064697265625,
+        0.06256103515625,
+        0.6298828125,
+        1.0,
+        1.259765625,
+        40.28125,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.960464477539063e-08,
+      0.000244140625,
+      0.25,
+      1.0,
+      2.0,
+      65504.0,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.003910064697265625,
+        0.06256103515625,
+        0.6298828125,
+        1.0,
+        1.259765625,
+        40.28125,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.000244140625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        4096.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        4096.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        4096.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        4096.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.015625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.015625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.015625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        5.960464477539063e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.015625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.06256103515625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      0.000244140625
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        0.06256103515625
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        65504.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        65504.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        65504.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        65504.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.52587890625e-05
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.52587890625e-05
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.52587890625e-05
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        1.52587890625e-05
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        255.875
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        255.875
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        255.875
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        255.875
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        40.28125
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      65504.0
+    ],
+    "output": {
+      "dtype": "float16",
+      "values": [
+        40.28125
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.401298464324817e-45,
+        5.293955920339377e-23,
+        0.25,
+        1.0,
+        2.0,
+        3.4028234663852886e+38,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.401298464324817e-45,
+        5.293955920339377e-23,
+        0.25,
+        1.0,
+        2.0,
+        3.4028234663852886e+38,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.401298464324817e-45,
+        5.293955920339377e-23,
+        0.25,
+        1.0,
+        2.0,
+        3.4028234663852886e+38,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.401298464324817e-45,
+        5.293955920339377e-23,
+        0.25,
+        1.0,
+        2.0,
+        3.4028234663852886e+38,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity,
+        1.888946593147858e+22,
+        4.0,
+        1.0,
+        0.5,
+        2.938735877055719e-39,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity,
+        1.888946593147858e+22,
+        4.0,
+        1.0,
+        0.5,
+        2.938735877055719e-39,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity,
+        1.888946593147858e+22,
+        4.0,
+        1.0,
+        0.5,
+        2.938735877055719e-39,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity,
+        1.888946593147858e+22,
+        4.0,
+        1.0,
+        0.5,
+        2.938735877055719e-39,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.743392066509216e-23,
+        7.275957614183426e-12,
+        0.5,
+        1.0,
+        1.4142135381698608,
+        1.8446742974197924e+19,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        2.802596928649634e-45,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.743392066509216e-23,
+        7.275957614183426e-12,
+        0.5,
+        1.0,
+        1.4142135381698608,
+        1.8446742974197924e+19,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        2.802596928649634e-45,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        2.802596928649634e-45,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.743392066509216e-23,
+        7.275957614183426e-12,
+        0.5,
+        1.0,
+        1.4142135381698608,
+        1.8446742974197924e+19,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        2.802596928649634e-45,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.743392066509216e-23,
+        7.275957614183426e-12,
+        0.5,
+        1.0,
+        1.4142135381698608,
+        1.8446742974197924e+19,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.1190335437051406e-15,
+        3.754855271154156e-08,
+        0.6299605369567871,
+        1.0,
+        1.2599210739135742,
+        6981469863936.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.401298464324817e-45,
+      5.293955920339377e-23,
+      0.25,
+      1.0,
+      2.0,
+      3.4028234663852886e+38,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.1190335437051406e-15,
+        3.754855271154156e-08,
+        0.6299605369567871,
+        1.0,
+        1.2599210739135742,
+        6981469863936.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        5.293955920339377e-23
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        5.293955920339377e-23
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        5.293955920339377e-23
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        5.293955920339377e-23
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.888946593147858e+22
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.888946593147858e+22
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.888946593147858e+22
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.888946593147858e+22
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        7.275957614183426e-12
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.802596928649634e-45
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        7.275957614183426e-12
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.802596928649634e-45
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.802596928649634e-45
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        7.275957614183426e-12
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.802596928649634e-45
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        7.275957614183426e-12
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.754855271154156e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5.293955920339377e-23
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.754855271154156e-08
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.4028234663852886e+38
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.4028234663852886e+38
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.4028234663852886e+38
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        3.4028234663852886e+38
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.938735877055719e-39
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.938735877055719e-39
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.938735877055719e-39
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        2.938735877055719e-39
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.8446742974197924e+19
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.8446744073709552e+19
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.8446742974197924e+19
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        1.8446744073709552e+19
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        6981469863936.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      3.4028234663852886e+38
+    ],
+    "output": {
+      "dtype": "float32",
+      "values": [
+        6981469863936.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324,
+        2.2227587494850775e-162,
+        0.25,
+        1.0,
+        2.0,
+        1.7976931348623157e+308,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324,
+        2.2227587494850775e-162,
+        0.25,
+        1.0,
+        2.0,
+        1.7976931348623157e+308,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324,
+        2.2227587494850775e-162,
+        0.25,
+        1.0,
+        2.0,
+        1.7976931348623157e+308,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324,
+        2.2227587494850775e-162,
+        0.25,
+        1.0,
+        2.0,
+        1.7976931348623157e+308,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity,
+        4.4989137945431964e+161,
+        4.0,
+        1.0,
+        0.5,
+        5.562684646268003e-309,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity,
+        4.4989137945431964e+161,
+        4.0,
+        1.0,
+        0.5,
+        5.562684646268003e-309,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity,
+        4.4989137945431964e+161,
+        4.0,
+        1.0,
+        0.5,
+        5.562684646268003e-309,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity,
+        4.4989137945431964e+161,
+        4.0,
+        1.0,
+        0.5,
+        5.562684646268003e-309,
+        0.0
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162,
+        1.4908919308538355e-81,
+        0.5,
+        1.0,
+        1.4142135623730951,
+        1.3407807929942596e+154,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        5e-324,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162,
+        1.4908919308538355e-81,
+        0.5,
+        1.0,
+        1.4142135623730951,
+        1.3407807929942596e+154,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        5e-324,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        5e-324,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162,
+        1.4908919308538355e-81,
+        0.5,
+        1.0,
+        1.4142135623730951,
+        1.3407807929942596e+154,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        5e-324,
+        0.0625,
+        1.0,
+        4.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162,
+        1.4908919308538355e-81,
+        0.5,
+        1.0,
+        1.4142135623730951,
+        1.3407807929942596e+154,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7031839360032837e-108,
+        1.305060893599714e-54,
+        0.6299605249474366,
+        1.0,
+        1.2599210498948732,
+        5.643803094122288e+102,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0,
+        0.0,
+        0.015625,
+        1.0,
+        8.0,
+        Infinity,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        6
+      ],
+      [
+        "underflow",
+        6
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      5e-324,
+      2.2227587494850775e-162,
+      0.25,
+      1.0,
+      2.0,
+      1.7976931348623157e+308,
+      Infinity
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7031839360032837e-108,
+        1.305060893599714e-54,
+        0.6299605249474366,
+        1.0,
+        1.2599210498948732,
+        5.643803094122288e+102,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        2.2227587494850775e-162
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        4.4989137945431964e+161
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        4.4989137945431964e+161
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        4.4989137945431964e+161
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        4.4989137945431964e+161
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.4908919308538355e-81
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.4908919308538355e-81
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.4908919308538355e-81
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5e-324
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.4908919308538355e-81
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.305060893599714e-54
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        0.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      2.2227587494850775e-162
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.305060893599714e-54
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.0
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "divide by zero",
+        1
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7976931348623157e+308
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7976931348623157e+308
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7976931348623157e+308
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.7976931348623157e+308
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.562684646268003e-309
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.562684646268003e-309
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.562684646268003e-309
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": -1.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.562684646268003e-309
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "underflow",
+        4
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.3407807929942596e+154
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.3407807929942597e+154
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 0.5,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.3407807929942596e+154
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 2.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        1.3407807929942597e+154
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": false,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.643803094122288e+102
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": false,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        Infinity
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "gamma": 3.0,
+    "array": true,
+    "inverse": true,
+    "values": [
+      1.7976931348623157e+308
+    ],
+    "output": {
+      "dtype": "float64",
+      "values": [
+        5.643803094122288e+102
+      ],
+      "mask": [
+        false
+      ]
+    },
+    "events": []
+  }
+]

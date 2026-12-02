@@ -85,12 +85,14 @@ impl PowerSelection {
         let gamma = operand(gamma)?;
         let storage = self.values.storage.promoted(gamma.storage);
         let p = precision(storage)?;
+        let broadcast_exponent = gamma.shape.is_empty() || self.values.values.len() != 1;
         let mut flags = matplotlib_gx_core::numeric::diagnostics::ErrorFlags::NONE;
         for value in &mut self.values.values {
-            let result = matplotlib_gx_core::color::power::evaluate(
+            let result = matplotlib_gx_core::color::power::evaluate_array(
                 value.float(),
                 gamma.values[0].float(),
                 p,
+                broadcast_exponent,
             );
             *value = Scalar::Float(result.value);
             flags = flags.union(result.flags);
@@ -155,7 +157,7 @@ impl AffineArray {
         let result = affine::assignment(BinaryOperation::Divide, p, p, 1., value);
         let buffer = Buffer {
             storage: Storage::Float(p),
-            shape: vec![],
+            shape: if mode == "array" { gamma.shape } else { vec![] },
             values: vec![Scalar::Float(result.value)],
         };
         Ok((

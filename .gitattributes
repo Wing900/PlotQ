@@ -90,3 +90,4 @@ src-core/gx-engine/src/solve/date/zoned_reference.rs -text
 reports/native-migration-checks/f849207/*.log -text whitespace=-blank-at-eof,cr-at-eol
 src-core/gx-engine/src/numeric/transcendental/*.bin -text
 src-core/gx-engine/src/numeric/ratio_reference.rs -text
+src-core/gx-engine/src/color/power_reference.rs -text
