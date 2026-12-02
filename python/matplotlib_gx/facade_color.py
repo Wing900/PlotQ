@@ -162,20 +162,8 @@ def identity(value):
 
 
 def image_rgba(value, alpha=None, bytes=False, norm=True):
-    data = np.asarray(np.ma.getdata(value))
-    mask = np.ma.getmask(value)
-    opacity = np.asarray([] if alpha is None else alpha, dtype=np.float64)
-    if value.shape[2] == 3 and opacity.ndim and opacity.size:
-        opacity = np.broadcast_to(opacity, value.shape[:2])
-    owner = _native.ScalarMapping.rgb(data, mask, opacity,
-                                      isinstance(value, np.ma.MaskedArray), bytes, norm)
-    owner.apply_source_effects(data, mask)
-    if owner.shares_input():
-        return value
-    rgba = owner.query_rgba().reshape(value.shape[:2] + (4,))
-    if isinstance(value, np.ma.MaskedArray) and value.shape[2] == 4:
-        rgba = np.ma.array(rgba, mask=owner.query_mask().reshape(rgba.shape), copy=False)
-    return rgba
+    from .facade_rgb import image_rgba as convert
+    return convert(value, alpha, bytes, norm)
 
 
 def to_rgba(colorizer, value, alpha=None, bytes=False, norm=True):

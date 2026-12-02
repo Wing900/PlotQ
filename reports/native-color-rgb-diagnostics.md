@@ -1,0 +1,17 @@
+# RGB operation stages and numerical diagnostics
+
+Standard Colorizer image conversion now declares raw RGB/RGBA data to `RgbStages`. Alpha multiplication, alpha conversion/assignment, NaN clearing, range validation, byte multiplication, masked restoration, byte casting and final source-mask application are separate stages. Python publishes the shared native diagnostic events between source operations. The existing core RGB convenience entry point delegates to the same stage implementation.
+
+Alpha declarations preserve Python scalar, NumPy scalar, ndarray, Python sequence and MaskedArray distinctions. Python sequence repetition remains at its structural declaration boundary. Builtin numeric multiplication and conversion run in Rust; explicit user operator/array hooks remain Python callbacks. RGBA inputs ignore alpha entirely. Integer NumPy scalar multiplication reports overflow while integer ndarray wrapping stays silent. Python scalar declarations retain arbitrary integer magnitudes until the native range decision; uint8 construction checks the platform C long intermediate before its byte bounds. The fixture probes both 32-bit C long and 64-bit boundaries and very large finite floats/integers.
+
+Floating RGB copies its channels before alpha assignment callbacks, then scans the current original data for NaNs. Byte RGB performs alpha conversion before copying its channels. Masked RGBA multiplication publishes with the source divide/invalid local policy, then restores masked channels from live data and mask. A prior NaN copy keeps its private data instead. Final alpha clearing reads the original mask again. Shares-input queries preserve ndarray/MaskedArray identity, and native-computed row selectors perform the required standard array writeback. Masked byte normalization materializes the same false domain mask as the upstream division. New floating queries preserve byte order.
+
+## Evidence
+
+The independent Matplotlib 3.11.2 fixture contains 147 cases: 60 floating-policy cases, 65 alpha-kind cases, four callback mutation scenarios and 18 dtype/mask-storage cases. They compare values, dtype, mask, original input effects, warning/error text, callback flags and callback-visible error policy. The callback scenarios cover alpha assignment changing live NaNs, byte alpha conversion changing data before its copy, live masked restoration, and a private NaN-cleared copy.
+
+Four test groups pass against both the direct provider and the unchanged gx.12 static-source wheel. The fourth boundary checks that RGBA never evaluates poison alpha hooks and retains compatible input identity. The existing core RGB reference aggregate, standard color facade two groups, typed color seven groups and CPU strict Clippy pass. The manifest records the exact GX wheel, source wheel, source manifest and fixture hashes; no new source recipe is needed.
+
+## Remaining work
+
+Norm/generated transforms, Bivar stages and LUT initialization/gamma still need numerical diagnostic publication. Older internal ScalarMapping RGB convenience calls retain their established parameter contract and need caller-level publication where exposed; the standard Colorizer path uses the staged owner. Signaling NaNs, exotic object/complex declarations, arbitrary ndarray subclass behavior and callback mutations that invalidate array shape/dtype are outside this batch's verified domain. Full color warning parity remains unfinished.

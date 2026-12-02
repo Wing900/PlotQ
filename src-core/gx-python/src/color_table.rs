@@ -4,6 +4,7 @@ mod builder;
 mod composition;
 mod lookup;
 mod numeric;
+mod rgb;
 use matplotlib_gx_core::color::{
     ColorLut, Precision,
     table::{self, Channel, Extremes},
@@ -104,6 +105,21 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn rgb_alpha(value: &Bound<'_, PyAny>, mode: &str) -> PyResult<rgb::RgbAlpha> {
+        rgb::alpha(value, mode)
+    }
+    #[staticmethod]
+    fn rgb_prepare<'py>(
+        py: Python<'py>,
+        data: &Bound<'py, PyAny>,
+        mask: &Bound<'py, PyAny>,
+        masked_array: bool,
+        nomask: bool,
+    ) -> PyResult<rgb::RgbPipeline> {
+        rgb::prepare(py, data, mask, masked_array, nomask)
+    }
+
     #[staticmethod]
     fn coordinates(value: &Bound<'_, PyAny>) -> PyResult<lookup::LookupCoordinates> {
         lookup::coordinates(value)

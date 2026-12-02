@@ -1,5 +1,10 @@
 //! Colorizer RGB/RGBA pass-through semantics, including dtype and channel masks.
-use super::{ColorError, Precision, Sample};
+pub mod alpha;
+pub mod stages;
+use super::{
+    ColorError, Precision, Sample,
+    typed::{Buffer, Scalar, Storage},
+};
 
 /// Input channel encoding; byte input is converted to normalized float32.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -57,118 +62,53 @@ pub fn map_rgb_options(
     if count == 0 && norm && matches!(encoding, RgbEncoding::Float(_)) {
         return Err(ColorError::RgbShape);
     }
-    if channels == 3 && !alpha.is_empty() && alpha.len() != 1 && alpha.len() != count {
-        return Err(ColorError::AlphaShape);
-    }
-    let precision = match encoding {
-        RgbEncoding::Bytes if channels == 4 && masked_array => Precision::F64,
-        RgbEncoding::Bytes => Precision::F32,
-        RgbEncoding::Float(p) => p,
-    };
-    let mut values = Vec::new();
-    let mut masks = Vec::new();
-    values
-        .try_reserve_exact(count)
-        .map_err(|_| ColorError::Capacity)?;
-    masks
-        .try_reserve_exact(count)
-        .map_err(|_| ColorError::Capacity)?;
-    for (i, pixel) in samples.chunks_exact(channels).enumerate() {
-        let mut rgba = [0.; 4];
-        let mut mask = [false; 4];
-        for c in 0..channels {
-            rgba[c] = pixel[c].value;
-            if channels == 4 {
-                mask[c] = pixel[c].masked;
-            }
-        }
-        if channels == 3 {
-            let a = if alpha.is_empty() {
-                1.
-            } else {
-                alpha[if alpha.len() == 1 { 0 } else { i }]
-            };
-            rgba[3] = match encoding {
-                RgbEncoding::Float(p) => p.round(a),
-                RgbEncoding::Bytes => {
-                    if !(0. ..=1.).contains(&a) {
-                        return Err(ColorError::RgbRange);
-                    }
-                    f64::from(super::typed::byte_cast(a * 255.))
+    let mut state = stages::RgbStages::new(samples, channels, encoding, masked_array, vec![count])?;
+    if channels == 3 {
+        let alpha = if alpha.is_empty() {
+            vec![1.]
+        } else {
+            alpha.to_vec()
+        };
+        let (storage, values) = match encoding {
+            RgbEncoding::Float(_) => (
+                Storage::Float(Precision::F64),
+                alpha.iter().map(|v| Scalar::Float(*v)).collect(),
+            ),
+            RgbEncoding::Bytes => {
+                if alpha.iter().any(|v| !(0. ..=1.).contains(v)) {
+                    return Err(ColorError::RgbRange);
                 }
-            };
-        }
-        if matches!(encoding, RgbEncoding::Float(_))
-            && pixel
-                .iter()
-                .any(|value| !value.masked && value.value.is_nan())
-        {
-            rgba = [0.; 4];
-            mask = [false; 4];
-        }
-        values.push(rgba);
-        masks.push(mask);
-    }
-    if let RgbEncoding::Float(_) = encoding {
-        // NumPy reductions propagate unmasked NaN. A masked RGB declaration
-        // first becomes a plain RGB buffer; masked RGBA keeps its channel mask.
-        let mut nan = false;
-        let mut outside = false;
-        for (pixel, mask) in values.iter().zip(&masks) {
-            for c in 0..4 {
-                if !mask[c] {
-                    nan |= pixel[c].is_nan();
-                    outside |= pixel[c] < 0. || pixel[c] > 1.;
-                }
+                (
+                    Storage::Unsigned(8),
+                    alpha
+                        .iter()
+                        .map(|v| Scalar::Integer(i128::from(super::typed::byte_cast(v * 255.))))
+                        .collect(),
+                )
             }
-        }
-        if norm && outside && !nan {
-            return Err(ColorError::RgbRange);
-        }
-        if bytes {
-            let multiply_precision = if channels == 4 && masked_array {
-                Precision::F64
-            } else {
-                precision
-            };
-            for (pixel, mask) in values.iter_mut().zip(&masks) {
-                for (value, masked) in pixel.iter_mut().zip(mask) {
-                    let scaled = if *masked {
-                        *value
-                    } else {
-                        multiply_precision.round(*value * 255.)
-                    };
-                    *value = f64::from(super::typed::byte_cast(scaled));
-                }
-            }
-        }
-    } else if !bytes {
-        for (pixel, mask) in values.iter_mut().zip(&masks) {
-            for (value, masked) in pixel.iter_mut().zip(mask) {
-                if *masked {
-                    continue;
-                }
-                *value = if precision == Precision::F64 {
-                    *value / 255.
-                } else {
-                    f64::from(*value as f32 / 255.)
-                };
-            }
-        }
+        };
+        let shape = if alpha.len() == 1 {
+            vec![]
+        } else {
+            vec![alpha.len()]
+        };
+        state
+            .assign_alpha(&Buffer {
+                storage,
+                values,
+                shape,
+            })
+            .map_err(|_| ColorError::AlphaShape)?;
     }
-    for ((pixel, mask), source) in values
-        .iter_mut()
-        .zip(&mut masks)
-        .zip(samples.chunks_exact(channels))
-    {
-        if source.iter().any(|value| value.masked) {
-            pixel[3] = 0.;
-            mask[3] = false;
-        }
+    state.clear_nan(samples)?;
+    state.validate(norm)?;
+    if matches!(encoding, RgbEncoding::Float(_)) && bytes {
+        state.multiply_bytes();
+        state.restore_multiply(None)?;
+        state.cast_bytes();
+    } else if matches!(encoding, RgbEncoding::Bytes) && !bytes {
+        state.normalize_bytes();
     }
-    Ok(RgbColors {
-        values,
-        masks,
-        precision,
-    })
+    state.source_masks(&samples.iter().map(|v| v.masked).collect::<Vec<_>>())?;
+    Ok(state.colors)
 }

@@ -1,0 +1,27 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-rgb-diagnostics\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "9c82bf271f19752efeeb5e00da03f9e40712a6552aac58e56e78775ff10dd5a5"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-rgb-diagnostics.json",
+    "sha256": "6e5d0c19476c6fd655d71056911162ece17ab074cc84978467ae2ba4529a9deb"
+  },
+  "checks": {
+    "independent_cases": 147,
+    "provider_groups": 4,
+    "static_groups": 4,
+    "core_rgb_aggregates": 1,
+    "source_color_regression_groups": 2,
+    "typed_color_regression_groups": 7,
+    "cpu_strict_clippy": "passed"
+  }
+}
