@@ -11,7 +11,7 @@ fn fused_rounding_cancellation_and_status_are_single_operation() {
         &[-1., -f32::MAX, 0., 0., 0.],
         &mut result32,
     )
-    .unwrap();
+    .unwrap_or_else(|error| panic!("{error:?}"));
     assert_eq!(result32[0].to_bits(), (-2_f32.powi(-26)).to_bits());
     assert_eq!(result32[1], f32::MAX);
     assert_eq!(result32[2].to_bits(), 0);
@@ -23,14 +23,14 @@ fn fused_rounding_cancellation_and_status_are_single_operation() {
     let y64 = f64::from_bits(0x3feffffffc000000);
     assert_eq!(
         evaluate_fma_f64(&[x64], &[y64], &[-1.], &mut result64)
-            .unwrap()
+            .unwrap_or_else(|error| panic!("{error:?}"))
             .bits(),
         0
     );
     assert_eq!(result64[0].to_bits(), (-2_f64.powi(-54)).to_bits());
     assert_eq!(
         evaluate_fma_f64(&[f64::MAX], &[2.], &[-f64::MAX], &mut result64)
-            .unwrap()
+            .unwrap_or_else(|error| panic!("{error:?}"))
             .bits(),
         0
     );
@@ -51,8 +51,18 @@ fn ternary_lengths_and_empty_output_are_checked() {
         );
         assert_eq!(output, [7.]);
     }
-    assert_eq!(evaluate_fma_f64(&[], &[], &[], &mut []).unwrap().bits(), 0);
-    assert_eq!(evaluate_fma_f32(&[], &[], &[], &mut []).unwrap().bits(), 0);
+    assert_eq!(
+        evaluate_fma_f64(&[], &[], &[], &mut [])
+            .unwrap_or_else(|error| panic!("{error:?}"))
+            .bits(),
+        0
+    );
+    assert_eq!(
+        evaluate_fma_f32(&[], &[], &[], &mut [])
+            .unwrap_or_else(|error| panic!("{error:?}"))
+            .bits(),
+        0
+    );
 }
 
 #[test]
@@ -66,13 +76,13 @@ fn ternary_environment_is_thread_local_and_restored_on_errors() {
                     for _ in 0..32 {
                         assert_eq!(
                             evaluate_fma_f64(&[0.], &[f64::INFINITY], &[1.], &mut result)
-                                .unwrap()
+                                .unwrap_or_else(|error| panic!("{error:?}"))
                                 .bits(),
                             8
                         );
                         assert_eq!(
                             evaluate_fma_f32(&[f32::MAX], &[2.], &[-f32::MAX], &mut [0.])
-                                .unwrap()
+                                .unwrap_or_else(|error| panic!("{error:?}"))
                                 .bits(),
                             0
                         );
@@ -87,6 +97,6 @@ fn ternary_environment_is_thread_local_and_restored_on_errors() {
         })
         .collect();
     for handle in handles {
-        handle.join().unwrap();
+        handle.join().unwrap_or_else(|error| panic!("{error:?}"));
     }
 }

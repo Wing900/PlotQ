@@ -12,6 +12,8 @@
 #pragma STDC FENV_ACCESS ON
 #endif
 
+#include "scope.h"
+
 
 enum {
     GX_LN = 1,
@@ -26,20 +28,6 @@ enum {
     GX_LOG1P = 10,
     GX_POWER = 11
 };
-enum {
-    GX_OK = 0,
-    GX_DECLARATION = 1,
-    GX_SAVE_ENV = 2,
-    GX_RESTORE_ENV = 3
-};
-
-static uint32_t status_bits(int flags) {
-    return ((flags & FE_DIVBYZERO) ? 1u : 0u) |
-           ((flags & FE_OVERFLOW) ? 2u : 0u) |
-           ((flags & FE_UNDERFLOW) ? 4u : 0u) |
-           ((flags & FE_INVALID) ? 8u : 0u);
-}
-
 static double evaluate_f64(uint32_t operation, double x, double y) {
     switch (operation) {
     case GX_LN:    return log(x);
@@ -72,29 +60,6 @@ static float evaluate_f32(uint32_t operation, float x, float y) {
     case GX_POWER: return powf(x, y);
     default:      return 0.f;
     }
-}
-
-/* Unary, binary and ternary calls share exactly one environment lifecycle. */
-typedef struct {
-    fenv_t saved;
-    int saved_errno;
-} gx_scope;
-
-static int gx_scope_begin(gx_scope *scope) {
-    scope->saved_errno = errno;
-    if (feholdexcept(&scope->saved) != 0) {
-        errno = scope->saved_errno;
-        return GX_SAVE_ENV;
-    }
-    return GX_OK;
-}
-
-static int gx_scope_finish(gx_scope *scope, uint32_t *flags) {
-    int pending = fetestexcept(FE_ALL_EXCEPT);
-    int restored = fesetenv(&scope->saved);
-    errno = scope->saved_errno;
-    *flags = status_bits(pending);
-    return restored == 0 ? GX_OK : GX_RESTORE_ENV;
 }
 
 #define DEFINE_BATCH(SUFFIX, TYPE)                                               \

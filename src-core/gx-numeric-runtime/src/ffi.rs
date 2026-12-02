@@ -51,7 +51,7 @@ fn validate(
     }
     Ok(())
 }
-fn response(code: i32, flags: u32) -> Result<Status, RuntimeError> {
+pub(crate) fn response(code: i32, flags: u32) -> Result<Status, RuntimeError> {
     match code {
         0 if flags & !15 == 0 => Ok(Status(flags as u8)),
         1 => Err(RuntimeError::Declaration),

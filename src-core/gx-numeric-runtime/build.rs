@@ -1,6 +1,7 @@
 //! Compile the isolated libm/FENV boundary with strict floating evaluation.
 fn main() {
     println!("cargo:rerun-if-changed=native/math.c");
+    println!("cargo:rerun-if-changed=native/scope.h");
     let mut build = cc::Build::new();
     build.file("native/math.c");
     println!("cargo:rerun-if-changed=native/test_environment.c");
