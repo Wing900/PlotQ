@@ -174,3 +174,31 @@ generation, autoscale and lazy queries, remaining derived geometry, scientific
 glyph/rule rendering, invalidation ownership, and C7 removal of old solvers.
 The C8 full GPU-completion matrix has not run. No final 5 ms acceptance, mainline
 merge or push is claimed.
+
+## Numeric locale, calendar components and mathematical rules
+
+- `f1bc86c` carries an explicit locale snapshot through a shared TemplateContext.
+  Numeric `n` fields preserve exact integer inputs and group zero padding before
+  alignment. Five actual locales provide 3040 frozen outputs, including French
+  narrow spaces and Indian grouping; 400 standard declaration cases block the
+  old Python formatter call. The clean CPU wheel passes these checks, prior
+  template/typed-format regressions and 486 date-range policies. Strict CPU
+  clippy passes. Evidence: `native-migration-checks/f1bc86c`.
+- `ab5c513` adds a cache-free UTC calendar component with 2459 independent civil
+  products. It shares epoch parsing with the range policy while preserving their
+  different precisions: date2num/ranges use epoch seconds; num2date preserves
+  fractional epoch microseconds. This component has no public date facade yet.
+  Timezone resources, finer datetime64 epoch units, date formatting and date tick
+  generation remain obligations.
+- `0fc44a2` integrates numeric fractions, overlines and multiplication through
+  iterative syntax/box composition and exact glyph resources. Its 192 official
+  vectors and 168 exact rule-coverage comparisons use the existing TextService
+  and decoration stroke authority. A stale font generation rejects the product
+  while preserving the previous framebuffer. The complete 804-vector fixture
+  includes another 612 mixed-font Engineering cases still under implementation.
+  The clean CPU/text suite passes 118 tests; this does not establish full C4/C7.
+
+Autoscale/lazy-view replacement and typed multivariate/bivariate colors remain
+active implementation work. The final support matrix, removal of old numerical
+routes, complete GPU-completion performance matrix, 5 ms gate and final acceptance
+remain open.
