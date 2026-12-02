@@ -107,3 +107,33 @@ kernels. They precede the LogitLocator commit `b1265b3` and the ongoing font/col
 CPU-session changes. Unconverted routes are still exercised by some product
 tests; passing them does not establish numerical ownership or C7 deletion.
 The final support matrix, GPU-completion measurements and 5 ms gate remain open.
+
+
+## CPU authority, native products and partial static API integration
+
+The integration branch now includes CPU NativeFigureSession ownership, scientific
+font families and plain multiline layout, scalar normalization/LUT/RGB/Image
+conversion, standard camera query and 3D navigation static source patches, and
+native Axis furniture and tick selection. Current milestones:
+
+- `fa41bfc`: standard label/offset, spine extent and title pure solvers; 3504
+  independent cases and 72 actual Artist comparisons. CPU core tests: 103 passed.
+- `76a60e1`: shared native LUT/RGB/Image products; 42 wheel product checks passed.
+  Independent window bridge compilation passes. This commit also closes a
+  previous partial-index mistake: `fa41bfc` referenced color declarations whose
+  implementation files were not yet committed. The failed check is retained.
+- `bf203f3`: standard 3D navigation and custom scale boundary; 78 official event
+  scenarios, four camera facade contracts, nine Rust navigation tests and a real
+  GX arcball/roll/failure-retention/wheel regression passed.
+- `07111f9`: CPU tick selection and declaration adapter; 54 locator, 503 selection
+  and 48 update-provider comparisons passed. Static tick recipes remain pending.
+  Independent CPU/text core suite: 105 passed.
+
+Evidence for independent checks is in `native-migration-checks/07111f9`.
+Agent wheel evidence records exact binary/source hashes and is not relabelled as
+clean-checkout evidence. Source facade patches still replace only selected API
+methods; standard Text, ticker format state, color API, transforms/setters and
+remaining geometry routes are still being migrated. Domain-specific dates and
+category tickers, typed FixedLocator edge cases and builtin format-string edges
+remain explicit compatibility obligations. C0–C9 is not complete. No final
+performance matrix, 5 ms GPU-completion gate, mainline merge or push has occurred.

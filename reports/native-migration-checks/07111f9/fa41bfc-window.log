@@ -1,0 +1,28 @@
+   Compiling numpy v0.30.0
+    Checking half v2.7.1
+    Checking naga v30.0.1
+    Checking wgpu-naga-bridge v30.0.1
+    Checking wgpu-hal v30.0.1
+    Checking wgpu-core-deps-windows-linux-android v30.0.1
+    Checking wgpu-core v30.0.1
+    Checking wgpu v30.0.1
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-python)
+error[E0583]: file not found for module `color_table`
+  --> src-core\gx-python\src\lib.rs:13:1
+   |
+13 | mod color_table;
+   | ^^^^^^^^^^^^^^^^
+   |
+   = help: to create the module `color_table`, create file "src-core\gx-python\src\color_table.rs" or "src-core\gx-python\src\color_table\mod.rs"
+   = note: if there is a `mod color_table` elsewhere in the crate already, import it with `use crate::...` instead
+
+error[E0425]: cannot find type `ImageProfileError` in module `images`
+  --> src-core\gx-python\src\lib.rs:66:68
+   |
+66 |     module.add("ImageProfileError", module.py().get_type::<images::ImageProfileError>())?;
+   |                                                                    ^^^^^^^^^^^^^^^^^ not found in `images`
+
+Some errors have detailed explanations: E0425, E0583.
+For more information about an error, try `rustc --explain E0425`.
+error: could not compile `matplotlib-gx-python` (lib) due to 2 previous errors

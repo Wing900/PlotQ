@@ -34,3 +34,4 @@ tests/fixtures/axis-title-oracle/cases.rs -text
 src-core/gx-engine/src/color/table_reference.rs -text
 src-core/gx-engine/src/color/rgb_reference.rs -text
 reports/native-color-integration-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+reports/native-migration-checks/07111f9/*.log -text whitespace=-blank-at-eof,cr-at-eol

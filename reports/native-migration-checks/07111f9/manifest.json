@@ -1,0 +1,21 @@
+{
+  "checkouts": {
+    "fa41bfc": {
+      "core_text_tests": 103,
+      "window_check": "failed: color_table/ImageProfileError missing in committed tree"
+    },
+    "76a60e1": {
+      "window_check": "passed; color implementation commit closes registration dependencies"
+    },
+    "07111f9": {
+      "core_text_tests": 105
+    }
+  },
+  "scope": "Independent detached worktree and dedicated Cargo target; CARGO_INCREMENTAL=0; locked offline builds. No product or performance gate inferred.",
+  "logs": {
+    "fa41bfc-core.log": "41b7c9d5dead0980891a6410bbde03c90452d5ad846839e548428bce6d75e2ef",
+    "fa41bfc-window.log": "8b1a683c93841ed2209f850a33919865d0945d507b1bb744297e7a4d302432c9",
+    "76a60e1-window.log": "4a24efecf2578dedb454a37d1bd8a9a08d3274128bb6c6a8bdd9034fea6c0caa",
+    "07111f9-core.log": "5e280536cbb3d09b0106b21b276c3a74c98a59b9fe5aea09fd338e4e479ab47e"
+  }
+}
