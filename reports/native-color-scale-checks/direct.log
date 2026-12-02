@@ -1,0 +1,9 @@
+test_automatic_bounds (__main__.ScaleColor.test_automatic_bounds) ... ok
+test_callback_order (__main__.ScaleColor.test_callback_order) ... ok
+test_empty_and_scalar (__main__.ScaleColor.test_empty_and_scalar) ... ok
+test_forward_inverse (__main__.ScaleColor.test_forward_inverse) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.381s
+
+OK

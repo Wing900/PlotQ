@@ -1,0 +1,8 @@
+test_builtin_and_composite (__main__.SharedScale.test_builtin_and_composite) ... ok
+test_empty_and_linear_region (__main__.SharedScale.test_empty_and_linear_region) ... ok
+test_invalid_transform_declaration (__main__.SharedScale.test_invalid_transform_declaration) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.174s
+
+OK

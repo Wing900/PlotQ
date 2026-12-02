@@ -172,6 +172,16 @@ fn norm(dict: &Bound<'_, PyDict>) -> PyResult<NormSpec> {
             gamma: number("gamma")?,
         },
         "log" => NormKind::Log,
+        "log_base" => NormKind::LogBase {
+            base: number("base")?,
+            nonpositive_clip: required(dict, "nonpositive_clip")?.extract()?,
+            masked_input: required(dict, "masked_input")?.extract()?,
+        },
+        "logit" => NormKind::Logit {
+            nonpositive_clip: required(dict, "nonpositive_clip")?.extract()?,
+            masked_input: required(dict, "masked_input")?.extract()?,
+        },
+        "scaled_identity" => NormKind::ScaledIdentity,
         "symlog" => NormKind::SymLog {
             base: number("base")?,
             threshold: number("threshold")?,
@@ -208,6 +218,15 @@ pub(crate) struct ScalarMapping {
 
 #[pymethods]
 impl ScalarMapping {
+    #[staticmethod]
+    fn validate_transform_bounds(low: f64, high: f64) -> PyResult<()> {
+        if low.is_finite() && high.is_finite() {
+            Ok(())
+        } else {
+            Err(color_error(ColorError::TransformBounds))
+        }
+    }
+
     #[staticmethod]
     #[pyo3(signature = (data, mask, alpha, masked_array, bytes=false, norm=true))]
     fn rgb(
@@ -346,6 +365,109 @@ pub(crate) struct ScalarSource {
 
 #[pymethods]
 impl ScalarSource {
+    #[pyo3(signature = (low, high, inverse=false))]
+    fn affine(&self, low: f64, high: f64, inverse: bool) -> PyResult<normalization::Normalized> {
+        if !low.is_finite() || !high.is_finite() {
+            return Err(color_error(ColorError::TransformBounds));
+        }
+        let precision = if inverse {
+            Precision::F64
+        } else {
+            self.source.precision
+        };
+        let samples = self
+            .source
+            .samples
+            .iter()
+            .map(|sample| {
+                let sample = Sample {
+                    precision: if inverse {
+                        Precision::F64
+                    } else {
+                        sample.precision
+                    },
+                    ..*sample
+                };
+                matplotlib_gx_core::color::affine_sample(sample, low, high, inverse, !inverse)
+            })
+            .collect();
+        Ok(normalization::Normalized::samples(samples, precision))
+    }
+    #[pyo3(signature = (config, inverse=false))]
+    fn transform(
+        &self,
+        config: &Bound<'_, PyDict>,
+        inverse: bool,
+    ) -> PyResult<normalization::Normalized> {
+        let kind = norm(config)?.kind;
+        let masked_input = config
+            .get_item("masked_input")?
+            .map(|v| v.extract::<bool>())
+            .transpose()?
+            .unwrap_or(true);
+        let operation = |sample: Sample| kind.transformed(sample, inverse, masked_input);
+        let mut precision = operation(Sample {
+            value: 0.5,
+            masked: false,
+            precision: self.source.precision,
+        })
+        .map_err(color_error)?
+        .precision;
+        if self.source.samples.is_empty()
+            && !masked_input
+            && matches!(kind, NormKind::SymLog { .. })
+        {
+            precision = self.source.precision;
+        }
+        let samples = kind
+            .transformed_batch(&self.source.samples, inverse, masked_input)
+            .map_err(color_error)?;
+        Ok(normalization::Normalized::samples(samples, precision))
+    }
+
+    fn clipped(&self, low: f64, high: f64) -> normalization::Normalized {
+        let samples = self
+            .source
+            .samples
+            .iter()
+            .map(|sample| {
+                let value = if sample.value.is_nan() || low.is_nan() || high.is_nan() {
+                    f64::NAN
+                } else {
+                    sample.value.max(low).min(high)
+                };
+                Sample {
+                    value: sample.precision.round(value),
+                    ..*sample
+                }
+            })
+            .collect();
+        normalization::Normalized::samples(samples, self.source.precision)
+    }
+
+    fn select_domain(
+        &self,
+        data: &Bound<'_, PyAny>,
+        mask: &Bound<'_, PyAny>,
+    ) -> PyResult<normalization::Normalized> {
+        let domain = Source::read(data, mask)?;
+        if domain.samples.len() != self.source.samples.len() {
+            return Err(error("transform output size does not match source"));
+        }
+        let samples = self
+            .source
+            .samples
+            .iter()
+            .zip(domain.samples)
+            .filter_map(|(&sample, transformed)| {
+                (!transformed.masked && transformed.value.is_finite()).then_some(sample)
+            })
+            .collect();
+        Ok(normalization::Normalized::samples(
+            samples,
+            self.source.precision,
+        ))
+    }
     fn lookup<'py>(
         &self,
         py: Python<'py>,

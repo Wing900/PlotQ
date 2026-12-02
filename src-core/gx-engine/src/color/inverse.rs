@@ -1,11 +1,24 @@
 //! Inverse normalization queries use the same resolved declarations as colors.
 use super::{ColorError, NormKind, Precision, ResolvedNorm, Sample};
-use crate::solve::scale::builtin::BuiltinTransform;
 
 impl ResolvedNorm {
     /// Invert a normalized sample. `scalar` retains the scalar affine dtype
     /// convention; array queries follow masked-array promotion rules.
     pub fn inverse(&self, sample: Sample, scalar: bool) -> Result<Sample, ColorError> {
+        if self.spec.kind.scaled()
+            && (!self
+                .spec
+                .kind
+                .transform(self.vmin, Precision::F64)
+                .is_finite()
+                || !self
+                    .spec
+                    .kind
+                    .transform(self.vmax, Precision::F64)
+                    .is_finite())
+        {
+            return Err(ColorError::TransformBounds);
+        }
         let Sample {
             mut value,
             mut masked,
@@ -47,38 +60,11 @@ impl ResolvedNorm {
                 let lo = kind.transform(self.vmin, Precision::F64);
                 let hi = kind.transform(self.vmax, Precision::F64);
                 value = value * (hi - lo) + lo;
-                let transformed = match *kind {
-                    NormKind::Log => {
-                        value = 10_f64.powf(value);
-                        None
-                    }
-                    NormKind::SymLog {
-                        base,
-                        threshold,
-                        scale,
-                    } => Some(
-                        BuiltinTransform::SymLog {
-                            base,
-                            threshold,
-                            linear_scale: scale,
-                        }
-                        .inverse(value),
-                    ),
-                    NormKind::Asinh { width } => {
-                        Some(BuiltinTransform::Asinh { width }.inverse(value))
-                    }
-                    _ => unreachable!("remaining normalization variants are scaled"),
-                };
-                if let Some(result) = transformed {
-                    match result {
-                        Ok(result) => value = result,
-                        Err(_) => {
-                            value = f64::NAN;
-                            masked = true;
-                        }
-                    }
-                }
-                Precision::F64
+                return kind.inverse_transformed(Sample {
+                    value,
+                    masked,
+                    precision: Precision::F64,
+                });
             }
         };
         Ok(Sample {

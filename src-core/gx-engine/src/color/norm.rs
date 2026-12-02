@@ -35,6 +35,24 @@ pub enum NormKind {
     },
     /// Base-10 logarithmic normalization, masking nonpositive data.
     Log,
+    /// A scale-derived logarithm with explicit nonpositive clipping policy.
+    LogBase {
+        /// Logarithm base.
+        base: f64,
+        /// Match the scale's finite -1000 sentinel for nonpositive inputs.
+        nonpositive_clip: bool,
+        /// Masked-array ufuncs preserve domain masks even when clip assigns a sentinel.
+        masked_input: bool,
+    },
+    /// Log-odds normalization derived from a LogitScale.
+    Logit {
+        /// Replace out-of-domain values by finite +/-1000 sentinels.
+        nonpositive_clip: bool,
+        /// Masked-array ufuncs preserve domain masks even when clip assigns a sentinel.
+        masked_input: bool,
+    },
+    /// Identity transform with ScaleNorm finite-domain filtering semantics.
+    ScaledIdentity,
     /// Symmetric logarithmic transform with a linear central region.
     SymLog {
         /// Logarithm base.
@@ -95,6 +113,39 @@ impl NormKind {
     pub(super) fn transform(&self, x: f64, p: Precision) -> f64 {
         match *self {
             Self::Log => p.round(x.log10()),
+            Self::LogBase {
+                base,
+                nonpositive_clip,
+                masked_input,
+            } => {
+                if masked_input && x <= 0. {
+                    f64::NAN
+                } else if nonpositive_clip && x <= 0. {
+                    -1000.
+                } else if base == 10. {
+                    p.round(x.log10())
+                } else if base == 2. {
+                    p.round(x.log2())
+                } else if base == std::f64::consts::E {
+                    p.round(x.ln())
+                } else {
+                    p.round(x.ln()) / base.ln()
+                }
+            }
+            Self::Logit {
+                nonpositive_clip,
+                masked_input,
+            } => {
+                if masked_input && (!(0. ..1.).contains(&x) || x == 0.) {
+                    f64::NAN
+                } else if nonpositive_clip && x <= 0. {
+                    -1000.
+                } else if nonpositive_clip && x >= 1. {
+                    1000.
+                } else {
+                    (x / (1. - x)).log10()
+                }
+            }
             Self::Asinh { width } => (x / width).asinh() * width,
             Self::SymLog {
                 base,
@@ -113,8 +164,28 @@ impl NormKind {
             _ => x,
         }
     }
-    fn scaled(&self) -> bool {
-        matches!(self, Self::Log | Self::Asinh { .. } | Self::SymLog { .. })
+    pub(super) fn transformed_precision(&self, source: Precision) -> Precision {
+        if matches!(
+            self,
+            Self::SymLog { .. } | Self::Asinh { .. } | Self::Logit { .. }
+        ) || matches!(self, Self::LogBase { base, .. } if *base != 2. && *base != 10. && *base != std::f64::consts::E)
+        {
+            Precision::F64
+        } else {
+            source
+        }
+    }
+
+    pub(super) fn scaled(&self) -> bool {
+        matches!(
+            self,
+            Self::Log
+                | Self::LogBase { .. }
+                | Self::Logit { .. }
+                | Self::ScaledIdentity
+                | Self::Asinh { .. }
+                | Self::SymLog { .. }
+        )
     }
 }
 
@@ -255,7 +326,7 @@ impl ResolvedNorm {
         } = kind
         {
             if self.spec.clip {
-                value = clip(value, self.vmin, self.vmax);
+                value = p.round(clip(value, self.vmin, self.vmax));
             }
             let descending = edges[0] > edges[edges.len() - 1];
             let bin = (if descending {
@@ -309,7 +380,7 @@ impl ResolvedNorm {
             output_precision = p;
         } else {
             if self.spec.clip {
-                value = clip(value, self.vmin, self.vmax);
+                value = p.round(clip(value, self.vmin, self.vmax));
             }
             let (lo, hi) = if kind.scaled() {
                 value = kind.transform(value, p);
@@ -320,13 +391,19 @@ impl ResolvedNorm {
             } else {
                 (self.vmin, self.vmax)
             };
-            let result_precision =
-                if matches!(kind, NormKind::SymLog { .. } | NormKind::Asinh { .. }) {
-                    Precision::F64
-                } else {
-                    p
-                };
-            value = result_precision.round(result_precision.round(value - lo) / (hi - lo));
+            let result_precision = kind.transformed_precision(p);
+            value = affine_sample(
+                Sample {
+                    value,
+                    masked,
+                    precision: result_precision,
+                },
+                lo,
+                hi,
+                false,
+                false,
+            )
+            .value;
             if let NormKind::Power { gamma } = *kind
                 && value > 0.
             {
@@ -351,4 +428,25 @@ fn clip(value: f64, low: f64, high: f64) -> f64 {
     } else {
         value.max(low).min(high)
     }
+}
+
+/// Affine transformed-coordinate stage, including reversed and zero-width domains.
+/// Degenerate raw-domain behavior is handled by the owning normalization first.
+pub fn affine_sample(
+    mut sample: Sample,
+    low: f64,
+    high: f64,
+    inverse: bool,
+    mask_invalid: bool,
+) -> Sample {
+    let p = sample.precision;
+    sample.value = if inverse {
+        p.round(low + p.round(sample.value * (high - low)))
+    } else {
+        p.round(p.round(sample.value - low) / (high - low))
+    };
+    if mask_invalid {
+        sample.masked |= !sample.value.is_finite();
+    }
+    sample
 }

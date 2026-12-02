@@ -1,0 +1,32 @@
+{
+  "direct": {
+    "exit_code": 0,
+    "script": "native_color_scale.py",
+    "site": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\color-scale-site"
+  },
+  "shared": {
+    "exit_code": 0,
+    "script": "native_scale_transforms.py",
+    "site": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\color-scale-site"
+  },
+  "static": {
+    "exit_code": 0,
+    "script": "native_color_scale_source.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-scale\\site-v7"
+  },
+  "color-regression": {
+    "exit_code": 0,
+    "script": "native_color_source_facade.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-scale\\site-v7"
+  },
+  "gx_wheel": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-native\\output\\color-scale-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "c127fdf482e93a25e89a4776d8df3ab007c518f929f299f57f63a50faa3b2608",
+  "fixture_sha256": "34d582bf3aa24ccaee80b785514ede570b5ec50e02e22cecd2167abcff56fc89",
+  "fixed_scale_api_cases": 456,
+  "fixed_prior_color_api_cases": 106,
+  "shared_vector_cases": 72,
+  "shared_empty_linear_cases": 12,
+  "source_manifest": "source-build.json",
+  "core": "cargo test --locked -p matplotlib-gx-core --lib color:: \u2014 4 passed",
+  "clippy": "CPU bridge --no-deps -D warnings passed"
+}

@@ -11,6 +11,19 @@ pub(crate) struct Normalized {
 }
 
 impl Normalized {
+    pub(super) fn samples(samples: Vec<Sample>, empty_precision: Precision) -> Self {
+        let precision = samples
+            .first()
+            .map_or(empty_precision, |sample| sample.precision);
+        Self {
+            values: samples.into_iter().map(Lookup::Normalized).collect(),
+            precision,
+            integer: false,
+            query: None,
+            mask_query: None,
+        }
+    }
+
     pub(super) fn create(
         source: &Source,
         config: &Bound<'_, PyDict>,
@@ -38,6 +51,18 @@ impl Normalized {
         } else {
             spec.resolve(&source.samples).map_err(color_error)?
         };
+        if inverse {
+            resolved
+                .inverse(
+                    Sample {
+                        value: 0.,
+                        masked: false,
+                        precision: source.precision,
+                    },
+                    scalar,
+                )
+                .map_err(color_error)?;
+        }
         let values = source
             .samples
             .iter()
@@ -57,7 +82,23 @@ impl Normalized {
                 Lookup::Normalized(sample) => Some(sample.precision),
                 _ => None,
             })
-            .unwrap_or(source.precision);
+            .unwrap_or_else(|| {
+                let sample = Sample {
+                    value: 0.5,
+                    masked: false,
+                    precision: source.precision,
+                };
+                if inverse {
+                    resolved
+                        .inverse(sample, scalar)
+                        .map_or(source.precision, |sample| sample.precision)
+                } else {
+                    match resolved.map(sample) {
+                        Lookup::Normalized(sample) => sample.precision,
+                        _ => source.precision,
+                    }
+                }
+            });
         Ok(Self {
             values,
             precision,
@@ -70,6 +111,10 @@ impl Normalized {
 
 #[pymethods]
 impl Normalized {
+    fn len(&self) -> usize {
+        self.values.len()
+    }
+
     fn query_values<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyAny>> {
         if self.query.is_none() {
             let number = |value: &Lookup| match value {

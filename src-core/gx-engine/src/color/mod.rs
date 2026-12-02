@@ -2,11 +2,11 @@
 //!
 //! Numeric dtype, the mask and integer colormap indices are independent inputs.
 //! Renderers convert these straight colors to their target encoding afterwards.
-mod lut;
 mod inverse;
+mod lut;
+mod norm;
 #[cfg(test)]
 mod norm_query_reference;
-mod norm;
 pub mod rgb;
 #[cfg(test)]
 mod rgb_reference;
@@ -15,11 +15,12 @@ pub mod table;
 mod table_reference;
 #[cfg(test)]
 mod tests;
+mod transform;
 
 /// IEEE binary16 storage shared with the NumPy bridge.
 pub use half::f16 as Float16;
 pub use lut::{ColorLut, Lookup};
-pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample};
+pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample, affine_sample};
 
 #[derive(Clone, Debug, PartialEq)]
 /// Validation or allocation failure before publishing a mapped color buffer.

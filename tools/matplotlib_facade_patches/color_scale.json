@@ -1,0 +1,8 @@
+{
+  "file": "matplotlib/colors.py",
+  "methods": {
+    "_make_norm_from_scale.ScaleNorm.__call__": "from matplotlib_gx.facade_color_scale import call\nreturn call(self, value, clip)",
+    "_make_norm_from_scale.ScaleNorm.inverse": "from matplotlib_gx.facade_color_scale import inverse\nreturn inverse(self, value)",
+    "_make_norm_from_scale.ScaleNorm.autoscale_None": "from matplotlib_gx.facade_color_scale import autoscale_none\nreturn autoscale_none(self, A, base_norm_cls)"
+  }
+}
