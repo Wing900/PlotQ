@@ -1,0 +1,7 @@
+# Native locale expansion resources
+
+The native date locale compiler builds opaque-byte templates for short date/time, combined and long-date expansions from fixed metadata observations. It matches calendar field products and shared literal bytes across diverse fixed dates, then returns one immutable ASCII-directive template. It uses the existing calendar formatter for field products, preserves literal percent escaping, and validates every metadata observation. The search retains predecessor states and avoids recursive growth with template length.
+
+Independent Windows CPython observations supply 24 fixed metadata dates per locale across year width, all months, weekdays and all hours. Six locales yield 144 probe records with five expansions each. A separate 4,320-query corpus includes year 1/1899/1900/2024/9999, AM/PM boundaries, randomized dates and combined expansion patterns. All pass using the new raw-byte formatter. Core no-default strict Clippy passes. Capture tools/date_locale_oracle.py and run cargo test -p matplotlib-gx-core --lib --no-default-features solve::date::locale::tests --locked --offline; hashes are in native-date-locale-oracle.json.
+
+The captured names reuse the independently frozen raw resource corpus. Metadata preparation is separate from user date queries; no user query calls datetime.strftime. This commit supplies the native compiler. Python resource ingestion, locale encoding/error transport, figure ownership, and public date source activation remain ongoing.

@@ -1,0 +1,12 @@
+{
+  "probes": 144,
+  "cases": 4320,
+  "fixtures": {
+    "locale_pattern_probes.rs": "fce86faf97d796d4c5b0bf9c53efc5dfbf786e808c85935c5ce2df57b85ea2dd",
+    "locale_pattern_reference.rs": "793311ea19dede587597fe0df446569a5bf4947ccb77ac2ac7d4719531341c00",
+    "format_bytes_locales.rs": "7c574a4518dc98cfc6b90d895feb7afc7c137b1250bdf8fb4b2ca9cb5a53aca0"
+  },
+  "ctype": "Chinese (Simplified)_China.936",
+  "encoding": "mbcs",
+  "scope": "Fixed metadata probes and independent expansion queries; no native code imported"
+}

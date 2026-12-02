@@ -1,6 +1,7 @@
 //! Calendar and timezone products from ordinal inputs, without a cache owner.
 const MICROS_PER_DAY: i128 = 86_400_000_000;
 pub mod format;
+pub mod locale;
 mod timezone;
 #[cfg(test)]
 mod zoned_tests;

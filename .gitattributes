@@ -100,3 +100,6 @@ src-core/gx-engine/src/solve/date/format_bytes_locales.rs -text
 src-core/gx-engine/src/solve/date/format_bytes_reference.rs -text
 
 src-core/gx-engine/src/numeric/transcendental/half_double_cast_reference.bin binary
+
+src-core/gx-engine/src/solve/date/locale_pattern_probes.rs -text
+src-core/gx-engine/src/solve/date/locale_pattern_reference.rs -text
