@@ -48,3 +48,4 @@ reports/native-color-scale-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
 tests/fixtures/range-setter-facade.json -text
 tests/fixtures/date-range.json -text
 tests/fixtures/aspect3d-facade.json -text
+src-core/gx-engine/src/solve/axis/integer_format_reference.rs -text

@@ -311,7 +311,7 @@ pub fn format_number(
             }
         }
         '\0' if integer.is_some() && spec.precision.is_none() => {
-            integer.ok_or_else(invalid)?.to_string()
+            integer.ok_or_else(invalid)?.unsigned_abs().to_string()
         }
         'f' | 'F' | '%' => {
             let n = if spec.kind == '%' {
@@ -390,6 +390,22 @@ pub fn format_number(
         body = grouped(&body, separator, if base { 4 } else { 3 });
     }
     spec.pad(body, sign, prefix)
+}
+
+#[cfg(test)]
+mod integer_sign_tests {
+    use super::format_number;
+
+    #[test]
+    fn implicit_integer_presentation_matches_python() {
+        for &(value, specification, expected) in include!("integer_format_reference.rs") {
+            assert_eq!(
+                format_number(value as f64, Some(value), specification).unwrap(),
+                expected,
+                "value={value}, specification={specification:?}"
+            );
+        }
+    }
 }
 
 fn string_format(text: &str, specification: &str) -> Result<String, AxisError> {
