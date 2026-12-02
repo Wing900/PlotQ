@@ -19,6 +19,11 @@
           "end_line": 455,
           "source_sha256": "bbf725f6d310f594d3a8e03fc500cea8ce712478197bf544ed271cea835c9978"
         },
+        "Axes3D.apply_aspect": {
+          "line": 457,
+          "end_line": 472,
+          "source_sha256": "23851fde2ac5b91200aa7a06e4032ba47c3197fc731a62aafc60fdada8f79cab"
+        },
         "Axes3D.view_init": {
           "line": 1265,
           "end_line": 1340,
@@ -184,6 +189,26 @@
           "line": 416,
           "end_line": 601,
           "source_sha256": "4c79896b10ada77680332682d777c57902f6c7031e324e1e4758c58b29360366"
+        },
+        "Text._get_wrap_line_width": {
+          "line": 729,
+          "end_line": 753,
+          "source_sha256": "c3d3578b3cdc495f0cf825c0cfa2d7552ec921110ff78cae9b3774836f8aa64a"
+        },
+        "Text._get_dist_to_box": {
+          "line": 755,
+          "end_line": 776,
+          "source_sha256": "e423bcf6419645899a8f01537fb76ae89632edc3c10da73d52c61f088be58b58"
+        },
+        "Text._get_rendered_text_width": {
+          "line": 778,
+          "end_line": 787,
+          "source_sha256": "b1938dafa31be51333739538f8796273d32c4f023efb9a893f47082908fbb936"
+        },
+        "Text._get_wrapped_text": {
+          "line": 789,
+          "end_line": 838,
+          "source_sha256": "c75b1f2e6f18853cf5ae2b3691478b771108c6255fb146fc32f12409ea6fc15f"
         }
       }
     },

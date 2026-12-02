@@ -13,6 +13,6 @@
 
 对应工具为 `public_text_layout_check.py`、`public_text_draw_check.py`、`cpu_text_authority_check.py`。报告 `native-public-text-layout-static.json`、`native-public-text-draw-static.json` 与 `native-public-text-facade-build.json` 记录独立 oracle / binary / 静态 source 构建身份。测试环境原样解包两份 wheel，最终像素证据没有 provider overlay。
 
-自动换行原生模块与 CPU callback bridge 已通过 42 组词分割/候选测量顺序对照及 42 组边界几何对照，包含空词、显式换行、NaN/Inf 可用宽度、原异常对象传递和 callback 内 reentrant close。PyO3 receiver 与 Figure borrow 在调用用户测量前均释放。recipe 暂为 `text_wrap.json.pending`，尚未在静态发行 wheel 中启用；此项不可标记完成。
+自动换行原生模块与 CPU callback bridge 已通过 42 组词分割/候选测量顺序对照及 42 组边界几何对照，包含空词、显式换行、NaN/Inf 可用宽度、原异常对象传递和 callback 内 reentrant close。PyO3 receiver 与 Figure borrow 在调用用户测量前均释放。recipe 已启用为 `text_wrap.json`，实际重建 Matplotlib 3.11.2+gx.6 wheel 后通过标准 Text 方法对照独立官方冻结 oracle，同 84 组与 callback 契约全部通过。构建 SHA 与 oracle 身份见 `native-public-text-wrap-static.json`。
 
-剩余：静态 wrap 整合、GX arbitrary-angle scientific glyph 绘制、Logit/Eng 新数学产物、typed tick 完整 static cutover、FigureInputs Font-domain 产品失效接线与其余 C7 热路径。
+剩余：GX arbitrary-angle scientific glyph 绘制、Logit/Eng 新数学产物、typed tick 完整 static cutover、FigureInputs Font-domain 产品失效接线与其余 C7 热路径。

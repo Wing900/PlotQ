@@ -14,7 +14,7 @@ from matplotlib_facade_build import resolve_symbol
 
 TARGETS = {
     'mpl_toolkits/mplot3d/axes3d.py': {
-        'Axes3D': ['__init__', 'get_proj', 'set_box_aspect', 'view_init', '_on_move',
+        'Axes3D': ['__init__', 'apply_aspect', 'get_proj', 'set_box_aspect', 'view_init', '_on_move',
                    'drag_pan', '_calc_coord', '_get_camera_loc', '_set_view_from_bbox',
                    '_zoom_data_limits', '_scale_axis_limits', '_set_lims_from_transformed'],
     },
@@ -30,7 +30,8 @@ TARGETS = {
     },
     'matplotlib/axes/_base.py': {'_AxesBase': ['_update_title_position', 'apply_aspect', '_unstale_viewLim', 'autoscale_view']},
     'matplotlib/spines.py': {'Spine': ['get_window_extent']},
-    'matplotlib/text.py': {'Text': ['_get_layout']},
+    'matplotlib/text.py': {'Text': ['_get_layout', '_get_wrapped_text',
+        '_get_wrap_line_width', '_get_dist_to_box', '_get_rendered_text_width']},
     'matplotlib/colors.py': {
         'Colormap': ['__call__', '_get_rgba_and_mask', '_update_lut_extremes'],
         'ListedColormap': ['_init'],

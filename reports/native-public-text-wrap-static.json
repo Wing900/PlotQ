@@ -1,0 +1,11 @@
+{
+  "static_source": true,
+  "wrap_cases": 42,
+  "geometry_cases": 42,
+  "callback_order": true,
+  "callback_error_identity": true,
+  "reentrant_close": true,
+  "matplotlib_wheel": "matplotlib-3.11.2+gx.6-cp312-cp312-win_amd64.whl",
+  "matplotlib_sha256": "1b8f02b881f6426e54d00dcba3d877f4b064dcafab9d1ab5e61bf7627f89c546",
+  "oracle_sha256": "e05254984a66182aa2f2fb3d6b870bd43bc030672c563773e4de260ac6e18f26"
+}
