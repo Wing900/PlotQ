@@ -1,0 +1,63 @@
+{
+  "numpy": "2.5.4",
+  "cases": 196664,
+  "sha256": "27e7bf15bf19d6188402333bcc24ebca191367f5f31e550ab3e43aa695ceafa5",
+  "dispatch": {
+    "log": {
+      "ee": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "ff": {
+        "current": "X86_V3",
+        "available": "X86_V3 baseline(X86_V2)"
+      },
+      "dd": {
+        "current": "X86_V3",
+        "available": "X86_V3 baseline(X86_V2)"
+      }
+    },
+    "log2": {
+      "ee": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "ff": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "dd": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      }
+    },
+    "log10": {
+      "ee": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "ff": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "dd": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      }
+    },
+    "exp": {
+      "ee": {
+        "current": "baseline(X86_V2)",
+        "available": "baseline(X86_V2)"
+      },
+      "ff": {
+        "current": "X86_V3",
+        "available": "X86_V3 baseline(X86_V2)"
+      },
+      "dd": {
+        "current": "X86_V3",
+        "available": "X86_V3 baseline(X86_V2)"
+      }
+    }
+  }
+}

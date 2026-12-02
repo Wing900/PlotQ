@@ -7,6 +7,10 @@ pub use runtime::RuntimeError;
 /// Source functions whose scalar, contiguous and strided loops match the runtime.
 #[derive(Clone, Copy, Debug)]
 pub enum Operation {
+    /// Binary logarithm with verified source loops.
+    Log2,
+    /// Decimal logarithm with verified source loops.
+    Log10,
     /// Binary exponential.
     Exp2,
     /// Hyperbolic sine.
@@ -17,6 +21,8 @@ pub enum Operation {
 impl Operation {
     fn native(self) -> runtime::Operation {
         match self {
+            Self::Log2 => runtime::Operation::Log2,
+            Self::Log10 => runtime::Operation::Log10,
             Self::Exp2 => runtime::Operation::Exp2,
             Self::Sinh => runtime::Operation::Sinh,
             Self::Asinh => runtime::Operation::Asinh,
@@ -25,6 +31,8 @@ impl Operation {
     /// Original NumPy operation name used by the host error publisher.
     pub const fn name(self) -> &'static str {
         match self {
+            Self::Log2 => "log2",
+            Self::Log10 => "log10",
             Self::Exp2 => "exp2",
             Self::Sinh => "sinh",
             Self::Asinh => "arcsinh",
@@ -85,3 +93,6 @@ pub fn evaluate_f16(
 }
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod log_reference_tests;

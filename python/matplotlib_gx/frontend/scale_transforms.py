@@ -59,6 +59,12 @@ def _native_non_affine(transform, values):
     if type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform):
         from .scale_stages import asinh
         return asinh(transform, values, inverse=inverse)
+    if type(transform) is scale.LogTransform and transform.base in (2, 10):
+        from .logarithmic_stages import log
+        return log(transform, values)
+    if type(transform) is scale.InvertedLogTransform and transform.base == 2:
+        from .logarithmic_stages import inverse_binary
+        return inverse_binary(values)
     spec = _declaration(transform, masked_input=masked)
     if (type(transform) is scale.InvertedSymmetricalLogTransform
             and 'inverted' in vars(transform)):

@@ -5,9 +5,12 @@ from .numeric_diagnostics import publish
 from .scale_stages import binary
 
 
-def _wrap(data, mask, first, second=None):
+def _wrap(data, mask, first, second=None, *, scalar=True):
     if not data.ndim:
-        return np.ma.masked if bool(mask) else data[()]
+        if bool(mask):
+            return np.ma.masked
+        if scalar:
+            return data[()]
     result = data.view(np.ma.core.get_masked_subclass(first, second))
     source = first if isinstance(first, np.ma.MaskedArray) else second
     if source is not None:

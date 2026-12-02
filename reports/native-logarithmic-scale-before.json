@@ -1,0 +1,648 @@
+{
+  "cases": 4032,
+  "failures": 2831,
+  "groups": {
+    "log/False/bits": 48,
+    "log/False/fill": 332,
+    "log/False/bits,fill": 172,
+    "log/False/bits,dtype": 48,
+    "log/False/bits,dtype,fill": 96,
+    "log/False/bits,dtype,type": 48,
+    "log/False/dtype": 24,
+    "log/False/dtype,fill": 48,
+    "log/True/fill": 252,
+    "log/True/bits,events": 52,
+    "log/True/bits,events,fill": 76,
+    "log/True/bits": 182,
+    "log/True/bits,fill": 188,
+    "log/True/events": 96,
+    "log/True/bits,dtype": 24,
+    "log/True/bits,dtype,fill": 48,
+    "log/True/bits,dtype,type": 24,
+    "log/True/dtype": 16,
+    "log/True/dtype,fill": 32,
+    "log/True/bits,dtype,events": 8,
+    "log/True/bits,dtype,events,fill": 16,
+    "log/True/bits,dtype,events,type": 8,
+    "log/True/events,fill": 60,
+    "log/False/fill,mask": 8,
+    "log/False/bits,fill,mask": 16,
+    "log/False/bits,dtype,error,fill,mask,nomask,shape,type": 6,
+    "symlog/False/fill": 90,
+    "symlog/False/bits,fill": 70,
+    "symlog/False/bits,events": 8,
+    "symlog/False/bits": 22,
+    "symlog/False/events": 4,
+    "symlog/False/bits,events,fill": 8,
+    "symlog/False/dtype": 8,
+    "symlog/False/bits,dtype": 8,
+    "symlog/False/bits,dtype,type": 4,
+    "symlog/False/error": 4,
+    "symlog/True/bits": 34,
+    "symlog/True/bits,fill": 64,
+    "symlog/True/fill": 76,
+    "symlog/True/bits,events": 20,
+    "symlog/True/bits,events,fill,mask": 16,
+    "symlog/True/bits,events,fill": 12,
+    "symlog/True/events": 8,
+    "symlog/True/bits,dtype": 12,
+    "symlog/True/bits,dtype,type": 6,
+    "symlog/True/dtype": 8,
+    "symlog/True/bits,dtype,error,events,fill,mask,nomask,shape,type": 4,
+    "symlog/True/error": 4,
+    "logit/False/fill": 148,
+    "logit/False/bits,fill": 18,
+    "logit/False/bits,dtype": 16,
+    "logit/False/bits,dtype,type": 8,
+    "logit/False/dtype": 8,
+    "logit/False/bits": 7,
+    "logit/False/bits,fill,mask": 1,
+    "logit/True/events": 14,
+    "logit/True/bits": 38,
+    "logit/True/bits,events,mask": 22,
+    "logit/True/bits,events": 6,
+    "logit/True/bits,dtype,error,fill,mask,nomask,shape,type": 108,
+    "logit/True/error": 12,
+    "logit/True/dtype": 4,
+    "logit/True/bits,dtype,error,events,fill,mask,nomask,shape,type": 2,
+    "logit/False/fill,mask": 1
+  },
+  "examples": [
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "vector",
+        "mask": "plain"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "00fe00fc00c000bc0000003c573ea542",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": true,
+        "type": "ndarray",
+        "fill": "None"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "007e00fc00c000bc0000003c573ea542",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": true,
+        "type": "ndarray",
+        "fill": "None"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "vector",
+        "mask": "none"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c00c000bc0000003c573ea542",
+        "mask": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c00c000bc0000003c573ea542",
+        "mask": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "vector",
+        "mask": "partial"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c00c000bc0000003c573ea542",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c003c00bc003c003c003ca542",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "strided",
+        "mask": "none"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          4
+        ],
+        "bits": "a542003c00bc003c",
+        "mask": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          4
+        ],
+        "bits": "a542003c00bc003c",
+        "mask": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "strided",
+        "mask": "partial"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          4
+        ],
+        "bits": "a542003c00bc003c",
+        "mask": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          4
+        ],
+        "bits": "003c003c003c003c",
+        "mask": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "empty",
+        "mask": "none"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          0
+        ],
+        "bits": "",
+        "mask": [],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          0
+        ],
+        "bits": "",
+        "mask": [],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": false,
+        "shape": "empty",
+        "mask": "partial"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          0
+        ],
+        "bits": "",
+        "mask": [],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          0
+        ],
+        "bits": "",
+        "mask": [],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": true,
+        "shape": "vector",
+        "mask": "plain"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "00fe00fe00fc00ce004c007c007e017e",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": true,
+        "type": "ndarray",
+        "fill": "None"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "007e007e00fc00ce004c007c007e017c",
+        "mask": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": true,
+        "type": "ndarray",
+        "fill": "None"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": true,
+        "shape": "vector",
+        "mask": "none"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c003c00ce004c007c007e017e",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c003c00ce004c007c007e017c",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": true,
+        "shape": "vector",
+        "mask": "partial"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c003c00ce004c007c007e017e",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "1e+20"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [
+          8
+        ],
+        "bits": "003c003c003c00ce003c007c003c017c",
+        "mask": [
+          true,
+          true,
+          true,
+          false,
+          true,
+          false,
+          true,
+          false
+        ],
+        "nomask": false,
+        "type": "MaskedArray",
+        "fill": "7.0"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": true,
+        "shape": "scalar",
+        "mask": "plain"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [],
+        "bits": "017e",
+        "mask": false,
+        "nomask": true,
+        "type": "float16",
+        "fill": "None"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [],
+        "bits": "017c",
+        "mask": false,
+        "nomask": true,
+        "type": "float16",
+        "fill": "None"
+      }
+    },
+    {
+      "case": {
+        "transform": [
+          "log",
+          2.0,
+          "mask"
+        ],
+        "inverse": false,
+        "dtype": "float16",
+        "extreme": true,
+        "shape": "scalar",
+        "mask": "none"
+      },
+      "actual": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [],
+        "bits": "017e",
+        "mask": false,
+        "nomask": true,
+        "type": "float16",
+        "fill": "None"
+      },
+      "expected": {
+        "events": [],
+        "dtype": "float16",
+        "shape": [],
+        "bits": "017c",
+        "mask": false,
+        "nomask": true,
+        "type": "float16",
+        "fill": "None"
+      }
+    }
+  ]
+}

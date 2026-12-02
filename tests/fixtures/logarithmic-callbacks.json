@@ -1,0 +1,1650 @@
+[
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "ignore",
+            "over": "ignore",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "ignore",
+            "over": "ignore",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          true,
+          true,
+          true
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ],
+        [
+          "underflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "007c00000044",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "11.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float16",
+      "masked": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          6,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ff7bfffb0040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000000000000000",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000000000000000",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          true,
+          true,
+          true
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "0000807f0000000000008040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "11.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float32",
+      "masked": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffff7f7fffff7fff00000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000000000000000000000000000000000000000",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          false,
+          false
+        ],
+        "fill": "None",
+        "type": "ndarray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": false,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "observe"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "policy"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "ignore",
+        "over": "ignore",
+        "under": "ignore",
+        "invalid": "ignore"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "data"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "000000000000000000000000000000000000000000000000",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "mask"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          true,
+          true,
+          true
+        ],
+        "fill": "7.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "fill"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": null,
+      "result": {
+        "bits": "000000000000f07f00000000000000000000000000001040",
+        "mask": [
+          false,
+          true,
+          false
+        ],
+        "fill": "11.0",
+        "type": "MaskedArray"
+      },
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  },
+  {
+    "case": {
+      "dtype": "float64",
+      "masked": true,
+      "action": "raise"
+    },
+    "expected": {
+      "events": [
+        [
+          "overflow",
+          2,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          }
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "log callback stopped"
+      ],
+      "result": null,
+      "policy": {
+        "divide": "call",
+        "over": "call",
+        "under": "call",
+        "invalid": "call"
+      },
+      "input": "ffffffffffffef7fffffffffffffefff0000000000000040",
+      "input_mask": [
+        false,
+        true,
+        false
+      ]
+    }
+  }
+]

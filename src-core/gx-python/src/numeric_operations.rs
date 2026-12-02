@@ -24,6 +24,8 @@ pub(crate) fn numeric_unary<'py>(
     operation: &str,
 ) -> PyResult<Query<'py>> {
     let operation = match operation {
+        "log2" => Operation::Log2,
+        "log10" => Operation::Log10,
         "exp2" => Operation::Exp2,
         "sinh" => Operation::Sinh,
         "arcsinh" => Operation::Asinh,
