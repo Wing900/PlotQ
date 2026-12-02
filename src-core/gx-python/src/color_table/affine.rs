@@ -273,30 +273,13 @@ impl AffineArray {
         Ok(event(status))
     }
     #[staticmethod]
+    #[pyo3(signature = (high, low, scalar=true))]
     fn difference<'py>(
         py: Python<'py>,
         high: &Bound<'py, PyAny>,
         low: &Bound<'py, PyAny>,
+        scalar: bool,
     ) -> PyResult<ScalarResult<'py>> {
-        let high = operand(high)?;
-        let low = operand(low)?;
-        let storage = high.storage.promoted(low.storage);
-        let p = precision(storage)?;
-        let result = affine::assignment(
-            BinaryOperation::Subtract,
-            p,
-            p,
-            high.values[0].float(),
-            low.values[0].float(),
-        );
-        let buffer = Buffer {
-            storage,
-            shape: vec![],
-            values: vec![Scalar::Float(result.value)],
-        };
-        Ok((
-            numeric::query(py, &buffer)?,
-            ("scalar subtract", result.flags.bits(), 0),
-        ))
+        super::difference::subtract(py, high, low, scalar)
     }
 }

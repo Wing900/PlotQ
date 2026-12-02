@@ -1,0 +1,7732 @@
+[
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        127,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "array"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "array"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        127,
+        "array"
+      ],
+      "low": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "low": [
+        "int8",
+        127,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "low": [
+        "int8",
+        127,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        -128,
+        "array"
+      ],
+      "low": [
+        "int8",
+        127,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int8",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int8",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int8",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int8",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int8",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        128,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 128 out of bounds for int8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        255,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint8",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint8",
+        "value": 255
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint8",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        256,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 256 out of bounds for uint8"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "low": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        -32768,
+        "array"
+      ],
+      "low": [
+        "int16",
+        32767,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int16",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int16",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int16",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int16",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int16",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        32768,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 32768 out of bounds for int16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        65535,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint16",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint16",
+        "value": 65535
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint16",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        65536,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python integer 65536 out of bounds for uint16"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "low": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        -2147483648,
+        "array"
+      ],
+      "low": [
+        "int32",
+        2147483647,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int32",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int32",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int32",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int32",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int32",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        2147483648,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        4294967295,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint32",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint32",
+        "value": 4294967295
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint32",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        4294967296,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "Python int too large to convert to C long"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "low": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        -9223372036854775808,
+        "array"
+      ],
+      "low": [
+        "int64",
+        9223372036854775807,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int64",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int64",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int64",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "int64",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        9223372036854775808,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        0,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        18446744073709551615,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "uint64",
+        1,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        1,
+        "scalar"
+      ],
+      "low": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "uint64",
+        "value": 18446744073709551615
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "uint64",
+        2,
+        "array"
+      ],
+      "low": [
+        "int",
+        18446744073709551616,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "OverflowError",
+        "int too big to convert"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "array"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "array"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        65504.0,
+        "array"
+      ],
+      "low": [
+        "float16",
+        -65504.0,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float16",
+        Infinity,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "array"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "array"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        3.4028234663852886e+38,
+        "array"
+      ],
+      "low": [
+        "float32",
+        -3.4028234663852886e+38,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float32",
+        Infinity,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in scalar subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in scalar subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "array"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "array"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "overflow encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        1.7976931348623157e+308,
+        "array"
+      ],
+      "low": [
+        "float64",
+        -1.7976931348623157e+308,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "overflow encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "low": [
+        "float64",
+        Infinity,
+        "array"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        1e+308,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        -1e+308,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        1e+308,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        -1e+308,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        1e+308,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        -1e+308,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": Infinity
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "low": [
+        "float",
+        Infinity,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "value": NaN
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": -20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": -20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": -20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": 27670116110564327423
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": 27670116110564327423
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        18446744073709551615,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -9223372036854775808,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "object",
+        "value": 27670116110564327423
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 0
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 0
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        0,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": 0
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -129,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -128,
+        "scalar"
+      ],
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -129,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -128,
+        "scalar"
+      ],
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  },
+  {
+    "spec": {
+      "high": [
+        "int",
+        -129,
+        "scalar"
+      ],
+      "low": [
+        "int",
+        -128,
+        "scalar"
+      ],
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "int64",
+        "value": -1
+      },
+      "warnings": []
+    }
+  }
+]

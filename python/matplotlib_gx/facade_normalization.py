@@ -69,7 +69,7 @@ def power(norm, value, clip=None):
             result = _clipped(result, low, high)
         owner = _native.ColorTable.affine_values(result.data)
         publish([owner.step(_operand(owner, low, type(low) in (int, float)), 'subtract')])
-        span, status = owner.difference(np.asarray(high), np.asarray(low))
+        span, status = owner.difference(high, low, not isinstance(high, np.ndarray) and not isinstance(low, np.ndarray))
         python_span = type(low) in (int, float) and type(high) in (int, float)
         if not python_span:
             publish([status])
@@ -95,7 +95,7 @@ def power_inverse(norm, value):
     exponent = _operand(powered, reciprocal, mode.startswith('python'))
     publish([powered.power(exponent)])
     publish([owner.assign_positive(powered)])
-    span, status = owner.difference(np.asarray(high), np.asarray(low))
+    span, status = owner.difference(high, low, not isinstance(high, np.ndarray) and not isinstance(low, np.ndarray))
     python_span = type(low) in (int, float) and type(high) in (int, float)
     if not python_span:
         publish([status])

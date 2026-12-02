@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "power_cases": 864,
+  "difference_cases": 345,
+  "files": [
+    {
+      "path": "tests\\fixtures\\color-integer-bounds.json",
+      "sha256": "275db20308e58d3d320a19c3549a8258b3c1bbc67fb11bbfa909e7042692430c"
+    },
+    {
+      "path": "tests\\fixtures\\color-scalar-difference.json",
+      "sha256": "5aaf9caedcfd4fb1c84c21dd8353599f6058fed6f40bfb0abece85e695ae20ec"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-integer-bounds\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "ad6056e7234fddbb7ea561f699d55c704bba666c2fa988cf4bd97d4fda8be35b"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+      "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+      "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+    }
+  ]
+}

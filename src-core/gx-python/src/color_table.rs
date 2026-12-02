@@ -1,6 +1,7 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
 mod bivariate;
 mod affine;
+mod difference;
 mod builder;
 mod composition;
 mod lookup;
