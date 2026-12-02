@@ -54,8 +54,6 @@ def _text(artist, renderer):
     if artist.get_usetex() or artist.get_path_effects() or artist.get_bbox_patch() is not None:
         raise UnsupportedProfileError("GX initial text profile excludes TeX, effects and text boxes")
     renderer.check_font(artist.get_fontproperties())
-    if artist.get_rotation() % 360 not in (0, 90, 180, 270):
-        raise UnsupportedProfileError("GX initial text profile supports quarter turns")
     # Native layout shares the same line products as metrics and glyph drawing.
     text_layout = renderer.layout_text(artist)
     info = text_layout.info
@@ -68,13 +66,9 @@ def _text(artist, renderer):
             continue
         if ismath:
             parsed = text_layout.scientific[line_index]
-            angle = math.radians(artist.get_rotation())
-            cosine, sine = math.cos(angle), math.sin(angle)
-            for _, size, codepoint, _, ox, oy in parsed.glyphs:
-                result.append(dict(kind='text', text=chr(codepoint),
-                    position=(point[0]+ox*cosine-oy*sine, point[1]+ox*sine+oy*cosine),
-                    size=size, color=_color(artist, artist.get_color()), ha='left', va='baseline',
-                    angle=artist.get_rotation(), clip=_clip(artist)))
+            result.append(dict(kind='scientific_text', glyphs=parsed.raw_glyphs,
+                position=point, color=_color(artist, artist.get_color()),
+                angle=artist.get_rotation(), clip=_clip(artist)))
             continue
         result.append(dict(kind="text", text=clean, position=point,
                            size=artist.get_fontsize(), color=_color(artist, artist.get_color()),

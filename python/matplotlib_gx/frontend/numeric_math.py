@@ -1,11 +1,23 @@
 """Restricted scientific vectors from the shared native text service."""
-from collections import namedtuple
+from dataclasses import dataclass
 import matplotlib as mpl
 from matplotlib import font_manager
 from .errors import UnsupportedProfileError
 from .font_declarations import identity
 
-VectorParse = namedtuple("VectorParse", "width height depth glyphs rects")
+@dataclass(frozen=True)
+class VectorParse:
+    width: float
+    height: float
+    depth: float
+    raw_glyphs: list
+    rects: list
+
+    @property
+    def glyphs(self):
+        """Compatibility view; drawing consumes the native records directly."""
+        return [(None, size, code, glyph, x, y)
+                for code, glyph, size, x, y in self.raw_glyphs]
 
 
 def declarations(identity_cache):
@@ -58,8 +70,4 @@ def layout(text, prop, native, quad_chains):
             text, prop.get_size_in_points(), family, quad_chains[family])
     except (ValueError, KeyError) as error:
         raise UnsupportedProfileError(f"GX numeric scientific layout: {error}") from error
-    # Compatibility record for the existing vector consumer. It only reads
-    # size/codepoint/origin; glyph resources stay in the native TextService.
-    return VectorParse(width, height, depth,
-                       [(None, size, code, glyph, x, y)
-                        for code, glyph, size, x, y in glyphs], [])
+    return VectorParse(width, height, depth, glyphs, [])

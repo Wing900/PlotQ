@@ -51,7 +51,7 @@ use crate::render::core::memory::upload::{FlushOutcome, FrameToken, FrameUploads
 use crate::render::primitives::text::identity::TextLabelId;
 use crate::text::{
     CacheFlags, GlyphPlacement, RasterKey, ShapedText, StyleKey, SubpixelBucket, TextMetrics,
-    TextService,
+    TextRotation, TextService,
 };
 
 use super::atlas::{AtlasError, ResidentAtlas};
@@ -84,8 +84,8 @@ pub struct OverlayLabel {
     pub clip: Option<crate::render::primitives::text::identity::ClipRect>,
     /// Painter rank within the overlay.
     pub painter_rank: u32,
-    /// Quarter turn: 0, 1, 2 or 3, counter-clockwise in GX space.
-    pub turn: u8,
+    /// Counter-clockwise placement; exact quarters retain their raster path.
+    pub rotation: TextRotation,
 }
 
 /// Failure of one frame of the overlay.
@@ -112,6 +112,11 @@ pub enum OverlayError {
         slot: u32,
         /// Turn it asked for.
         turn: u8,
+    },
+    /// A label requested a non-finite angle.
+    InvalidRotation {
+        /// Slot of the label that asked.
+        slot: u32,
     },
     /// A resident glyph reference no longer matches its atlas slot.
     ///
@@ -141,6 +146,9 @@ impl std::fmt::Display for OverlayError {
                     f,
                     "label slot {slot} asked for turn {turn}; only 0..=3 is executable"
                 )
+            }
+            Self::InvalidRotation { slot } => {
+                write!(f, "label slot {slot} requested a non-finite angle")
             }
             Self::StaleReference { slot, row } => write!(
                 f,
@@ -292,7 +300,7 @@ pub struct ResidentText {
     ///
     /// Needed because the store keeps glyph references but not the turn, and a
     /// turn change alone must defeat the unchanged-frame shortcut.
-    turns: Vec<u8>,
+    rotations: Vec<TextRotation>,
     /// The frame's shared upload transaction. Resident text stages through the
     /// same collector as lines, fills, images and markers instead of issuing
     /// its own `queue.write_*` calls.
@@ -449,7 +457,7 @@ impl ResidentText {
             instance_scratch: Vec::new(),
             request_slots: Vec::new(),
             full_rewrite_slots: Vec::new(),
-            turns: Vec::new(),
+            rotations: Vec::new(),
             uploads: FrameUploads::new(),
             frame_id: 0,
             open_token: None,
@@ -565,7 +573,6 @@ impl ResidentText {
     /// - [`OverlayError::StaleReference`] when a resolved reference no longer
     ///   matches its slot.
     /// - [`OverlayError::Gpu`] when a staged upload is invalid.
-
     pub fn prepare(
         &mut self,
         device: &wgpu::Device,
@@ -631,9 +638,12 @@ impl ResidentText {
         self.prepare_changed(device, queue, service, labels, calls_before)
     }
 
-    /// The quarter turn recorded for `slot` on the last frame.
-    fn turn_of(&self, slot: u32) -> u8 {
-        self.turns.get(slot as usize).copied().unwrap_or(0)
+    /// The placement rotation recorded for `slot` on the last frame.
+    fn rotation_of(&self, slot: u32) -> TextRotation {
+        self.rotations
+            .get(slot as usize)
+            .copied()
+            .unwrap_or_default()
     }
 
     /// Whether `labels` repeats exactly what the store already mirrors.
@@ -670,7 +680,7 @@ impl ResidentText {
             if !Arc::ptr_eq(&entry.shaped, &label.shaped) {
                 return false;
             }
-            if self.turn_of(slot) != label.turn {
+            if self.rotation_of(slot) != label.rotation {
                 return false;
             }
             if !entry.uniform.geometry_eq(&LabelUniform {
@@ -895,8 +905,21 @@ impl ResidentText {
         &self,
         uniform: &LabelUniform,
         metrics: &TextMetrics,
-        turn: u8,
+        rotation: TextRotation,
     ) -> LabelUniformGpu {
+        if rotation.is_arbitrary() {
+            let (sin, cos) = rotation.sin_cos();
+            return LabelUniformGpu {
+                origin: [uniform.pen_x as f32, uniform.baseline_y as f32],
+                sin_cos: [sin as f32, cos as f32],
+                color: LabelUniformGpu::pack_color(uniform.color),
+                visible: uniform.visible,
+                _pad0: 2,
+                _pad1: 0,
+                clip: LabelUniformGpu::pack_clip(uniform.clip),
+            };
+        }
+        let turn = rotation.raster_turn();
         let height = self.target_size[1];
         let line_top = (f64::from(height) - uniform.baseline_y - metrics.ascent_px) as f32;
         let origin_y = if turn == 0 {

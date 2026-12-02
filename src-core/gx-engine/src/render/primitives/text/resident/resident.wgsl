@@ -88,6 +88,7 @@ struct VertexOutput {
     @location(3) @interpolate(flat) clip: vec4<f32>,
     @location(4) @interpolate(flat) visible: u32,
     @location(5) @interpolate(flat) bitmap: vec4<u32>,
+    @location(6) @interpolate(flat) sampling_mode: u32,
 };
 
 // WGSL round uses ties-to-even; Rust f32::round uses ties away from zero.
@@ -134,7 +135,7 @@ fn vs_main(
     // resident quad on the same pixel centre makes both routes cover the same
     // rows.
     var snapped = floor(world) + vec2<f32>(0.5);
-    if label._pad0 != 0u {
+    if label._pad0 == 1u {
         // Undo the stored quarter-turn half-pixel offsets and round the
         // whole CustomGlyph corner in top-left device space, as glyphon does.
         let corner_px = round_away(label.origin + vec2<f32>(local.x - 0.5, -local.y - 0.5 + bitcast<f32>(label._pad1)));
@@ -142,6 +143,7 @@ fn vs_main(
             + corner * vec2<f32>(size.x, -size.y);
         snapped = world + vec2<f32>(0.5, -0.5);
     }
+    if label._pad0 == 2u { snapped = world; }
     var out: VertexOutput;
     out.position = vec4<f32>(
         2.0 * snapped.x / params.size.x - 1.0,
@@ -153,6 +155,8 @@ fn vs_main(
     // edge fragments may evaluate outside this rectangle; never sample a
     // neighboring allocation there.
     out.uv = corner * size;
+    if label._pad0 == 2u { out.uv -= vec2<f32>(0.5); }
+    out.sampling_mode = label._pad0;
     out.bitmap = vec4<u32>(descriptor.atlas_xy, descriptor.size);
     let c = label.color;
     out.color = vec4<f32>(
@@ -165,6 +169,13 @@ fn vs_main(
     out.clip = label.clip;
     out.visible = select(0u,label.visible,valid);
     return out;
+}
+
+fn glyph_sample(bitmap: vec4<u32>, pixel: vec2<i32>) -> f32 {
+    if all(pixel >= vec2<i32>(0)) && all(pixel < vec2<i32>(bitmap.zw)) {
+        return textureLoad(mask_texture, vec2<i32>(bitmap.xy) + pixel, 0).x;
+    }
+    return 0.0;
 }
 
 @fragment
@@ -182,10 +193,12 @@ fn fs_main(in: VertexOutput) -> @location(0) vec4<f32> {
     // Quad edges sit at pixel centres, so fragment-centre coordinates are
     // integral texel indices. Round away interpolation error at those exact
     // boundaries instead of selecting the previous row/column with floor.
-    let pixel = vec2<i32>(round(in.uv));
-    var mask = 0.0;
-    if all(pixel >= vec2<i32>(0)) && all(pixel < vec2<i32>(in.bitmap.zw)) {
-        mask = textureLoad(mask_texture, vec2<i32>(in.bitmap.xy) + pixel, 0).x;
+    var mask = glyph_sample(in.bitmap, vec2<i32>(round(in.uv)));
+    if in.sampling_mode == 2u {
+        let pixel = vec2<i32>(floor(in.uv));
+        let f = fract(in.uv);
+        mask = mix(mix(glyph_sample(in.bitmap, pixel), glyph_sample(in.bitmap, pixel + vec2<i32>(1, 0)), f.x),
+                   mix(glyph_sample(in.bitmap, pixel + vec2<i32>(0, 1)), glyph_sample(in.bitmap, pixel + vec2<i32>(1, 1)), f.x), f.y);
     }
     // Straight Source-over: the hardware multiplies rgb by alpha, matching the
     // stroke pass' premultiplied resolve.

@@ -304,6 +304,13 @@ impl FigureRenderer {
                     }
                     scene_payloads.push(parsed);
                 }
+                "scientific_text" => {
+                    let parsed = self.parse_scientific_labels(&d, u32::try_from(labels.len()).map_err(value)?)?;
+                    for label in parsed {
+                        items.push(FigureItem { primitive: FigurePrimitive::Text(label.id), clip: clipping });
+                        labels.push(label);
+                    }
+                }
                 "text" => {
                     let label =
                         self.parse_label(&d, u32::try_from(labels.len()).map_err(value)?)?;

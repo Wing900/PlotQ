@@ -61,7 +61,7 @@ fn prepare(
             color: label.color,
             clip: label.clip,
             painter_rank: labels.len() as u32,
-            turn,
+            rotation: crate::text::TextRotation::Quarter(turn),
         });
     }
     if labels.is_empty() {

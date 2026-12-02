@@ -68,7 +68,7 @@ fn the_bucket_descriptor_census() {
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
     };
 
     // (glyph, bucket) -> row fields that a per-bucket descriptor would carry.

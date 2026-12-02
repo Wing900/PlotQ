@@ -486,7 +486,7 @@ fn figure_images_interleave_all_primitives_and_abort_shared_uploads() {
             color: [0, 0, 255, 255],
             clip: None,
             painter_rank: 0,
-            turn: 0,
+            rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
         }];
         let decoration = [
             item(FigurePrimitive::Stroke(0)),

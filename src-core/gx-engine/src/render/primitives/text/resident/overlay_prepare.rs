@@ -57,10 +57,16 @@ impl ResidentText {
         // Record each live label's turn so the next frame can tell an unchanged
         // frame from a rotated one without re-resolving anything. This replaces
         // a `turns` vector that was built here every frame and then never read.
-        self.turns.resize(self.labels.len(), 0);
+        let rotation_changes: Vec<_> = labels
+            .iter()
+            .filter(|label| self.rotation_of(label.id.slot) != label.rotation)
+            .map(|label| label.id.slot)
+            .collect();
+        self.rotations
+            .resize(self.labels.len(), TextRotation::default());
         for label in labels {
-            if let Some(entry) = self.turns.get_mut(label.id.slot as usize) {
-                *entry = label.turn;
+            if let Some(entry) = self.rotations.get_mut(label.id.slot as usize) {
+                *entry = label.rotation;
             }
         }
         let update = self.store.apply(&requests)?.clone();
@@ -88,6 +94,11 @@ impl ResidentText {
         // diffs above are against bytes the device does not hold. Promote the
         // whole live set to "must write" so the next submission carries it all.
         let mut update = update;
+        for slot in rotation_changes {
+            if !update.uniform_labels.contains(&slot) {
+                update.uniform_labels.push(slot);
+            }
+        }
         let mut order_forced = update.order_changed;
         if !self.device_state_valid {
             update.full_glyph_labels.clear();
@@ -227,7 +238,7 @@ impl ResidentText {
                 self.labels[slot as usize] = self.uniform_for(
                     &request.uniform,
                     &request.shaped.metrics,
-                    self.turn_of(request.id.slot),
+                    self.rotation_of(request.id.slot),
                 );
                 label_ranges.push(DirtyRange::new(slot as usize, slot as usize + 1));
             }

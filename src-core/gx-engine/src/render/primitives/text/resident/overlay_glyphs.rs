@@ -14,7 +14,7 @@ pub(super) fn exact_position(x: f64) -> bool {
     x.is_finite() && x.abs() <= 1_048_576.0 && f64::from(x as f32) == x
 }
 pub(super) fn axis_eligible(label: &OverlayLabel) -> bool {
-    label.turn == 0
+    label.rotation.is_horizontal()
         && gpu_position(label.pen_x)
         && label.baseline_y.is_finite()
         && label
@@ -35,21 +35,34 @@ impl ResidentText {
         pending.clear();
         let mut families = std::collections::HashSet::new();
         for (index, label) in labels.iter().enumerate() {
-            if label.turn > 3 {
+            if let TextRotation::Quarter(turn) = label.rotation
+                && turn > 3
+            {
                 return Err(OverlayError::UnsupportedTurn {
                     slot: label.id.slot,
-                    turn: label.turn,
+                    turn,
+                });
+            }
+            if !label.rotation.is_valid() {
+                return Err(OverlayError::InvalidRotation {
+                    slot: label.id.slot,
                 });
             }
             for glyph in &label.shaped.glyphs {
                 let bucket = if modes[index] {
                     SubpixelBucket::Zero
-                } else if label.turn == 0 {
+                } else if label.rotation.is_horizontal() {
                     pen_origin(label.pen_x, glyph.x).1
                 } else {
                     SubpixelBucket::from_fraction(glyph.x)
                 };
-                let key = glyph_key(service, glyph, &label.shaped.style, bucket, label.turn);
+                let key = glyph_key(
+                    service,
+                    glyph,
+                    &label.shaped.style,
+                    bucket,
+                    label.rotation.raster_turn(),
+                );
                 families.insert(FamilyKey::new(key, modes[index]));
             }
         }
@@ -78,7 +91,7 @@ impl ResidentText {
             HashMap::new();
         for (index, label) in labels.iter().enumerate() {
             for glyph in &label.shaped.glyphs {
-                let (integer, bucket) = if label.turn == 0 {
+                let (integer, bucket) = if label.rotation.is_horizontal() {
                     pen_origin(label.pen_x, glyph.x)
                 } else {
                     (
@@ -100,7 +113,7 @@ impl ResidentText {
                     } else {
                         bucket
                     },
-                    label.turn,
+                    label.rotation.raster_turn(),
                 );
                 let family = FamilyKey::new(base_key, modes[index]);
                 let first = if let Some(first) = resolved_families.get(&family) {
@@ -164,16 +177,21 @@ impl ResidentText {
                     first
                 };
                 let Some((key, slot)) = first else { continue };
-                let (x, y) = if modes[index] {
+                let (x, y) = if label.rotation.is_arbitrary() {
+                    (
+                        glyph.x + f64::from(slot.left),
+                        glyph.y - label.shaped.metrics.ascent_px + f64::from(slot.top),
+                    )
+                } else if modes[index] {
                     (glyph.x, glyph.y)
                 } else {
-                    let pen = if label.turn == 0 {
+                    let pen = if label.rotation.is_horizontal() {
                         integer - label.pen_x
                     } else {
                         glyph.x
                     };
                     let (x, y, _, _) = place_rotated(
-                        label.turn,
+                        label.rotation.raster_turn(),
                         pen,
                         glyph.y,
                         label.shaped.metrics.ascent_px,

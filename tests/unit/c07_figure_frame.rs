@@ -58,7 +58,9 @@ fn label(service: &mut TextService) -> OverlayLabel {
         color: [0, 0, 255, 255],
         clip: None,
         painter_rank: 0,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
+    }
+otlib_gx_core::text::TextRotation::Quarter(0),
     }
 }
 fn line(id: u64) -> Line2D {

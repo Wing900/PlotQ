@@ -28,6 +28,5 @@ def layout(artist, renderer):
             for line, (w, a, d, x, y) in zip(lines, positioned)]
     products = [None if item is None else VectorParse(
         item[0], item[1], item[2],
-        [(None, point_size, code, glyph, x, y)
-         for code, glyph, point_size, x, y in item[3]], []) for item in scientific]
+        item[3], []) for item in scientific]
     return TextLayoutProduct(Bbox.from_bounds(*bounds), info, (tuple(corner), tuple(size)), products)

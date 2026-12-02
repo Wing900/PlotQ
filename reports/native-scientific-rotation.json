@@ -1,0 +1,26 @@
+{
+  "angles": [
+    0,
+    17.3,
+    45,
+    90,
+    123,
+    180,
+    270,
+    315
+  ],
+  "pixel_equivalent_to_independent_glyph_origins": true,
+  "python_math_parser_calls": 0,
+  "python_glyph_compatibility_calls": 0,
+  "pixel_sha256": [
+    "23327e9d5241de1ad6da724b5633870552e843cb3e0646f30e22e01265d43d06",
+    "9e8cac3c37ae7c3f54c3aba93a8b21b107fbf9e6786c0665be586e0d35223646",
+    "ee6380be8df86f1be3bcd99f7c98331853d705fa91b1772071ceed484d9c591c",
+    "70d79a5f8efcfea3e6279464faf8f8361559f40e018ff8f69b71f6495715f292",
+    "cf87e3b894b8214fd53e177435f0118074d08410405e2b1749d6c1f6104eb762",
+    "39f7023c62dfa7a5c9cd1a4d01536ddb5d6bd806adb8e8a0d808c160c5fc6f3e",
+    "a740a85232796ddf32ff98a5b1a57dd14c40595fe6e283464ecc9529516bbe29",
+    "16a53b420fb8eeea543c09377fb5ef478feff4b960fed7239b66670d8a36785a"
+  ],
+  "native_sha256": "f32cdab7a4006231153535b5403a2fc89429af58c25959f51363ad85e261e9e9"
+}

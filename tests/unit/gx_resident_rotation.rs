@@ -137,6 +137,10 @@ fn render_t3(service: &mut TextService, text: &str, degrees: f64) -> Vec<u8> {
 
 /// Render one label through the resident overlay and return RGBA.
 fn render_resident(service: &mut TextService, text: &str, turn: u8) -> Vec<u8> {
+    render_resident_angle(service, text, matplotlib_gx_core::text::TextRotation::Quarter(turn))
+}
+
+fn render_resident_angle(service: &mut TextService, text: &str, rotation: matplotlib_gx_core::text::TextRotation) -> Vec<u8> {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
@@ -156,7 +160,7 @@ fn render_resident(service: &mut TextService, text: &str, turn: u8) -> Vec<u8> {
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn,
+        rotation,
     };
     let mut overlay =
         ResidentText::new(&device, TARGET_FORMAT, WIDTH, HEIGHT, 8, 512, 2048, 16).expect("overlay");
@@ -329,7 +333,7 @@ fn an_illegal_turn_is_refused_not_silently_unrotated() {
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn: 4,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(4),
     };
     let error = overlay
         .prepare(&device, &queue, &mut service, &[label])
@@ -522,7 +526,7 @@ fn the_product_path_is_measured_against_the_t3_reference() {
                         color: [0, 0, 0, 255],
                         clip: None,
                         painter_rank: index as u32,
-                        turn: 0,
+                        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
                     };
                     item.baseline_y = item.baseline_y.max(10.0);
                     item
@@ -657,7 +661,7 @@ fn render_resident_at(service: &mut TextService, text: &str, pen_x: f64, baselin
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
     };
     let mut overlay =
         ResidentText::new(&device, TARGET_FORMAT, WIDTH, HEIGHT, 8, 512, 2048, 16).expect("overlay");
@@ -752,11 +756,12 @@ fn every_fractional_label_position_renders_like_the_reference() {
 /// Each step changes the turn and nudges the position by a fraction, so the
 /// store sees a key change and a rebin on the same label rather than a fresh
 /// prepare.
-fn render_resident_sequence(
-    service: &mut TextService,
-    text: &str,
-    steps: &[(u8, f64, f64)],
-) -> Vec<Vec<u8>> {
+fn render_resident_sequence(service: &mut TextService, text: &str, steps: &[(u8, f64, f64)]) -> Vec<Vec<u8>> {
+    let rotations: Vec<_> = steps.iter().map(|&(turn,x,y)| (matplotlib_gx_core::text::TextRotation::Quarter(turn),x,y)).collect();
+    render_rotation_sequence(service, text, &rotations, false)
+}
+
+fn render_rotation_sequence(service: &mut TextService, text: &str, steps: &[(matplotlib_gx_core::text::TextRotation, f64, f64)], abort: bool) -> Vec<Vec<u8>> {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
         height: HEIGHT,
@@ -771,7 +776,7 @@ fn render_resident_sequence(
     let mut overlay =
         ResidentText::new(&device, TARGET_FORMAT, WIDTH, HEIGHT, 8, 512, 2048, 16).expect("overlay");
     let mut frames = Vec::new();
-    for &(turn, pen_x, baseline_y) in steps {
+    for (step, &(rotation, pen_x, baseline_y)) in steps.iter().enumerate() {
         let label = OverlayLabel {
             id: TextLabelId::new(0, 0),
             shaped: std::sync::Arc::clone(&shaped),
@@ -780,11 +785,19 @@ fn render_resident_sequence(
             color: [0, 0, 0, 255],
             clip: None,
             painter_rank: 0,
-            turn,
+            rotation,
         };
-        overlay
-            .prepare(&device, &queue, service, &[label])
-            .expect("resident prepare");
+        let state = overlay.prepare(&device, &queue, service, std::slice::from_ref(&label)).expect("resident prepare");
+        if step > 0 && rotation.is_arbitrary() && steps[step-1].0.is_arbitrary() {
+            assert_eq!(state.mask_bytes, 0, "angle change must reuse atlas masks");
+            assert_eq!(state.instance_upload_bytes, 0, "angle change must reuse local glyph instances");
+            assert_eq!(state.descriptor_upload_bytes, 0);
+            assert!(state.label_upload_bytes > 0);
+        }
+        if abort {
+            overlay.abort_uploads();
+            overlay.prepare(&device, &queue, service, &[label]).expect("retry aborted rotation");
+        }
         let bindings = overlay.bindings(&device, &queue);
         let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
             label: Some("resident sequence"),
@@ -937,5 +950,34 @@ fn a_turn_changing_mid_run_still_matches_the_reference_frame_by_frame() {
             "step {index} (turn {turn}, pen_x {pen_x}, baseline {baseline_y}): \
              {differing} pixels differ from a from-scratch reference"
         );
+    }
+}
+
+#[test]
+fn arbitrary_angles_draw_visible_distinct_masks() {
+    if !gpu_enabled() { return; }
+    let mut text_service = service();
+    let mut previous = None;
+    for angle in [17.3, 45., 123., 315.] {
+        let pixels = render_resident_angle(&mut text_service, "Angle 123", matplotlib_gx_core::text::TextRotation::Angle(angle));
+        assert!(ink(&pixels) > 20, "angle {angle} produced empty text");
+        if let Some(prior) = previous { assert_ne!(pixels, prior, "rotation must change pixels"); }
+        previous = Some(pixels);
+    }
+}
+
+#[test]
+fn arbitrary_rotation_reuses_glyphs_and_recovers_aborted_frames() {
+    if !gpu_enabled() { return; }
+    use matplotlib_gx_core::text::TextRotation;
+    let steps = [(TextRotation::Angle(17.3), PEN_X, BASELINE_Y),
+                 (TextRotation::Angle(63.), PEN_X, BASELINE_Y),
+                 (TextRotation::Angle(123.), PEN_X + 0.25, BASELINE_Y - 0.75)];
+    let clean = render_rotation_sequence(&mut service(), "Angle 123", &steps, false);
+    let retried = render_rotation_sequence(&mut service(), "Angle 123", &steps, true);
+    assert_eq!(clean, retried, "aborted frame must not publish stale transforms or masks");
+    for (index, &(rotation, x, y)) in steps.iter().enumerate() {
+        let fresh = render_rotation_sequence(&mut service(), "Angle 123", &[(rotation,x,y)], false);
+        assert_eq!(clean[index], fresh[0], "resident transform must equal a fresh render");
     }
 }

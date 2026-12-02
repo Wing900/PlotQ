@@ -85,7 +85,9 @@ fn label(
         color,
         clip: None,
         painter_rank: slot,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
+    }
+otlib_gx_core::text::TextRotation::Quarter(0),
     }
 }
 

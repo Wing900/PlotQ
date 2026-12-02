@@ -254,7 +254,7 @@ fn resident_frame(
             color: scene.color(index, frame),
             clip: None,
             painter_rank: index as u32,
-            turn: 0,
+            rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
         });
     }
     let state = renderer
@@ -357,7 +357,7 @@ fn resident_frame_phased(
             color: scene.color(index, frame),
             clip: None,
             painter_rank: index as u32,
-            turn: 0,
+            rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
         })
         .collect();
 
@@ -781,7 +781,7 @@ fn the_submit_endpoint_is_not_the_completion_endpoint() {
                     color: [0, 0, 0, 255],
                     clip: None,
                     painter_rank: index as u32,
-                    turn: 0,
+                    rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
                 }
             })
             .collect();
@@ -818,7 +818,7 @@ fn the_submit_endpoint_is_not_the_completion_endpoint() {
                     color: [0, 0, 0, 255],
                     clip: None,
                     painter_rank: index as u32,
-                    turn: 0,
+                    rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
                 }
             })
             .collect();

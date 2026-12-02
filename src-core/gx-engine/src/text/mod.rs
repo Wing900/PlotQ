@@ -49,6 +49,8 @@ mod metrics;
 mod numeric;
 mod raster;
 mod scientific;
+mod rotation;
+pub use rotation::TextRotation;
 pub mod line_layout;
 pub mod wrapping;
 mod service;

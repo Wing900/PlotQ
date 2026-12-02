@@ -60,7 +60,9 @@ fn label(
         color,
         clip: None,
         painter_rank: slot,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
+    }
+otlib_gx_core::text::TextRotation::Quarter(0),
     }
 }
 
@@ -1212,7 +1214,7 @@ fn an_identical_published_frame_stages_no_instance_bytes() {
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
     };
     let state = staging_cost_after(&mut renderer, &mut service, same);
     assert_eq!(
@@ -1251,7 +1253,7 @@ fn moving_a_label_stages_only_its_own_bytes() {
         color: [0, 0, 0, 255],
         clip: None,
         painter_rank: 0,
-        turn: 0,
+        rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
     };
     let state = staging_cost_after(&mut renderer, &mut service, moved);
     // Glyph instances are pen-relative, so a pan is a *label uniform* change:

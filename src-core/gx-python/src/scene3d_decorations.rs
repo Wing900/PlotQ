@@ -136,7 +136,7 @@ pub(crate) fn solve(
                 color: color.map(|v| (v * 255.0).round() as u8),
                 clip: None,
                 painter_rank: 0,
-                turn: 0,
+                rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
             });
             axis_indices.push(axis);
         }

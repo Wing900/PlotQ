@@ -218,7 +218,7 @@ fn figure_markers_interleave_text_and_refuse_missing_source() {
             color: [0, 0, 255, 255],
             clip: None,
             painter_rank: 0,
-            turn: 0,
+            rotation: matplotlib_gx_core::text::TextRotation::Quarter(0),
         }];
         let items = [
             item(FigurePrimitive::Marker(0)),

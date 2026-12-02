@@ -32,14 +32,14 @@ impl ResidentText {
                 let dy = label.baseline_y - entry.uniform.baseline_y;
                 label.id == entry.id
                     && label.id.slot == slot
-                    && label.turn <= 3
-                    && self.turn_of(slot) == label.turn
+                    && label.rotation.is_valid()
+                    && self.rotation_of(slot).same_local_geometry(label.rotation)
                     && Arc::ptr_eq(&label.shaped, &entry.shaped)
                     && dx.is_finite()
                     && dy.is_finite()
                     && if self.axis_slots[slot as usize] {
                         super::glyphs::gpu_position(label.pen_x) && label.baseline_y.is_finite()
-                    } else if label.turn != 0 {
+                    } else if !label.rotation.is_horizontal() {
                         label.pen_x.is_finite() && label.baseline_y.is_finite()
                     } else {
                         dx.fract() == 0.0 && dy.fract() == 0.0
@@ -66,7 +66,8 @@ impl ResidentText {
             let Some(entry) = self.store.entry(label.id.slot) else {
                 continue;
             };
-            if entry.uniform.geometry_eq(&uniform)
+            if self.rotation_of(label.id.slot) == label.rotation
+                && entry.uniform.geometry_eq(&uniform)
                 && entry.uniform.color_eq(&uniform)
                 && entry.uniform.painter_rank == uniform.painter_rank
             {
@@ -74,7 +75,8 @@ impl ResidentText {
             }
             // Both preparation routes use the same coordinate/clip mapping.
             self.labels[label.id.slot as usize] =
-                self.uniform_for(&uniform, &entry.metrics, label.turn);
+                self.uniform_for(&uniform, &entry.metrics, label.rotation);
+            self.rotations[label.id.slot as usize] = label.rotation;
             self.store.update_uniform(label.id.slot, uniform);
             ranges.push(DirtyRange::new(
                 label.id.slot as usize,
