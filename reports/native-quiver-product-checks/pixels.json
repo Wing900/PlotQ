@@ -1,0 +1,439 @@
+{
+  "binary_sha256": "9ba668be45c0a48adccdfd5c04f296f35a93d81be254ac8ce941329e2cc049dc",
+  "reference_adapter_sha256": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de",
+  "frames": [
+    {
+      "file": "00-0.npy",
+      "native_sha256": "ce302dff7b27a48f84242479d405c63b35f0b65fd466f0719ea4825a7d85a88f",
+      "reference_sha256": "ce302dff7b27a48f84242479d405c63b35f0b65fd466f0719ea4825a7d85a88f",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "00-1.npy",
+      "native_sha256": "a7c9f286de8ea8854794c1ad7a449e1cafee1f1ace34cdad572a59e93cefba8f",
+      "reference_sha256": "a7c9f286de8ea8854794c1ad7a449e1cafee1f1ace34cdad572a59e93cefba8f",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "00-2.npy",
+      "native_sha256": "7b625817057bad032f29518dd0ae5dbc3f3c833918db3f0cd820218694afe3f1",
+      "reference_sha256": "7b625817057bad032f29518dd0ae5dbc3f3c833918db3f0cd820218694afe3f1",
+      "shape": [
+        345,
+        432,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "01-0.npy",
+      "native_sha256": "aeb32adf1c0af12c626cd12869054906c4e1bbb2527c357af1151394da2cec72",
+      "reference_sha256": "aeb32adf1c0af12c626cd12869054906c4e1bbb2527c357af1151394da2cec72",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "01-1.npy",
+      "native_sha256": "c9a1e208eac22871eec5042af9c943f052e17ef7b4957dbe7f9ddfe408c9bb08",
+      "reference_sha256": "c9a1e208eac22871eec5042af9c943f052e17ef7b4957dbe7f9ddfe408c9bb08",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "01-2.npy",
+      "native_sha256": "d8b98de7bfffc7465e603b53895a4aeca53486084f2d4e8a4ff7d73e4677f1f9",
+      "reference_sha256": "d8b98de7bfffc7465e603b53895a4aeca53486084f2d4e8a4ff7d73e4677f1f9",
+      "shape": [
+        480,
+        600,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "02-0.npy",
+      "native_sha256": "cd3c8f3d98749ff340f8b64dd90f9113316341878817fa29a53768c626f8a442",
+      "reference_sha256": "cd3c8f3d98749ff340f8b64dd90f9113316341878817fa29a53768c626f8a442",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "02-1.npy",
+      "native_sha256": "c4864daa6c5786ae6853ba69e0bade1faed518a105b1276d206132242e359f0b",
+      "reference_sha256": "c4864daa6c5786ae6853ba69e0bade1faed518a105b1276d206132242e359f0b",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "02-2.npy",
+      "native_sha256": "003821e6ba15e814049fe1087b6ea9312472131351085c2d162a0f73efb2ff74",
+      "reference_sha256": "003821e6ba15e814049fe1087b6ea9312472131351085c2d162a0f73efb2ff74",
+      "shape": [
+        720,
+        900,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "03-0.npy",
+      "native_sha256": "94c497d27f9accfb8341ab66f557491c94bcc899e03f0c76ac069f92f91ffbb9",
+      "reference_sha256": "94c497d27f9accfb8341ab66f557491c94bcc899e03f0c76ac069f92f91ffbb9",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "03-1.npy",
+      "native_sha256": "47b4dafd94d99e1da484221e2a87ec0ba4e51de9930e558d76c5a3be0639fac9",
+      "reference_sha256": "47b4dafd94d99e1da484221e2a87ec0ba4e51de9930e558d76c5a3be0639fac9",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "03-2.npy",
+      "native_sha256": "04878f197c5934fddfd437ea8247320a75733fa7dbb84f1efb59f82caebeb7f9",
+      "reference_sha256": "04878f197c5934fddfd437ea8247320a75733fa7dbb84f1efb59f82caebeb7f9",
+      "shape": [
+        345,
+        432,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "04-0.npy",
+      "native_sha256": "136c8831b6be5f31a2291a57a9620f8289463e44d6a9976c618238db3da90d3d",
+      "reference_sha256": "136c8831b6be5f31a2291a57a9620f8289463e44d6a9976c618238db3da90d3d",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "04-1.npy",
+      "native_sha256": "9a3f43ffa2a78e016103d142352d9cf1c6862c4b67a9a3ca16aa3445da759901",
+      "reference_sha256": "9a3f43ffa2a78e016103d142352d9cf1c6862c4b67a9a3ca16aa3445da759901",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "04-2.npy",
+      "native_sha256": "2ed105fe8033a6e73ebe61bd2609657bf629c4352002ea9d11a251d05977e06d",
+      "reference_sha256": "2ed105fe8033a6e73ebe61bd2609657bf629c4352002ea9d11a251d05977e06d",
+      "shape": [
+        480,
+        600,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "05-0.npy",
+      "native_sha256": "2ef70470985fc0913c49457281d7b9da92925bffa764b2caf904b056d6fe7862",
+      "reference_sha256": "2ef70470985fc0913c49457281d7b9da92925bffa764b2caf904b056d6fe7862",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "05-1.npy",
+      "native_sha256": "73b68c6a0d28b8b60be3d3b0bfad28053458815b8ed51cc17ccc74e97480a85e",
+      "reference_sha256": "73b68c6a0d28b8b60be3d3b0bfad28053458815b8ed51cc17ccc74e97480a85e",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "05-2.npy",
+      "native_sha256": "b1fbd1216948350c5f1978b1d77254096b0ab575cae073f896c46dfa5303efe3",
+      "reference_sha256": "b1fbd1216948350c5f1978b1d77254096b0ab575cae073f896c46dfa5303efe3",
+      "shape": [
+        720,
+        900,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "06-0.npy",
+      "native_sha256": "7fb25c529f8b937c27d73ab2c65680beecc26bba89d5ea07294889ca992e7cf5",
+      "reference_sha256": "7fb25c529f8b937c27d73ab2c65680beecc26bba89d5ea07294889ca992e7cf5",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "06-1.npy",
+      "native_sha256": "a7b7c5fa7f54c17a449f9266df666f897851276041d552cc4960682121ec844a",
+      "reference_sha256": "a7b7c5fa7f54c17a449f9266df666f897851276041d552cc4960682121ec844a",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "06-2.npy",
+      "native_sha256": "9b3fb57bd8b64ae4b323b4e03bb77ede5ba6dd5614c2a61eac4a39931a6228f8",
+      "reference_sha256": "9b3fb57bd8b64ae4b323b4e03bb77ede5ba6dd5614c2a61eac4a39931a6228f8",
+      "shape": [
+        345,
+        432,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "07-0.npy",
+      "native_sha256": "df962945ba77e08219f2937e0a655ee31837715f6dc4a2b1793c8226ac56c13b",
+      "reference_sha256": "df962945ba77e08219f2937e0a655ee31837715f6dc4a2b1793c8226ac56c13b",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "07-1.npy",
+      "native_sha256": "22aa437d143a1ac0e2379567d39a1c8686da9b900f5c16fae10a022d457c2eb2",
+      "reference_sha256": "22aa437d143a1ac0e2379567d39a1c8686da9b900f5c16fae10a022d457c2eb2",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "07-2.npy",
+      "native_sha256": "dfe7b0eafeebbeb09cb0e554a14cd5c0bb4c662d7acdf1d54ead66e752e12d5e",
+      "reference_sha256": "dfe7b0eafeebbeb09cb0e554a14cd5c0bb4c662d7acdf1d54ead66e752e12d5e",
+      "shape": [
+        480,
+        600,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "08-0.npy",
+      "native_sha256": "11b07d95078a9f235c4e7f452e1bdbe52bd705170901b2479e805f5b4c687088",
+      "reference_sha256": "11b07d95078a9f235c4e7f452e1bdbe52bd705170901b2479e805f5b4c687088",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "08-1.npy",
+      "native_sha256": "d214302e777e9969de6838000ca95ded6f6dc0a4640bcbe4394ebfd07095c291",
+      "reference_sha256": "d214302e777e9969de6838000ca95ded6f6dc0a4640bcbe4394ebfd07095c291",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "08-2.npy",
+      "native_sha256": "20c7e6c78608fe2f9b03f992fefdac5374081038c34a55df48bfebf204eef118",
+      "reference_sha256": "20c7e6c78608fe2f9b03f992fefdac5374081038c34a55df48bfebf204eef118",
+      "shape": [
+        720,
+        900,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "09-0.npy",
+      "native_sha256": "442616daa187f19943d311ea9defdb6f6b610d9dbc55e2bafcf0311fa93a9ba3",
+      "reference_sha256": "442616daa187f19943d311ea9defdb6f6b610d9dbc55e2bafcf0311fa93a9ba3",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "09-1.npy",
+      "native_sha256": "42d58342bf7921ae934a413370dd40f69f1f8ec726b14531754292f838c42937",
+      "reference_sha256": "42d58342bf7921ae934a413370dd40f69f1f8ec726b14531754292f838c42937",
+      "shape": [
+        288,
+        360,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "09-2.npy",
+      "native_sha256": "4a01a836fdeef7341a28ac626ee0a3e52ddf2f7652bb616a4f559b08e798383c",
+      "reference_sha256": "4a01a836fdeef7341a28ac626ee0a3e52ddf2f7652bb616a4f559b08e798383c",
+      "shape": [
+        345,
+        432,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "10-0.npy",
+      "native_sha256": "143d2f929a5f435cb46ec98a2d5be7e4ad351bcbbbf5d8d1223ba5b2e20afab6",
+      "reference_sha256": "143d2f929a5f435cb46ec98a2d5be7e4ad351bcbbbf5d8d1223ba5b2e20afab6",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "10-1.npy",
+      "native_sha256": "ac0ae494cb7959c24cb72acc3ae13179321a3625c5412309cac56aa5adda3307",
+      "reference_sha256": "ac0ae494cb7959c24cb72acc3ae13179321a3625c5412309cac56aa5adda3307",
+      "shape": [
+        400,
+        500,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "10-2.npy",
+      "native_sha256": "2fbff70c315dba6bdd16aba2c0158639cd1299d3f29383b0f1b46b99a21e9b27",
+      "reference_sha256": "2fbff70c315dba6bdd16aba2c0158639cd1299d3f29383b0f1b46b99a21e9b27",
+      "shape": [
+        480,
+        600,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "11-0.npy",
+      "native_sha256": "9208c6f5f454b7ed4b773944ff8bfd4c1febe91e7ba2a4c6cda007fa3f475e42",
+      "reference_sha256": "9208c6f5f454b7ed4b773944ff8bfd4c1febe91e7ba2a4c6cda007fa3f475e42",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "11-1.npy",
+      "native_sha256": "afe337a1b5da47a37c54db964e344474b399711ec2411586bde88aa2dc468c07",
+      "reference_sha256": "afe337a1b5da47a37c54db964e344474b399711ec2411586bde88aa2dc468c07",
+      "shape": [
+        600,
+        750,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    },
+    {
+      "file": "11-2.npy",
+      "native_sha256": "e0c208f521880c89521922d839ce962a3bf8edb994c157f2adbf15ea6253a881",
+      "reference_sha256": "e0c208f521880c89521922d839ce962a3bf8edb994c157f2adbf15ea6253a881",
+      "shape": [
+        720,
+        900,
+        4
+      ],
+      "different_channels": 0,
+      "max_difference": 0
+    }
+  ],
+  "identical": 36
+}

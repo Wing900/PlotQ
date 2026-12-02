@@ -1,6 +1,7 @@
 //! Rust-owned official polygon paths; construction never initializes a GPU.
 pub(crate) mod render_grid;
 pub(crate) mod render_paths;
+pub(crate) mod render_quiver;
 use matplotlib_gx_core::render::primitives::fill::{FillHandle, FillMesh, FillScene, FillStyle};
 use numpy::{PyReadonlyArray2, PyUntypedArrayMethods};
 use pyo3::{
@@ -34,6 +35,13 @@ pub(crate) struct FillSession {
 }
 #[pymethods]
 impl FillSession {
+    fn create_quiver(
+        &mut self, lines: &mut crate::bindings::LineSession,
+        source: &Bound<'_, PyDict>, params: &Bound<'_, PyDict>, appearance: &Bound<'_, PyDict>,
+    ) -> PyResult<render_quiver::RenderQuiver> {
+        render_quiver::RenderQuiver::create(self, lines, source, params, appearance)
+    }
+
     #[new]
     fn new() -> Self {
         Self {

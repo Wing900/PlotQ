@@ -49,59 +49,13 @@ impl RenderPath {
         if lines.store.stats().closed {
             return Err(PyRuntimeError::new_err("line session closed"));
         }
-        let style = style(edge, width_points)?;
         let (source, bytes) = copy_source(vertices, codes)?;
-        let flat = source.flatten(scale, 0.1).map_err(error)?;
-        let meshes = mesh(&flat, face)?;
-        let outline = if visible(edge, width_points) {
-            Some(flat.outline_points().map_err(error)?)
-        } else {
-            None
-        };
-        if let Some(p) = &outline {
-            lines
-                .store
-                .preflight_create(p.len(), style)
-                .map_err(error)?;
-        }
-        let line = outline
-            .map(|p| {
-                lines
-                    .store
-                    .create(p, style)
-                    .map(|id| (id, 0))
-                    .map_err(error)
-            })
-            .transpose()?;
-        let fill_id = match fills.create_owned(meshes, face, bytes) {
-            Ok(id) => id,
-            Err(e) => {
-                if let Some((id, _)) = line {
-                    let _ = lines.store.remove(id);
-                }
-                return Err(e);
-            }
-        };
-        Ok(Self {
-            source,
-            flat,
-            scale: scale.map(f64::abs),
-            fill_id,
-            fill_revision: 0,
-            line,
-            line_geometry_stale: false,
-            fill_owner: fills.owner.clone(),
-            line_owner: lines.owner.clone(),
-            face,
-            edge,
-            width: width_points,
-            rebuilds: 1,
-            closed: false,
-        })
+        Self::new_owned(fills, lines, source, bytes, scale, face, edge, width_points)
     }
+
     #[pyo3(signature=(fills,lines,scale,face,edge,width_points,vertices=None,codes=None))]
     #[allow(clippy::too_many_arguments)]
-    fn sync(
+    pub(super) fn sync(
         &mut self,
         py: Python<'_>,
         fills: &mut FillSession,
@@ -244,7 +198,11 @@ impl RenderPath {
         d.set_item("closed", self.closed)?;
         Ok(d)
     }
-    fn close(&mut self, fills: &mut FillSession, lines: &mut LineSession) -> PyResult<()> {
+    pub(super) fn close(
+        &mut self,
+        fills: &mut FillSession,
+        lines: &mut LineSession,
+    ) -> PyResult<()> {
         if !Arc::ptr_eq(&self.fill_owner, &fills.owner)
             || !Arc::ptr_eq(&self.line_owner, &lines.owner)
         {
@@ -269,6 +227,96 @@ impl RenderPath {
     }
 }
 impl RenderPath {
+    #[allow(clippy::too_many_arguments)]
+    pub(super) fn new_owned(
+        fills: &mut FillSession,
+        lines: &mut LineSession,
+        source: OwnedPath,
+        bytes: u64,
+        scale: [f64; 2],
+        face: [u8; 4],
+        edge: [f64; 4],
+        width_points: f64,
+    ) -> PyResult<Self> {
+        fills.require_open()?;
+        if lines.store.stats().closed {
+            return Err(PyRuntimeError::new_err("line session closed"));
+        }
+        let style = style(edge, width_points)?;
+        let flat = source.flatten(scale, 0.1).map_err(error)?;
+        let meshes = mesh(&flat, face)?;
+        let outline = if visible(edge, width_points) {
+            Some(flat.outline_points().map_err(error)?)
+        } else {
+            None
+        };
+        if let Some(p) = &outline {
+            lines
+                .store
+                .preflight_create(p.len(), style)
+                .map_err(error)?;
+        }
+        let line = outline
+            .map(|p| {
+                lines
+                    .store
+                    .create(p, style)
+                    .map(|id| (id, 0))
+                    .map_err(error)
+            })
+            .transpose()?;
+        let fill_id = match fills.create_owned(meshes, face, bytes) {
+            Ok(id) => id,
+            Err(e) => {
+                if let Some((id, _)) = line {
+                    let _ = lines.store.remove(id);
+                }
+                return Err(e);
+            }
+        };
+        Ok(Self {
+            source,
+            flat,
+            scale: scale.map(f64::abs),
+            fill_id,
+            fill_revision: 0,
+            line,
+            line_geometry_stale: false,
+            fill_owner: fills.owner.clone(),
+            line_owner: lines.owner.clone(),
+            face,
+            edge,
+            width: width_points,
+            rebuilds: 1,
+            closed: false,
+        })
+    }
+
+    pub(super) fn items(&self) -> Vec<(&'static str, u64)> {
+        let mut items = Vec::new();
+        if self.face[3] > 0 {
+            items.push(("fill", self.fill_id));
+        }
+        if visible(self.edge, self.width)
+            && let Some((id, _)) = self.line
+        {
+            items.push(("line", id));
+        }
+        items
+    }
+
+    pub(super) fn preflight(&self, fills: &FillSession, lines: &LineSession) -> PyResult<()> {
+        self.check(fills, lines)?;
+        fills.checked(self.fill_id, self.fill_revision)?;
+        if let Some((id, revision)) = self.line {
+            lines
+                .store
+                .preflight_update(id, revision, None, None)
+                .map_err(error)?;
+        }
+        Ok(())
+    }
+
     fn check(&self, fills: &FillSession, lines: &LineSession) -> PyResult<()> {
         if self.closed {
             return Err(PyRuntimeError::new_err("coded path closed"));

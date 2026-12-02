@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-03",
+  "head_at_validation": "3a4879a1b97d926023ec78adace86493385b86b3",
+  "wheel": "output\\quiver-wheels-acceptance\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "5ecf74f53753adaf1b2286ba14abea9591b94d8891c93362b4a35096683088f3",
+  "native_member": "matplotlib_gx/_native.cp312-win_amd64.pyd",
+  "native_sha256": "9ba668be45c0a48adccdfd5c04f296f35a93d81be254ac8ce941329e2cc049dc",
+  "source_hash_kind": "SHA-256 of working-file bytes; historical build evidence, not final HEAD identity",
+  "sources": {
+    "python/matplotlib_gx/frontend/artists/quiver.py": "24ae4c7f964f8f1bb6e431ec3be9c10660db96f1349dd4176edcdb892bc0e5c6",
+    "src-core/gx-engine/src/geometry/quiver/arrows.rs": "6e087d964157e58435d4d7d974e8aa20749a5e7bbfc144de283f273e72004bb3",
+    "src-core/gx-engine/src/geometry/quiver/mod.rs": "565cc7fa6305afe91800cafeec1c20140688a425d32ffc248a67758003e85375",
+    "src-core/gx-engine/src/geometry/quiver/solve.rs": "d09c10086a04a3bccba7a6d1d80a1cd921525b8fa69d77e448172394988370fd",
+    "src-core/gx-engine/src/solve/scale.rs": "3fca0bd73ebca928c2323504016d443bfc8af311de5125577b10ca099cbfdeb4",
+    "src-core/gx-python/src/fills.rs": "ffb3f6af94663723d13d53b017c71245bd0432deece0250260906a2581f6450f",
+    "src-core/gx-python/src/fills/render_paths.rs": "bb94f590265d22f1de4626ad82e79c4a11f4c40a7f56d374edf5be6eb5242495",
+    "src-core/gx-python/src/fills/render_quiver/decode.rs": "716c58b6d1b96760e0e71b9f9463e0dac96ca2188223a43e19b74373d9887527",
+    "src-core/gx-python/src/fills/render_quiver/mod.rs": "b088a6f629aeb8c7a3954e543fed7acbb6f36799fdfece8b829c91927b1182eb",
+    "src-core/gx-python/src/fills/render_quiver/queries.rs": "f37f9af99e9696b87d0f66716a6e5bee987725d8e9ccdb37374c3725c654e024",
+    "tests/fixtures/quiver-reference/adapter.py": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de",
+    "tests/python/test_native_quiver_product.py": "bbc66d39bc0ae3edd13e66464fafe54c87127aad54343e843fe9fccdc35f243f",
+    "tools/quiver_compare_evidence.py": "c4c29a9dbdf194bdc422a9aa925c2f1eb121ed4cf600d9f48f85774d89b182aa",
+    "tools/quiver_pixel_reference.py": "a62241829c5f8a4eb63925a26f1d54d57b0167c967ee291ac9cfeea3f0b844eb"
+  },
+  "checks": {
+    "wheel_build": 0,
+    "product_tests": {
+      "exit_code": 0,
+      "passed": 14
+    },
+    "pixel_comparison": {
+      "exit_code": 0,
+      "identical_frames": 36,
+      "total_frames": 36
+    },
+    "bridge_clippy_no_deps_D_warnings": 0,
+    "rustfmt": 0
+  }
+}
