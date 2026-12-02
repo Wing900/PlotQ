@@ -1,0 +1,208 @@
+{
+  "commit": "f849207c141c92c190b611ab05e9f63da07c1762",
+  "scope": "Clean detached CPU/text release wheel; unchanged gx.13 static-source extraction; no provider overlays",
+  "wheel_sha256": "55dced6cf1cb3780400202517404d0fd83f1adf9c2bf95349fd8236c59710779",
+  "native_sha256": "6f803b9f832b264434ed7a9bc952c39ed6b110fb986037a36aa7906a144998a3",
+  "checks": [
+    {
+      "check": "clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "-p",
+        "matplotlib-gx-core",
+        "-p",
+        "matplotlib-gx-python",
+        "--features",
+        "matplotlib-gx-core/text",
+        "--locked",
+        "--offline",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "4a923b1e7f3eb8e727e601662e43e6ee57ca099f69f803fdcde821ee0bc122f6"
+    },
+    {
+      "check": "cpu",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "matplotlib-gx-core",
+        "--lib",
+        "--features",
+        "text",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "e985b3c9fd3ce0f26c020974c5b0c4c8f2e20216259ca895caeedb91020f7c55"
+    },
+    {
+      "check": "runtime",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "matplotlib-gx-numeric-runtime",
+        "--features",
+        "test-hooks",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "log": "runtime.log",
+      "sha256": "af7d58c49ce7ba7c42518a7662b4d7b0302cd80da4583146d0a3aa0606b4d413"
+    },
+    {
+      "check": "wheel",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-gx-build/Scripts/maturin.exe",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-i",
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "--out",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\wheels"
+      ],
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "ede4aab9a524b7e300f94bc587573adfbf84eb7df3efa13097b198f78655dfb9"
+    },
+    {
+      "check": "native_color_rgb_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_color_rgb_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_color_rgb_diagnostics.log",
+      "sha256": "13f4e061867afa825d19964cb11c360d1ad6bc4992361806e83605403bf59129"
+    },
+    {
+      "check": "native_color_lut_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_color_lut_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_color_lut_diagnostics.log",
+      "sha256": "3986cd78ddba4c442e0b8ed4c730986326f797b1340dbfa2dfa1127f24495730"
+    },
+    {
+      "check": "native_color_norm_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_color_norm_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_color_norm_diagnostics.log",
+      "sha256": "692b767f41743535a78f13091a87cc1b40517ab021d652ccf96dcbccc89284f2"
+    },
+    {
+      "check": "native_color_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_color_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_color_diagnostics.log",
+      "sha256": "26c713637432a934b2df47ead1b998ae5cf9aaed7c9e78d54b9b24c2cd8aa783"
+    },
+    {
+      "check": "native_margin_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_margin_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_margin_diagnostics.log",
+      "sha256": "7da9c200278f6f9838486fd1b0983cee1daef14b2b6d17ddb37179ee4e0b80b9"
+    },
+    {
+      "check": "native_autoscale_facade",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_autoscale_facade.py"
+      ],
+      "exit_code": 0,
+      "log": "native_autoscale_facade.log",
+      "sha256": "07dbff32e73f05fb6711a83d0f95131c8f2b36b6fd13882e4ad08a71898f0551"
+    },
+    {
+      "check": "native_numeric_diagnostics",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tests/python/native_numeric_diagnostics.py"
+      ],
+      "exit_code": 0,
+      "log": "native_numeric_diagnostics.log",
+      "sha256": "bbe2ac14785622c592e8cab7e3200f080ade0332ba7a948741b60749c7136bbc"
+    },
+    {
+      "check": "linear",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tools/linear_ticker_oracle.py",
+        "check",
+        "--fixture",
+        "tests/fixtures/linear-ticker-direct.json",
+        "--site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\site",
+        "--static-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-linear-ticker\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\linear.json"
+      ],
+      "exit_code": 0,
+      "log": "linear.log",
+      "sha256": "8d1754ae5a4ac6051a71234ee4053ece76ee1b5a4c013f35bc34bd360287326e"
+    },
+    {
+      "check": "scalar-format",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tools/scalar_format_stage_oracle.py",
+        "--fixture",
+        "tests/fixtures/scalar-format-stages.json",
+        "--site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\scalar-format.json"
+      ],
+      "exit_code": 0,
+      "log": "scalar-format.log",
+      "sha256": "fcbe7fe348e3a1bd8acf4eea896aac6873618a9a6107678bf6f1123acfd5f453"
+    },
+    {
+      "check": "linspace",
+      "command": [
+        "D:/project_2/matplotlib-GX-dev/matplotlib-GX/.venv-baseline/Scripts/python.exe",
+        "tools/linspace_oracle.py",
+        "check",
+        "--fixture",
+        "tests/fixtures/linspace-direct.json",
+        "--site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-clean-acceptance\\f849207\\linspace.json"
+      ],
+      "exit_code": 0,
+      "log": "linspace.log",
+      "sha256": "bcaee5acea89352065a0c584ad2a7eee6758e4a312f325dfda31b33eec02f4f2"
+    }
+  ],
+  "facade_sha256": "8cb99b6019ccc5719fb075aec606b738ccb184277998d8b6736e7475602a34a4",
+  "environment": {
+    "python": "3.12.1",
+    "numpy": "2.5.4",
+    "static_matplotlib": "3.11.2+gx.13",
+    "CARGO_INCREMENTAL": "0"
+  }
+}

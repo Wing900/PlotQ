@@ -266,3 +266,52 @@ boundary: the later multiplication must reread the operand after the earlier
 error notification. That correction and local error-policy scope restoration
 remain separate follow-up commits. Complete date/ticker/artist cutover and the
 full GPU-completion performance gates remain open.
+
+
+## Subsequent operation boundaries and clean integration
+
+- `661f104` closes callback-visible local error-policy scope restoration. The
+  publisher now preserves the local geterr/geterrcall view and restores both on
+  callback failure. Its expanded 50-process oracle includes raw C stderr.
+- `225971f` adds unary/power working-result status classification. Platform
+  exp2/sinh/asinh require the separate single-evaluation runtime foundation.
+- `c3f4e00` stages LUT lookup around source callback boundaries, including casts
+  over unselected table rows and live table/mask/alpha declarations.
+- `c8cdc02` activates Linear/MaxN direct locator methods in gx.13. All 3,595
+  static cases and 120 linspace value/status cases pass. Fixed/object/complex
+  phase selection and the rest of the direct ticker matrix remain open.
+- `d6f1228` closes the mutable margin reread boundary mentioned above, with a
+  single native ndarray batch instead of per-element bridge calls. Its 2,137
+  diagnostic cases and 584 actual autoscale transactions pass; 4,096-element
+  resize failure retains a fixed two-query budget. Other transform/range
+  diagnostic stages remain open.
+- `b7a1c05` adds an isolated safe-slice platform math runtime with scoped FENV
+  and errno restoration. The wide comparison retains 134 status and 81 value
+  differences; only the 2,250 exp2/sinh/asinh F32/F64 observations are exact.
+  A subsequent F16 adapter is being corrected after review reproduced exception
+  flag leakage outside the runtime call. It is not yet submitted or accepted.
+- `86e7f33` adds native Windows date formatting from explicit locale/timezone
+  resources, with 42,400 C-locale reference products. `721792d` adds local wall
+  offset/fold resolution and ordinal rounding: 41,578 wall queries and 32,301
+  zoned calendar products pass. Locale resource ingestion, complete date public
+  entrypoints and recurrence remain pending.
+- `3cb2ed1` stages RGB conversion and alpha assignment/notification. Its 147
+  cases include large Python scalar conversion errors found during review.
+- `eed892b` adds invocation-local ScalarFormatter precision products and ordered
+  error publication, with 1,753 cases. Static activation, offset/order, Logit
+  selection-only and convergence with the older batch precision path remain.
+- `f849207` stages Normalize forward subtraction/span/division and clipping
+  fill conversion. Forty forward cases pass; the additional sixty inverse and
+  Power cases in its fixture are capture-only, not accepted implementations.
+
+The independent clean detached `f849207` checkout passes strict CPU Clippy,
+138 CPU/text tests, five runtime tests, a release wheel build, RGB/LUT/Normalize
+and Multivar diagnostic groups, 2,137 margin cases, 584 autoscale transactions,
+50 policy subprocess cases, 3,595 static locator cases, 1,753 scalar precision
+cases and 120 linspace cases. Commands, exit codes, logs and artifact identities
+are in `native-migration-checks/f849207`. The original wheel is extracted without
+provider overlays and paired with the unchanged gx.13 source wheel.
+
+C3/C4/C5/C7 remain incomplete. C8's full serial GPU-completion matrix and the
+5 ms gate have not run. No mainline merge or final replacement acceptance is
+claimed by these component commits.
