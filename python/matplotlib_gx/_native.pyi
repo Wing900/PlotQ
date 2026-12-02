@@ -407,3 +407,6 @@ class WindowHost:
 
 
 def ticker_query(declaration: dict) -> dict: ...
+
+
+def numeric_unary(data: NDArray, operation: Literal['exp2', 'sinh', 'arcsinh']) -> tuple[NDArray, tuple[str, int, int]]: ...

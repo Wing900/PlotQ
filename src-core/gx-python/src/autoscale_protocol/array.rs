@@ -1,116 +1,19 @@
 //! One typed ndarray declaration, one native loop, one ordered status response.
 use super::{integer_precision, name, precision};
 use crate::protocol::{required, value};
-use matplotlib_gx_core::numeric::{Float16, Precision, diagnostics::OperationEvent};
+use matplotlib_gx_core::numeric::{Precision, diagnostics::OperationEvent};
 use matplotlib_gx_core::solve::range::{
     margin_integer::integer_margin_difference_status, stages::scaled_margin_difference,
 };
-use numpy::{PyReadonlyArrayDyn, PyUntypedArray, PyUntypedArrayMethods};
-use pyo3::{
-    prelude::*,
-    types::{PyBytes, PyBytesMethods, PyDict},
-};
+use pyo3::{prelude::*, types::PyDict};
 
-enum Scalar {
-    Float(f64),
-    Integer(i128),
-}
-impl Scalar {
-    fn float(self) -> f64 {
-        match self {
-            Self::Float(v) => v,
-            Self::Integer(v) => v as f64,
-        }
-    }
-    fn integer(self) -> PyResult<i128> {
-        match self {
-            Self::Integer(v) => Ok(v),
-            Self::Float(_) => Err(value("floating margin cannot use integer arithmetic")),
-        }
-    }
-}
-/// Read borrowed typed storage directly; no element crosses back through Python.
+/// Keep the existing margin arithmetic stages on the shared typed transport.
 fn visit(
     data: &Bound<'_, PyAny>,
-    mut apply: impl FnMut(Scalar) -> PyResult<()>,
+    apply: impl FnMut(crate::numeric_array::Scalar) -> PyResult<()>,
 ) -> PyResult<(usize, usize)> {
-    macro_rules! typed {
-        ($ty:ty,$convert:expr) => {
-            if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, $ty>>() {
-                let shape = (array.len(), array.ndim());
-                for &entry in array.as_array().iter() {
-                    apply(($convert)(entry))?;
-                }
-                return Ok(shape);
-            }
-        };
-    }
-    typed!(Float16, |v: Float16| Scalar::Float(v.to_f64()));
-    typed!(f32, |v: f32| Scalar::Float(f64::from(v)));
-    typed!(f64, Scalar::Float);
-    typed!(i8, |v: i8| Scalar::Integer(i128::from(v)));
-    typed!(u8, |v: u8| Scalar::Integer(i128::from(v)));
-    typed!(i16, |v: i16| Scalar::Integer(i128::from(v)));
-    typed!(u16, |v: u16| Scalar::Integer(i128::from(v)));
-    typed!(i32, |v: i32| Scalar::Integer(i128::from(v)));
-    typed!(u32, |v: u32| Scalar::Integer(i128::from(v)));
-    typed!(i64, |v: i64| Scalar::Integer(i128::from(v)));
-    typed!(u64, |v: u64| Scalar::Integer(i128::from(v)));
-    typed!(bool, |v: bool| Scalar::Integer(i128::from(v)));
-    visit_endian(data, apply)
-}
-fn visit_endian(
-    data: &Bound<'_, PyAny>,
-    mut apply: impl FnMut(Scalar) -> PyResult<()>,
-) -> PyResult<(usize, usize)> {
-    let array = data.cast::<PyUntypedArray>()?;
-    let dtype = array.dtype();
-    let order: String = dtype.getattr("byteorder")?.extract()?;
-    let kind: String = dtype.getattr("kind")?.extract()?;
-    let width: usize = dtype.getattr("itemsize")?.extract()?;
-    if !matches!(order.as_str(), ">" | "<")
-        || !matches!(width, 1 | 2 | 4 | 8)
-        || !matches!(kind.as_str(), "f" | "i" | "u")
-        || (kind == "f" && width == 1)
-    {
-        return Err(value("unsupported margin ndarray dtype"));
-    }
-    // Endian conversion is transport only. Ask the builtin ndarray serializer
-    // for logical C-order storage, then decode bytes natively; no ufunc runs.
-    let bytes = data
-        .py()
-        .import("numpy")?
-        .getattr("ndarray")?
-        .getattr("tobytes")?
-        .call1((data,))?;
-    let storage = bytes.cast::<PyBytes>()?.as_bytes();
-    if storage.len() / width != array.len() || storage.len() % width != 0 {
-        return Err(value("invalid margin ndarray byte length"));
-    }
-    for chunk in storage.chunks_exact(width) {
-        let mut raw = [0_u8; 8];
-        let bits = if order == ">" {
-            raw[8 - width..].copy_from_slice(chunk);
-            u64::from_be_bytes(raw)
-        } else {
-            raw[..width].copy_from_slice(chunk);
-            u64::from_le_bytes(raw)
-        };
-        let scalar = match kind.as_str() {
-            "i" => {
-                let shift = 64 - width * 8;
-                Scalar::Integer(i128::from(((bits as i64) << shift) >> shift))
-            }
-            "u" => Scalar::Integer(i128::from(bits)),
-            _ => Scalar::Float(match width {
-                2 => Float16::from_bits(bits as u16).to_f64(),
-                4 => f64::from(f32::from_bits(bits as u32)),
-                _ => f64::from_bits(bits),
-            }),
-        };
-        apply(scalar)?;
-    }
-    Ok((array.len(), array.ndim()))
+    let declaration = crate::numeric_array::visit(data, apply)?;
+    Ok((declaration.shape.iter().product(), declaration.shape.len()))
 }
 fn aggregate(total: &mut Vec<OperationEvent>, events: &[OperationEvent]) {
     if total.is_empty() {

@@ -47,6 +47,8 @@ mod ticker_protocol;
 mod ticker_locator;
 mod formatter_protocol;
 mod date_protocol;
+mod numeric_array;
+mod numeric_operations;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
@@ -70,6 +72,7 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(numeric_operations::numeric_unary, module)?)?;
     module.add_class::<bindings::LineSession>()?;
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;

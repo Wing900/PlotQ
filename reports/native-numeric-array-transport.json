@@ -1,0 +1,41 @@
+{
+  "index_manifest": [
+    {
+      "target": "src-core/gx-python/src/numeric_array.rs",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\00-numeric_array.rs",
+      "sha256": "29f0c7f5a73177c750b8956423d579dc6991979237ad1abb4b3530b5a7a41471"
+    },
+    {
+      "target": "src-core/gx-python/src/numeric_operations.rs",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\01-numeric_operations.rs",
+      "sha256": "3990f552d0ab3dfb23c3103e109120375f1d8a929d086f10cfb1378cc3603aa7"
+    },
+    {
+      "target": "src-core/gx-python/src/lib.rs",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\02-lib.rs",
+      "sha256": "79dd2618c66a9a5bcdcb69b88f2c385fc5c32ec2b1a2c5769112b0167e1687c7"
+    },
+    {
+      "target": "python/matplotlib_gx/_native.pyi",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\03-_native.pyi",
+      "sha256": "8877de50cedc935c735bbc1709f1114b9a0637f5a08cf48a105f143dea51ba6c"
+    },
+    {
+      "target": "src-core/gx-python/src/autoscale_protocol/array.rs",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\04-array.rs",
+      "sha256": "f0b50fa5bd8e12402b6158d6c3010f2c45c4075023890b0397de85cb82462be6"
+    },
+    {
+      "target": "tests/python/native_numeric_arrays.py",
+      "snapshot": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\foundation-index\\05-native_numeric_arrays.py",
+      "sha256": "bdd3128bfd8acafdd304d9f9e4eb343e9f4f3c32cdabc32e82372f465f84b8d9"
+    }
+  ],
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-arrays\\accepted-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "tests": {
+    "raw_array_groups": 5,
+    "margin_cases": 2137,
+    "cpu_strict_clippy": true
+  },
+  "wheel_sha256": "387d4a2ef08e9a4b89fa88be9da0ba67a579f84e813a0d8fe864c00091ffc81e"
+}
