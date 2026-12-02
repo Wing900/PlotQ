@@ -3,7 +3,6 @@ use crate::protocol::{required, value};
 use matplotlib_gx_core::{
     numeric::Precision,
     solve::axis::{
-        formatter_stages::Stage,
         logit_numeric as numeric,
         logit_selection::{self as selection, Key},
     },
@@ -46,43 +45,6 @@ fn precision(input: &Bound<'_, PyAny>) -> PyResult<(Precision, bool)> {
 
 pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<'py, PyDict>> {
     match stage {
-        "logit_ideal" => {
-            let mut diagnostics = Vec::new();
-            let mut result = Ok(true);
-            for item in required(d, "locations")?.try_iter()? {
-                let item = item?;
-                let (precision, numpy) = precision(&item)?;
-                let value = if numpy {
-                    let array = item
-                        .py()
-                        .import("numpy")?
-                        .getattr("asarray")?
-                        .call1((&item,))?;
-                    let mut scalar = None;
-                    crate::numeric_array::visit(&array, |value| {
-                        scalar = Some(value.float_preserving_nan());
-                        Ok(())
-                    })?;
-                    scalar.ok_or_else(|| value("empty scalar declaration"))?
-                } else {
-                    item.extract()?
-                };
-                let phase = numeric::ideal(&[value], precision, numpy);
-                diagnostics.extend(phase.diagnostics);
-                if !matches!(phase.result, Ok(true)) {
-                    result = phase.result;
-                    break;
-                }
-            }
-            super::output(
-                d.py(),
-                Stage {
-                    result,
-                    diagnostics,
-                },
-                |out, all| out.set_item("ideal", all),
-            )
-        }
         "logit_spacing" => {
             let source = required(d, "locations")?;
             let (precision, _) = precision(&source)?;

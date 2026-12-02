@@ -28,6 +28,8 @@ mod logit_formatter;
 pub mod logit_selection;
 #[path = "logit_selection/numeric.rs"]
 pub mod logit_numeric;
+#[path = "logit_selection/integer.rs"]
+pub mod logit_integer;
 pub use logit_formatter::{LogitFormatter, LogitLabels};
 mod engineering;
 pub use engineering::{EngineeringFormatter, EngineeringLabels};

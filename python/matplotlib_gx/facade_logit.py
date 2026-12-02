@@ -8,8 +8,14 @@ def logit_set_locs(formatter, locs):
     formatter._labelled.clear()
     if not formatter._minor:
         return
-    if _stage(stage='logit_ideal', locations=locs)['ideal']:
-        return
+    iterator = iter(locs)
+    while True:
+        phase = _stage(stage='logit_ideal', locations=iterator)
+        if phase['resume']:
+            continue
+        if phase['ideal']:
+            return
+        break
     if len(locs) < formatter._minor_threshold:
         if len(locs) < formatter._minor_number:
             formatter._labelled.update(locs)

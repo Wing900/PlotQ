@@ -1,6 +1,8 @@
 //! Ephemeral formatter phase products; no Figure/session state or cache.
 #[path = "formatter_protocol/logit.rs"]
 mod logit;
+#[path = "formatter_protocol/logit_checkpoint.rs"]
+mod logit_checkpoint;
 #[path = "formatter_protocol/predicate.rs"]
 mod predicate;
 #[path = "formatter_protocol/selection.rs"]
@@ -73,6 +75,9 @@ fn write_product(out: &Bound<'_, PyDict>, product: Product) -> PyResult<()> {
 
 pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let stage: String = required(d, "stage")?.extract()?;
+    if stage == "logit_ideal" {
+        return logit_checkpoint::query(d);
+    }
     if stage.starts_with("logit_") {
         return logit::query(d, &stage);
     }
