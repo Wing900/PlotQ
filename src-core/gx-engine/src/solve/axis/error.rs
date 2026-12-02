@@ -22,6 +22,16 @@ pub enum AxisError {
         /// Maximum accepted tick count.
         limit: usize,
     },
+    /// The requested vector cannot be represented in the address space.
+    CapacityOverflow {
+        /// Allocation whose entry/byte count overflowed.
+        operation: &'static str,
+    },
+    /// The allocator could not reserve a checked, representable vector.
+    Allocation {
+        /// Allocation that failed without publishing a partial result.
+        operation: &'static str,
+    },
     /// A decimal power, normalized value or formatting precision is not
     /// representable within the module's documented f64 limits.
     NumericLimit {
@@ -41,6 +51,12 @@ impl fmt::Display for AxisError {
             Self::InvalidParameter { name } => write!(f, "invalid axis parameter: {name}"),
             Self::TickLimitExceeded { limit } => {
                 write!(f, "axis tick count exceeds the supported limit of {limit}")
+            }
+            Self::CapacityOverflow { operation } => {
+                write!(f, "axis capacity overflow during {operation}")
+            }
+            Self::Allocation { operation } => {
+                write!(f, "axis allocation failed during {operation}")
             }
             Self::NumericLimit { operation } => {
                 write!(f, "axis numeric limit reached during {operation}")

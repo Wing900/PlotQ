@@ -18,10 +18,12 @@ mod error;
 mod formatter;
 pub(crate) mod interval;
 mod locator;
+mod log;
 
 pub use error::AxisError;
 pub use formatter::{FormattedTicks, OffsetMode, ScalarFormatter};
 pub use locator::{AutoLocator, MAX_TICKS, MaxNLocator, Prune};
+pub use log::{LogFormatterSciNotation, LogLocator, LogSubs, LogTickBudget};
 
 /// Smallest decimal power supported by the shared f64 helpers (`10^-323`).
 pub(crate) const MIN_POWER_OF_TEN: i32 = -323;

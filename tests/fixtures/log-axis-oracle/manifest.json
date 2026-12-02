@@ -1,0 +1,6729 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "python": "3.12.1",
+  "ticker_sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+  "references": [
+    {
+      "path": "matplotlib-3.11.2.dist-info/LICENSE",
+      "sha256": "822e8e528147569a41975592aee19c11992ab667ba50451cd929031d5fc74491"
+    },
+    {
+      "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+      "sha256": "d75938dec098f06f0ac3c00853065d94f020be1c3c62ef1dc2975ba15b4d9b0e"
+    },
+    {
+      "path": "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX",
+      "sha256": "bab3d31dfef07f483624f2f65f2711e76065b8e7273278b1c071ede1041c9959"
+    },
+    {
+      "path": "matplotlib/scale.py",
+      "sha256": "4800482469b280454eb6e7a48f866ae7b146b27d1395644ffc09df0e91c9d7c1"
+    },
+    {
+      "path": "matplotlib/ticker.py",
+      "sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad"
+    },
+    {
+      "path": "matplotlib/transforms.py",
+      "sha256": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8"
+    }
+  ],
+  "locator_cases": 2151,
+  "upstream_rejections": [
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 99.99999999999999,
+      "high": 0.0010000000000000002,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.1,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 4.0,
+      "high": 0.125,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.5,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 0.001,
+      "high": 1000.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.0,
+      "high": 5.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 2.0,
+      "high": 2.1,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 100.0,
+      "high": 1.0,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "RuntimeWarning"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "ZeroDivisionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1.2345679012345678,
+      "high": 0.7290000000000001,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": "all",
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        1.0,
+        2.0,
+        5.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        0.0,
+        1.0,
+        2.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 0,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": null,
+      "space": 5,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 1,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 4,
+      "space": 9,
+      "classic": false,
+      "error": "AssertionError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 9,
+      "space": 9,
+      "classic": true,
+      "error": "ValueError"
+    },
+    {
+      "base": 0.9,
+      "low": 1e-30,
+      "high": 1e+30,
+      "subs": [
+        -1.0,
+        1.0
+      ],
+      "count": 15,
+      "space": 5,
+      "classic": true,
+      "error": "ValueError"
+    }
+  ],
+  "formatter_cases": 1024,
+  "formatter_labels": 17408,
+  "fixture_sha256": "d5d523fe3d18fccc16988dd34a930fcce89e2f120555ae105b33d4bbb41412ec",
+  "method": "independent Python oracle; no GX import; fixtures contain finite base>0, base!=1 tick cases; upstream errors recorded separately"
+}
