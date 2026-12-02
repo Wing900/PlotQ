@@ -1,0 +1,75 @@
+{
+  "commit": "e8cba4c3252466102aab76a6e6d2b37bb901f717",
+  "scope": "Clean detached GX CPU release wheel plus unchanged separately compiled static Matplotlib facade; both archives unpacked without overlays",
+  "wheel_sha256": "121ec818978c71d5d8e69f55ea38904d23b38642299efbdbcb693ff225eda389",
+  "facade_sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "a4018fdc6f8b867b893946da233f73ffe73614dd97ddc7576d14cf53beb5527c"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "a18aca785db10a579c1d8e7595bbd74f6b42939396b705dd693d0a8cce74e362"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "bdc0878c06925aafcacd0496cf7e18cad48c068e812c699cbde2a8083485f7da"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "2e8c200a66518a9fc1eb7c7fd3d8d2d47b7bc0c509842af07bf4c821c9b51efa"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "af89bea20335bda524b5071741b60ce2dd1acc3375b7d26da6902533badf4802"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "5c5bc27b40ae3677e730b3a5692543982c8f2c8fdd82d414a5b22aebe1dc8f33"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "d34dcf19b3bc985d731ef607543fa48ced42ab7ae845e3c20c4e4597c5a5603f"
+    },
+    {
+      "check": "product-4",
+      "exit_code": 0,
+      "log": "product-4.log",
+      "sha256": "1b3d0b02a93ef05729fc9f0328f0a9e193ec92b9941f503454e28c402efb8039"
+    },
+    {
+      "check": "product-5",
+      "exit_code": 0,
+      "log": "product-5.log",
+      "sha256": "e5379a4addbdf9f86ea34c4522a394668c93619a5fa702617a582f7f496058d0"
+    },
+    {
+      "check": "product-6",
+      "exit_code": 0,
+      "log": "product-6.log",
+      "sha256": "1fd0e85611228a6bb785e013597576dd3484b7eda13616fb9be5861dabab3beb"
+    },
+    {
+      "check": "product-7",
+      "exit_code": 0,
+      "log": "product-7.log",
+      "sha256": "99dc10dcaa8130f1df38556c94bcf16dec35b24a067e581173e27adf63b18610"
+    }
+  ],
+  "remaining": "Complete builtin diagnostics, DateFormatter/locators, numeric static cutover, remaining artist computation, C7 deletion and C8 performance gates"
+}

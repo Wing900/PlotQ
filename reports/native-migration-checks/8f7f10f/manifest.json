@@ -1,0 +1,63 @@
+{
+  "commit": "8f7f10f61ecd5bf5824bc940514f6ed135c840da",
+  "scope": "Clean detached GX CPU release wheel plus unchanged separately compiled static Matplotlib facade; both archives unpacked without overlays",
+  "wheel_sha256": "ea913ce076ac359230b6a4526b1cee6243c81259d77a0d66f9c3f2a4ee3a6714",
+  "facade_sha256": "86c9b01c82918b25a144c1770089cca5c85cf735ab3ba552c18e0fad4597486d",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "472756b2bf4bdb7507519bc6453d5f5113b9aa1dc2a859a18ab06f146562eed2"
+    },
+    {
+      "check": "cpu",
+      "exit_code": 0,
+      "log": "cpu.log",
+      "sha256": "4aa68b0c683fae13fc479a0fbcc8716e9001c98239067659fa653f1fe7c4b0e3"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "d0625eaa56e4a2ba4c1dd2a11bffb57f1943bc59875b52835a75a4c26baffcbf"
+    },
+    {
+      "check": "product-0",
+      "exit_code": 0,
+      "log": "product-0.log",
+      "sha256": "1fd0e85611228a6bb785e013597576dd3484b7eda13616fb9be5861dabab3beb"
+    },
+    {
+      "check": "product-1",
+      "exit_code": 0,
+      "log": "product-1.log",
+      "sha256": "99dc10dcaa8130f1df38556c94bcf16dec35b24a067e581173e27adf63b18610"
+    },
+    {
+      "check": "product-2",
+      "exit_code": 0,
+      "log": "product-2.log",
+      "sha256": "69449d772568721a5b11614f7a462f9fd845328d9a940c1de2b269b949abd417"
+    },
+    {
+      "check": "product-3",
+      "exit_code": 0,
+      "log": "product-3.log",
+      "sha256": "ee04a3608b83d98ca0e9db418063cb027a51fcdc320357f066904b2c0093b94c"
+    },
+    {
+      "check": "product-4",
+      "exit_code": 0,
+      "log": "product-4.log",
+      "sha256": "3d71a0994376bef91426eecd459d0aff526d0358fcd85a2a1aa7ba45e29ec029"
+    },
+    {
+      "check": "product-5",
+      "exit_code": 0,
+      "log": "product-5.log",
+      "sha256": "4995f248d12758f6eb470f0ebf62045d512eacda69d1ce954096df88a17a37fb"
+    }
+  ],
+  "remaining": "Complete builtin diagnostics, DateFormatter/locators, numeric static cutover, remaining artist computation, C7 deletion and C8 performance gates"
+}
