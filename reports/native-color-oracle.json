@@ -1,6 +1,7 @@
 {
   "matplotlib": "3.11.2",
   "numpy": "2.5.4",
-  "cases": 520,
-  "fixture_sha256": "bbaab9e9e96727a2c79bb46bf5f41ed846016ff71ef37b7982f9374a35f57139"
+  "cases": 780,
+  "autoscale_cases": 40,
+  "fixture_sha256": "dd4018c087b753be585af5c9e6d1f922fa5fdc77dd7c691a316ad7476a534a54"
 }

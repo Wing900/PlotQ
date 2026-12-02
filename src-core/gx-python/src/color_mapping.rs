@@ -1,11 +1,24 @@
 //! CPU-owned ScalarMappable computation, independent of rendering sessions.
-use matplotlib_gx_core::color::{ColorLut, Lookup, NormKind, NormSpec, Precision, Sample};
+use matplotlib_gx_core::color::{
+    ColorError, ColorLut, Float16, Lookup, NormKind, NormSpec, Precision, Sample,
+};
 use numpy::{PyArray2, PyReadonlyArray2, PyReadonlyArrayDyn};
-use pyo3::{exceptions::PyValueError, prelude::*, types::PyDict};
+use pyo3::{
+    exceptions::{PyTypeError, PyValueError},
+    prelude::*,
+    types::PyDict,
+};
 use std::sync::Arc;
 
 fn error(value: impl std::fmt::Display) -> PyErr {
     PyValueError::new_err(value.to_string())
+}
+fn color_error(value: ColorError) -> PyErr {
+    if value == ColorError::Unscaled {
+        PyTypeError::new_err(value.to_string())
+    } else {
+        error(value)
+    }
 }
 fn required<'py>(dict: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
     dict.get_item(key)?
@@ -50,7 +63,18 @@ impl Source {
                 }
             };
         }
-        let accepted = floats!(f64, Precision::F64)
+        let half = if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, Float16>>() {
+            samples.extend(array.as_array().iter().map(|&value| Sample {
+                value: value.to_f64(),
+                masked: false,
+                precision: Precision::F16,
+            }));
+            true
+        } else {
+            false
+        };
+        let accepted = half
+            || floats!(f64, Precision::F64)
             || floats!(f32, Precision::F32)
             || integers!(i64, Precision::F64)
             || integers!(u64, Precision::F64)
@@ -129,12 +153,25 @@ fn norm(dict: &Bound<'_, PyDict>) -> PyResult<NormSpec> {
 pub(crate) struct ScalarMapping {
     source: Arc<Source>,
     colors: Arc<Vec<[f64; 4]>>,
-    limits: (f64, f64),
+    limits: (Option<f64>, Option<f64>),
     query: Option<Py<PyArray2<f64>>>,
 }
 
 #[pymethods]
 impl ScalarMapping {
+    #[staticmethod]
+    fn prepare(data: &Bound<'_, PyAny>, mask: &Bound<'_, PyAny>) -> PyResult<ScalarSource> {
+        Ok(ScalarSource {
+            source: Arc::new(Source::read(data, mask)?),
+        })
+    }
+
+    fn source_owner(&self) -> ScalarSource {
+        ScalarSource {
+            source: Arc::clone(&self.source),
+        }
+    }
+
     #[new]
     fn new(
         data: &Bound<'_, PyAny>,
@@ -166,15 +203,19 @@ impl ScalarMapping {
         )
     }
 
-    fn limits(&self) -> (f64, f64) {
+    fn limits(&self) -> (Option<f64>, Option<f64>) {
         self.limits
     }
 
     /// Stable compatibility ndarray identity for this mapping revision.
     fn query_rgba<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f64>>> {
         if self.query.is_none() {
-            let rows: Vec<Vec<f64>> = self.colors.iter().map(|row| row.to_vec()).collect();
-            self.query = Some(PyArray2::from_vec2(py, &rows)?.unbind());
+            if self.colors.is_empty() {
+                self.query = Some(PyArray2::zeros(py, [0, 4], false).unbind());
+            } else {
+                let rows: Vec<Vec<f64>> = self.colors.iter().map(|row| row.to_vec()).collect();
+                self.query = Some(PyArray2::from_vec2(py, &rows)?.unbind());
+            }
         }
         Ok(self
             .query
@@ -193,7 +234,7 @@ impl ScalarMapping {
         alpha: Vec<f64>,
     ) -> PyResult<Self> {
         let spec = norm(config)?;
-        let resolved = spec.resolve(&source.samples).map_err(error)?;
+        let resolved = spec.resolve(&source.samples).map_err(color_error)?;
         let lut_array = lut.as_array();
         if lut_array.ncols() != 4 {
             return Err(error("scalar LUT requires RGBA rows"));
@@ -230,8 +271,35 @@ impl ScalarMapping {
         Ok(Self {
             source,
             colors: Arc::new(colors),
-            limits: (resolved.vmin, resolved.vmax),
+            limits: resolved.limits,
             query: None,
         })
+    }
+}
+
+/// Native scalar input transaction, separable from callbacks and color publication.
+#[pyclass(module = "matplotlib_gx._native")]
+pub(crate) struct ScalarSource {
+    source: Arc<Source>,
+}
+
+#[pymethods]
+impl ScalarSource {
+    fn resolve_limits(&self, config: &Bound<'_, PyDict>) -> PyResult<(Option<f64>, Option<f64>)> {
+        Ok(norm(config)?.resolve_bounds(&self.source.samples))
+    }
+
+    fn map(
+        &self,
+        config: &Bound<'_, PyDict>,
+        lut: PyReadonlyArray2<'_, f64>,
+        alpha: PyReadonlyArrayDyn<'_, f64>,
+    ) -> PyResult<ScalarMapping> {
+        ScalarMapping::build(
+            Arc::clone(&self.source),
+            config,
+            lut,
+            alpha.as_array().iter().copied().collect(),
+        )
     }
 }

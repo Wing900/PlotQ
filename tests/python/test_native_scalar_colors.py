@@ -25,7 +25,7 @@ class NativeScalarColors(unittest.TestCase):
         cmap = colors.ListedColormap([(i/7, 1-i/7, .25, .8) for i in range(8)])
         cmap.set_under('red'); cmap.set_over('blue'); cmap._ensure_inited()
         for factory in factories:
-            for dtype in (np.float32, np.float64, np.int16, np.int64):
+            for dtype in (np.float16, np.float32, np.float64, np.int16, np.int64):
                 norm = factory()
                 values = np.ma.array([-2, -1, 0, 1, 2, 8, 20], dtype=dtype,
                                      mask=[False, False, False, False, False, False, True])
@@ -114,6 +114,79 @@ class NativeScalarColors(unittest.TestCase):
             np.testing.assert_array_equal(artist.get_facecolors(), artist.cmap(artist.norm(artist.get_array())))
         finally:
             plt.close(fig)
+
+    def test_autoscale_callback_changes_declaration_before_publication(self):
+        results = []
+        for native in (False, True):
+            fig, ax = plt.subplots()
+            try:
+                artist = ax.scatter([0, 1, 2], [0, 1, 2], c=[0., .5, 1.],
+                                    norm=colors.Normalize(0, 1))
+                artist.norm.vmin = artist.norm.vmax = None
+                events = []
+                def callback():
+                    events.append((artist.norm.vmin, artist.norm.vmax))
+                    if artist.norm.vmin is not None and artist.norm.vmax is None:
+                        artist.norm.vmax = 10.
+                artist.norm.callbacks.connect('changed', callback)
+                if native:
+                    update_scalarmappable(artist)
+                else:
+                    artist.update_scalarmappable()
+                results.append((artist.get_facecolors().copy(), artist.norm.vmin, artist.norm.vmax, events))
+                if native:
+                    owner = _OWNERS[artist]['owner']
+                    update_scalarmappable(artist)
+                    self.assertIs(owner, _OWNERS[artist]['owner'])
+            finally:
+                plt.close(fig)
+        np.testing.assert_array_equal(results[0][0], results[1][0])
+        self.assertEqual(results[0][1:], results[1][1:])
+
+    def test_autoscale_callback_reentry_is_bounded(self):
+        fig, ax = plt.subplots()
+        try:
+            artist = ax.scatter([0, 1, 2], [0, 1, 2], c=[0., .5, 1.],
+                                norm=colors.Normalize(0, 1))
+            artist.norm.vmin = artist.norm.vmax = None
+            events = []
+            def callback():
+                events.append((artist.norm.vmin, artist.norm.vmax))
+                if len(events) > 2:
+                    self.fail('autoscale callback recursion exceeded one bounds publication')
+                update_scalarmappable(artist)
+            artist.norm.callbacks.connect('changed', callback)
+            update_scalarmappable(artist)
+            self.assertEqual(len(events), 2)
+            np.testing.assert_array_equal(artist.get_facecolors(), artist.cmap(artist.norm(artist.get_array())))
+        finally:
+            plt.close(fig)
+
+    def test_empty_and_all_masked_autoscale_limits_and_errors(self):
+        cmap = colors.ListedColormap(['red', 'blue'])
+        cmap._ensure_inited()
+        factories = (colors.Normalize, colors.CenteredNorm, lambda: colors.CenteredNorm(3),
+                     lambda: colors.TwoSlopeNorm(1), colors.LogNorm, colors.AsinhNorm,
+                     lambda: colors.PowerNorm(.6), colors.NoNorm)
+        for factory in factories:
+            for values in (np.ma.array([], dtype=np.float64),
+                           np.ma.array([2., 3.], mask=True), np.ma.array([np.nan, 2.])):
+                reference = factory()
+                spec = declaration(reference)
+                source = _native.ScalarMapping.prepare(values.data, np.ma.getmask(values))
+                try:
+                    expected = cmap(reference(values))
+                    exception = None
+                except (TypeError, ValueError) as error:
+                    exception = type(error)
+                with self.subTest(norm=type(reference).__name__, values=repr(values)):
+                    np.testing.assert_equal(source.resolve_limits(spec), (reference.vmin, reference.vmax))
+                    if exception is not None:
+                        with self.assertRaises(exception):
+                            source.map(spec, cmap._lut, np.empty(0))
+                    else:
+                        owner = source.map(spec, cmap._lut, np.empty(0))
+                        np.testing.assert_array_equal(owner.query_rgba(), expected)
 
 
 if __name__ == '__main__': unittest.main()

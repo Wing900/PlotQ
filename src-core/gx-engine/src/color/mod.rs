@@ -7,12 +7,16 @@ mod norm;
 #[cfg(test)]
 mod tests;
 
+/// IEEE binary16 storage shared with the NumPy bridge.
+pub use half::f16 as Float16;
 pub use lut::{ColorLut, Lookup};
 pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample};
 
 #[derive(Clone, Debug, PartialEq)]
 /// Validation or allocation failure before publishing a mapped color buffer.
 pub enum ColorError {
+    /// An empty input left required automatic limits unresolved.
+    Unscaled,
     /// Limits are in descending order or do not straddle the requested center.
     Bounds,
     /// A limit is outside the finite domain of the selected transform.

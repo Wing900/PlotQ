@@ -1,0 +1,9 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-native\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.53s
+     Running unittests src\lib.rs (output/build/cargo\debug\deps\matplotlib_gx_core-b509becb40a8e826.exe)
+
+running 1 test
+test color::tests::reference_cases::independent_matplotlib_oracle ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 92 filtered out; finished in 0.00s
+

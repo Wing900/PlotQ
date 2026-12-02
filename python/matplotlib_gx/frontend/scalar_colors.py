@@ -3,7 +3,7 @@
 The compatibility ndarray is queried once per mapping revision. The fixed-source
 facade can later delegate getters directly to the same native owner.
 """
-from weakref import WeakKeyDictionary
+from weakref import WeakKeyDictionary, WeakSet
 
 import numpy as np
 from matplotlib import colors
@@ -13,6 +13,7 @@ from matplotlib.collections import _MeshData
 from .. import _native
 
 _OWNERS = WeakKeyDictionary()
+_ACTIVE = WeakSet()
 _KINDS = {
     colors.Normalize: 'linear', colors.CenteredNorm: 'centered',
     colors.TwoSlopeNorm: 'two_slope', colors.PowerNorm: 'power',
@@ -44,14 +45,26 @@ def declaration(norm):
 
 def update_scalarmappable(artist):
     """Synchronize collection mapping without a Python built-in norm evaluation."""
+    nested = artist in _ACTIVE
+    if not nested:
+        _ACTIVE.add(artist)
+    try:
+        return _update_scalarmappable(artist, writeback=not nested)
+    finally:
+        if not nested:
+            _ACTIVE.discard(artist)
+
+
+def _update_scalarmappable(artist, *, writeback):
     array = artist.get_array()
-    spec = declaration(artist.norm)
+    norm = artist.norm
+    spec = declaration(norm)
     cmap = artist.get_cmap()
     # Custom implementations remain a deliberate extension callback boundary.
-    # RGB and float16 are retained on their existing path until native parity
+    # RGB is retained on its existing path until native parity
     # is established; this transitional dispatch never rejects accepted input.
     builtin = (array is not None and array.ndim < 3 and array.dtype.kind in 'biuf'
-               and array.dtype != np.float16 and spec is not None
+               and spec is not None
                and type(artist.colorizer) is Colorizer
                and type(cmap) in (colors.ListedColormap, colors.LinearSegmentedColormap))
     if not builtin:
@@ -79,18 +92,30 @@ def update_scalarmappable(artist):
     if source_changed or style != state['style']:
         opacity = np.asarray([] if alpha is None else alpha, dtype=np.float64)
         if source_changed:
-            owner = _native.ScalarMapping(np.asarray(np.ma.getdata(array)), np.ma.getmask(array),
-                                          spec, np.asarray(lut, dtype=np.float64), opacity)
+            source = _native.ScalarMapping.prepare(np.asarray(np.ma.getdata(array)), np.ma.getmask(array))
         else:
-            owner = state['owner'].restyle(spec, np.asarray(lut, dtype=np.float64), opacity)
-        lo, hi = owner.limits()
-        if spec['kind'] != 'identity':
-            if artist.norm.vmin != lo:
-                artist.norm.vmin = lo
-            if artist.norm.vmax != hi:
-                artist.norm.vmax = hi
+            source = state['owner'].source_owner()
+        lo, hi = source.resolve_limits(spec)
+        if writeback and spec['kind'] != 'identity':
+            # A setter can synchronously invoke arbitrary user callbacks.
+            # Preserve callback changes rather than overwriting them with the
+            # limits calculated from the earlier declaration.
+            if artist.norm is norm and norm.vmin == spec['vmin'] and norm.vmin != lo:
+                norm.vmin = lo
+            if artist.norm is norm and norm.vmax == spec['vmax'] and norm.vmax != hi:
+                norm.vmax = hi
+            final_spec = declaration(artist.norm)
+            resolved_spec = dict(spec, vmin=lo, vmax=hi)
+            if (final_spec != resolved_spec or artist.norm is not norm
+                    or artist.get_array() is not array or artist.get_cmap() is not cmap
+                    or artist.get_alpha() is not alpha or cmap._lut.tobytes() != style[2]):
+                # One final capture and solve, without further bound writes.
+                # This is bounded even if callbacks reset limits to None or
+                # synchronously request another color synchronization.
+                return _update_scalarmappable(artist, writeback=False)
+            spec = final_spec
+        owner = source.map(spec, np.asarray(lut, dtype=np.float64), opacity)
         mapped = owner.query_rgba().reshape((*array.shape, 4))
-        spec = declaration(artist.norm)
         style = (tuple(spec.items()), id(cmap), lut.tobytes(),
                  alpha if alpha is None or np.isscalar(alpha) else id(alpha))
         state = dict(source=array, style=style, owner=owner, mapped=mapped)

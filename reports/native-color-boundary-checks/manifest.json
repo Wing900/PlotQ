@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-03",
+  "wheel": "output\\color-boundaries-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "57a0862dcdf4934b4d291b0c76bed7de334c268d18bafa05bf428c0ae45530e3",
+  "native_sha256": "d6cb342232a6ef038777450e47879b3f178400327be939c47759725c1a7df841",
+  "source_scope": "working batch; excludes unexported table.rs draft",
+  "source_sha256": {
+    "Cargo.lock": "95f05f5ed5c87c2b311533f676eb90292997f594ac1b2e17f1758480fc13f05e",
+    "src-core/gx-engine/Cargo.toml": "4b382f9b186b64beba98d64c42535cd19f57e001e38dd7b8bdb9fae4ab9b9b69",
+    "src-core/gx-python/Cargo.toml": "7fce65e9151b733db89bf123f2f32b59607f1ec0bb26733498477b64fb019a77",
+    "src-core/gx-python/src/color_mapping.rs": "30ead072ba478eba8bfd5bff7a44859649dafbd2b32c68cb730ec1bb266cc00d",
+    "python/matplotlib_gx/frontend/scalar_colors.py": "0d77785a86106351657a2746ee0a349ffe00af09d8345ede36165e7ecaec65ee",
+    "tests/python/test_native_scalar_colors.py": "06393d08bbc928071d22e993682330840c37f1b713d3288c87ccf0f9a8eca4e3",
+    "tools/color_normalization_oracle.py": "5a2e7c56aaeaaae968787bd9a088be8a225f630ad7980ad25ef131e911c10f77",
+    "reports/native-color-oracle.json": "74fcc5da9dc5f1d765dae4962875f898b161b68251c7957837938b032092c5bb",
+    "reports/native-color-boundaries.md": "4738bcc9053e5390f63939aa5ee4ceb6e2a1939386afeb7b1208def833436562",
+    "src-core/gx-engine/src/color/lut.rs": "0936e351c95eafc2132d157265a102c90b5d66ab723a233d511374cfe83eec3b",
+    "src-core/gx-engine/src/color/mod.rs": "350764c13ec32ebb5c6298d05299e5613c82c7dedfdc14eca14183d7afa37062",
+    "src-core/gx-engine/src/color/norm.rs": "cbc1ea3f33e5acbfd1e254480d2eda6c4fc4618937bb8898d050fee5b5066d34",
+    "src-core/gx-engine/src/color/reference_cases.rs": "dd4018c087b753be585af5c9e6d1f922fa5fdc77dd7c691a316ad7476a534a54",
+    "src-core/gx-engine/src/color/tests.rs": "a441ed24b01b2fd452e7d3f1ff7c4a51285cb84889a602e6d2ff73e6a9156f76"
+  },
+  "product_tests": 21,
+  "normalized_values": 780,
+  "exact_rgba_rows": 1560,
+  "autoscale_cases": 40
+}

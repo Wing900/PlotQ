@@ -1,5 +1,12 @@
 use super::*;
 
+fn check_limits(actual: (Option<f64>, Option<f64>), expected: (Option<f64>, Option<f64>)) {
+    for (a, b) in [(actual.0, expected.0), (actual.1, expected.1)] {
+        assert!(a == b || a.is_some_and(f64::is_nan) && b.is_some_and(f64::is_nan),
+                "actual {actual:?}, expected {expected:?}");
+    }
+}
+
 fn check(norm: &ResolvedNorm, input: Sample, expected: f64, mask: bool, integer: bool) {
     let output = norm.map(input);
     let (value, masked) = match output {
@@ -16,7 +23,9 @@ fn check(norm: &ResolvedNorm, input: Sample, expected: f64, mask: bool, integer:
     if mask {
         return;
     }
-    let tolerance = if input.precision == Precision::F32 {
+    let tolerance = if input.precision == Precision::F16 {
+        2e-3
+    } else if input.precision == Precision::F32 {
         2e-6
     } else {
         2e-14

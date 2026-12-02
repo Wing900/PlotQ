@@ -3,6 +3,8 @@ use super::{ColorError, Lookup};
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 /// Floating-point storage precision after Normalize.process_value promotion.
 pub enum Precision {
+    /// IEEE binary16 source arrays.
+    F16,
     /// Float32 and promoted bool/int8/int16 buffers.
     F32,
     /// Float64 and promoted int32/int64 buffers.
@@ -12,6 +14,7 @@ impl Precision {
     /// Round one intermediate result to its original storage precision.
     pub fn round(self, value: f64) -> f64 {
         match self {
+            Self::F16 => half::f16::from_f64(value).to_f64(),
             Self::F32 => f64::from(value as f32),
             Self::F64 => value,
         }
@@ -103,6 +106,8 @@ pub struct ResolvedNorm {
     pub vmin: f64,
     /// Resolved upper bound.
     pub vmax: f64,
+    /// Limits to publish to the facade; empty affine inputs can retain None.
+    pub limits: (Option<f64>, Option<f64>),
 }
 
 impl NormKind {
@@ -135,7 +140,13 @@ impl NormKind {
 impl NormSpec {
     /// Resolve automatic limits in one traversal. Masked samples are excluded;
     /// plain NaN is retained for linear norms, matching masked-array reduction.
-    pub fn resolve(&self, samples: &[Sample]) -> Result<ResolvedNorm, ColorError> {
+    pub fn resolve_bounds(&self, samples: &[Sample]) -> (Option<f64>, Option<f64>) {
+        if matches!(self.kind, NormKind::Identity | NormKind::Boundary { .. }) {
+            return (self.vmin, self.vmax);
+        }
+        if samples.is_empty() && !self.kind.scaled() {
+            return (self.vmin, self.vmax);
+        }
         let mut low: Option<f64> = None;
         let mut high: Option<f64> = None;
         for sample in samples {
@@ -164,9 +175,20 @@ impl NormSpec {
         let mut vmax = self.vmax.or(high).unwrap_or(0.);
         match self.kind {
             NormKind::Centered { center } if self.vmin.is_none() || self.vmax.is_none() => {
-                let half = (center - low.unwrap_or(center)).max(high.unwrap_or(center) - center);
-                vmin = center - half;
-                vmax = center + half;
+                if let (Some(low), Some(high)) = (low, high) {
+                    let half = if low.is_nan() || high.is_nan() {
+                        f64::NAN
+                    } else {
+                        (center - low).max(high - center)
+                    };
+                    vmin = center - half;
+                    vmax = center + half;
+                } else {
+                    // A fully masked halfrange is converted to zero by each
+                    // extrema setter; the final vmax setter mirrors vmin.
+                    vmin = 2. * center;
+                    vmax = 0.;
+                }
             }
             NormKind::TwoSlope { center } => {
                 if vmin >= center {
@@ -175,9 +197,28 @@ impl NormSpec {
                 if vmax <= center {
                     vmax = center + (center - vmin);
                 }
-                if !(vmin <= center && center <= vmax) {
-                    return Err(ColorError::Bounds);
-                }
+            }
+            _ => {}
+        }
+        (Some(vmin), Some(vmax))
+    }
+
+    /// Resolve limits and validate the numerical operation. The facade can
+    /// publish resolve_bounds first, allowing callbacks to update declarations.
+    pub fn resolve(&self, samples: &[Sample]) -> Result<ResolvedNorm, ColorError> {
+        let limits = self.resolve_bounds(samples);
+        if (limits.0.is_none() || limits.1.is_none())
+            && matches!(
+                self.kind,
+                NormKind::Power { .. } | NormKind::TwoSlope { .. }
+            )
+        {
+            return Err(ColorError::Unscaled);
+        }
+        let (vmin, vmax) = (limits.0.unwrap_or(0.), limits.1.unwrap_or(0.));
+        match self.kind {
+            NormKind::TwoSlope { center } if !(vmin <= center && center <= vmax) => {
+                return Err(ColorError::Bounds);
             }
             NormKind::Boundary {
                 ref edges,
@@ -208,6 +249,7 @@ impl NormSpec {
             spec: self.clone(),
             vmin,
             vmax,
+            limits,
         })
     }
 }

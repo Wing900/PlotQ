@@ -39,13 +39,13 @@ def main():
              'use super::*;', '#[test]', '#[rustfmt::skip]', 'fn independent_matplotlib_oracle() {']
     count = 0
     for kind, factory in specs:
-        for dtype in (np.float64, np.float32):
+        for dtype in (np.float64, np.float32, np.float16):
             for clip in (False, True):
                 norm = factory(clip)
                 values = np.ma.array([-100., -2., -1e-8, 0., .1, 1., 2., 3., 8., 9., 100., np.nan, np.inf],
                                      dtype=dtype, mask=[False]*10 + [True, False, False])
                 mapped = norm(values)
-                precision = 'Precision::F32' if dtype == np.float32 else 'Precision::F64'
+                precision = {np.float16: 'Precision::F16', np.float32: 'Precision::F32', np.float64: 'Precision::F64'}[dtype]
                 lo, hi = (norm.vmin or 0.), (norm.vmax or 0.)
                 lines.append(f'let spec = NormSpec {{ kind: {kind}, vmin: Some({rust(lo)}), vmax: Some({rust(hi)}), clip: {str(clip).lower()} }};')
                 lines.append('let resolved = spec.resolve(&[]).unwrap();')
@@ -71,10 +71,49 @@ def main():
                     expected_rows = ','.join('['+','.join(map(rust, row))+']' for row in expected_colors)
                     alpha_rs = '[]' if alpha is None else '[0.3]'
                     lines.append(f'assert_eq!(lut.map(&samples, &{alpha_rs}).unwrap(), vec![{expected_rows}]);')
+    auto_specs = [
+        ('NormKind::Linear', c.Normalize),
+        ('NormKind::Centered { center: 0. }', c.CenteredNorm),
+        ('NormKind::Centered { center: 3. }', lambda: c.CenteredNorm(3)),
+        ('NormKind::TwoSlope { center: 1. }', lambda: c.TwoSlopeNorm(1)),
+        ('NormKind::Log', c.LogNorm),
+        ('NormKind::Asinh { width: 1. }', c.AsinhNorm),
+        ('NormKind::Power { gamma: 0.6 }', lambda: c.PowerNorm(.6)),
+        ('NormKind::Identity', c.NoNorm),
+    ]
+    auto_count = 0
+    for kind, factory in auto_specs:
+        for raw, mask in (([], False), ([2., 3.], True), ([np.nan, 2.], False),
+                          ([-1., 0.], False), ([-2., 8.], [False, True])):
+            norm = factory()
+            values = np.ma.array(raw, mask=mask, dtype=np.float64)
+            try:
+                mapped = norm(values)
+                error_type = None
+            except (ValueError, TypeError) as error:
+                error_type = type(error).__name__
+            samples = ','.join('Sample { value: %s, masked: %s, precision: Precision::F64 }' %
+                               (rust(value), str(bool(masked)).lower())
+                               for value, masked in zip(values.data, np.ma.getmaskarray(values)))
+            lines.append(f'let samples = [{samples}];')
+            lines.append(f'let spec = NormSpec {{ kind: {kind}, vmin: None, vmax: None, clip: false }};')
+            optional = lambda value: 'None' if value is None else f'Some({rust(value)})'
+            lines.append(f'check_limits(spec.resolve_bounds(&samples), ({optional(norm.vmin)}, {optional(norm.vmax)}));')
+            if error_type:
+                err = 'ColorError::Unscaled' if error_type == 'TypeError' else 'ColorError::Bounds'
+                lines.append(f'assert_eq!(spec.resolve(&samples).unwrap_err(), {err});')
+            else:
+                lines.append('let resolved = spec.resolve(&samples).unwrap();' if values.size else
+                             'spec.resolve(&samples).unwrap();')
+                for i, sample in enumerate(values):
+                    lines.append(f'check(&resolved, samples[{i}], {rust(np.ma.getdata(mapped)[i])}, '
+                                 f'{str(bool(np.ma.getmaskarray(mapped)[i])).lower()}, false);')
+            auto_count += 1
     lines.append('}')
     target = ROOT / 'src-core/gx-engine/src/color/reference_cases.rs'
     target.write_text('\n'.join(lines)+'\n', encoding='utf8', newline='\n')
     manifest = {'matplotlib': matplotlib.__version__, 'numpy': np.__version__, 'cases': count,
+                'autoscale_cases': auto_count,
                 'fixture_sha256': hashlib.sha256(target.read_bytes()).hexdigest()}
     report = ROOT / 'reports/native-color-oracle.json'
     report.write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf8', newline='\n')
