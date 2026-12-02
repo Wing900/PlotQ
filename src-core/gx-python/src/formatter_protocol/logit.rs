@@ -15,6 +15,7 @@ use pyo3::{
 
 enum Product {
     Keys(Vec<Key>),
+    ComplexKeys(Vec<matplotlib_gx_core::solve::axis::logit_complex::Key>),
     ObjectKeys(Vec<super::object_logit::Key>),
     Sorted(Vec<usize>),
 }
@@ -48,6 +49,40 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
     match stage {
         "logit_spacing" => {
             let source = required(d, "locations")?;
+            if source
+                .getattr("dtype")?
+                .getattr("kind")?
+                .extract::<String>()?
+                == "c"
+            {
+                let mut values = Vec::new();
+                let declaration = crate::numeric_array::visit_complex(&source, |entry| {
+                    values.push(matplotlib_gx_core::numeric::complex::Value {
+                        real: entry.real.arithmetic_float(),
+                        imaginary: entry.imaginary.arithmetic_float(),
+                    });
+                    Ok(())
+                })?;
+                let precision = if declaration.bytes == 8 {
+                    Precision::F32
+                } else {
+                    Precision::F64
+                };
+                let result =
+                    matplotlib_gx_core::solve::axis::logit_complex::spacing(&values, precision)
+                        .map_err(|e| pyo3::exceptions::PyRuntimeError::new_err(e.to_string()))?;
+                let out = PyDict::new(d.py());
+                out.set_item(
+                    "diagnostics",
+                    result
+                        .diagnostics
+                        .iter()
+                        .map(|e| (e.operation, e.flags.bits(), e.ignored_flags.bits()))
+                        .collect::<Vec<_>>(),
+                )?;
+                write(&out, Product::ComplexKeys(result.keys))?;
+                return Ok(out);
+            }
             if super::objects::is_object(&source)? {
                 let keys = super::object_logit::spacing(&source)?;
                 let out = PyDict::new(d.py());
@@ -70,6 +105,30 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
         "logit_sort" => {
             let source = required(d, "product")?;
             let source: PyRef<'_, LogitProduct> = source.extract()?;
+            if let Product::ComplexKeys(keys) = &source.product {
+                let result = matplotlib_gx_core::solve::axis::logit_complex::sorted(
+                    keys,
+                    required(d, "count")?.extract()?,
+                )
+                .map_err(|_| {
+                    PyIndexError::new_err(format!(
+                        "index {} is out of bounds for axis 0 with size {}",
+                        keys.len(),
+                        keys.len()
+                    ))
+                })?;
+                let out = PyDict::new(d.py());
+                out.set_item(
+                    "diagnostics",
+                    result
+                        .diagnostics
+                        .iter()
+                        .map(|e| (e.operation, e.flags.bits(), e.ignored_flags.bits()))
+                        .collect::<Vec<_>>(),
+                )?;
+                write(&out, Product::Sorted(result.indices))?;
+                return Ok(out);
+            }
             if let Product::ObjectKeys(keys) = &source.product {
                 let indices =
                     super::object_logit::sort(keys, required(d, "count")?.extract()?, d.py())?;

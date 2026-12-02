@@ -64,3 +64,5 @@ mod runtime_status;
 pub mod fused;
 
 pub mod complex;
+
+pub mod complex_log;

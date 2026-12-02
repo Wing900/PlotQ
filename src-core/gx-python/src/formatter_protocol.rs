@@ -1,10 +1,12 @@
 //! Ephemeral formatter phase products; no Figure/session state or cache.
-#[path="formatter_protocol/logit_array.rs"]
-mod logit_array;
 #[path = "formatter_protocol/logit.rs"]
 mod logit;
+#[path = "formatter_protocol/logit_array.rs"]
+mod logit_array;
 #[path = "formatter_protocol/logit_checkpoint.rs"]
 mod logit_checkpoint;
+#[path = "formatter_protocol/logit_complex_scalar.rs"]
+mod logit_complex_scalar;
 #[path = "formatter_protocol/object_format.rs"]
 mod object_format;
 #[path = "formatter_protocol/object_logit.rs"]

@@ -150,3 +150,5 @@ pub mod tick_selection;
 
 #[path="logit_selection/array.rs"]
 pub mod logit_array;
+#[path = "logit_selection/complex.rs"]
+pub mod logit_complex;

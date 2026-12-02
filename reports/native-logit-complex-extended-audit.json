@@ -1,0 +1,1624 @@
+{
+  "cases": 1952,
+  "differences": [
+    {
+      "expected": {
+        "name": "long:32:1",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-0.3486105785988425+0.6355559708611684j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:1",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.072569192608376+0.889105868198719j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:1",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.3486105785988425+0.6355559708611684j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:1",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.072569192608376+0.889105868198719j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:1",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.4996408954535831-0.42097869977457814j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:1",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:1",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.3486105785988425+0.6355559708611684j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:1",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.072569192608376+0.889105868198719j)",
+          "(-1.4996408954535831-0.42097869977457814j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000f0503b762ab1d73f0eb6800449f8edbf8ea5c99785d9f5bf68642de90665db3fa8d8ce957b41ea3f64855ed0e436e23f887fbf1306a9d7bf923cf6cf48dfe9bfac1c4992e5a7f0bff8023a97a1cac3bf883e8d1d8dcbf93fd0b41b8d35f0d33f20ef56d5d316f6bf2ab9551933f4ec3fbc81de7a57acfc3f5a9c9feadacfe9bf42134d64e6aef4bf5c8fc7f3cee1ecbf00619aaef193c43f648b0dd46c84d73fbc2def2e164ff23f0028a43bb3c4e2bfa0bd6bfb5db6fe3f76c57f4a242bed3f42f10a7e16e5f13f5820db5e3a5fdabfb424170fea16e1bf9a0efe309e4fee3f58fb572109c7febf20e73c5a4a90c4bf000000000000f87f000000000000000060c987bea24fd6bf380ab4797956e43fe81d8fafb2ccd73f702d38307434da3f902f399970a2ddbfc0cc43872adbc83f8a08844289b0f73f9a8badf9e4e2e63ff8683bc361bcf5bff0dd2984e5d2cd3f4814c9afa950e43f08c7bc836f4ae73f2692a3f604b8f4bf846c9f221cade93f0e71e37f3df0fe3ff88560218832dcbfc0054ee94361c23f8afb3a67e2d6eabf0a7a9b7387fef7bfe80af6a450f1dabf64e883be3e5ef23f208c153826b1b7bfd0683b8d0cf7f2bf40b10945d155d43f08307b780bd1ef3f0886e8f89f70d93f9c334f503e29f1bfc00b53268e73ec3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:3",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.1407048602219167+0.16165147882726827j)",
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:3",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(1.6966505823719729-0.8604442958633749j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:3",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.1407048602219167+0.16165147882726827j)",
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:3",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(1.6966505823719729-0.8604442958633749j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:3",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.821038152852247+0.2159124942181514j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:3",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:3",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.1407048602219167+0.16165147882726827j)",
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:3",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.821038152852247+0.2159124942181514j)",
+          "(1.6966505823719729-0.8604442958633749j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000008047b1976a69e1bf288e217f948dcabfe0f09b2bec7fe5bfa8a95151aeabe0bf6e8e18df0ce6ffbf7085595e6fa1cebfa6a72276647aff3f005a24af5c76aabfc81671cdfe87dfbf64a7f9dc4c41e03fe85e16fb048bd5bf1cc9d21113d8e7bfa8b7fdab7a44ed3fce834ec7cd73e73f30242196a459ef3fca1719a4ed27eb3f407691983043b6bfe87eed79caa5d73f48040067771af53fe08fd51b5476cebf960457ef6731f0bf4ac4b51357e2ecbf3eb78393a4fdfbbf1e9523094f4eedbfb0d540461cdbe9bfe88de84f3df9e3bf00e4f5e77fa9debf2cb23fded6bee93f82a950bd5340f2bf38e274e3feb0c43f000000000000f87f0000000000000000644cf4e6f822fdbfe87cbb4605a3cb3f1a788901b73bf03f2c060fae44f3d6bfe4efab9bcd8bedbffe3a763f0cf2ef3f00616e556280823f5cae8f7d1958e93fa81aca985ed5e0bf28c97b182f51e53faeca1732d935f13fe846f8bb4c3fd13f143f7bdcd3b8f5bf30e669ef840ee53f98fd7b0fc01dd6bffc26fac82f07d7bf243b391c121ef63f00c8951d1a474dbf18d470180f70e73fc01e19b9a6cd993f401b6380e1a3bd3fe03a28044849a23f282c0af7130dd33f3480fb2b00a8d5bfba5a313ded93ffbf4698d9d9f052e4bf806ec0147b25fb3f086ad879c288ebbf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:5",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(-0.4696782614426529+0.6541916441916726j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:5",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(0.879980547274819+0.26975200499850693j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:5",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(-0.4696782614426529+0.6541916441916726j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:5",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(0.879980547274819+0.26975200499850693j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:5",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:5",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:5",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(-0.4696782614426529+0.6541916441916726j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:5",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.15841049298641252+0.2753189750076326j)",
+          "(0.879980547274819+0.26975200499850693j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000dc71d2c1fef3e53f106931137d54b1bf587392d7b308ed3f6017319dcc3ac8bffcb64ca74fc8f83fa67ca71ffa12ebbf48dbcf8e84e7f6bf08bb40ab3a93cdbf6c75154f93a6e7bfbcaa48463d4ad2bf446b4cfa1feae63f0a6f6affe7a7e63f2e4078dbae88f83f9c4508b44b9fe83fb0562945a73eff3f50bc9dc199a9c53ff8401e27fd90ef3f9ca9a50484faee3f38fac399b52df8bffa5ef69af5c4e53f50825c24f8afdcbf4036709f412798bfd6f0a7af445ffcbfe80b600e9c72dabf0e5aa2c24b68f03f583fb9960a2ddfbf5497cbdb1137ed3f848a806a6fb3e2bf08742269350fdebf9ad4a35023efe43f000000000000f87f000000000000000000255c87cb46c4bfc410687ad39ed13f805965756fa5d23f5a5aea2765f7ed3ff866ccf044c1f03f00a223d965a6813f488a004f9546f4bf2254630bd234e93ffacc2fdf286bf13fbadab9783de8e43ff0cb5a11625dd53f0018654f4affb2bfd87deb3bfbfdf2bfd4a4a1c57ab5e9bfa8f8f1705f1cf2bf6613d661c2b8e3bff83a9184de16e43f202a225d9e3cb93fc4355f5107b0f3bf44352d52ec52d4bf60a420e93dcac5bf8c1007f51546d2bfc27a3e53a1deffbf986394970358c93facdb8f3b981beabf24e0ca377de0d13f402bf5f6cc28ec3fe0efdfe99d43d13f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:7",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(0.2156311254664578+0.15351789209060174j)",
+          "(0.4124777912355988-0.19564058044544308j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:7",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.1494296777253044+0.7333756595691845j)",
+          "(0.2156311254664578+0.15351789209060174j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:7",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.2156311254664578+0.15351789209060174j)",
+          "(0.4124777912355988-0.19564058044544308j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:7",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.1494296777253044+0.7333756595691845j)",
+          "(0.2156311254664578+0.15351789209060174j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:7",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.2156311254664578+0.15351789209060174j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:7",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:32:7",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.2156311254664578+0.15351789209060174j)",
+          "(0.4124777912355988-0.19564058044544308j)",
+          "(nan+0j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:32:7",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.1494296777253044+0.7333756595691845j)",
+          "(0.2156311254664578+0.15351789209060174j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000d038dbebe352dcbf6a9b2d0b73fce83f940393cb8e37eabf0210d7453c3deebfa63ca4942132f73f8c2b903d79dfe0bf26720ca6987bf2bf983f5e6ce121cc3fc0edc1b7391cbbbf58c7d666b967ef3fc60364a5ec2bf83fdcb5012031b2d8bfd08828647bf6cebf586ba1d61262d1bfb0efc8e81717c53f084dd6b76ca0cb3fd86bdd8967fce3bf6016814a17bee5bf00a43af4a915863f3c54064437aeeb3f82362811fb29fdbf46a9135edf31e2bf189b43cac25cdcbff462900d8931dfbf08ff506f3109d1bf3e8d735d9523e0bfa2ce3d9302a4f73f981babace29fd2bfc0b9eb3f0966da3f284e6423c00ac9bf000000000000f87f0000000000000000e065f0fbcc99cb3f90a3f06a79a6c33fdcdd31fa3177e4bf60988176e933c8bfb2c3e07e1a4df5bf640b11c7a78ce1bf12743c179c51fdbfdc64de9e1994eabf488071efba51ec3f88150290ab11e73fe2d4f9e92165fbbf7adf13c83882eabfae18cb613f52f0bf086e5d49416bcabf80ec97325eb7b13f003d0fa52cd7dcbf8e1eec411fe4ffbf3ae65cc92f0fe4bfa6ee114ba413fdbf3c4ad9c3b067dcbfe6a6777484f8fe3f007bd264ac2dc9bf2235a685b94ff0bf188745743943ce3f7882018df642ef3fa023a43b3b9ba83fae1cae5f1064f2bfc606313bd077e73f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:1",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-0.820588977054272-0.19510687230122725j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "(0.6276013875928101-0.5598291833039208j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:1",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.4196259506420916-0.1631090266220745j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:1",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.820588977054272-0.19510687230122725j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "(0.6276013875928101-0.5598291833039208j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:1",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.4196259506420916-0.1631090266220745j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:1",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.590526672950571+0.2966042781651874j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:1",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:1",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-0.820588977054272-0.19510687230122725j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "(0.6276013875928101-0.5598291833039208j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:1",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.4196259506420916-0.1631090266220745j)",
+          "(-1.590526672950571+0.2966042781651874j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000e49be2977c17eebfac3be9db3dd5e03fc00f270d2787f1bfe07dcd284abcd63f024d2411ad70f53f689165dc7fe0e63f20d64e965f9fdc3fd66046db6bfdeb3f60431df1d709cb3fa00f57adae8fd83fe6d96d5c83c7f5bfc8ef53579ddfc9bfc0d8df18c14acb3f805ddf1f778adabfdc2cf6d4cf65edbf8ecb8959918fe83ff80d6f91dafdd9bf60ed743d2d34b2bf342c4f38a07ae8bf2ec3d60936d4ed3fe06d47750934eebf2a3d6cea9429e33f744947496e0efc3fcc0ff8ab4d8be93f806cd85d2ec3ffbf902ac53d15bfda3fba5eb7af80baf03f763147e85a77e53f386d89709886e2bf38bfeb18f2aecdbfa0f24c931ca6bf3fa40706c7c8dfe6bfbe18776209a0f53f7c08eddbd981ea3f70f5b95409b2e8bf40133fc5fd54ea3fc03e69ad719deabf7432d6115b32e4bfe6967c2d60aaf9bf3c23d70675cedcbf203488463e44dbbf40fdd1cd0f88e43f30d5cf79ec6ef93fa41234c36499e4bf10496170d51bec3f1495af7d31fdda3f04e77c41613bedbf3e0ea3cb0c0bed3f6c8956e98869eabf88a12b52d94eebbf22981083117bf43f24785fa6c964ee3f909b8baa16fef3bf46205d977707e5bf8006adc3af1bdabf20f23ba87689dcbfe493cb166b12ecbfa0aea343b6e2b63fb20c2d001927fabf84d577b5e863eabf24346efd0cb5eabf5007f01399fdb73f9caa507658cae6bfe098384e194de6bf6033d40875bbcdbf88e8d5697c03c03fa051e33b5cb9e33f009c971aa5e372bf40467318dc16ca3f4eac988281fbe9bf700bdca46ec4e03f380b945883d4e93f6870038b026ee2bf9222b3f69633e53f3ab889ca30ecf4bf9ca579ff0891d03f307b71e2d834cbbfcae0a79a7976efbf000000000000f87f0000000000000000dee8d943d7a8f23fcaece2c7795fe2bf201f597e6c5bb0bf60faf3f7166db33f88ff7cd04342eabf701ae11143f9c8bfb45454814f15e43f166034e41eeae1bfda4069cf9392f03fec482a0b7ddcd03fb6872d8a37f0febfa4d13dc54118ef3f80b1e9f1f205c13f0e85e43e737bea3f205aae9f6836c6bf4874025d66dec23f76902431a2d4f4bf363f84cbffa5e13f049d9d64e6a8e5bf30de9d770cd3bfbf483be6c0f69cdbbf9072a81f81e3d5bff852def3cebff7bf8ea3f7108f4ee03f025eaadc6bb3fc3fde5fe8b939f3e83f483ae61862d7dd3f880084679189e8bf98da052addebffbf9075d03cd0cfe93f88d853b92c18d83fba3aa8a82c75ee3fae8b2dd0c8b0fdbf8a8616ce6456e1bf22308b03c606febf40513ce8b50f9b3f68883f823b14fb3fae8f77aab2e7ed3f804298e5f829c33f94ae3d069e24ebbfc0279131fa8af1bf749de70f5e47ddbfdc6c7f473fbcff3f407f4a199c64cabf68a04b9939cbd73f503f83c15b9bdf3fb4a5c5ddc5eafebfc447c22286d5dcbf8842b215340ce43fb89975fc8d19d8bf2c17f342a8c0fc3f20ee8c718a38b63f6010d1166f08f7bfc09fab23718a91bfe0b43527fb20fd3f6c0769118cdcda3f18b16a668e50e33f008c1a0abf1a633faeabbe70dacbf5bf94b897cbfb76ecbf58c696d9909ce13f20a7241edb09bebfd81eb2d400b9e7bf70bba75002d3be3f40fc06d3dd66adbfe0971952f67dc0bf72d0bb18cc72f9bfc4aea48290fbd23fec5fd5d63d41fa3fd059b36596f2b63f60741768ce9ad33fb038587f326dda3f727e770fa24df53fe208823cf272e2bf9af868b3c9b6f6bf181983afc1e0c4bf00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:3",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.9268127503087547+0.7353630701388405j)",
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(0.5000061093793127+0.049504657235856175j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:3",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(1.065762686899216+0.8186225039753237j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:3",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.9268127503087547+0.7353630701388405j)",
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(0.5000061093793127+0.049504657235856175j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:3",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(1.065762686899216+0.8186225039753237j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:3",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.43391198743906445+0.7790205356968039j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:3",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:3",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.9268127503087547+0.7353630701388405j)",
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(0.5000061093793127+0.049504657235856175j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:3",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.43391198743906445+0.7790205356968039j)",
+          "(1.065762686899216+0.8186225039753237j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000007c655593da30eebff0468e89d178bbbfb0f07a9fe3cff33f6ab186dc53a4e1bf264191f4fd08f33f404eb816ebe5e23ff2b561d8ac8ffb3f404d7fc42128e0bfe63f88020e00f33f10f2935e2944e93f0ac8cd774deffabf208907512ac0b63fb6f8f4ddb314f0bfd434b22163b2d6bf90a539455e93c83fd23e9e7df403ee3ff488dc188547f73f44a084bb4aafee3fb8606e7750b0f4bfe0e8246f4c99c03f30762bb03c4bfdbffcfd99852390e3bfb83393527161e5bfd054bc41b095bfbfc0e3c7812a5ca73f7846437d7204cbbf5049631900f9c43f843b7f2de49fe33f2c14c66ec8d8f13f80ed4bbc1fe8e03f307235a1635cc23f30adfb4767bfe23fd8750790bed0ff3f3eccbfdef8eee03f6c724952d205e4bffa6d0e7776c9e1bf4802324678d6e8bf067ea8617afbedbf30fb13ffb0ccd33f7828e54b689becbfa0f52b4f0e47f4bf009d558044a097bf40a5b6b1ca81aa3f50179ca75cccc2bfdcf6c0efffebfebfe8485779a05ce6bf40edce58a095c53ff83d1b96c9b6d0bf70b4542b77a8d53fcc2b22fde9c1dd3f38cbc6f4fff1e5bfbc303ce8b7c1e83ff653e12cc89cffbf005fc68fee46c63fe876de9d12bbffbff434ffca4f58e43f40792ebf7c1cffbfecaadc8da30ad53f54cccab84abcf03fb0f4177f881ab23fd0fc7eb97c22e43f7c0b8657e3f6e0bf1aa468486d7ff83fa61184ffdf69e1bf56f6da12d82df8bf9e0d4ebe8d6ee5bf4880527a61f5d03fc88acafe01fde9bfeaa3fd3372bdf63fecf2a449c82fd3bffc23657fabc4f63f68b1fa40a523ebbf1a6a0ecc7442f13f88fcd24f7837d9bf0ca1a3a07ca0e03f7c03441652dce03ff6b3ad5f56c4fe3fec45dbbc3850e8bf000000000000f87f00000000000000000cbf01827951f9bfe8866bbd9cc9dc3f1ac0660b64bbf93f28c594b2736ecabf0c70f219bb14e63f9ae4bb929c31e93f64cc8e682d01e53f7ab5cd8f5111e5bf90ccb984b9c3fe3fa8c4532fbdcfe33f226ae7287da2f0bf5c82b703cf68da3f74ecf292a34febbf70ded7da9b01cc3f4a25b86eea3eff3fb44bd94a662ee7bf140f6bfbe677e4bfd288559fa2d6e33f0c4513b48eacf2bf00e51dbc8cd3ecbfd8c79aa30b90fc3f30de335e63bdd7bfeeb87f62c375f2bffcb8d4f0392ed93ff01455e07bf0c6bf88ce17e412f9e23f7c78419b39d4febfd4d61d221888e73ff8b2f2cf0c00e03f40c7a7a7ac58a93ff87b92b7102ffc3ff01c67ad79ccd13fe8d15565b040f6bf08f18be6ba1dee3f880498a19979d13f707dfc3d4ea4c7bf6af15fd2340dfe3f7ca2f4ce8fe4e23f089e694ef539fc3f585f7d50677bcbbf04f07b891b88f33f98c09105f3ade13fb23e790ce8b0f0bf4c686dfd0c27eebf6a8f23034b0cf4bf0cdf13a0f936d73f08a8cafc425ee03f78e3ffa9f5f9ca3f702be53c1021e1bfe0ec7e8194bcbcbf54cf2290838df5bff8850421a08cecbfcce953e3aa66e1bf88ea25674d3edf3f38e0ccf25057f3bf10d060ad717cdcbf1ec35b21aadbf9bf80a5dff38b66d8bf806f66778e10c93f02acf88b3cc1e13f8805dc085955ecbffc19d9e33038e4bfd8b9a20b3a40fe3f2433ac08822dd83ff032f8487316dbbff66dc015327fe53ffcd9761ef96ee83f28d60bb4ac1ac63f2c6e12ca9979f6bf628b05a88901ec3fa84b20523011e1bf1e133e810510e4bf4829d9c836c5db3f945d7779bcede83fb077d82c5d0df13f24ff4ad22732ea3f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:5",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.3920200142620551-0.05774335416250165j)",
+          "(0.44082399513435977-0.9538600021541357j)",
+          "(0.46168044783036244-0.19579874547158016j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:5",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.8992533092805695+0.1782070322753364j)",
+          "(0.46168044783036244-0.19579874547158016j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:5",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.3920200142620551-0.05774335416250165j)",
+          "(0.44082399513435977-0.9538600021541357j)",
+          "(0.46168044783036244-0.19579874547158016j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:5",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.8992533092805695+0.1782070322753364j)",
+          "(0.46168044783036244-0.19579874547158016j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:5",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(0.46168044783036244-0.19579874547158016j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:5",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:5",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.3920200142620551-0.05774335416250165j)",
+          "(0.44082399513435977-0.9538600021541357j)",
+          "(0.46168044783036244-0.19579874547158016j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:5",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.8992533092805695+0.1782070322753364j)",
+          "(0.46168044783036244-0.19579874547158016j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f0000000000000000142ba304092dfc3f94b2a7576f63d43f00b8f0fc51e9f1bfb6abd85476cee83f50b3454bceebd83f10bd2f619ebadd3f8e25991a5281f73f3ccbeb258fc9dcbfd8e58b85af16d2bf0055e3c7c39be43f32bac84d11f6fdbfb4c7fbfb72cae13f801da785512db0bfb02098126446b9bf4864d46c6fb8dabf4cbe1d76d0dddebf50517569d391ddbf6e7a8a1e0b67eb3fe0dc9475807ab8bf94774a9ebe6fdd3f48eb5eafbffcfe3f5a6e7196bfc9e3bf00d7e5ac9d6dc9bf1c99dc06d248e63f24ee6c4bef45f13fe47564b01ee7d4bf64addbb3f751ee3f18277f27e116db3fe6e055da9796f43f1cd1fafbf037eabfb4380acf99f3e1bf184499546cf2d1bff83768b8a2ccea3f6aa45aa233bae3bf68a997ee9921ff3fc8d00401b74ae03f5c8eaf869bdfffbff23f18b4d0e9eebf3859802df377ecbf94f120ad843ee23f54ed6e711374e1bf101e37a54347cbbf64eaa8b48db7eb3f084710001d44e4bfbecd9f1c7179f7bff6547f5563c7e9bf3880a8913461e23f307baa69636ab33fce29a601249ff63f7a40e18b2e3fe4bfa0f985e983b3b5bfb2a442f330b8e7bfcce83d6edd5aecbfd463dc62ed22e73f00143ac80aa484bf6cbf365ab09adb3f6ef93bed516cf53f30de71a74945d2bf7e9679581653f9bf10909c157416bfbf721c1107411ff6bf506d2080c47dd2bf10259773b7c6c63f64bde60ae7a6e93f92e4a12f1cfff93f4016750a6176cfbf002e0a3ded08ad3f18103d839af4c83fa074a195d140f8bfc021f5e8c648c9bf60601a47d737bcbf609c3533bf52d63f006f3ec58751fbbfba3ede5b5e19efbf247d50eeba95f83fa0fedda38ba7a2bf18649ed1bd6ee4bf0c44127ed166dbbf000000000000f87f000000000000000050cf8cc633bcf6bf921ec5e5e0c6eebfa41d2725a032f83f809a4f5a20f8bb3f809caf387ccafa3f68614d439e44c93fa61cfec2f119fb3f78b35babdc39edbf9a847737090ff8bfd8440939d5a6c33fb0204ac7b645f6bfa0ea60738990adbf903999d87536dc3f34dd46690586eebf2a14846af5cff73f10d13f1377d9ce3f3857fe260428dabf801b7581cf59acbf2cdb9aaf5db5e03f84e487832976d93f84675f2697afe4bf8abd406a2f14e2bf80b4c6498b27ef3f1e270e2bcaf1e33fb4f0a21ee298f9bff8ae85f47f36dfbf48e4b7ac14c5d33f60c79c050386a0bf28673a7b6b5be63f0a5ed2704067ebbf462ce7bf0996fcbf4eb4e1a452bbe03fda48571346caf03fa8051a55e874ebbfc81f9e1d45b7debf50c5e4a139a5b6bf3234b108e045fc3fbcf3bb4f98a7dcbf00d6da2f8047efbf7e3e9f4be0c1edbf44fe78f7b2f4e53fac14a99168e0ea3fb20b3c7083e1fdbf4025d2f41246bebf24c815d725a9e0bf2ccf37a7b6c6e7bf4cd6bac35dfae43f2e655bf1c411ed3f04ca3f61e271efbff0dad0a12cc7debffe71e04429fbfd3f44e444df31b5d3bf7e950b8e45b6f8bffabf3caf1493eabf4cdd6b08fc09e5bfc0553eae760a963f209428262c8cdd3f58fa32ecee0fc9bf84c9d12adcf6ea3fd20c8870f83be23fb4a1e29c6b08e03f98040be3d460dabf264e13da40e3f6bfa4bddfd877dbea3f18e5db26c89ad4bf50300371c3f2ce3f162ed007f46affbfd047d023a0b7ccbf50ff1a60fcadc1bf2028169f3cf1babfc8b7fcc7300ee53f9c96dfe602a8da3f96bd8ecc5a22fabf64d984a546c7e9bf8ae022705763febfb817c5ef7ccfc63f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:7",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.2386949212728813+0.13670675168107094j)",
+          "(-1.9014381733048915-0.8604614296047748j)",
+          "(-1.9606994343730015-0.4468133286028184j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:7",
+        "policy": "ignore",
+        "error": null,
+        "identity": null,
+        "trace": [],
+        "warnings": [],
+        "labelled": [
+          "(-1.9606994343730015-0.4468133286028184j)",
+          "(0.1365855127145008+0.3950847753281055j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:7",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.2386949212728813+0.13670675168107094j)",
+          "(-1.9014381733048915-0.8604614296047748j)",
+          "(-1.9606994343730015-0.4468133286028184j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:7",
+        "policy": "call",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.9606994343730015-0.4468133286028184j)",
+          "(0.1365855127145008+0.3950847753281055j)",
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:7",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.9606994343730015-0.4468133286028184j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:7",
+        "policy": "number",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "0j"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "name": "long:80:7",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.2386949212728813+0.13670675168107094j)",
+          "(-1.9014381733048915-0.8604614296047748j)",
+          "(-1.9606994343730015-0.4468133286028184j)"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      },
+      "actual": {
+        "name": "long:80:7",
+        "policy": "source",
+        "error": null,
+        "identity": null,
+        "trace": [
+          [
+            "divide by zero",
+            9
+          ],
+          [
+            "invalid value",
+            9
+          ],
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "warnings": [],
+        "labelled": [
+          "(-1.9606994343730015-0.4468133286028184j)",
+          "(0.1365855127145008+0.3950847753281055j)",
+          "0.77"
+        ],
+        "locs_dtype": "<c16",
+        "locs": "a4703d0ad7a3c03f00000000000000000627f3ff2ddcf8bfd29e29e17808edbf380d9ad03bf4fb3fb07e15ef4d86b0bfc6d43873151dfa3f486b8120f178df3fc6caa9f0a510f3bfe82ac6748149ce3f1859eefb5b90e8bf3c374999a4e4e5bff0870811d476db3f8cc4d25f8975ebbf985a4634dd52e7bf8e99a9151531ebbfe08e5aa6457ac1bf402a7df868febbbf6e49add50652f93f8ee965c90d16e7bf90367f2f13f8eebfe8957db37330e43f40f82faa4b2ee63f02107b732cbce43f8401ae8178f8ec3f200f96d25a85de3f5e273488f090f93f6c8efa97062fef3f3eb7940ab334f83f3c4cbedde556e8bf6c90eb2096b5ecbf905cc1705382bb3f261eaa5dd221f93f96c343d09217e73fb093b2e75151f1bff8f53d2421f8df3f60fb5cb08904f6bf28df923982cbd2bfe889008034d0f63f10622f0aaaedbc3f24d2bc16ed02e23f40d4165412cdb43f88e67dde5a66e13faaf5e4754fa6eabf34c31680e0eee03f0e39a831ebb5e5bf48119fd20822f6bf60d274a51892a3bf7415f1b1c2a8e53fd836cdced157d7bf6a833440ac90f5bfc8f2ef00ce6ae0bf901666df5d83f2bfa0c31c98f911aebf70a4acad7cf5f0bfe01533bbea07afbf740fa10d6d15f2bf7024a5b5db05ed3f5209d0c11feaf2bf52335e337503e33f1a60006213a6fb3fd843f71f46eceb3f808357b210a8983f7006df45c871d23f160af8e3339aff3f1031a4439a7cc2bfac06f43a90ccf13f141b15aa1a1fde3f2c6bd928c9bff63f9e662daf75b9ef3fec75d973aa8ee8bfe05f486fba58e4bf9890628a0470f3bf2891a00c2f27e33f2cd7d697034aedbfa2eac68d9670e83fc6f257a0c7ccfd3f5873fbc5304bdf3f78b6e7336282ec3f60979ddba429a63f000000000000f87f0000000000000000f6ceaa7a803cf73f7a639baac2cce1bf70ca12e4bd19d23fd090d91be131b7bf2a5e1b6f4a6cfebfb8e67368e688ebbf1c3f368baf8af33f10892060741ecd3f10f8a3b5461fe53f80b896eaf68f98bfa0c89a3ddd63eabf080eea856bf3c73ff8ea834807aff53f70c9c6485247c0bf38178e7ffb7aedbf1aa375fc3d38e53f0093f4919d5cc73f807bc2041f2db63f04ee7dc5a659f1bf580511afb3acc03fa6e30e687de2fbbf822cef4b0896e93fbae359451a0bf7bf0e9966146e8beabf749d684c58c7f83fa0ddb5f166d1bdbf9a467b2425c2f33f20dca4400f02dbbfa438904fb3ffe9bf9a9dcfd65c11ea3f90fd5e617c03fa3ffc0828fb88f7eabfbeb7b26cd137ffbf18cb6a0e762becbfa006b7e68b56cc3f544f3ceb136fecbf0459a3804292f03f3eec00515924e1bf32c4cd1828b1febf98777d834eb4e03f00acfe61a1bdcd3f10a7e1f344fdbfbf10afbe5e065fffbf400671ee9698dcbfe43eafc0dc9cf03f8ca36e8ee1d5db3fa83653b3298fe7bf060365d626e7e6bf4eae6ef402b2f5bf38c550314003cf3f38856d9e2deaeb3f72a3e01cb2b5e43ff69f04c12a31f83f5ef91e4e2378ea3f1ab0610cd228f8bf48a6451d1226cfbfe435aaa208a3e53f2c6e9c7cada3dbbf80ab57cf04b8e2bfc83ab402c8d4ce3fc26909c4b1d1f3bf7069ce599b7fc13fe856e699fe3ee53fee2fea54c949ef3ff42b3be35d48f5bfd0e121cfdfbae03fb0b273fde052fb3fe0b6dc820a3fe4bffc21a7102363e83fde3849961e13e23f6086a918c861f5bfec46c0be9639d6bf9c78da22ca3feb3fa4d424e07b9aec3f90ab1b53a27bc13f50a14ba71149d93f00000000000000000000000000000000"
+      }
+    }
+  ],
+  "accepted": false,
+  "fixture_sha256": "fb1f0ac1a7ad710f5a500baaa58cae4ee03ee1e7bfda498df9a794f9bce09189",
+  "native_sha256": "d4f76c7299516cdb0e8cdcdd51eed0a10559a7d3028eee3d6ad092c62c3031b4"
+}

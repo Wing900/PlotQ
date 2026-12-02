@@ -16,7 +16,7 @@ use matplotlib_gx_core::{
 use pyo3::{
     exceptions::{PyAttributeError, PyOverflowError, PyTypeError},
     prelude::*,
-    types::{PyDict, PyFloat, PyInt},
+    types::{PyComplex, PyDict, PyFloat, PyInt},
 };
 
 struct Item {
@@ -46,6 +46,14 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
     }
     match input.getattr("dtype") {
         Ok(dtype) => {
+            if dtype.getattr("kind")?.extract::<String>()? == "c" {
+                let outcome = super::logit_complex_scalar::ideal(input, true)?;
+                return Ok(Item {
+                    result: outcome.result,
+                    diagnostics: outcome.diagnostics,
+                    continuation: None,
+                });
+            }
             if dtype.getattr("kind")?.extract::<String>()? == "O" {
                 return Err(integer_error(IntegerError::UnsupportedFinite));
             }
@@ -87,6 +95,14 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
             })
         }
         Err(error) if error.is_instance_of::<PyAttributeError>(input.py()) => {
+            if input.is_instance_of::<PyComplex>() {
+                let outcome = super::logit_complex_scalar::ideal(input, false)?;
+                return Ok(Item {
+                    result: outcome.result,
+                    diagnostics: outcome.diagnostics,
+                    continuation: None,
+                });
+            }
             if input.is_instance_of::<PyInt>() {
                 let integer = match input.extract::<i128>() {
                     Ok(value) => value,

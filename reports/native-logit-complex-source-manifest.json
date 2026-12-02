@@ -1,0 +1,15 @@
+{
+  "files": {
+    "src-core/gx-engine/src/numeric/complex_log.rs": "8b62c919dd1d76e2b8c778c1e503c3d55abaeb71b8016016963c400afb415a71",
+    "src-core/gx-engine/src/solve/axis/logit_selection/complex.rs": "5213680d4dd6e6f5b4262abf661758ff9ec06349173da54bb5a1fd301619d74f",
+    "src-core/gx-python/src/formatter_protocol/logit_complex_scalar.rs": "980a5fce11cc5578d823425cfd39903d0265595e68d940ead2d5a852192c00ad",
+    "src-core/gx-python/src/formatter_protocol/logit_checkpoint.rs": "84842d4e926046c91761ca8ba1a36dae67598c7a55b00f5124d07aa6f3335ed1",
+    "src-core/gx-python/src/formatter_protocol/logit.rs": "3e70aa8b64683a1bf7227becd31e80abfb86c775dde78e3009e19b3d2e057758",
+    "src-core/gx-python/src/formatter_protocol.rs": "85ce1f13651979eb050d167cc73ecb2895f347e6d6f23652a00d1500b0e95f9e",
+    "src-core/gx-engine/src/solve/axis/mod.rs": "dddc6626ccebe3289c6af520532b1f96779115581b87fdff66f23b74a4b22d6e"
+  },
+  "shared_hunk": "numeric.rs: pub mod complex_log; only; complex/typed exports belong to colour",
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\complex-long-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "1cbfcbf3774e472c0a838518c3fe22b9f714267b19466f3116a105b057d5ba29",
+  "native_sha256": "24270e5b93f418b3def71ac9eb220ff77c0350b459394c3e2aea64ded1130901"
+}
