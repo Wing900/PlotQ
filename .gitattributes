@@ -23,3 +23,9 @@ tests/fixtures/scientific-*/LICENSE_*.txt -text whitespace=-trailing-space,cr-at
 reports/native-color-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
 tests/fixtures/plain-text-layout-oracle/cases.rs -text
 reports/native-color-boundary-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+
+# Static facade recipe and standard camera oracle byte identities.
+src-core/gx-engine/src/solve/camera3d/standard_reference_cases.rs -text
+tools/matplotlib_facade_upstream.json -text
+tools/matplotlib_facade_patches/*.json -text
+tools/matplotlib_facade_build_requirements.txt -text

@@ -44,3 +44,51 @@ pub(crate) fn camera(d: &Bound<'_, PyDict>) -> PyResult<Camera3dRequest> {
         },
     })
 }
+
+pub(crate) fn standard_camera(
+    d: &Bound<'_, PyDict>,
+) -> PyResult<matplotlib_gx_core::solve::camera3d::standard::StandardCamera3dRequest> {
+    use matplotlib_gx_core::solve::{
+        camera3d::standard::StandardCamera3dRequest,
+        scale::{Scale, builtin::BuiltinTransform},
+    };
+    let camera = camera(d)?;
+    let values = required(d, "scales")?.cast_into::<pyo3::types::PyList>()?;
+    if values.len() != 3 {
+        return Err(value("expected three camera scales"));
+    }
+    let mut scales = [BuiltinTransform::Separable(Scale::Linear); 3];
+    for (index, item) in values.iter().enumerate() {
+        let item = item.cast_into::<PyDict>()?;
+        let kind: String = required(&item, "kind")?.extract()?;
+        scales[index] = match kind.as_str() {
+            "linear" => BuiltinTransform::Separable(Scale::Linear),
+            "log" => BuiltinTransform::Separable(
+                Scale::log(required(&item, "base")?.extract()?).map_err(value)?,
+            ),
+            "symlog" => BuiltinTransform::SymLog {
+                base: required(&item, "base")?.extract()?,
+                threshold: required(&item, "linthresh")?.extract()?,
+                linear_scale: required(&item, "linscale")?.extract()?,
+            },
+            "asinh" => BuiltinTransform::Asinh {
+                width: required(&item, "linear_width")?.extract()?,
+            },
+            "logit" => BuiltinTransform::Logit,
+            _ => {
+                return Err(value(
+                    "camera scale requires a native transform declaration",
+                ));
+            }
+        };
+    }
+    Ok(StandardCamera3dRequest {
+        limits: camera.limits,
+        scales,
+        stored_box_aspect: camera.box_aspect,
+        vertical_axis: required(d, "vertical_axis")?.extract()?,
+        angles: [camera.elev_deg, camera.azim_deg, camera.roll_deg],
+        distance: camera.distance,
+        projection: camera.projection,
+    })
+}

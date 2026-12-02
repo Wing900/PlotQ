@@ -1,6 +1,7 @@
 //! Device-independent f64 camera for linear mplot3d axes (Z vertical).
 
 mod matrix;
+pub mod standard;
 mod query;
 mod viewport;
 pub use viewport::{Viewport3d, solve_viewport3d, zoom_from_box_aspect};

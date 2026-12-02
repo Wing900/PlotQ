@@ -1,0 +1,75 @@
+//! Built-in scale transforms, independent of locator/range policies.
+use super::{AxisError, Scale, finite};
+
+/// Raw parameter declaration for standard built-in transforms.
+#[derive(Clone, Copy, Debug)]
+pub enum BuiltinTransform {
+    /// Linear or logarithmic validated separable mapping.
+    Separable(Scale),
+    /// Symmetric logarithm with a linear central interval.
+    SymLog {
+        /// Logarithm base (> 1).
+        base: f64,
+        /// Positive central threshold.
+        threshold: f64,
+        /// Positive size of the linear interval.
+        linear_scale: f64,
+    },
+    /// Inverse hyperbolic sine with positive linear width.
+    Asinh {
+        /// Width of the central linear region.
+        width: f64,
+    },
+    /// Base-ten odds transform on the open unit interval.
+    Logit,
+}
+impl BuiltinTransform {
+    /// Transform a finite value, rejecting invalid parameters/domain.
+    pub fn forward(self, value: f64) -> Result<f64, AxisError> {
+        finite(value)?;
+        match self {
+            Self::Separable(scale) => scale.forward(value),
+            Self::SymLog {
+                base,
+                threshold,
+                linear_scale,
+            } => {
+                if !base.is_finite()
+                    || base <= 1.
+                    || !threshold.is_finite()
+                    || threshold <= 0.
+                    || !linear_scale.is_finite()
+                    || linear_scale <= 0.
+                {
+                    return Err(AxisError::InvalidParameter {
+                        name: "symlog parameters",
+                    });
+                }
+                let adjustment = linear_scale / (1. - base.recip());
+                finite(if value.abs() <= threshold {
+                    value * adjustment
+                } else {
+                    value.signum()
+                        * threshold
+                        * (adjustment + (value.abs() / threshold).ln() / base.ln())
+                })
+            }
+            Self::Asinh { width } => {
+                if !width.is_finite() || width <= 0. {
+                    return Err(AxisError::InvalidParameter {
+                        name: "asinh width",
+                    });
+                }
+                finite(width * (value / width).asinh())
+            }
+            Self::Logit => {
+                if !(0. < value && value < 1.) {
+                    return Err(AxisError::InvalidParameter {
+                        name: "logit input",
+                    });
+                }
+                finite((value / (1. - value)).log10())
+            }
+        }
+    }
+}

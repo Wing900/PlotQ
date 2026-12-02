@@ -1,51 +1,25 @@
-# Facade build interface (design, not yet an implemented builder)
+# Static Matplotlib facade builder
 
-The read-only `matplotlib_facade_inventory.py` tool freezes source files and
-decorated method bodies from the independent official 3.11.2 environment:
+`matplotlib_facade_build.py` assembles the pinned Matplotlib 3.11.2 source archive into a new source tree. It verifies the archive SHA-256 in `matplotlib_facade_upstream.json` and all four previously inventoried upstream files before any rewrite. No installed package is changed.
+
+The initial recipe statically replaces `Axes3D.get_proj` and `Axes3D.set_box_aspect` executable bodies, preserving their signatures, decorators and API docstrings. AST verification requires the exact two-statement provider delegation and confirms the old method body is absent. Standard Artist classes, names and projection registration remain unchanged. `matplotlib_gx.facade` collects raw state and calls the same CPU Figure session used by FigureRenderer. No runtime method replacement, provider switch or Python numerical fallback is installed.
+
+Assembly only:
 
 ```
-python tools/matplotlib_facade_inventory.py --output reports/matplotlib-facade-source-inventory.json
+python tools/matplotlib_facade_build.py --archive SOURCE/matplotlib-3.11.2.tar.gz --output NEW_SOURCE_TREE
 ```
 
-The subsequent reproducible builder should implement the following explicit
-stages. These command names describe the proposed interface; no builder currently
-claims to implement them.
+Assembly plus an actual source wheel build:
 
-1. `facade verify-source --archive SOURCE --manifest MANIFEST`: verify the pinned
-   official source/archive SHA-256, distribution/version/license metadata and
-   every input path/hash. Refuse arbitrary versions, missing files, symlinks
-   outside the extraction root and unexpected source changes. Never edit an
-   installed site-packages directory.
-2. `facade assemble --source SOURCE --recipe RECIPE --output STAGING`: create an
-   isolated package source tree and apply reviewed static replacements. Recipe
-   entries identify path, class/method, old decorated-body SHA, replacement file,
-   replacement SHA and removed helper symbols. Replacements preserve signatures,
-   descriptors and API docstrings. Write exact before/after source manifests.
-3. `facade check --tree STAGING --recipe RECIPE`: parse the assembled Python AST;
-   verify each intended delegation and exact old-body/helper deletion. Reject
-   runtime setattr/method swapping, import hooks, projection-registry replacement,
-   dynamically generated methods, environment switches and old numerical fallback
-   bodies. Check packaging contents and imports in addition to source text.
-4. `facade wheel --tree STAGING --output WHEELS`: build a versioned product variant
-   such as `3.11.2+gx.1`, with the exact provider ABI and upstream license notices.
-   Record compiler/build tool versions, wheel hash, source/recipe hashes and native
-   provider dependency identity. Reproducibility includes the upstream compiled
-   components; any reuse of official binary artifacts must be explicitly hashed
-   and licensed in the recipe, not copied from an arbitrary venv.
-5. `facade verify-wheel --wheel WHEEL --oracle FIXTURES`: install into a clean
-   environment, enforce provider ABI, run source/body deletion inspection and
-   dynamic standard-API query/event guards. Include existing Figure attach,
-   pre-first-draw queries, callback reentrancy, shared groups and failed submit.
+```
+python tools/matplotlib_facade_build.py --archive SOURCE/matplotlib-3.11.2.tar.gz --output NEW_SOURCE_TREE --wheel-dir WHEELS --python PYTHON312 --dependency-cache CACHE
+```
 
-The recipe must separate static facade edits from upstream provenance. It cannot
-include a catch-all textual replacement or a guessed source offset. A source
-digest mismatch fails assembly before any replacement. The current inventory
-describes initial C6 query/navigation and Figure-session creation boundaries;
-later C7 range/text/geometry boundaries must be added explicitly as their native
-protocols are implemented.
+The output and cache may live on a separate drive. The builder requires a new output directory. It uses `uv build`, the exact build constraints in `matplotlib_facade_build_requirements.txt`, fixed `SOURCE_DATE_EPOCH=1789142400`, and `SETUPTOOLS_SCM_PRETEND_VERSION_FOR_MATPLOTLIB=3.11.2+gx.1`. The wheel declares `matplotlib-gx == 0.1.0`. Upstream FreeType, HarfBuzz, libraqm, Qhull and SheenBidi sources are cached only after validating the hashes in the pinned upstream Meson wrap files; either configured upstream URL must produce those exact bytes. No compiled Matplotlib binaries are borrowed from an installed wheel.
 
-The product provider is device-independent `NativeFigureSession`. Facade calls
-never route back into the deleted Python numerical implementations. Official
-Matplotlib remains available only in the independent oracle environment. The
-builder's deletion check is necessary but insufficient: standard callable API and
-dynamic first-frame/query/event guards remain the acceptance authority.
+`gx-facade-manifest.json` records upstream provenance, provider ABI, recipe/source hashes and, after a build, dependency hashes and wheel identity. This establishes reproducible source assembly and pinned build inputs. Two builds using the same compiler produced identical Python/source payloads but differing compiled extension hashes and RECORD entries. Byte-identical wheel reproduction is not achieved; both wheel identities are recorded, and compiler identity plus runtime validation remain required evidence.
+
+The current static cutover is partial. Standard camera queries cover the five built-in linear/log/symlog/asinh/logit transforms and all three vertical axes with finite nondegenerate camera inputs. Custom/function scales need a native transform declaration protocol. Remaining inventory methods (navigation, general range setting, pane queries and event inversion) retain upstream implementations until their corresponding facade replacements land. The tool does not claim C7 acceptance or deletion of every obsolete helper yet.
+
+Run `tests/python/native_camera_facade.py` in a separate environment containing the built product wheel and matching GX wheel. It verifies static method bodies, original Artist identity, queries before the first frame and 60 frozen official-oracle configurations. The official 3.11.2 installation remains an independent oracle and is never rewritten.

@@ -1,0 +1,7 @@
+{
+  "file": "mpl_toolkits/mplot3d/axes3d.py",
+  "methods": {
+    "Axes3D.get_proj": "from matplotlib_gx.facade import get_proj\nreturn get_proj(self)",
+    "Axes3D.set_box_aspect": "from matplotlib_gx.facade import set_box_aspect\nreturn set_box_aspect(self, aspect, zoom=zoom)"
+  }
+}

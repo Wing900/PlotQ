@@ -47,6 +47,63 @@ impl NativeFigureSession {
             state: FigureSessionState::create()?,
         })
     }
+    #[pyo3(signature=(aspect=None, zoom=1.0, vertical_axis=2))]
+    fn normalize_box_aspect(
+        &self,
+        aspect: Option<[f64; 3]>,
+        zoom: f64,
+        vertical_axis: usize,
+    ) -> PyResult<[f64; 3]> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .ensure_open()?;
+        matplotlib_gx_core::solve::camera3d::standard::normalize_box_aspect(
+            aspect,
+            zoom,
+            vertical_axis,
+        )
+        .map_err(|e| value(format!("box aspect: {e:?}")))
+    }
+    #[pyo3(signature=(aspect=None, zoom=1.0, vertical_axis=2))]
+    fn box_aspect_declaration(
+        &self,
+        aspect: Option<[f64; 3]>,
+        zoom: f64,
+        vertical_axis: usize,
+    ) -> PyResult<([f64; 3], [f64; 3])> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        state.ensure_open()?;
+        if vertical_axis > 2 {
+            return Err(value("invalid vertical axis"));
+        }
+        let canonical =
+            matplotlib_gx_core::solve::camera3d::standard::normalize_box_aspect(aspect, zoom, 2)
+                .map_err(|e| value(format!("box aspect: {e:?}")))?;
+        let stored = std::array::from_fn(|i| canonical[(i + vertical_axis + 1) % 3]);
+        Ok((canonical, stored))
+    }
+    fn query_standard_camera<'py>(
+        &self,
+        py: Python<'py>,
+        declaration: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?
+            .ensure_open()?;
+        let request = crate::camera_protocol::standard_camera(declaration)?;
+        let query = matplotlib_gx_core::solve::camera3d::standard::solve_standard_camera3d(request)
+            .map_err(|e| value(format!("standard camera: {e:?}")))?;
+        let result = PyDict::new(py);
+        result.set_item("matrix", query.matrix)?;
+        result.set_item("inverse_matrix", query.inverse)?;
+        result.set_item("view_basis", query.basis)?;
+        Ok(result)
+    }
     fn query_axis<'py>(
         &self,
         py: Python<'py>,

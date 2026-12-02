@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "facade_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-build\\repro-wheels\\matplotlib-3.11.2+gx.1-cp312-cp312-win_amd64.whl",
+  "facade_sha256": "51e991b2c5c7d4d1dc81cd5e517ea1cf2e01d8d9a10b55a6891b1c73f657c3c3",
+  "gx_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-build\\gx-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "cb242da81c3a88aae4f2d3fbe7dc44a550a81cafbc84d72b7ad407b230a33733",
+  "runtime": "Python 3.12.1 baseline executable with both unmodified wheels extracted to separate C drive sites ahead of official packages",
+  "tests": {
+    "core_official_oracles": 60,
+    "bridge_official_oracles": 60,
+    "source_facade_contracts": 4,
+    "session_contracts": 4,
+    "guarded_3d_cases": 32,
+    "exact_pixels": 12724704,
+    "failed_camera_preserves_queries_and_frame": true,
+    "legacy_scissor": "passed",
+    "lifecycle_final_revision": 20
+  },
+  "build": {
+    "uv": "0.9.21",
+    "msvc": "19.44.35228",
+    "link": "14.44.35228.0",
+    "python": "3.12.1",
+    "meson": "1.12.1",
+    "recipe": "50f4cea62b51455c08cdb659a737c233cfc81bf09e61380099179bc34f2576d5",
+    "builder": "a55467c4ea9b69a12503b2aaaea1eaea9f460af91e5ecf37200db3248feb8187"
+  },
+  "repeated_build": {
+    "first_sha256": "a5ff493d4174b1d0038253502772afb6f2933b82f3dfe9a27a5617a984fcfe67",
+    "second_sha256": "51e991b2c5c7d4d1dc81cd5e517ea1cf2e01d8d9a10b55a6891b1c73f657c3c3",
+    "wheel_byte_identical": false,
+    "differing_entries": [
+      "matplotlib/backends/_backend_agg.cp312-win_amd64.pyd",
+      "matplotlib/_c_internal_utils.cp312-win_amd64.pyd",
+      "matplotlib/ft2font.cp312-win_amd64.pyd",
+      "matplotlib/_image.cp312-win_amd64.pyd",
+      "matplotlib/_path.cp312-win_amd64.pyd",
+      "matplotlib/_qhull.cp312-win_amd64.pyd",
+      "matplotlib/backends/_tkagg.cp312-win_amd64.pyd",
+      "matplotlib/_tri.cp312-win_amd64.pyd",
+      "matplotlib-3.11.2+gx.1.dist-info/RECORD"
+    ],
+    "python_source_identical": true
+  },
+  "scope": "partial standard camera facade; custom/function scales, navigation/event facade and C7 full acceptance remain pending",
+  "source_provenance": "Fixed official sdist, every compiled Matplotlib extension rebuilt from source; no installed binaries copied",
+  "gx_source_status": "parallel worktree targeted validation artifact, not a clean-checkout final acceptance wheel",
+  "pixel_validation_gx_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-build\\gx-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "pixel_validation_gx_sha256": "cc44454b30a47c4e19f4442c52a467663efca36b62b30f01a280c30003221e6d"
+}

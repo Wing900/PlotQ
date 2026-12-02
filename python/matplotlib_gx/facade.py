@@ -1,0 +1,48 @@
+"""Static Matplotlib source facade provider ABI 1; no runtime method replacement."""
+import math
+import numpy as np
+from matplotlib import scale as mscale
+from .frontend.figure_authority import authority
+
+PROVIDER_ABI = 1
+
+
+def _scale(axis):
+    scale = axis._scale
+    kinds = {mscale.LinearScale: 'linear', mscale.LogScale: 'log',
+             mscale.SymmetricalLogScale: 'symlog', mscale.AsinhScale: 'asinh',
+             mscale.LogitScale: 'logit'}
+    try:
+        kind = kinds[type(scale)]
+    except KeyError:
+        raise NotImplementedError('Custom camera scale requires a native transform declaration') from None
+    result = dict(kind=kind)
+    for name in dict(log=('base',), symlog=('base', 'linthresh', 'linscale'),
+                     asinh=('linear_width',)).get(kind, ()):
+        result[name] = getattr(scale, name)
+    return result
+
+
+def get_proj(axes):
+    owner = authority(axes.get_figure(root=True))
+    owner.view(axes, 'scene3d')
+    query = owner.session.query_standard_camera(dict(
+        limits=[axes.get_xlim3d(), axes.get_ylim3d(), axes.get_zlim3d()],
+        scales=[_scale(axis) for axis in (axes.xaxis, axes.yaxis, axes.zaxis)],
+        normalized_box_aspect=axes._box_aspect, vertical_axis=axes._vertical_axis,
+        elev=axes.elev, azim=axes.azim, roll=axes.roll, distance=axes._dist,
+        projection='ortho' if math.isinf(axes._focal_length) else 'persp',
+        focal_length=axes._focal_length))
+    axes._view_u, axes._view_v, axes._view_w = np.asarray(query['view_basis'])
+    return np.asarray(query['matrix'])
+
+
+def set_box_aspect(axes, aspect, *, zoom=1):
+    owner = authority(axes.get_figure(root=True))
+    values = None if aspect is None else np.asarray(aspect, dtype=float)
+    normalized, stored = owner.session.box_aspect_declaration(
+        values, zoom, axes._vertical_axis)
+    if values is not None:
+        values[...] = normalized  # Preserve the standard float-array writeback contract.
+    axes._box_aspect = np.asarray(stored)
+    axes.stale = True

@@ -1,6 +1,7 @@
 //! Separable built-in scale operations shared by ranges and geometry.
 
 use super::{AxisError, AxisRange};
+pub mod builtin;
 
 /// Reversible data-to-display mapping for one independent axis.
 ///
