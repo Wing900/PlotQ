@@ -83,3 +83,5 @@ reports/native-migration-checks/e8cba4c/*.log -text whitespace=-blank-at-eof,cr-
 reports/native-migration-checks/fceeeb8/*.log -text whitespace=-blank-at-eof,cr-at-eol
 src-core/gx-engine/src/numeric/diagnostics/unary_reference_cases.rs -text
 tests/fixtures/color-lut-diagnostics.json -text
+
+src-core/gx-numeric-runtime/tests/reference_cases.rs -text

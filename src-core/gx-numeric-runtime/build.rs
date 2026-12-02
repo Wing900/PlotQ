@@ -1,0 +1,23 @@
+//! Compile the isolated libm/FENV boundary with strict floating evaluation.
+fn main() {
+    println!("cargo:rerun-if-changed=native/math.c");
+    let mut build = cc::Build::new();
+    build.file("native/math.c");
+    println!("cargo:rerun-if-changed=native/test_environment.c");
+    if std::env::var_os("CARGO_FEATURE_TEST_HOOKS").is_some() {
+        build.file("native/test_environment.c");
+    }
+    if build.get_compiler().is_like_msvc() {
+        build.flag("/fp:strict").flag("/Oi-");
+    } else {
+        build
+            .flag("-std=c11")
+            .flag("-frounding-math")
+            .flag("-fno-fast-math")
+            .flag("-fno-builtin")
+            .flag_if_supported("-fno-tree-vectorize")
+            .flag_if_supported("-fno-vectorize");
+        println!("cargo:rustc-link-lib=m");
+    }
+    build.compile("gx_numeric_runtime");
+}

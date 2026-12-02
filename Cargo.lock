@@ -989,6 +989,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "matplotlib-gx-numeric-runtime"
+version = "0.1.0"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "matplotlib-gx-python"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,92 @@
+//! Isolated, safe batch interface to system libm with scoped floating status.
+//!
+//! Each operation evaluates once and restores the thread's original floating
+//! environment and errno. No callbacks or shared mutable state cross the FFI.
+mod ffi;
+
+/// Native function selected through a checked, closed ABI enumeration.
+#[derive(Clone, Copy, Debug)]
+#[repr(u32)]
+pub enum Operation {
+    /// Natural logarithm.
+    Ln = 1,
+    /// Binary logarithm.
+    Log2 = 2,
+    /// Decimal logarithm.
+    Log10 = 3,
+    /// Square root.
+    Sqrt = 4,
+    /// Natural exponential.
+    Exp = 5,
+    /// Binary exponential.
+    Exp2 = 6,
+    /// Hyperbolic sine.
+    Sinh = 7,
+    /// Inverse hyperbolic sine.
+    Asinh = 8,
+    /// Exponential minus one.
+    Expm1 = 9,
+    /// Natural logarithm of one plus the input.
+    Log1p = 10,
+    /// Power, with a same-length second operand.
+    Power = 11,
+}
+/// Checked runtime boundary errors; no uninitialized result is exposed.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RuntimeError {
+    /// Output or second operand length differs from the first operand length.
+    Length,
+    /// A power operand is absent, or a unary operation was supplied a second operand.
+    Operand,
+    /// Defensive native declaration validation failed.
+    Declaration,
+    /// The platform could not save/hold the floating environment.
+    SaveEnvironment,
+    /// The platform reported an environment restoration failure.
+    RestoreEnvironment,
+    /// A native ABI response was outside its specified status enumeration.
+    NativeStatus,
+}
+impl std::fmt::Display for RuntimeError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.write_str(match self {
+            Self::Length => "numeric runtime slice lengths differ",
+            Self::Operand => "numeric runtime operand arity differs",
+            Self::Declaration => "invalid native numeric declaration",
+            Self::SaveEnvironment => "cannot save the floating environment",
+            Self::RestoreEnvironment => "cannot restore the floating environment",
+            Self::NativeStatus => "invalid native numeric status",
+        })
+    }
+}
+impl std::error::Error for RuntimeError {}
+/// Aggregate NumPy-compatible bits: divide=1, overflow=2, underflow=4, invalid=8.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Status(u8);
+impl Status {
+    /// Raw status bits from the single batch evaluation.
+    pub const fn bits(self) -> u8 {
+        self.0
+    }
+}
+/// Evaluate a batch into caller-owned f64 storage, preserving its floating environment.
+pub fn evaluate_f64(
+    operation: Operation,
+    left: &[f64],
+    right: Option<&[f64]>,
+    output: &mut [f64],
+) -> Result<Status, RuntimeError> {
+    ffi::evaluate_f64(operation, left, right, output)
+}
+/// Evaluate a batch into caller-owned f32 storage, preserving its floating environment.
+pub fn evaluate_f32(
+    operation: Operation,
+    left: &[f32],
+    right: Option<&[f32]>,
+    output: &mut [f32],
+) -> Result<Status, RuntimeError> {
+    ffi::evaluate_f32(operation, left, right, output)
+}
+
+#[cfg(test)]
+mod tests;
