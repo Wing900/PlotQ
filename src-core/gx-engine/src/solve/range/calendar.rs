@@ -8,6 +8,37 @@ fn invalid() -> AxisError {
 /// Convert the Unix date origin into Matplotlib's configured ISO epoch units.
 /// Epoch parsing follows the second precision used by date2num for its origin.
 pub fn unix_origin_days(epoch: &str) -> Result<f64, AxisError> {
+    Ok(-(epoch_unix_seconds(epoch)? as f64) / 86400.)
+}
+
+/// Preserve fractional epoch seconds for num2date's microsecond calendar stage.
+/// The inverse date2num/range policy intentionally uses the second-precision
+/// declaration above. Finer datetime64 units require their own typed stage.
+pub fn epoch_unix_microseconds(epoch: &str) -> Result<i128, AxisError> {
+    let seconds = epoch_unix_seconds(epoch)?;
+    let time = epoch
+        .trim()
+        .split_once(['T', ' '])
+        .map_or("", |(_, time)| time);
+    let digits: String = time.split_once('.').map_or(String::new(), |(_, tail)| {
+        tail.chars().take_while(char::is_ascii_digit).collect()
+    });
+    if digits.len() > 6 {
+        return Err(invalid());
+    }
+    let fraction = if digits.is_empty() {
+        0
+    } else {
+        digits.parse::<i128>().map_err(|_| invalid())? * 10_i128.pow(6 - digits.len() as u32)
+    };
+    seconds
+        .checked_mul(1_000_000)
+        .and_then(|value| value.checked_add(fraction))
+        .ok_or_else(invalid)
+}
+
+/// Parse the configured epoch at the second precision used by date2num.
+pub fn epoch_unix_seconds(epoch: &str) -> Result<i128, AxisError> {
     let text = epoch.trim();
     let (date, time) = text.split_once(['T', ' ']).unwrap_or((text, ""));
     let sign_end = usize::from(date.starts_with(['-', '+']));
@@ -95,7 +126,7 @@ pub fn unix_origin_days(epoch: &str) -> Result<f64, AxisError> {
     };
     let days = civil_days(year, month, day);
     let seconds = days * 86400 + i128::from(hour * 3600 + minute * 60 + second - offset);
-    Ok(-(seconds as f64) / 86400.)
+    Ok(seconds)
 }
 
 fn civil_days(year: i64, month: i64, day: i64) -> i128 {

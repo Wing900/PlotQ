@@ -1,0 +1,16 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "cases": 2459,
+  "epochs": [
+    "1970-01-01T00:00:00",
+    "0001-01-01T00:00:00",
+    "0000-12-31T00:00:00",
+    "2000-02-29T12:34:56.123456",
+    "1900-01-01T00:00:00",
+    "1970-01-01T05:30:00+05:30"
+  ],
+  "source_sha256": "fb8d673fbc57c2499f2dd138c87c6c9520a59b38b60b01a6d59d5eb6540ef233",
+  "fixture_sha256": "0707353fc59c4be86feb44b05ce00246f015e95413540aa2f216186365e5305a",
+  "scope": "UTC numerical calendar component; timezone, formatter and public facade integration pending"
+}

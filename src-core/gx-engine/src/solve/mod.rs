@@ -3,6 +3,7 @@
 pub mod axes;
 pub mod aspect;
 pub mod axis;
+pub mod date;
 pub mod range;
 pub mod scale;
 pub mod subplot;

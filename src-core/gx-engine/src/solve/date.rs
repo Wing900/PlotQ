@@ -1,0 +1,119 @@
+//! Calendar products from Matplotlib ordinal inputs. No timezone or cache owner.
+const MICROS_PER_DAY: i128 = 86_400_000_000;
+
+/// Recoverable failures while decoding a date ordinal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DateError {
+    /// NaN or infinity cannot be converted to an integer duration.
+    NonFinite,
+    /// Duration or epoch arithmetic exceeds its representation.
+    Overflow,
+    /// The calendar result is outside Python datetime's year range.
+    CalendarRange,
+}
+
+/// Gregorian civil fields independent of locale, timezone and formatting.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DateParts {
+    /// Calendar year in 1..=9999.
+    pub year: u16,
+    /// Month in 1..=12.
+    pub month: u8,
+    /// Day of month.
+    pub day: u8,
+    /// Hour in 0..=23.
+    pub hour: u8,
+    /// Minute in 0..=59.
+    pub minute: u8,
+    /// Second in 0..=59.
+    pub second: u8,
+    /// Microseconds in 0..=999999.
+    pub microsecond: u32,
+}
+
+/// Convert an ordinal to its UTC calendar fields using the upstream rounding
+/// boundaries. Epoch microseconds are a resource declaration, parsed by the shared
+/// range/calendar helper. Timezone conversion remains a separate stage.
+pub fn utc_parts(ordinal: f64, epoch_unix_microseconds: i128) -> Result<DateParts, DateError> {
+    let micros = (ordinal * MICROS_PER_DAY as f64).round_ties_even();
+    if !micros.is_finite() {
+        return Err(DateError::NonFinite);
+    }
+    // NumPy timedelta64(..., 'us') receives a signed 64-bit integer. The upper
+    // bound is exclusive because i64::MAX rounds to 2^63 when represented as f64.
+    if micros < i64::MIN as f64 || micros >= -(i64::MIN as f64) {
+        return Err(DateError::Overflow);
+    }
+    let value = epoch_unix_microseconds
+        .checked_add(micros as i128)
+        .ok_or(DateError::Overflow)?;
+    let parts = civil_parts(value)?;
+    if ordinal.abs() <= 70. * 365. {
+        return Ok(parts);
+    }
+    // At distant epochs Matplotlib rounds to the nearest twenty microseconds
+    // after conversion; carry into the next second/day uses the same calendar.
+    let rounded = (f64::from(parts.microsecond) / 20.).round_ties_even() as i128 * 20;
+    civil_parts(value - i128::from(parts.microsecond) + rounded)
+}
+
+fn civil_parts(microseconds: i128) -> Result<DateParts, DateError> {
+    let days = microseconds.div_euclid(MICROS_PER_DAY);
+    let time = microseconds.rem_euclid(MICROS_PER_DAY);
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z - era * 146_097;
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let month_of_year = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month_of_year + 2) / 5 + 1;
+    let month = month_of_year + if month_of_year < 10 { 3 } else { -9 };
+    let year = year_of_era + era * 400 + i128::from(month <= 2);
+    if !(1..=9999).contains(&year) {
+        return Err(DateError::CalendarRange);
+    }
+    Ok(DateParts {
+        year: year as u16,
+        month: month as u8,
+        day: day as u8,
+        hour: (time / 3_600_000_000) as u8,
+        minute: (time / 60_000_000 % 60) as u8,
+        second: (time / 1_000_000 % 60) as u8,
+        microsecond: (time % 1_000_000) as u32,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::solve::range::calendar::epoch_unix_microseconds;
+
+    #[test]
+    fn official_utc_calendar_fields_match() {
+        for &(epoch, ordinal, expected) in include!("date_reference.rs") {
+            let actual = utc_parts(ordinal, epoch_unix_microseconds(epoch).unwrap()).unwrap();
+            assert_eq!(
+                [
+                    i64::from(actual.year),
+                    i64::from(actual.month),
+                    i64::from(actual.day),
+                    i64::from(actual.hour),
+                    i64::from(actual.minute),
+                    i64::from(actual.second),
+                    i64::from(actual.microsecond)
+                ],
+                expected,
+                "{epoch}, {ordinal}"
+            );
+        }
+    }
+
+    #[test]
+    fn nonfinite_and_unrepresentable_durations_are_rejected() {
+        assert_eq!(utc_parts(f64::NAN, 0), Err(DateError::NonFinite));
+        assert_eq!(utc_parts(f64::INFINITY, 0), Err(DateError::NonFinite));
+        assert_eq!(utc_parts(1e10, 0), Err(DateError::Overflow));
+        assert_eq!(utc_parts(1., i128::MAX), Err(DateError::Overflow));
+    }
+}
