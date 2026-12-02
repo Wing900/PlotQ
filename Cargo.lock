@@ -981,6 +981,7 @@ dependencies = [
  "pollster",
  "sha2",
  "swash",
+ "ttf-parser",
  "unicode-script",
  "wgpu",
  "winit",

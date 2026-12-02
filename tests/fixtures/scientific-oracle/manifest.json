@@ -1,0 +1,13 @@
+{
+  "python": "3.12.1",
+  "matplotlib": "3.11.2",
+  "font_sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22",
+  "mathtext_source_sha256": "ff66e42b5c2130a8e3f04249d8191c24f433c42892f8a0c5d66d5526748d6132",
+  "fixture_sha256": "b5093d6445a549675d93a1a90c5b5a28d231bffa094360760d2402d9225dd4ff",
+  "cases": 1050,
+  "glyphs": 4284,
+  "metrics": 672,
+  "load_flags": "NO_HINTING",
+  "math_fontfamily": "dejavusans",
+  "method": "official independent vector parser; no GX import"
+}

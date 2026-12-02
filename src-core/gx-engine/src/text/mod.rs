@@ -48,6 +48,7 @@ mod glyph;
 mod metrics;
 mod numeric;
 mod raster;
+mod scientific;
 mod service;
 mod types;
 
@@ -63,6 +64,10 @@ pub use numeric::{
 pub use raster::{
     CacheFlags, DEFAULT_MAX_RASTER_PIXELS, FaceId, RasterCacheStats, RasterImage, RasterKey,
     RasterStatus,
+};
+pub use scientific::{
+    ScientificError, ScientificExpression, ScientificGlyph, ScientificLayout, ScientificMetric,
+    ScientificParameters,
 };
 pub use service::{
     DEFAULT_RASTER_BYTES, DEFAULT_SHAPE_CAPACITY, LayoutOutput, TextLimits, TextService,

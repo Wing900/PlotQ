@@ -12,3 +12,4 @@ reports/native-migration-checks/** -text whitespace=-blank-at-eof,cr-at-eol
 src-core/gx-engine/src/geometry/**/*_reference.rs -text
 src-core/gx-engine/src/geometry/**/reference_cases.rs -text
 tests/fixtures/log-axis-oracle/cases.rs -text
+tests/fixtures/scientific-oracle/cases.rs -text

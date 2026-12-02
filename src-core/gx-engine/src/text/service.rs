@@ -116,6 +116,8 @@ struct NumericFaceFacts {
     digits_present: bool,
 }
 
+type NumericInkKey = (super::raster::FaceId, u16, u32, u16, u8, u8);
+
 /// CPU text service: one font system, one shape cache, one raster cache.
 #[derive(Debug)]
 pub struct TextService {
@@ -135,10 +137,7 @@ pub struct TextService {
     /// `numeric_ink` is a raster-cache lookup per glyph; an all-new-values frame
     /// calls it ~25000 times for at most a few hundred distinct answers. This is
     /// the same identity the raster cache keys on, so it can never disagree.
-    numeric_ink_memo: std::collections::HashMap<
-        (super::raster::FaceId, u16, u32, u16, u8, u8),
-        Option<super::glyph::GlyphInk>,
-    >,
+    numeric_ink_memo: std::collections::HashMap<NumericInkKey, Option<super::glyph::GlyphInk>>,
     /// Face id of the primary family, resolved once.
     ///
     /// The numeric fast path needs it on every admitted label, and resolving it
@@ -171,6 +170,41 @@ impl TextService {
             numeric_calls: 0,
             numeric_refusals: 0,
         })
+    }
+
+    /// Lay out the frontend's restricted scientific numeric syntax natively.
+    /// This borrows the already verified regular face. The Figure layout owner
+    /// may retain the immutable result; this method creates no parallel cache.
+    pub fn layout_scientific(
+        &mut self,
+        text: &str,
+        style: TextStyle,
+        parameters: super::scientific::ScientificParameters,
+    ) -> Result<super::scientific::ScientificLayout, super::scientific::ScientificError> {
+        use super::scientific::{ScientificError, ScientificExpression};
+        let expression = ScientificExpression::parse(text)?;
+        if style.weight != 400 || style.italic || style.wrap != TextWrap::None {
+            return Err(ScientificError::UnsupportedFont);
+        }
+        let record = self
+            .fonts
+            .faces()
+            .iter()
+            .find(|face| face.role == super::fonts::FontRole::Primary)
+            .ok_or(ScientificError::UnsupportedFont)?;
+        if record.family != "DejaVu Sans" {
+            return Err(ScientificError::UnsupportedFont);
+        }
+        let index = record.face_index;
+        let face = self
+            .primary_face_cached()
+            .ok_or(ScientificError::UnsupportedFont)?;
+        let font = self
+            .fonts
+            .system_mut()
+            .get_font(face, Weight(style.weight))
+            .ok_or(ScientificError::UnsupportedFont)?;
+        super::scientific::layout(font.data(), index, expression, style, parameters)
     }
 
     /// Font database revision used in every shape key.
@@ -579,15 +613,13 @@ impl TextService {
         // the exact triple the facts depend on, with the size in raw bits so two
         // sizes that differ in the last mantissa bit cannot collide.
         let cache_key = (face_id, font_size_f32.to_bits(), style.weight);
-        if !self.numeric_face_cache.contains_key(&cache_key) {
+        let facts = if let Some(facts) = self.numeric_face_cache.get(&cache_key) {
+            facts.clone()
+        } else {
             let facts = self.derive_numeric_face_facts(face_id, font_size_f32, style.weight)?;
-            self.numeric_face_cache.insert(cache_key, facts);
-        }
-        let facts = self
-            .numeric_face_cache
-            .get(&cache_key)
-            .cloned()
-            .expect("just inserted");
+            self.numeric_face_cache.insert(cache_key, facts.clone());
+            facts
+        };
         if !facts.digits_present {
             // A digit the primary face cannot map would need a fallback face,
             // which this path does not model.
