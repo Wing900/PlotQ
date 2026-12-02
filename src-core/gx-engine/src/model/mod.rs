@@ -12,3 +12,6 @@ mod point_refs;
 pub use point_refs::{PointRef, PointRefError, PointRefKind, PointRefs};
 #[cfg(test)]
 mod point_refs_tests;
+
+/// Device-independent ordered Figure snapshots and pass planning.
+pub mod composition;

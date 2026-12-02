@@ -27,6 +27,7 @@ pub enum ProjectionError {
 }
 
 /// Shared compute pipeline; reuse across resident lines on the same device.
+#[derive(Clone)]
 pub struct ProjectionPipeline(wgpu::ComputePipeline);
 
 impl ProjectionPipeline {
@@ -207,6 +208,31 @@ impl ResidentSegments {
         camera: &Camera3d,
         min_w: f32,
     ) -> Result<(), ProjectionError> {
+        let bytes = self.camera_bytes(camera, min_w)?;
+        queue.write_buffer(&self.uniform, 0, &bytes);
+        self.camera_writes.fetch_add(1, Ordering::Relaxed);
+        Ok(())
+    }
+
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn stage_camera(
+        &self,
+        uploads: &mut crate::render::core::memory::upload::FrameUploads,
+        token: crate::render::core::memory::upload::FrameToken,
+        camera: &Camera3d,
+        min_w: f32,
+    ) -> Result<(), String> {
+        let bytes = self
+            .camera_bytes(camera, min_w)
+            .map_err(|e| format!("{e:?}"))?;
+        uploads
+            .write_frame(token, &self.uniform, 0, &bytes)
+            .map_err(|e| format!("projection frame upload: {e:?}"))?;
+        self.camera_writes.fetch_add(1, Ordering::Relaxed);
+        Ok(())
+    }
+
+    fn camera_bytes(&self, camera: &Camera3d, min_w: f32) -> Result<[u8; 80], ProjectionError> {
         if !min_w.is_normal() || min_w <= 0.0 {
             return Err(ProjectionError::InvalidGuard);
         }
@@ -224,9 +250,7 @@ impl ResidentSegments {
         }
         bytes[64..68].copy_from_slice(&min_w.to_le_bytes());
         bytes[68..72].copy_from_slice(&self.edge_count.to_le_bytes());
-        queue.write_buffer(&self.uniform, 0, &bytes);
-        self.camera_writes.fetch_add(1, Ordering::Relaxed);
-        Ok(())
+        Ok(bytes)
     }
 
     /// Encode projection after a successful camera write. Use the pipeline

@@ -5,6 +5,9 @@ pub(crate) mod readback;
 pub(crate) mod surface;
 #[cfg(all(feature = "experimental-depth", feature = "text"))]
 pub use figure_surface::FigureSurface;
+/// Unified Figure transaction and native view participants.
+#[cfg(feature = "text")]
+pub mod composition;
 #[cfg(all(feature = "experimental-depth", feature = "text"))]
 pub mod scene3d;
 pub(crate) mod upload_recovery;

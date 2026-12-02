@@ -8,11 +8,19 @@ mod bindings;
 #[cfg(feature = "render")]
 mod collections;
 #[cfg(feature = "render")]
+mod composition;
+#[cfg(feature = "render")]
+mod composition_scene;
+#[cfg(feature = "render")]
 mod fills;
 #[cfg(feature = "render")]
 mod images;
 #[cfg(feature = "render")]
 mod render_decorations;
+#[cfg(feature = "render")]
+mod render_frame;
+#[cfg(feature = "render")]
+mod render_labels;
 #[cfg(feature = "render")]
 mod render_text;
 #[cfg(feature = "render")]

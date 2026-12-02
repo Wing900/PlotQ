@@ -199,6 +199,42 @@ impl ResidentScatter {
         height: u32,
         order: Option<&[u32]>,
     ) -> Result<bool, String> {
+        self.prepare_with(camera, width, height, order, |target, bytes| {
+            queue.write_buffer(target, 0, bytes);
+            Ok(())
+        })
+    }
+
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn stage_frame(
+        &mut self,
+        uploads: &mut crate::render::core::memory::upload::FrameUploads,
+        token: crate::render::core::memory::upload::FrameToken,
+        camera: &Camera3d,
+        size: [u32; 2],
+    ) -> Result<bool, String> {
+        self.prepare_with(camera, size[0], size[1], None, |target, bytes| {
+            uploads
+                .write_frame(token, target, 0, bytes)
+                .map_err(|e| format!("scatter frame upload: {e:?}"))
+        })
+    }
+
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn abort_frame(&mut self) {
+        // CPU ordering may have advanced, while its encoder was discarded.
+        // Force an index upload on the next attempt, including same-camera retry.
+        self.external = true;
+    }
+
+    fn prepare_with(
+        &mut self,
+        camera: &Camera3d,
+        width: u32,
+        height: u32,
+        order: Option<&[u32]>,
+        mut write: impl FnMut(&wgpu::Buffer, &[u8]) -> Result<(), String>,
+    ) -> Result<bool, String> {
         let mut matrix = camera.local_to_clip_matrix();
         let origin = camera.data_origin();
         for row in &mut matrix {
@@ -269,11 +305,11 @@ impl ResidentScatter {
             changed
         };
         if changed {
-            queue.write_buffer(&self.indices, 0, &self.encoded);
+            write(&self.indices, &self.encoded)?;
             self.stats.index_bytes += self.encoded.len() as u64;
             self.stats.index_writes += 1;
         }
-        queue.write_buffer(&self.frame, 0, &uniform);
+        write(&self.frame, &uniform)?;
         self.stats.uniform_bytes += uniform.len() as u64;
         self.stats.uniform_writes += 1;
         Ok(changed)

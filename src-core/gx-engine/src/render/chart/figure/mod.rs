@@ -31,4 +31,7 @@ pub struct FigureResources<'a> {
 }
 
 mod types;
+pub(crate) use prepare::PreparedFigure;
+#[cfg(feature = "experimental-depth")]
+pub use types::Scene3dReceipt;
 pub use types::{FigureFrame, FigureFrameReceipt, FigureItem, FigurePrimitive, FigureRect};

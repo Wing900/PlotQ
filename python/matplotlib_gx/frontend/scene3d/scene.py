@@ -21,7 +21,12 @@ def validate_figure(figure):
         raise Unsupported('GX 3D excludes automatic layout engines')
     if any(a.get_visible() for a in [*figure.texts, *figure.images, *figure.artists, *figure.legends, *figure.patches, *figure.subfigs]):
         raise Unsupported('GX 3D Figure supports Axes3D only')
-    ax = figure.axes[0]
+    return validate_axes(figure.axes[0])
+
+
+def validate_axes(ax):
+    if type(ax) is not Axes3D:
+        raise Unsupported("GX 3D requires standard Axes3D")
     if any(getattr(ax, f'get_{axis}scale')() != 'linear' for axis in 'xyz'):
         raise Unsupported('GX 3D requires linear XYZ axes')
     if ax.roll != 0 or ax._vertical_axis != 2:
@@ -43,9 +48,15 @@ class Scene:
         self.ids = {}
 
     def prepare(self, figure, renderer):
-        ax = validate_figure(figure)
+        return self.prepare_axes(validate_figure(figure), renderer)
+
+    def prepare_axes(self, ax, renderer):
+        """Adapt one official Axes3D after Figure-owned aspect/layout."""
+        validate_axes(ax)
+        figure = ax.figure
         ax._unstale_viewLim()
-        ax.apply_aspect()
+        locator = ax.get_axes_locator()
+        ax.apply_aspect(locator(ax, renderer) if locator else None)
         limits = tuple(tuple(getattr(ax, f'get_{axis}lim')()) for axis in 'xyz')
         aspect = np.asarray(ax.get_box_aspect())
         zoom = float(np.linalg.norm(aspect) / (1.8294640721620434 * 25/24))
@@ -99,6 +110,8 @@ class Scene:
         labels = []
         # C09 visibility contract: fixed-corner triad plus labeled endpoints.
         matrix = ax.get_proj()
+        on_target = (ax.bbox.x1 > 0 and ax.bbox.x0 < renderer.width
+                     and ax.bbox.y1 > 0 and ax.bbox.y0 < renderer.height)
         if ax.get_visible() and ax._axis3don:
             origin = np.array(limits)[:,0]
             endpoints = []
@@ -109,7 +122,7 @@ class Scene:
                 endpoints.append(end)
                 segments.extend([origin.copy(), end, [np.nan]*3])
                 label = axis.label
-                if label.get_visible() and label.get_text():
+                if on_target and label.get_visible() and label.get_text():
                     renderer.check_font(label.get_fontproperties())
                     if label.get_usetex() or label.get_path_effects() or '$' in label.get_text():
                         raise Unsupported('GX 3D labels require plain text')
@@ -123,8 +136,8 @@ class Scene:
             if axes_key != self.axes_key:
                 changes.insert(0, dict(id=0, kind='line', xyz=np.asarray(segments[:-1], dtype=np.float64), color=(.25,.25,.25,1.), width=renderer.points_to_pixels(.8), cap='butt', join='miter'))
         x0,y0,x1,y1 = ax.bbox.extents
-        left, right = max(0,int(np.floor(x0))), min(renderer.width,int(np.ceil(x1)))
-        top, bottom = max(0,int(np.floor(renderer.height-y1))), min(renderer.height,int(np.ceil(renderer.height-y0)))
+        left, right = (int(np.clip(v, 0, renderer.width)) for v in (np.floor(x0), np.ceil(x1)))
+        top, bottom = (int(np.clip(v, 0, renderer.height)) for v in (np.floor(renderer.height-y1), np.ceil(renderer.height-y0)))
         description = dict(camera=camera, bounds=bounds, clip=(left,top,right-left,bottom-top), active=active, changes=changes, labels=labels)
         return description, (snapshots, identities, axes_key, ax, matrix)
 

@@ -25,6 +25,9 @@ pub enum FigurePrimitive {
     /// Index in FigureFills; independent view and mesh identity.
     #[cfg(feature = "gpu-fill")]
     Fill(u32),
+    /// Native scene participant in backend CompositionResources, exactly once.
+    #[cfg(feature = "experimental-depth")]
+    Scene3d(u32),
 }
 /// One ordered draw with its independent physical-pixel scissor.
 #[derive(Debug, Clone, Copy)]
@@ -73,4 +76,21 @@ pub struct FigureFrameReceipt {
     /// Native mesh preparation and encoding counters.
     #[cfg(feature = "gpu-fill")]
     pub fills: Option<crate::render::primitives::fill::FillStats>,
+    /// Per-view source, camera and sort traffic, in resource request order.
+    #[cfg(feature = "experimental-depth")]
+    pub scenes3d: Vec<Scene3dReceipt>,
+}
+
+#[cfg(feature = "experimental-depth")]
+/// A submitted scene's source and ordering transfers (excluding text).
+#[derive(Default, Debug, Clone)]
+pub struct Scene3dReceipt {
+    /// Source position/color/index payload bytes installed this frame.
+    pub geometry_upload_bytes: u64,
+    /// Dynamic scatter order bytes.
+    pub index_upload_bytes: u64,
+    /// Camera uniform bytes written.
+    pub camera_upload_bytes: u64,
+    /// Resident Artist count, including optional axes geometry.
+    pub object_count: usize,
 }

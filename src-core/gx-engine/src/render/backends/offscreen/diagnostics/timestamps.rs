@@ -225,7 +225,7 @@ impl OffscreenRenderer {
         ))
     }
 
-    fn ensure_timestamp_probe(&mut self) -> Result<(), RenderError> {
+    pub(crate) fn ensure_timestamp_probe(&mut self) -> Result<(), RenderError> {
         if !self.timestamp_support {
             return Err(RenderError::Poll(
                 "timestamp queries are unsupported on this device".into(),
@@ -261,6 +261,15 @@ impl OffscreenRenderer {
     }
 
     fn read_gpu_timestamps(&mut self) -> Result<Option<GpuTiming>, RenderError> {
+        self.read_gpu_timestamp_range(4)
+    }
+
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn read_gpu_draw_timestamp(&mut self) -> Result<Option<Duration>, RenderError> {
+        Ok(self.read_gpu_timestamp_range(2)?.map(|timing| timing.draw))
+    }
+
+    fn read_gpu_timestamp_range(&mut self, count: u32) -> Result<Option<GpuTiming>, RenderError> {
         let Some(probe) = self.timestamp_probe.as_ref() else {
             return Ok(None);
         };
@@ -272,8 +281,8 @@ impl OffscreenRenderer {
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
                 label: Some("GX timestamp resolve encoder"),
             });
-        encoder.resolve_query_set(&probe.query_set, 0..4, &probe.resolve, 0);
-        encoder.copy_buffer_to_buffer(&probe.resolve, 0, &probe.staging, 0, 4 * 8);
+        encoder.resolve_query_set(&probe.query_set, 0..count, &probe.resolve, 0);
+        encoder.copy_buffer_to_buffer(&probe.resolve, 0, &probe.staging, 0, u64::from(count) * 8);
         let submission = self.queue.submit([encoder.finish()]);
         let (sender, receiver) = mpsc::channel();
         probe
@@ -299,7 +308,7 @@ impl OffscreenRenderer {
             .map_err(|error| RenderError::Readback(error.to_string()))?;
         let mut values = [0_u64; 4];
         let (chunks, _) = view.as_chunks::<8>();
-        for (slot, chunk) in values.iter_mut().zip(chunks) {
+        for (slot, chunk) in values.iter_mut().zip(chunks).take(count as usize) {
             *slot = u64::from_le_bytes(*chunk);
         }
         drop(view);

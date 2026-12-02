@@ -36,7 +36,20 @@ pub struct OffscreenRenderer {
     #[cfg(all(feature = "gpu", feature = "text"))]
     pub(crate) figure_rect: Option<crate::render::primitives::rect::RectRenderer>,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]
-    pub(crate) figure_alpha: Option<super::figure_alpha::FigureAlpha>,
+    pub(crate) figure_alpha:
+        Option<crate::render::backends::composition::figure_alpha::FigureAlpha>,
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) composition_depth: Option<wgpu::TextureView>,
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) scene3d_pipelines:
+        std::cell::OnceCell<crate::render::backends::scene3d::ScenePipelines>,
+    #[cfg(all(
+        feature = "experimental-depth",
+        feature = "text",
+        feature = "test-hooks"
+    ))]
+    pub(crate) composition_failure:
+        Option<crate::render::backends::composition::CompositionFailure>,
     #[cfg(all(feature = "gpu-marker", feature = "text"))]
     pub(crate) figure_marker: Option<crate::render::primitives::marker::MarkerRenderer>,
     #[cfg(all(feature = "gpu-image", feature = "text"))]

@@ -1,0 +1,296 @@
+//! Protocol acceptance independent of GPU features.
+use super::*;
+
+const BUDGET: PlanBudget = PlanBudget {
+    live_views: 8192,
+    nodes: 16384,
+    target_dimension: 16384,
+    target_pixels: 64 * 1024 * 1024,
+};
+
+fn rect(x: f64, width: f64) -> PhysicalRect {
+    PhysicalRect {
+        x,
+        y: 10.25,
+        width,
+        height: 120.5,
+    }
+}
+
+fn target(samples: u32) -> CompositionTarget {
+    CompositionTarget {
+        generation: 1,
+        size: [1920, 1080],
+        color: CompositionColor::FigureSrgb,
+        samples,
+    }
+}
+
+#[test]
+fn protocol_identity_order_clipping_and_budgets() {
+    let two = 2_u64;
+    let three = 3_u64;
+    let a = ViewId {
+        owner: 1,
+        slot: 5,
+        generation: 2,
+    };
+    let b = ViewId {
+        owner: 1,
+        slot: 8,
+        generation: 1,
+    };
+    let hidden = ViewId {
+        owner: 1,
+        slot: 11,
+        generation: 9,
+    };
+    let live = [
+        LiveView {
+            id: a,
+            kind: ViewKind::Cartesian2d,
+        },
+        LiveView {
+            id: b,
+            kind: ViewKind::Scene3d,
+        },
+        LiveView {
+            id: hidden,
+            kind: ViewKind::Scene3d,
+        },
+    ];
+    let mut views = [
+        ViewSnapshot {
+            id: a,
+            viewport: rect(-100.0, 400.0),
+            clip: rect(-10.5, 400.0),
+            content: ViewContent::Cartesian2d(&two),
+        },
+        ViewSnapshot {
+            id: b,
+            viewport: rect(1.0, 400.0),
+            clip: rect(1.0, 400.0),
+            content: ViewContent::Scene3d(&three),
+        },
+    ];
+    let decorations = [99];
+    let order = [
+        FigureNode::View(b),
+        FigureNode::Decoration(0),
+        FigureNode::View(a),
+    ];
+    let make = |order| FigureComposition {
+        schema_version: 1,
+        owner: 1,
+        revision: 6,
+        background: [1.0; 4],
+        target: target(4),
+        live: &live,
+        views: &[] as &[ViewSnapshot<'_, u64, u64>],
+        decorations: &decorations,
+        order,
+    };
+    {
+        let mut input = make(&order);
+        input.views = &views;
+        let plan = compile(&input, BUDGET).unwrap();
+        match &plan.steps()[0] {
+            PlanStep::View {
+                snapshot,
+                depth_epoch,
+                ..
+            } => {
+                assert_eq!(snapshot.id, b);
+                assert_eq!(*depth_epoch, Some(0));
+                match snapshot.content {
+                    ViewContent::Scene3d(value) => assert_eq!(*value, 3),
+                    _ => panic!(),
+                }
+            }
+            _ => panic!(),
+        }
+        match plan.steps()[1] {
+            PlanStep::Decoration(value) => assert_eq!(*value, 99),
+            _ => panic!(),
+        }
+        match &plan.steps()[2] {
+            PlanStep::View {
+                snapshot,
+                scissor,
+                depth_epoch,
+            } => {
+                assert_eq!(snapshot.viewport.x, -100.0);
+                assert_eq!(*scissor, Some([0, 10, 390, 121]));
+                assert_eq!(*depth_epoch, None);
+                match snapshot.content {
+                    ViewContent::Cartesian2d(value) => assert_eq!(*value, 2),
+                    _ => panic!(),
+                }
+            }
+            _ => panic!(),
+        }
+        let duplicate = [FigureNode::View(a), FigureNode::View(a)];
+        input.order = &duplicate;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::DuplicateNode(a)
+        );
+        input.order = &order[..2];
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::MissingNode(a)
+        );
+        let stale = [FigureNode::View(ViewId { generation: 1, ..a })];
+        input.order = &stale;
+        assert!(matches!(
+            compile(&input, BUDGET),
+            Err(CompositionError::Reference(_))
+        ));
+        let foreign = [FigureNode::View(ViewId { owner: 2, ..a })];
+        input.order = &foreign;
+        assert!(matches!(
+            compile(&input, BUDGET),
+            Err(CompositionError::Identity(_))
+        ));
+        input.order = &order;
+        input.target.samples = 2;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Target
+        );
+        input.target = target(1);
+        input.target.generation = 0;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Target
+        );
+        input.target = target(1);
+        input.schema_version = 2;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Schema(2)
+        );
+        input.schema_version = 1;
+        for invalid in [f64::NAN, f64::INFINITY, -0.1, 1.1] {
+            input.background[0] = invalid;
+            assert_eq!(
+                compile(&input, BUDGET).unwrap_err(),
+                CompositionError::Background
+            );
+        }
+        input.background = [1.0; 4];
+        input.background[3] = 0.5;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Background
+        );
+        input.background = [1.0; 4];
+        for size in [[0, 1080], [1920, 0], [u32::MAX, u32::MAX]] {
+            input.target.size = size;
+            assert_eq!(
+                compile(&input, BUDGET).unwrap_err(),
+                CompositionError::Target
+            );
+        }
+        input.target = target(1);
+        assert_eq!(
+            compile(&input, PlanBudget { nodes: 1, ..BUDGET }).unwrap_err(),
+            CompositionError::Budget
+        );
+        assert_eq!(
+            compile(
+                &input,
+                PlanBudget {
+                    live_views: 2,
+                    ..BUDGET
+                }
+            )
+            .unwrap_err(),
+            CompositionError::Budget
+        );
+        let duplicates = [live[0], live[0], live[2]];
+        input.live = &duplicates;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::DuplicateSlot(a.slot)
+        );
+        let mut stale_live = live;
+        stale_live[0].id.generation += 1;
+        input.live = &stale_live;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Stale(a)
+        );
+        let mut wrong_kind = live;
+        wrong_kind[0].kind = ViewKind::Scene3d;
+        input.live = &wrong_kind;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Kind(a)
+        );
+        input.live = &live;
+        let bad_decoration = [FigureNode::Decoration(1)];
+        input.order = &bad_decoration;
+        assert_eq!(
+            compile(&input, BUDGET).unwrap_err(),
+            CompositionError::Decoration(1)
+        );
+    }
+    // Fractional empty and wholly offscreen clips must stay empty.
+    for clip in [rect(0.5, 0.0), rect(-1000.0, 10.0), rect(2000.0, 10.0)] {
+        views[0].clip = clip;
+        let mut input = make(&order);
+        input.views = &views;
+        let plan = compile(&input, BUDGET).unwrap();
+        assert_eq!(plan.steps().len(), 3);
+        assert!(matches!(
+            plan.steps()[2],
+            PlanStep::View { scissor: None, .. }
+        ));
+    }
+    views[0].clip = rect(f64::NAN, 1.0);
+    let mut input = make(&order);
+    input.views = &views;
+    assert_eq!(
+        compile(&input, BUDGET).unwrap_err(),
+        CompositionError::Rect(a)
+    );
+    views[0].clip = rect(0.0, 100.0);
+    views[0].viewport.width = 0.0;
+    let mut input = make(&order);
+    input.views = &views;
+    let plan = compile(&input, BUDGET).unwrap();
+    assert_eq!(plan.steps().len(), 3);
+    assert!(matches!(
+        plan.steps()[2],
+        PlanStep::View { scissor: None, .. }
+    ));
+    // Multiple 3D instances can share immutable source payload; each instance
+    // still receives a distinct epoch, ordered independently of registry slots.
+    let shared_live = [
+        LiveView {
+            id: a,
+            kind: ViewKind::Scene3d,
+        },
+        LiveView {
+            id: b,
+            kind: ViewKind::Scene3d,
+        },
+    ];
+    let shared_views: [ViewSnapshot<'_, u64, u64>; 2] = [a, b].map(|id| ViewSnapshot {
+        id,
+        viewport: rect(0.0, 100.0),
+        clip: rect(0.0, 100.0),
+        content: ViewContent::Scene3d(&three),
+    });
+    let mut input = make(&order);
+    input.live = &shared_live;
+    input.views = &shared_views;
+    let plan = compile(&input, BUDGET).unwrap();
+    assert_eq!(plan.depth_epochs(), 2);
+    for (step, expected) in [(0, 0), (2, 1)] {
+        assert!(
+            matches!(plan.steps()[step], PlanStep::View { depth_epoch: Some(epoch), .. } if epoch == expected)
+        );
+    }
+}

@@ -164,6 +164,19 @@ struct Span {
     /// have to be rebuilt and every surviving span keeps its recorded start.
     /// The flush and the counters skip it.
     dropped: bool,
+    /// Resident revisions survive abort through recovery; frame-local camera
+    /// and sorting writes are discarded when their frame is not submitted.
+    recover: bool,
+}
+
+/// Refusal to stage a write that must never escape a cancelled frame.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[cfg(all(feature = "experimental-depth", feature = "text"))]
+pub(crate) enum FrameWriteError {
+    /// The caller does not own an open transaction.
+    ForeignToken,
+    /// The shared frame cannot fit a single staging slot.
+    Budget,
 }
 
 /// The destination of one texture operation.
@@ -448,6 +461,12 @@ pub(crate) struct FrameUploads {
     copies: u64,
     /// What the most recent flush did.
     last_flush: FlushOutcome,
+    #[cfg(all(
+        feature = "test-hooks",
+        feature = "experimental-depth",
+        feature = "text"
+    ))]
+    refuse_next_flush: bool,
     #[cfg(test)]
     stats: UploadCounters,
 }
