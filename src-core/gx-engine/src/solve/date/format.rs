@@ -71,24 +71,56 @@ impl std::error::Error for DateFormatError {}
 
 /// Apply Matplotlib's date-label TeX wrapper with ASCII word boundaries.
 pub fn wrap_tex(text: &str) -> String {
-    let mut body = String::new();
-    let mut in_word = false;
-    for c in text.chars() {
-        if c.is_ascii_alphabetic() != in_word {
-            body.push_str(if in_word { "$\\mathdefault{" } else { "}$" });
-            in_word = !in_word;
+    wrap_units(text.chars(), |c| c as u32, char::from)
+        .into_iter()
+        .collect()
+}
+
+/// Apply the same date-label wrapper while retaining lone surrogate code points.
+pub fn wrap_tex_codepoints(text: &[u32]) -> Vec<u32> {
+    wrap_units(text.iter().copied(), |c| c, u32::from)
+}
+fn wrap_units<T: Copy + PartialEq>(
+    input: impl IntoIterator<Item = T>,
+    code: impl Fn(T) -> u32,
+    ascii: impl Fn(u8) -> T,
+) -> Vec<T> {
+    let mut output = Vec::new();
+    let mut word = false;
+    let append = |output: &mut Vec<T>, bytes: &[u8]| output.extend(bytes.iter().map(|&b| ascii(b)));
+    append(&mut output, b"$\\mathdefault{");
+    for unit in input {
+        let c = code(unit);
+        let next_word = (65..=90).contains(&c) || (97..=122).contains(&c);
+        if next_word != word {
+            append(&mut output, if word { b"$\\mathdefault{" } else { b"}$" });
+            word = next_word;
         }
         match c {
-            '-' => body.push_str("{-}"),
-            ':' => body.push_str("{:}"),
-            ' ' => body.push_str("\\;"),
-            _ => body.push(c),
+            45 => append(&mut output, b"{-}"),
+            58 => append(&mut output, b"{:}"),
+            32 => append(&mut output, b"\\;"),
+            _ => output.push(unit),
         }
     }
-    if in_word {
-        body.push_str("$\\mathdefault{");
+    if word {
+        append(&mut output, b"$\\mathdefault{");
     }
-    format!("$\\mathdefault{{{body}}}$").replace("$\\mathdefault{}$", "")
+    append(&mut output, b"}$");
+    // Preserve source non-overlapping replace, including literal text that
+    // forms an empty wrapper across a generated/literal boundary.
+    let empty: Vec<T> = b"$\\mathdefault{}$".iter().map(|&b| ascii(b)).collect();
+    let mut result = Vec::new();
+    let mut index = 0;
+    while index < output.len() {
+        if output[index..].starts_with(&empty) {
+            index += empty.len();
+        } else {
+            result.push(output[index]);
+            index += 1;
+        }
+    }
+    result
 }
 
 /// Format a Windows CPython datetime product without consulting process state.
@@ -489,6 +521,23 @@ mod tests {
                 expected.as_deref(),
                 "{parts:?}, {pattern:?}"
             );
+        }
+    }
+
+    #[test]
+    fn unicode_tex_wrapper_matches_independent_products() {
+        let cases: &[(&[u32], &[u32])] = include!("tex_reference.rs");
+        for &(input, expected) in cases {
+            assert_eq!(wrap_tex_codepoints(input), expected, "{input:?}");
+            if let Some(text) = input
+                .iter()
+                .copied()
+                .map(char::from_u32)
+                .collect::<Option<String>>()
+            {
+                let actual: Vec<u32> = wrap_tex(&text).chars().map(|c| c as u32).collect();
+                assert_eq!(actual, expected);
+            }
         }
     }
 

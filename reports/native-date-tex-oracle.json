@@ -1,0 +1,5 @@
+{
+  "cases": 761,
+  "fixture_sha256": "cfc551256d71a247f1dc6c26df3fdffd93b6f0849768a61fe04b7ce1599c01b3",
+  "scope": "Official ASCII-boundary date TeX wrapping including arbitrary Unicode code points"
+}
