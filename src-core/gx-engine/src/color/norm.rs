@@ -407,7 +407,7 @@ impl ResolvedNorm {
             if let NormKind::Power { gamma } = *kind
                 && value > 0.
             {
-                value = p.round(value.powf(gamma));
+                value = super::power::evaluate(value, gamma, p).value;
             }
             if kind.scaled() {
                 masked |= !value.is_finite();

@@ -47,8 +47,167 @@ pub(super) fn prepare(value: &Bound<'_, PyAny>) -> PyResult<AffineArray> {
         data: value.clone().unbind(),
     })
 }
+fn weak_value<'py>(
+    py: Python<'py>,
+    value: &Bound<'py, PyAny>,
+    storage: Storage,
+) -> PyResult<ScalarResult<'py>> {
+    let value = if value.is_instance_of::<pyo3::types::PyInt>()
+        || value.is_instance_of::<pyo3::types::PyFloat>()
+    {
+        Scalar::Float(value.extract::<f64>()?)
+    } else {
+        operand(value)?.values[0]
+    };
+    let converted = affine::weak_operand(value.float(), precision(storage)?);
+    let flags = converted.flags;
+    let converted = Buffer {
+        storage,
+        shape: vec![],
+        values: vec![Scalar::Float(converted.value)],
+    };
+    Ok((numeric::query(py, &converted)?, ("cast", flags.bits(), 0)))
+}
+#[pyclass(module = "matplotlib_gx._native")]
+struct PowerSelection {
+    values: Buffer,
+}
+#[pymethods]
+impl PowerSelection {
+    fn weak_operand<'py>(
+        &self,
+        py: Python<'py>,
+        value: &Bound<'py, PyAny>,
+    ) -> PyResult<ScalarResult<'py>> {
+        weak_value(py, value, self.values.storage)
+    }
+    fn power(&mut self, gamma: &Bound<'_, PyAny>) -> PyResult<Event> {
+        let gamma = operand(gamma)?;
+        let storage = self.values.storage.promoted(gamma.storage);
+        let p = precision(storage)?;
+        let mut flags = matplotlib_gx_core::numeric::diagnostics::ErrorFlags::NONE;
+        for value in &mut self.values.values {
+            let result = matplotlib_gx_core::color::power::evaluate(
+                value.float(),
+                gamma.values[0].float(),
+                p,
+            );
+            *value = Scalar::Float(result.value);
+            flags = flags.union(result.flags);
+        }
+        self.values.storage = storage;
+        Ok(("power", flags.bits(), 0))
+    }
+}
 #[pymethods]
 impl AffineArray {
+    #[staticmethod]
+    fn reciprocal<'py>(
+        py: Python<'py>,
+        gamma: &Bound<'py, PyAny>,
+        mode: &str,
+    ) -> PyResult<ScalarResult<'py>> {
+        if mode == "python_int" {
+            let bits = gamma.call_method0("bit_length")?.extract::<usize>()?;
+            let kwargs = pyo3::types::PyDict::new(py);
+            kwargs.set_item("signed", true)?;
+            let bytes = gamma
+                .call_method("to_bytes", (bits / 8 + 1, "little"), Some(&kwargs))?
+                .extract::<Vec<u8>>()?;
+            let value = matplotlib_gx_core::numeric::ratio::integer_reciprocal(&bytes).ok_or_else(
+                || pyo3::exceptions::PyZeroDivisionError::new_err("division by zero"),
+            )?;
+            let buffer = Buffer {
+                storage: Storage::Float(Precision::F64),
+                shape: vec![],
+                values: vec![Scalar::Float(value)],
+            };
+            return Ok((numeric::query(py, &buffer)?, ("divide", 0, 0)));
+        }
+        let gamma = if mode == "python_float" {
+            Buffer {
+                storage: Storage::Float(Precision::F64),
+                shape: vec![],
+                values: vec![Scalar::Float(gamma.extract::<f64>()?)],
+            }
+        } else {
+            operand(gamma)?
+        };
+        let value = gamma.values[0].float();
+        let python = mode.starts_with("python");
+        if python && value == 0. {
+            return Err(pyo3::exceptions::PyZeroDivisionError::new_err(
+                if mode == "python_int" {
+                    "division by zero"
+                } else {
+                    "float division by zero"
+                },
+            ));
+        }
+        let p = if python {
+            Precision::F64
+        } else {
+            match gamma.storage {
+                Storage::Float(p) => p,
+                _ => Precision::F64,
+            }
+        };
+        let result = affine::assignment(BinaryOperation::Divide, p, p, 1., value);
+        let buffer = Buffer {
+            storage: Storage::Float(p),
+            shape: vec![],
+            values: vec![Scalar::Float(result.value)],
+        };
+        Ok((
+            numeric::query(py, &buffer)?,
+            (
+                if mode == "scalar" {
+                    "scalar divide"
+                } else {
+                    "divide"
+                },
+                if python { 0 } else { result.flags.bits() },
+                0,
+            ),
+        ))
+    }
+    fn weak_operand<'py>(
+        &self,
+        py: Python<'py>,
+        value: &Bound<'py, PyAny>,
+    ) -> PyResult<ScalarResult<'py>> {
+        weak_value(py, value, numeric::read(self.data.bind(py))?.storage)
+    }
+    fn positive(&self, py: Python<'_>) -> PyResult<PowerSelection> {
+        let mut values = numeric::read(self.data.bind(py))?;
+        values.values.retain(|v| v.float() > 0.);
+        values.shape = vec![values.values.len()];
+        Ok(PowerSelection { values })
+    }
+    fn assign_positive(&self, py: Python<'_>, result: &PowerSelection) -> PyResult<Event> {
+        let result = &result.values;
+        let mut source = numeric::read(self.data.bind(py))?;
+        let count = source.values.iter().filter(|v| v.float() > 0.).count();
+        if result.values.len() != count && result.values.len() != 1 {
+            return Err(PyValueError::new_err(format!(
+                "NumPy boolean array indexing assignment cannot assign {} input values to the {} output values where the mask is true",
+                result.values.len(),
+                count
+            )));
+        }
+        let mut flags = matplotlib_gx_core::numeric::diagnostics::ErrorFlags::NONE;
+        let mut index = 0;
+        for value in &mut source.values {
+            if value.float() > 0. {
+                let rhs = result.values[if result.values.len() == 1 { 0 } else { index }];
+                flags = flags.union(source.storage.cast_flags(rhs));
+                *value = source.storage.cast(rhs);
+                index += 1;
+            }
+        }
+        numeric::write(py, self.data.bind(py), &source)?;
+        Ok(("cast", flags.bits(), 0))
+    }
     fn fill_value<'py>(
         &self,
         py: Python<'py>,

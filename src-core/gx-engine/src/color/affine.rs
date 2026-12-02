@@ -4,6 +4,20 @@ use crate::numeric::{
     diagnostics::{self, BinaryOperation, ErrorFlags, OperationEvent, Outcome},
 };
 
+/// NumPy weak Python-scalar conversion reports representability overflow only.
+/// Its coercion precedes the ufunc loop and does not publish underflow/invalid casts.
+pub fn weak_operand(value: f64, precision: Precision) -> Outcome {
+    let converted = diagnostics::cast_float(value, precision);
+    Outcome {
+        value: converted.value,
+        flags: if value.is_finite() && converted.value.is_infinite() {
+            ErrorFlags::OVERFLOW
+        } else {
+            ErrorFlags::NONE
+        },
+    }
+}
+
 /// Evaluate once in the selected ufunc domain, then assign to output storage.
 pub fn assignment(
     operation: BinaryOperation,

@@ -1,0 +1,19 @@
+# PowerNorm operation stages
+
+PowerNorm forward and inverse now use the shared native affine owner and an independent `color::power` primitive. Each power is evaluated once in its working dtype, then the verified shared classifier reads that result; binary16 uses binary32 working arithmetic followed by its storage cast. Existing core PowerNorm value/inverse convenience paths delegate to the same primitive.
+
+The source flow retains weak Python scalar conversion separately from array arithmetic. Python bound differences remain quiet Python-style arithmetic performed natively; NumPy scalar differences retain their events. Inverse reciprocal preserves Python zero-division exceptions and NumPy scalar/array error-policy behavior. Captured gamma objects are converted at their actual source-use point, after prior callbacks.
+
+Raw Python integers bypass object ndarray decoding. Weak scalar conversion reports representability overflow without inventing explicit-cast underflow/invalid events. Python integer reciprocals use shared `numeric::ratio` on a signed-byte declaration: exact binary quotient and remainder determine nearest-even rounding, including subnormal and signed-zero results. Forward `10**1000` raises the original float-conversion overflow; inverse `1 / 10**1000` succeeds. The existing formatter/range integer representations were audited and are fixed-width i128; no arbitrary-precision container was available to reuse.
+
+Positive-element power and assignment are distinct operations. An owned native PowerSelection captures positive values before weak-gamma conversion or inverse-reciprocal callbacks. It retains the selected numeric buffer in Rust through power evaluation and assignment, without an intermediate ndarray roundtrip. Power publishes diagnostics, then assignment rereads the live positive selection. A callback can therefore change the selection count and trigger the same boolean-assignment error as upstream. Assignment writes converted values before notifying a cast error callback. Shared clipping preserves original-dtype masked fill, weak bounds and public mask storage.
+
+## Evidence
+
+80 official cases cover 45 forward/inverse dtype-policy cases, 25 reciprocal zero cases distinguishing Python int/float, NumPy scalar and zero-dimensional ndarray gamma, six masked clipping cases, and four callback cases distinguishing power, assignment-cast, weak-gamma conversion and reciprocal notification. Another 540 official cases exercise raw Python integer/float/boolean zero, huge positive and negative magnitudes, overflow and tiny exponents across all three floating dtypes, both directions and five error policies. The combined suite also exercises all 40 earlier Normalize forward cases: 660 passed cases in four groups, both provider and unchanged gx.12 source wheel. A separate 765-case CPython reciprocal fixture matches result bits exactly, including halfway, subnormal and signed-zero boundaries.
+
+All ten core color aggregates, the reciprocal core aggregate, standard facade two groups, color facade six groups and strict CPU Clippy pass. Exact final GX/source/fixture hashes are recorded in the checks manifest. The earlier normalization fixture has 135 captured cases; its remaining 15 linear-inverse policy cases are explicitly not counted as passing. Earlier Normalize evidence is retained as the acceptance snapshot at commit `f849207`.
+
+## Remaining work
+
+Linear inverse, Bivar staged arithmetic, generated transform integration and LUT initialization still require diagnostic closure. Non-scalar gamma broadcasting, arbitrary scalar subclass callbacks and malformed callback shape/dtype mutations are outside this verified batch. The power primitive is the array-loop operation used by positive boolean indexing; it must not be reused for NumPy's distinct two-zero-dimensional-input power shortcuts without an explicit source-mode declaration.

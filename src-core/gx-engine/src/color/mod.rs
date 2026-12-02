@@ -13,6 +13,7 @@ mod norm;
 #[cfg(test)]
 mod norm_query_reference;
 pub mod rgb;
+pub mod power;
 #[cfg(test)]
 mod rgb_reference;
 pub mod table;

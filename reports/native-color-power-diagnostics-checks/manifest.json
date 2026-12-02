@@ -1,0 +1,40 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-power-diagnostics\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "5a227cedde240c6ec4bb49953da3c150207627892b6ff60843df79f97fe9006f"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "fixture": {
+    "path": "tests\\fixtures\\color-norm-diagnostics.json",
+    "sha256": "32806d1427d5d880acec5637d445e218444e5d443dd81d9561c7d2bb1efb0057"
+  },
+  "checks": {
+    "independent_power_cases": 80,
+    "normalize_forward_regression_cases": 40,
+    "captured_future_cases": 15,
+    "provider_groups": 4,
+    "static_groups": 4,
+    "core_color_aggregates": 10,
+    "standard_facade_regression_groups": 2,
+    "color_facade_regression_groups": 6,
+    "cpu_strict_clippy": "passed",
+    "raw_python_scalar_cases": 540,
+    "integer_reciprocal_bitwise_cases": 765,
+    "integer_reciprocal_core_aggregates": 1
+  },
+  "raw_scalar_fixture": {
+    "path": "tests/fixtures/color-power-scalar-diagnostics.json",
+    "sha256": "eb89242ec1ee816daac46921e55fd3b09d1887f165e4ea850cf8453fb5ab6f0e"
+  },
+  "integer_ratio_fixture": {
+    "path": "src-core/gx-engine/src/numeric/ratio_reference.rs",
+    "sha256": "d11dd79e8da27ee6acd64c4c4d1541ca36b7a87b2d84d1b5e0d91ac1f3b4e5e1"
+  }
+}

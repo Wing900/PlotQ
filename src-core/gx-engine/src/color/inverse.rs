@@ -32,7 +32,7 @@ impl ResolvedNorm {
                     return Err(ColorError::ZeroDivision);
                 }
                 if value > 0. {
-                    value = precision.round(value.powf(1. / gamma));
+                    value = super::power::evaluate(value, 1. / gamma, precision).value;
                 }
                 value =
                     precision.round(precision.round(value * (self.vmax - self.vmin)) + self.vmin);

@@ -88,8 +88,11 @@ def norm_call(norm, value, clip, kind):
     if kind == 'linear':
         from .facade_normalization import linear
         return linear(norm, value, clip)
+    if kind == 'power':
+        from .facade_normalization import power
+        return power(norm, value, clip)
     prepared, scalar = norm.process_value(value)
-    if kind in ('power', 'two_slope') or norm.vmin is None or norm.vmax is None:
+    if kind == 'two_slope' or norm.vmin is None or norm.vmax is None:
         norm.autoscale_None(prepared)
     query = _source(prepared).normalize(specification(norm, kind, clip))
     result = np.ma.array(query.query_values().reshape(prepared.shape),
@@ -98,13 +101,13 @@ def norm_call(norm, value, clip, kind):
 
 
 def norm_inverse(norm, value, kind):
+    if kind == 'power':
+        from .facade_normalization import power_inverse
+        return power_inverse(norm, value)
     if not norm.scaled():
         raise ValueError('Not invertible until both vmin and vmax are set')
-    if kind == 'power':
-        prepared, scalar = norm.process_value(value)
-    else:
-        scalar = not np.iterable(value)
-        prepared = np.ma.asarray(value)
+    scalar = not np.iterable(value)
+    prepared = np.ma.asarray(value)
     if kind == 'linear':
         lo, _ = norm.process_value(norm.vmin)
         hi, _ = norm.process_value(norm.vmax)

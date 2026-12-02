@@ -5639,5 +5639,1259 @@
         false
       ]
     }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_int",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_int",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_int",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_int",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_int",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_float",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_float",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_float",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_float",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "python_float",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "ZeroDivisionError",
+      "float division by zero"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy16",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy16",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "divide by zero encountered in scalar divide"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy16",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "divide by zero encountered in scalar divide"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy16",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "divide by zero",
+        1,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy16",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: divide by zero encountered in scalar divide\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy64",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy64",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "divide by zero encountered in scalar divide"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy64",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "divide by zero encountered in scalar divide"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy64",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "divide by zero",
+        1,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "numpy64",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: divide by zero encountered in scalar divide\n"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "array",
+    "policy": "ignore",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "array",
+    "policy": "warn",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "divide by zero encountered in divide"
+      ]
+    ],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "array",
+    "policy": "raise",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "error": [
+      "FloatingPointError",
+      "divide by zero encountered in divide"
+    ],
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "array",
+    "policy": "call",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "call",
+        "divide by zero",
+        1,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_zero",
+    "gamma_kind": "array",
+    "policy": "log",
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.5,
+        2.0
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        0.0,
+        Infinity
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "warnings": [],
+    "events": [
+      [
+        "log",
+        "Warning: divide by zero encountered in divide\n"
+      ]
+    ]
+  },
+  {
+    "scenario": "power_callback",
+    "mutation": "selection",
+    "error": [
+      "ValueError",
+      "NumPy boolean array indexing assignment cannot assign 2 input values to the 1 output values where the mask is true"
+    ],
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float16",
+          "shape": [
+            2
+          ],
+          "values": [
+            1000.0,
+            2.0
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0999755859375
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "scenario": "power_callback",
+    "mutation": "cast",
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0999755859375
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    },
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float16",
+          "shape": [
+            2
+          ],
+          "values": [
+            Infinity,
+            1024.0
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0999755859375
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "scenario": "power_callback",
+    "mutation": "weak_cast",
+    "error": [
+      "ValueError",
+      "NumPy boolean array indexing assignment cannot assign 2 input values to the 1 output values where the mask is true"
+    ],
+    "events": [
+      [
+        "overflow",
+        2,
+        {
+          "dtype": "float16",
+          "shape": [
+            2
+          ],
+          "values": [
+            1000.0,
+            2.0
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0999755859375
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "scenario": "power_callback",
+    "mutation": "reciprocal",
+    "error": [
+      "ValueError",
+      "NumPy boolean array indexing assignment cannot assign 2 input values to the 1 output values where the mask is true"
+    ],
+    "events": [
+      [
+        "divide by zero",
+        1,
+        {
+          "dtype": "float16",
+          "shape": [
+            2
+          ],
+          "values": [
+            1000.0,
+            2.0
+          ],
+          "mask": [
+            false,
+            false
+          ]
+        }
+      ]
+    ],
+    "prepared": {
+      "dtype": "float16",
+      "shape": [
+        2
+      ],
+      "values": [
+        -1.0,
+        0.0999755859375
+      ],
+      "mask": [
+        false,
+        false
+      ]
+    }
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.300048828125,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.498046875,
+        0.57763671875,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float16",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.300048828125,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float16",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.57763671875,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.30000001192092896,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.499999761581421,
+        0.5773502588272095,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float32",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.30000001192092896,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float32",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.5773502588272095,
+        0.9999999403953552
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": false,
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.3,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -3.5000000000000004,
+        0.5773502691896257,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
+  },
+  {
+    "dtype": "float64",
+    "scenario": "power_clip",
+    "policy": "ignore",
+    "clip": true,
+    "input": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        -2.0,
+        0.3,
+        NaN
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        3
+      ],
+      "values": [
+        0.0,
+        0.5773502691896257,
+        1.0
+      ],
+      "mask": [
+        false,
+        false,
+        true
+      ]
+    },
+    "warnings": [],
+    "events": []
   }
 ]
