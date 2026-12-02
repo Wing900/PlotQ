@@ -1011,6 +1011,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "matplotlib-gx-python-text"
+version = "0.1.0"
+dependencies = [
+ "pyo3",
+]
+
+[[package]]
 name = "matrixmultiply"
 version = "0.3.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
