@@ -1,0 +1,48 @@
+{
+  "commit": "a65d2ec179ab1bc6579e81646fe357fa7b8cc485",
+  "scope": "Clean detached CPU release wheel, unchanged archive unpacked into isolated site; not C7/C8 acceptance",
+  "wheel_sha256": "34b605470181e95919ea2becab2d1df7e707d0ef3839e41eff3da91d631a68ff",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "f73660d4838a9184ed7895692493ed424693dc841189c633d1106c04abd66571"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "10c8ea7dc70bb4afce339927fe136f11494ac731c45e22b17113bf0b904036df"
+    },
+    {
+      "check": "native_template_errors",
+      "exit_code": 0,
+      "log": "native_template_errors.log",
+      "sha256": "28464b0f48336c29190108f3310e84354bda82d6e6cef7d722199ea46bf22640"
+    },
+    {
+      "check": "native_extended_formatters",
+      "exit_code": 0,
+      "log": "native_extended_formatters.log",
+      "sha256": "95ef6cba17264acf7e8463b4bb1081a6c0585a7e94e9813f6cd7e65a01ea0232"
+    },
+    {
+      "check": "native_typed_formatter_repr",
+      "exit_code": 0,
+      "log": "native_typed_formatter_repr.log",
+      "sha256": "fe86afc1973c4a8763e933ec1f8089de3df3baaa672690c214bd979259bcda8c"
+    }
+  ],
+  "command_environment": {
+    "CARGO_INCREMENTAL": "0",
+    "python": "3.12.1"
+  },
+  "commands": [
+    "cargo clippy --locked --offline -p matplotlib-gx-python -- -D warnings",
+    "maturin build --release --locked --offline -i .venv-baseline/Scripts/python.exe",
+    "python tests/python/native_template_errors.py",
+    "python tests/python/native_extended_formatters.py",
+    "python tests/python/native_typed_formatter_repr.py"
+  ]
+}

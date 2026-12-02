@@ -1,0 +1,9 @@
+   Compiling num-traits v0.2.19
+    Checking half v2.7.1
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Checking num-integer v0.1.47
+    Checking num-complex v0.4.6
+    Checking ndarray v0.17.2
+    Checking numpy v0.30.0
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-python)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.18s
