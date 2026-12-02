@@ -43,7 +43,10 @@ def formatter_declaration(formatter, *, presentation=False):
     if kind in log_types:
         threshold = formatter._linthresh
         if threshold is None:
-            threshold = getattr(formatter.axis.get_transform(), 'linthresh', None)
+            try:
+                threshold = formatter.axis.get_transform().linthresh
+            except AttributeError:
+                pass
         return dict(kind=log_types[kind], base=formatter._base,
                     label_only_base=formatter.labelOnlyBase, threshold=threshold,
                     minor_thresholds=formatter.minor_thresholds,

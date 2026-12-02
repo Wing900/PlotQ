@@ -1,0 +1,387 @@
+[
+  {
+    "labels": [
+      "a",
+      "a",
+      "c",
+      "c",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  {
+    "labels": [
+      "a",
+      "c"
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "a"
+    ]
+  },
+  {
+    "labels": [
+      "b",
+      "a"
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "labels": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "last",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "last",
+      ""
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "labels": [
+      "bytes",
+      "bytes",
+      "unicode µ",
+      "unicode µ",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "bytes",
+      "13",
+      "unicode µ"
+    ]
+  },
+  {
+    "labels": [
+      "bytes",
+      "unicode µ"
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "bytes"
+    ]
+  },
+  {
+    "labels": [
+      "13",
+      "bytes"
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "labels": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "huge",
+      "rounded",
+      "enormous"
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "labels": [
+      "zero",
+      "zero",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "zero",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "zero",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "unsigned",
+      "zero"
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "zero"
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "labels": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "boolean",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "",
+      ""
+    ]
+  },
+  {
+    "labels": [
+      "boolean",
+      ""
+    ]
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "error": "OverflowError",
+    "message": "cannot convert float infinity to integer"
+  },
+  {
+    "labels": [
+      ""
+    ]
+  },
+  {
+    "labels": []
+  },
+  {
+    "error": "ValueError",
+    "message": "cannot convert float NaN to integer",
+    "trace": [
+      "alpha",
+      "beta",
+      "first"
+    ]
+  },
+  {
+    "error": "RuntimeError",
+    "identity": true
+  },
+  {
+    "labels": [
+      "custom",
+      "extended"
+    ]
+  }
+]

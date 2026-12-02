@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/category.py",
+  "methods": {
+    "StrCategoryFormatter.format_ticks": "from matplotlib_gx.facade_category import format_ticks\nreturn format_ticks(self, values)"
+  }
+}

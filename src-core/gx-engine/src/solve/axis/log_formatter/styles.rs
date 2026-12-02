@@ -44,6 +44,21 @@ impl LogFormatter {
         self.policy
             .format_kind(locations, view, self.style, self.unicode_minus)
     }
+
+    /// Render one value from already-published coefficient selection.
+    /// This does not reselect labels when the axis view changes.
+    pub fn format_published(
+        &self,
+        value: f64,
+        sublabels: Option<&[f64]>,
+        view: Option<AxisRange>,
+    ) -> Result<String, AxisError> {
+        let selection = sublabels.map_or(super::Selection::Unfiltered, |values| {
+            super::Selection::Subset(values.to_vec())
+        });
+        self.policy
+            .label(value, &selection, self.style, view, self.unicode_minus)
+    }
 }
 
 pub(super) fn plain_label(

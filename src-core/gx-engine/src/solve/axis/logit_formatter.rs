@@ -95,39 +95,47 @@ impl LogitFormatter<'_> {
         }
         let labels = locations
             .iter()
-            .map(|&x| {
-                if (self.minor && !labelled.contains(&x)) || x <= 0.0 || x >= 1.0 {
-                    return Ok(String::new());
-                }
-                let body = if close_integer(2.0 * x) && (2.0 * x).round_ties_even() == 1.0 {
-                    self.one_half.to_owned()
-                } else if x < 0.5 && decade(x, self.precision) {
-                    format!("10^{{{:.0}}}", x.log10().round_ties_even())
-                } else if x > 0.5 && decade(self.precision.round(1.0 - x), self.precision) {
-                    self.complement(&format!(
-                        "10^{{{:.0}}}",
-                        (1.0 - x).log10().round_ties_even()
-                    ))
-                } else if x < self.precision.round(0.1) {
-                    value(x, locations, true, self.precision)?
-                } else if x > self.precision.round(0.9) {
-                    let complement: Vec<_> = locations
-                        .iter()
-                        .map(|v| self.precision.round(1.0 - v))
-                        .collect();
-                    self.complement(&value(
-                        self.precision.round(1.0 - x),
-                        &complement,
-                        true,
-                        self.precision,
-                    )?)
-                } else {
-                    value(x, locations, false, self.precision)?
-                };
-                Ok(format!("$\\mathdefault{{{body}}}$"))
-            })
+            .map(|&x| self.format_published(x, locations, &labelled))
             .collect::<Result<_, AxisError>>()?;
         Ok(LogitLabels { labels, labelled })
+    }
+    /// Render a single value using the current locations and selected minor labels.
+    /// No label selection or state publication occurs here.
+    pub fn format_published(
+        &self,
+        x: f64,
+        locations: &[f64],
+        labelled: &[f64],
+    ) -> Result<String, AxisError> {
+        if (self.minor && !labelled.contains(&x)) || x <= 0.0 || x >= 1.0 {
+            return Ok(String::new());
+        }
+        let body = if close_integer(2.0 * x) && (2.0 * x).round_ties_even() == 1.0 {
+            self.one_half.to_owned()
+        } else if x < 0.5 && decade(x, self.precision) {
+            format!("10^{{{:.0}}}", x.log10().round_ties_even())
+        } else if x > 0.5 && decade(self.precision.round(1.0 - x), self.precision) {
+            self.complement(&format!(
+                "10^{{{:.0}}}",
+                (1.0 - x).log10().round_ties_even()
+            ))
+        } else if x < self.precision.round(0.1) {
+            value(x, locations, true, self.precision)?
+        } else if x > self.precision.round(0.9) {
+            let complement: Vec<_> = locations
+                .iter()
+                .map(|v| self.precision.round(1.0 - v))
+                .collect();
+            self.complement(&value(
+                self.precision.round(1.0 - x),
+                &complement,
+                true,
+                self.precision,
+            )?)
+        } else {
+            value(x, locations, false, self.precision)?
+        };
+        Ok(format!("$\\mathdefault{{{body}}}$"))
     }
     fn complement(&self, text: &str) -> String {
         if self.use_overline {

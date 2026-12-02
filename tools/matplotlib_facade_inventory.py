@@ -13,6 +13,7 @@ from matplotlib_facade_build import resolve_symbol
 
 
 TARGETS = {
+    'matplotlib/category.py': {'StrCategoryFormatter': ['format_ticks']},
     'matplotlib/quiver.py': {'Quiver': ['draw']},
     'mpl_toolkits/mplot3d/axes3d.py': {
         'Axes3D': ['__init__', 'apply_aspect', 'get_proj', 'set_box_aspect', 'view_init', '_on_move',

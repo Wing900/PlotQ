@@ -83,7 +83,7 @@ pub(crate) fn query<'py>(
     output.set_item("formatter_state", state)?;
     Ok(output)
 }
-fn format<'py>(
+pub(crate) fn format<'py>(
     d: &Bound<'py, PyDict>,
     locations: &[f64],
     integers: Option<&[i128]>,
@@ -230,6 +230,31 @@ fn format<'py>(
             f.set_offset_threshold(field!(d, "offset_threshold", 4));
             f.set_unicode_minus(unicode);
             let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "data" {
+                return Ok((
+                    vec![
+                        f.present_data(required(d, "value")?.extract()?, &presentation)
+                            .map_err(value)?,
+                    ],
+                    String::new(),
+                    PyDict::new(d.py()),
+                ));
+            }
+            if operation == "call" {
+                let text = if locations.is_empty() {
+                    String::new()
+                } else {
+                    f.present_tick(
+                        required(d, "value")?.extract()?,
+                        field!(d, "current_offset", 0.0),
+                        field!(d, "current_order", 0),
+                        &required(d, "current_format")?.extract::<String>()?,
+                        &presentation,
+                    )
+                    .map_err(template_error)?
+                };
+                return Ok((vec![text], String::new(), PyDict::new(d.py())));
+            }
             if operation == "offset" {
                 let text = if locations.is_empty() {
                     String::new()
@@ -272,6 +297,23 @@ fn format<'py>(
                 },
             };
             let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "data"
+                || (operation == "call"
+                    && (locations.is_empty() || field!(d, "current_offset", 0.0) == 0.0))
+            {
+                let mut text = f
+                    .format_data(required(d, "value")?.extract()?)
+                    .map_err(value)?;
+                if operation == "call" && unicode {
+                    text = text.replace('-', "−");
+                }
+                return Ok((vec![text], String::new(), PyDict::new(d.py())));
+            }
+            if operation == "call" {
+                let scalar = d.copy()?;
+                scalar.set_item("kind", "scalar")?;
+                return format(&scalar, locations, integers, view, budget);
+            }
             if operation == "offset" {
                 let text = if locations.is_empty() {
                     String::new()
@@ -315,6 +357,14 @@ fn format<'py>(
                 minor_threshold: field!(d, "minor_threshold", 25),
                 minor_number: field!(d, "minor_number", 6),
             };
+            let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "call" {
+                let labelled: Vec<f64> = field!(d, "current_labelled", Vec::new());
+                let text = f
+                    .format_published(required(d, "value")?.extract()?, locations, &labelled)
+                    .map_err(value)?;
+                return Ok((vec![text], String::new(), PyDict::new(d.py())));
+            }
             let result = f.format(locations, budget).map_err(value)?;
             state.set_item("_labelled", result.labelled)?;
             result.labels
@@ -340,6 +390,18 @@ fn format<'py>(
             policy
                 .set_min_exponent(field!(d, "min_exponent", 0.0))
                 .map_err(value)?;
+            let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "call" {
+                let sublabels: Option<Vec<f64>> = field!(d, "current_sublabels", None);
+                let text = f
+                    .format_published(
+                        required(d, "value")?.extract()?,
+                        sublabels.as_deref(),
+                        Some(view),
+                    )
+                    .map_err(value)?;
+                return Ok((vec![text], String::new(), PyDict::new(d.py())));
+            }
             state.set_item("_sublabels", policy.sublabels(view).map_err(value)?)?;
             f.format(locations, view).map_err(value)?
         }
@@ -352,7 +414,7 @@ fn format<'py>(
     Ok((labels, offset, state))
 }
 
-fn template_error(error: TemplateError) -> PyErr {
+pub(crate) fn template_error(error: TemplateError) -> PyErr {
     use pyo3::exceptions::*;
     match error.kind {
         TemplateErrorKind::Value => PyValueError::new_err(error.message),

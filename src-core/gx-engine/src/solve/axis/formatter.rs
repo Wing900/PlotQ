@@ -81,7 +81,7 @@ pub struct ScalarFormatter {
     scientific: bool,
     power_limits: (i32, i32),
     offset_threshold: usize,
-    unicode_minus: bool,
+    pub(super) unicode_minus: bool,
 }
 
 impl ScalarFormatter {

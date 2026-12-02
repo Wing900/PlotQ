@@ -43,6 +43,7 @@ mod fills;
 #[cfg(feature = "render")]
 mod images;
 mod protocol;
+mod ticker_protocol;
 #[cfg(feature = "render")]
 mod render_decorations;
 #[cfg(feature = "render")]
@@ -70,6 +71,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
+    module.add_function(wrap_pyfunction!(ticker_protocol::ticker_query, module)?)?;
     #[cfg(feature = "text")]
     module.add_function(wrap_pyfunction!(text_wrapping_protocol::text_wrap_geometry,module)?)?;
     #[cfg(feature = "render")]

@@ -96,6 +96,36 @@ impl NumberPresentation<'_> {
 }
 
 impl ScalarFormatter {
+    /// Render a tick from the formatter's published scale and format string.
+    /// Selection of offset, exponent and precision remains a separate operation.
+    pub fn present_tick(
+        &self,
+        value: f64,
+        offset: f64,
+        order: i32,
+        template: &str,
+        presentation: &NumberPresentation<'_>,
+    ) -> Result<String, super::TemplateError> {
+        let scaled = (value - offset) / 10.0_f64.powf(f64::from(order));
+        let scaled = if scaled.abs() < 1e-8 { 0.0 } else { scaled };
+        let (format, wrapped) = template
+            .strip_prefix("$\\mathdefault{")
+            .and_then(|s| s.strip_suffix("}$"))
+            .map_or((template, false), |s| (s, true));
+        let number = super::percent_template(format, scaled, "", None)?;
+        let number = presentation.number(&number);
+        let text = if wrapped {
+            format!("$\\mathdefault{{{number}}}$")
+        } else {
+            number
+        };
+        Ok(if self.unicode_minus {
+            text.replace('-', "−")
+        } else {
+            text
+        })
+    }
+
     /// Render axis-edge metadata from already-published numeric state.
     pub fn present_offset(
         &self,

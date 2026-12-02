@@ -389,6 +389,17 @@
           "source_sha256": "137fb080e02f6d8e103127849f9c37f58c136db8dc739d963a4fb25919a9d1b6"
         }
       }
+    },
+    {
+      "path": "matplotlib/category.py",
+      "sha256": "52c67cadb003007f7a61fa630fe3750cb4dc4bf710c25b332084366516a25a6e",
+      "symbols": {
+        "StrCategoryFormatter.format_ticks": {
+          "line": 154,
+          "end_line": 157,
+          "source_sha256": "1f116343c1189d9b0fc62786b8c9d0f55c20acd37356ad6b3016b08072de57f5"
+        }
+      }
     }
   ]
 }

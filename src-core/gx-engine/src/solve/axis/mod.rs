@@ -15,6 +15,8 @@
 //! accessed. The caller supplies `AutoLocator`'s tick capacity explicitly.
 
 mod budget;
+mod category;
+pub use category::{CategoryError, CategoryKey, CategoryLookup, category_label, category_integer_label, category_round_integer};
 pub use budget::TickBudget;
 
 mod plain_formatter;
