@@ -1,0 +1,37 @@
+//! Device-independent scalar normalization and straight-alpha colormap lookup.
+//!
+//! Numeric dtype, the mask and integer colormap indices are independent inputs.
+//! Renderers convert these straight colors to their target encoding afterwards.
+mod lut;
+mod norm;
+#[cfg(test)]
+mod tests;
+
+pub use lut::{ColorLut, Lookup};
+pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample};
+
+#[derive(Clone, Debug, PartialEq)]
+/// Validation or allocation failure before publishing a mapped color buffer.
+pub enum ColorError {
+    /// Limits are in descending order or do not straddle the requested center.
+    Bounds,
+    /// A limit is outside the finite domain of the selected transform.
+    TransformBounds,
+    /// Boundary count, order or color-region allocation is invalid.
+    Boundaries,
+    /// The LUT lacks color stops or sentinel rows.
+    LutShape,
+    /// Mask length differs from data length.
+    MaskShape,
+    /// Alpha is neither absent, scalar nor matched to the data length.
+    AlphaShape,
+    /// The allocator cannot reserve the requested output storage.
+    Capacity,
+}
+
+impl std::fmt::Display for ColorError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "scalar color mapping: {self:?}")
+    }
+}
+impl std::error::Error for ColorError {}

@@ -11,6 +11,7 @@
 //! device-independent for model, solve and finite-run consumers. This crate
 //! provides no Matplotlib API compatibility yet.
 
+pub mod color;
 pub mod draw;
 pub mod geometry;
 pub mod interaction;

@@ -3,6 +3,7 @@ import numpy as np
 from matplotlib.collections import PathCollection
 from matplotlib.markers import MarkerStyle
 from ..errors import UnsupportedProfileError
+from ..scalar_colors import update_scalarmappable
 
 _CANONICAL = {}
 for _code in ('o', 's', '^', '_', '|'):
@@ -145,7 +146,7 @@ class _ScatterAdapter(_CollectionAdapter):
         if self._closed or self._session.stats()['closed']:
             raise RuntimeError('GX scatter adapter/session closed')
         if self._artist.stale or self._collection_id is None:
-            self._artist.update_scalarmappable()
+            update_scalarmappable(self._artist)
         geometry, style = profile(self._artist, dpi, vector=True)
         offsets = self._artist.get_offsets()
         values = (self._artist.get_sizes(), self._artist.get_facecolors(),

@@ -1,0 +1,237 @@
+//! CPU-owned ScalarMappable computation, independent of rendering sessions.
+use matplotlib_gx_core::color::{ColorLut, Lookup, NormKind, NormSpec, Precision, Sample};
+use numpy::{PyArray2, PyReadonlyArray2, PyReadonlyArrayDyn};
+use pyo3::{exceptions::PyValueError, prelude::*, types::PyDict};
+use std::sync::Arc;
+
+fn error(value: impl std::fmt::Display) -> PyErr {
+    PyValueError::new_err(value.to_string())
+}
+fn required<'py>(dict: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
+    dict.get_item(key)?
+        .ok_or_else(|| error(format!("missing scalar color {key}")))
+}
+
+struct Source {
+    samples: Vec<Sample>,
+    indices: Option<Vec<i128>>,
+}
+impl Source {
+    fn read(data: &Bound<'_, PyAny>, mask: &Bound<'_, PyAny>) -> PyResult<Self> {
+        let mut samples = Vec::new();
+        let mut indices = None;
+        macro_rules! floats {
+            ($type:ty, $precision:expr) => {
+                if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, $type>>() {
+                    samples.extend(array.as_array().iter().map(|&v| Sample {
+                        value: v as f64,
+                        masked: false,
+                        precision: $precision,
+                    }));
+                    true
+                } else {
+                    false
+                }
+            };
+        }
+        macro_rules! integers {
+            ($type:ty, $precision:expr) => {
+                if let Ok(array) = data.extract::<PyReadonlyArrayDyn<'_, $type>>() {
+                    let values = array.as_array();
+                    indices = Some(values.iter().map(|&v| v as i128).collect());
+                    samples.extend(values.iter().map(|&v| Sample {
+                        value: $precision.round((v as i128) as f64),
+                        masked: false,
+                        precision: $precision,
+                    }));
+                    true
+                } else {
+                    false
+                }
+            };
+        }
+        let accepted = floats!(f64, Precision::F64)
+            || floats!(f32, Precision::F32)
+            || integers!(i64, Precision::F64)
+            || integers!(u64, Precision::F64)
+            || integers!(i32, Precision::F64)
+            || integers!(u32, Precision::F64)
+            || integers!(i16, Precision::F32)
+            || integers!(u16, Precision::F32)
+            || integers!(i8, Precision::F32)
+            || integers!(u8, Precision::F32)
+            || integers!(bool, Precision::F32);
+        if !accepted {
+            return Err(error(
+                "scalar colors require a supported real numeric ndarray dtype",
+            ));
+        }
+        if let Ok(mask) = mask.extract::<bool>() {
+            for sample in &mut samples {
+                sample.masked = mask;
+            }
+        } else {
+            let mask = mask.extract::<PyReadonlyArrayDyn<'_, bool>>()?;
+            let mask = mask.as_array();
+            if mask.len() != samples.len() {
+                return Err(error("scalar color mask length mismatch"));
+            }
+            for (sample, masked) in samples.iter_mut().zip(mask.iter()) {
+                sample.masked = *masked;
+            }
+        }
+        Ok(Self { samples, indices })
+    }
+}
+
+fn norm(dict: &Bound<'_, PyDict>) -> PyResult<NormSpec> {
+    let kind: String = required(dict, "kind")?.extract()?;
+    let number = |name: &str| -> PyResult<f64> { required(dict, name)?.extract() };
+    let kind = match kind.as_str() {
+        "linear" => NormKind::Linear,
+        "centered" => NormKind::Centered {
+            center: number("center")?,
+        },
+        "two_slope" => NormKind::TwoSlope {
+            center: number("center")?,
+        },
+        "power" => NormKind::Power {
+            gamma: number("gamma")?,
+        },
+        "log" => NormKind::Log,
+        "symlog" => NormKind::SymLog {
+            base: number("base")?,
+            threshold: number("threshold")?,
+            scale: number("scale")?,
+        },
+        "asinh" => NormKind::Asinh {
+            width: number("width")?,
+        },
+        "identity" => NormKind::Identity,
+        "boundary" => NormKind::Boundary {
+            edges: required(dict, "edges")?.extract()?,
+            colors: required(dict, "colors")?.extract()?,
+            regions: required(dict, "regions")?.extract()?,
+            offset: required(dict, "offset")?.extract()?,
+        },
+        _ => return Err(error("unknown built-in scalar normalization")),
+    };
+    Ok(NormSpec {
+        kind,
+        vmin: required(dict, "vmin")?.extract()?,
+        vmax: required(dict, "vmax")?.extract()?,
+        clip: required(dict, "clip")?.extract()?,
+    })
+}
+
+/// CPU scalar-color owner. Queries materialize NumPy only on explicit request.
+#[pyclass(module = "matplotlib_gx._native")]
+pub(crate) struct ScalarMapping {
+    source: Arc<Source>,
+    colors: Arc<Vec<[f64; 4]>>,
+    limits: (f64, f64),
+    query: Option<Py<PyArray2<f64>>>,
+}
+
+#[pymethods]
+impl ScalarMapping {
+    #[new]
+    fn new(
+        data: &Bound<'_, PyAny>,
+        mask: &Bound<'_, PyAny>,
+        config: &Bound<'_, PyDict>,
+        lut: PyReadonlyArray2<'_, f64>,
+        alpha: PyReadonlyArrayDyn<'_, f64>,
+    ) -> PyResult<Self> {
+        Self::build(
+            Arc::new(Source::read(data, mask)?),
+            config,
+            lut,
+            alpha.as_array().iter().copied().collect(),
+        )
+    }
+
+    /// Reuse the resident scalar source for a new normalization/LUT declaration.
+    fn restyle(
+        &self,
+        config: &Bound<'_, PyDict>,
+        lut: PyReadonlyArray2<'_, f64>,
+        alpha: PyReadonlyArrayDyn<'_, f64>,
+    ) -> PyResult<Self> {
+        Self::build(
+            Arc::clone(&self.source),
+            config,
+            lut,
+            alpha.as_array().iter().copied().collect(),
+        )
+    }
+
+    fn limits(&self) -> (f64, f64) {
+        self.limits
+    }
+
+    /// Stable compatibility ndarray identity for this mapping revision.
+    fn query_rgba<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyArray2<f64>>> {
+        if self.query.is_none() {
+            let rows: Vec<Vec<f64>> = self.colors.iter().map(|row| row.to_vec()).collect();
+            self.query = Some(PyArray2::from_vec2(py, &rows)?.unbind());
+        }
+        Ok(self
+            .query
+            .as_ref()
+            .ok_or_else(|| error("missing color query"))?
+            .bind(py)
+            .clone())
+    }
+}
+
+impl ScalarMapping {
+    fn build(
+        source: Arc<Source>,
+        config: &Bound<'_, PyDict>,
+        lut: PyReadonlyArray2<'_, f64>,
+        alpha: Vec<f64>,
+    ) -> PyResult<Self> {
+        let spec = norm(config)?;
+        let resolved = spec.resolve(&source.samples).map_err(error)?;
+        let lut_array = lut.as_array();
+        if lut_array.ncols() != 4 {
+            return Err(error("scalar LUT requires RGBA rows"));
+        }
+        let lut = ColorLut::new(
+            lut_array
+                .rows()
+                .into_iter()
+                .map(|row| [row[0], row[1], row[2], row[3]])
+                .collect(),
+        )
+        .map_err(error)?;
+        let values: Vec<Lookup> = if let Some(indices) = source
+            .indices
+            .as_ref()
+            .filter(|_| matches!(spec.kind, NormKind::Identity))
+        {
+            indices
+                .iter()
+                .zip(&source.samples)
+                .map(|(&value, sample)| Lookup::Index {
+                    value,
+                    masked: sample.masked,
+                })
+                .collect()
+        } else {
+            source
+                .samples
+                .iter()
+                .map(|&value| resolved.map(value))
+                .collect()
+        };
+        let colors = lut.map(&values, &alpha).map_err(error)?;
+        Ok(Self {
+            source,
+            colors: Arc::new(colors),
+            limits: (resolved.vmin, resolved.vmax),
+            query: None,
+        })
+    }
+}

@@ -7,6 +7,7 @@ from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPo
 from ... import _native
 from .axesimage import ranges
 from ..errors import UnsupportedProfileError
+from ..scalar_colors import update_scalarmappable
 
 PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch)
 COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet, PolyQuadMesh)
@@ -43,7 +44,7 @@ def profile(artist, *, geometry=True):
         if artist.get_joinstyle() != 'miter' and type(artist) is not FancyArrowPatch:
             _fail('patch boundary requires miter join')
     else:
-        artist.update_scalarmappable()
+        update_scalarmappable(artist)
         if not np.all(artist.get_antialiaseds()) and not (type(artist) is PolyQuadMesh or (type(artist) is QuadContourSet and artist.filled)):
             _fail('antialiasing required')
         if np.any(artist.get_offsets() != 0) or len(artist.get_transforms()):

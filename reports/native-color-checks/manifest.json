@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-03",
+  "status": "frozen intermediate batch; remaining boundaries documented",
+  "wheel": "output\\color-wheels-acceptance\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "b1106c40072c11e602a4fd64b3f44501a7de05409c889259e2af17ae2f818642",
+  "native": "output\\color-acceptance-site\\matplotlib_gx\\_native.cp312-win_amd64.pyd",
+  "native_sha256": "133a8b360ecd618cfb69cf1b821bcd802fd223e2b8c79278bd13b54e48d6d826",
+  "source_hash_scope": "working files after tests, not a clean-checkout commit attestation",
+  "source_sha256": {
+    ".gitattributes": "653bc5ee98b9c00ac86542e8be231606b04c219832b6966e89137823972fb7ae",
+    "src-core/gx-engine/src/lib.rs": "6c9e8c77903a46a408ca3921d1f51bc89458ecd484184dd2263b1edddbb11bec",
+    "src-core/gx-python/src/lib.rs": "e82fc299519807058077d2e942d0e614c2e24d3adc34dd807ad350af16d96828",
+    "src-core/gx-python/src/color_mapping.rs": "b1d65f4c1d5e09231a323fd0dc6462035eb6ec2e6ab8c411cc96535753340557",
+    "python/matplotlib_gx/frontend/scalar_colors.py": "9b327a83e7f54faf05b5eaa28e312f84e4bc39e0ff4b3012a8a155c3a3cdf468",
+    "python/matplotlib_gx/frontend/artists/quiver.py": "de4a140530ef50f831a2cf24876e5e9be8afaaaf2885dfdee132ccde4dad9170",
+    "python/matplotlib_gx/frontend/artists/quadmesh.py": "c4cb7dbc0667aef5069efdea39ee29b123678b621a6acc008c324ebd3e573c46",
+    "python/matplotlib_gx/frontend/artists/pathcollection.py": "d888be693c6babccefcbec4ecd349029783171ff9408004913733254a2e47b46",
+    "python/matplotlib_gx/frontend/artists/paths.py": "9fa9d6b9f2d6de1417116b6cc9d385e7bbacf119221f466ed689e16d87b0f0f5",
+    "tests/python/test_native_scalar_colors.py": "201b239cbd25f0cec0ca790e9afc529d54e3b9834fcd1d7d052f3fdb62ebeea6",
+    "tools/color_normalization_oracle.py": "c60aa2e721c723e4812ab36f72119e6598c6a8b259a1ea325d6bca6a349450d7",
+    "reports/native-color-oracle.json": "8336a14730f872b7b9b2827d2ad3dfed21e127d1fd1d0e74991fe67c8bb1503f",
+    "reports/native-color-domain.md": "4ede98803a9b1ae50d0876ef7c5c72f593166650bfc7af8638a3c082b85fcc89",
+    "src-core/gx-engine/src/color/lut.rs": "0936e351c95eafc2132d157265a102c90b5d66ab723a233d511374cfe83eec3b",
+    "src-core/gx-engine/src/color/mod.rs": "e247284a924c2453d878b01f57645c7de66abf25dc01eb20c168b92572ac95e8",
+    "src-core/gx-engine/src/color/norm.rs": "5b8b8bcf84cf9afb43422dd91d8bf7ef42926bdcddda6747c334992527c14ebb",
+    "src-core/gx-engine/src/color/reference_cases.rs": "bbaab9e9e96727a2c79bb46bf5f41ed846016ff71ef37b7982f9374a35f57139",
+    "src-core/gx-engine/src/color/tests.rs": "64670fb0f595e7832b33e8a63be16d754d74da69292d663d6f1bfc74c60c2ba3"
+  },
+  "tests": {
+    "core": "1 aggregate test, 520 normalized values + 1040 exact RGBA rows",
+    "product": "18 tests, including 80 norm/dtype/alpha subcases",
+    "pixels": "36/36 independent-process Quiver frames, exact identity",
+    "clippy": "CPU Python bridge --no-deps -D warnings"
+  }
+}

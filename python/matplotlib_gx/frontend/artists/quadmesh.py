@@ -3,6 +3,7 @@ import numpy as np
 from matplotlib.collections import QuadMesh
 from ... import _native
 from ..errors import UnsupportedProfileError
+from ..scalar_colors import update_scalarmappable
 from .axesimage import ranges
 
 
@@ -37,7 +38,7 @@ class _GridAdapter:
         array=self.artist.get_array()
         color_changed=self.native is None or self.artist.stale or array is not self.array
         if color_changed:
-            self.artist.update_scalarmappable()
+            update_scalarmappable(self.artist)
             colors=np.asarray(self.artist.get_facecolors(),dtype=np.float64)
             color_key=colors.tobytes()
         else:

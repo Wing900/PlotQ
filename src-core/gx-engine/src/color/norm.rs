@@ -1,0 +1,331 @@
+use super::{ColorError, Lookup};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+/// Floating-point storage precision after Normalize.process_value promotion.
+pub enum Precision {
+    /// Float32 and promoted bool/int8/int16 buffers.
+    F32,
+    /// Float64 and promoted int32/int64 buffers.
+    F64,
+}
+impl Precision {
+    /// Round one intermediate result to its original storage precision.
+    pub fn round(self, value: f64) -> f64 {
+        match self {
+            Self::F32 => f64::from(value as f32),
+            Self::F64 => value,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+/// One normalized source value with independent invalid-data metadata.
+pub struct Sample {
+    /// Numeric value, represented losslessly for either floating precision.
+    pub value: f64,
+    /// Explicit input mask, independent of NaN and infinity.
+    pub masked: bool,
+    /// Precision used for NumPy-compatible intermediate rounding.
+    pub precision: Precision,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+/// Declarative built-in normalization algorithms. User callbacks remain external.
+pub enum NormKind {
+    /// Affine Normalize.
+    Linear,
+    /// Symmetric affine normalization around a center.
+    Centered {
+        /// Center of the automatic symmetric limits.
+        center: f64,
+    },
+    /// Two affine slopes meeting at normalized 0.5.
+    TwoSlope {
+        /// Data value mapped to 0.5.
+        center: f64,
+    },
+    /// Positive normalized values raised to a power.
+    Power {
+        /// Exponent, applied only above normalized zero.
+        gamma: f64,
+    },
+    /// Base-10 logarithmic normalization, masking nonpositive data.
+    Log,
+    /// Symmetric logarithmic transform with a linear central region.
+    SymLog {
+        /// Logarithm base.
+        base: f64,
+        /// Half-width of the linear region.
+        threshold: f64,
+        /// Relative visual extent of the linear region.
+        scale: f64,
+    },
+    /// Smooth inverse-hyperbolic-sine transform.
+    Asinh {
+        /// Linear width parameter.
+        width: f64,
+    },
+    /// Half-open discrete intervals producing signed int16 indices.
+    Boundary {
+        /// Ordered interval edges.
+        edges: Vec<f64>,
+        /// Colormap stop count.
+        colors: usize,
+        /// Region count including requested extensions.
+        regions: usize,
+        /// One when a lower extension occupies the first region.
+        offset: usize,
+    },
+    /// Floating NoNorm inputs remain normalized coordinates. Integer NoNorm
+    /// inputs enter ColorLut directly as Lookup::Index, without f64 conversion.
+    Identity,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+/// Raw normalization declaration, retaining unresolved automatic bounds.
+pub struct NormSpec {
+    /// Built-in algorithm and its parameters.
+    pub kind: NormKind,
+    /// Optional explicit lower bound.
+    pub vmin: Option<f64>,
+    /// Optional explicit upper bound.
+    pub vmax: Option<f64>,
+    /// Clamp data to the bounds before applying the transform.
+    pub clip: bool,
+}
+
+#[derive(Clone, Debug, PartialEq)]
+/// Normalization declaration with automatic limits resolved against a buffer.
+pub struct ResolvedNorm {
+    /// Original declaration for revision tracking.
+    pub spec: NormSpec,
+    /// Resolved lower bound.
+    pub vmin: f64,
+    /// Resolved upper bound.
+    pub vmax: f64,
+}
+
+impl NormKind {
+    fn transform(&self, x: f64, p: Precision) -> f64 {
+        match *self {
+            Self::Log => p.round(x.log10()),
+            Self::Asinh { width } => (x / width).asinh() * width,
+            Self::SymLog {
+                base,
+                threshold,
+                scale,
+            } => {
+                let adjusted = scale / (1. - 1. / base);
+                if x.abs() <= threshold {
+                    x * adjusted
+                } else {
+                    let term =
+                        adjusted - threshold.ln() / base.ln() + p.round(x.abs().ln()) / base.ln();
+                    p.round(x.signum() * threshold) * term
+                }
+            }
+            _ => x,
+        }
+    }
+    fn scaled(&self) -> bool {
+        matches!(self, Self::Log | Self::Asinh { .. } | Self::SymLog { .. })
+    }
+}
+
+impl NormSpec {
+    /// Resolve automatic limits in one traversal. Masked samples are excluded;
+    /// plain NaN is retained for linear norms, matching masked-array reduction.
+    pub fn resolve(&self, samples: &[Sample]) -> Result<ResolvedNorm, ColorError> {
+        let mut low: Option<f64> = None;
+        let mut high: Option<f64> = None;
+        for sample in samples {
+            if sample.masked
+                || (self.kind.scaled()
+                    && !self
+                        .kind
+                        .transform(sample.value, sample.precision)
+                        .is_finite())
+            {
+                continue;
+            }
+            let value = sample.value;
+            low = Some(match low {
+                None => value,
+                Some(old) if old.is_nan() || value.is_nan() => f64::NAN,
+                Some(old) => old.min(value),
+            });
+            high = Some(match high {
+                None => value,
+                Some(old) if old.is_nan() || value.is_nan() => f64::NAN,
+                Some(old) => old.max(value),
+            });
+        }
+        let mut vmin = self.vmin.or(low).unwrap_or(0.);
+        let mut vmax = self.vmax.or(high).unwrap_or(0.);
+        match self.kind {
+            NormKind::Centered { center } if self.vmin.is_none() || self.vmax.is_none() => {
+                let half = (center - low.unwrap_or(center)).max(high.unwrap_or(center) - center);
+                vmin = center - half;
+                vmax = center + half;
+            }
+            NormKind::TwoSlope { center } => {
+                if vmin >= center {
+                    vmin = center - (vmax - center);
+                }
+                if vmax <= center {
+                    vmax = center + (center - vmin);
+                }
+                if !(vmin <= center && center <= vmax) {
+                    return Err(ColorError::Bounds);
+                }
+            }
+            NormKind::Boundary {
+                ref edges,
+                colors,
+                regions,
+                ..
+            } if edges.len() < 2
+                || colors < regions
+                || regions == 0
+                || (edges.windows(2).any(|w| w[0] > w[1])
+                    && edges.windows(2).any(|w| w[0] < w[1])) =>
+            {
+                return Err(ColorError::Boundaries);
+            }
+            _ => {}
+        }
+        if vmin > vmax && !matches!(self.kind, NormKind::Boundary { .. } | NormKind::Identity) {
+            return Err(ColorError::Bounds);
+        }
+        if self.kind.scaled()
+            && vmin != vmax
+            && (!self.kind.transform(vmin, Precision::F64).is_finite()
+                || !self.kind.transform(vmax, Precision::F64).is_finite())
+        {
+            return Err(ColorError::TransformBounds);
+        }
+        Ok(ResolvedNorm {
+            spec: self.clone(),
+            vmin,
+            vmax,
+        })
+    }
+}
+
+impl ResolvedNorm {
+    /// Normalize one value, retaining integer-vs-floating lookup semantics.
+    pub fn map(&self, sample: Sample) -> Lookup {
+        let Sample {
+            mut value,
+            mut masked,
+            precision: p,
+        } = sample;
+        let kind = &self.spec.kind;
+        if matches!(kind, NormKind::Identity) {
+            return Lookup::Normalized(sample);
+        }
+        if let NormKind::Boundary {
+            edges,
+            colors,
+            regions,
+            offset,
+        } = kind
+        {
+            if self.spec.clip {
+                value = clip(value, self.vmin, self.vmax);
+            }
+            let descending = edges[0] > edges[edges.len() - 1];
+            let bin = (if descending {
+                edges.partition_point(|edge| *edge > value)
+            } else if value.is_nan() {
+                edges.len()
+            } else {
+                edges.partition_point(|edge| *edge <= value)
+            }) as i128
+                - 1
+                + *offset as i128;
+            let mapped = if colors > regions {
+                if *regions == 1 && bin == 0 {
+                    ((colors - 1) / 2) as f64
+                } else if *regions > 1 {
+                    (colors - 1) as f64 / (regions - 1) as f64 * bin as f64
+                } else {
+                    bin as f64
+                }
+            } else {
+                bin as f64
+            };
+            let mut index = (mapped as i128) as i16;
+            if value < self.vmin {
+                index = -1;
+            }
+            if value >= self.vmax {
+                index = (colors - usize::from(self.spec.clip)) as i16;
+            }
+            return Lookup::Index {
+                value: i128::from(index),
+                masked,
+            };
+        }
+        let output_precision;
+        if let NormKind::TwoSlope { center } = *kind {
+            value = if value < self.vmin {
+                f64::NEG_INFINITY
+            } else if value > self.vmax {
+                f64::INFINITY
+            } else if value < center {
+                (value - self.vmin) / (center - self.vmin) * 0.5
+            } else if value == self.vmax {
+                1.
+            } else {
+                0.5 + (value - center) / (self.vmax - center) * 0.5
+            };
+            output_precision = Precision::F64;
+        } else if self.vmin == self.vmax {
+            value = 0.;
+            output_precision = p;
+        } else {
+            if self.spec.clip {
+                value = clip(value, self.vmin, self.vmax);
+            }
+            let (lo, hi) = if kind.scaled() {
+                value = kind.transform(value, p);
+                (
+                    kind.transform(self.vmin, Precision::F64),
+                    kind.transform(self.vmax, Precision::F64),
+                )
+            } else {
+                (self.vmin, self.vmax)
+            };
+            let result_precision =
+                if matches!(kind, NormKind::SymLog { .. } | NormKind::Asinh { .. }) {
+                    Precision::F64
+                } else {
+                    p
+                };
+            value = result_precision.round(result_precision.round(value - lo) / (hi - lo));
+            if let NormKind::Power { gamma } = *kind
+                && value > 0.
+            {
+                value = p.round(value.powf(gamma));
+            }
+            if kind.scaled() {
+                masked |= !value.is_finite();
+            }
+            output_precision = result_precision;
+        }
+        Lookup::Normalized(Sample {
+            value,
+            masked,
+            precision: output_precision,
+        })
+    }
+}
+
+fn clip(value: f64, low: f64, high: f64) -> f64 {
+    if value.is_nan() || low.is_nan() || high.is_nan() {
+        f64::NAN
+    } else {
+        value.max(low).min(high)
+    }
+}

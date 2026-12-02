@@ -1,0 +1,27 @@
+test_builtin_norms_dtype_mask_and_alpha (test_native_scalar_colors.NativeScalarColors.test_builtin_norms_dtype_mask_and_alpha) ... D:\project_2\matplotlib-GX-dev\matplotlib-GX-native\tests\python\test_native_scalar_colors.py:26: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+  cmap.set_under('red'); cmap.set_over('blue'); cmap._ensure_inited()
+D:\project_2\matplotlib-GX-dev\matplotlib-GX-native\tests\python\test_native_scalar_colors.py:26: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+  cmap.set_under('red'); cmap.set_over('blue'); cmap._ensure_inited()
+ok
+test_collection_hot_identity_restyle_and_custom_callback (test_native_scalar_colors.NativeScalarColors.test_collection_hot_identity_restyle_and_custom_callback) ... ok
+test_integer_index_range_and_nan_clip_bounds (test_native_scalar_colors.NativeScalarColors.test_integer_index_range_and_nan_clip_bounds) ... ok
+test_invalid_norm_is_atomic_and_set_array_replaces_mask (test_native_scalar_colors.NativeScalarColors.test_invalid_norm_is_atomic_and_set_array_replaces_mask) ... ok
+test_cold_data_style_view_dpi_and_queries_avoid_old_solver (test_native_quiver_product.NativeQuiverProduct.test_cold_data_style_view_dpi_and_queries_avoid_old_solver) ... ok
+test_external_revision_conflict_precedes_batch_replacement (test_native_quiver_product.NativeQuiverProduct.test_external_revision_conflict_precedes_batch_replacement) ... ok
+test_invalid_style_preserves_resources_and_recovers (test_native_quiver_product.NativeQuiverProduct.test_invalid_style_preserves_resources_and_recovers) ... ok
+test_annotation_offset_dpi_clip_and_update (test_math_engine_product.MathEngineContracts.test_annotation_offset_dpi_clip_and_update) ... ok
+test_axline_horizontal_vertical_setter_and_reverse (test_math_engine_product.MathEngineContracts.test_axline_horizontal_vertical_setter_and_reverse) ... ok
+test_changing_numeric_text_matches_cold_after_long_reuse (test_math_engine_product.MathEngineContracts.test_changing_numeric_text_matches_cold_after_long_reuse) ... ok
+test_dynamic_scalar_contour_mask_and_colorbar (test_math_engine_product.MathEngineContracts.test_dynamic_scalar_contour_mask_and_colorbar) ... ok
+test_ecdf_complementary_horizontal_and_hist_right_edge (test_math_engine_product.MathEngineContracts.test_ecdf_complementary_horizontal_and_hist_right_edge) ... ok
+test_fixed_axis_decorations_retain_geometry_and_update_style (test_math_engine_product.MathEngineContracts.test_fixed_axis_decorations_retain_geometry_and_update_style) ... ok
+test_hist_weights_density_ecdf_and_returns (test_math_engine_product.MathEngineContracts.test_hist_weights_density_ecdf_and_returns) ... ok
+test_quiver_angle_array_reverse_and_dpi (test_math_engine_product.MathEngineContracts.test_quiver_angle_array_reverse_and_dpi) ... ok
+test_quiver_direction_mask_offsets_and_set_uvc (test_math_engine_product.MathEngineContracts.test_quiver_direction_mask_offsets_and_set_uvc) ... ok
+test_quiver_tiny_vector_dot_and_color_update (test_math_engine_product.MathEngineContracts.test_quiver_tiny_vector_dot_and_color_update) ... ok
+test_streamplot_mask_and_arrow_updates (test_math_engine_product.MathEngineContracts.test_streamplot_mask_and_arrow_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 6.491s
+
+OK

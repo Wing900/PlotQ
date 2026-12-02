@@ -20,3 +20,4 @@ tests/fixtures/scientific-family-oracle/cases.rs -text
 tests/fixtures/scientific-fallback-oracle/cases.rs -text
 src-core/gx-engine/src/color/reference_cases.rs -text
 tests/fixtures/scientific-*/LICENSE_*.txt -text whitespace=-trailing-space,cr-at-eol
+reports/native-color-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol

@@ -6,6 +6,7 @@ use pyo3::prelude::*;
 
 mod bindings;
 mod camera_protocol;
+mod color_mapping;
 #[cfg(feature = "render")]
 mod collections;
 #[cfg(feature = "render")]
@@ -43,6 +44,7 @@ mod window;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_class::<bindings::LineSession>()?;
+    module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
     #[cfg(feature = "render")]
     module.add_class::<collections::CollectionSession>()?;

@@ -4,6 +4,7 @@ from time import perf_counter_ns
 from matplotlib.quiver import Quiver
 from matplotlib.transforms import Affine2D
 from ..errors import UnsupportedProfileError
+from ..scalar_colors import update_scalarmappable
 
 _EMPTY = np.empty(0, dtype=np.float64)
 
@@ -85,8 +86,7 @@ class _QuiverAdapter:
         source = self._source()
         source_key = tuple(map(id, source))
         geometry_key = self._key()
-        # Shared normalize/LUT migration will replace this remaining color solver.
-        a.update_scalarmappable()
+        update_scalarmappable(a)
         appearance_source = (a.get_facecolors(), a.get_edgecolors(), a.get_linewidths(),
                              a.get_antialiaseds(), a.get_linestyles())
         appearance_key = tuple(map(id, appearance_source))
