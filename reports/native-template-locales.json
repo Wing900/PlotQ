@@ -1,0 +1,25 @@
+{
+  "scope": "Concurrent integration CPU wheel; final clean detached validation remains separate",
+  "wheel_sha256": "cca6d6ce99b99f389938a660df2ecb5bb831a855be8e66b6a57d00894dafdf5c",
+  "sources": {
+    "src-core/gx-engine/src/solve/axis/numeric_locale.rs": "b0c2a11b3a9f1578dc449d23edb575aaad0d0ad79f074e0955716e5c40fb238f",
+    "src-core/gx-engine/src/solve/axis/format_string.rs": "b13747d8970b69fcb47ee246f48c3715b55d8c687f0daebc535d40e75e39344d",
+    "src-core/gx-python/src/axis_protocol.rs": "f26d511473a0b05632c61b9b9ff4747116e9441bedbc333f200263e888c7d0ff",
+    "python/matplotlib_gx/facade_ticker.py": "cee1c782b7fcf5cb05a50bad58bfe5659e26f524a3e360e0c41d71c809f5036f",
+    "tests/fixtures/template-locales/cases.json": "a6310e5fb03d67cbb5b2610926a65f941f5f01a480181025369ff13ad08c501d"
+  },
+  "checks": {
+    "locale_outcomes": 3040,
+    "locale_provider_cases": 400,
+    "template_error_regression": 88,
+    "extended_formatter_regression": 3296,
+    "typed_repr_regression": 75457,
+    "result": "all passed"
+  },
+  "remaining": [
+    "Complete numeric mini-language error diagnostics",
+    "Public ticker static cutover",
+    "Date/category locators and formatters",
+    "Complete failure-time formatter state"
+  ]
+}

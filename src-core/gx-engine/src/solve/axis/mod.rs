@@ -26,12 +26,13 @@ mod logit_formatter;
 pub use logit_formatter::{LogitFormatter, LogitLabels};
 mod engineering;
 pub use engineering::{EngineeringFormatter, EngineeringLabels};
+mod numeric_locale;
 mod presentation;
 pub use presentation::{NumberPresentation, NumericLocale};
 mod template_error;
 pub use template_error::{TemplateError, TemplateErrorKind};
 mod format_string;
-pub use format_string::{brace_template, percent_template};
+pub use format_string::{TemplateContext, brace_template, brace_template_context, percent_template};
 
 mod symmetric;
 pub use symmetric::{AsinhLocator, SymmetricalLogLocator};

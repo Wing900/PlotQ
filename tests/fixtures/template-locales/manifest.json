@@ -1,0 +1,13 @@
+{
+  "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+  "numpy": "2.5.4",
+  "cases": 3040,
+  "locales": [
+    "C",
+    "English_United States.1252",
+    "German_Germany.1252",
+    "French_France.1252",
+    "Hindi_India.1252"
+  ],
+  "sha256": "a6310e5fb03d67cbb5b2610926a65f941f5f01a480181025369ff13ad08c501d"
+}

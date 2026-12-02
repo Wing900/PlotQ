@@ -243,6 +243,22 @@ fn format<'py>(
             } else {
                 format!("np.{value_type}")
             };
+            let locale = d
+                .get_item("locale")?
+                .map(|v| v.cast_into::<PyDict>())
+                .transpose()?;
+            let decimal: String = match &locale {
+                Some(v) => field!(v, "decimal_point", String::from(".")),
+                None => String::from("."),
+            };
+            let thousands: String = match &locale {
+                Some(v) => field!(v, "thousands_sep", String::new()),
+                None => String::new(),
+            };
+            let grouping: Vec<u8> = match &locale {
+                Some(v) => field!(v, "grouping", Vec::new()),
+                None => Vec::new(),
+            };
             locations
                 .iter()
                 .enumerate()
@@ -250,13 +266,20 @@ fn format<'py>(
                     let label = if kind == "format_str" {
                         percent_template(&template, x, &prefix, integers.map(|v| v[pos]))
                     } else {
-                        brace_template(
+                        brace_template_context(
                             &template,
-                            x,
-                            pos,
-                            &prefix,
-                            integers.map(|v| v[pos]),
-                            unicode,
+                            &TemplateContext {
+                                x,
+                                pos,
+                                repr_prefix: &prefix,
+                                integer: integers.map(|v| v[pos]),
+                                unicode_minus: unicode,
+                                locale: locale.as_ref().map(|_| NumericLocale {
+                                    decimal_point: &decimal,
+                                    thousands_sep: &thousands,
+                                    grouping: &grouping,
+                                }),
+                            },
                         )
                     }
                     .map_err(template_error)?;

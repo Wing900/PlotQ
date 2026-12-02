@@ -53,8 +53,13 @@ def formatter_declaration(formatter, *, presentation=False):
                     minor=formatter._minor, minor_threshold=formatter._minor_threshold,
                     minor_number=formatter._minor_number, **common)
     if kind in (ticker.FormatStrFormatter, ticker.StrMethodFormatter):
-        return dict(kind='format_str' if kind is ticker.FormatStrFormatter else 'str_method',
-                    format=formatter.fmt, **common)
+        result = dict(kind='format_str' if kind is ticker.FormatStrFormatter else 'str_method',
+                      format=formatter.fmt, **common)
+        if kind is ticker.StrMethodFormatter:
+            conventions = locale.localeconv()
+            result['locale'] = {name: conventions[name] for name in
+                                ('decimal_point', 'thousands_sep', 'grouping')}
+        return result
     return None
 
 

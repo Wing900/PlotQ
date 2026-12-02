@@ -1,5 +1,5 @@
 //! Native numeric format specifications shared by percent and brace templates.
-use super::{AxisError, TemplateError, TemplateErrorKind as Kind};
+use super::{AxisError, NumericLocale, TemplateError, TemplateErrorKind as Kind};
 
 fn invalid() -> TemplateError {
     TemplateError::new(Kind::Value, "invalid numeric format specification")
@@ -281,7 +281,35 @@ pub fn format_number(
     integer: Option<i128>,
     specification: &str,
 ) -> Result<String, TemplateError> {
+    format_number_locale(value, integer, specification, None)
+}
+fn format_number_locale(
+    value: f64,
+    integer: Option<i128>,
+    specification: &str,
+    locale: Option<&NumericLocale<'_>>,
+) -> Result<String, TemplateError> {
     let spec = Spec::parse(specification)?;
+    if spec.kind == 'n' {
+        if let Some(group) = spec.group {
+            return Err(TemplateError::new(
+                Kind::Value,
+                format!("Cannot specify '{group}' with 'n'."),
+            ));
+        }
+        if integer.is_some() && spec.precision.is_some() {
+            return Err(TemplateError::new(
+                Kind::Value,
+                "Precision not allowed in integer format specifier",
+            ));
+        }
+        if integer.is_some() && spec.negative_zero {
+            return Err(TemplateError::new(
+                Kind::Value,
+                "Negative zero coercion (z) not allowed in integer format specifier",
+            ));
+        }
+    }
     let mut negative = integer.map_or_else(|| value.is_sign_negative(), |n| n < 0);
     let magnitude = value.abs();
     let mut prefix = "";
@@ -343,6 +371,8 @@ pub fn format_number(
             };
             exponent(s, spec.kind == 'E')
         }
+        'n' if integer.is_some() => integer.ok_or_else(invalid)?.unsigned_abs().to_string(),
+        'n' if !magnitude.is_finite() => if magnitude.is_nan() { "nan" } else { "inf" }.to_owned(),
         'g' | 'G' | 'n' => general(
             magnitude,
             spec.precision.unwrap_or(6),
@@ -389,6 +419,16 @@ pub fn format_number(
             }
         }
         body = grouped(&body, separator, if base { 4 } else { 3 });
+    }
+    if spec.kind == 'n'
+        && let Some(locale) = locale
+    {
+        let zero_width = if spec.fill == '0' && spec.align == '=' {
+            spec.width.saturating_sub(sign.chars().count())
+        } else {
+            0
+        };
+        body = locale.numeric_body(&body, zero_width)?;
     }
     spec.pad(body, sign, prefix)
 }
@@ -439,25 +479,53 @@ pub fn brace_template(
     input_integer: Option<i128>,
     unicode_minus: bool,
 ) -> Result<String, TemplateError> {
-    brace_level(
+    brace_template_context(
         template,
-        x,
-        pos,
-        repr_prefix,
-        input_integer,
-        unicode_minus,
-        0,
+        &TemplateContext {
+            x,
+            pos,
+            repr_prefix,
+            integer: input_integer,
+            unicode_minus,
+            locale: None,
+        },
     )
+}
+/// Inputs shared by nested fields in a standard numeric template.
+pub struct TemplateContext<'a> {
+    /// Numeric x value.
+    pub x: f64,
+    /// Integer position supplied by the formatter caller.
+    pub pos: usize,
+    /// Typed NumPy scalar representation prefix, or empty for Python scalars.
+    pub repr_prefix: &'a str,
+    /// Exact integer x input when applicable.
+    pub integer: Option<i128>,
+    /// Apply unicode minus to field output.
+    pub unicode_minus: bool,
+    /// Explicit process-locale snapshot used only by numeric n fields.
+    pub locale: Option<NumericLocale<'a>>,
+}
+/// Render a template using a frozen numeric and locale declaration.
+pub fn brace_template_context(
+    template: &str,
+    context: &TemplateContext<'_>,
+) -> Result<String, TemplateError> {
+    brace_level(template, context, 0)
 }
 fn brace_level(
     template: &str,
-    x: f64,
-    pos: usize,
-    repr_prefix: &str,
-    input_integer: Option<i128>,
-    unicode_minus: bool,
+    context: &TemplateContext<'_>,
     depth: usize,
 ) -> Result<String, TemplateError> {
+    let TemplateContext {
+        x,
+        pos,
+        repr_prefix,
+        integer: input_integer,
+        unicode_minus,
+        ..
+    } = *context;
     if depth > 2 {
         return Err(TemplateError::new(
             Kind::Value,
@@ -548,15 +616,7 @@ fn brace_level(
                     ));
                 }
             }
-            let spec = brace_level(
-                spec,
-                x,
-                pos,
-                repr_prefix,
-                input_integer,
-                unicode_minus,
-                depth + 1,
-            )?;
+            let spec = brace_level(spec, context, depth + 1)?;
             let rendered = if let Some(conversion) = conversion {
                 if conversion.chars().count() != 1 {
                     return Err(TemplateError::new(
@@ -579,7 +639,7 @@ fn brace_level(
                 };
                 string_format(&raw, &spec)?
             } else {
-                format_number(number, integer, &spec)?
+                format_number_locale(number, integer, &spec, context.locale.as_ref())?
             };
             out.push_str(&if unicode_minus {
                 rendered.replace('-', "−")
