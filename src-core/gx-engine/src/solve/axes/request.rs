@@ -6,7 +6,6 @@
 use std::fmt;
 
 use super::{AxesError, AxisRange, OffsetMode};
-use crate::solve::MAX_TICKS;
 use crate::solve::axis::{MAX_POWER_OF_TEN, MIN_POWER_OF_TEN};
 
 /// Largest offset threshold whose `10^(threshold - 1)` scale exists.
@@ -267,8 +266,8 @@ pub struct LabelStyle {
 /// Complete per-axis configuration for one solve.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct AxisConfig {
-    /// Maximum bin count handed to the shared `MaxNLocator`, in
-    /// `1..=MAX_TICKS`. Callers supply it explicitly; no font or pixel
+    /// Positive maximum bin count handed to the shared `MaxNLocator`.
+    /// Callers supply it explicitly; no font or pixel
     /// heuristic runs here.
     pub nbins: usize,
     /// Tick mark geometry in points.
@@ -327,7 +326,7 @@ impl AxesRequest {
     ///   shared formatter's range or with `lower > upper`, and for an offset
     ///   threshold above `309`.
     /// - [`AxesError::Axis`] with `InvalidParameter { name: "nbins" }` for a
-    ///   bin count outside `1..=MAX_TICKS`.
+    ///   zero bin count.
     pub fn new(
         canvas: Canvas,
         axes_rect: AxesRect,
@@ -386,7 +385,7 @@ impl AxesRequest {
 }
 
 fn prepare_axis(dpi: f64, config: AxisConfig) -> Result<PreparedAxis, AxesError> {
-    if config.nbins == 0 || config.nbins > MAX_TICKS {
+    if config.nbins == 0 {
         return Err(AxesError::Axis(crate::solve::AxisError::InvalidParameter {
             name: "nbins",
         }));

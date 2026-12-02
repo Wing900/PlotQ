@@ -2,13 +2,10 @@ mod view_limits;
 
 use super::interval::nonsingular;
 
-use super::{AxisError, AxisRange, power_of_ten};
+use super::{AxisError, AxisRange, TickBudget, power_of_ten};
 
-/// Maximum number of locations accepted from one locator call.
-///
-/// Matplotlib warns when a locator reaches 1000 ticks. GX rejects the result
-/// before allocating it, so callers receive a typed error instead of a very
-/// large vector and a warning.
+/// Upstream warning threshold, retained for caller diagnostics.
+/// This value imposes no native limit; use [`TickBudget`] for explicit policy.
 pub const MAX_TICKS: usize = 1000;
 
 const DEFAULT_STEPS: [f64; 10] = [1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0];
@@ -36,6 +33,7 @@ pub enum Prune {
 #[derive(Debug, Clone)]
 pub struct MaxNLocator {
     nbins: usize,
+    budget: TickBudget,
     extended_steps: Vec<f64>,
     integer: bool,
     symmetric: bool,
@@ -46,8 +44,7 @@ pub struct MaxNLocator {
 impl MaxNLocator {
     /// Create a locator with the Matplotlib default step sequence.
     ///
-    /// `nbins` must be in `1..=MAX_TICKS`; larger values are rejected before
-    /// any allocation proportional to the bin count.
+    /// `nbins` must be positive. Resource policy is configured independently.
     pub fn new(nbins: usize) -> Result<Self, AxisError> {
         validate_nbins(nbins)?;
         Ok(Self::with_defaults(nbins))
@@ -64,6 +61,7 @@ impl MaxNLocator {
         let extended_steps = extend_steps(&steps);
         Ok(Self {
             nbins,
+            budget: TickBudget::default(),
             extended_steps,
             integer: false,
             symmetric: false,
@@ -77,6 +75,7 @@ impl MaxNLocator {
         let extended_steps = extend_steps(&steps);
         Self {
             nbins,
+            budget: TickBudget::default(),
             extended_steps,
             integer: false,
             symmetric: false,
@@ -90,12 +89,18 @@ impl MaxNLocator {
         let extended_steps = extend_steps(&steps);
         Self {
             nbins,
+            budget: TickBudget::default(),
             extended_steps,
             integer: false,
             symmetric: false,
             prune: Prune::None,
             min_n_ticks: 2,
         }
+    }
+
+    /// Set an explicit output/workspace budget; default construction has no ceiling.
+    pub fn set_budget(&mut self, budget: TickBudget) {
+        self.budget = budget;
     }
 
     /// Replace the accepted step sequence, leaving the old sequence intact on
@@ -217,8 +222,8 @@ impl MaxNLocator {
                 step,
                 best_vmin,
                 offset,
-                shifted_vmin,
-                shifted_vmax,
+                (shifted_vmin, shifted_vmax),
+                self.budget,
             )?;
             last_ticks = ticks;
             if visible >= self.min_n_ticks {
@@ -268,7 +273,12 @@ impl AutoLocator {
     /// Replace the caller-provided tick capacity, clamped as in construction.
     pub fn set_tick_space(&mut self, tick_space: usize) {
         self.tick_space = tick_space;
-        self.locator = MaxNLocator::with_auto_steps(tick_space.clamp(1, 9));
+        self.locator.nbins = tick_space.clamp(1, 9);
+    }
+
+    /// Configure the shared locator resource policy, preserved across capacity changes.
+    pub fn set_budget(&mut self, budget: TickBudget) {
+        self.locator.set_budget(budget);
     }
 
     /// Return the unclamped capacity supplied by the caller.
@@ -289,7 +299,7 @@ impl Default for AutoLocator {
 }
 
 fn validate_nbins(nbins: usize) -> Result<(), AxisError> {
-    if nbins == 0 || nbins > MAX_TICKS {
+    if nbins == 0 {
         return Err(AxisError::InvalidParameter { name: "nbins" });
     }
     Ok(())
@@ -453,9 +463,10 @@ fn build_ticks(
     step: f64,
     best_vmin: f64,
     offset: f64,
-    shifted_vmin: f64,
-    shifted_vmax: f64,
+    shifted_view: (f64, f64),
+    budget: TickBudget,
 ) -> Result<(Vec<f64>, usize), AxisError> {
+    let (shifted_vmin, shifted_vmax) = shifted_view;
     let span = high - low;
     if !span.is_finite() || span < 0.0 {
         return Err(AxisError::NumericLimit {
@@ -468,11 +479,8 @@ fn build_ticks(
             operation: "tick count",
         });
     }
-    if count > MAX_TICKS as f64 {
-        return Err(AxisError::TickLimitExceeded { limit: MAX_TICKS });
-    }
-
-    let mut ticks = Vec::with_capacity(count as usize);
+    let count = TickBudget::count(count, "linear tick count")?;
+    let mut ticks = budget.reserve::<f64>(count, "linear ticks")?;
     let mut visible = 0;
     for index in 0..count as usize {
         let raw = (low + index as f64) * step + best_vmin;

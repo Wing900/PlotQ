@@ -698,7 +698,7 @@ fn label_font_size_must_be_positive() -> TestResult {
 }
 
 #[test]
-fn nbins_must_stay_within_the_shared_limit() -> TestResult {
+fn nbins_must_be_positive_without_an_implicit_upper_limit() -> TestResult {
     let request = AxesRequest::new(
         Canvas::new(800, 600, DPI)?,
         AxesRect::new(100.0, 50.0, 400.0, 300.0)?,
@@ -722,14 +722,8 @@ fn nbins_must_stay_within_the_shared_limit() -> TestResult {
         AxisRange::new(0.0, 4.0)?,
         axis_config(MAX_TICKS + 1, TickDirection::Out),
         axis_config(4, TickDirection::Out),
-    )
-    .err();
-    assert_eq!(
-        request,
-        Some(AxesError::Axis(AxisError::InvalidParameter {
-            name: "nbins"
-        }))
     );
+    assert!(request.is_ok());
     Ok(())
 }
 

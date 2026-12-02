@@ -59,9 +59,9 @@ products. Builtin date tickers and unit converters require a separate audit
 of the units boundary; this ticker.py inventory alone is not all Matplotlib
 extensibility.
 
-Native log budgets now have no implicit 1,000-tick rejection. Linear and other
-locator families need the same explicit, configurable resource policy before
-C7; upstream `MAXTICKS` warnings do not authorize native domain reduction.
+Native log budgets now have no implicit 1,000-tick rejection. MaxNLocator/AutoLocator and the basic locators now share that explicit,
+configurable resource policy; linear Axes requests also accept positive bin
+counts above the warning threshold. Remaining locator families must follow it; upstream `MAXTICKS` warnings do not authorize native domain reduction.
 Avoid fixed undocumented caps; check arithmetic overflow and actual allocation
 failure, and expose caller budgets separately from mathematical semantics.
 

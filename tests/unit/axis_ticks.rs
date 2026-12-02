@@ -160,10 +160,7 @@ fn invalid_locator_parameters_are_rejected_without_mutating_state() -> Result<()
         MaxNLocator::new(0),
         Err(AxisError::InvalidParameter { name: "nbins" })
     ));
-    assert!(matches!(
-        MaxNLocator::new(1001),
-        Err(AxisError::InvalidParameter { name: "nbins" })
-    ));
+    assert!(MaxNLocator::new(1001).is_ok());
     assert!(matches!(
         MaxNLocator::with_steps(4, &[]),
         Err(AxisError::InvalidParameter { name: "steps" })
@@ -184,13 +181,39 @@ fn invalid_locator_parameters_are_rejected_without_mutating_state() -> Result<()
 }
 
 #[test]
-fn excessive_tick_counts_return_a_typed_error() -> Result<(), AxisError> {
-    // 0.999 with 1000 bins lands on a 1000-tick result, the rejection boundary.
-    let locator = MaxNLocator::new(MAX_TICKS)?;
+fn tick_budgets_are_explicit_and_preserve_the_unbounded_default() -> Result<(), AxisError> {
+    use matplotlib_gx_core::solve::axis::TickBudget;
+    let mut locator = MaxNLocator::new(MAX_TICKS)?;
+    let view = valid_range(0.0, 0.999);
+    assert_eq!(locator.tick_values(view)?.len(), MAX_TICKS);
+    locator.set_budget(TickBudget {
+        max_ticks: Some(MAX_TICKS),
+    });
+    assert_eq!(locator.tick_values(view)?.len(), MAX_TICKS);
+    locator.set_budget(TickBudget {
+        max_ticks: Some(MAX_TICKS - 1),
+    });
     assert!(matches!(
-        locator.tick_values(valid_range(0.0, 0.999)),
-        Err(AxisError::TickLimitExceeded { limit: MAX_TICKS })
+        locator.tick_values(view),
+        Err(AxisError::TickLimitExceeded { limit: 999 })
     ));
+    assert!(matches!(
+        locator.view_limits(view, true),
+        Err(AxisError::TickLimitExceeded { limit: 999 })
+    ));
+    locator.set_budget(TickBudget::default());
+    assert_eq!(locator.tick_values(view)?.len(), MAX_TICKS);
+    let large = MaxNLocator::new(4096)?.tick_values(valid_range(0.0, 4096.0))?;
+    assert_eq!(large, (0..=4096).map(f64::from).collect::<Vec<_>>());
+    let mut auto = AutoLocator::with_tick_space(9);
+    auto.set_budget(TickBudget { max_ticks: Some(0) });
+    auto.set_tick_space(5);
+    assert!(matches!(
+        auto.tick_values(view),
+        Err(AxisError::TickLimitExceeded { limit: 0 })
+    ));
+    auto.set_budget(TickBudget::default());
+    assert!(!auto.tick_values(view)?.is_empty());
     Ok(())
 }
 

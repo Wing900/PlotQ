@@ -42,11 +42,6 @@ impl MaxNLocator {
         let (low, high) = nonsingular(low, high, 1e-13, 1e-14)?;
         let mut ticks = self.raw_ticks(low, high, self.nbins, round_numbers)?;
         super::apply_prune(&mut ticks, self.prune);
-        if ticks.len() >= super::MAX_TICKS {
-            return Err(AxisError::TickLimitExceeded {
-                limit: super::MAX_TICKS,
-            });
-        }
         Ok(ticks)
     }
 }
