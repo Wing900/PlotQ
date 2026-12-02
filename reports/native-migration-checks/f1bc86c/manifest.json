@@ -1,0 +1,58 @@
+{
+  "commit": "f1bc86c85fbbbf928aea863af263ea11cad5bffb",
+  "scope": "Clean detached CPU release wheel; unchanged wheel unpacked into isolated site",
+  "wheel_sha256": "23f228c693a140d7b989aff7909bd4469d0e2fcd4232f78fcdc649a461383439",
+  "checks": [
+    {
+      "check": "clippy",
+      "exit_code": 0,
+      "log": "clippy.log",
+      "sha256": "17509ae0da8e148cfecefcf2fbd34050e9c292e883ac48ebd879ff711587f25b"
+    },
+    {
+      "check": "wheel",
+      "exit_code": 0,
+      "log": "wheel.log",
+      "sha256": "e29561336fd7732dd811384332eafa9d55facf26017a5ebc640ade9e20046ad6"
+    },
+    {
+      "check": "native_template_locales",
+      "exit_code": 0,
+      "log": "native_template_locales.log",
+      "sha256": "1225d433f6350cdcf1b56cb6cd2130048960cefcf074f9b8db76403d177feb85"
+    },
+    {
+      "check": "native_template_errors",
+      "exit_code": 0,
+      "log": "native_template_errors.log",
+      "sha256": "223e06d17dfb6c32bd67ca7c62b915cb03e0a1189bad193f723662e346b75b55"
+    },
+    {
+      "check": "native_extended_formatters",
+      "exit_code": 0,
+      "log": "native_extended_formatters.log",
+      "sha256": "6a5a7e2dc3e21716b6b4ae726a52072edd61509771a2534541fb24f77c0d31ed"
+    },
+    {
+      "check": "native_typed_formatter_repr",
+      "exit_code": 0,
+      "log": "native_typed_formatter_repr.log",
+      "sha256": "6cfe252a48fa1cf65704842d260c8575478c4616edf09a2872e90182fd128a70"
+    },
+    {
+      "check": "native_date_range",
+      "exit_code": 0,
+      "log": "native_date_range.log",
+      "sha256": "4995f248d12758f6eb470f0ebf62045d512eacda69d1ce954096df88a17a37fb"
+    }
+  ],
+  "commands": [
+    "cargo clippy --locked --offline -p matplotlib-gx-python -- -D warnings",
+    "maturin build --release --locked --offline -i .venv-baseline/Scripts/python.exe",
+    "python tests/python/native_template_locales.py",
+    "python tests/python/native_template_errors.py",
+    "python tests/python/native_extended_formatters.py",
+    "python tests/python/native_typed_formatter_repr.py",
+    "python tests/python/native_date_range.py"
+  ]
+}
