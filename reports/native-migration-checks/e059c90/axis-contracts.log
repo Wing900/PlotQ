@@ -1,0 +1,62 @@
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.75s
+     Running ..\..\tests\unit\axis_ticks.rs (output/build/cargo\debug\deps\axis_ticks_contract-fe85c7d66b7b66bb.exe)
+
+running 24 tests
+test auto_locator_produces_nice_ticks_for_positive_range ... ok
+test formatter_rejects_nonfinite_fixed_offset_without_mutating_state ... ok
+test formatter_disables_offset_without_disabling_shared_precision ... ok
+test degenerate_range_matches_official_floor_division_locations ... ok
+test formatter_handles_empty_locations ... ok
+test formatter_extracts_scientific_notation_for_small_values ... ok
+test cross_zero_range_includes_zero_and_expected_edge_tick ... ok
+test formatter_scientific_switch_preserves_offset_text ... ok
+test formatter_rejects_nonfinite_locations ... ok
+test formatter_supports_fixed_offset ... ok
+test formatter_switches_unicode_minus_in_labels ... ok
+test formatter_reports_axis_offset_and_shared_precision ... ok
+test formatter_unicode_minus_applies_to_axis_offset ... ok
+test formatter_uses_fractional_precision_for_tiny_span ... ok
+test integer_mode_returns_integer_ticks ... ok
+test max_n_locator_respects_bin_count_and_steps ... ok
+test nonfinite_and_overflowing_ranges_are_rejected ... ok
+test invalid_locator_parameters_are_rejected_without_mutating_state ... ok
+test formatter_keeps_adjacent_f64_values_distinct_at_high_precision ... ok
+test negative_range_returns_nice_ticks ... ok
+test prune_both_removes_edge_ticks ... ok
+test reversed_view_returns_ascending_locations ... ok
+test symmetric_mode_includes_zero_symmetrically ... ok
+test tick_budgets_are_explicit_and_preserve_the_unbounded_default ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running ..\..\tests\unit\c05_axes.rs (output/build/cargo\debug\deps\c05_axes_contract-3a5df324143ddbb8.exe)
+
+running 24 tests
+test degenerate_view_span_is_rejected_per_axis ... ok
+test axes_rect_must_stay_inside_the_canvas ... ok
+test axes_rect_requires_positive_finite_extent ... ok
+test dpi_must_be_finite_and_positive ... ok
+test empty_canvas_is_rejected ... ok
+test dpi_scales_points_exactly_once ... ok
+test formatter_parameters_must_fit_the_shared_formatter ... ok
+test tick_anchors_track_the_transform_sign_under_reversal ... ok
+test dpi_72_keeps_point_sizes_one_to_one ... ok
+test nbins_must_be_positive_without_an_implicit_upper_limit ... ok
+test non_default_offset_threshold_forces_the_additive_offset ... ok
+test non_default_power_limits_force_scientific_notation ... ok
+test non_square_canvas_scales_each_axis_independently ... ok
+test dpi_and_font_size_matrix_scales_points_exactly_once ... ok
+test out_of_view_ticks_are_marked_undrawn_and_never_clamped ... ok
+test out_ticks_sit_outside_the_bottom_and_left_spines ... ok
+test style_lengths_must_be_nonnegative_and_finite ... ok
+test reversed_limits_keep_caller_order_and_flip_tick_positions ... ok
+test formatter_offset_text_is_kept_out_of_the_labels ... ok
+test label_font_size_must_be_positive ... ok
+test tick_direction_moves_the_mark_and_changes_the_label_pad ... ok
+test x_only_reversal_flips_x_and_leaves_y_intact ... ok
+test y_only_reversal_flips_y_and_leaves_x_intact ... ok
+test zero_tick_length_keeps_the_pad_for_every_direction ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

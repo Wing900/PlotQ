@@ -1,0 +1,54 @@
+{
+  "head": "e059c90b93b826a85e46dbd37cbf13f62ceaae03",
+  "utc": "2026-12-02T16:09:40.311301+00:00",
+  "checks": [
+    {
+      "name": "core",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "matplotlib-gx-core",
+        "--features",
+        "gpu-fill,gpu-image,gpu-marker,text",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "log_sha256": "f5ae40d2bcc170714b368b084e56ceb1901c303c05c81aabfb8af705af78869e"
+    },
+    {
+      "name": "axis-contracts",
+      "command": [
+        "cargo",
+        "test",
+        "--offline",
+        "--locked",
+        "-p",
+        "matplotlib-gx-core",
+        "--test",
+        "axis_ticks_contract",
+        "--test",
+        "c05_axes_contract"
+      ],
+      "exit_code": 0,
+      "log_sha256": "c584d6ddd71fd01b41f62eb77d08e6dcba8185a54ddef10dd18ca6bab363b6d4"
+    },
+    {
+      "name": "bridge",
+      "command": [
+        "cargo",
+        "check",
+        "--offline",
+        "--locked",
+        "-p",
+        "matplotlib-gx-python",
+        "--features",
+        "window"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ddade2d97bab4d64736d07e7633ccbed610f7f5c6e236c3cba68e2280c87f810"
+    }
+  ]
+}

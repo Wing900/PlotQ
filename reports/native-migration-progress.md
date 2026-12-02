@@ -88,3 +88,22 @@ runs are superseded by this independently built evidence.
 The hook checks exercise deterministic refusal; natural memory pressure,
 Surface/device loss, full frontend/window support and performance remain open.
 No mainline merge or complete replacement claim has been made.
+
+## Expanded clean-checkout verification
+
+Commit `e059c90` was checked out independently with empty Git status and its own
+Cargo target directory. `native-migration-checks/e059c90` records complete logs,
+commands, exit codes and SHA-256 identities:
+
+- Full core primitive/text library: 401 passed, 40 existing hardware tests ignored.
+- Axis and linear Axes contracts: 48 passed.
+- Windows Python bridge compilation: passed.
+- Release render/window wheel built from that clean checkout, unpacked unchanged
+  into its own site directory: 42 Python product tests passed, covering Quiver,
+  math engine, 2D, logarithmic products and native marker sampling.
+
+These results include the native Quiver route and navigation/symmetric-locator
+kernels. They precede the LogitLocator commit `b1265b3` and the ongoing font/color/
+CPU-session changes. Unconverted routes are still exercised by some product
+tests; passing them does not establish numerical ownership or C7 deletion.
+The final support matrix, GPU-completion measurements and 5 ms gate remain open.

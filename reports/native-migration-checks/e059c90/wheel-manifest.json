@@ -1,0 +1,17 @@
+{
+  "head": "e059c90b93b826a85e46dbd37cbf13f62ceaae03",
+  "command": [
+    "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+    "-m",
+    "unittest",
+    "-v",
+    "test_native_quiver_product",
+    "test_math_engine_product",
+    "test_2d_c07_product",
+    "test_math_log_product",
+    "native_marker_selection"
+  ],
+  "wheel_sha256": "37b3b8f1337ea715927adc55775fa8945cdb0a902b24a2e057ba25ccb7044d26",
+  "exit_code": 0,
+  "log_sha256": "ef7905af6fb39234ad5f895390a616db3ba483c43069dea4087cf5fd87818f02"
+}
