@@ -283,11 +283,27 @@ impl FigureRenderer {
                 }
                 "scene3d" => {
                     let index = u32::try_from(scene_payloads.len()).map_err(value)?;
-                    scene_payloads.push(crate::scene3d::parse(&d)?);
+                    let mut parsed = crate::scene3d::parse(
+                        &d,
+                        [self.width, self.height],
+                        self.dpi,
+                        u32::try_from(labels.len()).map_err(value)?,
+                        self.service
+                            .as_mut()
+                            .ok_or_else(|| runtime("target not configured"))?,
+                    )?;
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Scene3d(index),
                         clip: clipping,
                     });
+                    for label in parsed.labels.drain(..) {
+                        items.push(FigureItem {
+                            primitive: FigurePrimitive::Text(label.id),
+                            clip: None,
+                        });
+                        labels.push(label);
+                    }
+                    scene_payloads.push(parsed);
                 }
                 "text" => {
                     let label =
@@ -442,9 +458,12 @@ impl FigureRenderer {
         let mut camera = 0;
         let mut indices = 0;
         let mut objects = 0;
-        for (id, scene) in ids.iter().zip(&receipt.scenes3d) {
+        for ((id, scene), payload) in ids.iter().zip(&receipt.scenes3d).zip(&scene_payloads) {
             let row = PyDict::new(py);
             row.set_item("view_id", crate::composition::id_tuple(*id))?;
+            row.set_item("matrix", payload.query.matrix)?;
+            row.set_item("inverse_matrix", payload.query.inverse)?;
+            row.set_item("view_basis", payload.query.basis)?;
             row.set_item("geometry_upload_bytes", scene.geometry_upload_bytes)?;
             row.set_item("camera_upload_bytes", scene.camera_upload_bytes)?;
             row.set_item("index_upload_bytes", scene.index_upload_bytes)?;

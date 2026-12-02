@@ -29,6 +29,8 @@ mod render_text;
 mod rendering;
 #[cfg(feature = "render")]
 mod scene3d;
+#[cfg(feature = "render")]
+mod scene3d_decorations;
 #[doc(hidden)]
 pub mod store;
 #[cfg(feature = "window")]

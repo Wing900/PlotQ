@@ -36,10 +36,22 @@ fn xyz(d: &Bound<'_, PyDict>) -> PyResult<Vec<[f64; 3]>> {
 }
 fn camera(d: &Bound<'_, PyDict>) -> PyResult<Camera3dRequest> {
     let projection: String = get(d, "projection")?.extract()?;
+    let (box_aspect, zoom) = if let Some(aspect) = d.get_item("normalized_box_aspect")? {
+        if d.contains("zoom")? || d.contains("box_aspect")? {
+            return Err(err("ambiguous camera aspect declaration"));
+        }
+        let aspect: [f64; 3] = aspect.extract()?;
+        let zoom = matplotlib_gx_core::solve::camera3d::zoom_from_box_aspect(aspect)
+            .map_err(|e| err(format!("camera aspect: {e:?}")))?;
+        (aspect, zoom)
+    } else {
+        (get(d, "box_aspect")?.extract()?, get(d, "zoom")?.extract()?)
+    };
+
     Ok(Camera3dRequest {
         limits: get(d, "limits")?.extract()?,
-        box_aspect: get(d, "box_aspect")?.extract()?,
-        zoom: get(d, "zoom")?.extract()?,
+        box_aspect,
+        zoom,
         elev_deg: get(d, "elev")?.extract()?,
         azim_deg: get(d, "azim")?.extract()?,
         roll_deg: 0.,
@@ -59,14 +71,34 @@ pub(crate) struct ParsedScene {
     pub clip: [u32; 4],
     pub changes: Vec<Scene3dChange>,
     pub active: Vec<u64>,
+    pub labels: Vec<matplotlib_gx_core::render::primitives::text::resident::OverlayLabel>,
+    pub query: crate::scene3d_decorations::CameraQuery3d,
 }
-pub(crate) fn parse(entry: &Bound<'_, PyDict>) -> PyResult<ParsedScene> {
+pub(crate) fn parse(
+    entry: &Bound<'_, PyDict>,
+    target: [u32; 2],
+    dpi: f64,
+    first_label: u32,
+    service: &mut matplotlib_gx_core::text::TextService,
+) -> PyResult<ParsedScene> {
     let id = crate::composition::view_id(&get(entry, "view_id")?)?;
     let description = get(entry, "scene")?.cast_into::<PyDict>()?;
     let request = camera(&get(&description, "camera")?.cast_into::<PyDict>()?)?;
-    let bounds = get(&description, "bounds")?.extract()?;
-    let clip = get(&description, "clip")?.extract()?;
-    let active: Vec<u64> = get(&description, "active")?.extract()?;
+    let decoration = crate::scene3d_decorations::solve(
+        &description,
+        request,
+        target,
+        dpi,
+        first_label,
+        service,
+    )?;
+    let bounds = decoration.bounds;
+    let clip = decoration.clip;
+    let mut active: Vec<u64> = get(&description, "active")?.extract()?;
+    if decoration.axes_enabled {
+        active.insert(0, 0);
+    }
+
     let mut changes = Vec::new();
     for entry in get(&description, "changes")?.cast_into::<PyList>()?.iter() {
         let d = entry.cast_into::<PyDict>()?;
@@ -138,6 +170,9 @@ pub(crate) fn parse(entry: &Bound<'_, PyDict>) -> PyResult<ParsedScene> {
             _ => return Err(err("unsupported scene primitive")),
         });
     }
+    if let Some(triad) = decoration.triad {
+        changes.insert(0, triad);
+    }
     Ok(ParsedScene {
         id,
         camera: request,
@@ -145,6 +180,8 @@ pub(crate) fn parse(entry: &Bound<'_, PyDict>) -> PyResult<ParsedScene> {
         clip,
         changes,
         active,
+        labels: decoration.labels,
+        query: decoration.query,
     })
 }
 impl FigureRenderer {

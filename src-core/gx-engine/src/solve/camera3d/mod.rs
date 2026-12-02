@@ -2,6 +2,8 @@
 
 mod matrix;
 mod query;
+mod viewport;
+pub use viewport::{Viewport3d, solve_viewport3d, zoom_from_box_aspect};
 
 pub use query::{AxisDecoration3d, DecorationMetrics3d, solve_axis_decorations3d};
 

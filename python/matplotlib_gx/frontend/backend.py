@@ -90,7 +90,7 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
             native_done = time.perf_counter_ns()
             acknowledged = []
             if self._gx_receipt.get('submitted'):
-                acknowledged = self._gx_composition.commit(pending)
+                acknowledged = self._gx_composition.commit(pending, self._gx_receipt)
             self._gx_receipt['frontend_prepare_ns'] = prepared - started
             self._gx_receipt['native_draw_ns'] = native_done - prepared
             self._gx_receipt['frontend_commit_ns'] = time.perf_counter_ns() - native_done

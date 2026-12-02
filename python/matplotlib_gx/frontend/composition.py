@@ -42,11 +42,8 @@ class Composition:
                 if artist.patch.get_visible() and artist.patch.get_fill():
                     items.append(dict(kind='rect', bounds=tuple(map(float, artist.bbox.extents)),
                                       color=tuple(artist.patch.get_facecolor()), clip=None))
-                labels = scene.pop('labels')
                 items.append(dict(kind='scene3d', view_id=record.identity, scene=scene))
-                for label in labels:
-                    items.append(dict(kind='text', **label, ha='left', va='baseline', angle=0, clip=None))
-                pending.append((record.scene, staged))
+                pending.append((record.identity, record.scene, staged))
             else:
                 items = describe_axes(artist, renderer, adapters, session)
             if not empty:
@@ -66,10 +63,11 @@ class Composition:
             views=views, order=order, decorations=decorations)
         return description, (live, pending, acknowledged)
 
-    def commit(self, pending):
+    def commit(self, pending, receipt):
         live, scenes, acknowledged = pending
-        for scene, snapshot in scenes:
-            scene.commit(snapshot)
+        queries = {tuple(row['view_id']): row for row in receipt['scenes3d']}
+        for identity, scene, snapshot in scenes:
+            scene.commit(snapshot, queries[identity])
         self.registry.commit(live)
         return acknowledged
 

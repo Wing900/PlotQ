@@ -1,7 +1,7 @@
 """Atomic scene staging, camera extraction and fixed-corner teaching axes."""
 import numpy as np
 from matplotlib.colors import to_rgba
-from mpl_toolkits.mplot3d import Axes3D, proj3d
+from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Line3D, Path3DCollection, Poly3DCollection
 from ..errors import UnsupportedProfileError as Unsupported
 from .lines import prepare_line
@@ -58,18 +58,9 @@ class Scene:
         locator = ax.get_axes_locator()
         ax.apply_aspect(locator(ax, renderer) if locator else None)
         limits = tuple(tuple(getattr(ax, f'get_{axis}lim')()) for axis in 'xyz')
-        aspect = np.asarray(ax.get_box_aspect())
-        zoom = float(np.linalg.norm(aspect) / (1.8294640721620434 * 25/24))
-        if not np.isfinite(limits).all() or any(a == b for a,b in limits):
-            raise Unsupported('GX 3D requires finite nonzero axis spans')
-        if not np.isfinite([ax.elev, ax.azim, ax._dist, zoom]).all() or zoom <= 0 or ax._dist <= 0:
-            raise Unsupported('GX 3D requires finite camera parameters')
-        # Official transform includes Axes position and default projected limits.
-        display = ax.transData.inverted().transform([[0,0], [renderer.width, renderer.height]])
-        bounds = display.T.tolist()
-        camera = dict(limits=limits, box_aspect=aspect.tolist(), zoom=zoom,
+        camera = dict(limits=limits, normalized_box_aspect=tuple(ax.get_box_aspect()),
                       elev=ax.elev, azim=ax.azim, distance=ax._dist,
-                      projection='ortho' if np.isinf(ax._focal_length) else 'persp')
+                      projection='ortho' if ax._focal_length == float('inf') else 'persp')
         snapshots, identities, active, changes = {}, {}, [], []
         for artist in sorted([*ax.lines, *ax.collections], key=lambda a: a.get_zorder()):
             if not ax.get_visible() or not artist.get_visible() or artist.get_animated():
@@ -108,43 +99,32 @@ class Scene:
             active.append(identity)
         axes_key = (limits, figure.dpi, ax.get_visible(), ax._axis3don)
         labels = []
-        # C09 visibility contract: fixed-corner triad plus labeled endpoints.
-        matrix = ax.get_proj()
+        enabled = ax.get_visible() and ax._axis3don
+        # Demand validation uses existing bbox metadata only. Fully off-target
+        # labels were never consumed by this profile; native owns their geometry.
         on_target = (ax.bbox.x1 > 0 and ax.bbox.x0 < renderer.width
                      and ax.bbox.y1 > 0 and ax.bbox.y0 < renderer.height)
-        if ax.get_visible() and ax._axis3don:
-            origin = np.array(limits)[:,0]
-            endpoints = []
-            segments = []
-            for i, axis in enumerate([ax.xaxis, ax.yaxis, ax.zaxis]):
-                end = origin.copy()
-                end[i] = limits[i][1]
-                endpoints.append(end)
-                segments.extend([origin.copy(), end, [np.nan]*3])
+        if enabled and on_target:
+            for index, axis in enumerate([ax.xaxis, ax.yaxis, ax.zaxis]):
                 label = axis.label
-                if on_target and label.get_visible() and label.get_text():
+                if label.get_visible() and label.get_text():
                     renderer.check_font(label.get_fontproperties())
                     if label.get_usetex() or label.get_path_effects() or '$' in label.get_text():
                         raise Unsupported('GX 3D labels require plain text')
-                    p = proj3d.proj_transform(*end, matrix)
-                    x, y = ax.transData.transform(p[:2])
-                    width, height, descent = renderer.get_text_width_height_descent(label.get_text(), label.get_fontproperties(), False)
-                    x = float(np.clip(x + 6, 2, max(2, renderer.width-width-2)))
-                    y = float(np.clip(y + 6, height + 2, max(height+2, renderer.height-height-2)))
-                    labels.append(dict(text=label.get_text(), position=(x,y), size=label.get_fontsize(), color=to_rgba(label.get_color(), label.get_alpha())))
-            active.insert(0, 0)
-            if axes_key != self.axes_key:
-                changes.insert(0, dict(id=0, kind='line', xyz=np.asarray(segments[:-1], dtype=np.float64), color=(.25,.25,.25,1.), width=renderer.points_to_pixels(.8), cap='butt', join='miter'))
-        x0,y0,x1,y1 = ax.bbox.extents
-        left, right = (int(np.clip(v, 0, renderer.width)) for v in (np.floor(x0), np.ceil(x1)))
-        top, bottom = (int(np.clip(v, 0, renderer.height)) for v in (np.floor(renderer.height-y1), np.ceil(renderer.height-y0)))
-        description = dict(camera=camera, bounds=bounds, clip=(left,top,right-left,bottom-top), active=active, changes=changes, labels=labels)
-        return description, (snapshots, identities, axes_key, ax, matrix)
+                    labels.append(dict(axis=index, text=label.get_text(), size=label.get_fontsize(),
+                                       color=to_rgba(label.get_color(), label.get_alpha())))
+        description = dict(camera=camera,
+                           viewport_input=dict(axes=tuple(ax.bbox.extents), projected=tuple(ax._viewLim.extents)),
+                           axes_decorations=dict(enabled=enabled, dirty=axes_key != self.axes_key, labels=labels),
+                           active=active, changes=changes)
+        return description, (snapshots, identities, axes_key, ax)
 
-    def commit(self, pending):
-        self.snapshots, self.ids, self.axes_key, ax, matrix = pending
-        ax.M = matrix
-        ax.invM = np.linalg.inv(matrix)
+    def commit(self, pending, query):
+        self.snapshots, self.ids, self.axes_key, ax = pending
+        # Boundary conversion of native query arrays; no matrix solve occurs here.
+        ax.M = np.asarray(query['matrix'], dtype=np.float64)
+        ax.invM = np.asarray(query['inverse_matrix'], dtype=np.float64)
+        ax._view_u, ax._view_v, ax._view_w = np.asarray(query['view_basis'], dtype=np.float64)
 
     def close(self):
         self.snapshots.clear()
