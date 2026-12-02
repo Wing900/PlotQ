@@ -1,0 +1,7 @@
+{
+  "matplotlib": "3.11.2",
+  "source_sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+  "fixture_sha256": "bdc8adcee7cda60d2ebb6b754d9f4b035f9a81c6bf5bd4d8686905e7d469c728",
+  "symmetric_cases": 1350,
+  "asinh_cases": 2880
+}
