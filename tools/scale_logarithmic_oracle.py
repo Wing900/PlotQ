@@ -64,6 +64,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['capture', 'check'])
     parser.add_argument('--proven-only', action='store_true')
+    parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     if args.mode == 'capture':
         transforms = [('log', base, mode) for base in [2., 3., np.e, 10.] for mode in ['mask', 'clip']]
@@ -100,7 +101,8 @@ def main():
             groups['/'.join([row['case']['transform'][0], str(row['case']['inverse']), ','.join(keys)])] += 1
             failures.append(dict(case=row['case'], actual=actual, expected=row['expected']))
     report = dict(cases=len(rows), failures=len(failures), groups=dict(groups), examples=failures[:12])
-    (ROOT/('reports/native-logarithmic-scale-proven.json' if args.proven_only else 'reports/native-logarithmic-scale-audit.json')).write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
+    output = args.report or ROOT/('reports/native-logarithmic-scale-proven.json' if args.proven_only else 'reports/native-logarithmic-scale-audit.json')
+    output.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
     print(json.dumps({k:v for k,v in report.items() if k != 'examples'}, indent=2))
     if failures: raise SystemExit(1)
 
