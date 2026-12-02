@@ -56,17 +56,18 @@ def _text(artist, renderer):
     renderer.check_font(artist.get_fontproperties())
     if artist.get_rotation() % 360 not in (0, 90, 180, 270):
         raise UnsupportedProfileError("GX initial text profile supports quarter turns")
-    # Official layout determines multiline offsets, alignment and rotation.
-    _, info, _ = artist._get_layout(renderer)
+    # Native layout shares the same line products as metrics and glyph drawing.
+    text_layout = renderer.layout_text(artist)
+    info = text_layout.info
     position = artist.get_transform().transform(artist.get_unitless_position())
     result = []
-    for line, _, (x, y) in info:
+    for line_index, (line, _, (x, y)) in enumerate(info):
         clean, ismath = artist._preprocess_math(line)
         point = (float(position[0] + x), float(position[1] + y))
         if not all(math.isfinite(v) for v in point):
             continue
         if ismath:
-            parsed = renderer.numeric_math(clean, artist.get_fontproperties())
+            parsed = text_layout.scientific[line_index]
             angle = math.radians(artist.get_rotation())
             cosine, sine = math.cos(angle), math.sin(angle)
             for _, size, codepoint, _, ox, oy in parsed.glyphs:

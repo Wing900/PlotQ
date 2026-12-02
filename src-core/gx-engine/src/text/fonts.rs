@@ -162,6 +162,7 @@ pub struct ResolvedFonts {
     system: FontSystem,
     faces: Vec<FontFaceRecord>,
     face_ids: Vec<fontdb::ID>,
+    vertical_units: Vec<Option<([i16; 3], u16)>>,
     primary_id: fontdb::ID,
     revision: u64,
 }
@@ -184,6 +185,7 @@ impl ResolvedFonts {
         let mut db = fontdb::Database::new();
         let mut verified = Vec::with_capacity(manifest.faces().len());
         let mut face_ids = Vec::with_capacity(manifest.faces().len());
+        let mut vertical_units = Vec::with_capacity(manifest.faces().len());
 
         for face in manifest.faces() {
             let bytes = std::fs::read(&face.path).map_err(|error| TextError::FontUnreadable {
@@ -207,9 +209,26 @@ impl ResolvedFonts {
                     && other.family == face.family
             }) {
                 face_ids.push(face_ids[position]);
+                vertical_units.push(vertical_units[position]);
                 verified.push(face.clone());
                 continue;
             }
+            let units = ttf_parser::Face::parse(&bytes, face.face_index)
+                .ok()
+                .map(|parsed| {
+                    let values = if let Some(os2) = parsed.tables().os2 {
+                        [
+                            os2.typographic_ascender(),
+                            os2.typographic_descender(),
+                            os2.typographic_line_gap(),
+                        ]
+                    } else {
+                        let hhea = parsed.tables().hhea;
+                        [hhea.ascender, hhea.descender, hhea.line_gap]
+                    };
+                    (values, parsed.units_per_em())
+                });
+            vertical_units.push(units);
             let source = Source::Binary(std::sync::Arc::new(bytes));
             let loaded_ids = db.load_font_source(source);
             if loaded_ids.is_empty() {
@@ -254,6 +273,7 @@ impl ResolvedFonts {
             system,
             faces: verified,
             face_ids,
+            vertical_units,
             primary_id,
             revision,
         })
@@ -306,6 +326,10 @@ impl ResolvedFonts {
             .get(usize::from(position))
             .copied()
             .unwrap_or(self.primary_id)
+    }
+
+    pub(super) fn vertical_units_at(&self, position: usize) -> Option<([i16; 3], u16)> {
+        self.vertical_units.get(position).copied().flatten()
     }
 
     pub(super) fn declared_face_position(&self, id: fontdb::ID) -> Option<usize> {

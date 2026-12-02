@@ -1,0 +1,8 @@
+{
+  "matplotlib": "3.11.2",
+  "cases": 1008,
+  "text_source_sha256": "0e1f015d7843f27af6cbe909bbce36dc8f602fcf3ae07df6c3e33ae54caf0b9b",
+  "fixture_sha256": "f2fef99eb0290e1b1b3b18a519a39b83ff9db86448a2897e2345c7f571659844",
+  "rust_fixture_sha256": "f8fd3af5bcb07c62af7d8972524cb5565583658fc0244e2ed3c274820cc8297a",
+  "method": "official Text._get_layout with explicit independent line/font metrics; no GX import"
+}

@@ -270,6 +270,95 @@ impl TextService {
         self.layout_scientific(text, style, family.parameters(quad))
     }
 
+    /// Font-wide OS/2 typographic metrics, falling back to hhea, in pixels.
+    /// The byte source is the same verified primary used by line shaping.
+    pub fn font_height_metrics(
+        &mut self,
+        style: TextStyle,
+    ) -> Result<super::line_layout::FontHeight, TextError> {
+        self.validate_request("", style)?;
+        let id = self
+            .primary_face_cached()
+            .ok_or_else(|| TextError::FontFaceMissing {
+                role: "primary".into(),
+                face_index: 0,
+            })?;
+        let position =
+            self.fonts
+                .declared_face_position(id)
+                .ok_or_else(|| TextError::FontFaceMissing {
+                    role: "primary".into(),
+                    face_index: 0,
+                })?;
+        let Some(([ascent, descent, gap], units_per_em)) = self.fonts.vertical_units_at(position)
+        else {
+            let measured = self.measure("lp", style)?;
+            let ink = measured.shaped.metrics.ink_or_empty();
+            let descent = (-ink.min_y).max(0.);
+            return Ok(super::line_layout::FontHeight {
+                ascent: ink.height() - descent,
+                descent,
+                gap: 0.,
+            });
+        };
+        let scale = 1.0 / f64::from(units_per_em) * style.font_size_pt * style.dpi / 72.0;
+        Ok(super::line_layout::FontHeight {
+            ascent: f64::from(ascent) * scale,
+            descent: -f64::from(descent) * scale,
+            gap: f64::from(gap) * scale,
+        })
+    }
+
+    /// Compose plain lines while sharing the existing line shape-cache handles.
+    /// Input has already passed the frontend's plain-text preprocessing.
+    pub fn layout_plain(
+        &mut self,
+        text: &str,
+        style: TextStyle,
+        options: super::line_layout::LineLayoutOptions,
+    ) -> Result<super::line_layout::PlainTextLayout, super::line_layout::PlainLayoutError> {
+        use super::line_layout::{
+            LineLayoutError, LineMeasurement, PlainTextLayout, compose_lines,
+        };
+        let font = self.font_height_metrics(style)?;
+        let count = text.split('\n').count();
+        let mut shapes = Vec::new();
+        let mut metrics = Vec::new();
+        shapes
+            .try_reserve_exact(count)
+            .map_err(|_| LineLayoutError::Allocation)?;
+        metrics
+            .try_reserve_exact(count)
+            .map_err(|_| LineLayoutError::Allocation)?;
+        for line in text.split('\n') {
+            if line.is_empty() {
+                metrics.push(LineMeasurement {
+                    width: 0.,
+                    height: 0.,
+                    descent: 0.,
+                });
+                shapes.push(None);
+            } else {
+                let measured = self.measure(line, style)?;
+                let m = &measured.shaped.metrics;
+                let (height, descent) = m
+                    .ink
+                    .map(|ink| (ink.height(), (-ink.min_y).max(0.)))
+                    .unwrap_or((0., 0.));
+                metrics.push(LineMeasurement {
+                    width: m.advance_px,
+                    height,
+                    descent,
+                });
+                shapes.push(Some(measured.shaped));
+            }
+        }
+        Ok(PlainTextLayout {
+            geometry: compose_lines(&metrics, font, options)?,
+            shapes,
+        })
+    }
+
     /// Font database revision used in every shape key.
     pub fn font_revision(&self) -> u64 {
         self.fonts.revision()

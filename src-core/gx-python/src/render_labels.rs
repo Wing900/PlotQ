@@ -1,4 +1,5 @@
 //! Shared shaping/alignment for all Figure view categories.
+pub(crate) mod layout;
 pub(crate) mod scientific;
 use crate::rendering::{FigureRenderer, required, rgba, runtime, style, value};
 use matplotlib_gx_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};

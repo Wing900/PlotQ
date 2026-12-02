@@ -263,6 +263,17 @@ impl FigureRenderer {
         self.ensure_open()?;
         self.measure_scientific_impl(text, size_points, family, quad_candidates)
     }
+    fn font_height_metrics(&mut self, size_points: f64) -> PyResult<(f64, f64, f64)> {
+        self.ensure_open()?;
+        self.font_height_metrics_impl(size_points)
+    }
+    fn layout_text(
+        &mut self,
+        description: &Bound<'_, PyDict>,
+    ) -> PyResult<crate::render_labels::layout::TextLayoutOutput> {
+        self.ensure_open()?;
+        self.layout_text_impl(description)
+    }
     fn measure_text(&mut self, text: &str, size_points: f64) -> PyResult<(f64, f64, f64)> {
         self.ensure_open()?;
         let m = &self

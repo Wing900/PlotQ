@@ -49,6 +49,7 @@ mod metrics;
 mod numeric;
 mod raster;
 mod scientific;
+pub mod line_layout;
 mod service;
 mod types;
 

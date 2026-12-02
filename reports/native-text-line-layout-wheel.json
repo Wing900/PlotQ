@@ -1,0 +1,53 @@
+{
+  "python": "3.12.1",
+  "source_head": "90f6e9bd697f87f2f5146819ab3f553486fa4cba",
+  "wheel": "output/text-layout-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "5d394751fdb242076a3426a1caa9b27537870b37d17ef21e398daec0f9d229de",
+  "profile": "dev",
+  "incremental": false,
+  "features": [
+    "render",
+    "window"
+  ],
+  "site": "output/text-layout-wheel-site",
+  "tests": {
+    "real_wheel": {
+      "passed": 16,
+      "failed": 0,
+      "layout_combinations": 2160,
+      "pixel_comparison": "exact RGBA, four quarter turns",
+      "other_cases": [
+        "scientific bridge 136-case gate",
+        "scientific policy invalidation",
+        "8 log product contracts",
+        "fixed axis decoration update",
+        "changing numeric text/cold comparison",
+        "annotation update",
+        "3d reversed limits/resized labels"
+      ]
+    },
+    "native_line_layout": {
+      "passed": 2,
+      "failed": 0,
+      "independent_oracle_cases": 1008
+    },
+    "gx_t1_text_contract": {
+      "passed": 32,
+      "failed": 0
+    },
+    "core_text_clippy_strict": "passed",
+    "render_window_check": "passed"
+  },
+  "source_sha256": {
+    "python/matplotlib_gx/frontend/metrics.py": "fa31432cc8cf25b173dff237e893bf69545bca08a349ca759c04947505c5e1f3",
+    "python/matplotlib_gx/frontend/semantics.py": "c8850163d7ae4438f459852301807f1404f71582428b4798466902d153de572d",
+    "python/matplotlib_gx/frontend/text_layout.py": "7140c38e06fe652dfbbea9fe28f4696e69380bdbb760833f187e09974240a3b2",
+    "src-core/gx-engine/src/text/fonts.rs": "b0f23337e9e104675de16938e4e4c7e8d797b15c9ca068cf5d8eb27b5984cf75",
+    "src-core/gx-engine/src/text/line_layout.rs": "0347e8468ecbd7a003e9b1c4da17a9bf0b471e3405fd9e32aff7c45ef5cade5b",
+    "src-core/gx-engine/src/text/line_layout/service.rs": "0d895304ab2eac3f1822d386dbe222570001b34c59130a83cba8063c3dd99126",
+    "src-core/gx-engine/src/text/line_layout/tests.rs": "7436c770ee2e5a78848a6f18bd010ea2d0a31cea3817459163ba31e2bb9afbe3",
+    "src-core/gx-engine/src/text/service.rs": "ce311a63244f7271469a06ff3bb1318b4179f291e3324b20629b870dce94c4ce",
+    "src-core/gx-python/src/render_labels/layout.rs": "7abb0a8c067f40735d26a2d091b4d277b285db05566409bf9e181cab32e047d1",
+    "src-core/gx-python/src/rendering.rs": "69d995e54af7b4eaf90ca407a5e75b31fb4d5b8c6f9d7f2d42feb0541cd1ac47"
+  }
+}
