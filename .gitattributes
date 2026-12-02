@@ -95,3 +95,6 @@ src-core/gx-engine/src/color/power_reference.rs -text
 reports/native-migration-checks/5cedbb1/*.log -text whitespace=-blank-at-eof,cr-at-eol
 
 reports/native-migration-checks/f0bba85/*.log -text whitespace=-blank-at-eof,cr-at-eol
+
+src-core/gx-engine/src/solve/date/format_bytes_locales.rs -text
+src-core/gx-engine/src/solve/date/format_bytes_reference.rs -text

@@ -5,40 +5,47 @@ use std::cell::Cell;
 
 /// Calendar names and expansion patterns, captured when locale inputs change.
 #[derive(Clone, Debug)]
-pub struct DateLocale {
+pub struct DateLocale<T = String> {
     /// Monday-first abbreviated weekday names.
-    pub abbreviated_weekdays: [String; 7],
+    pub abbreviated_weekdays: [T; 7],
     /// Monday-first weekday names.
-    pub weekdays: [String; 7],
+    pub weekdays: [T; 7],
     /// January-first abbreviated month names.
-    pub abbreviated_months: [String; 12],
+    pub abbreviated_months: [T; 12],
     /// January-first month names.
-    pub months: [String; 12],
+    pub months: [T; 12],
     /// Before-noon and after-noon names.
-    pub periods: [String; 2],
+    pub periods: [T; 2],
     /// Short date pattern, expanded without Python's explicit-year precheck.
-    pub date: String,
+    pub date: T,
     /// Time pattern.
-    pub time: String,
+    pub time: T,
     /// Combined date/time pattern.
-    pub date_time: String,
+    pub date_time: T,
     /// Long date pattern selected by Windows `%#x`.
-    pub long_date: String,
+    pub long_date: T,
     /// Long combined pattern selected by Windows `%#c`.
-    pub long_date_time: String,
+    pub long_date_time: T,
 }
 
 /// Timezone strings after the host has declared the selected offset policy.
-#[derive(Clone, Copy, Debug)]
-pub struct DateZone<'a> {
+#[derive(Debug)]
+pub struct DateZone<'a, T: ?Sized = str> {
     /// Aware datetime UTC offset; absent for a naive datetime.
     pub microseconds: Option<i64>,
     /// Aware datetime name; absent for a naive datetime.
-    pub name: Option<&'a str>,
+    pub name: Option<&'a T>,
     /// Process timezone offset used by CRT directives with E/O/# modifiers.
-    pub process_offset: &'a str,
+    pub process_offset: &'a T,
     /// Process timezone name used by CRT directives with E/O/# modifiers.
-    pub process_name: &'a str,
+    pub process_name: &'a T,
+}
+
+impl<T: ?Sized> Copy for DateZone<'_, T> {}
+impl<T: ?Sized> Clone for DateZone<'_, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
 }
 
 /// Recoverable datetime formatting failures; the bridge maps these to ValueError.
@@ -86,12 +93,29 @@ pub fn wrap_tex(text: &str) -> String {
 
 /// Format a Windows CPython datetime product without consulting process state.
 /// Locale/timezone resources belong to the caller's input authority.
-pub fn format_windows(
+pub fn format_windows<Z: AsRef<[u8]> + ?Sized>(
     pattern: &str,
     parts: DateParts,
-    zone: DateZone<'_>,
+    zone: DateZone<'_, Z>,
     locale: &DateLocale,
 ) -> Result<String, DateFormatError> {
+    String::from_utf8(format_windows_bytes(
+        pattern.as_bytes(),
+        parts,
+        zone,
+        locale,
+    )?)
+    .map_err(|_| DateFormatError::InvalidFormat)
+}
+
+/// Format raw locale-encoded bytes, retaining final whole-output decoding semantics.
+/// Only ASCII directives are interpreted; locale and timezone bytes stay opaque.
+pub fn format_windows_bytes<T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized>(
+    pattern: &[u8],
+    parts: DateParts,
+    zone: DateZone<'_, Z>,
+    locale: &DateLocale<T>,
+) -> Result<Vec<u8>, DateFormatError> {
     let days = parts
         .unix_microseconds()
         .map_err(|_| DateFormatError::InvalidDate)?
@@ -102,25 +126,28 @@ pub fn format_windows(
     {
         return Err(DateFormatError::InvalidDate);
     }
-    let pattern = pattern.split('\0').next().unwrap_or("");
+    let pattern = pattern.split(|&v| v == 0).next().unwrap_or(b"");
     // Python performs this scan before the CRT validates other directives.
-    let mut chars = pattern.chars();
+    let mut chars = pattern.iter().copied();
     while let Some(c) = chars.next() {
-        if c == '%' {
+        if c == b'%' {
             let mut code = chars.next();
-            let hash = code == Some('#');
+            let hash = code == Some(b'#');
             if hash {
                 code = chars.next();
             }
-            if code == Some('Z') && !hash && zone.name.is_some_and(|name| name.contains('\0')) {
+            if code == Some(b'Z')
+                && !hash
+                && zone.name.is_some_and(|name| name.as_ref().contains(&0))
+            {
                 break;
             }
-            if code == Some('y') && parts.year < 1900 {
+            if code == Some(b'y') && parts.year < 1900 {
                 return Err(DateFormatError::EarlyYear);
             }
         }
     }
-    let mut output = String::new();
+    let mut output = Vec::new();
     Context {
         parts,
         zone,
@@ -132,15 +159,15 @@ pub fn format_windows(
     Ok(output)
 }
 
-struct Context<'a> {
+struct Context<'a, T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized> {
     parts: DateParts,
-    zone: DateZone<'a>,
-    locale: &'a DateLocale,
+    zone: DateZone<'a, Z>,
+    locale: &'a DateLocale<T>,
     days: i128,
     terminated: Cell<bool>,
 }
-fn number(output: &mut String, value: i128, width: usize, hash: bool, space: bool) {
-    use std::fmt::Write;
+fn number(output: &mut Vec<u8>, value: i128, width: usize, hash: bool, space: bool) {
+    use std::io::Write;
     if hash {
         let _ = write!(output, "{value}");
     } else if space {
@@ -149,10 +176,10 @@ fn number(output: &mut String, value: i128, width: usize, hash: bool, space: boo
         let _ = write!(output, "{value:0width$}");
     }
 }
-fn offset(output: &mut String, micros: i64, colon: bool) {
-    use std::fmt::Write;
+fn offset(output: &mut Vec<u8>, micros: i64, colon: bool) {
+    use std::io::Write;
     let value = micros.unsigned_abs();
-    output.push(if micros < 0 { '-' } else { '+' });
+    output.push(if micros < 0 { b'-' } else { b'+' });
     let separator = if colon { ":" } else { "" };
     let _ = write!(
         output,
@@ -167,34 +194,39 @@ fn offset(output: &mut String, micros: i64, colon: bool) {
         }
     }
 }
-impl Context<'_> {
-    fn expand(&self, pattern: &str, output: &mut String, depth: u8) -> Result<(), DateFormatError> {
+impl<T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized> Context<'_, T, Z> {
+    fn expand(
+        &self,
+        pattern: &[u8],
+        output: &mut Vec<u8>,
+        depth: u8,
+    ) -> Result<(), DateFormatError> {
         if depth > 8 {
             return Err(DateFormatError::InvalidFormat);
         }
-        let mut chars = pattern.chars();
+        let mut chars = pattern.iter().copied();
         while let Some(c) = chars.next() {
             if self.terminated.get() {
                 break;
             }
-            if c == '\0' {
+            if c == b'\0' {
                 break;
             }
-            if c != '%' {
+            if c != b'%' {
                 output.push(c);
                 continue;
             }
             let mut code = chars.next().ok_or(DateFormatError::InvalidFormat)?;
-            let hash = code == '#';
+            let hash = code == b'#';
             if hash {
                 code = chars.next().ok_or(DateFormatError::InvalidFormat)?;
             }
-            let alternate = matches!(code, 'E' | 'O');
+            let alternate = matches!(code, b'E' | b'O');
             if alternate {
                 code = chars.next().ok_or(DateFormatError::InvalidFormat)?;
             }
-            if code == ':' && !hash && !alternate {
-                if chars.next() != Some('z') {
+            if code == b':' && !hash && !alternate {
+                if chars.next() != Some(b'z') {
                     return Err(DateFormatError::InvalidFormat);
                 }
                 if let Some(value) = self.zone.microseconds {
@@ -215,77 +247,80 @@ impl Context<'_> {
                     (thursday - civil_days(i64::from(year), 1, 1)) / 7 + 1,
                 ))
             };
-            let pattern: Option<&str> = match code {
-                'a' => {
-                    output.push_str(&self.locale.abbreviated_weekdays[weekday]);
+            let pattern: Option<&[u8]> = match code {
+                b'a' => {
+                    output.extend_from_slice(self.locale.abbreviated_weekdays[weekday].as_ref());
                     None
                 }
-                'A' => {
-                    output.push_str(&self.locale.weekdays[weekday]);
+                b'A' => {
+                    output.extend_from_slice(self.locale.weekdays[weekday].as_ref());
                     None
                 }
-                'b' | 'h' => {
-                    output.push_str(&self.locale.abbreviated_months[usize::from(p.month - 1)]);
+                b'b' | b'h' => {
+                    output.extend_from_slice(
+                        self.locale.abbreviated_months[usize::from(p.month - 1)].as_ref(),
+                    );
                     None
                 }
-                'B' => {
-                    output.push_str(&self.locale.months[usize::from(p.month - 1)]);
+                b'B' => {
+                    output.extend_from_slice(self.locale.months[usize::from(p.month - 1)].as_ref());
                     None
                 }
-                'p' => {
-                    output.push_str(&self.locale.periods[usize::from(p.hour >= 12)]);
+                b'p' => {
+                    output
+                        .extend_from_slice(self.locale.periods[usize::from(p.hour >= 12)].as_ref());
                     None
                 }
-                'Y' => {
+                b'Y' => {
                     number(output, p.year.into(), 4, hash, false);
                     None
                 }
-                'C' => {
+                b'C' => {
                     number(output, (p.year / 100).into(), 2, hash, false);
                     None
                 }
-                'y' => {
+                b'y' => {
                     number(output, (p.year % 100).into(), 2, hash, false);
                     None
                 }
-                'm' => {
+                b'm' => {
                     number(output, p.month.into(), 2, hash, false);
                     None
                 }
-                'd' | 'e' => {
-                    number(output, p.day.into(), 2, hash, code == 'e');
+                b'd' | b'e' => {
+                    number(output, p.day.into(), 2, hash, code == b'e');
                     None
                 }
-                'H' => {
+                b'H' => {
                     number(output, p.hour.into(), 2, hash, false);
                     None
                 }
-                'I' => {
+                b'I' => {
                     number(output, ((p.hour + 11) % 12 + 1).into(), 2, hash, false);
                     None
                 }
-                'M' => {
+                b'M' => {
                     number(output, p.minute.into(), 2, hash, false);
                     None
                 }
-                'S' => {
+                b'S' => {
                     number(output, p.second.into(), 2, hash, false);
                     None
                 }
-                'j' => {
+                b'j' => {
                     number(output, ordinal, 3, hash, false);
                     None
                 }
-                'w' => {
+                b'w' => {
                     number(output, ((weekday + 1) % 7) as i128, 1, false, false);
                     None
                 }
-                'u' => {
+                b'u' => {
                     number(output, weekday as i128 + 1, 1, false, false);
                     None
                 }
-                'U' | 'W' => {
-                    let day = if code == 'U' {
+                b'U' | b'W' => {
+                    let day = if code == b'U' {
                         (weekday + 1) % 7
                     } else {
                         weekday
@@ -293,75 +328,75 @@ impl Context<'_> {
                     number(output, (ordinal - 1 + 7 - day as i128) / 7, 2, hash, false);
                     None
                 }
-                'G' => {
+                b'G' => {
                     number(output, iso()?.0.into(), 4, false, false);
                     None
                 }
-                'g' => {
+                b'g' => {
                     number(output, (iso()?.0 % 100).into(), 2, false, false);
                     None
                 }
-                'V' => {
+                b'V' => {
                     number(output, iso()?.1, 2, hash, false);
                     None
                 }
-                'f' if !hash && !alternate => {
+                b'f' if !hash && !alternate => {
                     number(output, p.microsecond.into(), 6, false, false);
                     None
                 }
-                'z' => {
+                b'z' => {
                     if hash || alternate {
-                        output.push_str(self.zone.process_offset);
+                        output.extend_from_slice(self.zone.process_offset.as_ref());
                     } else if let Some(value) = self.zone.microseconds {
                         offset(output, value, false);
                     }
                     None
                 }
-                'Z' => {
+                b'Z' => {
                     let name = if hash || alternate {
-                        self.zone.process_name
+                        self.zone.process_name.as_ref()
                     } else {
-                        self.zone.name.unwrap_or("")
+                        self.zone.name.map(AsRef::as_ref).unwrap_or(b"")
                     };
-                    if let Some(end) = name.find('\0') {
-                        output.push_str(&name[..end]);
+                    if let Some(end) = name.iter().position(|&v| v == 0) {
+                        output.extend_from_slice(&name[..end]);
                         self.terminated.set(true);
                     } else {
-                        output.push_str(name);
+                        output.extend_from_slice(name);
                     }
                     None
                 }
-                '%' => {
-                    output.push('%');
+                b'%' => {
+                    output.push(b'%');
                     None
                 }
-                'n' => {
-                    output.push('\n');
+                b'n' => {
+                    output.push(b'\n');
                     None
                 }
-                't' => {
-                    output.push('\t');
+                b't' => {
+                    output.push(b'\t');
                     None
                 }
-                'x' => Some(if hash {
-                    &self.locale.long_date
+                b'x' => Some(if hash {
+                    self.locale.long_date.as_ref()
                 } else {
-                    &self.locale.date
+                    self.locale.date.as_ref()
                 }),
-                'c' => Some(if hash {
-                    &self.locale.long_date_time
+                b'c' => Some(if hash {
+                    self.locale.long_date_time.as_ref()
                 } else {
-                    &self.locale.date_time
+                    self.locale.date_time.as_ref()
                 }),
-                'X' => Some(&self.locale.time),
-                'D' => Some(if hash { "%#m/%#d/%#y" } else { "%m/%d/%y" }),
-                'F' => Some(if hash { "%#Y-%#m-%#d" } else { "%Y-%m-%d" }),
-                'R' => Some(if hash { "%#H:%#M" } else { "%H:%M" }),
-                'T' => Some(if hash { "%#H:%#M:%#S" } else { "%H:%M:%S" }),
-                'r' => Some(if hash {
-                    "%#I:%#M:%#S %p"
+                b'X' => Some(self.locale.time.as_ref()),
+                b'D' => Some(if hash { b"%#m/%#d/%#y" } else { b"%m/%d/%y" }),
+                b'F' => Some(if hash { b"%#Y-%#m-%#d" } else { b"%Y-%m-%d" }),
+                b'R' => Some(if hash { b"%#H:%#M" } else { b"%H:%M" }),
+                b'T' => Some(if hash { b"%#H:%#M:%#S" } else { b"%H:%M:%S" }),
+                b'r' => Some(if hash {
+                    b"%#I:%#M:%#S %p"
                 } else {
-                    "%I:%M:%S %p"
+                    b"%I:%M:%S %p"
                 }),
                 _ => return Err(DateFormatError::InvalidFormat),
             };
@@ -453,6 +488,59 @@ mod tests {
                 actual.as_deref(),
                 expected.as_deref(),
                 "{parts:?}, {pattern:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn raw_locale_bytes_match_independent_windows_outputs() {
+        fn fields<const N: usize>(source: &[&[u8]], start: usize) -> [Vec<u8>; N] {
+            std::array::from_fn(|i| source[start + i].to_vec())
+        }
+        let resources: &[&[&[u8]]] = include!("format_bytes_locales.rs");
+        let locales: Vec<DateLocale<Vec<u8>>> = resources
+            .iter()
+            .map(|source| DateLocale {
+                abbreviated_weekdays: fields(source, 0),
+                weekdays: fields(source, 7),
+                abbreviated_months: fields(source, 14),
+                months: fields(source, 26),
+                periods: fields(source, 38),
+                date: Vec::new(),
+                time: Vec::new(),
+                date_time: Vec::new(),
+                long_date: Vec::new(),
+                long_date_time: Vec::new(),
+            })
+            .collect();
+        type Reference = (
+            usize,
+            [u32; 7],
+            &'static [u8],
+            Result<&'static [u8], DateFormatError>,
+        );
+        let cases: &[Reference] = include!("format_bytes_reference.rs");
+        for &(resource, p, pattern, ref expected) in cases {
+            let parts = DateParts {
+                year: p[0] as u16,
+                month: p[1] as u8,
+                day: p[2] as u8,
+                hour: p[3] as u8,
+                minute: p[4] as u8,
+                second: p[5] as u8,
+                microsecond: p[6],
+            };
+            let zone = DateZone::<[u8]> {
+                microseconds: None,
+                name: None,
+                process_offset: b"",
+                process_name: b"",
+            };
+            let actual = format_windows_bytes(pattern, parts, zone, &locales[resource]);
+            assert_eq!(
+                actual.as_deref(),
+                expected.as_deref(),
+                "resource {resource}, {parts:?}, {pattern:?}"
             );
         }
     }

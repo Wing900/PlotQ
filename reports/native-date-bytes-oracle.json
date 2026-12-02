@@ -1,0 +1,20 @@
+{
+  "python": "3.12.1",
+  "platform": "win32",
+  "encoding": "mbcs",
+  "ctype": "Chinese (Simplified)_China.936",
+  "locales": [
+    "C",
+    "en_US.UTF-8",
+    "zh_CN.UTF-8",
+    "ja_JP.UTF-8",
+    "de_DE.UTF-8",
+    "fr_FR.UTF-8"
+  ],
+  "cases": 12096,
+  "fixtures": {
+    "format_bytes_locales.rs": "7c574a4518dc98cfc6b90d895feb7afc7c137b1250bdf8fb4b2ca9cb5a53aca0",
+    "format_bytes_reference.rs": "1dea175b277842ec9cbc3b1d03779e6cf802865c841963d6d5ad1b2dc7bd280c"
+  },
+  "scope": "Raw name/period directives and whole-output bytes; locale pattern ingestion and public date activation remain pending"
+}
