@@ -16,11 +16,26 @@ pub(crate) enum Scalar {
     Integer(i128),
 }
 impl Scalar {
+    /// Promote storage while preserving NaN signaling/payload bits for diagnostics.
+    /// Finite values use ordinary exact widening; no arithmetic touches a NaN.
+    pub(crate) fn float_preserving_nan(self) -> f64 {
+        self.arithmetic_float()
+    }
     /// Legacy numeric consumers explicitly request promotion after transport.
     pub(crate) fn float(self) -> f64 {
         match self {
             Self::Half(v) => v.to_f64(),
             Self::Single(v) => f64::from(v),
+            Self::Double(v) => v,
+            Self::Integer(v) => v as f64,
+        }
+    }
+    /// Exact widening retains signaling bits until the requested arithmetic op.
+    pub(crate) fn arithmetic_float(self) -> f64 {
+        use matplotlib_gx_core::numeric::float_storage;
+        match self {
+            Self::Half(v) => f64::from_bits(float_storage::widen_half(v.to_bits())),
+            Self::Single(v) => f64::from_bits(float_storage::widen_single(v.to_bits())),
             Self::Double(v) => v,
             Self::Integer(v) => v as f64,
         }

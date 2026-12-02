@@ -25,6 +25,9 @@ pub use plain_formatter::{PercentFormatter, PlainFormatter};
 mod logit;
 pub use logit::{LogitInterval, LogitLocator};
 mod logit_formatter;
+pub mod logit_selection;
+#[path = "logit_selection/numeric.rs"]
+pub mod logit_numeric;
 pub use logit_formatter::{LogitFormatter, LogitLabels};
 mod engineering;
 pub use engineering::{EngineeringFormatter, EngineeringLabels};
