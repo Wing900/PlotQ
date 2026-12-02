@@ -81,3 +81,4 @@ tests/fixtures/color-diagnostics.json -text
 reports/native-migration-checks/8f7f10f/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/e8cba4c/*.log -text whitespace=-blank-at-eof,cr-at-eol
 reports/native-migration-checks/fceeeb8/*.log -text whitespace=-blank-at-eof,cr-at-eol
+src-core/gx-engine/src/numeric/diagnostics/unary_reference_cases.rs -text

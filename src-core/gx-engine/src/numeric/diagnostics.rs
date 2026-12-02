@@ -1,5 +1,6 @@
 //! Ordered IEEE status declarations, independent of host warning policy.
 use super::Precision;
+pub mod unary;
 
 /// NumPy-compatible IEEE floating status bits.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

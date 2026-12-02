@@ -1,0 +1,5 @@
+# Shared transcendental status classification
+
+The unary module classifies already evaluated native working results for log/log2/log10, sqrt, exp and power. It performs no duplicate transcendental computation. Half-storage calls combine float32 working status with the final half cast status into one original operation event. Power preserves the supported runtime's exponent-one shortcut and its status on other finite nonzero-base subnormal results.
+
+The independent oracle supplies working results as classifier inputs and validates 375 unary and 1,125 power masks across float16/float32/float64 storage. These tests validate status classification, not a new numerical transcendental implementation. The previous numerical solver remains the result authority. All six shared diagnostics tests and strict core/CPU clippy pass. Exp2, exp10, sinh and asinh still require their own classification: observed internal underflow can occur even when the final result is 1 or unchanged. Those functions are deliberately absent from this module until their complete source-operation status behavior is verified.

@@ -89,3 +89,56 @@ fn independent_numpy_integer_conversion_status() {
         );
     }
 }
+
+#[path = "unary_reference_cases.rs"]
+mod unary_reference;
+#[test]
+fn independent_numpy_unary_status() {
+    use super::unary::*;
+    for (index, &(precision, op, input, result, flags)) in unary_reference::UNARY.iter().enumerate()
+    {
+        let storage = [Precision::F16, Precision::F32, Precision::F64][usize::from(precision)];
+        let work = if precision == 0 {
+            Precision::F32
+        } else {
+            storage
+        };
+        let operation = [
+            UnaryOperation::Logarithm,
+            UnaryOperation::SquareRoot,
+            UnaryOperation::Exponential,
+        ][usize::from(op)];
+        let input = f64::from_bits(input);
+        let result = f64::from_bits(result);
+        let actual =
+            unary_status(operation, work, input, result).union(cast_float(result, storage).flags);
+        assert_eq!(
+            actual.bits(),
+            flags,
+            "unary case {index}: {storage:?} {operation:?} {input:?} {result:?}"
+        );
+    }
+}
+#[test]
+fn independent_numpy_power_status() {
+    for (index, &(precision, input, exponent, result, flags)) in
+        unary_reference::POWER.iter().enumerate()
+    {
+        let storage = [Precision::F16, Precision::F32, Precision::F64][usize::from(precision)];
+        let work = if precision == 0 {
+            Precision::F32
+        } else {
+            storage
+        };
+        let input = f64::from_bits(input);
+        let exponent = f64::from_bits(exponent);
+        let result = f64::from_bits(result);
+        let actual = super::unary::power_status(work, input, exponent, result)
+            .union(cast_float(result, storage).flags);
+        assert_eq!(
+            actual.bits(),
+            flags,
+            "power case {index}: {storage:?} {input:?}^{exponent:?} = {result:?}"
+        );
+    }
+}
