@@ -1,8 +1,12 @@
 //! Ephemeral formatter phase products; no Figure/session state or cache.
+#[path = "formatter_protocol/selection.rs"]
+mod selection;
 use crate::protocol::{required, value};
 use matplotlib_gx_core::{
     numeric::Precision,
-    solve::axis::formatter_stages::{self as stages, Difference, Normalized, Stage, StageError},
+    solve::axis::formatter_stages::{
+        self as stages, Difference, Normalized, ScalarCast, Stage, StageError,
+    },
 };
 use pyo3::{
     exceptions::{PyOverflowError, PyTypeError, PyValueError},
@@ -12,6 +16,7 @@ use pyo3::{
 
 #[derive(Clone)]
 enum Product {
+    ScalarCast(ScalarCast),
     Difference(Difference),
     Normalized(Normalized),
 }
@@ -64,7 +69,36 @@ fn write_product(out: &Bound<'_, PyDict>, product: Product) -> PyResult<()> {
 
 pub(crate) fn query<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
     let stage: String = required(d, "stage")?.extract()?;
+    if stage.starts_with("offset_") || stage.starts_with("order_") {
+        return selection::query(d, &stage);
+    }
     match stage.as_str() {
+        "cast_offset" => {
+            let dtype: String = required(d, "dtype")?.extract()?;
+            let precision = match dtype.as_str() {
+                "float16" => Precision::F16,
+                "float32" => Precision::F32,
+                "float64" => Precision::F64,
+                _ => return Err(value("invalid floating scalar cast dtype")),
+            };
+            output(
+                d.py(),
+                stages::cast_offset(required(d, "offset")?.extract()?, precision),
+                |out, scalar| write_product(out, Product::ScalarCast(scalar)),
+            )
+        }
+        "subtract_cast" => {
+            let input = required(d, "product")?;
+            let product: PyRef<'_, FormatterStageProduct> = input.extract()?;
+            let Product::ScalarCast(scalar) = product.product else {
+                return Err(value("expected scalar cast product"));
+            };
+            output(
+                d.py(),
+                stages::subtract_cast(&required(d, "locations")?.extract::<Vec<f64>>()?, scalar),
+                |out, difference| write_product(out, Product::Difference(difference)),
+            )
+        }
         "subtract" => {
             let dtype: String = required(d, "dtype")?.extract()?;
             if dtype == "bool" {

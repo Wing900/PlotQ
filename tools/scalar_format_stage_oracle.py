@@ -88,6 +88,46 @@ def capture(path, implementation=None, report=None):
         rows.append(dict(scenario='callback-before-exponent-read', outcome=outcome))
     finally:
         np.seterrcall(previous)
+    # Weak-scalar conversion emits diagnostics before the source array loop.
+    # An in-place mutation affects subtraction; replacing the owner attribute
+    # retains the local array captured at method entry.
+    for mutation in ['inplace-inf', 'inplace-nan', 'replace-owner']:
+        class TracedFormatter(ScalarFormatter):
+            def __init__(self):
+                self.access = []
+                super().__init__()
+            @property
+            def _orderOfMagnitude(self):
+                self.access.append('read-order')
+                return self._trace_order
+            @_orderOfMagnitude.setter
+            def _orderOfMagnitude(self, value):
+                self._trace_order = value
+        formatter = TracedFormatter()
+        formatter.create_dummy_axis()
+        formatter._locs = np.array([1., 2.], dtype='float32')
+        formatter.offset = 1e300
+        formatter._orderOfMagnitude = 0
+        formatter._format = 'previous format'
+        def mutate(error, flags):
+            formatter.access.append([error, flags])
+            if mutation == 'replace-owner':
+                formatter._locs = np.array([99., 100.], dtype='float32')
+            else:
+                formatter._locs[0] = np.inf if mutation == 'inplace-inf' else np.nan
+        previous = np.seterrcall(mutate)
+        try:
+            with np.errstate(all='call'):
+                try:
+                    set_format(formatter)
+                    outcome = {}
+                except Exception as error:
+                    outcome = dict(error=type(error).__name__, args=error.args)
+            outcome.update(format=formatter._format, trace=formatter.access,
+                           locations=encode(formatter._locs))
+            rows.append(dict(scenario='cast-before-array-loop', mutation=mutation, outcome=outcome))
+        finally:
+            np.seterrcall(previous)
     if implementation is not None:
         expected = json.loads(path.read_text(encoding='utf-8'))['cases']
         assert len(rows) == len(expected)

@@ -36018,6 +36018,89 @@
           ]
         ]
       }
+    },
+    {
+      "scenario": "cast-before-array-loop",
+      "mutation": "inplace-inf",
+      "outcome": {
+        "error": "ValueError",
+        "args": [
+          "cannot convert float NaN to integer"
+        ],
+        "format": "previous format",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          [
+            "invalid value",
+            8
+          ],
+          "read-order"
+        ],
+        "locations": {
+          "array": [
+            Infinity,
+            2.0
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "scenario": "cast-before-array-loop",
+      "mutation": "inplace-nan",
+      "outcome": {
+        "error": "ValueError",
+        "args": [
+          "cannot convert float NaN to integer"
+        ],
+        "format": "previous format",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          "read-order"
+        ],
+        "locations": {
+          "array": [
+            NaN,
+            2.0
+          ],
+          "dtype": "float32"
+        }
+      }
+    },
+    {
+      "scenario": "cast-before-array-loop",
+      "mutation": "replace-owner",
+      "outcome": {
+        "error": "ValueError",
+        "args": [
+          "cannot convert float NaN to integer"
+        ],
+        "format": "previous format",
+        "trace": [
+          [
+            "overflow",
+            2
+          ],
+          "read-order",
+          [
+            "invalid value",
+            8
+          ]
+        ],
+        "locations": {
+          "array": [
+            99.0,
+            100.0
+          ],
+          "dtype": "float32"
+        }
+      }
     }
   ]
 }

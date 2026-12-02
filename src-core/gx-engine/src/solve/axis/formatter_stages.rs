@@ -40,6 +40,43 @@ pub struct Difference {
     pub precision: Precision,
 }
 
+/// Converted scalar, held across diagnostic callbacks before array ingestion.
+#[derive(Clone, Copy, Debug)]
+pub struct ScalarCast {
+    value: f64,
+    precision: Precision,
+}
+
+/// Convert a scalar before the host publishes cast events and rereads the array.
+pub fn cast_offset(offset: f64, precision: Precision) -> Stage<ScalarCast> {
+    let mut diagnostics = Vec::new();
+    let value = weak_cast(&mut diagnostics, offset, precision);
+    Stage {
+        result: Ok(ScalarCast { value, precision }),
+        diagnostics,
+    }
+}
+
+/// Subtract an already converted scalar from the post-callback source array.
+pub fn subtract_cast(locations: &[f64], scalar: ScalarCast) -> Stage<Difference> {
+    let mut diagnostics = Vec::new();
+    let mut values = locations.to_vec();
+    let flags = array_binary(
+        &mut values,
+        scalar.value,
+        BinaryOperation::Subtract,
+        scalar.precision,
+    );
+    event(&mut diagnostics, "subtract", flags);
+    Stage {
+        result: Ok(Difference {
+            values,
+            precision: scalar.precision,
+        }),
+        diagnostics,
+    }
+}
+
 /// Whether a weak Python integer fits the selected NumPy integer storage.
 pub fn integer_fits(value: i128, bits: u32, signed: bool) -> bool {
     if !matches!(bits, 8 | 16 | 32 | 64) {

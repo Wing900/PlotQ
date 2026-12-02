@@ -1,5 +1,5 @@
 {
-  "cases": 1753,
-  "oracle_sha256": "01da5cf0d7e505b8d1d82a3578c0b0ee10e0ae0857c15274504b6c1ec804bbd8",
-  "native_sha256": "46f9d421d5c8a5e95e9cda64ed44314a33f8dcf85caa3075fa33dcd7af5f2098"
+  "cases": 1756,
+  "oracle_sha256": "8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478",
+  "native_sha256": "179b6df490c4c47e9edbd6197a9aa535a26c7ce273dfc4e510aa102c9b0e83ff"
 }
