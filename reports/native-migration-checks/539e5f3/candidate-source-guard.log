@@ -1,0 +1,6 @@
+{'cases': 1756, 'oracle_sha256': '8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478', 'native_sha256': 'f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507'}
+{'cases': 1158, 'oracle_sha256': '12b5e31eafe0149d583ba0cd8fd6fe87a23f0daa0d3b14e2d6f09d9f8374ddca', 'native_sha256': 'f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507'}
+{'cases': 240, 'oracle_sha256': '08ffcb217a61265b7077764d2dd035e94c305cd0c34796282923ed14ee4b0acf', 'native_sha256': 'f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507'}
+{'cases': 1965, 'oracle_sha256': '276df3b7f567db64f74c392684675515185bf4ab65106575785f1710e481dc12', 'native_sha256': 'f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507'}
+{'cases': 1233, 'oracle_sha256': '2f897c321ffdf461921e2407692982cd7edba82182a803eb8a60186a8447e229', 'native_sha256': 'f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507'}
+{"cases": 6352, "methods": ["LogitFormatter.set_locs", "ScalarFormatter._compute_offset", "ScalarFormatter._set_format", "ScalarFormatter._set_order_of_magnitude"], "virtual_dispatch": true, "agg_draw": true}

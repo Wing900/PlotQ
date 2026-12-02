@@ -1,0 +1,63 @@
+{
+  "matplotlib": "3.11.2+gx.14",
+  "cases": 6352,
+  "checks": {
+    "scalar-format": {
+      "cases": 1756,
+      "oracle_sha256": "8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478",
+      "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507"
+    },
+    "scalar-selection": {
+      "cases": 1158,
+      "oracle_sha256": "12b5e31eafe0149d583ba0cd8fd6fe87a23f0daa0d3b14e2d6f09d9f8374ddca",
+      "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507"
+    },
+    "scalar-predicate": {
+      "cases": 240,
+      "oracle_sha256": "08ffcb217a61265b7077764d2dd035e94c305cd0c34796282923ed14ee4b0acf",
+      "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507"
+    },
+    "logit-float": {
+      "cases": 1965,
+      "oracle_sha256": "276df3b7f567db64f74c392684675515185bf4ab65106575785f1710e481dc12",
+      "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507"
+    },
+    "logit-integer": {
+      "cases": 1233,
+      "oracle_sha256": "2f897c321ffdf461921e2407692982cd7edba82182a803eb8a60186a8447e229",
+      "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507"
+    }
+  },
+  "methods": [
+    "LogitFormatter.set_locs",
+    "ScalarFormatter._compute_offset",
+    "ScalarFormatter._set_format",
+    "ScalarFormatter._set_order_of_magnitude"
+  ],
+  "stage_calls": {
+    "cast_offset": 1552,
+    "locator_prepare": 8,
+    "locator_raw": 8,
+    "logit_ideal": 1825,
+    "logit_sort": 745,
+    "logit_spacing": 790,
+    "logit_tail": 718,
+    "normalize": 1660,
+    "offset_finish": 331,
+    "offset_visible_candidate": 693,
+    "order_magnitude": 553,
+    "order_selected": 697,
+    "precision": 1268,
+    "predicate_cast": 2804,
+    "predicate_compare": 2780,
+    "predicate_select": 1390,
+    "predicate_view": 1414,
+    "subtract": 212,
+    "subtract_cast": 1504
+  },
+  "source_sha256": "2e1782988535cb61ff6c5a135d992a8b4d61be193443c65cd7fe1dc187f23289",
+  "native_sha256": "f3af9fad1e001a2b883690a8a01a67f5189aa1d5723c9505e69b52529409f507",
+  "recipe_sha256": "834f26ae3c9447ef8435d2e6576d5601832abee82bb9161af0389b829672a1c2",
+  "virtual_dispatch": true,
+  "agg_draw": true
+}
