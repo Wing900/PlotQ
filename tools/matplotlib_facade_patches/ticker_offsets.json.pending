@@ -1,0 +1,7 @@
+{
+  "file": "matplotlib/ticker.py",
+  "methods": {
+    "ScalarFormatter.get_offset": "from matplotlib_gx.facade_ticker import formatter_offset\nreturn formatter_offset(self)",
+    "EngFormatter.get_offset": "from matplotlib_gx.facade_ticker import formatter_offset\nreturn formatter_offset(self)"
+  }
+}

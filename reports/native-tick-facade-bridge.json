@@ -1,0 +1,15 @@
+{
+  "stage": "CPU wheel plus direct provider tests; static cutover pending",
+  "counts": {
+    "locator_cases": 54,
+    "minor_filter_cases": 400,
+    "visibility_cases": 100,
+    "unique_count_cases": 3,
+    "axis_update_cases": 48
+  },
+  "files": {
+    "output\\tick-selection-site\\matplotlib_gx\\_native.cp312-win_amd64.pyd": "c601c3ecc1a43d8a369543a841bae588b2319213a98f5b3bfdf76cf4a33584b2",
+    "output\\tick-selection-site\\matplotlib_gx\\facade_ticker.py": "e4d61b99e27dde137eb62ebfb88efce1a93739af50aaaff289458ef25eb0f66b"
+  },
+  "offset_state_after_view_change": "Scalar/Eng offset-only agrees with published state"
+}
