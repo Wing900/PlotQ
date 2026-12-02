@@ -3,6 +3,10 @@
 //! Each operation evaluates once and restores the thread's original floating
 //! environment and errno. No callbacks or shared mutable state cross the FFI.
 mod ffi;
+mod complex_ffi;
+pub mod complex;
+#[cfg(test)]
+mod complex_tests;
 
 /// Native function selected through a checked, closed ABI enumeration.
 #[derive(Clone, Copy, Debug)]

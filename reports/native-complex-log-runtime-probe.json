@@ -1,0 +1,639 @@
+{
+  "cases": 3016,
+  "differences": 1685,
+  "examples": [
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "3f7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "3f800001"
+        ],
+        "output": [
+          "33fffffe",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "7fc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 8
+      },
+      "actual": {
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "7f800123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 8
+      },
+      "actual": {
+        "output": [
+          "7f800123",
+          "7f800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "bf7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "bf800001"
+        ],
+        "output": [
+          "33fffffe",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "ffc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 8
+      },
+      "actual": {
+        "output": [
+          "ffc00123",
+          "ffc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "0",
+          "ff800123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 8
+      },
+      "actual": {
+        "output": [
+          "ff800123",
+          "ff800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "3f7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "3f800001"
+        ],
+        "output": [
+          "33fffffe",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "7f800000"
+        ],
+        "output": [
+          "7f800000",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "7f800000",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "7fc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "7f800123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "7f800123",
+          "7f800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "bf7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "bf800001"
+        ],
+        "output": [
+          "33fffffe",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "ff800000"
+        ],
+        "output": [
+          "7f800000",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "7f800000",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "ffc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "ffc00123",
+          "ffc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "1",
+          "ff800123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "ff800123",
+          "ff800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "3f7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "3f800001"
+        ],
+        "output": [
+          "33fffffe",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "7f800000"
+        ],
+        "output": [
+          "7f800000",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "7f800000",
+          "3fc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "7fc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "7f800123"
+        ],
+        "output": [
+          "7fc00123",
+          "7fc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "7f800123",
+          "7f800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "bf7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "bf800001"
+        ],
+        "output": [
+          "33fffffe",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "ff800000"
+        ],
+        "output": [
+          "7f800000",
+          "bfc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "7f800000",
+          "bfc90fdb"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "ffc00123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "ffc00123",
+          "ffc00123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "7fffff",
+          "ff800123"
+        ],
+        "output": [
+          "7fc00123",
+          "ffc00123"
+        ],
+        "flags": 12
+      },
+      "actual": {
+        "output": [
+          "ff800123",
+          "ff800123"
+        ],
+        "flags": 0
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "800000",
+          "3f7fffff"
+        ],
+        "output": [
+          "b3800001",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "b3800000",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    },
+    {
+      "expected": {
+        "width": 32,
+        "input": [
+          "800000",
+          "3f800001"
+        ],
+        "output": [
+          "33fffffe",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      },
+      "actual": {
+        "output": [
+          "33ffffff",
+          "3fc90fdb"
+        ],
+        "flags": 4
+      }
+    }
+  ],
+  "accepted": false,
+  "oracle_sha256": "038fe1a2d915a1d2606cf5bb3181ddc5aa522311df3b244fe169f9403a7a2dcf",
+  "probe_sha256": "84ab9b0643111b0f1b39a5be1f55b474442bb648e9f1efeb5bc1734caccc96c2"
+}

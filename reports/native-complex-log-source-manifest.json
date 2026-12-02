@@ -1,0 +1,11 @@
+{
+  "src-core/gx-numeric-runtime/build.rs": "f423b7b14945fbc96a552c95535366f3f3f4bbcc6444dc26024eaa9b30dece53",
+  "src-core/gx-numeric-runtime/src/lib.rs": "f24e6f086f159112aec0549876cfad9b2992907e986c716432d2cdc3e399a8ff",
+  "src-core/gx-numeric-runtime/src/complex.rs": "83bf252c2e93138382526d762ecc86cf8dadb3f0ae40177174a1f99989c1aaad",
+  "src-core/gx-numeric-runtime/src/complex_ffi.rs": "e9067f555dd51d6eb69a60c3f257f37b8c1b6c64a86f99b168dc43b69971abc2",
+  "src-core/gx-numeric-runtime/src/complex_tests.rs": "7762789dc4663674420a6b342c177f78244856b51df26e4b6a6263a3e6fad864",
+  "src-core/gx-numeric-runtime/examples/complex_probe.rs": "e90bea4147de95058c2ee711730a04163cca693b34800f3b6ac60c07dac7c5f3",
+  "src-core/gx-numeric-runtime/native/complex.c": "ed8790ede62392f923b3a6ddf21e41f4c3eae08d98a8511727a9da353266ba82",
+  "src-core/gx-numeric-runtime/native/complex_source.h": "d8875924114b839df1d2e9e33ebddf135c2d55cae956668297f8481e661034cf",
+  "src-core/gx-numeric-runtime/native/LICENSE-numpy-complex.txt": "1748752b90c4eef77f7d2440c4e793f2ecc54fa2efa17a411e3bf57dcf15e649"
+}

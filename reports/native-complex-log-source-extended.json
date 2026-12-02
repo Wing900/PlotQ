@@ -1,0 +1,9 @@
+{
+  "implementation": "source",
+  "cases": 17992,
+  "differences": 0,
+  "examples": [],
+  "accepted": true,
+  "oracle_sha256": "5599a3dc622b34d30052b38e9bdf34b3062e28d5ed7a45c3af8ca02118b9446c",
+  "probe_sha256": "7ce160dab2c137f126268e97bd083e2bc4243531356fb3e0f845c34bb131efa0"
+}
