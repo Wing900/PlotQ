@@ -1,0 +1,111 @@
+{
+  "dateutil": "4.0.0",
+  "cases": 10281,
+  "resources": [
+    {
+      "name": "Etc/UTC",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Etc\\UTC",
+      "sha256": "fddce1e648a1732ac29afd9a16151b2973cdf082e7ec0c690f7e42be6b598b93",
+      "cases": 182
+    },
+    {
+      "name": "America/New_York",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\America\\New_York",
+      "sha256": "d7f2206b3a45989fc9ad63d558922532fa7352280d5f87176bf1db79cb1d1fa9",
+      "cases": 1637
+    },
+    {
+      "name": "Europe/London",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Europe\\London",
+      "sha256": "676541f0b8ad457c744c093f807589adcad909e3fd03f901787d08786eedbd33",
+      "cases": 1509
+    },
+    {
+      "name": "Europe/Dublin",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Europe\\Dublin",
+      "sha256": "db9497b0a9fcafc6630b0f06b41edb1827793b3b22d9f799d11419e0439f96ec",
+      "cases": 1397
+    },
+    {
+      "name": "Australia/Lord_Howe",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Australia\\Lord_Howe",
+      "sha256": "f368bd25659c0293d02bb79ec7dac7d5b73a92dffafce14b4dd2ffb8ba11aada",
+      "cases": 685
+    },
+    {
+      "name": "Pacific/Apia",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Pacific\\Apia",
+      "sha256": "dc70c47c80ab2c87a1ab754bab8febfc38508059e249dfe55e73a3759808ea14",
+      "cases": 389
+    },
+    {
+      "name": "Asia/Kathmandu",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Asia\\Kathmandu",
+      "sha256": "76b8f1bfe072231a1d9e7f8501310e27c0d08048c48f7422860b6477c142c438",
+      "cases": 197
+    },
+    {
+      "name": "Africa/Casablanca",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Africa\\Casablanca",
+      "sha256": "6b026cdcb00868a3dc1f24f7072a1ce3ac0c3ff83b3d847fee5f3cc01fa85f50",
+      "cases": 757
+    },
+    {
+      "name": "America/St_Johns",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\America\\St_Johns",
+      "sha256": "bfdf6afc014c3e597930cc4ca7df1aa98e347268acdb07224df4eab36fe46f49",
+      "cases": 1733
+    },
+    {
+      "name": "Antarctica/Troll",
+      "path": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Lib\\site-packages\\tzdata\\zoneinfo\\Antarctica\\Troll",
+      "sha256": "b38cf417fb8acf1ddb88a8c4cef1f06f9eb5df65d1b3a211db67c2420956e462",
+      "cases": 246
+    },
+    {
+      "name": "synthetic:julian",
+      "path": "synthetic:julian",
+      "sha256": "6bd82e4d38e0acb81d6cefb00d4763d4f52a735324d141877aa9537a22632b85",
+      "cases": 238
+    },
+    {
+      "name": "synthetic:ordinal",
+      "path": "synthetic:ordinal",
+      "sha256": "019d797a90264934689cbd358bf3efeb57caea40c8aba14643bd1a6873bf8df4",
+      "cases": 238
+    },
+    {
+      "name": "synthetic:negative-dst",
+      "path": "synthetic:negative-dst",
+      "sha256": "d9206e660a48273dc43f1bc2c1537774fa37609a7ccc383a1198a44cd5733463",
+      "cases": 237
+    },
+    {
+      "name": "synthetic:new-year",
+      "path": "synthetic:new-year",
+      "sha256": "85ee5a8273aa150fdbe3a7545e3296ed0ac69247148b2c91d6aff122294c51a0",
+      "cases": 237
+    },
+    {
+      "name": "synthetic:all-year",
+      "path": "synthetic:all-year",
+      "sha256": "d0c7caf896612a8a1aa1a5551427d68dc0e20a6acdcd7ba01d010cfebcefbe0f",
+      "cases": 237
+    },
+    {
+      "name": "fixed:positive-microseconds",
+      "path": "fixed:positive-microseconds",
+      "sha256": "74a70035a3dafed1b3a22c8c5484f5c3a4779824e42ae7cd0e1424488193c244",
+      "cases": 181
+    },
+    {
+      "name": "fixed:negative-microseconds",
+      "path": "fixed:negative-microseconds",
+      "sha256": "77b6401bba77f0e87ca04e4ba4c713cfdd77204654ee4700805ac2530cee2b0b",
+      "cases": 181
+    }
+  ],
+  "source_sha256": "110e22545b66375a8c15365f7a388cefd69a1d3a89322926d3fd52adfe52ba7c",
+  "fixture_sha256": "a1d300452fb22dded37ef1154d0491d8b144854d75b6de7583f202af8960d173",
+  "scope": "UTC-to-local transition/rule component; date formatter and provider integration pending"
+}

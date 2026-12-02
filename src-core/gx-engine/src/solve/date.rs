@@ -1,5 +1,10 @@
 //! Calendar products from Matplotlib ordinal inputs. No timezone or cache owner.
 const MICROS_PER_DAY: i128 = 86_400_000_000;
+mod timezone;
+pub use timezone::{
+    AnnualRules, RuleDay, TransitionRule, ZoneOffset, ZoneTable, ZoneTail, ZoneTransition,
+    ZonedDate,
+};
 
 /// Recoverable failures while decoding a date ordinal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -10,6 +15,8 @@ pub enum DateError {
     Overflow,
     /// The calendar result is outside Python datetime's year range.
     CalendarRange,
+    /// A timezone resource has invalid offsets, rules or transition ordering.
+    InvalidZone,
 }
 
 /// Gregorian civil fields independent of locale, timezone and formatting.

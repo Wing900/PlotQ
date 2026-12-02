@@ -129,7 +129,7 @@ pub fn epoch_unix_seconds(epoch: &str) -> Result<i128, AxisError> {
     Ok(seconds)
 }
 
-fn civil_days(year: i64, month: i64, day: i64) -> i128 {
+pub(crate) fn civil_days(year: i64, month: i64, day: i64) -> i128 {
     let year = i128::from(year) - i128::from(month <= 2);
     let era = year.div_euclid(400);
     let year_of_era = year - era * 400;
