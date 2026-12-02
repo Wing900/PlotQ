@@ -26,5 +26,10 @@
     "Data updates produce new list and Path objects; old references remain unchanged",
     "Unqueried snapshot remains queryable after renderer close",
     "Legacy Quiver geometry solver guarded during contract"
-  ]
+  ],
+  "subsequent_clean_validation": {
+    "manifest": "native-migration-checks/9d6350a/manifest.json",
+    "scope": "Clean detached window release GX wheel plus actual static Matplotlib gx.9 wheel; both archives unpacked unchanged, no source overlays",
+    "result": "all four product/formatter groups passed"
+  }
 }

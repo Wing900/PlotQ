@@ -1,0 +1,39 @@
+{
+  "commit": "9d6350ae0fcdfd5a8f4040421942be0e7a466dfd",
+  "scope": "Clean detached window release GX wheel plus actual static Matplotlib gx.9 wheel; both archives unpacked unchanged, no source overlays",
+  "native_sha256": "a984554356f18a18bbef2f57c92be11f7326f1dcabe075e65f648bc26cad7c3e",
+  "facade_sha256": "9a33ee9d91f1978ccf08a1c7dc4c5ebfabe72264a6ab69f80f0300e2034dfe42",
+  "checks": [
+    {
+      "check": "window-wheel",
+      "exit_code": 0,
+      "log": "window-wheel.log",
+      "sha256": "a02530a15f79e2d719478472413e6f5abf2d6fbd6bf1a221c30219017fa38a84"
+    },
+    {
+      "check": "native_quiver_path_list",
+      "exit_code": 0,
+      "log": "native_quiver_path_list.log",
+      "sha256": "fa97f7983dedfeedc3560383d9a7d2d053e97c2dbd9ea466dc7c04130ccb7780"
+    },
+    {
+      "check": "test_native_quiver_product",
+      "exit_code": 0,
+      "log": "test_native_quiver_product.log",
+      "sha256": "a80285ad84a57e55a37cb37608c68cf20865051c30b0f0ae162b98778092931e"
+    },
+    {
+      "check": "native_template_errors",
+      "exit_code": 0,
+      "log": "native_template_errors.log",
+      "sha256": "28464b0f48336c29190108f3310e84354bda82d6e6cef7d722199ea46bf22640"
+    },
+    {
+      "check": "native_extended_formatters",
+      "exit_code": 0,
+      "log": "native_extended_formatters.log",
+      "sha256": "22b9e851724fbef737d7a366bb1d1857ea250ee999cce8cc130fc24f1fe1e12e"
+    }
+  ],
+  "remaining": "Full C7 deletion, capability matrix, C8 GPU completion measurements and final acceptance"
+}

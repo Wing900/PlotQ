@@ -57,3 +57,4 @@ tests/fixtures/template-errors/*.json -text
 reports/native-migration-checks/a65d2ec/*.log -text whitespace=-blank-at-eof,cr-at-eol
 tests/fixtures/color-empty-lut.json -text
 reports/native-color-empty-lut-checks/*.log -text whitespace=-blank-at-eof,cr-at-eol
+reports/native-migration-checks/9d6350a/*.log -text whitespace=-blank-at-eof,cr-at-eol
