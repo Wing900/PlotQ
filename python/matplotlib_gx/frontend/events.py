@@ -47,14 +47,7 @@ class WindowEvents:
                        key=self._key, modifiers=self._gx_modifiers,
                        buttons=self._gx_buttons if kind == "motion" else None,
                        guiEvent=event)
-            if kind == 'motion' and mouse.inaxes is not None and mouse.inaxes.name == '3d':
-                # The M6 camera contract fixes roll=0. Reuse official azel
-                # interaction locally without changing global user rcParams.
-                from matplotlib import rc_context
-                with rc_context({'axes3d.mouserotationstyle': 'azel'}):
-                    mouse._process()
-            else:
-                mouse._process()
+            mouse._process()
         elif kind in ("key_press", "key_release"):
             key = event["key"]
             prefixes = [modifier for modifier in ("ctrl", "alt", "super", "shift")

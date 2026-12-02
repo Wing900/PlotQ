@@ -9,6 +9,7 @@ mod axis_layout_protocol;
 mod axis_protocol;
 mod bindings;
 mod camera_protocol;
+mod navigation_protocol;
 mod color_mapping;
 mod color_table;
 #[cfg(feature = "render")]

@@ -86,6 +86,24 @@ impl NativeFigureSession {
         let stored = std::array::from_fn(|i| canonical[(i + vertical_axis + 1) % 3]);
         Ok((canonical, stored))
     }
+    fn query_navigation<'py>(
+        &self,
+        py: Python<'py>,
+        declaration: &Bound<'py, PyDict>,
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        state.ensure_open()?;
+        let id = crate::protocol::view_id(&crate::protocol::required(declaration, "view")?)?;
+        match state.inputs.input(id).map_err(value)? {
+            Declaration::View(view)
+                if view.kind == matplotlib_gx_core::model::composition::ViewKind::Scene3d => {}
+            _ => return Err(value("navigation requires a live scene3d view")),
+        }
+        crate::navigation_protocol::query(py, declaration)
+    }
     fn query_standard_camera<'py>(
         &self,
         py: Python<'py>,

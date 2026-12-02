@@ -13,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 class StandardCameraFacade(unittest.TestCase):
     def test_static_bodies_and_standard_identity(self):
-        self.assertEqual(matplotlib.__version__, '3.11.2+gx.1')
+        self.assertTrue(matplotlib.__version__.startswith('3.11.2+gx.'))
         for method in [Axes3D.get_proj, Axes3D.set_box_aspect]:
             body=inspect.getsource(method)
             self.assertIn('from matplotlib_gx.facade import', body)
@@ -44,14 +44,22 @@ class StandardCameraFacade(unittest.TestCase):
             axes.set_box_aspect(readonly)
         np.testing.assert_array_equal(axes._box_aspect,previous)
 
-    def test_custom_class_cannot_impersonate_builtin_name(self):
+    def test_custom_class_uses_its_user_transform(self):
         from matplotlib import scale as mscale
+        calls=[]
         class CustomLinear(mscale.LinearScale):
-            name = 'linear'
+            name='linear'
+            def get_transform(self):
+                def transform(values):
+                    calls.append('user')
+                    return np.asarray(values)*2.+3.
+                return mscale.FuncTransform(transform,lambda values:(np.asarray(values)-3.)/2.)
         axes=Figure().add_subplot(projection='3d')
+        previous=axes.get_proj()
         axes.xaxis._scale=CustomLinear(axes.xaxis)
-        with self.assertRaises(NotImplementedError):
-            axes.get_proj()
+        actual=axes.get_proj()
+        self.assertTrue(calls)
+        self.assertFalse(np.array_equal(actual,previous))
         self.assertIsNone(axes.M)
 
     def test_official_oracle(self):

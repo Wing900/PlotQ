@@ -4,6 +4,8 @@ mod gesture;
 mod limits;
 mod rotation;
 mod shared;
+mod viewport;
+pub use viewport::{RectangleZoom, rectangle_zoom, viewport_point};
 
 pub use gesture::{
     GestureEvent, GestureOutcome, GestureState, MouseBindings, NavigationContext,

@@ -48,11 +48,24 @@ pub(crate) fn camera(d: &Bound<'_, PyDict>) -> PyResult<Camera3dRequest> {
 pub(crate) fn standard_camera(
     d: &Bound<'_, PyDict>,
 ) -> PyResult<matplotlib_gx_core::solve::camera3d::standard::StandardCamera3dRequest> {
-    use matplotlib_gx_core::solve::{
-        camera3d::standard::StandardCamera3dRequest,
-        scale::{Scale, builtin::BuiltinTransform},
-    };
+    use matplotlib_gx_core::solve::camera3d::standard::StandardCamera3dRequest;
     let camera = camera(d)?;
+    let scales = scales(d)?;
+    Ok(StandardCamera3dRequest {
+        limits: camera.limits,
+        scales,
+        stored_box_aspect: camera.box_aspect,
+        vertical_axis: required(d, "vertical_axis")?.extract()?,
+        angles: [camera.elev_deg, camera.azim_deg, camera.roll_deg],
+        distance: camera.distance,
+        projection: camera.projection,
+    })
+}
+
+pub(crate) fn scales(
+    d: &Bound<'_, PyDict>,
+) -> PyResult<[matplotlib_gx_core::solve::scale::builtin::BuiltinTransform; 3]> {
+    use matplotlib_gx_core::solve::scale::{Scale, builtin::BuiltinTransform};
     let values = required(d, "scales")?.cast_into::<pyo3::types::PyList>()?;
     if values.len() != 3 {
         return Err(value("expected three camera scales"));
@@ -62,7 +75,7 @@ pub(crate) fn standard_camera(
         let item = item.cast_into::<PyDict>()?;
         let kind: String = required(&item, "kind")?.extract()?;
         scales[index] = match kind.as_str() {
-            "linear" => BuiltinTransform::Separable(Scale::Linear),
+            "linear" | "user_transformed" => BuiltinTransform::Separable(Scale::Linear),
             "log" => BuiltinTransform::Separable(
                 Scale::log(required(&item, "base")?.extract()?).map_err(value)?,
             ),
@@ -82,13 +95,5 @@ pub(crate) fn standard_camera(
             }
         };
     }
-    Ok(StandardCamera3dRequest {
-        limits: camera.limits,
-        scales,
-        stored_box_aspect: camera.box_aspect,
-        vertical_axis: required(d, "vertical_axis")?.extract()?,
-        angles: [camera.elev_deg, camera.azim_deg, camera.roll_deg],
-        distance: camera.distance,
-        projection: camera.projection,
-    })
+    Ok(scales)
 }

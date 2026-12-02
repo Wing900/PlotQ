@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "facade_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-navigation\\wheels\\matplotlib-3.11.2+gx.2-cp312-cp312-win_amd64.whl",
+  "facade_sha256": "f877bde3fcde4d4c850292a3f8e4c7229bd8a78fd54faf5350ca2505c6022b00",
+  "gx_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-facade-navigation\\gx-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "07ca218874cd759442037f0973f3f425aae4bbbe8354ebf07d37dfbd3d9bb176",
+  "runtime": "independent original wheel extraction under C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-facade-navigation/site and gx-site, baseline Python3.12.1",
+  "checks": {
+    "official_event_scenarios": 78,
+    "core_navigation_tests": 9,
+    "camera_facade_contracts": 4,
+    "gx_window_arcball_failed_frame_wheel_contract": 1,
+    "window_check": "passed"
+  },
+  "oracle_sha256": "545805450ed97df487463e25d84750dd1b560eab9aabb9ccc0edd11178d2760b",
+  "source_boundary": "GX wheel precedes the behavior-preserving extraction of pointer/rectangle formulas into interaction/navigation3d/viewport.rs; current source window check passes. Final clean-checkout acceptance remains parent-owned.",
+  "included_facade_recipes": [
+    "matplotlib/axis.py",
+    "matplotlib/spines.py",
+    "matplotlib/axes/_base.py",
+    "mpl_toolkits/mplot3d/axes3d.py",
+    "mpl_toolkits/mplot3d/axes3d.py"
+  ],
+  "pending": [
+    "hover pane source/query (isolated unexported files)",
+    "LocationEvent inversion recipe (.pending)",
+    "final general range setter/transform C7 cutover"
+  ],
+  "clippy": "bridge strict no-deps passed; most recent strict core attempt blocked by concurrent logit_formatter missing-docs, reported to owner"
+}

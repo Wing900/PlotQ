@@ -136,6 +136,20 @@ pub struct GestureState {
     capture: Option<(ViewId, u64, u8, [f64; 2])>,
 }
 impl GestureState {
+    /// Reconstruct one standard callback's declared event state. The facade
+    /// publishes the returned cursor only after the standard setter/callback
+    /// sequence succeeds; this introduces no second persistent gesture cache.
+    pub fn from_declared_capture(
+        view: ViewId,
+        target_generation: u64,
+        button: Option<u8>,
+        previous: [f64; 2],
+    ) -> Self {
+        Self {
+            sequence: None,
+            capture: button.map(|button| (view, target_generation, button, previous)),
+        }
+    }
     /// Button currently captured by this view.
     pub fn button(&self) -> Option<u8> {
         self.capture.map(|(_, _, button, _)| button)

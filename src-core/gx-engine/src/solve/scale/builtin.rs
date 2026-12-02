@@ -24,6 +24,57 @@ pub enum BuiltinTransform {
     Logit,
 }
 impl BuiltinTransform {
+    /// Invert finite transformed coordinates. Underflow endpoints are retained
+    /// for the standard scale-domain limiting stage.
+    pub fn inverse(self, value: f64) -> Result<f64, AxisError> {
+        finite(value)?;
+        match self {
+            Self::Separable(Scale::Linear) => Ok(value),
+            Self::Separable(Scale::Log(log)) => finite(log.base().powf(value)),
+            Self::SymLog {
+                base,
+                threshold,
+                linear_scale,
+            } => {
+                self.forward(0.)?;
+                let adjustment = linear_scale / (1. - base.recip());
+                finite(if value.abs() <= threshold * adjustment {
+                    value / adjustment
+                } else {
+                    value.signum() * threshold * base.powf(value.abs() / threshold - adjustment)
+                })
+            }
+            Self::Asinh { width } => {
+                self.forward(0.)?;
+                finite(width * (value / width).sinh())
+            }
+            Self::Logit => finite(1. / (1. + 10_f64.powf(-value))),
+        }
+    }
+    /// Apply the standard built-in scale domain limiter to a directed pair.
+    pub fn limit_range(self, mut limits: [f64; 2], minpos: f64) -> [f64; 2] {
+        match self {
+            Self::Separable(Scale::Log(_)) => {
+                let minimum = if minpos.is_finite() { minpos } else { 1e-300 };
+                for value in &mut limits {
+                    if *value <= 0. {
+                        *value = minimum;
+                    }
+                }
+            }
+            Self::Logit => {
+                let minimum = if minpos.is_finite() { minpos } else { 1e-7 };
+                if limits[0] <= 0. {
+                    limits[0] = minimum;
+                }
+                if limits[1] >= 1. {
+                    limits[1] = 1. - minimum;
+                }
+            }
+            _ => {}
+        }
+        limits
+    }
     /// Transform a finite value, rejecting invalid parameters/domain.
     pub fn forward(self, value: f64) -> Result<f64, AxisError> {
         finite(value)?;

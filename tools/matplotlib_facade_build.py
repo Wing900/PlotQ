@@ -58,6 +58,16 @@ def assemble(source, output):
             start, end = statements[0].lineno - 1, method.end_lineno
             replacement = ''.join('        ' + line + '\n' for line in body.splitlines())
             replacements.append((start, end, replacement))
+        for symbol, definition in spec.get('new_methods', {}).items():
+            class_name, method_name = symbol.split('.')
+            cls = next(node for node in tree.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+            if any(isinstance(node, ast.FunctionDef) and node.name == method_name for node in cls.body):
+                raise ValueError(f'new facade method already exists: {symbol}')
+            method = ast.parse(definition).body[0]
+            if not isinstance(method, ast.FunctionDef) or method.name != method_name:
+                raise ValueError(f'invalid new facade method: {symbol}')
+            inserted = '\n' + ''.join('    ' + line + '\n' for line in definition.splitlines())
+            replacements.append((cls.end_lineno, cls.end_lineno, inserted))
         for start, end, replacement in sorted(replacements, reverse=True):
             lines[start:end] = [replacement]
         transformed = ''.join(lines).encode('utf-8')
@@ -71,8 +81,14 @@ def assemble(source, output):
                 statements = statements[1:]
             if [ast.dump(node) for node in statements] != [ast.dump(node) for node in ast.parse(body).body]:
                 raise ValueError(f'facade body deletion verification failed: {symbol}')
+        for symbol, definition in spec.get('new_methods', {}).items():
+            class_name, method_name = symbol.split('.')
+            cls = next(node for node in checked.body if isinstance(node, ast.ClassDef) and node.name == class_name)
+            method = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == method_name)
+            if ast.dump(method) != ast.dump(ast.parse(definition).body[0]):
+                raise ValueError(f'new facade method verification failed: {symbol}')
         sources[rel] = transformed
-        rewrites.append(dict(file=rel, methods=sorted(spec['methods']), sha256=digest(transformed), patch_sha256=digest(patch.read_bytes())))
+        rewrites.append(dict(file=rel, methods=sorted(spec['methods']), new_methods=sorted(spec.get('new_methods', {})), sha256=digest(transformed), patch_sha256=digest(patch.read_bytes())))
     if not rewrites:
         raise ValueError('no reviewed facade patches available')
     shutil.copytree(source, output, ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
@@ -82,7 +98,7 @@ def assemble(source, output):
     metadata = pyproject.read_text(encoding='utf-8')
     metadata = metadata.replace('dependencies = [\n', 'dependencies = [\n    "matplotlib-gx == 0.1.0",\n', 1)
     pyproject.write_text(metadata, encoding='utf-8', newline='\n')
-    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.1',
+    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.2',
                     inventory_sha256=digest(INVENTORY.read_bytes()), provider_abi=1,
                     upstream=json.loads(UPSTREAM.read_text(encoding='utf-8')),
                     status='partial static cutover; remaining inventory methods retain upstream bodies',

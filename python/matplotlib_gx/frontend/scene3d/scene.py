@@ -29,8 +29,8 @@ def validate_axes(ax):
         raise Unsupported("GX 3D requires standard Axes3D")
     if any(getattr(ax, f'get_{axis}scale')() != 'linear' for axis in 'xyz'):
         raise Unsupported('GX 3D requires linear XYZ axes')
-    if ax.roll != 0 or ax._vertical_axis != 2:
-        raise Unsupported('GX 3D requires roll=0 and vertical_axis="z"')
+    if ax._vertical_axis != 2:
+        raise Unsupported('GX 3D requires vertical_axis="z"')
     if ax._focal_length not in (1., np.inf):
         raise Unsupported('GX 3D requires default perspective focal length')
     if any(a.get_visible() and not a.get_animated() for a in [*ax.texts, *ax.images, *ax.patches, *ax.artists, *ax.child_axes]):
@@ -59,7 +59,7 @@ class Scene:
         ax.apply_aspect(locator(ax, renderer) if locator else None)
         limits = tuple(tuple(getattr(ax, f'get_{axis}lim')()) for axis in 'xyz')
         camera = dict(limits=limits, normalized_box_aspect=tuple(ax.get_box_aspect()),
-                      elev=ax.elev, azim=ax.azim, distance=ax._dist,
+                      elev=ax.elev, azim=ax.azim, roll=ax.roll, distance=ax._dist,
                       projection='ortho' if ax._focal_length == float('inf') else 'persp')
         snapshots, identities, active, changes = {}, {}, [], []
         for artist in sorted([*ax.lines, *ax.collections], key=lambda a: a.get_zorder()):

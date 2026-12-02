@@ -15,7 +15,7 @@ def _scale(axis):
     try:
         kind = kinds[type(scale)]
     except KeyError:
-        raise NotImplementedError('Custom camera scale requires a native transform declaration') from None
+        return dict(kind='user_transformed')
     result = dict(kind=kind)
     for name in dict(log=('base',), symlog=('base', 'linthresh', 'linscale'),
                      asinh=('linear_width',)).get(kind, ()):
@@ -26,9 +26,17 @@ def _scale(axis):
 def get_proj(axes):
     owner = authority(axes.get_figure(root=True))
     owner.view(axes, 'scene3d')
+    axis_objects = (axes.xaxis, axes.yaxis, axes.zaxis)
+    scales = [_scale(axis) for axis in axis_objects]
+    limits = []
+    for name, axis, scale in zip('xyz', axis_objects, scales):
+        values = getattr(axes, 'get_'+name+'lim3d')()
+        if scale['kind'] == 'user_transformed':
+            # Explicit user extension callback; built-in transforms stay native.
+            values = axis.get_transform().transform(values)
+        limits.append(values)
     query = owner.session.query_standard_camera(dict(
-        limits=[axes.get_xlim3d(), axes.get_ylim3d(), axes.get_zlim3d()],
-        scales=[_scale(axis) for axis in (axes.xaxis, axes.yaxis, axes.zaxis)],
+        limits=limits, scales=scales,
         normalized_box_aspect=axes._box_aspect, vertical_axis=axes._vertical_axis,
         elev=axes.elev, azim=axes.azim, roll=axes.roll, distance=axes._dist,
         projection='ortho' if math.isinf(axes._focal_length) else 'persp',

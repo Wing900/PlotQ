@@ -149,17 +149,8 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
     def _gx_scroll3d(self, event):
         if self._gx_closed or event.inaxes is None or event.inaxes.name != '3d':
             return
-        import math
-        if not math.isfinite(event.step):
-            return
-        scale = 1.1 ** max(-20, min(20, -event.step))
-        ax = event.inaxes
-        for coordinate in 'xyz':
-            low, high = getattr(ax, f'get_{coordinate}lim')()
-            middle = (low + high) / 2
-            half = (high - low) * scale / 2
-            getattr(ax, f'set_{coordinate}lim')(middle-half, middle+half)
-        self.draw_idle()
+        from matplotlib_gx.facade_navigation import wheel
+        wheel(event.inaxes, event.step)
 
     def flush_events(self):
         host().flush()
