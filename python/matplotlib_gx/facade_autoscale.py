@@ -3,16 +3,17 @@ import numpy as np
 from matplotlib import _api, ticker, rcParams
 from matplotlib.projections.polar import RadialLocator
 from .facade import _scale
-from .facade_range import expand_limits, _scale_policy, radial_zero_allowed
+from .facade_range import expand_limits, _scale_policy, radial_zero_allowed, declared_limits
 from .frontend.figure_authority import authority
 from .frontend.scale_transforms import apply
+from .frontend.numeric_diagnostics import publish
 
 
 def view_limits(axis, locator, limits, session):
     method = getattr(locator.view_limits, '__func__', None)
     if method is RadialLocator.view_limits:
         limits = view_limits(axis, locator.base, limits, session)
-        return session.query_autoscale(dict(operation='radial_view', limits=limits,
+        return session.query_autoscale(dict(operation='radial_view', limits=declared_limits(limits),
             zero_allowed=radial_zero_allowed(locator, session)))['limits']
     rounding = rcParams['axes.autolimit_mode'] == 'round_numbers'
     tick_space = 9
@@ -38,7 +39,7 @@ def view_limits(axis, locator, limits, session):
     else:
         return locator.view_limits(*limits)  # Explicit user extension.
     declaration['round_numbers'] = rounding
-    result = session.query_autoscale(dict(operation='view', limits=limits,
+    result = session.query_autoscale(dict(operation='view', limits=declared_limits(limits),
         locator=declaration, tick_space=tick_space))
     if result['warning']:
         _api.warn_external('Data has no positive values, and therefore cannot be log-scaled.')
@@ -50,13 +51,49 @@ def limit_range(axis, limits, minpos, session):
     if scale is None:
         return axis._scale.limit_range_for_scale(*limits, minpos)
     dtype = np.asarray(minpos).dtype
-    result = session.query_autoscale(dict(operation='limit', limits=limits,
+    result = session.query_autoscale(dict(operation='limit', limits=declared_limits(limits),
         scale=scale, minpos=minpos, minpos_precision=dtype.name if dtype.kind == 'f' else 'float64'))
     convert = float if result['minimum_defaulted'] or not isinstance(minpos, np.generic) else dtype.type
     return [convert(result['limits'][i]) if result['replaced'][i] else limits[i] for i in range(2)]
 
 
+def _mutable_margin(values, margin, session, zero_nonfinite, raw_scalars):
+    python_input = raw_scalars and all(type(value) in (int, float) for value in values)
+    python_integer = raw_scalars and all(type(value) is int for value in values)
+    values = np.asanyarray(values)
+    first = session.query_autoscale(dict(operation='margin_difference', limits=values,
+        input_precision=values.dtype.name, python_integer_input=python_integer))
+    if not python_input:
+        publish(first['diagnostics'])
+    # A source callback can change the ndarray value, dtype or shape. Read all
+    # multiplication metadata only after publishing the subtraction event.
+    operand = np.asarray(margin)
+    shape = operand.shape
+    difference = first['value'] if python_input else values.dtype.type(first['value'])
+    arithmetic = np.result_type(operand, difference)
+    if python_input:
+        converted = session.query_autoscale(dict(operation='margin_cast', value=difference,
+            precision=arithmetic.name))
+        publish(converted['diagnostics'])
+        difference = converted['value']
+        operand = np.asarray(margin)
+        shape = operand.shape
+    result = session.query_autoscale(dict(operation='margin_array', limits=values,
+        difference=difference, margin=operand, input_precision=values.dtype.name,
+        arithmetic_precision=arithmetic.name, zero_nonfinite=zero_nonfinite))
+    publish(result['diagnostics'])
+    if operand.size != 1:
+        # The source checks truth of isfinite(delta) before endpoint updates.
+        bool(np.empty(shape, dtype=bool))
+    expanded = np.asarray(result['limits'], dtype=result['precision'])
+    if result['delta_array']:
+        expanded = expanded.reshape((2, *shape))
+    return expanded, result['finite_delta']
+
+
 def margin_values(values, margin, session, *, zero_nonfinite=True, raw_scalars=False):
+    if isinstance(margin, np.ndarray):
+        return _mutable_margin(values, margin, session, zero_nonfinite, raw_scalars)
     python_scalars = raw_scalars and all(type(value) in (int, float) for value in values) and type(margin) in (int, float)
     python_integers = raw_scalars and all(type(value) is int for value in values)
     if python_integers:
@@ -72,6 +109,8 @@ def margin_values(values, margin, session, *, zero_nonfinite=True, raw_scalars=F
         arithmetic_precision=arithmetic.name, zero_nonfinite=zero_nonfinite,
         weak_margin=isinstance(margin, int) and not isinstance(margin, np.generic),
         python_integer_input=python_integers))
+    if not python_scalars:
+        publish(result.get('diagnostics', ()))
     expanded = np.asarray(result['limits'], dtype=result['precision'])
     if python_scalars:
         convert = int if python_integers and type(margin) is int else float
@@ -82,10 +121,11 @@ def margin_values(values, margin, session, *, zero_nonfinite=True, raw_scalars=F
 def transformed_margin(axis, limits, margin, session, *, skip_nonfinite=False,
                        transform=None, inverse=None):
     declaration = _scale(axis)
-    if declaration['kind'] != 'user_transformed' and np.asanyarray(limits).dtype == np.dtype('float64'):
-        result = session.query_autoscale(dict(operation='transform_margin', limits=limits,
+    if declaration['kind'] != 'user_transformed' and not isinstance(margin, np.ndarray) and np.asanyarray(limits).dtype == np.dtype('float64'):
+        result = session.query_autoscale(dict(operation='transform_margin', limits=declared_limits(limits),
             margin=margin, scale=declaration,
             clip=getattr(axis.get_transform(), '_clip', False), skip_nonfinite=skip_nonfinite))
+        publish(result.get('diagnostics', ()))
         return np.asarray(result['limits'])
     if transform is None:
         transform = axis.get_transform()
@@ -127,7 +167,7 @@ def autoscale_view(axes, tight=None, scalex=True, scaley=True):
         minpos = np.float64(session.query_autoscale(dict(operation='minimum',
             values=[getattr(other.dataLim, 'minpos'+name) for other in shared[name]]))['value'])
         raw_stickies = np.asarray(stickies[name])
-        bounds = session.query_autoscale(dict(operation='sticky', limits=limits,
+        bounds = session.query_autoscale(dict(operation='sticky', limits=declared_limits(limits),
             values=raw_stickies, positive_only=axis.get_scale() == 'log'))['bounds']
         bounds = [None if v is None else raw_stickies.dtype.type(v) for v in bounds]
         transform = inverse = None
@@ -136,7 +176,7 @@ def autoscale_view(axes, tight=None, scalex=True, scaley=True):
             inverse = transform.inverted()
         limits = limit_range(axis, limits, minpos, session)
         limits = transformed_margin(axis, limits, margin, session, transform=transform, inverse=inverse)
-        clamped = session.query_autoscale(dict(operation='clamp', limits=limits, bounds=bounds))
+        clamped = session.query_autoscale(dict(operation='clamp', limits=declared_limits(limits), bounds=bounds))
         limits = [bounds[i] if clamped['replaced'][i] else limits[i] for i in range(2)]
         if not axes._tight:
             limits = view_limits(axis, locator, limits, session)

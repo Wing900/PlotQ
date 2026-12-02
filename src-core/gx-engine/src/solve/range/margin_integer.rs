@@ -1,4 +1,5 @@
 //! Integer transform-result arithmetic before floating margin promotion.
+use crate::numeric::diagnostics::{ErrorFlags, OperationEvent};
 
 /// NumPy integer storage precision, supplied as declaration metadata.
 #[derive(Clone, Copy, Debug)]
@@ -25,6 +26,16 @@ impl IntegerPrecision {
     pub fn difference(self, limits: [i128; 2]) -> i128 {
         self.wrap(limits[1].wrapping_sub(limits[0]))
     }
+    /// Subtraction result and scalar overflow status before floating promotion.
+    pub fn difference_status(self, limits: [i128; 2]) -> (i128, ErrorFlags) {
+        let (raw, overflow) = limits[1].overflowing_sub(limits[0]);
+        let flags = if overflow || !self.contains(raw) {
+            ErrorFlags::OVERFLOW
+        } else {
+            ErrorFlags::NONE
+        };
+        (self.wrap(raw), flags)
+    }
     /// Whether a weak Python integer can be represented without conversion overflow.
     pub fn contains(self, value: i128) -> bool {
         self.wrap(value) == value
@@ -38,12 +49,62 @@ pub fn integer_margin(
     input: IntegerPrecision,
     arithmetic: IntegerPrecision,
 ) -> [i128; 2] {
-    let difference = input.difference(limits);
-    let delta = arithmetic.wrap(difference.wrapping_mul(arithmetic.wrap(margin)));
-    [
-        arithmetic.wrap(limits[0].wrapping_sub(delta)),
-        arithmetic.wrap(limits[1].wrapping_add(delta)),
-    ]
+    integer_margin_status(limits, margin, input, arithmetic).limits
+}
+
+/// Wrapped integer results and source scalar operation status in publication order.
+#[derive(Clone, Copy, Debug)]
+pub struct IntegerMargin {
+    /// Endpoints after integer storage wrapping.
+    pub limits: [i128; 2],
+    /// Scalar subtraction, multiplication, subtraction and addition statuses.
+    pub diagnostics: [OperationEvent; 4],
+}
+/// Compute integer scalar operations once, recording overflow before storage wrapping.
+pub fn integer_margin_status(
+    limits: [i128; 2],
+    margin: i128,
+    input: IntegerPrecision,
+    arithmetic: IntegerPrecision,
+) -> IntegerMargin {
+    let (difference, difference_flags) = input.difference_status(limits);
+    let mut result = integer_margin_difference_status(limits, margin, difference, arithmetic);
+    result.diagnostics[0].flags = difference_flags;
+    result
+}
+/// Continue after a published subtraction and a subsequent mutable margin read.
+pub fn integer_margin_difference_status(
+    limits: [i128; 2],
+    margin: i128,
+    difference: i128,
+    arithmetic: IntegerPrecision,
+) -> IntegerMargin {
+    let difference_flags = ErrorFlags::NONE;
+    let (raw_delta, over_delta) = difference.overflowing_mul(arithmetic.wrap(margin));
+    let delta = arithmetic.wrap(raw_delta);
+    let (raw_low, over_low) = limits[0].overflowing_sub(delta);
+    let (raw_high, over_high) = limits[1].overflowing_add(delta);
+    let status = |raw, overflow| {
+        if overflow || !arithmetic.contains(raw) {
+            ErrorFlags::OVERFLOW
+        } else {
+            ErrorFlags::NONE
+        }
+    };
+    let event = |operation, flags| OperationEvent {
+        operation,
+        flags,
+        ignored_flags: ErrorFlags::NONE,
+    };
+    IntegerMargin {
+        limits: [arithmetic.wrap(raw_low), arithmetic.wrap(raw_high)],
+        diagnostics: [
+            event("scalar subtract", difference_flags),
+            event("scalar multiply", status(raw_delta, over_delta)),
+            event("scalar subtract", status(raw_low, over_low)),
+            event("scalar add", status(raw_high, over_high)),
+        ],
+    }
 }
 
 /// Exact subtraction for Python integer scalar declarations within the bridge range.

@@ -25,7 +25,7 @@ pub mod typed;
 mod typed_reference;
 
 /// IEEE binary16 storage shared with the NumPy bridge.
-pub use half::f16 as Float16;
+pub use crate::numeric::Float16;
 pub use lut::{ColorLut, Lookup};
 pub use norm::{NormKind, NormSpec, Precision, ResolvedNorm, Sample, affine_sample};
 

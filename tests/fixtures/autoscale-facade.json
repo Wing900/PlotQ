@@ -64419,6 +64419,3026 @@
     "case": {
       "scale": "linear",
       "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.15448481469754521,
+          10.357005011350308
+        ],
+        [
+          0.15448481469754521,
+          10.357005011350308
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -0.19,
+            8.39
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ]
+      ],
+      "sibling": [
+        0.15448481469754521,
+        10.357005011350308
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "log",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.15448481469754521,
+          10.357005011350308
+        ],
+        [
+          0.15448481469754521,
+          10.357005011350308
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -0.19,
+            8.39
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.15448481469754521,
+            10.357005011350308
+          ]
+        ]
+      ],
+      "sibling": [
+        0.15448481469754521,
+        10.357005011350308
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -3.1530419623897563,
+          12.612167849559025
+        ],
+        [
+          -3.1530419623897563,
+          12.612167849559025
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ]
+      ],
+      "sibling": [
+        -3.1530419623897563,
+        12.612167849559025
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "symlog",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -3.1530419623897563,
+          12.612167849559025
+        ],
+        [
+          -3.1530419623897563,
+          12.612167849559025
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -3.1530419623897563,
+            12.612167849559025
+          ]
+        ]
+      ],
+      "sibling": [
+        -3.1530419623897563,
+        12.612167849559025
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7581026626263356,
+          10.76805088258091
+        ],
+        [
+          -2.7581026626263356,
+          10.76805088258091
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7581026626263356,
+        10.76805088258091
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "asinh",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7581026626263356,
+          10.76805088258091
+        ],
+        [
+          -2.7581026626263356,
+          10.76805088258091
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7581026626263356,
+            10.76805088258091
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7581026626263356,
+        10.76805088258091
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.12642707089911911,
+          0.7853190713961428
+        ],
+        [
+          0.12642707089911911,
+          0.7853190713961428
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            0.12,
+            0.78
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ]
+      ],
+      "sibling": [
+        0.12642707089911911,
+        0.7853190713961428
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "logit",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.12642707089911911,
+          0.7853190713961428
+        ],
+        [
+          0.12642707089911911,
+          0.7853190713961428
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            0.12,
+            0.78
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.12642707089911911,
+            0.7853190713961428
+          ]
+        ]
+      ],
+      "sibling": [
+        0.12642707089911911,
+        0.7853190713961428
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function32",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function16",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "function_int",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          -2.7,
+          8.7
+        ],
+        [
+          -2.7,
+          8.7
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -2.5,
+            8.5
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            -2.7,
+            8.7
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              -2.0
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              5.4
+            ],
+            [
+              -17.4
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            -2.7,
+            8.7
+          ]
+        ]
+      ],
+      "sibling": [
+        -2.7,
+        8.7
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "data": "finite",
+      "margin": "array0",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.1544848146975452,
+          10.357005011350314
+        ],
+        [
+          0.1544848146975452,
+          10.357005011350314
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -0.19,
+            8.39
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ]
+      ],
+      "sibling": [
+        0.1544848146975452,
+        10.357005011350314
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "functionlog",
+      "data": "finite",
+      "margin": "array1",
+      "tight": true,
+      "rounding": false,
+      "shared": "same",
+      "reverse": false,
+      "sticky": false,
+      "projection": "rectilinear",
+      "operation": "direct",
+      "locator": "default"
+    },
+    "expected": {
+      "error": null,
+      "warnings": [],
+      "limits": [
+        [
+          0.1544848146975452,
+          10.357005011350314
+        ],
+        [
+          0.1544848146975452,
+          10.357005011350314
+        ]
+      ],
+      "stale": {
+        "x": false,
+        "y": false
+      },
+      "tight": true,
+      "trace": [
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "y",
+          [
+            -0.19,
+            8.39
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "callback",
+          "sibling",
+          "x",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ],
+        [
+          "forward",
+          "float64",
+          [
+            [
+              0.2
+            ],
+            [
+              8.0
+            ]
+          ]
+        ],
+        [
+          "inverse",
+          "float64",
+          [
+            [
+              0.3089696293950904
+            ],
+            [
+              20.714010022700627
+            ]
+          ]
+        ],
+        [
+          "callback",
+          "source",
+          "y",
+          [
+            0.1544848146975452,
+            10.357005011350314
+          ]
+        ]
+      ],
+      "sibling": [
+        0.1544848146975452,
+        10.357005011350314
+      ]
+    }
+  },
+  {
+    "case": {
+      "scale": "linear",
+      "data": "finite",
       "margin": 0.05,
       "tight": false,
       "rounding": false,

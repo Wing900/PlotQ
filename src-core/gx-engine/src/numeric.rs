@@ -38,3 +38,6 @@ impl Precision {
         }
     }
 }
+
+/// IEEE half storage shared by numerical transports.
+pub use half::f16 as Float16;

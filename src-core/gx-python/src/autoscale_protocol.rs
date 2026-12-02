@@ -1,4 +1,5 @@
 //! Pure autoscale stages around explicit user callbacks; no cached result state.
+mod array;
 use crate::protocol::{required, value};
 use matplotlib_gx_core::numeric::Precision;
 use matplotlib_gx_core::solve::{axis::BasicLocator, range::stages::*};
@@ -18,6 +19,24 @@ fn name(value: Precision) -> &'static str {
         Precision::F32 => "float32",
         Precision::F64 => "float64",
     }
+}
+
+fn diagnostics(
+    output: &Bound<'_, PyDict>,
+    events: &[matplotlib_gx_core::numeric::diagnostics::OperationEvent],
+) -> PyResult<()> {
+    let events = events
+        .iter()
+        .filter(|event| event.flags.bits() != 0)
+        .map(|event| {
+            (
+                event.operation,
+                event.flags.bits(),
+                event.ignored_flags.bits(),
+            )
+        })
+        .collect::<Vec<_>>();
+    output.set_item("diagnostics", events)
 }
 
 fn integer_precision(
@@ -71,6 +90,62 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
             output.set_item("replaced", result.replaced)?;
             output.set_item("minimum_defaulted", result.minimum_defaulted)?;
         }
+        "margin_array" => return array::query(py, d),
+        "margin_cast" => {
+            let storage: String = required(d, "precision")?.extract()?;
+            if let Some(integer) = integer_precision(&storage) {
+                let scalar: i128 = required(d, "value")?.extract()?;
+                if !integer.contains(scalar) {
+                    return Err(pyo3::exceptions::PyOverflowError::new_err(format!(
+                        "Python integer {scalar} out of bounds for {storage}"
+                    )));
+                }
+                output.set_item("value", scalar)?;
+                output.set_item("diagnostics", Vec::<(&str, u8, u8)>::new())?;
+            } else {
+                let result = matplotlib_gx_core::numeric::diagnostics::cast_float(
+                    required(d, "value")?.extract()?,
+                    precision(&storage)?,
+                );
+                output.set_item("value", result.value)?;
+                output.set_item("diagnostics", [("cast", result.flags.bits(), 0_u8)])?;
+            }
+        }
+        "margin_difference" => {
+            let python_integer = d
+                .get_item("python_integer_input")?
+                .map(|v| v.extract::<bool>())
+                .transpose()?
+                .unwrap_or(false);
+            if python_integer {
+                let scalar = matplotlib_gx_core::solve::range::margin_integer::python_difference(
+                    required(d, "limits")?.extract()?,
+                )
+                .ok_or_else(|| value("integer subtraction overflow"))?;
+                output.set_item("value", scalar)?;
+                output.set_item("diagnostics", Vec::<(&str, u8, u8)>::new())?;
+                return Ok(output);
+            }
+            let input: String = required(d, "input_precision")?.extract()?;
+            if let Some(integer) = integer_precision(&input) {
+                let (value, flags) = integer.difference_status(required(d, "limits")?.extract()?);
+                output.set_item("value", value)?;
+                output.set_item("diagnostics", [("scalar subtract", flags.bits(), 0_u8)])?;
+            } else {
+                let pair = limits()?;
+                let result = matplotlib_gx_core::numeric::diagnostics::binary(
+                    matplotlib_gx_core::numeric::diagnostics::BinaryOperation::Subtract,
+                    precision(&input)?,
+                    pair[1],
+                    pair[0],
+                );
+                output.set_item("value", result.value)?;
+                output.set_item(
+                    "diagnostics",
+                    [("scalar subtract", result.flags.bits(), 0_u8)],
+                )?;
+            }
+        }
         "margin" => {
             let input: String = required(d, "input_precision")?.extract()?;
             let arithmetic: String = required(d, "arithmetic_precision")?.extract()?;
@@ -91,7 +166,7 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                         )));
                     }
                     use matplotlib_gx_core::solve::range::margin_integer::{
-                        integer_margin, python_integer_margin,
+                        integer_margin_status, python_integer_margin,
                     };
                     if python_input && !weak {
                         let difference =
@@ -111,7 +186,10 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                         python_integer_margin(pair, margin)
                             .ok_or_else(|| value("integer margin overflow"))?
                     } else {
-                        integer_margin(pair, margin, integer, arithmetic_integer)
+                        let computed =
+                            integer_margin_status(pair, margin, integer, arithmetic_integer);
+                        diagnostics(&output, &computed.diagnostics)?;
+                        computed.limits
                     };
                     output.set_item("limits", expanded)?;
                     output.set_item(
@@ -125,13 +203,16 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                     output.set_item("finite_delta", true)?;
                     return Ok(output);
                 }
-                let difference = if python_input {
-                    matplotlib_gx_core::solve::range::margin_integer::python_difference(pair)
-                        .ok_or_else(|| value("integer subtraction overflow"))?
+                let (difference, difference_flags) = if python_input {
+                    (
+                        matplotlib_gx_core::solve::range::margin_integer::python_difference(pair)
+                            .ok_or_else(|| value("integer subtraction overflow"))?,
+                        matplotlib_gx_core::numeric::diagnostics::ErrorFlags::NONE,
+                    )
                 } else {
-                    integer.difference(pair)
+                    integer.difference_status(pair)
                 };
-                let expanded = scaled_margin_difference(
+                let mut expanded = scaled_margin_difference(
                     pair.map(|v| v as f64),
                     difference as f64,
                     required(d, "margin")?.extract()?,
@@ -139,7 +220,9 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                     precision(&arithmetic)?,
                     zero_nonfinite,
                 );
+                expanded.diagnostics[0].flags = difference_flags;
                 if zero_nonfinite && !expanded.finite_delta {
+                    diagnostics(&output, &expanded.diagnostics)?;
                     output.set_item("limits", pair)?;
                     output.set_item("precision", if python_input { "object" } else { &input })?;
                     output.set_item("finite_delta", false)?;
@@ -155,6 +238,7 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                     zero_nonfinite,
                 )
             };
+            diagnostics(&output, &result.diagnostics)?;
             output.set_item("limits", result.limits)?;
             output.set_item("precision", name(result.precision))?;
             output.set_item("finite_delta", result.finite_delta)?;
@@ -184,6 +268,7 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                     scale.inverse_data(margin.limits[1]).map_err(value)?,
                 ]
             };
+            diagnostics(&output, &margin.diagnostics)?;
             output.set_item("limits", result)?;
             output.set_item("finite_delta", margin.finite_delta)?;
         }

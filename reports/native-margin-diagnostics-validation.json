@@ -1,0 +1,18 @@
+{
+  "status": "margin operation event integration validated; other range and transform stages remain pending",
+  "numpy": "2.5.4",
+  "source_scalar_cases": 2137,
+  "static_autoscale_regression": 584,
+  "static_view_margin3d_float_stage_regression": 300,
+  "core_range_tests": 9,
+  "strict_core_cpu_clippy": "passed",
+  "wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-numeric-diagnostics\\reviewed-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "779c78ee1c2737a532882123e718eea9c1bc54e19383a852a022bdc7428666df"
+  },
+  "fixture_sha256": "78f3ffbebcdc2ee688c9c650dd8967c20e2e965334c0f0646c6c5c4722c2f480",
+  "static_view_margin3d_regression": 300,
+  "static_range_setter_regression": 888,
+  "native_mutable_array_max_bridge_calls": 2,
+  "resize_array_length": 4096
+}

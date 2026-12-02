@@ -1,6 +1,9 @@
 //! Reusable autoscale stages for shared summaries and explicit callback boundaries.
 
 use crate::numeric::Precision;
+use crate::numeric::diagnostics::{
+    BinaryOperation, ErrorFlags, OperationEvent, binary, cast_float,
+};
 
 /// Finite shared data endpoints, or None when an explicit empty view must remain.
 pub fn shared_limits(intervals: &[[f64; 2]], explicit_view: bool) -> Option<[f64; 2]> {
@@ -87,6 +90,8 @@ pub struct ScaledMargin {
     pub precision: Precision,
     /// Whether the original delta was finite, before zero-delta substitution.
     pub finite_delta: bool,
+    /// Source scalar operations and conversion statuses, in publication order.
+    pub diagnostics: [OperationEvent; 8],
 }
 
 /// Expand with explicit floating promotion and optional nonfinite-delta substitution.
@@ -98,15 +103,17 @@ pub fn scaled_margin_typed(
     arithmetic: Precision,
     zero_nonfinite: bool,
 ) -> ScaledMargin {
-    let difference = input.round(limits[1] - limits[0]);
-    scaled_margin_difference(
+    let difference = binary(BinaryOperation::Subtract, input, limits[1], limits[0]);
+    let mut result = scaled_margin_difference(
         limits,
-        difference,
+        difference.value,
         margin,
         input,
         arithmetic,
         zero_nonfinite,
-    )
+    );
+    result.diagnostics[0].flags = difference.flags;
+    result
 }
 
 /// Expand after an already-rounded subtraction, including integer transform results.
@@ -118,19 +125,47 @@ pub fn scaled_margin_difference(
     arithmetic: Precision,
     zero_nonfinite: bool,
 ) -> ScaledMargin {
-    let delta = arithmetic.round(arithmetic.round(difference) * arithmetic.round(margin));
-    let finite_delta = delta.is_finite();
+    let difference_cast = cast_float(difference, arithmetic);
+    let margin_cast = cast_float(margin, arithmetic);
+    let computed_delta = binary(
+        BinaryOperation::Multiply,
+        arithmetic,
+        difference_cast.value,
+        margin_cast.value,
+    );
+    let finite_delta = computed_delta.value.is_finite();
     let (delta, precision) = if finite_delta || !zero_nonfinite {
-        (delta, arithmetic)
+        (computed_delta.value, arithmetic)
     } else {
         (0., input)
     };
+    let lower_cast = cast_float(limits[0], precision);
+    let lower = binary(
+        BinaryOperation::Subtract,
+        precision,
+        lower_cast.value,
+        delta,
+    );
+    let upper_cast = cast_float(limits[1], precision);
+    let upper = binary(BinaryOperation::Add, precision, upper_cast.value, delta);
+    let event = |operation, flags| OperationEvent {
+        operation,
+        flags,
+        ignored_flags: ErrorFlags::NONE,
+    };
     ScaledMargin {
-        limits: [
-            precision.round(precision.round(limits[0]) - delta),
-            precision.round(precision.round(limits[1]) + delta),
-        ],
+        limits: [lower.value, upper.value],
         precision,
         finite_delta,
+        diagnostics: [
+            event("scalar subtract", ErrorFlags::NONE),
+            event("cast", difference_cast.flags),
+            event("cast", margin_cast.flags),
+            event("scalar multiply", computed_delta.flags),
+            event("cast", lower_cast.flags),
+            event("scalar subtract", lower.flags),
+            event("cast", upper_cast.flags),
+            event("scalar add", upper.flags),
+        ],
     }
 }

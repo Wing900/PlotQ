@@ -29,6 +29,9 @@ def cases():
     for locator, data, rounding in itertools.product(['date', 'category', 'multiple', 'linear', 'symlog', 'custom'], ['finite', 'single'], [False, True]):
         yield dict(scale='linear', data=data, margin=.05, tight=False, rounding=rounding,
                    shared='same', reverse=False, sticky=True, projection='rectilinear', operation='direct', locator=locator)
+    for scale, margin in itertools.product(scales, ['array0','array1']):
+        yield dict(scale=scale, data='finite', margin=margin, tight=True, rounding=False,
+                   shared='same', reverse=False, sticky=False, projection='rectilinear', operation='direct', locator='default')
     for scale, shared in itertools.product(scales, ['', 'same', 'cross']):
         yield dict(scale=scale, data='finite', margin=.05, tight=False, rounding=False,
                    shared=shared, reverse=False, sticky=True, projection='rectilinear', operation='query', locator='default')
@@ -98,7 +101,7 @@ def evaluate(case, provider=False, guard=False):
             def __call__(self):
                 return []
         axes.xaxis.set_major_locator(UserLocator())
-    margin = np.float32(.07) if case['margin'] == 'float32' else case['margin']
+    margin = np.float32(.07) if case['margin'] == 'float32' else (np.array(.07) if case['margin']=='array0' else np.array([.07]) if case['margin']=='array1' else case['margin'])
     axes.set_xmargin(margin)
     axes.set_ymargin(margin)
     if case['projection'] == '3d':

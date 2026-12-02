@@ -1,9 +1,16 @@
 """Axis range setter facade: native policies with standard unit/callback ordering."""
 import math
+import numpy as np
 from matplotlib.projections.polar import RadialLocator
 from matplotlib import _api, ticker, dates, scale as mscale
 from .facade import _scale
 from .frontend.figure_authority import authority
+
+
+def declared_limits(limits):
+    """Unbox size-one endpoint arrays for the native scalar declaration only."""
+    return [value.reshape(-1)[0] if isinstance(value,np.ndarray) and value.size==1 else value
+            for value in limits]
 
 
 def radial_zero_allowed(locator, session):
@@ -75,10 +82,10 @@ def _scale_policy(axis):
 
 
 def expand_limits(axis, limits, session, locator=None):
-    policy = _locator_policy(axis, limits, session, locator)
+    policy = _locator_policy(axis, declared_limits(limits), session, locator)
     if callable(policy):
         return policy(*limits)
-    result = session.query_limits(dict(operation='expand', limits=limits, locator=policy))
+    result = session.query_limits(dict(operation='expand', limits=declared_limits(limits), locator=policy))
     if result['warning'] == 'positive':
         _api.warn_external('Data has no positive values, and therefore cannot be log-scaled.')
     elif result['warning'] == 'probability':
@@ -114,7 +121,7 @@ def set_lim(axis, v0, v1, *, emit=True, auto):
     if scale is None:
         limits = axis.limit_range_for_scale(*limits)
         scale = dict(kind='linear')
-    v0, v1 = session.query_limits(dict(operation='finalize', limits=limits, scale=scale,
+    v0, v1 = session.query_limits(dict(operation='finalize', limits=declared_limits(limits), scale=scale,
                                       minpos=axis.get_minpos(), reversed=reversed_axis))['limits']
     axis.set_view_interval(v0, v1, ignore=True)
     for shared in axis._get_shared_axes():
