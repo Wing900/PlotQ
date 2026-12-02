@@ -1,0 +1,85 @@
+{
+  "python": "3.12.1",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "locales": [
+    "C",
+    "Chinese (Simplified)_China.936",
+    "en_US.UTF-8",
+    "de_DE.UTF-8",
+    "fr_FR.UTF-8"
+  ],
+  "encode": 3625,
+  "decode": 8695,
+  "fixtures": {
+    "encode_reference.rs": "2a824e0934928b46915c5ece3b3bf767f7d0586feaea688e74cdd5956949ef6f",
+    "decode_reference.rs": "ec22c3f5038cc658b4f5d29f7131ce914c201d0314b87f8297027f4c977c0a2b"
+  },
+  "nul": [
+    {
+      "operation": "encode",
+      "input": [
+        0
+      ],
+      "error": "ValueError",
+      "message": "embedded null character"
+    },
+    {
+      "operation": "encode",
+      "input": [
+        65,
+        0,
+        66
+      ],
+      "error": "ValueError",
+      "message": "embedded null character"
+    },
+    {
+      "operation": "encode",
+      "input": [
+        65,
+        0,
+        128512
+      ],
+      "error": "ValueError",
+      "message": "embedded null character"
+    },
+    {
+      "operation": "encode",
+      "input": [
+        65,
+        0,
+        55296
+      ],
+      "error": "ValueError",
+      "message": "embedded null character"
+    },
+    {
+      "operation": "decode",
+      "input": [
+        0
+      ],
+      "error": "ValueError",
+      "message": "embedded null byte"
+    },
+    {
+      "operation": "decode",
+      "input": [
+        65,
+        0,
+        66
+      ],
+      "error": "ValueError",
+      "message": "embedded null byte"
+    },
+    {
+      "operation": "decode",
+      "input": [
+        255,
+        0
+      ],
+      "error": "ValueError",
+      "message": "embedded null byte"
+    }
+  ],
+  "scope": "Independent CPython locale C-API transport; no GX runtime imported"
+}

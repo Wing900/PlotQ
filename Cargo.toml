@@ -2,6 +2,7 @@
 members = [
     "src-core/gx-engine",
     "src-core/gx-numeric-runtime",
+    "src-core/gx-locale-runtime",
     "src-core/gx-python",
     "experiments/2026-11-10-line2d",
     "experiments/2026-11-10-wgpu-probe",
