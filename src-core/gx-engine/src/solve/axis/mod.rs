@@ -17,6 +17,9 @@
 mod budget;
 pub use budget::TickBudget;
 
+mod logit;
+pub use logit::{LogitInterval, LogitLocator};
+
 mod symmetric;
 pub use symmetric::{AsinhLocator, SymmetricalLogLocator};
 
