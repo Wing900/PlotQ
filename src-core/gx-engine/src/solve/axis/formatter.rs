@@ -155,7 +155,39 @@ impl ScalarFormatter {
         })
     }
 
-    fn compute_offset(&self, locations: &[f64], view: AxisRange) -> Result<f64, AxisError> {
+    /// Solve numeric state and render with explicit locale/math declarations.
+    pub fn format_presented(
+        &self,
+        locations: &[f64],
+        view: AxisRange,
+        presentation: &super::NumberPresentation<'_>,
+    ) -> Result<FormattedTicks, AxisError> {
+        let mut output = self.format(locations, view)?;
+        output.labels = output
+            .labels
+            .iter()
+            .map(|s| presentation.label(s))
+            .collect();
+        if !locations.is_empty() {
+            output.offset =
+                self.present_offset(output.offset_value, output.order_of_magnitude, presentation)?;
+        }
+        Ok(output)
+    }
+
+    pub(super) fn fix_minus(&self, text: String) -> String {
+        if self.unicode_minus {
+            text.replace('-', "−")
+        } else {
+            text
+        }
+    }
+
+    pub(super) fn compute_offset(
+        &self,
+        locations: &[f64],
+        view: AxisRange,
+    ) -> Result<f64, AxisError> {
         let (vmin, vmax) = view.sorted();
         let mut visible_min = f64::INFINITY;
         let mut visible_max = f64::NEG_INFINITY;
@@ -272,7 +304,7 @@ impl ScalarFormatter {
         }
     }
 
-    fn format_labels(
+    pub(super) fn format_labels(
         &self,
         locations: &[f64],
         view: AxisRange,
@@ -381,7 +413,7 @@ impl ScalarFormatter {
         Ok(text)
     }
 
-    fn format_data(&self, value: f64) -> Result<String, AxisError> {
+    pub(super) fn format_data(&self, value: f64) -> Result<String, AxisError> {
         if !value.is_finite() || value == 0.0 {
             return Err(AxisError::NumericLimit {
                 operation: "offset text",

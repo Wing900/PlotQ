@@ -13,6 +13,7 @@ mod locator;
 
 pub use super::budget::TickBudget as LogTickBudget;
 pub use formatter::{LogFormatter, LogFormatterSciNotation, LogLabelStyle};
+pub(super) use formatter::general_six;
 pub use locator::{LogLocator, LogSubs};
 
 use super::AxisError;

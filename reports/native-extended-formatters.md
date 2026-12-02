@@ -1,0 +1,36 @@
+# Native formatter extension (partial C4 / C7)
+
+2026-12-03. Adds independent native engineering-prefix and logit labels, shared
+scalar offset/precision reuse, explicit locale grouping and MathText/TeX numeric
+presentation, and percent/brace numeric template parsing. No Python ticker or
+string-formatting implementation is called by these native solvers.
+
+CPU query_axis publishes formatter_state separately from labels. Scalar/Eng
+set_locs publishes offset, _orderOfMagnitude and _format only for nonempty locs;
+Log publishes coefficient selection; Logit publishes selected minor locations.
+The explicit offset operation consumes current_offset/current_order and does
+not reselect numerical state when view limits change. Query state stays pure.
+Only IndexLocator consumes its data interval; empty Axes data bounds no longer
+invalidate unrelated locator requests.
+
+Independent official Matplotlib 3.11.2 fixtures cover 2680 declarations and 19440
+exact labels, offset strings, and state. Scalar locales include repeated and
+terminated grouping, comma escaping, Unicode minus and TeX. Template fixtures
+cover precision, signs, alignment, exponent spelling, nested position precision,
+integer position bases, conversions and field-only Unicode-minus replacement.
+The frozen-fixture actual CPU wheel check and strict core Clippy pass; evidence
+records wheel/source identity without claiming a clean integration checkout.
+
+Remaining compatibility work before enabling the pending tick source recipes:
+- Typed FixedLocator inputs and integer values beyond f64 exact range; float32/
+  float16 repr and decimal input semantics. value_type metadata currently preserves
+  float64 versus Python-float repr only; it is not full typed data ownership.
+- Full template error categories, non-C locale n formatting, extended numeric
+  attributes and all format-language corner cases; current fixtures establish
+  the listed tested syntax, not complete Python formatting equivalence.
+- Existing Scalar state across empty set_locs and direct single-value queries,
+  Eng inherited locale mutations, and all mutable locator/formatter setters.
+- dates/category/units builtin domains and draw-side grammar for Logit/Eng text.
+
+C4/C7 remain incomplete. These CPU/wheel checks do not establish full product
+cutover or the end-to-end GPU-completion performance gate.

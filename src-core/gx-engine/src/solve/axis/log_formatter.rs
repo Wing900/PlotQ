@@ -84,6 +84,21 @@ impl LogFormatterSciNotation {
         self.format_kind(locations, view, LogLabelStyle::Scientific, true)
     }
 
+    /// Coefficients published by standard `set_locs`; None disables filtering.
+    pub fn sublabels(&self, view: AxisRange) -> Result<Option<Vec<f64>>, AxisError> {
+        Ok(match self.selection(view)? {
+            Selection::Unfiltered => None,
+            Selection::Powers => Some(vec![1.0]),
+            Selection::Subset(values) => Some(values),
+            Selection::Integers(last) => {
+                let count = LogTickBudget::count(last, "log coefficient state")?;
+                let mut values = self.budget.reserve(count, "log coefficient state")?;
+                values.extend((1..=count as usize).map(|v| v as f64));
+                Some(values)
+            }
+        })
+    }
+
     fn format_kind(
         &self,
         locations: &[f64],
@@ -265,7 +280,7 @@ fn trim_fraction(value: &str) -> &str {
 
 // Python's %g uses six significant digits and an exponent with a sign and at
 // least two digits. Round first, then choose fixed/scientific representation.
-fn general_six(value: f64) -> String {
+pub(in crate::solve::axis) fn general_six(value: f64) -> String {
     let scientific = format!("{value:.5e}");
     let (mantissa, exponent) = scientific.split_once('e').unwrap_or((&scientific, "0"));
     let exponent: i32 = exponent.parse().unwrap_or(0);

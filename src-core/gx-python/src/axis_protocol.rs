@@ -20,19 +20,25 @@ pub(crate) fn query<'py>(
 ) -> PyResult<Bound<'py, PyDict>> {
     let view_pair: (f64, f64) = required(decl, "view")?.extract()?;
     let view = range(view_pair)?;
-    let data = range(field!(decl, "data", view_pair))?;
     let budget = TickBudget {
         max_ticks: field!(decl, "max_ticks", None::<usize>),
     };
     let space: usize = field!(decl, "tick_space", 9);
     let locator = required(decl, "locator")?.cast_into::<PyDict>()?;
+    let locator_kind: String = required(&locator, "kind")?.extract()?;
+    let data = if locator_kind == "index" {
+        range(field!(decl, "data", view_pair))?
+    } else {
+        view
+    };
     let locations = locate(&locator, view, data, space, budget)?;
     let formatter = required(decl, "formatter")?.cast_into::<PyDict>()?;
-    let (labels, offset) = format(&formatter, &locations, view, budget)?;
+    let (labels, offset, state) = format(&formatter, &locations, view, budget)?;
     let output = PyDict::new(py);
     output.set_item("locations", locations)?;
     output.set_item("labels", labels)?;
     output.set_item("offset", offset)?;
+    output.set_item("formatter_state", state)?;
     Ok(output)
 }
 fn locate(
@@ -165,16 +171,40 @@ fn locate(
         ))),
     }
 }
-fn format(
-    d: &Bound<'_, PyDict>,
+fn format<'py>(
+    d: &Bound<'py, PyDict>,
     locations: &[f64],
     view: AxisRange,
     budget: TickBudget,
-) -> PyResult<(Vec<String>, String)> {
+) -> PyResult<(Vec<String>, String, Bound<'py, PyDict>)> {
     let kind: String = required(d, "kind")?.extract()?;
+    let state = PyDict::new(d.py());
+    state.set_item("_locs", locations)?;
     let offset: String = field!(d, "offset", String::new());
     let unicode: bool = field!(d, "unicode_minus", true);
     let labels = match kind.as_str() {
+        "format_str" | "str_method" => {
+            let template: String = required(d, "format")?.extract()?;
+            let value_type: String = field!(d, "value_type", String::from("float64"));
+            let prefix = if value_type.starts_with("python_") {
+                String::new()
+            } else {
+                format!("np.{value_type}")
+            };
+            locations
+                .iter()
+                .enumerate()
+                .map(|(pos, &x)| {
+                    let label = if kind == "format_str" {
+                        percent_template(&template, x, &prefix)
+                    } else {
+                        brace_template(&template, x, pos, &prefix, unicode)
+                    }
+                    .map_err(value)?;
+                    Ok(label)
+                })
+                .collect::<PyResult<Vec<_>>>()?
+        }
         "null" => PlainFormatter::Null
             .format(locations, view, budget)
             .map_err(value)?,
@@ -198,14 +228,35 @@ fn format(
             .map_err(value)?
         }
         "scalar" => {
-            if field!(d, "use_locale", false)
-                || field!(d, "math_text", false)
-                || field!(d, "use_tex", false)
-            {
-                return Err(value(
-                    "scalar locale/math declaration is not implemented yet",
-                ));
-            }
+            let locale = d
+                .get_item("locale")?
+                .map(|v| v.cast_into::<PyDict>())
+                .transpose()?;
+            let decimal: String = match &locale {
+                Some(v) => field!(v, "decimal_point", String::from(".")),
+                None => String::from("."),
+            };
+            let thousands: String = match &locale {
+                Some(v) => field!(v, "thousands_sep", String::new()),
+                None => String::new(),
+            };
+            let grouping: Vec<u8> = match &locale {
+                Some(v) => field!(v, "grouping", Vec::new()),
+                None => Vec::new(),
+            };
+            let presentation = NumberPresentation {
+                math_text: field!(d, "math_text", false),
+                use_tex: field!(d, "use_tex", false),
+                locale: if field!(d, "use_locale", false) {
+                    Some(NumericLocale {
+                        decimal_point: &decimal,
+                        thousands_sep: &thousands,
+                        grouping: &grouping,
+                    })
+                } else {
+                    None
+                },
+            };
             let mut f = ScalarFormatter::new();
             let mode: String = field!(d, "offset_mode", String::from("auto"));
             f.set_use_offset(match mode.as_str() {
@@ -219,8 +270,89 @@ fn format(
             f.set_power_limits(field!(d, "power_limits", (-5, 6)));
             f.set_offset_threshold(field!(d, "offset_threshold", 4));
             f.set_unicode_minus(unicode);
-            let result = f.format(locations, view).map_err(value)?;
-            return Ok((result.labels().to_vec(), result.offset().to_owned()));
+            let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "offset" {
+                let text = if locations.is_empty() {
+                    String::new()
+                } else {
+                    f.present_offset(
+                        field!(d, "current_offset", 0.0),
+                        field!(d, "current_order", 0),
+                        &presentation,
+                    )
+                    .map_err(value)?
+                };
+                return Ok((Vec::new(), text, PyDict::new(d.py())));
+            }
+            let result = f
+                .format_presented(locations, view, &presentation)
+                .map_err(value)?;
+            if !locations.is_empty() {
+                state.set_item("offset", result.offset_value())?;
+                state.set_item("_orderOfMagnitude", result.order_of_magnitude())?;
+                state.set_item("_format", presentation.format_string(result.decimals()))?;
+            }
+            return Ok((result.labels().to_vec(), result.offset().to_owned(), state));
+        }
+        "engineering" => {
+            let unit: String = field!(d, "unit", String::new());
+            let separator: String = field!(d, "separator", String::from(" "));
+            let mode: String = field!(d, "offset_mode", String::from("disabled"));
+            let f = EngineeringFormatter {
+                unit: &unit,
+                separator: &separator,
+                places: field!(d, "places", None),
+                math_text: field!(d, "math_text", false) || field!(d, "use_tex", false),
+                unicode_minus: unicode,
+                offset_threshold: field!(d, "offset_threshold", 4),
+                offset_mode: match mode.as_str() {
+                    "auto" => OffsetMode::Auto,
+                    "disabled" => OffsetMode::Disabled,
+                    "fixed" => OffsetMode::Fixed(required(d, "offset_value")?.extract()?),
+                    _ => return Err(value("invalid engineering offset mode")),
+                },
+            };
+            let operation: String = field!(d, "operation", String::from("set_locs"));
+            if operation == "offset" {
+                let text = if locations.is_empty() {
+                    String::new()
+                } else {
+                    f.present_offset(
+                        field!(d, "current_offset", 0.0),
+                        field!(d, "current_order", 0),
+                    )
+                    .map_err(value)?
+                };
+                return Ok((Vec::new(), text, PyDict::new(d.py())));
+            }
+            let result = f.format(locations, view, budget).map_err(value)?;
+            if !locations.is_empty() {
+                state.set_item("offset", result.offset_value)?;
+                state.set_item("_orderOfMagnitude", result.order_of_magnitude)?;
+                let fmt = format!("%1.{}f", result.decimals);
+                state.set_item(
+                    "_format",
+                    if f.math_text {
+                        format!("$\\mathdefault{{{fmt}}}$")
+                    } else {
+                        fmt
+                    },
+                )?;
+            }
+            return Ok((result.labels, result.offset, state));
+        }
+        "logit" => {
+            let half: String = field!(d, "one_half", String::from(r"\frac{1}{2}"));
+            let f = LogitFormatter {
+                use_overline: field!(d, "use_overline", false),
+                one_half: &half,
+                minor: field!(d, "minor", false),
+                minor_threshold: field!(d, "minor_threshold", 25),
+                minor_number: field!(d, "minor_number", 6),
+            };
+            let result = f.format(locations, budget).map_err(value)?;
+            state.set_item("_labelled", result.labelled)?;
+            result.labels
         }
         "log" | "log_exponent" | "log_mathtext" | "log_scientific" => {
             let style = match kind.as_str() {
@@ -243,6 +375,7 @@ fn format(
             policy
                 .set_min_exponent(field!(d, "min_exponent", 0.0))
                 .map_err(value)?;
+            state.set_item("_sublabels", policy.sublabels(view).map_err(value)?)?;
             f.format(locations, view).map_err(value)?
         }
         _ => {
@@ -251,5 +384,5 @@ fn format(
             )));
         }
     };
-    Ok((labels, offset))
+    Ok((labels, offset, state))
 }

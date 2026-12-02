@@ -1,0 +1,569 @@
+//! Native numeric format specifications shared by percent and brace templates.
+use super::AxisError;
+
+fn invalid() -> AxisError {
+    AxisError::InvalidParameter {
+        name: "numeric format specification",
+    }
+}
+fn trim(mut s: String) -> String {
+    if s.contains('.') {
+        while s.ends_with('0') {
+            s.pop();
+        }
+        if s.ends_with('.') {
+            s.pop();
+        }
+    }
+    s
+}
+fn exponent(s: String, uppercase: bool) -> String {
+    let Some((mantissa, e)) = s.split_once('e') else {
+        return if uppercase { s.to_uppercase() } else { s };
+    };
+    let e = e.parse::<i32>().unwrap_or(0);
+    format!("{mantissa}{}{e:+03}", if uppercase { 'E' } else { 'e' })
+}
+fn general(
+    x: f64,
+    precision: usize,
+    alternative: bool,
+    uppercase: bool,
+    default_kind: bool,
+) -> String {
+    let precision = precision.max(1);
+    let scientific = format!("{:.*e}", precision - 1, x);
+    let (mantissa, e) = scientific.split_once('e').unwrap_or((&scientific, "0"));
+    let e = e.parse::<i32>().unwrap_or(0);
+    if e < -4 || e >= precision as i32 - i32::from(default_kind) {
+        let mantissa = if alternative {
+            if precision == 1 {
+                format!("{mantissa}.")
+            } else {
+                mantissa.to_owned()
+            }
+        } else {
+            trim(mantissa.to_owned())
+        };
+        format!("{mantissa}{}{e:+03}", if uppercase { 'E' } else { 'e' })
+    } else {
+        let decimals = (precision as i32 - 1 - e).max(0) as usize;
+        let fixed = format!("{x:.decimals$}");
+        if alternative {
+            if decimals == 0 {
+                format!("{fixed}.")
+            } else {
+                fixed
+            }
+        } else {
+            trim(fixed)
+        }
+    }
+}
+/// Python-compatible shortest representation of a float input.
+pub fn float_repr(x: f64) -> String {
+    if x.is_nan() {
+        return "nan".into();
+    }
+    if x.is_infinite() {
+        return if x.is_sign_negative() { "-inf" } else { "inf" }.into();
+    }
+    if x == 0.0 {
+        return if x.is_sign_negative() { "-0.0" } else { "0.0" }.into();
+    }
+    if x.abs() < 1e-4 || x.abs() >= 1e16 {
+        exponent(format!("{x:e}"), false)
+    } else {
+        let s = x.to_string();
+        if s.contains('.') { s } else { format!("{s}.0") }
+    }
+}
+
+#[derive(Clone, Debug)]
+struct Spec {
+    fill: char,
+    align: char,
+    sign: char,
+    negative_zero: bool,
+    alternative: bool,
+    zero: bool,
+    width: usize,
+    group: Option<char>,
+    precision: Option<usize>,
+    kind: char,
+}
+impl Spec {
+    fn parse(text: &str) -> Result<Self, AxisError> {
+        let c: Vec<_> = text.chars().collect();
+        let mut i = 0;
+        let mut s = Self {
+            fill: ' ',
+            align: '>',
+            sign: '-',
+            negative_zero: false,
+            alternative: false,
+            zero: false,
+            width: 0,
+            group: None,
+            precision: None,
+            kind: '\0',
+        };
+        if c.len() > 1 && "<>=^".contains(c[1]) {
+            s.fill = c[0];
+            s.align = c[1];
+            i = 2;
+        } else if c.first().is_some_and(|x| "<>=^".contains(*x)) {
+            s.align = c[0];
+            i = 1;
+        }
+        if c.get(i).is_some_and(|x| "+- ".contains(*x)) {
+            s.sign = c[i];
+            i += 1;
+        }
+        if c.get(i) == Some(&'z') {
+            s.negative_zero = true;
+            i += 1;
+        }
+        if c.get(i) == Some(&'#') {
+            s.alternative = true;
+            i += 1;
+        }
+        if c.get(i) == Some(&'0') {
+            s.zero = true;
+            if s.fill == ' ' {
+                s.fill = '0';
+                if s.align == '>' {
+                    s.align = '=';
+                }
+            }
+            i += 1;
+        }
+        let start = i;
+        while c.get(i).is_some_and(char::is_ascii_digit) {
+            i += 1;
+        }
+        if i > start {
+            s.width = c[start..i]
+                .iter()
+                .collect::<String>()
+                .parse()
+                .map_err(|_| invalid())?;
+        }
+        if c.get(i).is_some_and(|x| ",_".contains(*x)) {
+            s.group = Some(c[i]);
+            i += 1;
+        }
+        if c.get(i) == Some(&'.') {
+            i += 1;
+            let start = i;
+            while c.get(i).is_some_and(char::is_ascii_digit) {
+                i += 1;
+            }
+            if start == i {
+                return Err(invalid());
+            }
+            s.precision = Some(
+                c[start..i]
+                    .iter()
+                    .collect::<String>()
+                    .parse()
+                    .map_err(|_| invalid())?,
+            );
+        }
+        if let Some(kind) = c.get(i) {
+            s.kind = *kind;
+            i += 1;
+        }
+        if i != c.len() {
+            return Err(invalid());
+        }
+        Ok(s)
+    }
+    fn pad(&self, body: String, sign: &str, prefix: &str) -> Result<String, AxisError> {
+        let length = body.chars().count() + sign.chars().count() + prefix.chars().count();
+        let count = self.width.saturating_sub(length);
+        let mut padding = String::new();
+        padding
+            .try_reserve(
+                count
+                    .checked_mul(self.fill.len_utf8())
+                    .ok_or_else(invalid)?,
+            )
+            .map_err(|_| AxisError::Allocation {
+                operation: "formatted label padding",
+            })?;
+        padding.extend(std::iter::repeat_n(self.fill, count));
+        Ok(match self.align {
+            '<' => format!("{sign}{prefix}{body}{padding}"),
+            '=' => format!("{sign}{prefix}{padding}{body}"),
+            '^' => {
+                let left = count / 2 * self.fill.len_utf8();
+                format!(
+                    "{}{sign}{prefix}{body}{}",
+                    &padding[..left],
+                    &padding[left..]
+                )
+            }
+            _ => format!("{padding}{sign}{prefix}{body}"),
+        })
+    }
+}
+fn grouped(text: &str, separator: char, size: usize) -> String {
+    let boundary = text.find(['.', 'e', 'E', '%']).unwrap_or(text.len());
+    let integer = &text[..boundary];
+    let mut out = String::new();
+    for (i, c) in integer.chars().enumerate() {
+        if i > 0 && (integer.len() - i).is_multiple_of(size) {
+            out.push(separator);
+        }
+        out.push(c);
+    }
+    out.push_str(&text[boundary..]);
+    out
+}
+/// Format a float or an integer position using Python's numeric mini-language.
+pub fn format_number(
+    value: f64,
+    integer: Option<usize>,
+    specification: &str,
+) -> Result<String, AxisError> {
+    let spec = Spec::parse(specification)?;
+    let mut negative = value.is_sign_negative();
+    let magnitude = value.abs();
+    let mut prefix = "";
+    let mut body = match spec.kind {
+        'b' | 'o' | 'x' | 'X' | 'd' | 'c' if integer.is_some() => {
+            if spec.precision.is_some() || spec.negative_zero {
+                return Err(invalid());
+            }
+            let n = integer.ok_or_else(invalid)?;
+            if spec.alternative {
+                prefix = match spec.kind {
+                    'b' => "0b",
+                    'o' => "0o",
+                    'x' => "0x",
+                    'X' => "0X",
+                    _ => "",
+                };
+            }
+            match spec.kind {
+                'b' => format!("{n:b}"),
+                'o' => format!("{n:o}"),
+                'x' => format!("{n:x}"),
+                'X' => format!("{n:X}"),
+                'c' => char::from_u32(n.try_into().map_err(|_| invalid())?)
+                    .ok_or_else(invalid)?
+                    .to_string(),
+                _ => n.to_string(),
+            }
+        }
+        '\0' if integer.is_some() && spec.precision.is_none() => {
+            integer.ok_or_else(invalid)?.to_string()
+        }
+        'f' | 'F' | '%' => {
+            let n = if spec.kind == '%' {
+                magnitude * 100.0
+            } else {
+                magnitude
+            };
+            let p = spec.precision.unwrap_or(6);
+            let mut s = format!("{n:.p$}");
+            if spec.alternative && p == 0 {
+                s.push('.');
+            }
+            if spec.kind == '%' {
+                s.push('%');
+            }
+            if spec.kind == 'F' {
+                s.make_ascii_uppercase();
+            }
+            s
+        }
+        'e' | 'E' => {
+            let p = spec.precision.unwrap_or(6);
+            let s = format!("{magnitude:.p$e}");
+            let s = if spec.alternative && p == 0 {
+                s.replacen('e', ".e", 1)
+            } else {
+                s
+            };
+            exponent(s, spec.kind == 'E')
+        }
+        'g' | 'G' | 'n' => general(
+            magnitude,
+            spec.precision.unwrap_or(6),
+            spec.alternative,
+            spec.kind == 'G',
+            false,
+        ),
+        '\0' => match spec.precision {
+            None => float_repr(magnitude),
+            Some(p) => {
+                let mut s = general(magnitude, p, spec.alternative, false, true);
+                if !s.contains(['.', 'e']) {
+                    s.push_str(".0");
+                }
+                s
+            }
+        },
+        _ => return Err(invalid()),
+    };
+    if magnitude.is_nan() {
+        negative = false;
+    }
+    if spec.negative_zero && body.chars().all(|c| "0.%eE+-".contains(c)) {
+        negative = false;
+    }
+    let sign = if negative {
+        "-"
+    } else {
+        match spec.sign {
+            '+' => "+",
+            ' ' => " ",
+            _ => "",
+        }
+    };
+    if let Some(separator) = spec.group {
+        let base = matches!(spec.kind, 'b' | 'o' | 'x' | 'X');
+        if base && separator == ',' {
+            return Err(invalid());
+        }
+        if spec.zero && spec.align == '=' {
+            let width = spec.width.saturating_sub(sign.len() + prefix.len());
+            while grouped(&body, separator, if base { 4 } else { 3 }).len() < width {
+                body.insert(0, '0');
+            }
+        }
+        body = grouped(&body, separator, if base { 4 } else { 3 });
+    }
+    spec.pad(body, sign, prefix)
+}
+
+fn string_format(text: &str, specification: &str) -> Result<String, AxisError> {
+    let mut spec = Spec::parse(specification)?;
+    if !matches!(spec.kind, '\0' | 's')
+        || spec.sign != '-'
+        || spec.alternative
+        || spec.negative_zero
+        || spec.align == '='
+        || spec.group.is_some()
+    {
+        return Err(invalid());
+    }
+    // Strings default to left alignment, including with a zero fill flag.
+    if !specification.contains(['<', '>', '^']) {
+        spec.align = '<';
+    }
+    let text = match spec.precision {
+        Some(p) => text.chars().take(p).collect(),
+        None => text.to_owned(),
+    };
+    spec.pad(text, "", "")
+}
+/// Render a StrMethodFormatter template using numeric x and integer pos inputs.
+pub fn brace_template(
+    template: &str,
+    x: f64,
+    pos: usize,
+    repr_prefix: &str,
+    unicode_minus: bool,
+) -> Result<String, AxisError> {
+    brace_level(template, x, pos, repr_prefix, unicode_minus, 0)
+}
+fn brace_level(
+    template: &str,
+    x: f64,
+    pos: usize,
+    repr_prefix: &str,
+    unicode_minus: bool,
+    depth: usize,
+) -> Result<String, AxisError> {
+    if depth > 2 {
+        return Err(invalid());
+    }
+    let mut out = String::new();
+    let mut chars = template.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c == '{' {
+            if chars.peek() == Some(&'{') {
+                chars.next();
+                out.push('{');
+                continue;
+            }
+            let mut field = String::new();
+            let mut nested = 0;
+            let mut closed = false;
+            for c in chars.by_ref() {
+                if c == '}' && nested == 0 {
+                    closed = true;
+                    break;
+                }
+                if c == '{' {
+                    nested += 1;
+                } else if c == '}' {
+                    nested -= 1;
+                }
+                field.push(c);
+            }
+            if !closed {
+                return Err(invalid());
+            }
+            let (name, spec) = field.split_once(':').unwrap_or((&field, ""));
+            let (name, conversion) = name
+                .split_once('!')
+                .map_or((name, None), |(a, b)| (a, Some(b)));
+            let (root, attribute) = name.split_once('.').unwrap_or((name, ""));
+            let (mut number, mut integer) = match root {
+                "x" => (x, None),
+                "pos" => (pos as f64, Some(pos)),
+                _ => return Err(invalid()),
+            };
+            match attribute {
+                "" | "real" => {}
+                "imag" => {
+                    number = 0.0;
+                    integer = integer.map(|_| 0);
+                }
+                "numerator" if integer.is_some() => {}
+                "denominator" if integer.is_some() => {
+                    number = 1.0;
+                    integer = Some(1);
+                }
+                _ => return Err(invalid()),
+            }
+            let spec = brace_level(spec, x, pos, repr_prefix, unicode_minus, depth + 1)?;
+            let rendered = if let Some(conversion) = conversion {
+                if !matches!(conversion, "s" | "r" | "a") {
+                    return Err(invalid());
+                }
+                let raw = integer.map_or_else(|| float_repr(number), |n| n.to_string());
+                let raw = if integer.is_none() && conversion != "s" && !repr_prefix.is_empty() {
+                    format!("{repr_prefix}({raw})")
+                } else {
+                    raw
+                };
+                string_format(&raw, &spec)?
+            } else {
+                format_number(number, integer, &spec)?
+            };
+            out.push_str(&if unicode_minus {
+                rendered.replace('-', "−")
+            } else {
+                rendered
+            });
+        } else if c == '}' {
+            if chars.next() != Some('}') {
+                return Err(invalid());
+            }
+            out.push('}');
+        } else {
+            out.push(c);
+        }
+    }
+    Ok(out)
+}
+/// Render an old-style percent template with its single floating-point argument.
+pub fn percent_template(template: &str, x: f64, repr_prefix: &str) -> Result<String, AxisError> {
+    let mut out = String::new();
+    let mut used = false;
+    let mut chars = template.chars().peekable();
+    while let Some(c) = chars.next() {
+        if c != '%' {
+            out.push(c);
+            continue;
+        }
+        if chars.peek() == Some(&'%') {
+            chars.next();
+            out.push('%');
+            continue;
+        }
+        if used {
+            return Err(invalid());
+        }
+        used = true;
+        let mut flags = String::new();
+        while chars.peek().is_some_and(|c| "#0- +".contains(*c)) {
+            flags.push(chars.next().ok_or_else(invalid)?);
+        }
+        let mut width = String::new();
+        while chars.peek().is_some_and(char::is_ascii_digit) {
+            width.push(chars.next().ok_or_else(invalid)?);
+        }
+        let mut precision = String::new();
+        if chars.peek() == Some(&'.') {
+            chars.next();
+            while chars.peek().is_some_and(char::is_ascii_digit) {
+                precision.push(chars.next().ok_or_else(invalid)?);
+            }
+            if precision.is_empty() {
+                precision.push('0');
+            }
+        } else {
+            precision = String::from("none");
+        }
+        if chars.peek().is_some_and(|c| "hlL".contains(*c)) {
+            chars.next();
+        }
+        let kind = chars.next().ok_or_else(invalid)?;
+        let left = flags.contains('-');
+        let sign = if flags.contains('+') {
+            "+"
+        } else if flags.contains(' ') {
+            " "
+        } else {
+            ""
+        };
+        let alternative = if flags.contains('#') { "#" } else { "" };
+        let zero = if flags.contains('0') && !left {
+            "0"
+        } else {
+            ""
+        };
+        let align = if left { "<" } else { "" };
+        let p = if precision == "none" {
+            String::new()
+        } else {
+            format!(".{precision}")
+        };
+        let rendered = match kind {
+            's' | 'r' | 'a' => {
+                let raw = float_repr(x);
+                let raw = if kind != 's' && !repr_prefix.is_empty() {
+                    format!("{repr_prefix}({raw})")
+                } else {
+                    raw
+                };
+                string_format(&raw, &format!("{}{width}{p}", if left { "<" } else { ">" }))?
+            }
+            'd' | 'i' | 'u' => {
+                if !x.is_finite() {
+                    return Err(invalid());
+                }
+                let magnitude = format!("{:.0}", x.abs().trunc());
+                let digits = if precision == "none" {
+                    0
+                } else {
+                    precision.parse::<usize>().map_err(|_| invalid())?
+                };
+                let body = format!(
+                    "{}{}",
+                    "0".repeat(digits.saturating_sub(magnitude.len())),
+                    magnitude
+                );
+                let s = Spec::parse(&format!("{align}{sign}{zero}{width}"))?;
+                s.pad(body, if x.trunc() < 0.0 { "-" } else { sign }, "")?
+            }
+            'f' | 'F' | 'e' | 'E' | 'g' | 'G' => format_number(
+                x,
+                None,
+                &format!("{align}{sign}{alternative}{zero}{width}{p}{kind}"),
+            )?,
+            _ => return Err(invalid()),
+        };
+        out.push_str(&rendered);
+    }
+    if !used {
+        return Err(invalid());
+    }
+    Ok(out)
+}

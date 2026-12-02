@@ -1,0 +1,22 @@
+{
+  "scope": "Integration wheel contains concurrent uncommitted modules; no clean checkout identity claimed. Source hashes are current formatter sources (post-build rustfmt only).",
+  "cases": 2680,
+  "labels": 19440,
+  "offset_state_checks": true,
+  "wheel_sha256": "cf8af64fd25da9df8a2ea7e38c17497a76c5b96deb4a1045bc2d29512c7d3fc6",
+  "binary_sha256": "7802cfde15ed239c16bb9287a7913b4d38d90d92e2d4f49259cbb1a016f81020",
+  "files": {
+    "src-core/gx-engine/src/solve/axis/engineering.rs": "21d713618040d09ecdaf961719164ece1ff1d4685773d8e2ae70338acd3d2a12",
+    "src-core/gx-engine/src/solve/axis/logit_formatter.rs": "c70184a2adf2bb011553b29deec1f32d878c066ece6ff7f5529f2944f686910a",
+    "src-core/gx-engine/src/solve/axis/presentation.rs": "4c4de13a4cc36a6b32af9c40955b86fbab7435e16a882715b670e4014b7f2cd5",
+    "src-core/gx-engine/src/solve/axis/format_string.rs": "cea75540de5a246eb84bf5940f86f5048f907ca825f7667638a90922216f48cc",
+    "src-core/gx-engine/src/solve/axis/formatter.rs": "39417613ba05cbdaade5cdd5e9003ce6e234d9d5d4ce5e7e38f2a7199b5717b8",
+    "src-core/gx-engine/src/solve/axis/log_formatter.rs": "04f1489f15a459b937e378f68013c00f3de83a7c47720d11669cad1f66bcb351",
+    "src-core/gx-engine/src/solve/axis/log.rs": "98e8f874be2ba8237e7b4dd7843f345f8f9355592a091a7da73f6dbcc217fee7",
+    "src-core/gx-engine/src/solve/axis/mod.rs": "2effc232a32c49f026159e5502ae2913bc34ed804dc842395c14d3b7613b693f",
+    "src-core/gx-python/src/axis_protocol.rs": "dc038ed238f65212e208e8df396af658580ddab88629d3f2b66cf2930d0a7886",
+    "tools/extended_formatter_oracle.py": "c368a9cb0b4a62307cbb12c4fbd06f6e277eb7e982c7eac73bc3302ff255c0a1",
+    "tests/python/native_extended_formatters.py": "dccfcc8a4a738491719a1703d0411162ed4363bb2c9bf3cf2d660b19061e0449",
+    "tests/fixtures/extended-formatter-oracle/cases.json": "d6ed813f60c0498f5bd411d2510e5cbacec6bf094fb05b37d6dcae04cb933a8b"
+  }
+}

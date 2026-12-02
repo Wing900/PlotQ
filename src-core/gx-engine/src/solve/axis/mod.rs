@@ -22,6 +22,14 @@ pub use plain_formatter::{PercentFormatter, PlainFormatter};
 
 mod logit;
 pub use logit::{LogitInterval, LogitLocator};
+mod logit_formatter;
+pub use logit_formatter::{LogitFormatter, LogitLabels};
+mod engineering;
+pub use engineering::{EngineeringFormatter, EngineeringLabels};
+mod presentation;
+pub use presentation::{NumberPresentation, NumericLocale};
+mod format_string;
+pub use format_string::{brace_template, percent_template};
 
 mod symmetric;
 pub use symmetric::{AsinhLocator, SymmetricalLogLocator};
