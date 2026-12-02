@@ -73,6 +73,9 @@ mod window;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_unary, module)?)?;
+    module.add_function(wrap_pyfunction!(numeric_operations::numeric_binary, module)?)?;
+    module.add_function(wrap_pyfunction!(numeric_operations::numeric_weak_operand, module)?)?;
+    module.add_function(wrap_pyfunction!(numeric_operations::numeric_cast, module)?)?;
     module.add_class::<bindings::LineSession>()?;
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;

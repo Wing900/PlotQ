@@ -33,14 +33,14 @@ def get_proj(axes):
     owner = authority(axes.get_figure(root=True))
     owner.view(axes, 'scene3d')
     axis_objects = (axes.xaxis, axes.yaxis, axes.zaxis)
-    scales = [_scale(axis) for axis in axis_objects]
+    # Each source axis transform publishes its numeric events before the next
+    # axis reads limits. Projection consumes the already transformed declarations.
+    scales = [dict(kind='user_transformed') for _ in axis_objects]
     limits = []
-    for name, axis, scale in zip('xyz', axis_objects, scales):
+    for name, axis in zip('xyz', axis_objects):
+        transform = axis.get_transform()
         values = getattr(axes, 'get_'+name+'lim3d')()
-        if scale['kind'] == 'user_transformed':
-            # Explicit user extension callback; built-in transforms stay native.
-            values = transform_values(axis.get_transform(), values)
-        limits.append(values)
+        limits.append(transform_values(transform, values))
     query = owner.session.query_standard_camera(dict(
         limits=limits, scales=scales,
         normalized_box_aspect=axes._box_aspect, vertical_axis=axes._vertical_axis,

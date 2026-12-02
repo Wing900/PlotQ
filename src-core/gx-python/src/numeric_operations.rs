@@ -62,3 +62,139 @@ pub(crate) fn numeric_unary<'py>(
         None => Err(error("unary stage requires floating ndarray storage")),
     }
 }
+
+fn precision(value: &str) -> PyResult<Precision> {
+    match value {
+        "float16" => Ok(Precision::F16),
+        "float32" => Ok(Precision::F32),
+        "float64" => Ok(Precision::F64),
+        _ => Err(error("numeric stage requires floating result dtype")),
+    }
+}
+
+/// Publish weak-scalar overflow before the array operation starts.
+#[pyfunction]
+pub(crate) fn numeric_weak_operand(value: f64, dtype: &str) -> PyResult<(f64, Event)> {
+    let result = matplotlib_gx_core::numeric::diagnostics::weak_operand(value, precision(dtype)?);
+    Ok((result.value, ("cast", result.flags.bits(), 0)))
+}
+
+/// Evaluate one broadcast array operation with shared native IEEE diagnostics.
+#[pyfunction]
+pub(crate) fn numeric_binary<'py>(
+    py: Python<'py>,
+    left: &Bound<'py, PyAny>,
+    right: &Bound<'py, PyAny>,
+    dtype: &str,
+    operation: &str,
+) -> PyResult<Query<'py>> {
+    use matplotlib_gx_core::numeric::diagnostics::{self, BinaryOperation, ErrorFlags};
+    let p = precision(dtype)?;
+    let (operation, name) = match operation {
+        "divide" => (BinaryOperation::Divide, "divide"),
+        "multiply" => (BinaryOperation::Multiply, "multiply"),
+        _ => return Err(error("unsupported numeric array operation")),
+    };
+    let mut lhs = Vec::new();
+    let left = numeric_array::visit(left, |v| {
+        lhs.push(v.arithmetic_float());
+        Ok(())
+    })?;
+    let mut rhs = Vec::new();
+    let right = numeric_array::visit(right, |v| {
+        rhs.push(v.arithmetic_float());
+        Ok(())
+    })?;
+    if left.shape != right.shape {
+        return Err(error("numeric operands must have declared broadcast shape"));
+    }
+    let mut flags = ErrorFlags::NONE;
+    for (value, operand) in lhs.iter_mut().zip(rhs) {
+        let result = diagnostics::binary(operation, p, *value, operand);
+        *value = result.value;
+        flags = flags.union(result.flags);
+    }
+    macro_rules! output {
+        ($values:expr) => {{
+            let result = ArrayD::from_shape_vec(IxDyn(&left.shape), $values).map_err(error)?;
+            Ok((result.into_pyarray(py).into_any(), (name, flags.bits(), 0)))
+        }};
+    }
+    match p {
+        Precision::F16 => output!(lhs.into_iter().map(Float16::from_f64).collect()),
+        Precision::F32 => output!(lhs.into_iter().map(|v| v as f32).collect()),
+        Precision::F64 => output!(lhs),
+    }
+}
+
+/// Cast one ufunc preparation operand, retaining copied-buffer callback semantics.
+/// This entry handles widening/same-type arithmetic promotion; no fallback cast.
+#[pyfunction]
+#[pyo3(signature = (data, dtype, scalar=false))]
+pub(crate) fn numeric_cast<'py>(
+    py: Python<'py>,
+    data: &Bound<'py, PyAny>,
+    dtype: &str,
+    scalar: bool,
+) -> PyResult<Query<'py>> {
+    use matplotlib_gx_core::numeric::{
+        diagnostics::{self, ErrorFlags},
+        float_storage, half_storage,
+    };
+    let p = precision(dtype)?;
+    let mut half = Vec::new();
+    let mut single = Vec::new();
+    let mut double = Vec::new();
+    let mut flags = ErrorFlags::NONE;
+    let declaration = numeric_array::visit(data, |value| {
+        match p {
+            Precision::F64 => double.push(match value {
+                Scalar::Single(value) => {
+                    let result = float_storage::cast_single(value);
+                    if !scalar {
+                        flags = flags.union(result.flags);
+                    }
+                    result.value
+                }
+                Scalar::Half(value) if scalar => {
+                    float_storage::cast_single(f32::from_bits(half_storage::expand(
+                        value.to_bits(),
+                    )))
+                    .value
+                }
+                _ => value.arithmetic_float(),
+            }),
+            Precision::F32 => single.push(match value {
+                Scalar::Half(value) => f32::from_bits(half_storage::expand(value.to_bits())),
+                Scalar::Single(value) => value,
+                Scalar::Integer(value) => value as f32,
+                Scalar::Double(_) => return Err(error("numeric cast requires widening promotion")),
+            }),
+            Precision::F16 => half.push(match value {
+                Scalar::Half(value) => value,
+                Scalar::Integer(value) => {
+                    let cast = diagnostics::cast_float(value as f64, p);
+                    flags = flags.union(cast.flags);
+                    Float16::from_f64(cast.value)
+                }
+                _ => return Err(error("numeric cast requires widening promotion")),
+            }),
+        }
+        Ok(())
+    })?;
+    macro_rules! output {
+        ($values:expr) => {{
+            let result =
+                ArrayD::from_shape_vec(IxDyn(&declaration.shape), $values).map_err(error)?;
+            Ok((
+                result.into_pyarray(py).into_any(),
+                ("cast", flags.bits(), 0),
+            ))
+        }};
+    }
+    match p {
+        Precision::F16 => output!(half),
+        Precision::F32 => output!(single),
+        Precision::F64 => output!(double),
+    }
+}

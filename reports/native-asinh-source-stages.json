@@ -1,0 +1,34 @@
+{
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-scale-stages\\scalar-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "f747b750b861956ea123204b7522644f1ecbe3501119561dd247098612c96468",
+  "source": {
+    "python/matplotlib_gx/frontend/scale_stages.py": "1737b00ecd43fb47c647b48cbfd90c97f3c5c4e768b4f1141d64e36d237af67e",
+    "python/matplotlib_gx/frontend/scale_transforms.py": "bc11fb8d3a7397029b97214c0e5d2e1c674b843cb78c6fbb7f8dcbc0c7b6c605",
+    "python/matplotlib_gx/frontend/numeric_diagnostics.py": "66dd1e194ef20c2fa02ee52ed5bd0772670f0b9f23d19c88cd31a7f691afc553",
+    "python/matplotlib_gx/facade.py": "a26f84ba1fa97489dbfc9f56f894b060c1c85dd2568325fe497d9e859a16ab2e",
+    "src-core/gx-python/src/numeric_operations.rs": "a73a4806f33788bbffba42e6bfe823cd283df8d89def9ec2dba298cb8061e370",
+    "src-core/gx-python/src/numeric_array.rs": "9e08dbf677f111ab5116b23c08465a9580acd5256e063f75e149d53fbe7a1763",
+    "src-core/gx-python/src/lib.rs": "d3e964a0bc8fe064925f1aa4b7d025e06687990bfc999e32fc0e0b289e76ae43",
+    "python/matplotlib_gx/_native.pyi": "3794cc54111a362bd3de278a0b2baca11f33a86243caa4f9daf21f0eb3ef90a1",
+    "src-core/gx-engine/src/numeric/float_storage.rs": "c8ac369e97b814adb9acb40a30e160b9ef7cc51c50811131f7981f19bcf27db0",
+    "src-core/gx-engine/src/numeric/diagnostics.rs": "1e46c9973872ef934ef7e8592e72edb7540705c26ca8cf05d810273bbb092514",
+    "src-core/gx-engine/src/numeric.rs": "541253f55cdd25466b718bd434eda0289b8eeb3f4e54f50aabbedf2ca08a326e",
+    "src-core/gx-engine/src/color/affine.rs": "ccb92b273320f1425149b16acf31ced4acbb56c9008126ffe7d4ffc6c5763347",
+    "tools/scale_stage_oracle.py": "8396293b9cb22372c5f219b949061f49b2aaccd3bc91d2d39b78d537b0fe019b",
+    "tools/scale_stage_callback_oracle.py": "53c7151d467890f71fcc7f5998eb6bb8de912f1264bdccf117adbfbd41b75b08",
+    "tools/scale_stage_camera_oracle.py": "ac7d01c10c8afa7da6bc296c0f47b6909b1f4ee083aa4aaeb15ccd0953498ba6",
+    "tests/fixtures/scale-stages.json": "2514fc11c3b3f2dfad6df1672f2c08ca043c38474b591116b7410e7b8e408c6f",
+    "tests/fixtures/scale-stage-callbacks.json": "e366957d64111ee7e1902b0ab8c8e23d1ca472f44e1f6885267faed0dca561c8",
+    "tests/fixtures/scale-stage-camera.json": "8264a3588b26303d30e37c24e71323adf7b12371ff28ef69488e689937b6368c",
+    "tests/python/native_scale_stages.py": "aac4b1d50e9584cc4d4d09843a7757e56ba60b7815a258b50a5f1b26c2daab0f"
+  },
+  "cases": {
+    "source_stages": 1764,
+    "callbacks": 96,
+    "standard_camera": 4,
+    "overrides": 720,
+    "actual_callers": 180,
+    "publisher": 50
+  },
+  "scope": "Plain Asinh stages; shared transport foundation must be committed separately. Shared files require precise staging."
+}

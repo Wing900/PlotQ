@@ -12,7 +12,7 @@ def local_policy(ignored_flags):
     return np.errstate(**{key: 'ignore' for bit, key, _ in _ERRORS if ignored_flags & bit})
 
 
-def publish(events):
+def publish(events, *, policy=None):
     """Publish ordered (operation, raw flags, locally ignored flags) declarations.
 
     Each operation snapshots policy before its first notification, matching NumPy.
@@ -26,13 +26,16 @@ def publish(events):
             continue
         if ignored:
             with local_policy(ignored):
-                _publish_operation(operation, flags)
+                selected = None if policy is None else dict(policy, **{
+                    key: 'ignore' for bit, key, _ in _ERRORS if ignored & bit})
+                _publish_operation(operation, flags, policy=selected)
         else:
-            _publish_operation(operation, flags)
+            _publish_operation(operation, flags, policy=policy)
 
 
-def _publish_operation(operation, flags):
-    policy, callback = np.geterr(), np.geterrcall()
+def _publish_operation(operation, flags, *, policy=None):
+    policy = np.geterr() if policy is None else policy
+    callback = np.geterrcall()
     for bit, key, description in _ERRORS:
         if not flags & bit:
             continue

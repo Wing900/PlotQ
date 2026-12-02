@@ -6,14 +6,14 @@ from .. import _native
 def _declaration(transform, *, masked_input=False):
     from matplotlib import scale, transforms
     spec = dict(vmin=None, vmax=None, clip=False, masked_input=masked_input)
-    if type(transform) is scale.LogTransform:
-        spec.update(kind='log_base', base=transform.base, nonpositive_clip=transform._clip)
-    elif type(transform) is scale.SymmetricalLogTransform:
+    if type(transform) in (scale.LogTransform, scale.InvertedLogTransform):
+        spec.update(kind='log_base', base=transform.base, nonpositive_clip=getattr(transform, '_clip', True))
+    elif type(transform) in (scale.SymmetricalLogTransform, scale.InvertedSymmetricalLogTransform):
         spec.update(kind='symlog', base=transform.base, threshold=transform.linthresh, scale=transform.linscale)
-    elif type(transform) is scale.AsinhTransform:
+    elif type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform):
         spec.update(kind='asinh', width=transform.linear_width)
-    elif type(transform) is scale.LogitTransform:
-        spec.update(kind='logit', nonpositive_clip=transform._clip)
+    elif type(transform) in (scale.LogitTransform, scale.LogisticTransform):
+        spec.update(kind='logit', nonpositive_clip=getattr(transform, '_clip', getattr(transform, '_nonpositive', 'mask') == 'clip'))
     elif type(transform) is transforms.IdentityTransform:
         spec.update(kind='scaled_identity')
     else:
@@ -39,7 +39,10 @@ def _known(transform):
 
 def declaration(transform, *, masked_input=False):
     """A whole-transform declaration requires no active instance-owned hooks."""
-    from matplotlib import transforms
+    from matplotlib import scale, transforms
+    if type(transform) in (scale.InvertedLogTransform, scale.InvertedSymmetricalLogTransform,
+                          scale.InvertedAsinhTransform, scale.LogisticTransform):
+        return None
     hooks = ('transform',) if type(transform) is transforms.IdentityTransform else (
         'transform', 'transform_non_affine', 'transform_affine', 'get_affine')
     if any(name in vars(transform) for name in hooks):
@@ -53,14 +56,11 @@ def _native_non_affine(transform, values):
     inverse = type(transform) in (scale.InvertedLogTransform,
         scale.InvertedSymmetricalLogTransform, scale.InvertedAsinhTransform,
         scale.LogisticTransform)
-    if inverse:
-        # Existing inverse declaration conversion. SymLog construction still
-        # computes constants; direct inverse parameter decoding is tracked next.
-        # Instance hooks run at the actual inverse/threshold source boundary.
-        forward = type(transform).inverted(transform)
-    else:
-        forward = transform
-    spec = _declaration(forward, masked_input=masked)
+    if (type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform)
+            and not masked and not isinstance(transform.linear_width, np.ma.MaskedArray)):
+        from .scale_stages import asinh
+        return asinh(transform, values, inverse=inverse)
+    spec = _declaration(transform, masked_input=masked)
     if (type(transform) is scale.InvertedSymmetricalLogTransform
             and 'inverted' in vars(transform)):
         spec['inverse_linear_boundary'] = apply(transform.inverted(), transform.linthresh)
