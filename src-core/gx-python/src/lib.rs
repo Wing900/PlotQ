@@ -12,6 +12,8 @@ mod composition;
 #[cfg(feature = "render")]
 mod composition_scene;
 #[cfg(feature = "render")]
+mod figure_inputs;
+#[cfg(feature = "render")]
 mod fills;
 #[cfg(feature = "render")]
 mod images;

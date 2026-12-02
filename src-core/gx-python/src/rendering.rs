@@ -282,6 +282,60 @@ impl FigureRenderer {
     ) -> PyResult<Bound<'py, PyDict>> {
         self.draw_frame_impl(py, Some(lines), description)
     }
+    fn transition_views(
+        &mut self,
+        removed: Vec<(u64, u32, u64)>,
+        kinds: Vec<String>,
+    ) -> PyResult<Vec<(u64, u32, u64)>> {
+        self.ensure_open()?;
+        crate::figure_inputs::transition(&mut self.composition, removed, kinds)
+    }
+    fn allocate_views(&mut self, kinds: Vec<String>) -> PyResult<Vec<(u64, u32, u64)>> {
+        self.ensure_open()?;
+        crate::figure_inputs::allocate(&mut self.composition, kinds)
+    }
+    fn release_views(&mut self, ids: Vec<(u64, u32, u64)>) -> PyResult<()> {
+        self.ensure_open()?;
+        crate::figure_inputs::release(&mut self.composition, ids)
+    }
+    fn create_range_input(
+        &mut self,
+        expected_revision: u64,
+        declaration: &Bound<'_, PyDict>,
+    ) -> PyResult<(u64, u32, u64)> {
+        self.ensure_open()?;
+        crate::figure_inputs::create_range(&mut self.composition, expected_revision, declaration)
+    }
+    fn update_range_input(
+        &mut self,
+        expected_revision: u64,
+        id: (u64, u32, u64),
+        declaration: &Bound<'_, PyDict>,
+    ) -> PyResult<u64> {
+        self.ensure_open()?;
+        crate::figure_inputs::update_range(
+            &mut self.composition,
+            expected_revision,
+            id,
+            declaration,
+        )
+    }
+    fn update_range_data(
+        &mut self,
+        expected_revision: u64,
+        declarations: &Bound<'_, pyo3::types::PyList>,
+    ) -> PyResult<u64> {
+        self.ensure_open()?;
+        crate::figure_inputs::update_data(&mut self.composition, expected_revision, declarations)
+    }
+    fn query_range_input<'py>(
+        &self,
+        py: Python<'py>,
+        id: (u64, u32, u64),
+    ) -> PyResult<Bound<'py, PyDict>> {
+        self.ensure_open()?;
+        crate::figure_inputs::query_range(&self.composition, py, id)
+    }
     fn composition_identity<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
         self.ensure_open()?;
         let result = PyDict::new(py);
@@ -289,7 +343,8 @@ impl FigureRenderer {
         result.set_item("target_generation", self.composition.target_generation)?;
         result.set_item("accepted_revision", self.composition.revision)?;
         result.set_item("max_views", crate::composition::MAX_VIEWS)?;
-        result.set_item("max_slots", crate::composition::MAX_SLOTS)?;
+        result.set_item("max_slots", crate::composition::MAX_INPUTS)?;
+        result.set_item("input_revision", self.composition.inputs.revision().value())?;
         Ok(result)
     }
     fn readback_rgba<'py>(&mut self, py: Python<'py>) -> PyResult<Bound<'py, PyArray3<u8>>> {
@@ -364,6 +419,7 @@ impl FigureRenderer {
     fn close(&mut self) {
         self.composition.scenes.clear();
         self.composition.live.clear();
+        self.composition.inputs.close();
         #[cfg(feature = "window")]
         {
             self.surface = None;

@@ -9,7 +9,7 @@ from .scene3d.scene import validate_axes as validate_axes3d
 class Composition:
     def __init__(self, native):
         identity = native.composition_identity()
-        self.registry = AxesRegistry(identity['owner'], identity['max_views'], identity['max_slots'])
+        self.registry = AxesRegistry(native, identity['owner'], identity['max_views'], identity['max_slots'])
 
     def validate(self, figure):
         validate_support(figure, axes=[ax for ax in figure.axes if ax.name != '3d'])

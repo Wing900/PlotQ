@@ -1,5 +1,9 @@
 //! Figure protocol validation and accepted view identity history; no GPU submit.
 use crate::rendering::{required, value};
+use matplotlib_gx_core::model::figure::{
+    FigureInputs, InputKind, InputMutation,
+    declarations::{Declaration, ViewDeclaration},
+};
 use matplotlib_gx_core::render::{
     backends::scene3d::Scene3d,
     chart::composition::{
@@ -18,6 +22,7 @@ use std::{
 
 pub(crate) const MAX_VIEWS: usize = 8192;
 pub(crate) const MAX_SLOTS: usize = MAX_VIEWS * 2;
+pub(crate) const MAX_INPUTS: usize = MAX_SLOTS + MAX_VIEWS * 3;
 const MAX_NODES: usize = 65536;
 const MAX_ITEMS: usize = 262144;
 static NEXT_OWNER: AtomicU64 = AtomicU64::new(1);
@@ -27,7 +32,8 @@ pub(crate) struct CompositionState {
     pub target_generation: u64,
     pub revision: u64,
     pub live: HashMap<u32, LiveView>,
-    pub generations: Vec<u64>,
+    pub inputs: FigureInputs<Declaration>,
+    legacy_id: Option<ViewId>,
     pub scenes: HashMap<ViewId, Scene3d>,
 }
 
@@ -80,7 +86,8 @@ impl CompositionState {
             target_generation: 0,
             revision: 0,
             live: HashMap::new(),
-            generations: Vec::new(),
+            inputs: FigureInputs::new(owner, MAX_INPUTS).map_err(value)?,
+            legacy_id: None,
             scenes: HashMap::new(),
         })
     }
@@ -92,13 +99,6 @@ impl CompositionState {
             .into_iter()
             .map(|entry| (entry.id.slot, entry))
             .collect();
-        for entry in self.live.values() {
-            let slot = entry.id.slot as usize;
-            if self.generations.len() <= slot {
-                self.generations.resize(slot + 1, 0);
-            }
-            self.generations[slot] = entry.id.generation;
-        }
         self.scenes.retain(|id, _| {
             self.live
                 .get(&id.slot)
@@ -108,7 +108,7 @@ impl CompositionState {
 
     /// Old ABI entries describe a complete one-view Figure through this protocol.
     pub fn wrap_legacy<'py>(
-        &self,
+        &mut self,
         py: Python<'py>,
         items: &Bound<'py, PyList>,
         kind_: ViewKind,
@@ -116,17 +116,27 @@ impl CompositionState {
         background: [u8; 4],
         dpi: f64,
     ) -> PyResult<Bound<'py, PyDict>> {
-        let generation = if let Some(entry) = self.live.get(&0).filter(|v| v.kind == kind_) {
-            entry.id.generation
+        let reusable = self.legacy_id.filter(|id| matches!(self.inputs.input(*id), Ok(Declaration::View(view)) if view.kind == kind_));
+        let view_id = if let Some(id) = reusable {
+            id
         } else {
-            self.generations
-                .first()
-                .copied()
-                .unwrap_or(0)
-                .checked_add(1)
-                .ok_or_else(|| value("view generation exhausted"))?
+            let mut changes = Vec::new();
+            if let Some(id) = self.legacy_id.filter(|id| self.inputs.input(*id).is_ok()) {
+                changes.push(InputMutation::Remove(id));
+            }
+            changes.push(InputMutation::Create {
+                kind: InputKind::View,
+                input: Declaration::View(ViewDeclaration::empty(kind_)),
+            });
+            let result = self
+                .inputs
+                .apply_batch(self.inputs.revision(), changes)
+                .map_err(value)?;
+            let id = result.created[0];
+            self.legacy_id = Some(id);
+            id
         };
-        let id = (self.owner, 0, generation);
+        let id = id_tuple(view_id);
         let kind_ = if kind_ == ViewKind::Scene3d {
             "scene3d"
         } else {
@@ -206,18 +216,9 @@ impl CompositionState {
             let d = entry.cast_into::<PyDict>()?;
             let id = view_id(&required(&d, "id")?)?;
             let kind_ = kind(&required(&d, "kind")?)?;
-            if id.slot as usize >= MAX_SLOTS {
-                return Err(value("registry slot budget exceeded"));
-            }
-            let same = self
-                .live
-                .get(&id.slot)
-                .is_some_and(|v| v.id == id && v.kind == kind_);
-            let previous = self.generations.get(id.slot as usize).copied().unwrap_or(0);
-            if !same && id.generation <= previous {
-                return Err(value(
-                    "retired/stale view generation or changed adapter kind",
-                ));
+            match self.inputs.input(id).map_err(value)? {
+                Declaration::View(view) if view.kind == kind_ => {}
+                _ => return Err(value("view declaration kind differs from native registry")),
             }
             live.push(LiveView { id, kind: kind_ });
         }

@@ -328,3 +328,119 @@ fn prepared_acknowledgement_drop_preserves_dirty_then_commit_publishes() {
         Domains::NONE
     );
 }
+
+#[test]
+fn structural_batch_rolls_back_allocations_and_removals() {
+    let mut model = model();
+    let a = add(&mut model, 1.0);
+    let b = add(&mut model, 2.0);
+    let old = model.snapshot().unwrap();
+    let invalid = ViewId { owner: 8, ..b };
+    let result = model.apply_batch(
+        model.revision(),
+        vec![
+            InputMutation::Remove(a),
+            InputMutation::Create {
+                kind: InputKind::View,
+                input: vec![3.0],
+            },
+            InputMutation::Remove(invalid),
+        ],
+    );
+    assert!(matches!(result, Err(FigureInputError::Identity(id)) if id == invalid));
+    assert_eq!(model.revision(), old.revision());
+    assert_eq!(model.snapshot().unwrap().get(a).unwrap().input(), &[1.0]);
+    let next = model
+        .apply_batch(
+            model.revision(),
+            vec![
+                InputMutation::Remove(a),
+                InputMutation::Create {
+                    kind: InputKind::View,
+                    input: vec![3.0],
+                },
+                InputMutation::Update(InputUpdate {
+                    id: b,
+                    changes: Domains::one(Domain::Data),
+                    input: vec![4.0],
+                }),
+            ],
+        )
+        .unwrap();
+    assert_eq!(next.revision.value(), old.revision().value() + 1);
+    assert_eq!(next.created[0].slot, a.slot);
+    assert_eq!(next.created[0].generation, a.generation + 1);
+    assert_eq!(
+        model
+            .snapshot()
+            .unwrap()
+            .get(b)
+            .unwrap()
+            .revisions()
+            .get(Domain::Data),
+        next.revision.value()
+    );
+}
+
+#[test]
+fn shared_range_query_tracks_native_updates_and_rejects_deleted_members() {
+    use super::declarations::*;
+    use crate::model::composition::ViewKind;
+    use crate::solve::{AxisRange, scale::Scale};
+    let mut model = FigureInputs::new(7, 4).unwrap();
+    let mut view = ViewDeclaration::empty(ViewKind::Cartesian2d);
+    view.axes[0] = AxisData::from_values([1.0, 2.0, f64::NAN], Arc::from([]));
+    let id = model
+        .create_view(model.revision(), Declaration::View(view.clone()))
+        .unwrap();
+    let group = model
+        .create_shared(
+            model.revision(),
+            SharedKind::Range,
+            Declaration::SharedRange(SharedRangeDeclaration {
+                members: vec![AxisMember {
+                    view: id,
+                    coordinate: Coordinate::X,
+                }],
+                current: AxisRange::new(0.0, 1.0).unwrap(),
+                autoscale: true,
+                explicit_view: false,
+                scale: Scale::Linear,
+                margin: 0.0,
+            }),
+        )
+        .unwrap();
+    let before = model.snapshot().unwrap();
+    assert_eq!(
+        before.query_range(group).unwrap().solution.view,
+        AxisRange::new(1.0, 2.0).unwrap()
+    );
+    assert_eq!(model.accepted_revision(), None);
+    view.axes[0] = AxisData::from_values([3.0, 4.0], Arc::from([]));
+    model
+        .update(
+            model.revision(),
+            id,
+            Domains::one(Domain::Data),
+            Declaration::View(view),
+        )
+        .unwrap();
+    assert_eq!(
+        model
+            .snapshot()
+            .unwrap()
+            .query_range(group)
+            .unwrap()
+            .solution
+            .view,
+        AxisRange::new(3.0, 4.0).unwrap()
+    );
+    assert_eq!(
+        before.query_range(group).unwrap().solution.view,
+        AxisRange::new(1.0, 2.0).unwrap()
+    );
+    model.remove(model.revision(), id).unwrap();
+    assert!(
+        matches!(model.snapshot().unwrap().query_range(group), Err(QueryError::Identity(missing)) if missing==id)
+    );
+}

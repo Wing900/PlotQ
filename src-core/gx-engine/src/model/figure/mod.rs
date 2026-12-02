@@ -6,6 +6,7 @@
 
 mod types;
 pub use types::*;
+pub mod declarations;
 
 use super::Revision;
 use std::collections::HashSet;
@@ -101,6 +102,29 @@ pub struct InputUpdate<T> {
     pub input: T,
 }
 
+/// Structural and payload changes committed as one native input transaction.
+pub enum InputMutation<T> {
+    /// Allocate an owner identity and attach its initial declaration.
+    Create {
+        /// Immutable owner category for the new identity.
+        kind: InputKind,
+        /// Initial owned declaration.
+        input: T,
+    },
+    /// Replace a currently live exact generation.
+    Update(InputUpdate<T>),
+    /// Remove a currently live exact generation.
+    Remove(ViewId),
+}
+
+/// Result of an atomic structural batch.
+pub struct BatchResult {
+    /// One revision shared by all mutations.
+    pub revision: Revision,
+    /// Identities in the same order as the Create entries in the batch.
+    pub created: Vec<ViewId>,
+}
+
 /// Bounded native input registry with generation-safe view/shared identities.
 /// `T` is an application declaration enum; immutable payloads can themselves
 /// contain Arc-owned data arrays, preserving O(1) snapshots for large datasets.
@@ -139,6 +163,11 @@ impl<T> FigureInputs<T> {
     /// Input revision of the last accepted frame, if any.
     pub fn accepted_revision(&self) -> Option<Revision> {
         self.accepted
+    }
+    /// Borrow a current declaration after owner/generation validation.
+    /// This is a synchronous input query and never changes dirty state.
+    pub fn input(&self, id: ViewId) -> Result<&T, FigureInputError> {
+        Ok(&self.record(id)?.input)
     }
     /// Declare a view, initially dirty in every domain.
     pub fn create_view(
@@ -282,6 +311,86 @@ impl<T> FigureInputs<T> {
         }
         self.revision = next;
         Ok(next)
+    }
+
+    /// Apply creation, replacement and removal atomically at one input stamp.
+    /// Metadata and Arc handles are staged without copying array payloads. This
+    /// structural path is O(registry capacity); update_batch remains the direct
+    /// path for frequent data/style changes. Returned IDs publish only on success.
+    pub fn apply_batch(
+        &mut self,
+        expected: Revision,
+        mutations: Vec<InputMutation<T>>,
+    ) -> Result<BatchResult, FigureInputError> {
+        self.ensure_open()?;
+        if expected != self.revision {
+            return Err(FigureInputError::Conflict);
+        }
+        if mutations.is_empty() {
+            return Ok(BatchResult {
+                revision: expected,
+                created: Vec::new(),
+            });
+        }
+        let next = self.next(expected)?;
+        let mut slots = Vec::new();
+        slots
+            .try_reserve(self.slots.len())
+            .map_err(|_| FigureInputError::Allocation)?;
+        for slot in &self.slots {
+            slots.push(Slot {
+                generation: slot.generation,
+                record: slot.record.as_ref().map(|record| Record {
+                    kind: record.kind,
+                    input: Arc::clone(&record.input),
+                    revisions: record.revisions,
+                    consumed: record.consumed,
+                }),
+            });
+        }
+        let mut staged = Self {
+            owner: self.owner,
+            authority: Arc::clone(&self.authority),
+            capacity: self.capacity,
+            slots,
+            revision: expected,
+            accepted: self.accepted,
+            closed: false,
+        };
+        let mut created = Vec::new();
+        created
+            .try_reserve(mutations.len())
+            .map_err(|_| FigureInputError::Allocation)?;
+        let mut seen = HashSet::new();
+        seen.try_reserve(mutations.len())
+            .map_err(|_| FigureInputError::Allocation)?;
+        for mutation in mutations {
+            // Every operation observes the batch's original stamp and writes next.
+            staged.revision = expected;
+            match mutation {
+                InputMutation::Create { kind, input } => {
+                    created.push(staged.create(expected, kind, input)?);
+                }
+                InputMutation::Update(update) => {
+                    if !seen.insert(update.id) {
+                        return Err(FigureInputError::DuplicateUpdate);
+                    }
+                    staged.update(expected, update.id, update.changes, update.input)?;
+                }
+                InputMutation::Remove(id) => {
+                    if !seen.insert(id) {
+                        return Err(FigureInputError::DuplicateUpdate);
+                    }
+                    staged.remove(expected, id)?;
+                }
+            }
+        }
+        self.slots = staged.slots;
+        self.revision = next;
+        Ok(BatchResult {
+            revision: next,
+            created,
+        })
     }
 
     /// Capture input without changing accepted versions or dirty state.
