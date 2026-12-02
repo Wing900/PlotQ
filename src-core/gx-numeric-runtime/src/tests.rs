@@ -34,7 +34,7 @@ fn single_evaluation_reports_operation_status() {
 #[test]
 #[cfg(feature = "test-hooks")]
 fn rounding_control_pending_flags_and_errno_survive_success_and_error() {
-    for mode in 0..4 {
+    for mode in 0..8 {
         for op in [1, 5, 6, 7, 8, 11, 999] {
             assert_eq!(
                 crate::ffi::verify_environment(op, mode),
@@ -52,6 +52,7 @@ fn floating_environments_are_thread_local() {
             std::thread::spawn(move || {
                 for _ in 0..100 {
                     assert_eq!(crate::ffi::verify_environment(6, mode), 0);
+                    assert_eq!(crate::ffi::verify_environment(6, mode + 4), 0);
                 }
             })
         })
@@ -110,4 +111,18 @@ fn numpy_exp2_sinh_asinh_values_and_status_match_all_source_layouts() {
         checked += 1;
     }
     assert_eq!(checked, 2250);
+}
+
+#[test]
+#[cfg(feature = "test-hooks")]
+fn test_trampoline_restores_environment_before_resuming_panic() {
+    for mode in 0..8 {
+        let outer = crate::verify_environment(mode, || {
+            let failure = std::panic::catch_unwind(|| {
+                crate::verify_environment((mode + 1) % 8, || panic!("probe unwind"));
+            });
+            assert!(failure.is_err());
+        });
+        assert_eq!(outer, 0);
+    }
 }

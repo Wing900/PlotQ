@@ -88,3 +88,4 @@ src-core/gx-numeric-runtime/tests/reference_cases.rs -text
 src-core/gx-engine/src/solve/date/format_reference.rs -text
 src-core/gx-engine/src/solve/date/zoned_reference.rs -text
 reports/native-migration-checks/f849207/*.log -text whitespace=-blank-at-eof,cr-at-eol
+src-core/gx-engine/src/numeric/transcendental/*.bin -text

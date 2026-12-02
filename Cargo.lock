@@ -979,6 +979,7 @@ dependencies = [
  "earcut",
  "glyphon",
  "half",
+ "matplotlib-gx-numeric-runtime",
  "pollster",
  "sha2",
  "swash",

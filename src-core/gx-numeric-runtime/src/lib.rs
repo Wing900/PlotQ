@@ -90,3 +90,11 @@ pub fn evaluate_f32(
 
 #[cfg(test)]
 mod tests;
+
+/// Test-only whole-adapter environment verification with synchronous execution.
+/// Restores the caller's environment before propagating a captured Rust panic.
+/// Modes select four rounding modes, with zero or divide-by-zero pending flags.
+#[cfg(feature = "test-hooks")]
+pub fn verify_environment<F: FnOnce()>(mode: u8, action: F) -> i32 {
+    ffi::verify_closure(mode, action)
+}

@@ -80,3 +80,47 @@ pub(crate) fn verify_environment(operation: u32, mode: i32) -> i32 {
     // before return; no pointers, callbacks or mutable global state are involved.
     unsafe { gx_numeric_test_environment(operation, mode) }
 }
+
+#[cfg(feature = "test-hooks")]
+pub(crate) fn verify_closure<F: FnOnce()>(mode: u8, action: F) -> i32 {
+    use std::{
+        ffi::c_void,
+        panic::{AssertUnwindSafe, catch_unwind, resume_unwind},
+    };
+    unsafe extern "C" {
+        fn gx_numeric_test_closure(
+            callback: extern "C" fn(*mut c_void),
+            context: *mut c_void,
+            mode: i32,
+        ) -> i32;
+    }
+    struct Context<F> {
+        action: Option<F>,
+        panic: Option<Box<dyn std::any::Any + Send>>,
+    }
+    extern "C" fn invoke<F: FnOnce()>(opaque: *mut c_void) {
+        // SAFETY: verify_closure keeps exactly this Context<F> alive, aligned,
+        // uniquely borrowed, and C calls synchronously once without retaining it.
+        let context = unsafe { &mut *opaque.cast::<Context<F>>() };
+        if let Some(action) = context.action.take() {
+            context.panic = catch_unwind(AssertUnwindSafe(action)).err();
+        }
+    }
+    let mut context = Context {
+        action: Some(action),
+        panic: None,
+    };
+    // SAFETY: the test-only C harness uses the synchronous trampoline above,
+    // owns its fenv_t storage, and restores the environment before returning.
+    let status = unsafe {
+        gx_numeric_test_closure(
+            invoke::<F>,
+            std::ptr::from_mut(&mut context).cast(),
+            i32::from(mode % 8),
+        )
+    };
+    if let Some(payload) = context.panic {
+        resume_unwind(payload);
+    }
+    status
+}

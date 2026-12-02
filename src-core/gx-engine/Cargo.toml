@@ -29,9 +29,10 @@ gpu-marker = ["experimental-depth"]
 # Test-only hooks that let a contract test drive a subsystem into a state the
 # product only reaches under device pressure (for example an exhausted staging
 # pool). Never enabled by a product build: the hooks bypass frame invariants.
-test-hooks = []
+test-hooks = ["matplotlib-gx-numeric-runtime/test-hooks"]
 
 [dependencies]
+matplotlib-gx-numeric-runtime = { path = "../gx-numeric-runtime" }
 half = "=2.7.1"
 earcut = { version = "=0.4.12", optional = true }
 cosmic-text = { version = "=0.19.0", optional = true }

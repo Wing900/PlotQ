@@ -41,3 +41,11 @@ impl Precision {
 
 /// IEEE half storage shared by numerical transports.
 pub use half::f16 as Float16;
+
+pub mod transcendental;
+
+/// Floating-environment independent binary16 storage conversion.
+pub mod half_storage;
+
+#[cfg(test)]
+mod half_storage_tests;

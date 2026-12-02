@@ -1,0 +1,28 @@
+{
+  "numpy": "2.5.4",
+  "operations": [
+    {
+      "operation": "exp2",
+      "scalar_cases": 65536,
+      "vector_length": 65536,
+      "vector_flags": 6,
+      "scalar_sha256": "535daf945bb17b987163380f8ad8e15734485f01e681966e1fdce69f17194d1f"
+    },
+    {
+      "operation": "sinh",
+      "scalar_cases": 65536,
+      "vector_length": 65536,
+      "vector_flags": 10,
+      "scalar_sha256": "01278ed1d9cfee7088e76ce2c5d5260c37748d8c2959582257c6e395864d173d"
+    },
+    {
+      "operation": "arcsinh",
+      "scalar_cases": 65536,
+      "vector_length": 65536,
+      "vector_flags": 4,
+      "scalar_sha256": "c243fa4d02833049a14ffcfcb12f6d669b5f0d562ccd6fe2fb69c37a8f1c19dc"
+    }
+  ],
+  "scalar_sha256": "4d2f4a673f143a1dab857e55793147169e6b12041e65cb16894ec492be5a08ab",
+  "vector_sha256": "b7b92c2b1a403464de569b5b8b561ed1568e3153b8f52e6ad82ade1fe6c783b5"
+}
