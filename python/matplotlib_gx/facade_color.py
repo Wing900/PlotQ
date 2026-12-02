@@ -20,21 +20,41 @@ def update_extremes(cmap):
 
 
 def lookup(cmap, value, alpha=None, bytes=False):
+    from .frontend.numeric_diagnostics import publish
     cmap._ensure_inited()
-    value = np.ma.asarray(value)
     data = np.asarray(np.ma.getdata(value))
-    # Native byte order is an input declaration; no data reduction occurs here.
-    if not data.dtype.isnative:
-        data = data.astype(data.dtype.newbyteorder('='))
-    opacity = np.asarray([] if alpha is None else alpha, dtype=np.float64)
-    if alpha is not None and opacity.ndim and opacity.shape != value.shape:
-        raise ValueError(f"alpha is array-like but its shape {opacity.shape} does not match that of X {value.shape}")
+    shape = data.shape
+    owner = _native.ColorTable.coordinates(data)
+    if owner.floating():
+        publish([owner.factor(cmap.N)])
+        publish([owner.multiply()])
+        publish([owner.upper_compare(cmap.N)])
+        publish([owner.upper_assign()])
+    publish([owner.over(cmap.N)])
+    # Error callbacks above may replace the input mask or the sentinel declaration.
     mask = np.ma.getmask(value)
-    source = _native.ScalarMapping.prepare(data, mask)
-    rgba, bad = source.lookup(cmap._lut, opacity, bytes)
-    # Explicit masks remain shared: MultivarColormap accumulates into this array.
-    bad = mask if source.has_mask() else bad.reshape(value.shape)
-    return rgba.reshape(value.shape + (4,)), bad
+    indices = owner.finish(mask, (cmap._i_under, cmap._i_over, cmap._i_bad))
+    bad = mask if indices.has_mask() else indices.bad()
+    lut = cmap._lut
+    table = _native.ColorTable.values(lut)
+    if bytes:
+        publish([table.multiply_bytes()])
+        publish([table.cast_bytes()])
+    colors = indices.take(table)
+    if alpha is not None:
+        opacity = np.asarray(alpha)
+        declared = _native.ColorTable.values(opacity)
+        declared.clip()
+        if bytes:
+            publish([declared.multiply_bytes()])
+        if opacity.shape not in [(), shape]:
+            raise ValueError(f"alpha is array-like but its shape {opacity.shape} does not match that of X {shape}")
+        publish([colors.alpha(declared)])
+        if bytes:
+            colors.clear_bad(table, bad)
+        else:
+            colors.clear_bad_live(lut, bad)
+    return colors.query(), bad
 
 
 def colormap_call(cmap, value, alpha=None, bytes=False):

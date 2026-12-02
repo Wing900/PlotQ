@@ -2,6 +2,7 @@
 mod bivariate;
 mod builder;
 mod composition;
+mod lookup;
 mod numeric;
 use matplotlib_gx_core::color::{
     ColorLut, Precision,
@@ -103,6 +104,15 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn coordinates(value: &Bound<'_, PyAny>) -> PyResult<lookup::LookupCoordinates> {
+        lookup::coordinates(value)
+    }
+    #[staticmethod]
+    fn values(value: &Bound<'_, PyAny>) -> PyResult<lookup::ColorValues> {
+        lookup::values(value)
+    }
+
     #[staticmethod]
     fn bivariate_image<'py>(
         py: Python<'py>,

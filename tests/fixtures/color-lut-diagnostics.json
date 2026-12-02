@@ -1,0 +1,2908 @@
+[
+  {
+    "dtype": "float16",
+    "kind": "zero_inf",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_inf",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_inf",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_inf",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "zero_inf",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scale_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scale_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "scale_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scale_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "scale_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_invalid",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_invalid",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_invalid",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_invalid",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_invalid",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "unused_lut_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "explicit_mask_nan",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "explicit_mask_nan",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "explicit_mask_nan",
+    "policy": "raise",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "explicit_mask_nan",
+    "policy": "call",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "explicit_mask_nan",
+    "policy": "log",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "large_factor",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "large_factor",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ],
+      [
+        "RuntimeWarning",
+        "overflow encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float16",
+    "kind": "large_factor",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in cast"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "large_factor",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "invalid value",
+        8
+      ],
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float16",
+    "kind": "large_factor",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ],
+      [
+        "log",
+        "Warning: overflow encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_inf",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_inf",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_inf",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_inf",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "zero_inf",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scale_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scale_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "scale_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scale_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "scale_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_invalid",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_invalid",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_invalid",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_invalid",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_invalid",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "unused_lut_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "explicit_mask_nan",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "explicit_mask_nan",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "explicit_mask_nan",
+    "policy": "raise",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "explicit_mask_nan",
+    "policy": "call",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "explicit_mask_nan",
+    "policy": "log",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "large_factor",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "large_factor",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "large_factor",
+    "policy": "raise",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "large_factor",
+    "policy": "call",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float32",
+    "kind": "large_factor",
+    "policy": "log",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_inf",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_inf",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_inf",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_inf",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "zero_inf",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scale_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scale_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "scale_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scale_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "scale_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ]
+    ],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_invalid",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_invalid",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_invalid",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "invalid value encountered in cast"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_invalid",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_invalid",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_overflow",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_overflow",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": [
+      [
+        "RuntimeWarning",
+        "overflow encountered in multiply"
+      ],
+      [
+        "RuntimeWarning",
+        "invalid value encountered in cast"
+      ]
+    ]
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_overflow",
+    "policy": "raise",
+    "events": [],
+    "error": [
+      "FloatingPointError",
+      "overflow encountered in multiply"
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_overflow",
+    "policy": "call",
+    "events": [
+      [
+        "call",
+        "overflow",
+        2
+      ],
+      [
+        "call",
+        "invalid value",
+        8
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "unused_lut_overflow",
+    "policy": "log",
+    "events": [
+      [
+        "log",
+        "Warning: overflow encountered in multiply\n"
+      ],
+      [
+        "log",
+        "Warning: invalid value encountered in cast\n"
+      ]
+    ],
+    "output": {
+      "dtype": "uint8",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0,
+          0,
+          255,
+          255
+        ],
+        [
+          0,
+          0,
+          255,
+          255
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "explicit_mask_nan",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "explicit_mask_nan",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "explicit_mask_nan",
+    "policy": "raise",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "explicit_mask_nan",
+    "policy": "call",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "explicit_mask_nan",
+    "policy": "log",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "mask": [
+      true,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "large_factor",
+    "policy": "ignore",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "large_factor",
+    "policy": "warn",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "large_factor",
+    "policy": "raise",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "large_factor",
+    "policy": "call",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  },
+  {
+    "dtype": "float64",
+    "kind": "large_factor",
+    "policy": "log",
+    "events": [],
+    "output": {
+      "dtype": "float64",
+      "shape": [
+        2,
+        4
+      ],
+      "values": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "mask": [
+      false,
+      false
+    ],
+    "warnings": []
+  }
+]

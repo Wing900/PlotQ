@@ -85,11 +85,7 @@ pub enum TypedError {
 /// Pinned NumPy float-to-uint8 conversion uses an int32 intermediate.
 /// Values outside that conversion domain (including NaN/Inf) produce zero.
 pub fn byte_cast(value: f64) -> u8 {
-    if value.is_finite() && (-2147483648. ..2147483648.).contains(&value) {
-        value.trunc() as i32 as u8
-    } else {
-        0
-    }
+    integer_float_cast(value, false, 8) as u8
 }
 
 fn signed_wrap(value: i128, bits: u8) -> i128 {
@@ -164,11 +160,14 @@ impl Storage {
     }
     /// IEEE status for a real storage conversion, separate from integer wrapping.
     pub fn cast_flags(self, value: Scalar) -> ErrorFlags {
+        if let Self::Float(p) = self {
+            return diagnostics::cast_float(value.float(), p).flags;
+        }
         let Scalar::Float(value) = value else {
             return ErrorFlags::NONE;
         };
         match self {
-            Self::Float(p) => diagnostics::cast_float(value, p).flags,
+            Self::Float(_) => unreachable!("floating conversion handled above"),
             Self::Bool => ErrorFlags::NONE,
             Self::Unsigned(64) => diagnostics::cast_integer(value, IntegerCast::Unsigned64),
             Self::Signed(64) | Self::Unsigned(32) => {

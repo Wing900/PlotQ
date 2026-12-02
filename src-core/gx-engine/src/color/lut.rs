@@ -1,4 +1,5 @@
-use super::{ColorError, Precision, Sample};
+use super::{ColorError, Precision, Sample, indexing, typed::Scalar};
+use crate::numeric::diagnostics::{self, BinaryOperation};
 
 /// Float normalization and direct integer indexing have different LUT semantics.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -38,42 +39,46 @@ impl ColorLut {
         self.bins
     }
 
+    fn scaled(&self, sample: Sample) -> f64 {
+        diagnostics::binary(
+            BinaryOperation::Multiply,
+            sample.precision,
+            sample.value,
+            sample.precision.round(self.bins as f64),
+        )
+        .value
+    }
     fn invalid_float(&self, sample: Sample) -> bool {
-        sample.value.is_nan() || (self.bins == 0 && sample.value.is_infinite())
+        self.scaled(sample).is_nan()
     }
 
-    /// Resolve one sample to a regular or sentinel row.
+    /// Resolve one sample through the same typed index selector as standard queries.
     pub fn index(&self, lookup: Lookup) -> usize {
-        match lookup {
-            Lookup::Index { value, masked } => {
-                if masked {
-                    self.bins + 2
-                } else if value < 0 {
-                    self.bins
-                } else if value >= self.bins as i128 {
-                    self.bins + 1
-                } else {
-                    value as usize
-                }
-            }
+        let sentinels = [
+            self.bins as i128,
+            self.bins as i128 + 1,
+            self.bins as i128 + 2,
+        ];
+        let (value, masked, over) = match lookup {
+            Lookup::Index { value, masked } => (
+                Scalar::Integer(value),
+                masked,
+                Scalar::Integer(self.bins as i128),
+            ),
             Lookup::Normalized(sample) => {
-                if sample.masked || self.invalid_float(sample) {
-                    return self.bins + 2;
+                let threshold = sample.precision.round(self.bins as f64);
+                let mut value = self.scaled(sample);
+                if value == threshold {
+                    value = sample.precision.round(self.bins as f64 - 1.);
                 }
-                // NumPy's in-place multiplication preserves the source float dtype.
-                let mut scaled = sample.precision.round(sample.value * self.bins as f64);
-                if scaled == self.bins as f64 {
-                    scaled = self.bins as f64 - 1.;
-                }
-                if scaled < 0. {
-                    self.bins
-                } else if scaled >= self.bins as f64 {
-                    self.bins + 1
-                } else {
-                    scaled as usize
-                }
+                (
+                    Scalar::Float(value),
+                    sample.masked,
+                    Scalar::Float(threshold),
+                )
             }
-        }
+        };
+        indexing::resolve(value, masked, true, over, sentinels).0 as usize
     }
 
     /// Return straight RGBA, applying optional clipped alpha and bad-row rules.

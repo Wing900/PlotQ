@@ -1,0 +1,17 @@
+tests/python/native_color_lut_diagnostics.py (provider and gx.12 static source)
+6 groups passed in each environment (90 independent policy cases plus 5 declaration/empty/dtype boundaries)
+
+tests/python/native_color_diagnostics.py (static)
+3 groups passed
+
+tests/python/native_color_source_facade.py
+2 groups passed
+
+tests/python/native_color_empty_lut_source.py
+3 groups passed
+
+cargo test --locked -p matplotlib-gx-core --lib color:: -- --nocapture
+10 aggregate tests passed; 107 filtered out
+
+cargo clippy --locked -p matplotlib-gx-python --no-default-features -- -D warnings
+Passed
