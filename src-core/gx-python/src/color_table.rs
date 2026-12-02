@@ -1,4 +1,5 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
+mod builder;
 use matplotlib_gx_core::color::{
     ColorLut, Precision,
     table::{self, Channel, Extremes},
@@ -41,6 +42,45 @@ fn rows(array: PyReadonlyArray2<'_, f64>) -> PyResult<Vec<[f64; 4]>> {
         .collect())
 }
 
+fn channel_declaration(channel: &Bound<'_, PyDict>) -> PyResult<Channel> {
+    let samples: bool = channel
+        .get_item("samples")?
+        .ok_or_else(|| error("missing channel samples flag"))?
+        .extract()?;
+    let values = channel
+        .get_item("values")?
+        .ok_or_else(|| error("missing channel values"))?;
+    if samples {
+        let array = values.extract::<PyReadonlyArrayDyn<'_, f64>>()?;
+        Ok(Channel::Samples(array.as_array().iter().copied().collect()))
+    } else {
+        let array = values.extract::<PyReadonlyArray2<'_, f64>>()?;
+        let array = array.as_array();
+        if array.ncols() != 3 {
+            return Err(error("segment rows require x, y0 and y1"));
+        }
+        let precision = channel
+            .get_item("precision")?
+            .map(|v| v.extract::<String>())
+            .transpose()?
+            .unwrap_or_else(|| "f64".into());
+        let precision = match precision.as_str() {
+            "f16" => Precision::F16,
+            "f32" => Precision::F32,
+            "f64" => Precision::F64,
+            _ => return Err(error("invalid segment precision")),
+        };
+        Ok(Channel::Segments {
+            points: array
+                .rows()
+                .into_iter()
+                .map(|row| [row[0], row[1], row[2]])
+                .collect(),
+            precision,
+        })
+    }
+}
+
 #[pyclass(module = "matplotlib_gx._native")]
 pub(crate) struct ColorTable {
     pub(crate) lut: Arc<ColorLut>,
@@ -66,34 +106,40 @@ impl ColorTable {
         sentinels: &Bound<'_, PyDict>,
     ) -> PyResult<()> {
         let mut array = array.as_array_mut();
-        if array.ncols() != 4 || array.nrows() < 4 {
+        if array.ncols() != 4 || array.nrows() < 3 {
             return Err(error("colormap requires RGBA rows and sentinels"));
         }
         let count = array.nrows() - 3;
-        let colors: Vec<[f64; 4]> = array
+        let mut rows: Vec<[f64; 4]> = array
             .rows()
             .into_iter()
-            .take(count)
             .map(|r| [r[0], r[1], r[2], r[3]])
             .collect();
-        let table = table::listed(count, &colors, extremes(sentinels)?).map_err(error)?;
+        table::update_extremes(&mut rows, extremes(sentinels)?).map_err(error)?;
         for i in count..count + 3 {
             for j in 0..4 {
-                array[[i, j]] = table.rows()[i][j];
+                array[[i, j]] = rows[i][j];
             }
         }
         Ok(())
     }
 
     #[staticmethod]
+    #[pyo3(signature = (count, colors, sentinels=None))]
     fn listed(
         count: usize,
         colors: PyReadonlyArray2<'_, f64>,
-        sentinels: &Bound<'_, PyDict>,
+        sentinels: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<Self> {
         Ok(Self::new(
-            table::listed(count, &rows(colors)?, extremes(sentinels)?).map_err(error)?,
+            table::listed_declaration(count, &rows(colors)?, sentinels.map(extremes).transpose()?)
+                .map_err(error)?,
         ))
+    }
+
+    #[staticmethod]
+    fn segmented_builder(count: usize, gamma: f64) -> PyResult<builder::ColorTableBuilder> {
+        builder::ColorTableBuilder::new(count, gamma)
     }
 
     #[staticmethod]
@@ -105,45 +151,7 @@ impl ColorTable {
     ) -> PyResult<Self> {
         let channels: Vec<Channel> = channels
             .iter()
-            .map(|channel| {
-                let channel = channel.cast::<PyDict>()?;
-                let samples: bool = channel
-                    .get_item("samples")?
-                    .ok_or_else(|| error("missing channel samples flag"))?
-                    .extract()?;
-                let values = channel
-                    .get_item("values")?
-                    .ok_or_else(|| error("missing channel values"))?;
-                if samples {
-                    let array = values.extract::<PyReadonlyArrayDyn<'_, f64>>()?;
-                    Ok(Channel::Samples(array.as_array().iter().copied().collect()))
-                } else {
-                    let array = values.extract::<PyReadonlyArray2<'_, f64>>()?;
-                    let array = array.as_array();
-                    if array.ncols() != 3 {
-                        return Err(error("segment rows require x, y0 and y1"));
-                    }
-                    let precision = channel
-                        .get_item("precision")?
-                        .map(|v| v.extract::<String>())
-                        .transpose()?
-                        .unwrap_or_else(|| "f64".into());
-                    let precision = match precision.as_str() {
-                        "f16" => Precision::F16,
-                        "f32" => Precision::F32,
-                        "f64" => Precision::F64,
-                        _ => return Err(error("invalid segment precision")),
-                    };
-                    Ok(Channel::Segments {
-                        points: array
-                            .rows()
-                            .into_iter()
-                            .map(|row| [row[0], row[1], row[2]])
-                            .collect(),
-                        precision,
-                    })
-                }
-            })
+            .map(|channel| channel_declaration(channel.cast::<PyDict>()?))
             .collect::<PyResult<_>>()?;
         let channels: [Channel; 4] = channels
             .try_into()

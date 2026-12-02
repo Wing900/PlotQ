@@ -225,7 +225,7 @@ pub(super) fn lookup<'py>(
         })
         .collect();
     let alpha: Vec<f64> = alpha.as_array().iter().copied().collect();
-    let bad = ColorLut::bad_mask(&values).into_pyarray(py);
+    let bad = lut.bad_mask(&values).into_pyarray(py);
     let rgba = if bytes {
         let colors = lut.map_bytes(&values, &alpha).map_err(color_error)?;
         let flat = colors.into_iter().flatten().collect::<Vec<_>>();

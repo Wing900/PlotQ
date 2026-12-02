@@ -1,0 +1,8 @@
+test_custom_extremes_called_once_after_publication (__main__.EmptyLut.test_custom_extremes_called_once_after_publication) ... ok
+test_failure_stops_later_callbacks (__main__.EmptyLut.test_failure_stops_later_callbacks) ... ok
+test_fixed_oracle (__main__.EmptyLut.test_fixed_oracle) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.432s
+
+OK

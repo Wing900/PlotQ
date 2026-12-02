@@ -1,0 +1,8 @@
+test_autoscale_notifications (__main__.MultiNormSource.test_autoscale_notifications) ... ok
+test_component_numeric_guards (__main__.MultiNormSource.test_component_numeric_guards) ... ok
+test_structured_domain_errors_retained (__main__.MultiNormSource.test_structured_domain_errors_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.143s
+
+OK

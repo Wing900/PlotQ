@@ -28,9 +28,6 @@ pub enum Channel {
 
 /// NumPy linspace-equivalent sample positions, with an exact final endpoint.
 pub fn sample_positions(count: usize, gamma: f64) -> Result<Vec<f64>, ColorError> {
-    if count == 0 {
-        return Err(ColorError::LutShape);
-    }
     let mut positions = Vec::new();
     positions
         .try_reserve_exact(count)
@@ -63,7 +60,8 @@ fn channel(count: usize, gamma: f64, channel: &Channel) -> Result<Vec<f64>, Colo
                 .collect())
         }
         Channel::Segments { points, precision } => {
-            if points.is_empty()
+            if count == 0
+                || points.is_empty()
                 || points[0][0] != 0.
                 || points[points.len() - 1][0] != 1.
                 || points.windows(2).any(|pair| pair[0][0] > pair[1][0])
@@ -105,15 +103,35 @@ fn channel(count: usize, gamma: f64, channel: &Channel) -> Result<Vec<f64>, Colo
     }
 }
 
-fn finish(mut rows: Vec<[f64; 4]>, extremes: Extremes) -> Result<ColorLut, ColorError> {
-    let first = *rows.first().ok_or(ColorError::LutShape)?;
-    let last = *rows.last().ok_or(ColorError::LutShape)?;
-    rows.try_reserve_exact(3)
-        .map_err(|_| ColorError::Capacity)?;
-    rows.push(extremes.under.unwrap_or(first));
-    rows.push(extremes.over.unwrap_or(last));
-    rows.push(extremes.bad.unwrap_or([0.; 4]));
+/// Update sentinels in standard order, retaining empty-table alias behavior.
+pub fn update_extremes(rows: &mut [[f64; 4]], extremes: Extremes) -> Result<(), ColorError> {
+    let count = rows.len().checked_sub(3).ok_or(ColorError::LutShape)?;
+    rows[count] = extremes.under.unwrap_or(rows[0]);
+    rows[count + 1] = extremes.over.unwrap_or(
+        rows[if count == 0 {
+            rows.len() - 1
+        } else {
+            count - 1
+        }],
+    );
+    rows[count + 2] = extremes.bad.unwrap_or([0.; 4]);
+    Ok(())
+}
+
+fn finish(mut rows: Vec<[f64; 4]>, extremes: Option<Extremes>) -> Result<ColorLut, ColorError> {
+    if let Some(extremes) = extremes {
+        update_extremes(&mut rows, extremes)?;
+    }
     ColorLut::new(rows)
+}
+
+fn blank(count: usize, fill: f64) -> Result<Vec<[f64; 4]>, ColorError> {
+    let size = count.checked_add(3).ok_or(ColorError::Capacity)?;
+    let mut rows = Vec::new();
+    rows.try_reserve_exact(size)
+        .map_err(|_| ColorError::Capacity)?;
+    rows.resize(size, [fill; 4]);
+    Ok(rows)
 }
 
 /// Build a ListedColormap from parsed color declarations.
@@ -122,14 +140,73 @@ pub fn listed(
     colors: &[[f64; 4]],
     extremes: Extremes,
 ) -> Result<ColorLut, ColorError> {
-    if count == 0 || (colors.len() != 1 && colors.len() != count) {
+    listed_declaration(count, colors, Some(extremes))
+}
+
+/// A staged initializer may defer sentinel updates to an overridden callback.
+pub fn listed_declaration(
+    count: usize,
+    colors: &[[f64; 4]],
+    extremes: Option<Extremes>,
+) -> Result<ColorLut, ColorError> {
+    if colors.len() != 1 && colors.len() != count {
         return Err(ColorError::LutShape);
     }
-    let mut rows = Vec::new();
-    rows.try_reserve_exact(count)
-        .map_err(|_| ColorError::Capacity)?;
-    rows.extend((0..count).map(|i| colors[if colors.len() == 1 { 0 } else { i }]));
+    let mut rows = blank(count, 0.)?;
+    for (i, row) in rows[..count].iter_mut().enumerate() {
+        *row = colors[if colors.len() == 1 { 0 } else { i }];
+    }
     finish(rows, extremes)
+}
+
+/// Native initialization transaction; channels are validated before later callbacks.
+pub struct SegmentedBuilder {
+    rows: Vec<[f64; 4]>,
+    gamma: f64,
+}
+impl SegmentedBuilder {
+    /// Allocate the standard local all-one LUT, including sentinel rows.
+    pub fn new(count: usize, gamma: f64) -> Result<Self, ColorError> {
+        Ok(Self {
+            rows: blank(count, 1.)?,
+            gamma,
+        })
+    }
+    /// Resolve and store one channel while retaining the other declarations.
+    pub fn set_channel(&mut self, index: usize, declaration: &Channel) -> Result<(), ColorError> {
+        let count = self.rows.len() - 3;
+        self.set_channel_at(
+            index,
+            count,
+            if index == 3 { 1. } else { self.gamma },
+            declaration,
+        )
+    }
+    /// Capture each channel's current size and gamma before its external callback.
+    pub fn set_channel_at(
+        &mut self,
+        index: usize,
+        count: usize,
+        gamma: f64,
+        declaration: &Channel,
+    ) -> Result<(), ColorError> {
+        if index >= 4 {
+            return Err(ColorError::LutShape);
+        }
+        let values = channel(count, gamma, declaration)?;
+        let output_count = self.rows.len() - 3;
+        if values.len() != output_count && values.len() != 1 {
+            return Err(ColorError::LutShape);
+        }
+        for (i, row) in self.rows[..output_count].iter_mut().enumerate() {
+            row[index] = values[if values.len() == 1 { 0 } else { i }];
+        }
+        Ok(())
+    }
+    /// Publish the fully built LUT; optional sentinels preserve facade callback dispatch.
+    pub fn finish(self, extremes: Option<Extremes>) -> Result<ColorLut, ColorError> {
+        finish(self.rows, extremes)
+    }
 }
 
 /// Build a segmented colormap. RGB uses gamma; alpha remains linear.
@@ -139,16 +216,9 @@ pub fn segmented(
     channels: &[Channel; 4],
     extremes: Extremes,
 ) -> Result<ColorLut, ColorError> {
-    if count == 0 {
-        return Err(ColorError::LutShape);
+    let mut builder = SegmentedBuilder::new(count, gamma)?;
+    for (index, channel) in channels.iter().enumerate() {
+        builder.set_channel(index, channel)?;
     }
-    let red = channel(count, gamma, &channels[0])?;
-    let green = channel(count, gamma, &channels[1])?;
-    let blue = channel(count, gamma, &channels[2])?;
-    let alpha = channel(count, 1., &channels[3])?;
-    let mut rows = Vec::new();
-    rows.try_reserve_exact(count)
-        .map_err(|_| ColorError::Capacity)?;
-    rows.extend((0..count).map(|i| [red[i], green[i], blue[i], alpha[i]]));
-    finish(rows, extremes)
+    builder.finish(Some(extremes))
 }

@@ -1,0 +1,35 @@
+{
+  "direct": {
+    "exit_code": 0,
+    "script": "native_color_empty_lut.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\site-zero"
+  },
+  "static": {
+    "exit_code": 0,
+    "script": "native_color_empty_lut_source.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\static-zero"
+  },
+  "multinorm": {
+    "exit_code": 0,
+    "script": "native_multinorm_source.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\static-zero"
+  },
+  "color-regression": {
+    "exit_code": 0,
+    "script": "native_color_source_facade.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\static-zero"
+  },
+  "scale-regression": {
+    "exit_code": 0,
+    "script": "native_color_scale_source.py",
+    "site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\static-zero"
+  },
+  "gx_wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-zero\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "gx_sha256": "4762cc68043aa9280d7304c86008a49ffb2a3cb121e8c81f547fbffa955a1c0a",
+  "fixture_sha256": "e924595d9e98a3ccb9a9de2e6bae9bc47f790b348a6204255766d80f1ee9f738",
+  "empty_cases": 200,
+  "prior_color_cases": 106,
+  "prior_scale_cases": 456,
+  "source_wheel": "unchanged prior gx.7 source artifact",
+  "source_sha256": "a9cd6fc551df5207b7c11af8a07ab48e4f6ed5f0937367e15b87d913c27b1c0a"
+}

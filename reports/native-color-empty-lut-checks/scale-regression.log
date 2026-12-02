@@ -1,0 +1,8 @@
+test_custom_base_callback_order (__main__.StaticScaleColor.test_custom_base_callback_order) ... ok
+test_fixed_oracle (__main__.StaticScaleColor.test_fixed_oracle) ... ok
+test_old_numeric_guards (__main__.StaticScaleColor.test_old_numeric_guards) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.219s
+
+OK

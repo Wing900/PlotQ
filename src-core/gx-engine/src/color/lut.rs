@@ -26,9 +26,6 @@ impl ColorLut {
     /// Validate and retain the color-stop and sentinel rows.
     pub fn new(rows: Vec<[f64; 4]>) -> Result<Self, ColorError> {
         let bins = rows.len().checked_sub(3).ok_or(ColorError::LutShape)?;
-        if bins == 0 {
-            return Err(ColorError::LutShape);
-        }
         Ok(Self { rows, bins })
     }
 
@@ -39,6 +36,10 @@ impl ColorLut {
     /// Number of regular color stops.
     pub fn bins(&self) -> usize {
         self.bins
+    }
+
+    fn invalid_float(&self, sample: Sample) -> bool {
+        sample.value.is_nan() || (self.bins == 0 && sample.value.is_infinite())
     }
 
     /// Resolve one sample to a regular or sentinel row.
@@ -56,7 +57,7 @@ impl ColorLut {
                 }
             }
             Lookup::Normalized(sample) => {
-                if sample.masked || sample.value.is_nan() {
+                if sample.masked || self.invalid_float(sample) {
                     return self.bins + 2;
                 }
                 // NumPy's in-place multiplication preserves the source float dtype.
@@ -116,7 +117,7 @@ impl ColorLut {
     }
 
     /// Explicit masks take precedence over inferred NaN masks for the whole batch.
-    pub fn bad_mask(samples: &[Lookup]) -> Vec<bool> {
+    pub fn bad_mask(&self, samples: &[Lookup]) -> Vec<bool> {
         let explicit = samples.iter().any(|v| match v {
             Lookup::Normalized(v) => v.masked,
             Lookup::Index { masked, .. } => *masked,
@@ -124,7 +125,7 @@ impl ColorLut {
         samples
             .iter()
             .map(|v| match v {
-                Lookup::Normalized(v) => v.masked || (!explicit && v.value.is_nan()),
+                Lookup::Normalized(v) => v.masked || (!explicit && self.invalid_float(*v)),
                 Lookup::Index { masked, .. } => *masked,
             })
             .collect()
@@ -152,11 +153,14 @@ impl ColorLut {
             .map_err(|_| ColorError::Capacity)?;
         for (i, &sample) in samples.iter().enumerate() {
             let sample = match sample {
-                Lookup::Normalized(value) if has_mask && !value.masked && value.value.is_nan() => {
-                    Lookup::Index {
-                        value: 0,
+                Lookup::Normalized(value)
+                    if has_mask && !value.masked && self.invalid_float(value) =>
+                {
+                    Lookup::Normalized(Sample {
+                        value: 0.,
                         masked: false,
-                    }
+                        precision: Precision::F64,
+                    })
                 }
                 sample => sample,
             };
