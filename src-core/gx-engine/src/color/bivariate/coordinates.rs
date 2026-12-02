@@ -84,46 +84,5 @@ pub fn clip(
     {
         return Err(TypedError::Shape);
     }
-    for i in 0..first.data.values.len() {
-        let x = real(first.data.values[i]);
-        let y = real(second.data.values[i]);
-        let mx = first.mask[i];
-        let my = second.mask[i];
-        // Masked subtraction promotes the Python float operand to binary64.
-        let a = if mx { x } else { x - 0.5 };
-        let b = if my { y } else { y - 0.5 };
-        let mut a2 = if mx { a } else { a * a };
-        let mut b2 = if my { b } else { b * b };
-        let ma = mx || !a2.is_finite();
-        let mb = my || !b2.is_finite();
-        if !a2.is_finite() {
-            a2 = 1e20;
-        }
-        if !b2.is_finite() {
-            b2 = 1e20;
-        }
-        let masked = ma || mb;
-        let radius = if masked { a2 } else { a2 + b2 };
-        if radius <= 0.25 || radius.is_nan() {
-            continue;
-        }
-        if shape == Shape::CircleIgnore {
-            first.data.values[i] = first.data.storage.cast(Scalar::Integer(-1));
-            second.data.values[i] = second.data.storage.cast(Scalar::Integer(-1));
-            continue;
-        }
-        let extent = if masked { 2. } else { 2. * radius.sqrt() };
-        for (axis, value, old_mask) in [(&mut *first, x, mx), (&mut *second, y, my)] {
-            let numerator = if old_mask { value } else { value - 0.5 };
-            let division_mask = old_mask || masked || extent == 0.;
-            let projected = if division_mask {
-                numerator
-            } else {
-                numerator / extent + 0.5
-            };
-            axis.data.values[i] = axis.data.storage.cast(Scalar::Float(projected));
-            axis.mask[i] = division_mask;
-        }
-    }
-    Ok(())
+    super::circle::clip(first, second, shape == Shape::CircleIgnore)
 }

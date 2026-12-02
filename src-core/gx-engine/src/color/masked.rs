@@ -1,4 +1,5 @@
 //! Structural masked-array restoration after a numerical source operation.
+pub mod stages;
 use super::typed::{Buffer, TypedError};
 
 /// Restore masked underlying values after callbacks, using the current left input.

@@ -1,6 +1,7 @@
 //! Bivariate color-table construction and coordinate mapping.
 #[cfg(test)]
 mod coordinate_reference;
+mod circle;
 pub mod coordinates;
 pub mod indexing;
 pub mod lookup;

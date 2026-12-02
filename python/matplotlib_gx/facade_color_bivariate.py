@@ -20,10 +20,10 @@ def segmented_initialize(cmap):
 
 
 def clip(cmap, values):
-    first_mask, second_mask = _native.ColorTable.bivariate_clip(values[0], values[1], cmap.shape, (cmap.N, cmap.M))
-    if cmap.shape == 'circle':
-        values[0].mask = first_mask
-        values[1].mask = second_mask
+    if cmap.shape in ('circle', 'circleignore'):
+        from .facade_color_circle import clip as circle_clip
+        return circle_clip(cmap, values)
+    _native.ColorTable.bivariate_clip(values[0], values[1], cmap.shape, (cmap.N, cmap.M))
 
 
 def call(cmap, values, alpha=None, bytes=False):

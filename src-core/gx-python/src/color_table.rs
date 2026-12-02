@@ -7,6 +7,7 @@ mod builder;
 mod composition;
 mod lookup;
 mod masked;
+mod masked_stages;
 mod numeric;
 mod rgb;
 use matplotlib_gx_core::color::{
@@ -109,6 +110,15 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn masked_values(py: Python<'_>, value: &Bound<'_, PyAny>) -> PyResult<masked_stages::MaskedStage> {
+        masked_stages::values(py, value)
+    }
+    #[staticmethod]
+    fn masked_scalar(value: f64) -> masked_stages::MaskedStage {
+        masked_stages::scalar(value)
+    }
+
     #[staticmethod]
     fn inverse_difference<'py>(
         py: Python<'py>,

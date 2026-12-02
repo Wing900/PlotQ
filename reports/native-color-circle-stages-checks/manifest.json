@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.4"
+  },
+  "cases": 580,
+  "files": [
+    {
+      "path": "tests\\fixtures\\color-circle-stages.json",
+      "sha256": "9c916c0efd1ad36a538677e3d50caf7a656098c060b67bfb476a7c8b770893f2"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-circle-stages\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+      "sha256": "69385d9bbee90bf79f3ce11b029a8d269cb19defe0f8a0da12daa39b4fefb246"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+      "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+    },
+    {
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+      "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+    },
+    {
+      "path": "tests\\fixtures\\color-unaligned-writes.json",
+      "sha256": "668382cc098f0c2ec0302b372a89f6afba35aab02bed9c9e426aacbbf9a6abe6"
+    }
+  ],
+  "unaligned_cases": 36
+}

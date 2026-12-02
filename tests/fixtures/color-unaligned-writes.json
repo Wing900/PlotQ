@@ -1,0 +1,1862 @@
+[
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "ordinary",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10003662109375,
+          0.5,
+          0.96435546875
+        ],
+        "bits": [
+          11879,
+          14336,
+          15287
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.685546875
+        ],
+        "bits": [
+          12902,
+          14336,
+          14716
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "ordinary",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10003662109375,
+          0.5,
+          0.96435546875
+        ],
+        "bits": [
+          11879,
+          14336,
+          15287
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.685546875
+        ],
+        "bits": [
+          12902,
+          14336,
+          14716
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "ordinary",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10003662109375,
+          0.5,
+          0.96435546875
+        ],
+        "bits": [
+          11879,
+          14336,
+          15287
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.685546875
+        ],
+        "bits": [
+          12902,
+          14336,
+          14716
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "ordinary",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10003662109375,
+          0.5,
+          0.96435546875
+        ],
+        "bits": [
+          11879,
+          14336,
+          15287
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.685546875
+        ],
+        "bits": [
+          12902,
+          14336,
+          14716
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "scalar_snan",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [],
+        "values": NaN,
+        "bits": 31745,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [],
+        "values": 0.5,
+        "bits": 14336,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "scalar_snan",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [],
+        "values": NaN,
+        "bits": 31745,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [],
+        "values": 0.5,
+        "bits": 14336,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "scalar_snan",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [],
+        "values": NaN,
+        "bits": 31745,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [],
+        "values": 0.5,
+        "bits": 14336,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "scalar_snan",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [],
+        "values": NaN,
+        "bits": 31745,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [],
+        "values": 0.5,
+        "bits": 14336,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "normalize",
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.89990234375
+        ],
+        "bits": [
+          12902,
+          14336,
+          15155
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "normalize",
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.89990234375
+        ],
+        "bits": [
+          12902,
+          14336,
+          15155
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "normalize",
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.89990234375
+        ],
+        "bits": [
+          12902,
+          14336,
+          15155
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float16",
+      "kind": "normalize",
+      "policy": "call"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.04998779296875,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          10854,
+          13312,
+          14848
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float16",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.199951171875,
+          0.5,
+          0.89990234375
+        ],
+        "bits": [
+          12902,
+          14336,
+          15155
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "ordinary",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10000000149011612,
+          0.5,
+          0.9642383456230164
+        ],
+        "bits": [
+          1036831949,
+          1056964608,
+          1064753235
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.6856953501701355
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1060080059
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "ordinary",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10000000149011612,
+          0.5,
+          0.9642383456230164
+        ],
+        "bits": [
+          1036831949,
+          1056964608,
+          1064753235
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.6856953501701355
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1060080059
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "ordinary",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10000000149011612,
+          0.5,
+          0.9642383456230164
+        ],
+        "bits": [
+          1036831949,
+          1056964608,
+          1064753235
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.6856953501701355
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1060080059
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "ordinary",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.10000000149011612,
+          0.5,
+          0.9642383456230164
+        ],
+        "bits": [
+          1036831949,
+          1056964608,
+          1064753235
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.6856953501701355
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1060080059
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "scalar_snan",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [],
+        "values": NaN,
+        "bits": 2139095041,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [],
+        "values": 0.5,
+        "bits": 1056964608,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "scalar_snan",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [],
+        "values": NaN,
+        "bits": 2139095041,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [],
+        "values": 0.5,
+        "bits": 1056964608,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "scalar_snan",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [],
+        "values": NaN,
+        "bits": 2139095041,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [],
+        "values": 0.5,
+        "bits": 1056964608,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "scalar_snan",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [],
+        "values": NaN,
+        "bits": 2139095041,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [],
+        "values": 0.5,
+        "bits": 1056964608,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "normalize",
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.8999999761581421
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1063675494
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "normalize",
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.8999999761581421
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1063675494
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "normalize",
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.8999999761581421
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1063675494
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float32",
+      "kind": "normalize",
+      "policy": "call"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05000000074505806,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          1028443341,
+          1048576000,
+          1061158912
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float32",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.20000000298023224,
+          0.5,
+          0.8999999761581421
+        ],
+        "bits": [
+          1045220557,
+          1056964608,
+          1063675494
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "ordinary",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.5,
+          0.9642383454426295
+        ],
+        "bits": [
+          4591870180066957722,
+          4602678819172646912,
+          4606860306451739956
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.6856953381770519
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4604351414084284130
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "ordinary",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.5,
+          0.9642383454426295
+        ],
+        "bits": [
+          4591870180066957722,
+          4602678819172646912,
+          4606860306451739956
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.6856953381770519
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4604351414084284130
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "ordinary",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.5,
+          0.9642383454426295
+        ],
+        "bits": [
+          4591870180066957722,
+          4602678819172646912,
+          4606860306451739956
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.6856953381770519
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4604351414084284130
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "ordinary",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.1,
+          0.5,
+          0.9642383454426295
+        ],
+        "bits": [
+          4591870180066957722,
+          4602678819172646912,
+          4606860306451739956
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.6856953381770519
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4604351414084284130
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "scalar_snan",
+      "policy": "ignore"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [],
+        "values": NaN,
+        "bits": 9218868437227405313,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [],
+        "values": 0.5,
+        "bits": 4602678819172646912,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "scalar_snan",
+      "policy": "warn"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [],
+        "values": NaN,
+        "bits": 9218868437227405313,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [],
+        "values": 0.5,
+        "bits": 4602678819172646912,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "scalar_snan",
+      "policy": "raise"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [],
+        "values": NaN,
+        "bits": 9218868437227405313,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [],
+        "values": 0.5,
+        "bits": 4602678819172646912,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "scalar_snan",
+      "policy": "call"
+    },
+    "expected": {
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [],
+        "values": NaN,
+        "bits": 9218868437227405313,
+        "mask": false
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [],
+        "values": 0.5,
+        "bits": 4602678819172646912,
+        "mask": false
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "normalize",
+      "policy": "ignore"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.9
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4606281698874543309
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "normalize",
+      "policy": "warn"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.9
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4606281698874543309
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "normalize",
+      "policy": "raise"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.9
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4606281698874543309
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  },
+  {
+    "spec": {
+      "dtype": "float64",
+      "kind": "normalize",
+      "policy": "call"
+    },
+    "expected": {
+      "output": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "warnings": [],
+      "x": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.05,
+          0.25,
+          0.75
+        ],
+        "bits": [
+          4587366580439587226,
+          4598175219545276416,
+          4604930618986332160
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "y": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "values": [
+          0.2,
+          0.5,
+          0.9
+        ],
+        "bits": [
+          4596373779694328218,
+          4602678819172646912,
+          4606281698874543309
+        ],
+        "mask": [
+          false,
+          false,
+          false
+        ]
+      },
+      "events": [],
+      "aligned": false
+    }
+  }
+]

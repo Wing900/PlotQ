@@ -133,6 +133,17 @@ pub(super) fn query<'py>(py: Python<'py>, buffer: &Buffer) -> PyResult<Bound<'py
 }
 
 pub(super) fn write(py: Python<'_>, target: &Bound<'_, PyAny>, buffer: &Buffer) -> PyResult<()> {
+    write_selected(py, target, buffer, None)
+}
+pub(super) fn write_selected(
+    py: Python<'_>,
+    target: &Bound<'_, PyAny>,
+    buffer: &Buffer,
+    selected: Option<&[bool]>,
+) -> PyResult<()> {
+    if selected.is_some_and(|v| v.len() != buffer.values.len()) {
+        return Err(PyValueError::new_err("color selection shape changed"));
+    }
     if buffer.values.is_empty() {
         if !target
             .getattr("flags")?
@@ -154,11 +165,27 @@ pub(super) fn write(py: Python<'_>, target: &Bound<'_, PyAny>, buffer: &Buffer) 
         .getattr("dtype")?
         .getattr("isnative")?
         .extract::<bool>()?
+        || !target
+            .getattr("flags")?
+            .getattr("aligned")?
+            .extract::<bool>()?
     {
-        // Explicit byte-order conversion at the mutable ndarray boundary.
+        // NumPy owns unaligned/byte-swapped writes; no typed Rust view is formed.
+        let kwargs = pyo3::types::PyDict::new(py);
+        if let Some(selected) = selected {
+            let mask = Buffer {
+                storage: Storage::Bool,
+                shape: buffer.shape.clone(),
+                values: selected
+                    .iter()
+                    .map(|v| Scalar::Integer(i128::from(*v)))
+                    .collect(),
+            };
+            kwargs.set_item("where", query(py, &mask)?)?;
+        }
         py.import("numpy")?
             .getattr("copyto")?
-            .call1((target, query(py, buffer)?))?;
+            .call((target, query(py, buffer)?), Some(&kwargs))?;
         return Ok(());
     }
     macro_rules! write {
@@ -168,8 +195,14 @@ pub(super) fn write(py: Python<'_>, target: &Bound<'_, PyAny>, buffer: &Buffer) 
                 if target.shape() != buffer.shape {
                     return Err(PyValueError::new_err("color writeback shape changed"));
                 }
-                for (output, value) in target.iter_mut().zip(buffer.values.iter().copied()) {
-                    *output = ($convert)(value);
+                for (index, (output, value)) in target
+                    .iter_mut()
+                    .zip(buffer.values.iter().copied())
+                    .enumerate()
+                {
+                    if selected.is_none_or(|v| v[index]) {
+                        *output = ($convert)(value);
+                    }
                 }
                 return Ok(());
             }
