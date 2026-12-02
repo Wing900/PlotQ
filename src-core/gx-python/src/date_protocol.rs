@@ -5,7 +5,7 @@ use matplotlib_gx_core::solve::{
     range::calendar::epoch_unix_microseconds,
 };
 use pyo3::{
-    exceptions::{PyOverflowError, PyValueError},
+    exceptions::{PyAttributeError, PyOverflowError, PyValueError},
     prelude::*,
     types::PyDict,
 };
@@ -150,11 +150,32 @@ impl NativeDateInputs {
             ));
         }
         let origin = epoch_unix_microseconds(epoch).map_err(value)?;
-        let local = zoned_parts(ordinal, origin, &self.zone).map_err(|error| match error {
-            DateError::Overflow => PyOverflowError::new_err("int too big to convert"),
-            DateError::CalendarRange => PyOverflowError::new_err("date value out of range"),
-            _ => value(format!("invalid ordinal declaration: {error:?}")),
-        })?;
+        let timestamp = numpy_ordinal_timestamp(ordinal, origin)
+            .map_err(|error| match error {
+                DateError::NonFinite => {
+                    PyOverflowError::new_err("cannot convert float infinity to integer")
+                }
+                DateError::Overflow => PyOverflowError::new_err("int too big to convert"),
+                DateError::TimestampOverflow => {
+                    PyOverflowError::new_err("Overflow in datetime64 + timedelta64 addition")
+                }
+                _ => value(format!("invalid ordinal declaration: {error:?}")),
+            })?
+            .ok_or_else(|| {
+                PyAttributeError::new_err("'NoneType' object has no attribute 'replace'")
+            })?;
+        let local = zoned_timestamp(i128::from(timestamp), ordinal.abs() > 70. * 365., &self.zone)
+            .map_err(|error| {
+                if error == DateError::CalendarRange && utc_timestamp_parts(timestamp).is_err() {
+                    let ordinal = matplotlib_gx_core::numeric::float_string::float_repr(ordinal);
+                    let date = iso_microseconds(timestamp);
+                    value(format!("Date ordinal {ordinal} converts to {date} (using epoch {epoch}), but Matplotlib dates must be between year 0001 and 9999."))
+                } else if error == DateError::CalendarRange {
+                    PyOverflowError::new_err("date value out of range")
+                } else {
+                    value(format!("invalid ordinal declaration: {error:?}"))
+                }
+            })?;
         let offset = &self.zone.offsets()[local.offset];
         let process = if self.unknown_dst {
             0

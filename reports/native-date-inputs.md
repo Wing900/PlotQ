@@ -24,10 +24,19 @@ Reproduce with baseline Python:
 - `tools/date_inputs_oracle.py --fixture tests/fixtures/date-inputs.json`
 - `tools/date_inputs_oracle.py --fixture tests/fixtures/date-inputs.json --site <wheel-extraction> --report reports/native-date-inputs.json`
 
+The subsequent date-input-errors matrix closes 575 scalar boundary cases:
+NaN/Inf, finite multiplication overflow, timedelta overflow, checked datetime64
+addition overflow, NaT propagation, invalid UTC calendar messages and valid UTC
+values whose local conversion overflows. UTC failures use the same shared wide
+Gregorian calendar and Python float representation as other numeric queries.
+The 4,752 formatting and 720 batch-query cases continue to pass, together with
+75,457 typed representations, 88 template errors, 3,040 locale outputs and
+3,296 extended formatter cases. Core date comparisons and strict CPU Clippy pass.
+
 Non-C locale ingestion and Python surrogate-codepoint transport, native Figure
-input/resource registration, the complete invalid-ordinal/epoch error matrix,
-typed non-F64 direct inputs, custom timezone callback boundaries, date recurrence
-and static public formatter activation remain open. The current bridge maps
-calendar-range failure to OverflowError; the public source distinguishes invalid
-UTC ordinals with a detailed ValueError. That distinction must close before the
-source method is replaced. This component adds no fallback or activation flag.
+input/resource registration, general epoch dtype/parsing and typed NumPy-scalar
+warning/callback semantics, custom timezone callback boundaries, date recurrence
+and static public formatter activation remain open. The current source matrix
+uses Python float ordinals and microsecond/coarser epoch declarations; it does
+not establish every datetime64 unit's conversion behavior. This component adds
+no fallback or activation flag.

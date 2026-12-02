@@ -20,6 +20,8 @@ pub enum DateError {
     CalendarRange,
     /// A timezone resource has invalid offsets, rules or transition ordering.
     InvalidZone,
+    /// Source datetime64/timedelta64 addition exceeds finite int64 storage.
+    TimestampOverflow,
 }
 
 /// Gregorian civil fields independent of locale, timezone and formatting.
@@ -83,6 +85,15 @@ pub fn ordinal_microseconds(
     ordinal: f64,
     epoch_unix_microseconds: i128,
 ) -> Result<i128, DateError> {
+    let micros = ordinal_duration(ordinal)?;
+    let value = epoch_unix_microseconds
+        .checked_add(i128::from(micros))
+        .ok_or(DateError::Overflow)?;
+    civil_parts(value)?;
+    Ok(value)
+}
+
+fn ordinal_duration(ordinal: f64) -> Result<i64, DateError> {
     let micros = (ordinal * MICROS_PER_DAY as f64).round_ties_even();
     if !micros.is_finite() {
         return Err(DateError::NonFinite);
@@ -92,11 +103,25 @@ pub fn ordinal_microseconds(
     if micros < i64::MIN as f64 || micros >= -(i64::MIN as f64) {
         return Err(DateError::Overflow);
     }
-    let value = epoch_unix_microseconds
-        .checked_add(micros as i128)
-        .ok_or(DateError::Overflow)?;
-    civil_parts(value)?;
-    Ok(value)
+    Ok(micros as i64)
+}
+
+/// Source checked datetime64 microsecond addition, including its NaT sentinel.
+/// The epoch is explicitly interpreted in microsecond storage for this operation.
+pub fn numpy_ordinal_timestamp(
+    ordinal: f64,
+    epoch_unix_microseconds: i128,
+) -> Result<Option<i64>, DateError> {
+    let duration = ordinal_duration(ordinal)?;
+    let epoch = i64::try_from(epoch_unix_microseconds).map_err(|_| DateError::TimestampOverflow)?;
+    if duration == i64::MIN || epoch == i64::MIN {
+        return Ok(None);
+    }
+    let timestamp = epoch
+        .checked_add(duration)
+        .filter(|&value| value != i64::MIN)
+        .ok_or(DateError::TimestampOverflow)?;
+    Ok(Some(timestamp))
 }
 
 /// Convert UTC to local time before applying Matplotlib's distant-date rounding.
@@ -108,8 +133,17 @@ pub fn zoned_parts(
     zone: &ZoneTable,
 ) -> Result<ZonedDate, DateError> {
     let raw = ordinal_microseconds(ordinal, epoch_unix_microseconds)?;
+    zoned_timestamp(raw, ordinal.abs() > 70. * 365., zone)
+}
+
+/// Decode a declared UTC timestamp and optionally round its local microseconds.
+pub fn zoned_timestamp(
+    raw: i128,
+    round_local: bool,
+    zone: &ZoneTable,
+) -> Result<ZonedDate, DateError> {
     let mut local = zone.from_utc(raw)?;
-    if ordinal.abs() > 70. * 365. {
+    if round_local {
         let rounded = (f64::from(local.parts.microsecond) / 20.).round_ties_even() as u32 * 20;
         if rounded == 1_000_000 {
             local.parts = civil_parts(
@@ -124,9 +158,7 @@ pub fn zoned_parts(
     Ok(local)
 }
 
-fn civil_parts(microseconds: i128) -> Result<DateParts, DateError> {
-    let days = microseconds.div_euclid(MICROS_PER_DAY);
-    let time = microseconds.rem_euclid(MICROS_PER_DAY);
+fn civil_day(days: i128) -> (i128, u8, u8) {
     let z = days + 719_468;
     let era = z.div_euclid(146_097);
     let day_of_era = z - era * 146_097;
@@ -137,18 +169,44 @@ fn civil_parts(microseconds: i128) -> Result<DateParts, DateError> {
     let day = day_of_year - (153 * month_of_year + 2) / 5 + 1;
     let month = month_of_year + if month_of_year < 10 { 3 } else { -9 };
     let year = year_of_era + era * 400 + i128::from(month <= 2);
+    (year, month as u8, day as u8)
+}
+
+fn civil_parts(microseconds: i128) -> Result<DateParts, DateError> {
+    let (year, month, day) = civil_day(microseconds.div_euclid(MICROS_PER_DAY));
+    let time = microseconds.rem_euclid(MICROS_PER_DAY);
     if !(1..=9999).contains(&year) {
         return Err(DateError::CalendarRange);
     }
     Ok(DateParts {
         year: year as u16,
-        month: month as u8,
-        day: day as u8,
+        month,
+        day,
         hour: (time / 3_600_000_000) as u8,
         minute: (time / 60_000_000 % 60) as u8,
         second: (time / 1_000_000 % 60) as u8,
         microsecond: (time % 1_000_000) as u32,
     })
+}
+
+/// Validate a raw UTC microsecond timestamp against datetime's calendar range.
+pub fn utc_timestamp_parts(timestamp: i64) -> Result<DateParts, DateError> {
+    civil_parts(i128::from(timestamp))
+}
+
+/// Unbounded ISO calendar representation at microsecond precision, for errors.
+/// Negative years use the same sign-inclusive minimum width as datetime64.
+pub fn iso_microseconds(timestamp: i64) -> String {
+    let timestamp = i128::from(timestamp);
+    let (year, month, day) = civil_day(timestamp.div_euclid(MICROS_PER_DAY));
+    let time = timestamp.rem_euclid(MICROS_PER_DAY);
+    format!(
+        "{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}.{:06}",
+        time / 3_600_000_000,
+        time / 60_000_000 % 60,
+        time / 1_000_000 % 60,
+        time % 1_000_000
+    )
 }
 
 #[cfg(test)]

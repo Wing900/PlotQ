@@ -1,0 +1,6043 @@
+{
+  "matplotlib": "3.11.2",
+  "resource_sha256": "b7ea8b05ad70a539e2ed7fee1b91968ef98a149b6e2ca983c2b1823b15e0cc5f",
+  "cases": [
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to 0000-12-30T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1970-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1970-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290308-12-21T19:59:05.226240 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294247-01-10T04:00:54.773760 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719162.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719161.9999999999,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932896.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999960 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to 0000-12-30T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1969-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1969-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290308-12-21T19:59:05.226240 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294247-01-10T04:00:54.773760 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719162.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719161.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932896.9999999995,
+      "expected": {
+        "value": "9999-12-31 18:59:59.999960 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to 0000-12-30T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1970-01-01 01:00:00.000000 +0100 IST"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1970-01-01 01:00:00.000000 +0100 IST"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290308-12-21T19:59:05.226240 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294247-01-10T04:00:54.773760 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719162.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719161.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932896.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999960 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to 0000-12-30T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1970-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1970-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290308-12-21T19:59:05.226240 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294247-01-10T04:00:54.773760 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719162.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000120 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719161.9999999999,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000140 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932896.9999999995,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to 0000-12-30T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1969-12-31 20:29:59.999544 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1969-12-31 20:29:59.999544 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290308-12-21T19:59:05.226240 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294247-01-10T04:00:54.773760 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719162.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719162.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": -719161.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932896.9999999995,
+      "expected": {
+        "value": "9999-12-31 20:29:59.999520 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1970-01-01T00:00:00",
+      "ordinal": 2932897.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1970-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-30T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-31 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-09T04:00:54.773760 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.9999999999999999,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0000000000000002,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652059.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999940 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-30T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-30 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-09T04:00:54.773760 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.9999999999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0000000000000002,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652059.9999999995,
+      "expected": {
+        "value": "9999-12-31 18:59:59.999940 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-30T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-31 00:00:00.000000 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-09T04:00:54.773760 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.9999999999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0000000000000002,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652059.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999940 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-30T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-31 05:30:00.000120 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-09T04:00:54.773760 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.9999999999999999,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0000000000000002,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652059.9999999995,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-30T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-30 20:29:59.999540 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -0.0 converts to 0000-12-31T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-09T04:00:54.773760 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 0.9999999999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 1.0000000000000002,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652059.9999999995,
+      "expected": {
+        "value": "9999-12-31 20:29:59.999480 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0000-12-31T00:00:00",
+      "ordinal": 3652060.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652060.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0000-12-31T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-31T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8031-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-10T04:00:54.773760 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -5e-324,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 5e-324,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652058.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999940 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-31T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-10T04:00:54.773760 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652058.9999999995,
+      "expected": {
+        "value": "9999-12-31 18:59:59.999940 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-31T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8031-01-01 00:00:00.000000 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-10T04:00:54.773760 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652058.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999940 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-31T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8031-01-01 05:30:00.000120 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-10T04:00:54.773760 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -5e-324,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 5e-324,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652058.9999999995,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -1969-12-31T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "8030-12-31 20:29:59.999540 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 292278-01-10T04:00:54.773760 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": -5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 5e-324,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652058.9999999995,
+      "expected": {
+        "value": "9999-12-31 20:29:59.999480 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0 converts to 10000-01-01T00:00:00.000000 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "0001-01-01T00:00:00",
+      "ordinal": 3652059.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 3652059.0000000005 converts to 10000-01-01T00:00:00.000064 (using epoch 0001-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -070-12-31T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "9930-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1900-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1900-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294177-01-09T04:00:54.773760 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -693595.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693594.9999999999,
+      "expected": {
+        "value": "0001-01-01 00:00:00.000000 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958463.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999960 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -070-12-31T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "9929-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1899-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1899-12-31 19:00:00.000000 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294177-01-09T04:00:54.773760 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -693595.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693594.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958463.9999999995,
+      "expected": {
+        "value": "9999-12-31 18:59:59.999960 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -070-12-31T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "9930-01-01 00:00:00.000000 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1899-12-31 23:34:39.000000 -002521 DMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1899-12-31 23:34:39.000000 -002521 DMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294177-01-09T04:00:54.773760 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -693595.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693594.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958463.9999999995,
+      "expected": {
+        "value": "9999-12-31 23:59:59.999960 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -070-12-31T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "9930-01-01 05:30:00.000120 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1900-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1900-01-01 05:30:00.000123 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294177-01-09T04:00:54.773760 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -693595.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000120 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693594.9999999999,
+      "expected": {
+        "value": "0001-01-01 05:30:00.000140 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958463.9999999995,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -719164.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -719164.0 converts to -070-12-31T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2932897.0,
+      "expected": {
+        "value": "9929-12-31 20:29:59.999540 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "1899-12-31 20:29:59.999544 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "1899-12-31 20:29:59.999544 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 106751991.16730063 converts to 294177-01-09T04:00:54.773760 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0000000001,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -693595.0000000001 converts to 0000-12-31T23:59:59.999992 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693595.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": -693594.9999999999,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958463.9999999995,
+      "expected": {
+        "value": "9999-12-31 20:29:59.999520 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0 converts to 10000-01-01T00:00:00.000000 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "1900-01-01T00:00:00",
+      "ordinal": 2958464.0000000005,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2958464.0000000005 converts to 10000-01-01T00:00:00.000032 (using epoch 1900-01-01T00:00:00), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -719164.0,
+      "expected": {
+        "value": "0031-02-27 12:34:56.123460 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10030-02-28T12:34:56.123456 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "2000-02-29 12:34:56.123456 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "2000-02-29 12:34:56.123456 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290277-02-20T08:34:01.349696 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592593,
+      "expected": {
+        "value": "0001-01-01 00:00:00.123440 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592592,
+      "expected": {
+        "value": "0001-01-01 00:00:00.123460 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592591,
+      "expected": {
+        "value": "0001-01-01 00:00:00.123480 +0000 UTC"
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.47574074,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.47574074 converts to 10000-01-01T00:00:00.123392 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.4757407405,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.4757407405 converts to 10000-01-01T00:00:00.123424 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Etc/UTC",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.475740741,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.475740741 converts to 10000-01-01T00:00:00.123488 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -719164.0,
+      "expected": {
+        "value": "0031-02-27 07:38:54.123460 -045602 LMT"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10030-02-28T12:34:56.123456 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "2000-02-29 07:34:56.123456 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "2000-02-29 07:34:56.123456 -0500 EST"
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290277-02-20T08:34:01.349696 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592593,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592592,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592591,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.47574074,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.47574074 converts to 10000-01-01T00:00:00.123392 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.4757407405,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.4757407405 converts to 10000-01-01T00:00:00.123424 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "America/New_York",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.475740741,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.475740741 converts to 10000-01-01T00:00:00.123488 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -719164.0,
+      "expected": {
+        "value": "0031-02-27 12:09:35.123460 -002521 LMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10030-02-28T12:34:56.123456 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "2000-02-29 12:34:56.123456 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "2000-02-29 12:34:56.123456 +0000 GMT"
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290277-02-20T08:34:01.349696 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592593,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592592,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592591,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.47574074,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.47574074 converts to 10000-01-01T00:00:00.123392 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.4757407405,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.4757407405 converts to 10000-01-01T00:00:00.123424 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "Europe/Dublin",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.475740741,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.475740741 converts to 10000-01-01T00:00:00.123488 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -719164.0,
+      "expected": {
+        "value": "0031-02-27 18:04:56.123580 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10030-02-28T12:34:56.123456 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "2000-02-29 18:04:56.123579 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "2000-02-29 18:04:56.123579 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290277-02-20T08:34:01.349696 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592593,
+      "expected": {
+        "value": "0001-01-01 05:30:00.123580 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592592,
+      "expected": {
+        "value": "0001-01-01 05:30:00.123580 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592591,
+      "expected": {
+        "value": "0001-01-01 05:30:00.123600 +053000.000123 \u540d%\u79f0"
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.47574074,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.47574074 converts to 10000-01-01T00:00:00.123392 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.4757407405,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.4757407405 converts to 10000-01-01T00:00:00.123424 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:positive",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.475740741,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.475740741 converts to 10000-01-01T00:00:00.123488 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": NaN,
+      "expected": {
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -Infinity,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -1e+308,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "cannot convert float infinity to integer"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -10000000000.0,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -719164.0,
+      "expected": {
+        "value": "0031-02-27 09:04:56.123000 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2932897.0,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2932897.0 converts to 10030-02-28T12:34:56.123456 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 0.0,
+      "expected": {
+        "value": "2000-02-29 09:04:56.123000 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -0.0,
+      "expected": {
+        "value": "2000-02-29 09:04:56.123000 -033000.000456 A"
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730066,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730064,
+      "expected": {
+        "error": [
+          "AttributeError",
+          "'NoneType' object has no attribute 'replace'"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -106751991.16730063,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal -106751991.16730063 converts to -290277-02-20T08:34:01.349696 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730063,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "Overflow in datetime64 + timedelta64 addition"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730064,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 106751991.16730066,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "int too big to convert"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592593,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592592,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": -730178.5242592591,
+      "expected": {
+        "error": [
+          "OverflowError",
+          "date value out of range"
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.47574074,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.47574074 converts to 10000-01-01T00:00:00.123392 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.4757407405,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.4757407405 converts to 10000-01-01T00:00:00.123424 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    },
+    {
+      "zone": "fixed:negative",
+      "epoch": "2000-02-29T12:34:56.123456",
+      "ordinal": 2921880.475740741,
+      "expected": {
+        "error": [
+          "ValueError",
+          "Date ordinal 2921880.475740741 converts to 10000-01-01T00:00:00.123488 (using epoch 2000-02-29T12:34:56.123456), but Matplotlib dates must be between year 0001 and 9999."
+        ]
+      }
+    }
+  ]
+}
