@@ -1,3 +1,5 @@
+mod view_limits;
+
 use super::interval::nonsingular;
 
 use super::{AxisError, AxisRange, power_of_ten};
@@ -29,8 +31,8 @@ pub enum Prune {
 /// Matplotlib-style linear locator with a maximum bin count.
 ///
 /// The default steps, extension staircase, edge tolerance and integer/symmetric
-/// handling follow Matplotlib 3.11.2 `MaxNLocator`. Only the default
-/// `axes.autolimit_mode == "data"` path is implemented.
+/// handling follow Matplotlib 3.11.2 `MaxNLocator`. The default methods use data limits; explicit rounding methods also
+/// support `axes.autolimit_mode == "round_numbers"`.
 #[derive(Debug, Clone)]
 pub struct MaxNLocator {
     nbins: usize,
@@ -132,22 +134,16 @@ impl MaxNLocator {
     /// using Matplotlib's `MaxNLocator` `_nonsingular` parameters. Returned
     /// locations may include edge ticks just outside the view.
     pub fn tick_values(&self, view: AxisRange) -> Result<Vec<f64>, AxisError> {
-        let (mut vmin, mut vmax) = view.sorted();
-        if self.symmetric {
-            let magnitude = vmin.abs().max(vmax.abs());
-            vmin = -magnitude;
-            vmax = magnitude;
-        }
-        let (vmin, vmax) = nonsingular(vmin, vmax, 1e-13, 1e-14)?;
-        let mut locations = self.raw_ticks(vmin, vmax, self.nbins)?;
-        apply_prune(&mut locations, self.prune);
-        if locations.len() >= MAX_TICKS {
-            return Err(AxisError::TickLimitExceeded { limit: MAX_TICKS });
-        }
-        Ok(locations)
+        self.tick_values_with_rounding(view, false)
     }
 
-    fn raw_ticks(&self, vmin: f64, vmax: f64, nbins: usize) -> Result<Vec<f64>, AxisError> {
+    fn raw_ticks(
+        &self,
+        vmin: f64,
+        vmax: f64,
+        nbins: usize,
+        round_numbers: bool,
+    ) -> Result<Vec<f64>, AxisError> {
         let (scale, offset) = scale_range(vmin, vmax, nbins)?;
         let shifted_vmin = vmin - offset;
         let shifted_vmax = vmax - offset;
@@ -179,10 +175,21 @@ impl MaxNLocator {
             });
         }
 
-        let istep = steps
-            .iter()
-            .position(|step| *step >= raw_step)
-            .unwrap_or(steps.len() - 1);
+        let mut istep = steps.len() - 1;
+        for (index, &step) in steps.iter().enumerate() {
+            if step >= raw_step {
+                let spans_view = if round_numbers {
+                    let (floor, _) = floor_div_mod(shifted_vmin, step)?;
+                    floor * step + step * nbins as f64 >= shifted_vmax
+                } else {
+                    true
+                };
+                if spans_view {
+                    istep = index;
+                    break;
+                }
+            }
+        }
 
         let mut last_ticks = Vec::new();
         for &candidate in steps[..=istep].iter().rev() {

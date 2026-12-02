@@ -47,13 +47,13 @@ def main():
         output.append(f'    ({base}, &{case["data"]!r}, {case["margin"]!r}, &{case["sticky"]!r}, {case["expected"]!r}),')
     output.append("];")
     destination = root / "src-core/gx-engine/src/solve/range/reference_cases.rs"
-    destination.write_text("\n".join(output) + "\n", encoding="utf-8")
+    destination.write_text("\n".join(output) + "\n", encoding="utf-8", newline="\n")
     manifest = dict(version=matplotlib.__version__, cases=len(cases), sources={
         Path(module.__file__).name: hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest()
         for module in [scale, ticker, transforms, _base]
     }, fixture_sha256=hashlib.sha256(destination.read_bytes()).hexdigest())
     (root / "reports/native-range-reference.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(manifest, indent=2))
 
 

@@ -1,9 +1,11 @@
 //! Device-independent chart solving and data-to-display mappings.
 
 pub mod axes;
+pub mod aspect;
 pub mod axis;
 pub mod range;
 pub mod scale;
+pub mod subplot;
 mod transform;
 
 pub use axes::{AxesError, AxesRequest, AxesSolution, solve_axes};
@@ -16,3 +18,6 @@ pub use transform::{LinearTransform, TransformError};
 pub mod camera3d;
 
 pub mod scatter3d;
+
+#[cfg(test)]
+mod layout_tests;

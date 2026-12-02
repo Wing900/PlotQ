@@ -5,6 +5,8 @@
 //! This module owns no objects, revisions or cache; the Figure input transaction
 //! owns those lifetimes and publishes a solution only after frame acceptance.
 
+pub mod limits;
+
 use super::{AxisError, AxisRange, axis::interval::nonsingular, scale::Scale};
 
 /// Finite data limits and the smallest strictly positive sample.
@@ -169,31 +171,8 @@ fn initial_limits(bounds: DataBounds, scale: Scale) -> Result<(f64, f64, bool), 
             Ok((low, high, false))
         }
         Scale::Log(log) => {
-            let Some([mut low, mut high]) = limits else {
-                return Ok((1.0, 10.0, false));
-            };
-            if high <= 0.0 {
-                return Ok((1.0, 10.0, true));
-            }
-            if low <= 0.0 {
-                low = bounds.min_positive().unwrap_or(1e-300);
-            }
-            if low == high {
-                let exponent = low.ln() / log.base().ln();
-                let below = log.base().powf(exponent.floor());
-                let above = log.base().powf(exponent.ceil());
-                low = if below == low {
-                    below / log.base()
-                } else {
-                    below
-                };
-                high = if above == high {
-                    above * log.base()
-                } else {
-                    above
-                };
-            }
-            Ok((low, high, false))
+            let [low, high] = limits.unwrap_or([f64::NEG_INFINITY, f64::INFINITY]);
+            super::axis::interval::log_nonsingular(low, high, log.base(), bounds.min_positive())
         }
     }
 }

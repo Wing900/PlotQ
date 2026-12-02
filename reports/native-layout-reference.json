@@ -1,0 +1,16 @@
+{
+  "version": "3.11.2",
+  "cases": {
+    "locator": 50,
+    "range": 96,
+    "aspect": 72,
+    "grid": 24
+  },
+  "sources": {
+    "ticker.py": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
+    "transforms.py": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8",
+    "_base.py": "ceff4d2fa9bd99eb1451a27812bef343902384dd592a9b8482f31b2eac55f36b",
+    "gridspec.py": "df8395306765d9b93f98d6b2e867836a9b2b0786cf5b39a26103309c4331afde"
+  },
+  "fixture_sha256": "d4f1797858181afdb22040a3c893b9efbc8e69f1d0fe66dd30f09e8a001106ae"
+}
