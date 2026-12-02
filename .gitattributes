@@ -116,3 +116,11 @@ src-core/gx-engine/src/solve/date/tex_reference.rs -text
 reports/native-migration-checks/539e5f3/**/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 
 src-core/gx-numeric-runtime/tests/numpy_log_fma_reference.bin binary
+
+src-core/gx-engine/src/numeric/complex_reference.rs -text
+
+src-core/gx-engine/src/numeric/complex_simd_reference.rs -text
+
+src-core/gx-engine/src/numeric/complex_order_reference.rs -text
+
+reports/native-complex-arithmetic-*-excerpt.c -text whitespace=-blank-at-eof

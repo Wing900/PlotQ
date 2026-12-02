@@ -1,0 +1,55 @@
+{
+  "repository": "https://github.com/numpy/numpy",
+  "tag": "v2.5.4",
+  "tag_object": "627ccd5805847ac16b1368f847109a818b356489",
+  "commit": "a3d0ef1df045b858e68115001fdabc930bb3b68c",
+  "sources": [
+    {
+      "path": "numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/a3d0ef1df045b858e68115001fdabc930bb3b68c/numpy/_core/src/umath/loops_arithm_fp.dispatch.c.src",
+      "bytes": 25061,
+      "sha256": "75352da4b6a7bd3140d3893b969e3d17038446c9e25c15130f78c340238c95de",
+      "git_blob": "94bc24811e1ddaad39b5af8db77ee273ad6f08ee",
+      "excerpt_path": "reports/native-complex-arithmetic-simd-excerpt.c",
+      "excerpt_source_lines": [
+        [
+          236,
+          244
+        ],
+        [
+          277,
+          285
+        ],
+        [
+          511,
+          527
+        ]
+      ],
+      "excerpt_sha256": "3ff7c1dd5c1831aa4fa3d8c1ac4c6d0f9fafcb022c060305d7820ebdc72bb625",
+      "tag_matches_commit_bytes": true
+    },
+    {
+      "path": "numpy/_core/src/umath/loops.c.src",
+      "url": "https://raw.githubusercontent.com/numpy/numpy/a3d0ef1df045b858e68115001fdabc930bb3b68c/numpy/_core/src/umath/loops.c.src",
+      "bytes": 78270,
+      "sha256": "bc952127571373ccd5de8005e449194cd6bfe564cca3f649858614d4cdc33316",
+      "git_blob": "416d15d408852ef53e01820c5de265524dfe3495",
+      "excerpt_path": "reports/native-complex-arithmetic-loops-excerpt.c",
+      "excerpt_source_lines": [
+        [
+          2043,
+          2053
+        ],
+        [
+          2166,
+          2195
+        ]
+      ],
+      "excerpt_sha256": "17ff050b28109596aa95cb2978b28bb10f9fab490d1dd5b0ec784cec6de10d3e",
+      "tag_matches_commit_bytes": true
+    }
+  ],
+  "license_path": "src-core/gx-numeric-runtime/native/NUMPY-LICENSE.txt",
+  "license_sha256": "1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491",
+  "scope": "Source operation order and comparison definitions; native IEEE diagnostics and FMA runtime are shared. NaN operand precedence also has independent pinned binary oracle coverage."
+}

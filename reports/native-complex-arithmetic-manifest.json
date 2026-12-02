@@ -1,0 +1,21 @@
+{
+  "numpy": "2.5.4",
+  "array_cases_per_mode": 9800,
+  "ordering_cases": 968,
+  "sha256": {
+    "src-core/gx-engine/src/numeric/complex.rs": "f5a6ddf82d6e2af35aed580aee8c955f00f5c8ec67f39e71f75d1ea50402ac15",
+    "src-core/gx-engine/src/numeric/complex_reference.rs": "6419bd2e92f0456e4c5867a945ed1d207047a4decf24ea99e2da7d93b4a11de1",
+    "src-core/gx-engine/src/numeric/complex_simd_reference.rs": "93d747d299276d75c9e3cbef3ce69e9cd67a3d2baa3cc2aad8cd8a55c7081868",
+    "src-core/gx-engine/src/numeric/complex_order_reference.rs": "4459107fde41e7e26a3a0f13a4260b4a1ccebaa5191c64dd2cf17c1c104a1a7d",
+    "src-core/gx-engine/src/numeric/float_storage.rs": "1cb4449dc66a82ffb5278e339b18799396a93b16c35fb8948628f206603f2696",
+    "tools/complex_arithmetic_oracle.py": "eb490b587868c0bcdc13ce69c53f184193ac9fc817292b37c14753ebdcf401cc",
+    "tools/complex_order_oracle.py": "903023eda3dfab056fe1c164f31ed43ce0ff6f1f43fcfafb00a38b8661f18400",
+    "reports/native-complex-arithmetic-upstream.json": "89ca2dfc455a069cc97cc2c1ac7d4b31480990b3ab298a859454fbfc692db2c3",
+    "reports/native-complex-arithmetic-simd-excerpt.c": "3ff7c1dd5c1831aa4fa3d8c1ac4c6d0f9fafcb022c060305d7820ebdc72bb625",
+    "reports/native-complex-arithmetic-loops-excerpt.c": "17ff050b28109596aa95cb2978b28bb10f9fab490d1dd5b0ec784cec6de10d3e"
+  },
+  "strict_nan_payload_bits": true,
+  "assertion": "actual.to_bits() != expected.to_bits() records a mismatch; mismatches must be empty",
+  "storage_selection_environment_modes": 8,
+  "upstream_metadata": "reports/native-complex-arithmetic-upstream.json"
+}

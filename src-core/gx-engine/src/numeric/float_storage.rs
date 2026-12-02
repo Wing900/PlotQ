@@ -26,8 +26,13 @@ pub fn widen_half(bits: u16) -> u64 {
 /// NumPy's single-to-double cast quiets signaling NaNs and reports invalid.
 /// Half storage widening instead preserves the signaling bit without an event.
 pub fn cast_single(value: f32) -> super::diagnostics::Outcome {
+    cast_widened_single(f64::from_bits(widen_single(value.to_bits())))
+}
+
+/// Apply single-to-double conversion semantics to an already losslessly widened declaration.
+pub fn cast_widened_single(value: f64) -> super::diagnostics::Outcome {
     use super::diagnostics::{self, ErrorFlags, Outcome};
-    let bits = widen_single(value.to_bits());
+    let bits = value.to_bits();
     let signaling = diagnostics::signaling(f64::from_bits(bits));
     Outcome {
         value: f64::from_bits(if signaling {
@@ -43,9 +48,77 @@ pub fn cast_single(value: f32) -> super::diagnostics::Outcome {
     }
 }
 
+/// Reconstitute binary32 storage previously expanded by [`widen_single`].
+///
+/// This is a storage inverse, not a numeric narrowing cast. All operations are
+/// integer operations, including subnormal recovery under flush-to-zero modes.
+pub fn narrow_single_storage(value: f64) -> f32 {
+    let bits = value.to_bits();
+    let sign = (bits >> 32) as u32 & 0x80000000;
+    let exponent = (bits >> 52) & 0x7ff;
+    let fraction = bits & 0xfffffffffffff;
+    let magnitude = if exponent == 0x7ff {
+        0x7f800000
+            | if fraction == 0 {
+                0
+            } else {
+                ((fraction >> 29) as u32).max(1)
+            }
+    } else if exponent > 1150 {
+        0x7f800000
+    } else if exponent >= 897 {
+        (((exponent - 896) as u32) << 23) | (fraction >> 29) as u32
+    } else if exponent >= 874 {
+        ((fraction | (1_u64 << 52)) >> (926 - exponent)) as u32
+    } else {
+        0
+    };
+    f32::from_bits(sign | magnitude)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    #[cfg(feature = "test-hooks")]
+    fn storage_inverse_preserves_environment_for_all_exponent_classes() {
+        for mode in 0..8 {
+            let status = matplotlib_gx_numeric_runtime::verify_environment(mode, || {
+                for exponent in 0..=255_u32 {
+                    for fraction in [0, 1, 0x3fffff, 0x400000, 0x7fffff] {
+                        for sign in [0, 0x80000000] {
+                            let bits = sign | (exponent << 23) | fraction;
+                            let restored =
+                                narrow_single_storage(f64::from_bits(widen_single(bits)));
+                            assert_eq!(restored.to_bits(), bits);
+                        }
+                    }
+                }
+            });
+            assert_eq!(status, 0, "mode {mode}");
+        }
+    }
+
+    #[test]
+    fn storage_roundtrip_preserves_signaling_bits_until_explicit_cast() {
+        for exponent in 0..=255_u32 {
+            for fraction in [0, 1, 0x3fffff, 0x400000, 0x7fffff] {
+                for sign in [0, 0x80000000] {
+                    let bits = sign | (exponent << 23) | fraction;
+                    let widened = f64::from_bits(widen_single(bits));
+                    assert_eq!(narrow_single_storage(widened).to_bits(), bits);
+                    let cast = cast_widened_single(widened);
+                    let signaling = exponent == 255 && fraction != 0 && fraction & 0x400000 == 0;
+                    assert_eq!(cast.flags.bits(), if signaling { 8 } else { 0 });
+                    assert_eq!(
+                        cast.value.to_bits(),
+                        widened.to_bits() | if signaling { 1_u64 << 51 } else { 0 }
+                    );
+                }
+            }
+        }
+    }
+
     #[test]
     fn widening_preserves_finite_values_and_nan_payload_bits() {
         for exponent in 0..255_u32 {
