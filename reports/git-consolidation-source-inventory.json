@@ -1,0 +1,554 @@
+{
+  "product_commit": "5c8ff6a7b060c87d30ead98feace84ee35dd62e3",
+  "product_tree": "764893635408af6cf998365c38601c504fe87ae9",
+  "wheel": "output/git-consolidation/wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "38e8090b1580498b66d7267df7978bd4e38db4b246322396ad63efe3108b7e8b",
+  "wheel_package_sources_match_commit": true,
+  "commit_comparison_normalization": "CRLF to LF; wheel vs working source comparison is byte-exact",
+  "wheel_package_source_count": 28,
+  "changed_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "4e7d0dca72d3db2e81e759015164292c26f6e8b7e77b27354f8d51975948ff33"
+    },
+    {
+      "path": "Cargo.lock",
+      "sha256": "aa95ad48cc22d8efd6a8c31f17b50c26931c6d0bbf546eafef59c2acff9122b6"
+    },
+    {
+      "path": "examples/interactive_math/__init__.py",
+      "sha256": "6567997700bdebc2bc30babe9306951094289cb7cb8e367e2f90cb135395424b"
+    },
+    {
+      "path": "examples/interactive_math/baseline.py",
+      "sha256": "5ec4a21c68ffde5d1bfc1c3ab6e869d2d7acfb81543c493801a9a2f04aae6c40"
+    },
+    {
+      "path": "examples/interactive_math/drag.py",
+      "sha256": "22aab1cf0bc3374f1caa0036aa984ae1412e7b4a26cd983c032abfc1e17d2056"
+    },
+    {
+      "path": "examples/interactive_math/fields.py",
+      "sha256": "c995ef68822b6b255c4d429fd648d5699b8e09e89f2079358d8325f3e75c646a"
+    },
+    {
+      "path": "examples/interactive_math/logarithmic.py",
+      "sha256": "63a591620eda882bf1f12b54a237c326ee2b3f40641fab978e05bb47870f06a0"
+    },
+    {
+      "path": "examples/interactive_math/statistics.py",
+      "sha256": "5875d528d4b58ca00b88c5bec8a9006b109b5f4d0d7edbdaca2be4e394d08817"
+    },
+    {
+      "path": "examples/math_3d_helix_window.py",
+      "sha256": "005bdff8b3943d4a3b823a69f1ff21d297d0169f8494dab34c80fb5373bdfb98"
+    },
+    {
+      "path": "examples/math_3d_surface_window.py",
+      "sha256": "f1524ace39633b5b01d5f591646018de4ecfd33bbf9b283804cb036e91580a0d"
+    },
+    {
+      "path": "examples/math_fields_window.py",
+      "sha256": "8aa8c4b425b4c48a48b283438fed50063a0e2ae70c38c389710436c88bc7b3fd"
+    },
+    {
+      "path": "examples/math_integral_window.py",
+      "sha256": "bc018ac2be3e90190e3c4e2ebb8fd1630e47bc1173abadd37fd8ba82c240bd36"
+    },
+    {
+      "path": "examples/math_log_window.py",
+      "sha256": "833eb04a22dfeba6bcccea11ad3c889e856d3efe5e6a2b3f581e8074b0c91770"
+    },
+    {
+      "path": "examples/math_statistics_window.py",
+      "sha256": "5800a3254395941fbb4ca282c864c4f9a8a63fac61555423695863bcf358498b"
+    },
+    {
+      "path": "python/matplotlib_gx/_native.pyi",
+      "sha256": "419fd24a1c399bdae42c7f453bbf36b3ef7a23d286c9c7c49a0e7eb81c81c239"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/annotation.py",
+      "sha256": "fbe37e8ababcb36afc34f8cfdf580805605ce3b0ac246c8ea940860d67c1a260"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/arrow.py",
+      "sha256": "907a468e108e986fdc874cb4f3e4ad96e0a4f635ee3dc67364b692243f9d9dc4"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/axesimage.py",
+      "sha256": "d0fd1396264fc319fa8eabd9b8991f2477b0365a4f58db355f758562b635b47b"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/fillbetween.py",
+      "sha256": "5069117f5942deeb545833fb38eb8c8b39da341c185f7a03fbd1fb6f3da9e1b3"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/line2d.py",
+      "sha256": "47734f1808105a64929176f1d1ef76da42652b804b78cbc40917904d5dab047a"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/linemarker.py",
+      "sha256": "28c0f68d9934d9181409ab2ac2cc3de26e68ccf0a28ffd627bce2ac2fa0994a9"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/paths.py",
+      "sha256": "bcb21966fed5ce7248b06c4cae86e927acadbab8e349cecf44e79ac8301913c0"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/quadmesh.py",
+      "sha256": "5a8089c11b1ac2b68dd60ef3b2cb0b81872c9c2d1bb21c86c93e1ef28a65cb8a"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/quiver.py",
+      "sha256": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/backend.py",
+      "sha256": "4c6c2cc17f6de91dc4923ca21f8c9497e1baa3a8cb35bc7161ca855720c6e144"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/events.py",
+      "sha256": "7743d86f4ff4c39ab2b1ca7af9cc71b79c2565368c9adc62a58ac73e0659e8c1"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/metrics.py",
+      "sha256": "e25e1f44a7211434ad9004b79f5e1dfcfa8c5e9c20f0d6e47e1552aa26d125c5"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/numeric_math.py",
+      "sha256": "0ef50fbb8db4acc5fa5f76b8aa415fff28fd51eac50039bff113db2f1ee42546"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scales.py",
+      "sha256": "b14771c16ba417f78742a20a0d0155d1431132b5dd11a612102c22c787cceefd"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/__init__.py",
+      "sha256": "4b3e5134ca83f7306568889239718c79ee97606e3228abd5d6b8db7d051c1467"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/collections.py",
+      "sha256": "3bf8fa7e223830b89e5c74c81526c81878a0bd125c51ccf57fe6a9312c03cb06"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/lines.py",
+      "sha256": "58db39691902b6d2471d0803e7626ed20e50eb6a057baf415f5298001b834691"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/scene.py",
+      "sha256": "afbe27656089c2ec7af343fc0b9ab0581f7d55fb62c355c9ab723727c8d6c54d"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/semantics.py",
+      "sha256": "3245a6a62cd18a52a8579056ab99e940c96ca13c8bc85b022c0ce0c05c98c674"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/windowing.py",
+      "sha256": "f5e50829c5f277cd60ca0a1d077e3b16dc9afc4aed23ad8264bdab05d825506e"
+    },
+    {
+      "path": "reports/c07-2d-capability-map.md",
+      "sha256": "f6eb8a185204859eb8b7bd9ba38467a7dc0cac03f37aa7795df60b7fa8029fb7"
+    },
+    {
+      "path": "src-core/gx-engine/Cargo.toml",
+      "sha256": "c1640f69736ff968f6c225a4f10565410544a48887c485fca62b48abb3c5714f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/figure_surface.rs",
+      "sha256": "1230c422429899ab0018b8671f11adad54125cbfc279f70d3c43a043b41e1aab"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/mod.rs",
+      "sha256": "d57c091433483c53c153b4b5db6da86fad8e5fd546fc9b7351ad099172b83734"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure.rs",
+      "sha256": "1c938895fead984ef03e6975a47feda9d9fc08ad1c9faccad6b77d542efe72f1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_fills.rs",
+      "sha256": "8b107a31a3d48967605259a8c46a6c0dd90a74be9c3651f42f374d65ed0ef3c1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/mod.rs",
+      "sha256": "cc65e6336900c53a48659d50eab5f51f59e544cf315be59a1a4f4611073e807a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/renderer.rs",
+      "sha256": "612fa156eb8efb2d465208ed9bb618e18bb4bbac1df703028965f403108e5cc0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/resident_text.rs",
+      "sha256": "8420e187dd7b71bd8654e83d82baf8cbfcf0f05014c80080c7e115e6db519b8c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/resize.rs",
+      "sha256": "b2abd397ee3b1cec46b2e41041b0b5e062c711e2394caceb7ec444c478040c06"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/frame.rs",
+      "sha256": "17e022677b46fc0b27953828974baeb859c8141d08d42bb334f2390cba8c06dc"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/mod.rs",
+      "sha256": "21c8123dd9d7f10ed4deb3af2d3722265361273f7ecf236ac2e41bfaebdba66f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/residency.rs",
+      "sha256": "74295e155a2aa10a1403e0fab8db8e676ac06269874aff5ec741a94cfcaf2ea0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/collector.rs",
+      "sha256": "bcbcbbd1b8188e58f74a79001430d549619be12e4022c90f644e39ce58f8bb94"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/mod.rs",
+      "sha256": "73552bd1a0be7134fc82541e537b8e37a51675049cd87153b0acf43599bf1281"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/tests.rs",
+      "sha256": "91d8e6036c916542c304370fdeecbaf993f65ab45d44284b577f1372d5ea2546"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/mod.rs",
+      "sha256": "5c450782adb34594f7a3c8fe872f58e0d8cfbfa509c29de27f32a7108df30231"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/mesh.rs",
+      "sha256": "afbde4f9ff2e7b5a0a26ac339c68202fce514e47f7e52060ae78b1c80ff5d23e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/mod.rs",
+      "sha256": "91aba73cbcd8edee46f59f3d4758ac1048278e6b09a0db2306fd032f3c23ea12"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/resources/mod.rs",
+      "sha256": "c30a842a1b39e6bf24050e9ad3b84c5d97f203a086a332a49b78993f5c0de9b0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/simple_ring.rs",
+      "sha256": "6608bbd0570aea95d6d6b68e4c3e0bd58706a7003686e168716007cb6a8a7bc8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/plan.rs",
+      "sha256": "21326f4b753852bc7cef9c13ed092ba91e6c213c6c59845272498ead29991921"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/plan/contract.rs",
+      "sha256": "b60fff08af5c6983ea763a923c092284d00405baa2741d175b3f9e5b760c3a1f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/projected3d/compact.wgsl",
+      "sha256": "fbb00c11aa2cafc44b96fe2f52a4dc6e745d9b20ad22c0a991468d9bd1286c4f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/projected3d/mod.rs",
+      "sha256": "e9f327c2e69dcf0a55a65401d75ddb52542f525982c99bca263edf287a667574"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer.rs",
+      "sha256": "c5f6a553ea1f44d2b86a7c12ac7f9d5fa52c147519ada9e95559b56a20885b61"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/prepare.rs",
+      "sha256": "dbace5230072a5a91e8bb933320f168970aed6bf7b5c11b2bf89f96067adcd7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay.rs",
+      "sha256": "48d57f8f526152c32a524d8f9594ff19e313b7ca6ce0489ad01d8ff905ca6e68"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/resident.wgsl",
+      "sha256": "3e115d6c5b65f4ee072974c9f6e2c82d217e235a98edd0bbb6263cef654da770"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/camera3d/mod.rs",
+      "sha256": "517cea11bc2e5f285ed434132b711a3d410506e0bde3a80d848652aad6293fc0"
+    },
+    {
+      "path": "src-core/gx-python/Cargo.toml",
+      "sha256": "45fc8630fb8eeb4e5071a2b26b0db30c927fc13b2033812f4cc0bd7b17b2836b"
+    },
+    {
+      "path": "src-core/gx-python/src/fills.rs",
+      "sha256": "96255f9db47315a732b850ef28be6b2df797547a2bd3f66c23c5026791d53ffc"
+    },
+    {
+      "path": "src-core/gx-python/src/images.rs",
+      "sha256": "bf1caf796d959268977ed41b6c48b2a93414fca5498a91cd6692beabe3a2212d"
+    },
+    {
+      "path": "src-core/gx-python/src/lib.rs",
+      "sha256": "65e0354e767c13a6d83166d24624bfd3f1cb89229a39a2b0786dabba2441d240"
+    },
+    {
+      "path": "src-core/gx-python/src/render_decorations.rs",
+      "sha256": "403f675339e5ad078be2d1b8ee94bef4d5fca5fbd877fdd05367c5275cc19e4b"
+    },
+    {
+      "path": "src-core/gx-python/src/render_text.rs",
+      "sha256": "146e0e47cf99129872184e7aade94d5f122f1e0c1ad84920a8549500a584d06c"
+    },
+    {
+      "path": "src-core/gx-python/src/rendering.rs",
+      "sha256": "f378f2c0f659d8175d76f75d514f1bd2187fdb158bd7eed9d448c7e4fa84b8be"
+    },
+    {
+      "path": "src-core/gx-python/src/scene3d.rs",
+      "sha256": "3944c1410c116f32eaa43d91bd893af45d969577fcfa64ecb5c77d57465f3674"
+    },
+    {
+      "path": "src-core/gx-python/src/window.rs",
+      "sha256": "ce14feb8c06159da94905a726c5875ad231871fed8c4d29c3ec886ae4d2595a7"
+    },
+    {
+      "path": "tests/python/test_c07_pixel_marker.py",
+      "sha256": "2606a980f731af20a983b60968b7c07ac841b2428e251fb2c297e7e5357a1d5a"
+    },
+    {
+      "path": "tests/python/test_imshow_c07_product.py",
+      "sha256": "712957ea485506cba61cdd90b567fbdea1cb117a9b8036bb1e79df0205f10a03"
+    },
+    {
+      "path": "tests/python/test_marker_path_c07_boundary.py",
+      "sha256": "7837b0bab108cf2fff24074d8170c768de64e60e42f8500deedb8976b3c26a7e"
+    },
+    {
+      "path": "tests/python/test_marker_path_c07_product.py",
+      "sha256": "95152ab25bd5eaa4c55fc2cc433f4ca7ae80727ebd7823323734cb79667639f7"
+    },
+    {
+      "path": "tests/python/test_math_3d_product.py",
+      "sha256": "d166ef30d20c11adb46c19106cb9f913b6c85c9be907d6dc2586f50392048eec"
+    },
+    {
+      "path": "tests/python/test_math_engine_product.py",
+      "sha256": "9824417a8cb9acb6217e37a8de52e84bd61cefeb2c7f3473e9c7b8d8f4ee21e0"
+    },
+    {
+      "path": "tests/python/test_math_log_product.py",
+      "sha256": "c03ca59b885f722fefaffade0476ecccca8454c46c6239d2202348ca7b65ebca"
+    },
+    {
+      "path": "tests/unit/c07_figure_fill.rs",
+      "sha256": "28777ee4d0f9fa304a1071b27d7180ecf558ab6eb5d24be3b019b78d88b7d5dc"
+    },
+    {
+      "path": "tests/unit/c09_camera3d.rs",
+      "sha256": "9c930b2fed4663eb4e4d719be49ac7b9fc3d2aba305142e0d051ebd22a40037d"
+    },
+    {
+      "path": "tests/unit/gx_resident_abi.rs",
+      "sha256": "a6b51cc434cc8b141e49f0461595b2c8f440b57332544f0a3a9c2879aac3d062"
+    },
+    {
+      "path": "tests/unit/gx_resident_overlay.rs",
+      "sha256": "6b382668cebb6d1ce253d953c077904a9efb93ba5c78e310e90704bd8545f274"
+    },
+    {
+      "path": "tests/unit/m6_scene3d.rs",
+      "sha256": "516c0f6a714695a4f828b7ac92cac9c4771c724a2a1fb0feaa408d622c82d15b"
+    },
+    {
+      "path": "tmp/gradient-descent/play.py",
+      "sha256": "48be447ca579c8a34779bf745bfd300fd6723dccd2683aa329bcfac457bbe917"
+    },
+    {
+      "path": "tmp/gradient-descent/preview.png",
+      "sha256": "5ca3001ba192005fec782e2d06b4b344523507952d55f06c48d4633991d259f6"
+    },
+    {
+      "path": "tools/c07_drawing_check.py",
+      "sha256": "9637376340107bf33f056e8ddad78bad321f68d02848ea492ff5a36a11b4136e"
+    },
+    {
+      "path": "tools/c07_marker_path_check.py",
+      "sha256": "810e28f8eb6f62bd1ec493830d09169fdc098c9c9249b83e08d92d581dedd2b5"
+    },
+    {
+      "path": "tools/math_3d_benchmark.py",
+      "sha256": "f6c14d3bcb47d9204cdacbff97daeda152d235651fdd3a7b93f5b4edc64dedcf"
+    },
+    {
+      "path": "tools/math_3d_paired_2d.py",
+      "sha256": "202f487224e485449f0b6da1a5fc7ba15701c74cb3fd82771606573c6011a576"
+    },
+    {
+      "path": "tools/math_3d_profile_2d.py",
+      "sha256": "22891a6fe1cc1db258a6ba994a4745ec3b8b6dcd5202f170e723e4d09c6ced29"
+    },
+    {
+      "path": "tools/math_3d_round_diagnostic.py",
+      "sha256": "24d7f1978479e6843a1233691b3146470b7e3bf734fc4f141640a9efb491dc6b"
+    },
+    {
+      "path": "tools/math_3d_window_check.py",
+      "sha256": "ca9461c034d0730b34099b188b10eb36c6d16605a0ade5e54cb45ab98238f612"
+    },
+    {
+      "path": "tools/math_artifact_manifest.py",
+      "sha256": "294bf05ba9b7ffd9750d05193c9f1b903f4b8ab3cd5248d3b02ac28f1897e50d"
+    },
+    {
+      "path": "tools/math_baseline.py",
+      "sha256": "62efeea30460ba491a7b435a9f9669dfdbafedbe93e1903016a1abca53fac0bd"
+    },
+    {
+      "path": "tools/math_gallery_window_check.py",
+      "sha256": "84a18df0515ca6101fe54ee4f580b43aab80d229a3732ddfd51ea909c3ece979"
+    },
+    {
+      "path": "tools/math_lint_compare.py",
+      "sha256": "d81efb188c5758e5db205adcc3775bce27936aa9bb9a69c022e55e046e208cea"
+    },
+    {
+      "path": "tools/math_log_benchmark.py",
+      "sha256": "b40333b72f4980f2a5d8fe2988f9048cf2a660a3d0b78c2a3398d314ae93bc1e"
+    },
+    {
+      "path": "tools/math_log_reference.py",
+      "sha256": "de972352c2f8fc7bd246001a363a4a4723b8688986f2ce6da360e97d40e16844"
+    },
+    {
+      "path": "tools/math_log_window_check.py",
+      "sha256": "c12d0e21e0cf552b0ee15a3cfbe66d98c24e85fa30c712ee94b870ef7b57d086"
+    },
+    {
+      "path": "tools/math_module_benchmark.py",
+      "sha256": "4d947099ea406f133c9e6996b58eb00a8ab04a7044f8b5f5022dd751d1d1829d"
+    },
+    {
+      "path": "tools/math_pixel_oracle.py",
+      "sha256": "73b454d82360869053f7aeb4f0dc5dfda4f21f3ed2a5f3755c4ed88ab8fdadcb"
+    },
+    {
+      "path": "tools/math_profile.py",
+      "sha256": "b1934a8457bcd4606d4e9495b637e1b7aca870dabe1ff0964745ad0cd9edc456"
+    },
+    {
+      "path": "tools/math_scenes_check.py",
+      "sha256": "64472973a934854cb1f09cbf508986be4f20ddf9c1a49500e6d5c8b67e70bd5b"
+    },
+    {
+      "path": "tools/math_window_check.py",
+      "sha256": "803aec137c876e60ea5bfd98e2dfc561ecd401c92d31fccf5085f6366638ea8a"
+    },
+    {
+      "path": "tools/run_math_3d_example.ps1",
+      "sha256": "74b82e867cbe91eb758f029481622d5d9e7d9d846ccce372d75dd184abe630f5"
+    },
+    {
+      "path": "tools/run_math_example.ps1",
+      "sha256": "ac59cda82e40c23d98a37dbac756c7bf87349d08f5e2efee32f038d1eaeebf02"
+    }
+  ],
+  "verification_evidence": [
+    {
+      "path": "output/git-consolidation/build.log",
+      "sha256": "37535190506eb845618512ae0425078d570c32f77adb2e4404bd4a65f6cd7239",
+      "bytes": 458
+    },
+    {
+      "path": "output/git-consolidation/cpu-tests.log",
+      "sha256": "89e3924053cb18069ca8e3d184b3865b8225647e4b2ccc3fcf0c76422fff6515",
+      "bytes": 15832
+    },
+    {
+      "path": "output/git-consolidation/native-contracts.log",
+      "sha256": "5bac8a4d0bdff0ed14c3c24fc51790e5660c1696d3ae4ca7b6013c39f4e6dbf9",
+      "bytes": 6068
+    },
+    {
+      "path": "output/git-consolidation/native-gpu.log",
+      "sha256": "6591d797e77c09620d9b38447e948b558c0d7765c91364ff658a503c01e82c10",
+      "bytes": 4927
+    },
+    {
+      "path": "output/git-consolidation/native-lib.log",
+      "sha256": "5e49e3eb4527ca4ed133c41b477bb4fef88ceab3e25e68f5dfabc220f3e36af8",
+      "bytes": 41096
+    },
+    {
+      "path": "output/git-consolidation/python-3d.log",
+      "sha256": "06482744d4fdd9aa8954fb19e82d71094f0df6d7b8807eb0f1271b445a472d71",
+      "bytes": 1264
+    },
+    {
+      "path": "output/git-consolidation/python-tests.log",
+      "sha256": "62e161df7aa8f469c851a86c339d14d7ea2b50bb45b11d5e66fd1c29662aa7e1",
+      "bytes": 3304239
+    },
+    {
+      "path": "output/git-consolidation/regression.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "output/git-consolidation/workspace-check.log",
+      "sha256": "a4fd654dad66300189ba1994108c23f204877a0000eb5541d082ec90c6656834",
+      "bytes": 1393
+    },
+    {
+      "path": "output/git-consolidation/regression/alpha.log",
+      "sha256": "e8f0491651ce7db29d0df2181a5a6ad1467c968b1ca4a63a903db8fe9b5bf2a0",
+      "bytes": 1191
+    },
+    {
+      "path": "output/git-consolidation/regression/bars.log",
+      "sha256": "40ec97c9a1e44498c029609f1142c2c100169cd6ab9c875a2ff2b867d54ad686",
+      "bytes": 1488
+    },
+    {
+      "path": "output/git-consolidation/regression/curves.log",
+      "sha256": "76a3d54b2f59ff6569285ce0fd41e46e76bdd296a0b3a1dc487e1fe22b278f91",
+      "bytes": 1515
+    },
+    {
+      "path": "output/git-consolidation/regression/fills.log",
+      "sha256": "25b3d855be5571d004653613e9efb45f52766cfe26b9217e214d04b4f2d2ee49",
+      "bytes": 1433
+    },
+    {
+      "path": "output/git-consolidation/regression/grid.log",
+      "sha256": "1db5a42e583fabff653c5f6e5a37e5a0919e73e4b436d0055cef7b6686b735a5",
+      "bytes": 1504
+    },
+    {
+      "path": "output/git-consolidation/regression/images.log",
+      "sha256": "5ec7fabaaa2117481d9209643e1746b4582015aeda3245217d9ba04efb4407fc",
+      "bytes": 3140
+    },
+    {
+      "path": "output/git-consolidation/regression/scatter.log",
+      "sha256": "796ab0c7c37ec47b15c61ebac50082f426e49e51686b3e9cf325203efcfae0c9",
+      "bytes": 1533
+    },
+    {
+      "path": "output/git-consolidation/regression/standard.log",
+      "sha256": "5402af6100b785238ef51212f94246d0e59312c55fc2b40b3bc57f6f034d7f2e",
+      "bytes": 6718
+    },
+    {
+      "path": "output/git-consolidation/regression/test_math_engine_product.py.log",
+      "sha256": "a6b9f632e359a4363895767adb31d60debc5d1d7979c403f5f0c05947416485c",
+      "bytes": 1763
+    },
+    {
+      "path": "output/git-consolidation/regression/test_math_log_product.py.log",
+      "sha256": "c3eff926f5dac00dd36c7768bb2b5d7e227af98349145e6cae16255cd251fb54",
+      "bytes": 1356
+    },
+    {
+      "path": "output/git-consolidation/regression/two-d.log",
+      "sha256": "40fa55a4cbd17e0f32ae57f64e881c98f393756e2d201dc5f1615b2dcbef6193",
+      "bytes": 2577
+    },
+    {
+      "path": "output/git-consolidation/regression/summary.json",
+      "sha256": "0bde5de909cf5db21f737d8fb94b9027a7c9ac0002f6340bd72a07724e6146b0",
+      "bytes": 4603
+    }
+  ]
+}

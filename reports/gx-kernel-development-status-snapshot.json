@@ -1,0 +1,1561 @@
+{
+  "generated_utc": "2026-12-02T05:49:58.108485+00:00",
+  "head": "20cb988333685468be66b3a0eded341396617f5d",
+  "status": "DOCUMENTATION_SNAPSHOT_NOT_NEW_PRODUCT_ACCEPTANCE",
+  "git_status": " M Cargo.lock\n M python/matplotlib_gx/_native.pyi\n M python/matplotlib_gx/frontend/artists/axesimage.py\n M python/matplotlib_gx/frontend/artists/fillbetween.py\n M python/matplotlib_gx/frontend/artists/line2d.py\n M python/matplotlib_gx/frontend/artists/linemarker.py\n M python/matplotlib_gx/frontend/artists/paths.py\n M python/matplotlib_gx/frontend/artists/quadmesh.py\n M python/matplotlib_gx/frontend/backend.py\n M python/matplotlib_gx/frontend/metrics.py\n M python/matplotlib_gx/frontend/semantics.py\n M reports/c07-2d-capability-map.md\n M src-core/gx-engine/Cargo.toml\n M src-core/gx-engine/src/render/backends/mod.rs\n M src-core/gx-engine/src/render/backends/offscreen/draw.rs\n M src-core/gx-engine/src/render/backends/offscreen/figure.rs\n M src-core/gx-engine/src/render/backends/offscreen/figure_fills.rs\n M src-core/gx-engine/src/render/backends/offscreen/mod.rs\n M src-core/gx-engine/src/render/backends/offscreen/renderer.rs\n M src-core/gx-engine/src/render/backends/offscreen/resident_text.rs\n M src-core/gx-engine/src/render/backends/offscreen/resize.rs\n M src-core/gx-engine/src/render/backends/offscreen/upload_tests.rs\n M src-core/gx-engine/src/render/core/memory/upload/collector.rs\n M src-core/gx-engine/src/render/core/memory/upload/mod.rs\n M src-core/gx-engine/src/render/core/memory/upload/tests.rs\n M src-core/gx-engine/src/render/mod.rs\n M src-core/gx-engine/src/render/primitives/fill/mesh.rs\n M src-core/gx-engine/src/render/primitives/fill/mod.rs\n M src-core/gx-engine/src/render/primitives/fill/resources/mod.rs\n M src-core/gx-engine/src/render/primitives/stroke/frame/plan.rs\n M src-core/gx-engine/src/render/primitives/stroke/frame/plan/contract.rs\n M src-core/gx-engine/src/render/primitives/stroke/projected3d/compact.wgsl\n M src-core/gx-engine/src/render/primitives/stroke/projected3d/mod.rs\n M src-core/gx-engine/src/render/primitives/stroke/renderer.rs\n M src-core/gx-engine/src/render/primitives/stroke/renderer/prepare.rs\n M src-core/gx-engine/src/render/primitives/text/resident/overlay.rs\n M src-core/gx-engine/src/render/primitives/text/resident/resident.wgsl\n M src-core/gx-engine/src/solve/camera3d/mod.rs\n M src-core/gx-python/Cargo.toml\n M src-core/gx-python/src/fills.rs\n M src-core/gx-python/src/images.rs\n M src-core/gx-python/src/lib.rs\n M src-core/gx-python/src/render_text.rs\n M src-core/gx-python/src/rendering.rs\n M tests/python/test_imshow_c07_product.py\n M tests/unit/c07_figure_fill.rs\n M tests/unit/c09_camera3d.rs\n M tests/unit/gx_resident_overlay.rs\n M tools/c07_drawing_check.py\n?? docs/superpowers/plans/2026-12-04-interactive-math-charter-draft.md\n?? docs/superpowers/plans/2026-12-04-m6-standard-3d.md\n?? docs/superpowers/plans/2026-12-04-math-engine-performance.md\n?? docs/superpowers/plans/2026-12-04-math-kernel-merge.md\n?? docs/superpowers/plans/2026-12-04-math-modules-api.md\n?? docs/superpowers/plans/2026-12-05-interactive-performance-experiments.md\n?? examples/interactive_math/\n?? examples/math_3d_helix_window.py\n?? examples/math_3d_surface_window.py\n?? examples/math_fields_window.py\n?? examples/math_integral_window.py\n?? examples/math_log_window.py\n?? examples/math_statistics_window.py\n?? experiments/2026-11-20-gx-text-core-route/\n?? experiments/2026-12-05-gx-interaction-perf/\n?? experiments/2026-12-06-gx-layout-revalidation/\n?? python/matplotlib_gx/frontend/artists/annotation.py\n?? python/matplotlib_gx/frontend/artists/arrow.py\n?? python/matplotlib_gx/frontend/artists/quiver.py\n?? python/matplotlib_gx/frontend/events.py\n?? python/matplotlib_gx/frontend/numeric_math.py\n?? python/matplotlib_gx/frontend/scales.py\n?? python/matplotlib_gx/frontend/scene3d/\n?? python/matplotlib_gx/frontend/windowing.py\n?? reports/gx-kernel-development-source-tree.txt\n?? reports/gx-kernel-development-status.md\n?? reports/interactive-layout-revalidation-merge.md\n?? reports/interactive-math-review/\n?? reports/interactive-performance-perf-blocker.md\n?? reports/interactive-performance-perf-experiment.md\n?? reports/math-engine-perf-blocker.md\n?? reports/math-engine-progress.md\n?? reports/math-gallery-scene-card.md\n?? reports/math-m0-scene-card.md\n?? reports/math-m1-clippy.log\n?? reports/math-m1-merge.md\n?? reports/math-m1-minimal-check.log\n?? reports/math-m1-workspace-check.log\n?? reports/math-m2-api-card.md\n?? reports/math-m2-m4-merge.md\n?? reports/math-m3-api-card.md\n?? reports/math-m4-api-card.md\n?? reports/math-m4-artifact-manifest.json\n?? reports/math-m4-final-manifest.json\n?? reports/math-m4-workspace-check.log\n?? reports/math-m5-api-card.md\n?? reports/math-m5-final-manifest.json\n?? reports/math-m5-merge.md\n?? reports/math-m5-perf-blocker.md\n?? reports/math-m6-api-card.md\n?? reports/math-m6-final-manifest.json\n?? reports/math-m6-merge.md\n?? reports/math-m6-perf-blocker.md\n?? reports/math-m6-provisional-manifest.json\n?? reports/math-m6-scene-card.md\n?? src-core/gx-engine/src/render/backends/figure_surface.rs\n?? src-core/gx-engine/src/render/backends/scene3d/\n?? src-core/gx-engine/src/render/primitives/fill/simple_ring.rs\n?? src-core/gx-python/src/render_decorations.rs\n?? src-core/gx-python/src/scene3d.rs\n?? src-core/gx-python/src/window.rs\n?? tests/python/test_c07_pixel_marker.py\n?? tests/python/test_marker_path_c07_boundary.py\n?? tests/python/test_marker_path_c07_product.py\n?? tests/python/test_math_3d_product.py\n?? tests/python/test_math_engine_product.py\n?? tests/python/test_math_log_product.py\n?? tests/unit/m6_scene3d.rs\n?? tools/c07_marker_path_check.py\n?? tools/math_3d_benchmark.py\n?? tools/math_3d_paired_2d.py\n?? tools/math_3d_profile_2d.py\n?? tools/math_3d_round_diagnostic.py\n?? tools/math_3d_window_check.py\n?? tools/math_artifact_manifest.py\n?? tools/math_baseline.py\n?? tools/math_gallery_window_check.py\n?? tools/math_lint_compare.py\n?? tools/math_log_benchmark.py\n?? tools/math_log_reference.py\n?? tools/math_log_window_check.py\n?? tools/math_module_benchmark.py\n?? tools/math_pixel_oracle.py\n?? tools/math_profile.py\n?? tools/math_scenes_check.py\n?? tools/math_window_check.py\n?? tools/run_math_3d_example.ps1\n?? tools/run_math_example.ps1\n",
+  "product_files": [
+    {
+      "path": "python/matplotlib_gx/__init__.py",
+      "sha256": "50d801a598202b129ff0a0385e06999af8daf61677e39dc4ddeaf6835a066848"
+    },
+    {
+      "path": "python/matplotlib_gx/_native.pyi",
+      "sha256": "419fd24a1c399bdae42c7f453bbf36b3ef7a23d286c9c7c49a0e7eb81c81c239"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/__init__.py",
+      "sha256": "415c55eec87bf8132a813f3d209834962cf544d0c71bb00bcc4267032a726fcc"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/__init__.py",
+      "sha256": "b9301adc3e07af052ada8c0d09b96ddb5620901783234a0e98c9afe34e2d94e2"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/annotation.py",
+      "sha256": "fbe37e8ababcb36afc34f8cfdf580805605ce3b0ac246c8ea940860d67c1a260"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/arrow.py",
+      "sha256": "907a468e108e986fdc874cb4f3e4ad96e0a4f635ee3dc67364b692243f9d9dc4"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/axesimage.py",
+      "sha256": "d0fd1396264fc319fa8eabd9b8991f2477b0365a4f58db355f758562b635b47b"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/fillbetween.py",
+      "sha256": "5069117f5942deeb545833fb38eb8c8b39da341c185f7a03fbd1fb6f3da9e1b3"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/line2d.py",
+      "sha256": "47734f1808105a64929176f1d1ef76da42652b804b78cbc40917904d5dab047a"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/linemarker.py",
+      "sha256": "28c0f68d9934d9181409ab2ac2cc3de26e68ccf0a28ffd627bce2ac2fa0994a9"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/pathcollection.py",
+      "sha256": "299e392e1597d40c42b598ecac33f02e39255b5bf5b0dc8afcec6ad644023be1"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/paths.py",
+      "sha256": "bcb21966fed5ce7248b06c4cae86e927acadbab8e349cecf44e79ac8301913c0"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/quadmesh.py",
+      "sha256": "5a8089c11b1ac2b68dd60ef3b2cb0b81872c9c2d1bb21c86c93e1ef28a65cb8a"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/quiver.py",
+      "sha256": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/artists/rectangle.py",
+      "sha256": "86b0d03a83dcc87873cb041890ac8027f44399ab63ef12ca0343c2681d70ee8f"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/axis_layout.py",
+      "sha256": "a48b4c1872c9fe016a63a95f454eb987b9ef774c5bb5584fd3ae169b7db562aa"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/backend.py",
+      "sha256": "4c6c2cc17f6de91dc4923ca21f8c9497e1baa3a8cb35bc7161ca855720c6e144"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/errors.py",
+      "sha256": "5b30b297496718ca824e6ccf72ed3bacbbf0f6e72971fc7617f2781105a6fdb6"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/events.py",
+      "sha256": "7743d86f4ff4c39ab2b1ca7af9cc71b79c2565368c9adc62a58ac73e0659e8c1"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/metrics.py",
+      "sha256": "e25e1f44a7211434ad9004b79f5e1dfcfa8c5e9c20f0d6e47e1552aa26d125c5"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/numeric_math.py",
+      "sha256": "0ef50fbb8db4acc5fa5f76b8aa415fff28fd51eac50039bff113db2f1ee42546"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scales.py",
+      "sha256": "b14771c16ba417f78742a20a0d0155d1431132b5dd11a612102c22c787cceefd"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/__init__.py",
+      "sha256": "4b3e5134ca83f7306568889239718c79ee97606e3228abd5d6b8db7d051c1467"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/collections.py",
+      "sha256": "3bf8fa7e223830b89e5c74c81526c81878a0bd125c51ccf57fe6a9312c03cb06"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/lines.py",
+      "sha256": "58db39691902b6d2471d0803e7626ed20e50eb6a057baf415f5298001b834691"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/scene3d/scene.py",
+      "sha256": "afbe27656089c2ec7af343fc0b9ab0581f7d55fb62c355c9ab723727c8d6c54d"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/semantics.py",
+      "sha256": "3245a6a62cd18a52a8579056ab99e940c96ca13c8bc85b022c0ce0c05c98c674"
+    },
+    {
+      "path": "python/matplotlib_gx/frontend/windowing.py",
+      "sha256": "f5e50829c5f277cd60ca0a1d077e3b16dc9afc4aed23ad8264bdab05d825506e"
+    },
+    {
+      "path": "src-core/gx-engine/Cargo.toml",
+      "sha256": "c1640f69736ff968f6c225a4f10565410544a48887c485fca62b48abb3c5714f"
+    },
+    {
+      "path": "src-core/gx-engine/examples/c10_drag_probe.rs",
+      "sha256": "dec4ae4f4014c2bc0553a32228792e8201c6d4349d2603d34c0e97329ed2adc6"
+    },
+    {
+      "path": "src-core/gx-engine/examples/c10_drag_probe/lifecycle.rs",
+      "sha256": "a5ecc97343726d3ee91a8c12809f28a79ae8419a06e2f5459edde38e195aa68c"
+    },
+    {
+      "path": "src-core/gx-engine/examples/c10_interaction_probe.rs",
+      "sha256": "07add597956490c9e784569e857ee69593062489123da6fd9ae98e7be64993e6"
+    },
+    {
+      "path": "src-core/gx-engine/examples/c10_interaction_probe/cold.rs",
+      "sha256": "fb3e16c9ec2dc15ee23ae52dd216ac749030aea65101f485aa8a0698ff2ebe7b"
+    },
+    {
+      "path": "src-core/gx-engine/examples/fill_product.rs",
+      "sha256": "863f5041c3228d2f551e0b267b35780b0b793d90020cdb2a39556e35c69c74f5"
+    },
+    {
+      "path": "src-core/gx-engine/examples/image_bench.rs",
+      "sha256": "3bd35f81019ac79e8373cb236b3aeec2e427867c9e6cef434f987546b3f5086c"
+    },
+    {
+      "path": "src-core/gx-engine/examples/image_product.rs",
+      "sha256": "4dd8b19345c1dc9c1f20d1d0f755fd4d979c0f24930abf0fc57093368350476a"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_ripple.rs",
+      "sha256": "de4ddc11deb5c8e669ba67a7986199a4a785d7a90e5f1b7708101e5398f7a137"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window.rs",
+      "sha256": "41a5fb51d743157d89ad5f7c93938e3fb3ff880b07cd4acb68b16d5ec04097d5"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/celebrate.rs",
+      "sha256": "046c769e0d1f990391bebd9bb088959a0b5d3d3f9aef15cf398f4aa50d37b003"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/ingress.rs",
+      "sha256": "3fbdc76449d780f8f2e82b73d1d99eb36090528ad675f6a04b3e8bde80008285"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/input.rs",
+      "sha256": "d9329214170eda98ac4ee3afa99e6f4ee5ba38253c5cba06df17b22a88ca081f"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/input_tests.rs",
+      "sha256": "fe245ab5f971bfab95e39bfaedfcec48a84f49e81d984851994d7aaa47b16a2a"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/picking.rs",
+      "sha256": "a532394cf7842f9d095767669c03d09becde5d0c860d760963783e23c2fbd25d"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/picking_tests.rs",
+      "sha256": "bafb43fd23cfc58ac518d7688163383f56902b6e048d61b83086db693b80d66d"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/scheduling.rs",
+      "sha256": "f1b3807e088444d5e2c6a36969eed1fa41d1d696c5bf472179f4b6399f7de4e3"
+    },
+    {
+      "path": "src-core/gx-engine/examples/native3d_window/trace.rs",
+      "sha256": "68d5c4cbaf21a031207547031f0de1631221785c4e251a9f657148e1e9c4b155"
+    },
+    {
+      "path": "src-core/gx-engine/examples/scatter3d_probe.rs",
+      "sha256": "dd919012cbdc7fc79690edc67ddd48eacae5afb033b4b5f77c52023ac5555da4"
+    },
+    {
+      "path": "src-core/gx-engine/examples/scatter3d_probe/points.wgsl",
+      "sha256": "1e69af5314196f57491a388396ed4286930ea6633fc10849e759a068b67b6d3d"
+    },
+    {
+      "path": "src-core/gx-engine/examples/stroke3d_ab.rs",
+      "sha256": "cc869ce35801886960b53f587a631002de6e09146d0bc46f4998e7cb22ed0e10"
+    },
+    {
+      "path": "src-core/gx-engine/examples/stroke3d_probe.rs",
+      "sha256": "e7d90ac901893942c9ec38028946bd5a79fbf666564f5a3e1cd726a54907c45e"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/error.rs",
+      "sha256": "8ba9ffbbe7cdb29a1461c9c268b98621747675e28664fe1cfda499208568bd64"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/mod.rs",
+      "sha256": "3e6f3ba795015bfd0571dbdf9bae070907f9a89db5171c742dbdc4ff982ca025"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/plan.rs",
+      "sha256": "0483ff0d75badad935ee078790ca275bb7ba5ef55e1621a0de4f376671be77ec"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/rect.rs",
+      "sha256": "0e0ee7e4dbe3f0c6c09447abb0c7a68707de877d2e12741b8361105c4739f6fc"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/resolve.rs",
+      "sha256": "24229a82ae18ddf87e7aa36cb5565e25594a937d4bbcedb97fb705b389acf98c"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/scissor.rs",
+      "sha256": "1d68c57e462c5b0335f7900a38abd1fddff37c316b809a91bed970b47ae36bd8"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/clip/target.rs",
+      "sha256": "52811c903cf155113409e79a5451ec0e1d753b510752b8aa85a96bfa1bb61ff1"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/frame/error.rs",
+      "sha256": "9b085cbac089c2f6d7b52c1a5b03db4b16fa9768cfc3f4b054bfd5dc41aa1c51"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/frame/mod.rs",
+      "sha256": "b00b6bebc582aa761a5cee733a7393086900bceff77b0e4067a5bfe976cb3294"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/frame/plan.rs",
+      "sha256": "ce299250fb1c193a912bccdb3a15d9b969e90287fdb311ac800941e93928dc25"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/frame/slot.rs",
+      "sha256": "7d2e23c8fccfd744c832ca6a4719038763ba902d8fcc379cee1273f918c2d27a"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/mod.rs",
+      "sha256": "5b54b75f08a5e6f811a8a4cc21af011161273474ada32a0cc8f3352a13799db1"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/order/entry.rs",
+      "sha256": "a096bacdc16261273c8098efa0775fcdd5a8fd3d5a435c4d960cd04b02ef60df"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/order/error.rs",
+      "sha256": "04aa00dd55d2d63a1b169308662e1aa36ea261b9921363c641816197821f24ad"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/order/mod.rs",
+      "sha256": "c6c47a8f03f46313b918080b6c0cd937aba9c29df54e5feb30750e60b0eb88ef"
+    },
+    {
+      "path": "src-core/gx-engine/src/draw/order/plan.rs",
+      "sha256": "6774f763b99bb63b1e3469cfac0ed932aeceaf21e129874e7b985be18e7838fa"
+    },
+    {
+      "path": "src-core/gx-engine/src/geometry/mod.rs",
+      "sha256": "0ee16856f14274c2b065d85f4345c3827f3c3a01e4d63f4b2c57fbe95f92c23a"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/edit.rs",
+      "sha256": "c62ae193104b9b1b6d330c4440b73df21c683bcf08f17dacc68e731fdc56499f"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/mod.rs",
+      "sha256": "b25f1637c6354ec75af1b0a397c107ff540edfbd84bf7747ad155b3043c67504"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/motion.rs",
+      "sha256": "7be045c671cf9e298b18f1ee4f421782a3677bba4c9628cef1c52d24b571f039"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/motion_tests.rs",
+      "sha256": "5c5db324b39efef69ea798873aedbb63f0f754fbc5c07146c3b2c5ce28c09f19"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/screen_index.rs",
+      "sha256": "4f81f816c8cc125d8c0db0e6cc9fb6302943d9b17759ec2dabb23ebe8a08e564"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/screen_index_tests.rs",
+      "sha256": "e1d6b524722bf2442880922e578912773ada01f6f447de3434deba053a89f2c3"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/selection.rs",
+      "sha256": "3014d788f56c68f5eb6c04787186e5141a7bb04ccb793849766bcab7f609f2d6"
+    },
+    {
+      "path": "src-core/gx-engine/src/interaction/tests.rs",
+      "sha256": "936b8896b0c8abfcc4a51143bff037a1a7e9f79ab6c12d7ed13d96f48d29f76d"
+    },
+    {
+      "path": "src-core/gx-engine/src/lib.rs",
+      "sha256": "a218e653cad34a34830c15a46d036d75cfdffe799c8bb85d742998e4e5f6d5dc"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/error.rs",
+      "sha256": "3e9cecf62dc77ae30e6e46b215c75a55da43fe830bb857eddf9d45d8075ef6bb"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/line/mod.rs",
+      "sha256": "7d5f17ccfa176a26506aeac2a651ead370ea386fd327f77c137f56a918c0f7f8"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/mod.rs",
+      "sha256": "296ea07d4a70b78c2f01eaf92f861297f148873b5c194b7a42deb41680afbc8a"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/path.rs",
+      "sha256": "d24353e8176a103ab8b4de30ecbbc813facb067e235ad6c084b0a6b8f7db8f43"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/point_refs.rs",
+      "sha256": "d97faab0dae11e7fc26dcaa81cb80ca46eeb2a7100c5f9148cb087dcf930b450"
+    },
+    {
+      "path": "src-core/gx-engine/src/model/point_refs_tests.rs",
+      "sha256": "50dfe0b13f3b9db793f61cccdb967e8c8494d2067ca181ae87665e65dd34496b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/figure_surface.rs",
+      "sha256": "1230c422429899ab0018b8671f11adad54125cbfc279f70d3c43a043b41e1aab"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/mod.rs",
+      "sha256": "d57c091433483c53c153b4b5db6da86fad8e5fd546fc9b7351ad099172b83734"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/arena_protocol_tests.rs",
+      "sha256": "a19deac85a6b316daa3cbc7fbaef26000aa3751a5c1a5ff74d5bbaac3b3412c7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/axes3d.rs",
+      "sha256": "b351bacfd024ae0f05d80bea98a2cd51f42bdd940f828bbb0132e171d42a1d19"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/depth_present.wgsl",
+      "sha256": "300f6f90bb0f74af3ce746234fcdab0beca2b9aa9601b706c8de052fe72b7ab8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/mod.rs",
+      "sha256": "3a2fbee55be18ede181c68e8be4e94de480a6bbd1322f4e2d3d5637edb0eb56d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/present.rs",
+      "sha256": "f4e8dd1251121325d8fb5fe4e404930deb1cdf42782dd62c0569362ca208f4ee"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/route.rs",
+      "sha256": "da8a95e5b3a99a7c2249c709255ff0d9cd32efb43ee317572a7b087820ee63a2"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/scene.rs",
+      "sha256": "3a647d38ee9f32fdbed482f81389635ffc526b44f212a5ab16f7c9783fe9b109"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/select.rs",
+      "sha256": "4376f69dad151f83460bae9be9d02d14580f7143194bfee999865d2eb348ed11"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth/targets.rs",
+      "sha256": "c117e281c5d2998e3c2fd89eb050486c372c2ade2a7bc6021c45713149bf2d9f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/depth_frame.rs",
+      "sha256": "9310bcd32b8fc417c582f7f2562c7ec1a637569805afaac05fa5e0f7453b5584"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/diagnostics/mod.rs",
+      "sha256": "282eca9ae65f897cd4901e21de5c4897b8aef36b403983d449bfffac793059bf"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/diagnostics/timestamps.rs",
+      "sha256": "c0b8207c3495460fc6593e5b665bdccd7c6222de051f4bfee5dd360e8655a1f7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/draw.rs",
+      "sha256": "0dfd9ba57e7abc737e9b4be863819256b0c885463ed75e6482aeb018f65358a7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/draw/tests.rs",
+      "sha256": "cef01487e0a7ad64133ebcde76852afe21db83c438c4f00b1d6a77e1b2b486ef"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure.rs",
+      "sha256": "1c938895fead984ef03e6975a47feda9d9fc08ad1c9faccad6b77d542efe72f1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_alpha.rs",
+      "sha256": "a4b195a826a70151a9281bd6f9032469e8ab88066e0866867064f73b3d07ba7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_fills.rs",
+      "sha256": "8b107a31a3d48967605259a8c46a6c0dd90a74be9c3651f42f374d65ed0ef3c1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_images.rs",
+      "sha256": "2152e1bced5eeb1995cb0193a9df801be2a89369b0e3345e1cbf36c4066076a8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_markers.rs",
+      "sha256": "7dfb6c1c75cab8fcaf448e3292bcf85caa4e944b3a3cfe598ae0857a680daa87"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/figure_recovery_tests.rs",
+      "sha256": "78291a8232c669441aeb35ead729c9f2d9631b9bcb6b1c51ab2d32962ba66ca3"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/line3d.rs",
+      "sha256": "3d4c4fe6cc2f9bba9256241fea47f550131e2d984310f5166231c898d0968a69"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/mod.rs",
+      "sha256": "cc65e6336900c53a48659d50eab5f51f59e544cf315be59a1a4f4611073e807a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/renderer.rs",
+      "sha256": "612fa156eb8efb2d465208ed9bb618e18bb4bbac1df703028965f403108e5cc0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/resident_text.rs",
+      "sha256": "8420e187dd7b71bd8654e83d82baf8cbfcf0f05014c80080c7e115e6db519b8c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/resize.rs",
+      "sha256": "b2abd397ee3b1cec46b2e41041b0b5e062c711e2394caceb7ec444c478040c06"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/scatter3d.rs",
+      "sha256": "866c8daf83a8770ccf09a0b8c40f80c0de18177f71c44e3c0ad1c79a51965e02"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/scene.rs",
+      "sha256": "8a129a932492ee930ba360451f1156ada1d84ef9cd8af531cbd06e5c10a12a8f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/scene3d.rs",
+      "sha256": "ecc056b123cb725b52d7f03948a0410b9d4188b40212e29ff3b85343cbf8ed06"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/text.rs",
+      "sha256": "61c7ab7b23ba0ae7aa3ea2fb669e6cc2e153cc665025c2427b49b25c6fa3f832"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/offscreen/upload_tests.rs",
+      "sha256": "2d4343522f6dd06b4963333c8c8be26c09c066e7ae60145d36e854fb412784ad"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/ordered_text.rs",
+      "sha256": "aa41ed59885915a5970619b52b9450d20bc9661258e9e75e322baeb75fb97426"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/readback/mod.rs",
+      "sha256": "633b0f44d2c8d141ddc18bdc47386e3629b8b99bd47b9d9075754977a5b2c007"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/resident_overlay.rs",
+      "sha256": "f903ab8c0a7463e44724f4a994963d5dcf8f1c03530b3fcb440f9026a284f9cc"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene/mod.rs",
+      "sha256": "2e30efa6efe8568205f6f5b9ecfbb3c321539663c80408fe3f1c22a9cf65d81e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/frame.rs",
+      "sha256": "17e022677b46fc0b27953828974baeb859c8141d08d42bb334f2390cba8c06dc"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/mod.rs",
+      "sha256": "21c8123dd9d7f10ed4deb3af2d3722265361273f7ecf236ac2e41bfaebdba66f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/scene3d/residency.rs",
+      "sha256": "74295e155a2aa10a1403e0fab8db8e676ac06269874aff5ec741a94cfcaf2ea0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/depth_route.rs",
+      "sha256": "5645cdf79810a462bfbadea4542db39e968038dc6146abefff3bc2455ff2f3b3"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/diagnostics.rs",
+      "sha256": "7ee6a3499c768e7565fd49a77c74f94c06cbba7d4173a98ac8156d43146cccde"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/mod.rs",
+      "sha256": "5622394fc644ea5bbf03353a70988b0c97c80ed3bb89dafce59db9cc34ddf10b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/resident_text.rs",
+      "sha256": "0942ad57d00410e972df549159cbb65acc93c20e91a2e502a20c7f374c9795da"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/scatter3d.rs",
+      "sha256": "d70c0f8fd9331c8295269d6e86c542603f9b2482e74ba79cdc625ce672963b62"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/scene.rs",
+      "sha256": "67fb6702f1b54b45ac36ca83e54138761080e41a5801462e16431dcef455c0d6"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/scene3d.rs",
+      "sha256": "88cc55ff3514cc0671fb73023f225a1494dc04989204ae533492db05a97256c8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/text.rs",
+      "sha256": "4e840d218a32c3ebd66aabdb692e7b6342292623bd822cea14e19dabd24cd2f4"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/surface/text_acceptance.rs",
+      "sha256": "d01ef23dd53c240469376b6f24d2c0638a5e5e619456296d9edb09f6ac36a8ce"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/backends/upload_recovery.rs",
+      "sha256": "9c479424d548cde62ee8aae1ad95fbeeaabde6e283e9e206717c2f3c28363b77"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/fills.rs",
+      "sha256": "aa63f678b4f86d4f799cf944e05336070a0578aa60e3a31b626f3943fddf5302"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/images.rs",
+      "sha256": "551b7d3b2009541963635bfcd46afdb7d6eeb55dc964ec53a2b44e7c65924615"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/markers.rs",
+      "sha256": "0025152e2a812af94b14bd537261ab147f6b7c2b2f3ee779ac8e69b607aa05a8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/mod.rs",
+      "sha256": "5f2690bfa7cc5971a954e763f360748c93ebe226b88bf17c362f3674f435c1ce"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/prepare.rs",
+      "sha256": "d1d88041f04e9ccf84ba217fdf3ae648a37cd34935af0e6e37331726080d718b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/figure/types.rs",
+      "sha256": "5c3ae566406f1cba584f0fec1e66b1a9d236beec629546dedada0282bfe62589"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/mod.rs",
+      "sha256": "6cb38b720f2189544d86dbec8b7fada741f4f0961978f594a2113e83049631f2"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/chart/text.rs",
+      "sha256": "2145ba0becc44e402cb9a2a0b59526d1dd40a1777aaf2f39534553e7cf09a27c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/config.rs",
+      "sha256": "4ceb99ab1e0db612f793fbd929cc60c54fb0161c1635a3163e0dc8057372c2fd"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/diagnostics/completion.rs",
+      "sha256": "9a398076d90056a82c55f430331426cdcd503cd8e9425f75fc595b6363f09ba5"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/diagnostics/counters.rs",
+      "sha256": "253a7e383028d949be5cf5693114188bc61c5d35d69751cda00f5734e917d905"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/diagnostics/mod.rs",
+      "sha256": "a3d82d9b50154491173d6c5c0744a22e12d1c14e32ccda71021716b477760d67"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/diagnostics/transfer3d.rs",
+      "sha256": "ce52043f20075627f3c317177040c7cb2abf9800aeb50a16c0e41136f936791d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/arena/mod.rs",
+      "sha256": "ca4ef28aa061f897e05c205fd9b4fa4805111904a684a10a3ded875034b8f377"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/arena/shadow.rs",
+      "sha256": "035190391146334e6ed6d39c92132bcbcf6d8b113dd461e4fc86b887d8039072"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/arena/shadow/tests.rs",
+      "sha256": "cf69f1490d0f4b2db3a8fa94c4354a0cca20090cc2c05991329c118752a8ec2a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/arena/tests.rs",
+      "sha256": "e939d1f3f36ac49b06e4de41906e71cca676f7cd246d5f166a373935874be1e5"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/mod.rs",
+      "sha256": "41cbb4a61b3eb34beafdbf11c841c30ffeecb65e23e39188fb73534637a8c155"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/budget.rs",
+      "sha256": "9c92424712d577c10d344397ccc8b128a0c828adefc2b655f562620bb35e933f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/budget/tests.rs",
+      "sha256": "3f48a1f67fd2f1dcfc6aa094bb1068ee5bc8a32031e9cf8bd2097fa2c689940c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/collector.rs",
+      "sha256": "bcbcbbd1b8188e58f74a79001430d549619be12e4022c90f644e39ce58f8bb94"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/mod.rs",
+      "sha256": "73552bd1a0be7134fc82541e537b8e37a51675049cd87153b0acf43599bf1281"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/pool.rs",
+      "sha256": "38a92199e24a4e10799aa278e7005e93cc4c8e1c223aa62d9d531cfd6b0dfc18"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/recovery.rs",
+      "sha256": "aa6f1314e0d806368205efdd2bcf7deae1d81075df631c373ee251a6d6529b40"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/tests.rs",
+      "sha256": "91d8e6036c916542c304370fdeecbaf993f65ab45d44284b577f1372d5ea2546"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/trace.rs",
+      "sha256": "e4efe06cc2cbc64d9a878876b7af991427d1bcb412375684df7604c7c281ddc3"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/transaction.rs",
+      "sha256": "a4a697f3c9733cb036adaabe0a8580ab5549a24124772168e5e05f08e168f48b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/memory/upload/transaction/tests.rs",
+      "sha256": "62a1a7c40ea51742c394ccb973ae0e528c9041730f13e4041e11605c52abd193"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/core/mod.rs",
+      "sha256": "adece0e2079613fa1f5a19addee68868d003eb4cc0714e31451bb6f69c817a23"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/mod.rs",
+      "sha256": "5c450782adb34594f7a3c8fe872f58e0d8cfbfa509c29de27f32a7108df30231"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/error.rs",
+      "sha256": "42098ddd2506f921762177cf5f87f0764cb814692fdecbecbb1ec7ac9b6e39c0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/fill.wgsl",
+      "sha256": "faa072125cd7a9c3c5d2ea49ad06eaa105860ef7334cfa908c9164dd4d71245a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/mesh.rs",
+      "sha256": "afbde4f9ff2e7b5a0a26ac339c68202fce514e47f7e52060ae78b1c80ff5d23e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/mod.rs",
+      "sha256": "91aba73cbcd8edee46f59f3d4758ac1048278e6b09a0db2306fd032f3c23ea12"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/path.rs",
+      "sha256": "1a9db983906104e67814090ab6e7f806cc1debd62654b5b2c7f02ceea7eff456"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/path_tests.rs",
+      "sha256": "1cee2c3b681bd3ffec376d14d6da726ff68813647bfb69f24ddecca41ce1476d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/pipeline.rs",
+      "sha256": "cfbd838c87571971fa83e3e06f7cc32a32e8561b74eeea2d9d9b42b66921c420"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/pipeline_tests.rs",
+      "sha256": "9dd659c74ae6b245d61ba2bdca0119ebd5ca6e94614ce059671ee4127910d819"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/resources/mod.rs",
+      "sha256": "c30a842a1b39e6bf24050e9ad3b84c5d97f203a086a332a49b78993f5c0de9b0"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/resources/storage.rs",
+      "sha256": "c5fd3a158a403e0f0826bb8a4ebf6db2fd6ebfa4fe722417c73e3d30ae37c390"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/scene.rs",
+      "sha256": "401ffb80260e3c5a94a7ca7905e9c0b2cad5aab2f0c19919ff416f520002be16"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/simple_ring.rs",
+      "sha256": "6608bbd0570aea95d6d6b68e4c3e0bd58706a7003686e168716007cb6a8a7bc8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/clip.rs",
+      "sha256": "73ddb9293975504a1a6a79525c0315e4fcddc7defa931529546359f23ece7272"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/colors.rs",
+      "sha256": "9897c5de32719604733a70b1593e878d2317b8424ffaece14f0153685dbae0b7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/dirty_rect.rs",
+      "sha256": "7495c993a9047c8a12fcd5f779bb80c9fa98ee66a1aa29448b5a4b324fa8b509"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/error.rs",
+      "sha256": "d860b6c95ed962425d2b1df5d141b37e608b29c1cc0df62dffcd87f3c505548f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/geometry.rs",
+      "sha256": "ebc517bbfdfade63993375f74ffc9e54fcd8f8c004b7b0c5e0c647d5d9cc5b41"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/image.wgsl",
+      "sha256": "ffdc92fcd108154346e5b32c31a6f5647a3e1fb3ef9c06dbef77adc01e435b0c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/mod.rs",
+      "sha256": "868fb027734f50c5f064b7c02658dd1cdf1f6e6cd7cd28ee49e14a3e16cefc94"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/pipeline.rs",
+      "sha256": "ae8b31e54ec1316e6a77cd51c4869f8115a4977ee90c9ecc68d12e29370bb762"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/pipeline_tests.rs",
+      "sha256": "9f07a331e11f71c2bec076b9f55bf2cb886ed14f4fefb360b8c236f58668abdf"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/precision.rs",
+      "sha256": "bb145e63c32ba630c57838ecee99a22e2b2ab21f267e9d2165d959ed8159078a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/prepare.rs",
+      "sha256": "1494effe58a3fb74802013f97d18bcc1b470e367daa5ef450ddfdb0a4596c58e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/request.rs",
+      "sha256": "460bce616411916914e6d2b4a1df2e4bc63e6035c0b085c4b0a3118d9edf9773"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/resident.rs",
+      "sha256": "7355f7c1e8108caf606af289935b4f692df876c6938186b52ec34a36758765c7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/resources/mod.rs",
+      "sha256": "e66b84c8df17ba774ec4dfdc940e85ebaa5f636482a19077eeb8f87810efa86f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/image/scene.rs",
+      "sha256": "863bbf0fe180bc22959d3c1a01a063ca5868d5530d0e78ee89a697adf1ac4a9a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/attributes.rs",
+      "sha256": "a6ac11e3b0116cf2bd25a3f327cc7801a951f063af7558ef6f66c3d4ab89bdc3"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/circle.wgsl",
+      "sha256": "cf29e66a033eaa9335b2a42585ab079ebb44275b5cd0b64c5f49c0614ece64a7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/descriptor.rs",
+      "sha256": "a9d5abdd6ecde559c3edfbdcf0d28ab3821d2717d578dc710c11d90360d9f323"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/error.rs",
+      "sha256": "a30e732324306e79557114bfacbc75214b4ba2d10fa5bc21adfe882199569c4c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/glyph.rs",
+      "sha256": "75f0c316326070b6354afd410cfb6e6772084d1802519c8ee6244f73eeb9d739"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/marker.wgsl",
+      "sha256": "5e9a8deb2b7a02e124dd6703ae0cd690308c3919b4de32826f2635db59ca7468"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/mod.rs",
+      "sha256": "e0055794dbb65b93ddaf2f9015f6debd611bebf3c758d1af373cd95719c72cf1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/pipeline.rs",
+      "sha256": "0a8db9bcd5cc46b76c576ea51340988a9c336a88bbc7936a7be9e037303220d8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/pipeline_tests.rs",
+      "sha256": "ba46884e8e80d126599c6f83926edaa9ecde94804cd01bd68249df21ef1b3e83"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/precision.rs",
+      "sha256": "3ae81e4ca8f23ee1ef580fcd3aec406bbc47988bbfa66522cc29b1f8910e2674"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/resources/encode.rs",
+      "sha256": "85fbdb249d94a8f0efe73c04accadcdc88f2104bdc810b50be506a6155bba672"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/resources/layout.rs",
+      "sha256": "cd78a052654848821067461e750c5d682db530996c0c5229a5f91c11a7d1097d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/resources/mod.rs",
+      "sha256": "080bbbfe744b1c8fac56740ab81dfa8a93d97ced476e6dfe06597e250e1d15ab"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/resources/resident.rs",
+      "sha256": "0947575fdd18ac4767ca74f959b34ac957362c0aee4e7e6c641e614e0737b9d7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/resources/upload.rs",
+      "sha256": "ee38b87bc8f4866cf25e5dfcdebaafff38d4822eb9e750219c7326c294ef14ef"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/scene.rs",
+      "sha256": "945ee2deda126a238ec2820346cbc276d7f7b6b70ca6305282723ae3f7d33b7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/scene/tests.rs",
+      "sha256": "45fac27ad15b2401259f116004eb0386a4a722b1830cbfe4b61c5cdec50897ea"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/shape.rs",
+      "sha256": "e83b04d5d2623512380f46b7f9541cac8f6d3581bccf798a48095627daf55112"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/style.rs",
+      "sha256": "530b857a142f50fc6994dd8998ca102fc9e0b35df058282ecc064cf4b7a7c4ed"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/mesh3d/mesh.wgsl",
+      "sha256": "457cdc392f1368803d0eeb985dad6304bb3422dee1c4bcd62dd6e7358bf2048a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/mesh3d/mod.rs",
+      "sha256": "87fd03924e4df7f2193a5e53c4dbd7cb1f19c2840eac9774245798b67444d0f1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/mod.rs",
+      "sha256": "891563b45ce14ec19c1697d0451dce665bd00db548083503532be8d51f5bcdaf"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/path_geometry.rs",
+      "sha256": "b00d39068ab0b0a9efa9d6167886ba1926a5445be7ac5ff83fae83a137146172"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/path_geometry_tests.rs",
+      "sha256": "2cdbea1eb8dbb546065b38439971db4d9285af81ab3f7e0ad9889ea569de406e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/rect/mod.rs",
+      "sha256": "6d8c883aba332b8949f4f76384aa7a92e2f447f92bbcf1775503641033e4fc6e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/rect/rect.wgsl",
+      "sha256": "17c0c3a642ed595863d4e9ea212af477b6f0d0b4a264b410098c496886ca6826"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/scatter3d/mod.rs",
+      "sha256": "a9d072027751171f4550ac69b3ed70f8a4cda2dda1a47903605c7169b09d73cd"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/scatter3d/points.wgsl",
+      "sha256": "edad58843aa0283e9f560ea39979fbd24f36f41b5790a6aad286e25768dca9dd"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/buffers.rs",
+      "sha256": "4ac759c865423da64e670e28505a9c9f6adfd0ecaa31a49e1667ea9afe2dd142"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/encoding.rs",
+      "sha256": "4646f98454f14a86f6d17096602e399ff00cd74d9f61773bc3cc99a12db4576c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/flatten.wgsl",
+      "sha256": "4c8ae0969676d6a1e074f7fa8fbba97e7ce5625621a486f8e8257c0c5237f00c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/mod.rs",
+      "sha256": "f6cdd3d22243aec76a81463662015d98903bec0c79a934e40ce9c856c1da27ba"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/pipeline.rs",
+      "sha256": "b115fb414a93ee4b25e89419443b36369aa2f8297c2beb969235190f5dee1847"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/prepare/bounds.rs",
+      "sha256": "2443e26a5ac5350064c3c5fc0815ed23bc600d4717705a5567dc7fcb96b8da79"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/prepare/mod.rs",
+      "sha256": "65d4d65407a75bcb39a7e6ecb47334e83d7c667218c84ffaef1d25b3218dc0bc"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/prepare/precision.rs",
+      "sha256": "06d77bfab194a449cebe79bdd4425fcab2e8c19dc2060eae15cc7315160976a3"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/prepare/tests.rs",
+      "sha256": "89eebb9b705ed5644fea9c887516f7c92d9d30a586589f9c976943bd1139ae72"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/prepare/topology.rs",
+      "sha256": "1f7088ca6bec77c06fc02eae2814b640ffb94b71855e28432583e89e966ce6a7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/resources.rs",
+      "sha256": "4a07b1093592a0a60a9a18d8546e3162aaa281fdbda95560e9125a8dd3eccf73"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/curve/types.rs",
+      "sha256": "dc48af33f390c25e486915dd9939e1c4cd2d5d20adb91337e5c90f057f52f437"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/buffers.rs",
+      "sha256": "d1e76bd848d018ad02b569f6fe56e8b1db96bbf19827218eb02c2edaf8badfb8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/cache.rs",
+      "sha256": "31b9bc60a03ac319ddc9bb948e14af0e493a9b367fa30ea63a4152aa87690c04"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/dash.wgsl",
+      "sha256": "f2a21f5258a5fb4ecabfcb9c7932f9f59bc9138747bf22bda67f57c7044dcbf7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/dash_render.wgsl",
+      "sha256": "ee159fd92d9f40b25c48b8054655d2ef4133aa7bb18941e5dd924a34a5328b5d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/depth_render.wgsl",
+      "sha256": "0b89775c67d70d284c712dec6ff5410f647dd144c0627bb1be171179e01bbb68"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/encoding.rs",
+      "sha256": "e7583ea58aeb98a35127bc8ccc906fe19b39a679905eaf314e0293e419da3b26"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/mod.rs",
+      "sha256": "97c0eed36e165cd254db8d5f9a6ef3d7022e7e0886e0221fb90c0f3b93411a7e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/pipeline.rs",
+      "sha256": "89296d5932ea2b213cf8e7eabb9ccd0f86c2c977f522021fe875cb34bd2a0f98"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/dash/resources.rs",
+      "sha256": "fcad139800b4b8e3ff769ebf56ff4fc3b7cb5132f7239fc1e9a5f4aab1de2269"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/depth.rs",
+      "sha256": "adaf81243ec1c340bd482fd40c2909cbbfbc61903661851afbfd2fd81fc01d32"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/depth_fs.wgsl",
+      "sha256": "a68f4ec92d02701521ad71bbe94df4b3a7070131aad39eb1140fe7b89e3ed121"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/draw_ranges.rs",
+      "sha256": "bfc67ce3a9647de328f9dc0e68b34aff852cf02dfaeb65d56a34c44392c792ce"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/error.rs",
+      "sha256": "2cd72f4b3dced4eef9ca60ce4f92d4ad152ca91fe88575cdf8659cc4bc18dc72"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame.rs",
+      "sha256": "8cb4a6d62a9967ff889a256de82d2b2446074c75dd41c0a835a4d175b0d001d5"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/identity.rs",
+      "sha256": "66afd9e0e5e2e79e6693fcb29e2359ec1d506bc68bf7c6cb3461192964517db8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/plan.rs",
+      "sha256": "21326f4b753852bc7cef9c13ed092ba91e6c213c6c59845272498ead29991921"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/plan/contract.rs",
+      "sha256": "b60fff08af5c6983ea763a923c092284d00405baa2741d175b3f9e5b760c3a1f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/plan/update.rs",
+      "sha256": "bf0293d4e549242a8c981da89ba06367d8355a69fa0978b842a9ebb57ccf1d4a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/stats.rs",
+      "sha256": "6e618c3ce6386231c471cea64c697104d91b3b81a4b5a233eabdb5f18ee2c429"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/frame/tests.rs",
+      "sha256": "9508a9847d970f538d32cb8333dac11ec33d98dc109d3bd82e399bb1ddecc421"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced.wgsl",
+      "sha256": "71a0dce63d3658b07f12bf690b39fe981d5b06bfb4ff31ec7140a79d1954e65b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/classify.rs",
+      "sha256": "137d54329550d05b6f3b4394f5f47a0c99ad6cdb6cbecf55970fa4aecd1078cb"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/descriptor.rs",
+      "sha256": "5fc48dad6410fae1483325a88dc52c6c1273f7167c0bce0da15753d8e7322343"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/mod.rs",
+      "sha256": "94ab7fbd977028c093bcb0be3ef61e391dccf52a2f7efb32202993b9456b53e2"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/pipeline.rs",
+      "sha256": "082797a943e6d8388e57c6f2eeb9c7e5107be96fc48f8b347b78cce3d10f1b79"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/resources.rs",
+      "sha256": "97ea700e365d21a9aff77865688086d32fddbb22480c8cc99f2baba986c5e175"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/resources/ledger.rs",
+      "sha256": "877b4124360d8e7a537a99133de8a6ed2293f4f04fc94894f520999624c1e4c5"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/instanced/resources/tests.rs",
+      "sha256": "fafd02abb3ee95f0f6f7c2e972c6fba6e7934341030a8419417ee8a2e35bc202"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/line.wgsl",
+      "sha256": "ff341924bdb7f496e6dc4c05c123ae259a96ceca9387fd678c72b29ae43ccc83"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/mod.rs",
+      "sha256": "36fa28b12d7a8a83b7dcfa6332eedc27180bb53023a2475414893b7340e47130"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/pipeline.rs",
+      "sha256": "1b203198be9aaf0c2e2733b45e95c936936265578b847e661a95adb581739a5d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/prepare.rs",
+      "sha256": "32f7ae6a20a786ceea3509310b7b412fba6614d169c3f5275b87367515260ec7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/projected3d/compact.wgsl",
+      "sha256": "fbb00c11aa2cafc44b96fe2f52a4dc6e745d9b20ad22c0a991468d9bd1286c4f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/projected3d/direct_probe.wgsl",
+      "sha256": "2a22559396800e6feb5f15eaaa9538cce254de677decca54dba6489dda37be7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/projected3d/mod.rs",
+      "sha256": "e9f327c2e69dcf0a55a65401d75ddb52542f525982c99bca263edf287a667574"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer.rs",
+      "sha256": "c5f6a553ea1f44d2b86a7c12ac7f9d5fa52c147519ada9e95559b56a20885b61"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/batch.rs",
+      "sha256": "3e6296e3aad251c2122c169bee5f4ff16788a61bf29299559fb5fa6ef1d82527"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/compute.rs",
+      "sha256": "9952409e6a654059a7b1e939d7d934bae9acd42bbf30469fb003313e670ea512"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/diagnostics.rs",
+      "sha256": "56c12e85132efe10653442855d6541b0da57002849e569b7b4b7228adc4ad2b8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/identities.rs",
+      "sha256": "7120466d01a4033972feac1ed16107ac1f3771fd2380e5fae234c51544acdb80"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/instancing.rs",
+      "sha256": "aa38f119c4adec4daa61d7940ef14bbffd70ae5b61802896c96bf277e1702ce9"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/layout.rs",
+      "sha256": "2be12a59dba97dce85302aafc3e58d46cdc5c687668e4306284bd8eb7157393b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/prepare.rs",
+      "sha256": "dbace5230072a5a91e8bb933320f168970aed6bf7b5c11b2bf89f96067adcd7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/renderer/store.rs",
+      "sha256": "33ea8d0c832cc25f02c7df14c350254a87750cbdfc8b6725e8d16ce8f166c0c4"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/batch.rs",
+      "sha256": "e5b6876e67dc3f4dc659dccb735408f83a7302feac731ea43c477693bce28ce4"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/buffers.rs",
+      "sha256": "5a48a024b7c3bedbb824c2f5bdd21d1db7ab33588ca3d8c47c8ddbebc7635778"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/encoding.rs",
+      "sha256": "76ca660256d065bf2e14973d0dd13af4cc6f4af051cd7a3b8c9b643c83b761a9"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/legacy.rs",
+      "sha256": "d9115da860bad7a2dc0945bffb2d4649cff31dc37efc579930949c0c856eb75f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/mod.rs",
+      "sha256": "aa4a71ac9db89d36221e98000abc352d99ae83e765a655ba3ae5d0eef8e6f850"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/plan.rs",
+      "sha256": "1223af3955cc18372f0a8e37d963a721a62ff4306b3e6df494c18a7b189151f7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/short_cache.rs",
+      "sha256": "d701525b8af6f69860e98d601e5deb3c2f4c118402cccdd1c170a2de499b3aeb"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/resources/update.rs",
+      "sha256": "21f2993f8ebe7fb0e5900523c9626b1527a3ac0cb2bb7b2be4792f60e3e73927"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/round_geometry.rs",
+      "sha256": "f48595bfa88b7981301c4fc293b854c1d2a03fa47556b14b595a071d9374067c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/tests.rs",
+      "sha256": "936d9c1ac2ac9e03f714e061eb388a7ca144f4d2993af7eabcf60b8b516ff777"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/types.rs",
+      "sha256": "434e642fed8a729b0e28518bd4b95038e8f8c6d534c2d71a7516e4f24fd3817f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/adapt.rs",
+      "sha256": "05b67b742c64992c8f4d7cd16027702787bcd1ce53ff60fa582740527f9872fe"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/batch.rs",
+      "sha256": "c5383abf375fa1e7e64a3bb4e36ef647a97e6b8642c7ace31c0ee36adb5d673c"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/clip.rs",
+      "sha256": "fb4a38387dd6fd5b472100ba93a4d076e57c62bfd8fcf4ec9e8efab159dd1775"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/encode.rs",
+      "sha256": "701f6cc7f2d86eedbcbe69e53e8f628ea6b6fe1cfb8306d530262beae0c7d531"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/error.rs",
+      "sha256": "1dad5f5e90593df32f70e1a9b6c4bccc00956afe0c6e89dd94e6776b06d10081"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/identity.rs",
+      "sha256": "d462f141bcccf035686f633de80e9df51c1d50fce83e50b60951f000a8ad51b7"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/identity/registry.rs",
+      "sha256": "a96011e9a7ea5b69e5ee6d5f19393cb79a69a1954c9052cf6944e5ab0e9540b8"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/layout.rs",
+      "sha256": "193bb89735b427acf01039d74a81d890468f97e4995933509de4fd63925d2d87"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/mod.rs",
+      "sha256": "684880264e277b8ecd3f32bb130da432408a06fe14ed5b11499c7889d42f0290"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/atlas.rs",
+      "sha256": "2bdd99611ffb30f7e9faf70812d3da079b4c81205f94d78b528f661215254693"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/descriptor.rs",
+      "sha256": "33620da40ac0701cc09c63016c8bd60ca0c12265a1847e6a9c99902c898e3084"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/encode.rs",
+      "sha256": "f04d644bf021d333c2a0ffda2f8da80148e666b8dca7e0444b3c59568758a78e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/gpu.rs",
+      "sha256": "28e1a7704edebe7f379a0d22ada19ba142e4c216c7f83f3be2b4ae15ad62f90b"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/key.rs",
+      "sha256": "d11784a905454d32816b6572624b28ee06ed9846eebbecbe87dba5f7516e41dc"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/mask_upload.rs",
+      "sha256": "90884dfd6611afd2d920c1bc88b8ceafdf6f8606f7a3e9ac9fda4beaa2394968"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/mod.rs",
+      "sha256": "38c3034e43a6517a6ed245c983b1aa53e7a3b8c4ea4f8ffb4ce500c244b990ae"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay.rs",
+      "sha256": "48d57f8f526152c32a524d8f9594ff19e313b7ca6ce0489ad01d8ff905ca6e68"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_atlas.rs",
+      "sha256": "dfb9f749865c8b49002436f1ecca35fccd7948fd4c7d16b833d0efdc38a9ebc1"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_glyphs.rs",
+      "sha256": "9b2e37239db40ca95a35218e59cd870d2fc649bd55b98f0aa5460413c236612e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_prepare.rs",
+      "sha256": "3aee05a382b699cfcfb16d2100bdc80c2a27c58b665efbd403e26396d3117467"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_recovery_tests.rs",
+      "sha256": "b490ed4eff177e804e3c5ba807765bb33793c62ef866695fa5bbc2d946385ac4"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_transaction.rs",
+      "sha256": "2f8b8eeb75867b09e570a9774b83f639042506c9f2ac4103861b44f64933d54d"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/overlay_updates.rs",
+      "sha256": "fcf55b58c1111d64da915222e418d458fdb81876264ec314fc6877e007f7de50"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/pack.rs",
+      "sha256": "e949d3f1618886e1bc389d91a3bda610bacd161c67282a542f0b9d1d80adcc7a"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/receipt.rs",
+      "sha256": "87e9adc4f0cfe97e50dec2d27cad066d7f5dd066a984d2ba94ed71be24af6229"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/resident.wgsl",
+      "sha256": "3e115d6c5b65f4ee072974c9f6e2c82d217e235a98edd0bbb6263cef654da770"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/rotate.rs",
+      "sha256": "ea5c473dfa900a723301a1cd165d2da008660663e69b46b014af004dbf86a1db"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resident/store.rs",
+      "sha256": "154e3f65d8be37dbf41a5a1e9d5f308e15c3fbfa593c4927bbe45e06e2f361eb"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/resources.rs",
+      "sha256": "321256f0fa543d19025a300abefe56873952b21bcc46a1dd64d31ccf649bbf22"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/rotation.rs",
+      "sha256": "a7af99e5ca48ab6100dc35ca8b88cebaa7d78e41fc19a673dd9edd92df906e26"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/text/stats.rs",
+      "sha256": "3e2a451f4fd6a4ff497d2c2a96b6306055a2e0368d6851de19173241d0134027"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/projection3d/mod.rs",
+      "sha256": "93773c9f54b4ed4c325315f9b2a4ae806ad772555a3e59d1ff20425c999a878f"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/projection3d/segments.wgsl",
+      "sha256": "789f857708100516102b473b497ace635b5f97d8de61942433fb3b5fda7b0799"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/chart.rs",
+      "sha256": "606c8a0c7c746cce8091cbb90fc12da20d1124c30872ccd300814fabab7a2e79"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/display.rs",
+      "sha256": "991e58ea028a2cd5e26e9c090d83a05c8d85dfd0c571a7fa30c06a4d1fc44940"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/error.rs",
+      "sha256": "a5aee5c6d4cd17038c7c153b3b548ed4ee3d26a4c67df58c60f6a6eef9b56b5e"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/assembly.rs",
+      "sha256": "39f9e4caa79b9b45a1e53242eea4fb445764cc3a7ece0fbc6154b4419170c27c"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/assembly/furniture.rs",
+      "sha256": "70495b569736f85ae29e9dc1b8a82982405f54912eed749a4cb609816b744f43"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/axis_work.rs",
+      "sha256": "547dffc085baa0c91a5485fc65b66321f188f8d012e191559deb9f5ff974b3d4"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/cache.rs",
+      "sha256": "e07448b5963e484c5ee8d4e9abc87414e8ae5597e181695b083ee6cd426c15de"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/chart_convergence.rs",
+      "sha256": "2cd0926de00ec684af089bcdd5f0c6c29b47715d94022f3730c0b9641d561aca"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/collision.rs",
+      "sha256": "5df17d7e31a280225569b563e58ab71b08271d7ec69f5615a29adc11dedf6f3c"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/convergence.rs",
+      "sha256": "0b4450eade1ce3bab1cf5aca54341912f983cc8dc2560356574cd61617a9d056"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/dependencies.rs",
+      "sha256": "61f2440dce047e8ed058a44f1b5c6a3c9b51045d46bcb43eeefae452fa3709c4"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/error.rs",
+      "sha256": "3594d3d1dbb73b655208adddc3475fa92033a2d2d2b5f8b42868162896acb849"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/margins.rs",
+      "sha256": "f554b09e7d48da0c530bb01e415d43be8872dcb8eaf017cec6aae3b30bdb9b09"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/measure.rs",
+      "sha256": "64ffae6c0573c574b278ab6239e2b2394bb4aa33e80f5a871cf8fc131b375dd9"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/mod.rs",
+      "sha256": "d49a24eb3981101de79095478c0c47e9fdc5693ff19e5a925d104c5897b2c1bf"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/product_cache.rs",
+      "sha256": "4f6f290a3fcd7f62117e6bee85adade6f3674cbfea24a0bf3fbe1e7220124422"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/layout/state.rs",
+      "sha256": "acbb295973668cb0a4c12932f2d9a4ef67990f05f5dd1268d8c9ebc498d1d3d3"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/mod.rs",
+      "sha256": "135bb5e17d17debb4db2a2ac74f8d379ca7353743da885f41877e8d4c626ad8d"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/placement.rs",
+      "sha256": "3e2a2fc79aedfb0d801c674822b1a961a4d42ea11494e47663c3731f9066f41f"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/request.rs",
+      "sha256": "5214732cb2665f4cff402b31c4a7c72818ede9fa6a98c99c3fa6908c639f632d"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/solution.rs",
+      "sha256": "947870287ad789f64547772f8d24876a51c15d4e71b0ed0a99d58f4fa37ce8cb"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axes/solve.rs",
+      "sha256": "52b80292afc1c6a97aa8bfc5ed22870ee06d38ced9c7f53f9c8a0ef07f6a0594"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/error.rs",
+      "sha256": "958e4d05a76c1ebd4f1831362a9a9820b380b46bd7bf54d4bda166b92fafce35"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/formatter.rs",
+      "sha256": "9814d297e595629d89e2528d9e20ad46c0ad5097f09d46d1c754918ad2875660"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/locator.rs",
+      "sha256": "7553ee076804ab951b02bd41a8e7bb695db044f413ac9acec3dfeee80e976d1e"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/mod.rs",
+      "sha256": "a5719c8c82c035a458227dc1930f11356dbad9b35aa4e679916c95a63758aac8"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/camera3d/matrix.rs",
+      "sha256": "40f64d98b89e49900c8fa6956b6b96d7fb8621727bcefe927fcdd059d7d5afe7"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/camera3d/mod.rs",
+      "sha256": "517cea11bc2e5f285ed434132b711a3d410506e0bde3a80d848652aad6293fc0"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/mod.rs",
+      "sha256": "c81eb9622ebf7c43ea70bbbfb7acc2dfbdb2b341998fee17d959f3fbad2c7fd4"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/scatter3d.rs",
+      "sha256": "61867077efc61bc6b713454ab977c338f46f81e582d4758a0c3c1d54413a23af"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/transform/mod.rs",
+      "sha256": "8e49ca42679c6b32b3198c594c354d2a234ac582a1409546fd076a531dae1afe"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/cache.rs",
+      "sha256": "ca7b3b4d25b71fbbbbe5a52cdaea2c90a84bf112d75205e6dd59889655660e39"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/error.rs",
+      "sha256": "3e6f859e57c04c83f79bdd040bdf31fc057cb846450293bf12d036c66b89fd2a"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/fonts.rs",
+      "sha256": "0bc6eec1b58b68365992b5f85928ad9609d0f70111e0670b64b7a9edff98d2e1"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/glyph.rs",
+      "sha256": "925e2c0fdf7fd0ed0029f9469db233d625d826352c3f0f2ac8b108893c9194e5"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/metrics.rs",
+      "sha256": "e7b2949b7e0013f466e007613c0309858ac11cf6a254f9d6931ba8e27aa51abc"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/mod.rs",
+      "sha256": "4c6880ade96cc0d65f2e3d0328c11ac7f2cbb70154a78a55e9ea75cdcbc2f7b8"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/numeric.rs",
+      "sha256": "c02189b5d3f2acffd7ac507da685b818aa09c442b3d74ee9515164026c67b2ca"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/raster.rs",
+      "sha256": "7badb940c3921726df7379c48fff3d1d19d7947f848296863f121e209d0f39c1"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/service.rs",
+      "sha256": "a6b1b3ccd7c4c9429863b75a934252088f5aef8da332944025c114c9a958b722"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/types.rs",
+      "sha256": "460ca8f62f50e1e2dcc303fbb937aabc238b7f553e2ef435dc26d409d131b1f2"
+    },
+    {
+      "path": "src-core/gx-python/Cargo.toml",
+      "sha256": "45fc8630fb8eeb4e5071a2b26b0db30c927fc13b2033812f4cc0bd7b17b2836b"
+    },
+    {
+      "path": "src-core/gx-python/src/bindings.rs",
+      "sha256": "73ee78f748116051d16143504a07ff59bfaded6ae856260e18e8f3a2dad75909"
+    },
+    {
+      "path": "src-core/gx-python/src/collections.rs",
+      "sha256": "93256d33422c739369a4fbce97137e92fe09eb0e726c8aa252de2278d5303243"
+    },
+    {
+      "path": "src-core/gx-python/src/fills.rs",
+      "sha256": "96255f9db47315a732b850ef28be6b2df797547a2bd3f66c23c5026791d53ffc"
+    },
+    {
+      "path": "src-core/gx-python/src/fills/render_grid.rs",
+      "sha256": "07378b4eb32377a7ed57b2ee841fc1dcd426f48ba388b5d56fdcfbfea72fe6ff"
+    },
+    {
+      "path": "src-core/gx-python/src/fills/render_paths.rs",
+      "sha256": "9c5a59442a8d2a41de2c89fed1c12115594cfb61a5405ec1550ab4ceb0a861ba"
+    },
+    {
+      "path": "src-core/gx-python/src/images.rs",
+      "sha256": "bf1caf796d959268977ed41b6c48b2a93414fca5498a91cd6692beabe3a2212d"
+    },
+    {
+      "path": "src-core/gx-python/src/lib.rs",
+      "sha256": "65e0354e767c13a6d83166d24624bfd3f1cb89229a39a2b0786dabba2441d240"
+    },
+    {
+      "path": "src-core/gx-python/src/render_decorations.rs",
+      "sha256": "403f675339e5ad078be2d1b8ee94bef4d5fca5fbd877fdd05367c5275cc19e4b"
+    },
+    {
+      "path": "src-core/gx-python/src/render_text.rs",
+      "sha256": "146e0e47cf99129872184e7aade94d5f122f1e0c1ad84920a8549500a584d06c"
+    },
+    {
+      "path": "src-core/gx-python/src/rendering.rs",
+      "sha256": "f378f2c0f659d8175d76f75d514f1bd2187fdb158bd7eed9d448c7e4fa84b8be"
+    },
+    {
+      "path": "src-core/gx-python/src/scene3d.rs",
+      "sha256": "3944c1410c116f32eaa43d91bd893af45d969577fcfa64ecb5c77d57465f3674"
+    },
+    {
+      "path": "src-core/gx-python/src/store.rs",
+      "sha256": "a8bebe602ab0e60c17930a794f68a7fdf732228cdec328cf77443bfee0aa634a"
+    },
+    {
+      "path": "src-core/gx-python/src/store_tests.rs",
+      "sha256": "abc77aba6f8efa7c84a7076592d472f3da5b7c5477df74cf2104f0ce6aae599c"
+    },
+    {
+      "path": "src-core/gx-python/src/window.rs",
+      "sha256": "ce14feb8c06159da94905a726c5875ad231871fed8c4d29c3ec886ae4d2595a7"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "reports/math-m4-final-manifest.json",
+      "sha256": "5ebf757d71f65502a632038806c1ccfd23b8c9ee4ba26d4dff0d019d0f6543b2"
+    },
+    {
+      "path": "reports/math-m5-final-manifest.json",
+      "sha256": "ef580a685193372e0b8b64593dba3decea6e7b344c9d1a17b4eb6525d2d10395"
+    },
+    {
+      "path": "reports/math-m6-final-manifest.json",
+      "sha256": "3079669f68236128061e5b080b1a15a19d2b6e48ed4430c1b1ad199fc5a0d6e5"
+    },
+    {
+      "path": "reports/math-m2-m4-merge.md",
+      "sha256": "144defbbfc8e24e5d62c745d60e431ddd3621fa69804ac5bd7377998bb238cff"
+    },
+    {
+      "path": "reports/math-m5-merge.md",
+      "sha256": "9c1cead4d7b52ada334f73938f5a16c3f09020c3295cb1d98954b3351d88f045"
+    },
+    {
+      "path": "reports/math-m6-merge.md",
+      "sha256": "8a73a648e23b70d2149be47be4efd08ec5c61a91dae5e15fe1ceef304d186d31"
+    },
+    {
+      "path": "reports/interactive-layout-integration.md",
+      "sha256": "abb98ceec5409b6c95d4e9ee3f996fdc19b954dac353ba809af77b31b1763531"
+    },
+    {
+      "path": "output/layout-integration-v1/manifest-v2.json",
+      "sha256": "c589ac85088f60b2cffa648e374031ca4bd559b182ee2d44f412f56e9837c5b6"
+    },
+    {
+      "path": "output/layout-integration-v1/postcommit.json",
+      "sha256": "09c01816880dccbab2a60647261a4a9f2cfecf4e907a993a2ccc16ffc88e7475"
+    },
+    {
+      "path": "output/interaction-perf-final-audit/results.json",
+      "sha256": "9928fe1e1c8be7d916d75e56f745a50cdaddefde6ee0a93202067f0129ba6b8f"
+    },
+    {
+      "path": "output/layout-revalidation-v1/summary.json",
+      "sha256": "a8016debaeec848e4aaec84b3a3bb02ca6edec0f079fb7238ec4e00bb621dbcc"
+    },
+    {
+      "path": "tmp/gradient-descent/play.py",
+      "sha256": "c4e39c251f58989785d7b836b6634320d75cc1bf07296f72a0105407b32c54f2"
+    },
+    {
+      "path": "tmp/gradient-descent/preview.png",
+      "sha256": "5ca3001ba192005fec782e2d06b4b344523507952d55f06c48d4633991d259f6"
+    }
+  ],
+  "documents": [
+    {
+      "path": "reports/gx-kernel-development-status.md",
+      "sha256": "8eb2e91e2da6d1e4146570b601e1517271fc0aa82caf490bce7735a9b78d0fca"
+    },
+    {
+      "path": "reports/gx-kernel-development-source-tree.txt",
+      "sha256": "0c79e5e23a0a101839b02b5569ccbadd3afd39a7dda7d3f18d72e52aced8136a"
+    }
+  ],
+  "new_tests_run": false
+}
