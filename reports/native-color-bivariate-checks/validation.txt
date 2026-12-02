@@ -1,0 +1,17 @@
+cargo test --locked -p matplotlib-gx-core --lib color::bivariate -- --nocapture
+3 aggregate tests passed (456 independent cases)
+
+tools/color_bivariate_oracle.py
+656 independent provider cases passed
+
+tools/color_bivariate_oracle.py --static
+656 independent static-source cases passed
+
+tests/python/native_color_bivariate.py (static source)
+6 tests passed
+
+tools/color_multivar_oracle.py (provider + static)
+478 cases passed in each environment
+
+cargo clippy --locked -p matplotlib-gx-python --no-default-features -- -D warnings
+Passed

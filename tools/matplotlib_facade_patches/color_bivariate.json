@@ -1,0 +1,9 @@
+{
+  "file": "matplotlib/colors.py",
+  "methods": {
+    "BivarColormapFromImage.__init__": "from matplotlib_gx.facade_color_bivariate import image_initialize\nreturn image_initialize(self, lut, shape, origin, name)",
+    "SegmentedBivarColormap._init": "from matplotlib_gx.facade_color_bivariate import segmented_initialize\nreturn segmented_initialize(self)",
+    "BivarColormap._clip": "from matplotlib_gx.facade_color_bivariate import clip\nreturn clip(self, X)",
+    "BivarColormap.__call__": "from matplotlib_gx.facade_color_bivariate import call\nreturn call(self, X, alpha, bytes)"
+  }
+}

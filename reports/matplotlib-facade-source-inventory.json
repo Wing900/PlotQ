@@ -345,6 +345,26 @@
           "line": 1473,
           "end_line": 1541,
           "source_sha256": "9955296181d690511433c08738c9b3c9c8cad69ce90610537dcb9a4140998a81"
+        },
+        "BivarColormapFromImage.__init__": {
+          "line": 2288,
+          "end_line": 2308,
+          "source_sha256": "b7f004d39142fee868e47e6252e2c0f312d5faf1293f7b0f3d089208b53eada7"
+        },
+        "SegmentedBivarColormap._init": {
+          "line": 2226,
+          "end_line": 2258,
+          "source_sha256": "0a07ef04455986b0ccfe1fe9604cfd7bd559390788fa97af14af8daf2ae73760"
+        },
+        "BivarColormap._clip": {
+          "line": 2045,
+          "end_line": 2099,
+          "source_sha256": "d6641416aa6c1a3d554c95b79086a43faa44e2ad7b363dfd8cb9cb0caf10f198"
+        },
+        "BivarColormap.__call__": {
+          "line": 1739,
+          "end_line": 1834,
+          "source_sha256": "06df034cfd2cb52db0060e8b6de59786e5f8cb0ae7a94adc43bb98a5a3af9522"
         }
       }
     },

@@ -1,0 +1,33 @@
+{
+  "gx_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-bivar\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "be293e73637c3dfc5feb2c18ae57715e6c0fdeed1a3c41e897003b5698530c0d"
+  },
+  "source_wheel": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-wheels-bivar\\matplotlib-3.11.2+gx.12-cp312-cp312-win_amd64.whl",
+    "sha256": "e87b28eea6e6f17cf9b3910039de5dc3a85455111db08ba4980c85a439315930"
+  },
+  "source_manifest": {
+    "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\source-bivar\\gx-facade-manifest.json",
+    "sha256": "08d638e3afac2e5ec2063aff7063d71e15738f59c132d00e8e8f2b72b3c0042d"
+  },
+  "recipe": {
+    "path": "tools\\matplotlib_facade_patches\\color_bivariate.json",
+    "sha256": "81b63ff6f70f628b730298494f3176c2a7299763f4df6bf080e99db5df564456"
+  },
+  "public_fixture": {
+    "path": "tests\\fixtures\\color-bivariate.json",
+    "sha256": "15c92698bf55f8007bf0145cdbead66fc2c1059246f90dee4dec21e4ba05cc71"
+  },
+  "checks": {
+    "core_table_cases": 192,
+    "core_coordinate_cases": 144,
+    "core_lookup_cases": 120,
+    "provider_cases": 656,
+    "static_source_cases": 656,
+    "static_boundary_groups": 6,
+    "multivar_provider_regression": 478,
+    "multivar_static_regression": 478,
+    "cpu_strict_clippy": "passed"
+  }
+}

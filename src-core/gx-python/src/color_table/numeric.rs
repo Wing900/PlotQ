@@ -136,6 +136,23 @@ pub(super) fn query<'py>(py: Python<'py>, buffer: &Buffer) -> PyResult<Bound<'py
 }
 
 pub(super) fn write(py: Python<'_>, target: &Bound<'_, PyAny>, buffer: &Buffer) -> PyResult<()> {
+    if buffer.values.is_empty() {
+        if !target
+            .getattr("flags")?
+            .getattr("writeable")?
+            .extract::<bool>()?
+        {
+            return Err(PyValueError::new_err("output array is read-only"));
+        }
+        let shape = target.getattr("shape")?.extract::<Vec<usize>>()?;
+        if shape != buffer.shape {
+            return Err(PyValueError::new_err("color writeback shape changed"));
+        }
+        // Empty NumPy views may have zero strides on nonempty dimensions.
+        // No mutable Rust view is needed when there are no elements to write.
+        return Ok(());
+    }
+
     if !target
         .getattr("dtype")?
         .getattr("isnative")?

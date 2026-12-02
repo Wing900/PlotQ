@@ -1,4 +1,5 @@
 //! CPU colormap initialization and explicit NumPy query boundary.
+mod bivariate;
 mod builder;
 mod composition;
 mod numeric;
@@ -102,6 +103,42 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn bivariate_image<'py>(
+        py: Python<'py>,
+        value: &Bound<'py, PyAny>,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        bivariate::image(py, value)
+    }
+    #[staticmethod]
+    fn bivariate_segmented<'py>(
+        py: Python<'py>,
+        value: &Bound<'py, PyAny>,
+        count: usize,
+    ) -> PyResult<Bound<'py, PyAny>> {
+        bivariate::segmented(py, value, count)
+    }
+    #[staticmethod]
+    fn bivariate_clip<'py>(
+        py: Python<'py>,
+        first: &Bound<'py, PyAny>,
+        second: &Bound<'py, PyAny>,
+        shape: &str,
+        bins: [usize; 2],
+    ) -> PyResult<(Bound<'py, PyAny>, Bound<'py, PyAny>)> {
+        bivariate::clip(py, first, second, shape, bins)
+    }
+    #[staticmethod]
+    fn bivariate_map<'py>(
+        py: Python<'py>,
+        lut: &Bound<'py, PyAny>,
+        values: &Bound<'py, PyAny>,
+        bad: [f64; 4],
+        outside: [f64; 4],
+    ) -> PyResult<bivariate::BivariateMapping> {
+        bivariate::map(py, lut, values, bad, outside)
+    }
+
     #[staticmethod]
     fn composition(
         rgba: &Bound<'_, PyAny>,

@@ -1,0 +1,10 @@
+//! Bivariate color-table construction and coordinate mapping.
+#[cfg(test)]
+mod coordinate_reference;
+pub mod coordinates;
+pub mod lookup;
+#[cfg(test)]
+mod lookup_reference;
+pub mod table;
+#[cfg(test)]
+mod table_reference;
