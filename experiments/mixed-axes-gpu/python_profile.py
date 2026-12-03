@@ -184,14 +184,19 @@ def lifecycle():
                                                   canvas._gx_session, canvas._gx_renderer)
         scene_items = [item for view in failed['composition']['views'] for item in view['items']
                        if item['kind'] == 'scene3d']
+        # Unknown membership now fails atomically during input receipt. Use a
+        # complete but unrenderable primitive to keep exercising late GPU rollback.
         scene_items[-1]['scene']['active'].append(2**63)
+        scene_items[-1]['scene']['changes'].append(dict(id=2**63, kind='line',
+            xyz=np.array([[0., 0., 0.], [1e100, 1., 1.]]), color=[1., 0., 0., 1.],
+            width=1., cap='butt', join='miter'))
         accepted = canvas._gx_renderer.composition_identity()['accepted_revision']
         try:
             canvas._gx_renderer.draw_composition(canvas._gx_session, failed)
-        except RuntimeError:
-            pass
+        except RuntimeError as error:
+            assert 'Precision' in str(error)
         else:
-            raise AssertionError('unknown scene object accepted')
+            raise AssertionError('unrenderable scene geometry accepted')
         assert canvas._gx_renderer.composition_identity()['accepted_revision'] == accepted
         assert np.array_equal(canvas.buffer_rgba(), before)
         position = axes[1].get_position().frozen()
