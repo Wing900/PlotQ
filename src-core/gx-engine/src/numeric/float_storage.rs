@@ -5,6 +5,13 @@ pub fn is_nan_storage(value: f64) -> bool {
     value.to_bits() & 0x7fff_ffff_ffff_ffff > 0x7ff0_0000_0000_0000
 }
 
+/// Strict positive finite classification, including subnormals and both zeros,
+/// without floating arithmetic or signaling-NaN quieting.
+pub fn is_positive_finite_storage(value: f64) -> bool {
+    let bits = value.to_bits();
+    bits > 0 && bits < 0x7ff0_0000_0000_0000
+}
+
 /// Preserve the first source-priority NaN's sign/payload and set its quiet bit.
 /// Operand order is declared by the consuming instruction/ufunc, not inferred.
 pub fn propagate_nan(value: f64, operands: &[f64]) -> f64 {

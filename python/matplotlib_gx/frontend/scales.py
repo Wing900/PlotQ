@@ -1,6 +1,6 @@
 """Official separable log transforms with explicit data-domain ownership."""
 import weakref
-import numpy as np
+from .. import _native
 from matplotlib.scale import LinearScale, LogScale
 from .errors import UnsupportedProfileError
 
@@ -31,7 +31,7 @@ def validate_line(line):
     for column, logarithmic in enumerate(logs):
         if logarithmic:
             values = path.vertices[:, column]
-            if not np.all(np.isfinite(values) & (values > 0)):
+            if not _native.numeric_all_positive_finite(values):
                 raise UnsupportedProfileError('GX log coordinates require positive finite data; nonpositive/masked data are rejected')
     _validated[line] = (path, logs)
 

@@ -7,6 +7,22 @@ use numpy::{
 };
 use pyo3::{exceptions::PyValueError, prelude::*};
 
+/// Streaming domain validation; no element mask or transformed array is created.
+#[pyfunction]
+pub(crate) fn numeric_all_positive_finite(data: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let mut valid = true;
+    numeric_array::visit(data, |value| {
+        valid &= match value {
+            Scalar::Integer(value) => value > 0,
+            value => matplotlib_gx_core::numeric::float_storage::is_positive_finite_storage(
+                value.arithmetic_float(),
+            ),
+        };
+        Ok(())
+    })?;
+    Ok(valid)
+}
+
 /// Boolean-by-integer multiplication preserves integer storage without overflow.
 #[pyfunction]
 pub(crate) fn numeric_masked_integer<'py>(
