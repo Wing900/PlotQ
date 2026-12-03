@@ -1,14 +1,14 @@
 # 统一验收入口：标准、执行与证据
 
-2026-11-12 执行更新：C04已完成一次owner实际验收，含正式/GPU回归、新图像与负例、窗口、受控基础资源probe、透明合成资源复用观察及对称更新配对测速。总状态REVIEW_REQUIRED，不能以历史“runner未实现/未运行”描述替代当前状态。受控资源入口已实现为`cargo accept resources --execute`；未冻结预算仍不PASS。C04自身尚无覆盖所有项的统一profile，本次`acceptance-audit.json`是带原始证据的owner审计，不冒充cargo accept全闸门PASS。见 [本次完整报告](../reports/2026-11-12-c04-owner-acceptance.md)。
+2026-11-12 执行更新：C04已完成一次owner实际验收，含正式/GPU回归、新图像与负例、窗口、受控基础资源probe、透明合成资源复用观察及对称更新配对测速。总状态REVIEW_REQUIRED，不能以历史“runner未实现/未运行”描述替代当前状态。受控资源入口已实现为`cargo accept resources --execute`；未冻结预算仍不PASS。C04自身尚无覆盖所有项的统一profile，本次`acceptance-audit.json`是带原始证据的owner审计，不冒充cargo accept全闸门PASS。见 本次完整报告（历史记录已归档：`reports/2026-11-12-c04-owner-acceptance.md`）。
 
-**整合补充：`gpu-line-square-v1` 为 Square（Matplotlib `projecting`）专项，26 帧图像与六组配对测速；专项运行工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 [stride 修复与优化结论](../reports/2026-11-11-round-cap-stride-verification.md)。**
+**整合补充：`gpu-line-square-v1` 为 Square（Matplotlib `projecting`）专项，26 帧图像与六组配对测速；专项运行工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。`gpu-line-round-v2` 复用通用 runner，以 Round 自身的 cap/join 工作量配对官方 Agg；端点与基础线 v2 相同，为更新至 GPU 目标完成、无像素读回。图像 24 帧，其中两帧检查短线 Round join + Butt cap 的外溢。2026-11-11 最终运行 `185313` 为工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。Round 内侧 join 三角与 short-butt ROI 已修复；cap stride 固定为 `3*N`，join stride 为 `3*ceil(N/2)+3`，CPU/WGSL/统计共用 `round_geometry.rs`。半圆 cap 与合并 cap draw 没有稳定收益，已撤销。见 stride 修复与优化结论（历史记录已归档：`reports/2026-11-11-round-cap-stride-verification.md`）。**
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
 Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-square-v1` 与 `gpu-line-round-v2` 是同端点专项 profile；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
 
-此前独立 GPU 折线验证保留其原始结果。新统一入口已于 2026-11-11 完成首轮五闸门执行：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。首轮修复了语义日志误判、三个关键 ROI 漏检与 evaluate 路径规范化；图像 Baseline、阈值、性能目标仍待冻结，资源 runner 尚未实现，不宣称统一验收 PASS。旧证据不会自动变成新 profile 的执行证据。 [首轮完整执行交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)
+此前独立 GPU 折线验证保留其原始结果。新统一入口已于 2026-11-11 完成首轮五闸门执行：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。首轮修复了语义日志误判、三个关键 ROI 漏检与 evaluate 路径规范化；图像 Baseline、阈值、性能目标仍待冻结，资源 runner 尚未实现，不宣称统一验收 PASS。旧证据不会自动变成新 profile 的执行证据。 首轮完整执行交接（历史记录已归档：`reports/2026-11-11-gpu-line-unified-acceptance-run.md`）
 
 ## 1. 两类标准与五个闸门
 
@@ -138,7 +138,7 @@ required 闸门的聚合顺序为 FAIL → REVIEW_REQUIRED → NOT_RUN → UNSUP
 
 当前除 `gpu-line-close-v1` 外的标准中，图像阈值、性能目标和内存预算均为 null，表示尚未校准；不能自动套用旧文档中的候选值。`gpu-line-close-v1` 的阈值来自它自己 33 帧的实测分布（MAE 6.0、RMSE 22.0、变化像素比 0.14、bbox 边差 3.0、SSIM 下限 0.98），并随标准哈希固定。`min_paired_rounds: 5` 仅为测量协议的起步要求，无法单独判定性能通过。SSIM 已实现为闸门内的独立重算（luma、8×8 非重叠块、`C1=(0.01·255)²`、`C2=(0.03·255)²`），生产者上报值只作信息字段；禁止用其他指标冒充 SSIM，也不得在输出中补示意值。
 
-审批 manifest 非空本身不构成审批；`gpu-line-close-v1` 的 `baseline_manifest` 已由逐帧 `reference_sha256` 比对核验：profile id、帧清单长度、帧 id 唯一性与每帧参考哈希都必须一致，任一不符即 FAIL，候选运行无法刷新自己的 oracle。`baseline_manifest` 为 null 时保持 REVIEW_REQUIRED；非空但未被验证的批准 manifest 同样不能晋升。反向对照记录在 [闭合路径报告](../reports/2026-11-12-gpu-line-close.md)：抬高 `min_ssim` 触发 SSIM 失败，篡改清单哈希触发 Baseline 失败。
+审批 manifest 非空本身不构成审批；`gpu-line-close-v1` 的 `baseline_manifest` 已由逐帧 `reference_sha256` 比对核验：profile id、帧清单长度、帧 id 唯一性与每帧参考哈希都必须一致，任一不符即 FAIL，候选运行无法刷新自己的 oracle。`baseline_manifest` 为 null 时保持 REVIEW_REQUIRED；非空但未被验证的批准 manifest 同样不能晋升。反向对照记录在 闭合路径报告（历史记录已归档：`reports/2026-11-12-gpu-line-close.md`）：抬高 `min_ssim` 触发 SSIM 失败，篡改清单哈希触发 Baseline 失败。
 
 在批准 Baseline、阈值和校准方法之前，合法图像证据保持 REVIEW_REQUIRED；缺图、预期非空场景全白、输入/图像身份错误、已明确的缺线/错位/错误 NaN 桥接等硬错误直接 FAIL。人工审核无法把机器已确认的实质错误解释为抗锯齿容差。
 
@@ -209,7 +209,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 `miter-limited-bevel` 的差异为已知口径差：GX 按 `miter_limit=1.2` 退化为 bevel；Matplotlib `Line2D` 不暴露该参数，官方 Agg 仍为 miter。该帧保留语义审核，不通过改官方图或放宽阈值消除。
 
-性能只代表离屏 CPU 可读 RGBA 端点：static/pan 的扫描、点上传、run-id 上传与 buffer 创建均为 0；dense 为 12N 顶点、2 draw/run；small p95 仍显著慢于 Agg，dense p50 虽快但 p95 亦退化。完整细节见 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。
+性能只代表离屏 CPU 可读 RGBA 端点：static/pan 的扫描、点上传、run-id 上传与 buffer 创建均为 0；dense 为 12N 顶点、2 draw/run；small p95 仍显著慢于 Agg，dense p50 虽快但 p95 亦退化。完整细节见 首轮交接（历史记录已归档：`reports/2026-11-11-gpu-line-unified-acceptance-run.md`）。
 
 ### 5.3 2026-11-11 C03 基础版收尾复验
 
@@ -217,7 +217,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 最终六组五轮配对：small-static / small-pan / small-update 的最低 p50 提速为 1.0831× / 1.1182× / 0.7442×，最差 p95 变化为 +272.37% / +192.11% / +250.16%；dense-static / dense-pan / dense-update 的最低 p50 提速为 3.4339× / 3.0035× / 2.1084×，最差 p95 变化为 -2.90% / -3.01% / +14.15%；峰值 RSS 约 115–119 MB。静态/视图更新的扫描、点上传、run-id 上传和 buffer 创建为 0；全量更新按设计扫描/上传全部点。端点包含离屏读回，不能当作窗口显示性能。
 
-同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪不在本轮范围；Round cap/join 已另立 `gpu-line-round-v1` 标准与证据。详细交接见 [C03 基础版收尾](../reports/2026-11-11-gpu-line-c03-closure.md)。
+同一份证据的只读 evaluate 为 `REVIEW_REQUIRED`（`152837`），`same_source_runner_receipt=true`。图像根身份 `case` 元数据缺陷与 CRLF/LF 源身份哈希缺陷已修复并重跑；候选/参考 PNG 与修复前逐文件哈希一致。C04 矩形裁剪不在本轮范围；Round cap/join 已另立 `gpu-line-round-v1` 标准与证据。详细交接见 C03 基础版收尾（历史记录已归档：`reports/2026-11-11-gpu-line-c03-closure.md`）。
 
 ### 5.4 2026-11-11 主性能端点：更新到绘制完成
 
@@ -236,7 +236,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 | dense-pan | 3.9056× | +4.12% | 114,683,904 B |
 | dense-update | 2.4339× | +30.18% | 115,359,744 B |
 
-small p95 与 dense-update p95 仍退化，slow-frame 问题存在。CPU 完成通知等待属于墙钟端点；该结果不是纯 GPU kernel 时间，也不是实际上屏延迟。运行 `152725` 与另一条 C03 canonical 测速重叠，保留为无效争用证据，不进入结论；`153036` 是 GPU 空闲后的干净重跑。完整交接见 [主端点交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
+small p95 与 dense-update p95 仍退化，slow-frame 问题存在。CPU 完成通知等待属于墙钟端点；该结果不是纯 GPU kernel 时间，也不是实际上屏延迟。运行 `152725` 与另一条 C03 canonical 测速重叠，保留为无效争用证据，不进入结论；`153036` 是 GPU 空闲后的干净重跑。完整交接见 主端点交接（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`）。
 
 `evaluate` 从证据目录读取 `performance.json`。缺少测速数据时性能为 `NOT_RUN`。数据对应旧标准或旧源码时也为 `NOT_RUN`。标准尚未指定参考版本、场景和预算时为 `REVIEW_REQUIRED`。格式错误、样本不足、输入身份不符或超出预算时为 `FAIL`。
 
@@ -272,7 +272,7 @@ Round 复验发现并修复：
 - short-butt 反例 ROI 原位于 Agg 内侧 join 区域，与“必空”不变量矛盾；现移到完整圆盘才会误画的对面象限。修复后两帧 ROI 均为 0 前景、bbox 边差不超过 1 px。输入/标准哈希已更新，旧失败目录保留。
 - 优化：cap 保留完整圆盘，join 使用 `ceil(N/2)` 个扇区加内侧三角。dense 2 pt Round/Round 顶点 540,672 → 344,082，GPU/pass 微基准 0.2866 → 0.1841 ms；Round/Round 每 run 4 draw。10 轮 GX-vs-GX 交替 A/B 中，dense-pan 配对中位 p50 约 1.17×、dense-update 约 1.11×，95% CI 排除 1×；dense-static 约 1.11× 但 CI 跨 1×；small 组无稳定收益，p95 慢帧仍存在。
 
-最终 Round 对 Agg 的典型 p50：dense-static 0.797 对 2.778 ms、dense-pan 0.760 对 3.087 ms、dense-update 2.346 对 3.016 ms；small-static/pan/update 分别 0.662/0.880/1.105 对 0.641/0.814/0.740 ms。最低单轮 p50 与 p95 仍受慢帧影响，不能据此宣布性能 PASS。Round 相对基础 Butt/Bevel 的额外成本在 dense-static 约 1.31×、dense-pan 约 1.21×、dense-update 约 1.00×；这是不同样式的成本比较。完整表格、诊断、限制与复现命令见 [复验与优化报告](../reports/2026-11-11-round-verification-optimization.md)。
+最终 Round 对 Agg 的典型 p50：dense-static 0.797 对 2.778 ms、dense-pan 0.760 对 3.087 ms、dense-update 2.346 对 3.016 ms；small-static/pan/update 分别 0.662/0.880/1.105 对 0.641/0.814/0.740 ms。最低单轮 p50 与 p95 仍受慢帧影响，不能据此宣布性能 PASS。Round 相对基础 Butt/Bevel 的额外成本在 dense-static 约 1.31×、dense-pan 约 1.21×、dense-update 约 1.00×；这是不同样式的成本比较。完整表格、诊断、限制与复现命令见 复验与优化报告（历史记录已归档：`reports/2026-11-11-round-verification-optimization.md`）。
 
 ## 6. 每次统一输出什么
 
@@ -319,6 +319,6 @@ output/YYYY-MM-DD/HHMMSS-accept-<profile>/
 
 `Standard.resources` 是可选配置，包含工作区相对的 `spec`、证据目录相对的 `result`/`envelope`、`probe { spec_sha256, path_count, rounds }` 与 `budget { max_peak_rss_bytes, max_churn_growth_bytes }`。未配置或缺结果时为 NOT_RUN；预算缺项时为 REVIEW_REQUIRED；身份/不变量/预算失败按实际规则返回 FAIL 或旧证据 NOT_RUN。现有正式 profile 尚未配置资源证据，不能把 adapter 入库当作资源通过。
 
-独立 probe 位于 `experiments/2026-11-12-c03-resources/`，当前仅覆盖 closed/mixed Path2D。`probe` 会实际使用 GPU，只能在用户明确要求后运行；统一 CLI 尚不会自动执行它。`gate` 的 expected standard/source 必须来自调用方的独立当前身份，不能从待核对的 envelope 反取；退出码为 PASS=0、FAIL=1、REVIEW_REQUIRED=2、NOT_RUN=3。具体命令形状、范围与局限见该实验 README 和 [四人交付审查](../reports/2026-11-12-c04-integration-review.md)。
+独立 probe 位于 `experiments/2026-11-12-c03-resources/`，当前仅覆盖 closed/mixed Path2D。`probe` 会实际使用 GPU，只能在用户明确要求后运行；统一 CLI 尚不会自动执行它。`gate` 的 expected standard/source 必须来自调用方的独立当前身份，不能从待核对的 envelope 反取；退出码为 PASS=0、FAIL=1、REVIEW_REQUIRED=2、NOT_RUN=3。具体命令形状、范围与局限见该实验 README 和 四人交付审查（历史记录已归档：`reports/2026-11-12-c04-integration-review.md`）。
 
 本轮只做编译/静态检查，没有资源实测或预算冻结。RSS 是进程内存，资源条目/逻辑容量也不能等同于物理 VRAM 释放；完整 C03 资源验收仍需补齐其他图元、容量增长和多会话序列。

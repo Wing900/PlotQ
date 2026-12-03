@@ -5,7 +5,7 @@
 
 ## 场景与边界
 
-执行范围见 [M6 计划](../docs/superpowers/plans/2026-12-04-m6-standard-3d.md)。
+执行范围见 M6 计划（历史记录已归档：`docs/superpowers/plans/2026-12-04-m6-standard-3d.md`）。
 单 Figure / 单 Axes3D，线性 XYZ；官方 Line3D、圆点 Path3DCollection、
 规则 plot_surface；标准窗口旋转、缩放、resize、close。保留官方返回值与 Setter。
 曲面内部深度测试，线与点为前景叠层。排除透明曲面排序和跨图元精确遮挡。
@@ -23,7 +23,7 @@
 - Stroke复用既有圆角cap/join pipeline；压缩尾部run显式终止。二维/三维共用非阻塞文字completion Poll和在途容量检查。
 
 依据：本地官方 `mpl_toolkits/mplot3d/art3d.py` 的 Line3D Getter/Setter；
-旧原生单图元入口继续保留，新增managed scene负责多Artist事务。支持说明见[API卡](math-m6-api-card.md)。
+旧原生单图元入口继续保留，新增managed scene负责多Artist事务。支持说明见API卡（历史记录已归档：`reports/math-m6-api-card.md`）。
 
 ## 解耦复核
 
@@ -53,7 +53,7 @@ v1 shader参数区错误、v5连续文字提交错误、初始窗口脚本固定
 
 ## 性能
 
-[冻结卡](math-m6-scene-card.md)：Intel Iris Xe / DX12 / 驱动31.0.101.4502，960×720 / 100 DPI / 4×MSAA。
+冻结卡（历史记录已归档：`reports/math-m6-scene-card.md`）：Intel Iris Xe / DX12 / 驱动31.0.101.4502，960×720 / 100 DPI / 4×MSAA。
 最终同协议重放`benchmark-v7-replay.json`两场景三轮合计1446帧完整提交，stable/view共720帧geometry_upload_bytes=0。
 每帧一次submit，普通draw readback_count=0；原超预算批次`benchmark-v7.json`完整保留，见下方风险。
 
@@ -87,7 +87,7 @@ v7原组合连续基准1446帧全部submitted，但曲面stable/data P95=19.008/
 ## 使用与追溯
 
 运行 `./tools/run_math_3d_example.ps1 helix` 或 `./tools/run_math_3d_example.ps1 surface`。
-Space换数据，左键旋转，滚轮缩放；曲面P切投影。支持域见[API卡](math-m6-api-card.md)。
+Space换数据，左键旋转，滚轮缩放；曲面P切投影。支持域见API卡（历史记录已归档：`reports/math-m6-api-card.md`）。
 wheel和解包目录：`output/math-m6/release-v7/`；native SHA256：
 `a699fa50f6dd92906c797f81cdd0b8cc5e7dd3ad63a401d651b530e0a855cd39`。
 [最终manifest](math-m6-final-manifest.json)记录HEAD＋dirty、源码、wheel成员、Python对应关系、原始日志和图像hash。

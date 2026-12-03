@@ -2,7 +2,7 @@
 
 > M5正实数基础对数轴本机验收完成，见[M5报告](math-m5-merge.md)。当前v5交付141项Python、31项相关native GPU通过；支持官方semilogx/semilogy/loglog的Line2D、已有marker、默认指数ticks、base/subs、视图与标准逆变换事件。log维度非正/非有限数据拒绝，保留上一帧。默认数值科学计数MathText为限定例外，任意公式、对数全Artist矩阵、custom scale/投影仍未承诺。下文历史批次分母保留。
 
-> M0–M4 交互数学扩展已完成本机运行验收，新增范围与最终wheel证据见 [M2–M4报告](math-m2-m4-merge.md)。本页历史验收计数保留原批次身份；新批次133项Python测试另列，不能把新旧分母混算。
+> M0–M4 交互数学扩展已完成本机运行验收，新增范围与最终wheel证据见 M2–M4报告（历史记录已归档：`reports/math-m2-m4-merge.md`）。本页历史验收计数保留原批次身份；新批次133项Python测试另列，不能把新旧分母混算。
 
 **COMMON_2D_LINEAR_FAMILIES_PASS + CURVED_NONCROSSING_2D_PATH_FAMILIES_PASS + COMMON_2D_GRID_FAMILIES_PASS + COMMON_2D_ALPHA_STROKES_PASS；全部二维兼容与整体 C07 保持 OPEN。** 当前证据为 [二维综合交付](c07-2d-completion.md)、[曲线／复合孔洞交付](c07-curved-compound-paths.md)、[标准网格图交付](c07-grid-families.md) 与 [透明Stroke交付](c07-transparent-strokes.md)；历史报告保留其当时范围，不能覆盖此表。
 
@@ -47,4 +47,4 @@ grid历史批次：同release wheel grid9＋曲线9与上列旧目录全通过�
 
 **通用相交／自交Path、一般旋转／剪切transform、任意marker／half fill、Gouraud及grid边框等剩余参数域**仍开放。曲线Patch、noncrossing复合孔洞、contour和pcolor/pcolormesh在上表限定域内已交付，未外推完整参数兼容。复杂Legend/Colorbar及非线性/自定义投影在原设计中分开登记。没有把这些项目移入“已完成”，也没有宣称全Matplotlib二维、全保真或性能达标。必做3D与输出/窗口/交互继续作为另外两部分，不能拿本轮二维目录通过替代。
 
-历史来源：[原始绘图设计](c07-python-drawing-design.md)、[多Axes](c07-multiaxes.md)、[scatter首版](c07-standard-scatter.md)、[imshow首版](c07-standard-imshow.md)、[fill_between首版](c07-standard-fill-between.md)。
+历史来源：原始绘图设计（历史记录已归档：`reports/c07-python-drawing-design.md`）、[多Axes](c07-multiaxes.md)、[scatter首版](c07-standard-scatter.md)、[imshow首版](c07-standard-imshow.md)、[fill_between首版](c07-standard-fill-between.md)。

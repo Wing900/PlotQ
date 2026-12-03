@@ -4,9 +4,9 @@
 
 状态：**CLOSED / NATIVE_V1_DECLARED_DOMAIN**。C10.1–C10.7 已通过声明域验收，见 [结项审计](../reports/c10-native-interaction-closure.md)：69项范围内最终测试、三点/十万/百万各12项最终OS检查、显式引用、局部上传及资源证据齐全。原实时CSV读取阻塞已修复；跨DPI硬件、GPU时间/scanout缺测及35条GPU lint旧债明确保留。C09保持已结项，当前排程为 **C09 CLOSED → C10 CLOSED → C07 Python产品接入**；C10不创建新Python绘图API。
 
-设计输入为用户提供的交互技术调研，持久副本见 [参考资料](../reports/c10-interaction-design-input.md)。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
+设计输入为用户提供的交互技术调研，持久副本见 参考资料（历史记录已归档：`reports/c10-interaction-design-input.md`）。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
 
-**收尾完成：** [验收账本及三个计划](../reports/c10-closure-readiness.md) 已同步；分项见 [共享引用](../reports/c10-shared-references.md)、[规模性能](../reports/c10-scale-picking.md)、[Windows输入](../reports/c10-window-acceptance.md)、[资源](../reports/c10-resource-acceptance.md)。百万点无60Hz承诺，最终短矩阵与120样本性能分开。
+**收尾完成：** 验收账本及三个计划（历史记录已归档：`reports/c10-closure-readiness.md`） 已同步；分项见 共享引用（历史记录已归档：`reports/c10-shared-references.md`）、规模性能（历史记录已归档：`reports/c10-scale-picking.md`）、[Windows输入](../reports/c10-window-acceptance.md)、[资源](../reports/c10-resource-acceptance.md)。百万点无60Hz承诺，最终短矩阵与120样本性能分开。
 
 ## 2. 核心契约
 

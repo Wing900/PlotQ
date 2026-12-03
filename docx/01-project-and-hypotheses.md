@@ -6,7 +6,7 @@
 
 保留常用 Matplotlib 2D 绘图接口及冻结的 mplot3d 三维子集、科研图表语义和可解释的视觉结果，从零建设 Rust 原生执行与 GPU 渲染引擎。核心模块、算法原型与性能实验使用 Rust；Python 仅保留 Matplotlib API 兼容、绑定调用和官方对照入口。接受大范围内部重构；性能收益必须来自同条件测量。停止沿用旧项目的 Python 热路径补丁与优化实现。
 
-阶段范围：二维 Line2D、坐标轴、刻度文字与平移缩放持续推进；2026-11-12 用户指定三维路线②为必做 C09，增加 Rust/GPU 相机投影、mplot3d 兼容排序、空间折线、基础散点/曲面、三维轴/交互与 Python 接入。旧“3D 不进入首期承诺”范围已被取代；完成二维切片只能作为中间里程碑。详情见 [13](13-native-3d-compatibility-plan.md)，进度/分母与工期见 [08](08-one-month-delivery-plan.md)。其他 Image、Patch、Legend 与自定义扩展按能力清单分别定义，不因引入三维而默认全部支持。
+阶段范围：二维 Line2D、坐标轴、刻度文字与平移缩放持续推进；2026-11-12 用户指定三维路线②为必做 C09，增加 Rust/GPU 相机投影、mplot3d 兼容排序、空间折线、基础散点/曲面、三维轴/交互与 Python 接入。旧“3D 不进入首期承诺”范围已被取代；完成二维切片只能作为中间里程碑。详情见 13（历史记录已归档：`docx/13-native-3d-compatibility-plan.md`），进度/分母与工期见 08（历史记录已归档：`docx/08-one-month-delivery-plan.md`）。其他 Image、Patch、Legend 与自定义扩展按能力清单分别定义，不因引入三维而默认全部支持。
 
 成功包含三个独立维度：图正确、真实工作负载有性能收益、模块可以持续维护。目录整齐、Rust 占比、GPU 利用率和某个微内核倍率均无法单独代表成功。
 
@@ -17,7 +17,7 @@
 - 尚无本项目已验收的 GPU 图表、Baseline 图集或冻结性能预算；统一测试/图像入口已运行，资源 runner 仍未实现。
 - Cargo workspace 与依赖锁已建立；旧几何诊断实验 target 已删除，Python 绑定和 pyproject.toml 按后续任务建设。Line2D 模型契约见 [07](07-line2d-first-module.md)，旧描边契约已退役见 [09](09-stroke-generator.md)，新 GPU line 入口见 [12](12-gpu-line-primary-route.md)，其他候选模块的实现状态由模块文档和最近交接分别记录。
 - 独立 `.venv-baseline/` 已核验 Matplotlib 3.11.2 wheel、导入路径和 Agg；系统 Python 的 3.10.8 保持独立。尚无经审核冻结的图像 Baseline 和阈值；当前实验产物以实际报告为准。
-- 已执行本次构建、严格 lint、Naga WGSL 验证、核心 47/47、验收工具 19/19 与 workspace 全 feature 66/66 测试；主端点结果见 [交接](../reports/2026-11-11-gpu-line-render-completion-baseline.md)，首轮五闸门历史见 [首轮交接](../reports/2026-11-11-gpu-line-unified-acceptance-run.md)。线性轴官方对照 15/15 MATCH 与 Release 微基准属于历史证据，性能阈值未冻结。本轮不 commit，等待集中审查。
+- 已执行本次构建、严格 lint、Naga WGSL 验证、核心 47/47、验收工具 19/19 与 workspace 全 feature 66/66 测试；主端点结果见 交接（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`），首轮五闸门历史见 首轮交接（历史记录已归档：`reports/2026-11-11-gpu-line-unified-acceptance-run.md`）。线性轴官方对照 15/15 MATCH 与 Release 微基准属于历史证据，性能阈值未冻结。本轮不 commit，等待集中审查。
 
 ## 3. 为什么允许重构
 

@@ -6,13 +6,13 @@
 
 旧 v20 对 semilogx 正实数输入明确拒绝，红灯见 `output/math-m5/old-v20-log-refusal.log`。新 v5 支持官方 `semilogx/semilogy/loglog` 返回的 Line2D、已有实线/虚线与 marker、base/subs、自动范围、反向轴、DPI/resize、标准 Setter、线性/对数切换及鼠标数据逆变换。默认指数刻度完整显示。
 
-经过 log 的数据维度要求正有限实数；0、负数、NaN/Inf（包括 masked 转换出的 NaN）明确拒绝并保留上一成功帧，修正后可重试。线性维度继续保留既有断段语义。自定义 scale、symlog/logit、非官方非仿射 transform 拒绝。对数 Image/Fill/Quiver 的完整 Artist 矩阵、通用 MathText/TeX、无通知原地修改 Path 不在声明域。具体契约见 [冻结卡](math-m5-api-card.md)。
+经过 log 的数据维度要求正有限实数；0、负数、NaN/Inf（包括 masked 转换出的 NaN）明确拒绝并保留上一成功帧，修正后可重试。线性维度继续保留既有断段语义。自定义 scale、symlog/logit、非官方非仿射 transform 拒绝。对数 Image/Fill/Quiver 的完整 Artist 矩阵、通用 MathText/TeX、无通知原地修改 Path 不在声明域。具体契约见 冻结卡（历史记录已归档：`reports/math-m5-api-card.md`）。
 
 数值变换复用官方 TransformedPath；native 持有 log 空间点，view/reverse/resize 只更新仿射部分。Marker 单独使用原始顶点的 TransformedPath，避免 step 拐点误生 marker，float markevery 复用官方 helper。验证缓存按 Path 身份和 log 维度失效。公开数据仍以官方 Artist/Setter 为权威。
 
 默认科学计数表达式由官方 MathTextParser 的 vector 布局提供字形、大小、位置。Matplotlib 3.11.2 的公开 parse 即使选择 vector 也会导入 backend_agg，因此使用同一 parser 的 `_parse_cached`，保持官方 NO_HINTING 及 rcParams 参数；产品测试确认未导入 Agg。此私有接口属于版本耦合风险，升级 Matplotlib 必须重跑布局对照。任意公式及不支持的字体仍明确拒绝。
 
-性能修复按模块分离：numeric_math 避免对同一规范字体路径逐字形执行文件身份查询；axis_layout 仅在单次同步布局中复用内置 LogScale/LogLocator/LogFormatterSciNotation 的 tick 结果，finally 恢复方法。自定义 Locator/Formatter、Axis 类型和实例覆盖不进入此缓存，无跨帧状态。未减少采样、刻度或 MSAA。详见 [停线解除记录](math-m5-perf-blocker.md)。
+性能修复按模块分离：numeric_math 避免对同一规范字体路径逐字形执行文件身份查询；axis_layout 仅在单次同步布局中复用内置 LogScale/LogLocator/LogFormatterSciNotation 的 tick 结果，finally 恢复方法。自定义 Locator/Formatter、Axis 类型和实例覆盖不进入此缓存，无跨帧状态。未减少采样、刻度或 MSAA。详见 停线解除记录（历史记录已归档：`reports/math-m5-perf-blocker.md`）。
 
 解耦复核：按 [Core/Primitives规范](../docx/24-render-core-primitives-decoupling.md)，本批没有改变Rust model/interaction、native bridge ABI、图元依赖或Queue所有权。scales负责官方变换与输入域，numeric_math负责受限官方vector布局，axis_layout负责单帧布局生命周期，Artist适配器消费这些结果。图元没有新增相互依赖；提交/读回仍归backend；离屏对照无需创建窗口。M4 model/interaction独立CPU验证证据按源码身份继承。
 
@@ -49,7 +49,7 @@ Intel Iris Xe / DX12，驱动31.0.101.4502；Python3.12.1、Matplotlib3.11.2、N
 
 旧M4/新M5的完整M0首轮 stable P95 7.196085→7.581285ms（+5.35%）触发调查；倒序同条件复测为7.77194→7.750485ms（-0.28%）。合并两次各三轮全部原始样本，无剔除：stable P95 7.49542→7.58993ms（+1.26%，各360帧）；update 9.635565→9.69197ms（+0.59%，各1452帧）；cold +0.28%。见 `m0-paired-six-rounds.json` 及四份原始 JSON。未证实持续超5%回退。完整与十万点稳定帧 stroke/marker 点扫描、点上传、fill_geometry_bytes、image_matrix_bytes 全部0。
 
-GX端点为 Setter→queue submit，Agg为 Setter→CPU raster；GPU完成、timestamp、present/scanout、输入到显示延迟未测，不能以本表宣称等画质加速倍数或实际窗口60Hz保证。M4完整画廊既有性能限制继续有效，见 [历史报告](math-m2-m4-merge.md)。
+GX端点为 Setter→queue submit，Agg为 Setter→CPU raster；GPU完成、timestamp、present/scanout、输入到显示延迟未测，不能以本表宣称等画质加速倍数或实际窗口60Hz保证。M4完整画廊既有性能限制继续有效，见 历史报告（历史记录已归档：`reports/math-m2-m4-merge.md`）。
 
 ## 交付、静态门与回滚
 

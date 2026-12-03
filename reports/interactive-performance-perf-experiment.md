@@ -6,7 +6,7 @@
 
 状态：实验交付完成，候选 **BLOCKED_FOR_PROMOTION**；性能停线未解除。
 
-[任务书](../docs/superpowers/plans/2026-12-05-interactive-performance-experiments.md) · [驱动与冻结门槛](../experiments/2026-12-05-gx-interaction-perf/README.md) · [完整逐批分位数及审计](../output/interaction-perf-final-audit/results.json) · [哈希索引](../output/interaction-perf-final-audit/manifest.json) · [停线记录](interactive-performance-perf-blocker.md)
+任务书（历史记录已归档：`docs/superpowers/plans/2026-12-05-interactive-performance-experiments.md`） · [驱动与冻结门槛](../experiments/2026-12-05-gx-interaction-perf/README.md) · [完整逐批分位数及审计](../output/interaction-perf-final-audit/results.json) · [哈希索引](../output/interaction-perf-final-audit/manifest.json) · [停线记录](interactive-performance-perf-blocker.md)
 
 ## E0：环境与端点
 

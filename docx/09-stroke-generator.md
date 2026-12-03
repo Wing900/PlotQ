@@ -47,4 +47,4 @@ Line2D f64
 不保留 CPU mesh 兼容类型、隐藏 fallback、空白图伪成功或旧测试通过率声明。
 
 迁移与验收契约见 [GPU 折线主路线](12-gpu-line-primary-route.md)，本次删除与
-首版实现记录见 [GPU 折线首版实现交接](../reports/2026-11-11-gpu-line-implementation.md)。
+首版实现记录见 GPU 折线首版实现交接（历史记录已归档：`reports/2026-11-11-gpu-line-implementation.md`）。

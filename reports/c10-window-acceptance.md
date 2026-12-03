@@ -54,7 +54,7 @@ SetCursorPos移动，SendInput发送按钮/键/滚轮；窗口API执行Resize、
 
 初轮[三点](c10-data/os-input/3-summary.json)/[十万](c10-data/os-input/100000-summary.json)/[百万](c10-data/os-input/1000000-summary.json)，以及`*-events.csv`、`*-latency.csv`、`*-checks.csv`保留原始数据。120样本按input_seq匹配move事件并验证时间差。后续十万点批次P95为17.2545ms，未隔离后台，不能以初轮数值承诺稳定延迟；该次[摘要](c10-data/os-input/recheck-100000-summary.json)及[120样本](c10-data/os-input/recheck-100000-latency.csv)已归档。
 
-这些是稀疏节奏下的handler→submit，不含OS投递排队、GPU执行时间或scanout，也不等于持续吞吐。不同picker/间隔不用于统一规模速度比；百万点47ms P95不能承诺60Hz。离屏update/completion、冷拾取与完全重叠另见[规模报告](c10-scale-picking.md)。
+这些是稀疏节奏下的handler→submit，不含OS投递排队、GPU执行时间或scanout，也不等于持续吞吐。不同picker/间隔不用于统一规模速度比；百万点47ms P95不能承诺60Hz。离屏update/completion、冷拾取与完全重叠另见规模报告（历史记录已归档：`reports/c10-scale-picking.md`）。
 
 CSV的point_x/y为第一owner点投影，用于定位脚本；display_x/y/z在预览时为target预览，否则为第一owner点。它们不构成任意选中对象的业务提交日志，应结合phase/request/target阅读。
 

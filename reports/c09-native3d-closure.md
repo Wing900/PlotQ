@@ -19,7 +19,7 @@
 - **60 秒耐久测试**累计 **3,609 次帧提交、30 次重复换点**，正常退出。预热后进程私有内存 **146.45 → 146.71 MiB**，最后三次采样持平；未采集独立 GPU 内存计数。
 - 博士目视复核三张实际窗口截图，确认数字刻度无明显重叠、裁切或辨认困难。结论限于这三个视角。
 
-技术细节、结果和复跑命令见[渲染与验收记录](c09-native3d-mixed-frame.md)。本地原始证据位于 `output/c09-native/`：`soak.log`、`soak-memory.csv`、`orbit-review.html` 与三张视角截图。
+技术细节、结果和复跑命令见渲染与验收记录（历史记录已归档：`reports/c09-native3d-mixed-frame.md`）。本地原始证据位于 `output/c09-native/`：`soak.log`、`soak-memory.csv`、`orbit-review.html` 与三张视角截图。
 
 ## 内核结构评估
 

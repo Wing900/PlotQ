@@ -8,7 +8,7 @@ Fill 从独立算法 Spike 进入产品代码。入口在 `gpu-fill` feature 下
 2026-11-17 更新：用户后续授权测试后，CPU 3 项、真实 GPU 4 项全部通过；
 1000 区域 Release 单臂筛选已执行，静态 Prepare p50 0.0047 ms，完整帧完成
 p50 0.3449 ms。Agg、窗口及完整验收尚未完成，未批准统一验收 PASS。
-原始证据与慢帧见 [验证报告](../reports/2026-11-17-fill-product-validation.md)。
+原始证据与慢帧见 验证报告（历史记录已归档：`reports/2026-11-17-fill-product-validation.md`）。
 
 ## 对象身份与执行资源
 

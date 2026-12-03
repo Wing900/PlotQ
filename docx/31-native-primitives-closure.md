@@ -5,7 +5,7 @@
 - 唯一报告：`reports/2026-11-17-native-primitives-closure.md`
 - 结论：**STATIC_CHECKED / RUNTIME_NOT_RUN**
 
-> 当前接口修正与未验证边界见 [主负责人修正报告](../reports/2026-11-17-native-primitives-root-fix.md)。初次实现完成结论已撤回，DrawSlot 已移除。
+> 当前接口修正与未验证边界见 主负责人修正报告（历史记录已归档：`reports/2026-11-17-native-primitives-root-fix.md`）。初次实现完成结论已撤回，DrawSlot 已移除。
 
 ## 1. 目标
 

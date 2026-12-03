@@ -10,12 +10,12 @@ C09 保持关闭，下一阶段为 **C07 Python 产品接入**。首版为 Rust-
 
 | 阶段 | 结果与证据 |
 |---|---|
-| C10.1 两点一线 | PASS：正交拖动、上下方向、端点联动、确认/拒绝/取消；[窗口协议](c10-window-protocol.md)、[最终三点日志](c10-data/final-window-3.txt)、窗口和相机数值测试 |
-| C10.2 身份/重叠 | PASS：数据 ID、CPU/GPU 槽位及 scatter 绘制秩分离；换选、重排/缓存失效、百万完整重叠 oracle 和非二次复杂度去重；[规模报告](c10-scale-picking.md)、最终三档 OS Tab 检查 |
+| C10.1 两点一线 | PASS：正交拖动、上下方向、端点联动、确认/拒绝/取消；窗口协议（历史记录已归档：`reports/c10-window-protocol.md`）、[最终三点日志](c10-data/final-window-3.txt)、窗口和相机数值测试 |
+| C10.2 身份/重叠 | PASS：数据 ID、CPU/GPU 槽位及 scatter 绘制秩分离；换选、重排/缓存失效、百万完整重叠 oracle 和非二次复杂度去重；规模报告（历史记录已归档：`reports/c10-scale-picking.md`）、最终三档 OS Tab 检查 |
 | C10.3 拥有者协议 | PASS：单 pending、accept/correct/reject、外部版本更新、删除/取消/迟到确认；事务换场失败保旧状态，旧确认无法覆盖新编辑；核心/窗口测试与[实际 OS 迟到回复检查](c10-window-acceptance.md) |
-| C10.4 输入/调度 | PASS：physical pixels、单槽移动、release 最终位置、按需重绘；最终三点/十万/百万各12项 OS 检查；实际 OS scale1.5，数值1/1.5/2；[Windows 验收](c10-window-acceptance.md)、[调度](c10-demand-scheduling.md) |
-| C10.5 局部上传/引用 | PASS：显式 PointRefs、解绑权威基线、fanout/预算；单端点 scatter32+line16 source bytes；[共享引用](c10-shared-references.md)、[局部上传](c10-local-upload.md)、百万 GPU 合同 |
-| C10.6 百万点 | PASS：2/10k/100k/1M CPU 对照、实际百万 GPU 数据、scan/tiles32 真窗口及最终百万 OS 矩阵；[规模性能](c10-scale-picking.md)、[grid](c10-data/final-window-million-grid.txt)/[scan](c10-data/final-window-million-scan.txt) 日志；无60Hz承诺 |
+| C10.4 输入/调度 | PASS：physical pixels、单槽移动、release 最终位置、按需重绘；最终三点/十万/百万各12项 OS 检查；实际 OS scale1.5，数值1/1.5/2；[Windows 验收](c10-window-acceptance.md)、调度（历史记录已归档：`reports/c10-demand-scheduling.md`） |
+| C10.5 局部上传/引用 | PASS：显式 PointRefs、解绑权威基线、fanout/预算；单端点 scatter32+line16 source bytes；共享引用（历史记录已归档：`reports/c10-shared-references.md`）、局部上传（历史记录已归档：`reports/c10-local-upload.md`）、百万 GPU 合同 |
+| C10.6 百万点 | PASS：2/10k/100k/1M CPU 对照、实际百万 GPU 数据、scan/tiles32 真窗口及最终百万 OS 矩阵；规模性能（历史记录已归档：`reports/c10-scale-picking.md`）、[grid](c10-data/final-window-million-grid.txt)/[scan](c10-data/final-window-million-scan.txt) 日志；无60Hz承诺 |
 | C10.7 完整验收 | PASS：40轮生命周期、60秒窗口内部混合操作、进程/GPU内存观测、受控idle、最终69项不同测试及读取器回归；[资源报告](c10-resource-acceptance.md)、[回归原文](c10-data/final-regression.txt) |
 
 PASS 只覆盖上述首版域；跨不同 DPI 物理显示器、其他 OS/GPU 和物理输入/显示端点没有冒称通过。
@@ -66,7 +66,7 @@ Windows11 22631、i9-12900H；系统枚举Intel Iris Xe及GameViewer虚拟显示
 - 离屏百万drag3批×(12+120)、单采样：update→submit P95 **45.887–108.531ms**，update→queue completion **82.991–149.121ms**。完成端点包含CPU和等待，无法代替GPU时间，不能与OS窗口数据拼接为一条链。
 - 单点source32bytes，仍有一次全量CPU sort、**4,000,000 bytes index**、80bytes uniform；source局部不使整帧O(1)。
 
-所有数据与条件见[规模报告](c10-scale-picking.md)。百万点不承诺60Hz、16.7ms或持续流畅拖动；烟测单次值不替代P95。
+所有数据与条件见规模报告（历史记录已归档：`reports/c10-scale-picking.md`）。百万点不承诺60Hz、16.7ms或持续流畅拖动；烟测单次值不替代P95。
 
 ## 资源与最终回归
 

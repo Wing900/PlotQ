@@ -58,7 +58,7 @@ matplotlib-GX-dev/
 
 Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当前依赖，构建缓存进入 output/build/cargo。Python 构建与根 pyproject.toml 在绑定任务接入。先通过 Rust module 隔离职责，需要独立发布或依赖隔离时再拆 crate。当前源码契约见 [07](07-line2d-first-module.md)。
 
-当前核心已实现 model、`solve::LinearTransform`、`solve::axis` 的线性刻度定位/格式化子集、`geometry::finite_runs`，以及 `render::primitives::stroke` 的 2D GPU 折线；不再直接依赖 lyon。solve 与 geometry 不依赖 wgpu 或 Python；render 树按 core/primitives/backends/depth 分层（见 [24](24-render-core-primitives-decoupling.md)）：`render::core` 持 target 契约、共享 arena、帧上传与诊断；`render::primitives` 的 stroke/text 只做 prepare/encode，永不 submit；`render::backends` 持 offscreen/surface 帧协调与唯一 queue.submit；`render::depth` 为有序深度路线。折线原语通过 `gpu` feature 编译，只接收外层提供的 target，不拥有窗口或第二套 device/queue。构建、严格 lint 与 Naga WGSL 解析/验证结果见 [GPU 折线首版实现交接](../reports/2026-11-11-gpu-line-implementation.md)。2026-11-11 统一运行已执行核心 47/47、验收工具 19/19、workspace 全 feature 66/66 测试与真实 GPU 图像/配对测速；主性能端点已改为 `update_and_draw_to_render_target_completion`（无像素读回）；五闸门总状态 REVIEW_REQUIRED。线性轴官方对照 15/15 MATCH 属于历史证据；旧 43 个回归结果不能证明当前树，stroke 专用用例已随旧实现删除。
+当前核心已实现 model、`solve::LinearTransform`、`solve::axis` 的线性刻度定位/格式化子集、`geometry::finite_runs`，以及 `render::primitives::stroke` 的 2D GPU 折线；不再直接依赖 lyon。solve 与 geometry 不依赖 wgpu 或 Python；render 树按 core/primitives/backends/depth 分层（见 [24](24-render-core-primitives-decoupling.md)）：`render::core` 持 target 契约、共享 arena、帧上传与诊断；`render::primitives` 的 stroke/text 只做 prepare/encode，永不 submit；`render::backends` 持 offscreen/surface 帧协调与唯一 queue.submit；`render::depth` 为有序深度路线。折线原语通过 `gpu` feature 编译，只接收外层提供的 target，不拥有窗口或第二套 device/queue。构建、严格 lint 与 Naga WGSL 解析/验证结果见 GPU 折线首版实现交接（历史记录已归档：`reports/2026-11-11-gpu-line-implementation.md`）。2026-11-11 统一运行已执行核心 47/47、验收工具 19/19、workspace 全 feature 66/66 测试与真实 GPU 图像/配对测速；主性能端点已改为 `update_and_draw_to_render_target_completion`（无像素读回）；五闸门总状态 REVIEW_REQUIRED。线性轴官方对照 15/15 MATCH 属于历史证据；旧 43 个回归结果不能证明当前树，stroke 专用用例已随旧实现删除。
 
 | 核心模块 | 职责与契约 | 典型验证 |
 |---|---|---|
@@ -88,7 +88,7 @@ Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当�
 | `render/line3d` | 投影后显存点接入现有描边 | 不重写二维折线算法、不读回投影点来调用 CPU prepare |
 | `render/marker`、`render/mesh` | 共用 marker 与三角填充/边线消费 | 三维散点和曲面的必需依赖，分别按职责实现 |
 
-共享 Surface/离屏目标、单帧 clear/resolve、C04 有序绘制/Alpha、C05/C06 轴/文字和 C07 薄绑定。Painter 兼容排序与未来 Depth Buffer 模式分别建契约；本次不要求另建游戏引擎式 3D，也不宣称任意相交/透明几何都物理正确。目录、来源、子任务和验收见 [13：原生三维计划](13-native-3d-compatibility-plan.md)。
+共享 Surface/离屏目标、单帧 clear/resolve、C04 有序绘制/Alpha、C05/C06 轴/文字和 C07 薄绑定。Painter 兼容排序与未来 Depth Buffer 模式分别建契约；本次不要求另建游戏引擎式 3D，也不宣称任意相交/透明几何都物理正确。目录、来源、子任务和验收见 13：原生三维计划（历史记录已归档：`docx/13-native-3d-compatibility-plan.md`）。
 
 `gx-python` 对输入做 dtype/shape/stride/生命周期处理，完成后传入核心类型。释放 GIL 前明确快照或独占策略；保留数组引用只能保证存活，无法保证内容不被并发修改。
 

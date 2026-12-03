@@ -6,9 +6,9 @@
 
 历史文档中的“计划不授权测试”“只写源码等待授权”描述属于当时任务约束；与本节冲突时，后续新任务以本节及用户最新指令为准。本节不要求文档研究阶段立即启动测试。
 
-下一轮算法情境：[Fill / Marker / Image 调研情境](25-fill-marker-image-research-context.md)。先返回算法、支持边界与 GX 接入分析，再制定三路独立实验计划。
+下一轮算法情境：Fill / Marker / Image 调研情境（历史记录已归档：`docx/25-fill-marker-image-research-context.md`）。先返回算法、支持边界与 GX 接入分析，再制定三路独立实验计划。
 
-当前 GPU 折线主性能任务选 `gpu-line-v2`，端点为“更新开始 → 绘制实际完成”，无像素读回；历史 CPU-readable-RGBA/导出复验保留 `gpu-line-v1`。先执行只读 plan 校验固定输入；测试/图像/测速仍需明确授权，使用对应执行标志。提交前审查五闸报告，分别记录 PASS、REVIEW_REQUIRED 和 NOT_RUN；历史独立实验不能替代新 runner 回执。执行协议见 [10](10-unified-acceptance.md)，主端点交接见 [报告](../reports/2026-11-11-gpu-line-render-completion-baseline.md)。
+当前 GPU 折线主性能任务选 `gpu-line-v2`，端点为“更新开始 → 绘制实际完成”，无像素读回；历史 CPU-readable-RGBA/导出复验保留 `gpu-line-v1`。先执行只读 plan 校验固定输入；测试/图像/测速仍需明确授权，使用对应执行标志。提交前审查五闸报告，分别记录 PASS、REVIEW_REQUIRED 和 NOT_RUN；历史独立实验不能替代新 runner 回执。执行协议见 [10](10-unified-acceptance.md)，主端点交接见 报告（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`）。
 
 ## 1. 一天的工作单位
 
@@ -161,7 +161,7 @@ experiments/ 的小型独立 Rust 原型
 
 每项任务必须设时间盒和闹钟：助手记录开始时间、绝对截止时间及提前交接提醒，到点保存当前产物、命令/结果、未完成项和阻塞原因后停止。是否由主代理跟踪以当次用户指令为准；用户要求不跟踪、不监督时，主代理派发后不轮询、不设置回调唤醒，助手自行计时和交接，等待用户以后要求复查。需要监督的任务按约定检查，后续续期另按授权安排；助手不得自行延长期限或因追求完美忽略交接。长命令需记录可供后续接续的实际运行身份；禁止把仍在运行写成通过。
 
-一个月范围、示例时间盒和跨助手协作详见 [实施计划](08-one-month-delivery-plan.md)。月底完成度根据确认后的分母和验收证据计算，助手代码存在与能力 accepted 分别统计。
+一个月范围、示例时间盒和跨助手协作详见 实施计划（历史记录已归档：`docx/08-one-month-delivery-plan.md`）。月底完成度根据确认后的分母和验收证据计算，助手代码存在与能力 accepted 分别统计。
 
 ## 11. 文件整理、归档与证据保留
 

@@ -34,11 +34,11 @@ cargo clippy --manifest-path experiments/2026-11-12-c04-alpha/Cargo.toml --all-t
 ```
 
 Evidence and per-phase verdicts are in
-[the validation record](../../reports/2026-11-12-c04-validation.md); the phase-1
+the validation record（历史记录已归档：`reports/2026-11-12-c04-validation.md`）; the phase-1
 suite is green (377 passed / 0 failed / 6 ignored) after the nine failures were
 dispositioned. The post-compute/pre-submit abort/retry contract is covered by
 the ignored DX12 test in
 `src-core/gx-engine/src/render/offscreen/composite.rs`. The implementation
 history is in
-[this integration round](../../reports/2026-11-12-c04-integration-ds.md). No
+this integration round（历史记录已归档：`reports/2026-11-12-c04-integration-ds.md`）. No
 image threshold, performance figure or RSS budget is approved here.
