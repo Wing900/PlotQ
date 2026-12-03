@@ -7,10 +7,9 @@ from matplotlib.backend_bases import CloseEvent, DrawEvent, FigureCanvasBase, Fi
 from matplotlib_gx import _native
 from .metrics import MetricsRenderer
 from .errors import UnsupportedProfileError
-from .semantics import describe, validate_support
+from .composition import Composition
 from .events import WindowEvents
 from .windowing import TimerGX, host
-from .scene3d.scene import Scene as Scene3D, is_3d, validate_figure as validate_3d
 
 
 class FigureCanvasGX(WindowEvents, FigureCanvasBase):
@@ -50,7 +49,7 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
         self._gx_retry_timer = None
         self._gx_metrics = None
         self._gx_receipt = None
-        self._gx_scene3d = Scene3D()
+        self._gx_composition = Composition(self._gx_renderer)
         self.mpl_connect('scroll_event', self._gx_scroll3d)
         self._gx_font = font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans"))
         self._gx_font_hash = hashlib.sha256(Path(self._gx_font).read_bytes()).hexdigest()
@@ -81,28 +80,20 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
         self._gx_drawing = True
         try:
             started = time.perf_counter_ns()
-            three_dimensional = is_3d(self.figure)
-            if three_dimensional:
-                validate_3d(self.figure)
-            else:
-                validate_support(self.figure)
+            self._gx_composition.validate(self.figure)
             renderer = self._configure()
             renderer.begin_frame()
-            if three_dimensional:
-                description, pending = self._gx_scene3d.prepare(self.figure, renderer)
-            else:
-                description = describe(self.figure, renderer, self._gx_adapters, self._gx_session)
+            description, pending = self._gx_composition.prepare(
+                self.figure, renderer, self._gx_adapters, self._gx_session, self._gx_renderer)
             prepared = time.perf_counter_ns()
-            if three_dimensional:
-                self._gx_receipt = self._gx_renderer.draw_scene3d(description)
-                if self._gx_receipt.get('submitted'):
-                    self._gx_scene3d.commit(pending)
-            else:
-                self._gx_receipt = self._gx_renderer.draw_frame(self._gx_session, description)
-                if self._gx_receipt.get('submitted'):
-                    self._gx_scene3d.close()
+            self._gx_receipt = self._gx_renderer.draw_composition(self._gx_session, description)
+            native_done = time.perf_counter_ns()
+            acknowledged = []
+            if self._gx_receipt.get('submitted'):
+                acknowledged = self._gx_composition.commit(pending)
             self._gx_receipt['frontend_prepare_ns'] = prepared - started
-            self._gx_receipt['native_draw_ns'] = time.perf_counter_ns() - prepared
+            self._gx_receipt['native_draw_ns'] = native_done - prepared
+            self._gx_receipt['frontend_commit_ns'] = time.perf_counter_ns() - native_done
             active_paths = [a for a in self._gx_path_adapters.values()
                             if a.artist.get_visible() and not a.artist.get_animated()]
             self._gx_receipt['quiver_solve_ns'] = sum(getattr(a, 'solve_ns', 0) for a in active_paths)
@@ -120,7 +111,7 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
                 self._gx_retry_timer.stop()
             # Publish official stale state only after successful native submit.
             # ScalarMappable uses it to avoid regenerating unchanged N colors.
-            for ax in self.figure.axes:
+            for ax in acknowledged:
                 for artist in ax.get_children():
                     if artist.get_visible() and not artist.get_animated():
                         artist.stale = False
@@ -190,7 +181,7 @@ class FigureCanvasGX(WindowEvents, FigureCanvasBase):
                 self._gx_image_adapters.clear()
                 self._gx_fill_adapters.clear()
                 self._gx_renderer.close()
-                self._gx_scene3d.close()
+                self._gx_composition.close()
                 self._gx_session.close()
                 if self._gx_collections is not None:
                     self._gx_collections.close()

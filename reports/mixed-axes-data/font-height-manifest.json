@@ -1,0 +1,82 @@
+{
+  "packages": {
+    "A": {
+      "matplotlib_gx/__init__.py": "50d801a598202b129ff0a0385e06999af8daf61677e39dc4ddeaf6835a066848",
+      "matplotlib_gx/_native.cp312-win_amd64.pyd": "35c5e4d88f485fccf57e63db7cf54ead91e6ecba327590bd541a0e1cdfa9825f",
+      "matplotlib_gx/frontend/__init__.py": "415c55eec87bf8132a813f3d209834962cf544d0c71bb00bcc4267032a726fcc",
+      "matplotlib_gx/frontend/artists/__init__.py": "b9301adc3e07af052ada8c0d09b96ddb5620901783234a0e98c9afe34e2d94e2",
+      "matplotlib_gx/frontend/artists/annotation.py": "fbe37e8ababcb36afc34f8cfdf580805605ce3b0ac246c8ea940860d67c1a260",
+      "matplotlib_gx/frontend/artists/arrow.py": "907a468e108e986fdc874cb4f3e4ad96e0a4f635ee3dc67364b692243f9d9dc4",
+      "matplotlib_gx/frontend/artists/axesimage.py": "d0fd1396264fc319fa8eabd9b8991f2477b0365a4f58db355f758562b635b47b",
+      "matplotlib_gx/frontend/artists/fillbetween.py": "5069117f5942deeb545833fb38eb8c8b39da341c185f7a03fbd1fb6f3da9e1b3",
+      "matplotlib_gx/frontend/artists/line2d.py": "47734f1808105a64929176f1d1ef76da42652b804b78cbc40917904d5dab047a",
+      "matplotlib_gx/frontend/artists/linemarker.py": "28c0f68d9934d9181409ab2ac2cc3de26e68ccf0a28ffd627bce2ac2fa0994a9",
+      "matplotlib_gx/frontend/artists/pathcollection.py": "299e392e1597d40c42b598ecac33f02e39255b5bf5b0dc8afcec6ad644023be1",
+      "matplotlib_gx/frontend/artists/paths.py": "bcb21966fed5ce7248b06c4cae86e927acadbab8e349cecf44e79ac8301913c0",
+      "matplotlib_gx/frontend/artists/quadmesh.py": "5a8089c11b1ac2b68dd60ef3b2cb0b81872c9c2d1bb21c86c93e1ef28a65cb8a",
+      "matplotlib_gx/frontend/artists/quiver.py": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de",
+      "matplotlib_gx/frontend/artists/rectangle.py": "86b0d03a83dcc87873cb041890ac8027f44399ab63ef12ca0343c2681d70ee8f",
+      "matplotlib_gx/frontend/axis_layout.py": "a48b4c1872c9fe016a63a95f454eb987b9ef774c5bb5584fd3ae169b7db562aa",
+      "matplotlib_gx/frontend/backend.py": "66c9cfbac8fb6077461d1df1c9ae5d961b899bb5060d9238a73ddcc904defa86",
+      "matplotlib_gx/frontend/composition.py": "8e8f96235a14a68199a640e5ec33c39ece1b8daf127bbaa2d3f9140b81cb288c",
+      "matplotlib_gx/frontend/errors.py": "5b30b297496718ca824e6ccf72ed3bacbbf0f6e72971fc7617f2781105a6fdb6",
+      "matplotlib_gx/frontend/events.py": "7743d86f4ff4c39ab2b1ca7af9cc71b79c2565368c9adc62a58ac73e0659e8c1",
+      "matplotlib_gx/frontend/metrics.py": "e25e1f44a7211434ad9004b79f5e1dfcfa8c5e9c20f0d6e47e1552aa26d125c5",
+      "matplotlib_gx/frontend/numeric_math.py": "0ef50fbb8db4acc5fa5f76b8aa415fff28fd51eac50039bff113db2f1ee42546",
+      "matplotlib_gx/frontend/registry.py": "ba243fb43f0442dd3474d99521977341bbe222a84836c67116b9e71d2dd00685",
+      "matplotlib_gx/frontend/scales.py": "b14771c16ba417f78742a20a0d0155d1431132b5dd11a612102c22c787cceefd",
+      "matplotlib_gx/frontend/scene3d/__init__.py": "4b3e5134ca83f7306568889239718c79ee97606e3228abd5d6b8db7d051c1467",
+      "matplotlib_gx/frontend/scene3d/collections.py": "3bf8fa7e223830b89e5c74c81526c81878a0bd125c51ccf57fe6a9312c03cb06",
+      "matplotlib_gx/frontend/scene3d/lines.py": "58db39691902b6d2471d0803e7626ed20e50eb6a057baf415f5298001b834691",
+      "matplotlib_gx/frontend/scene3d/scene.py": "2eeac8e7c25a9aff5d787f7dae22c010aff0bd5cef71da87fcc8bd9bcbe6c11c",
+      "matplotlib_gx/frontend/semantics.py": "82b03a23a8dab562a682f95872d14baf58602678794629cfd24feb5af790c1c5",
+      "matplotlib_gx/frontend/windowing.py": "f5e50829c5f277cd60ca0a1d077e3b16dc9afc4aed23ad8264bdab05d825506e"
+    },
+    "B": {
+      "matplotlib_gx/__init__.py": "50d801a598202b129ff0a0385e06999af8daf61677e39dc4ddeaf6835a066848",
+      "matplotlib_gx/_native.cp312-win_amd64.pyd": "35c5e4d88f485fccf57e63db7cf54ead91e6ecba327590bd541a0e1cdfa9825f",
+      "matplotlib_gx/frontend/__init__.py": "415c55eec87bf8132a813f3d209834962cf544d0c71bb00bcc4267032a726fcc",
+      "matplotlib_gx/frontend/artists/__init__.py": "b9301adc3e07af052ada8c0d09b96ddb5620901783234a0e98c9afe34e2d94e2",
+      "matplotlib_gx/frontend/artists/annotation.py": "fbe37e8ababcb36afc34f8cfdf580805605ce3b0ac246c8ea940860d67c1a260",
+      "matplotlib_gx/frontend/artists/arrow.py": "907a468e108e986fdc874cb4f3e4ad96e0a4f635ee3dc67364b692243f9d9dc4",
+      "matplotlib_gx/frontend/artists/axesimage.py": "d0fd1396264fc319fa8eabd9b8991f2477b0365a4f58db355f758562b635b47b",
+      "matplotlib_gx/frontend/artists/fillbetween.py": "5069117f5942deeb545833fb38eb8c8b39da341c185f7a03fbd1fb6f3da9e1b3",
+      "matplotlib_gx/frontend/artists/line2d.py": "47734f1808105a64929176f1d1ef76da42652b804b78cbc40917904d5dab047a",
+      "matplotlib_gx/frontend/artists/linemarker.py": "28c0f68d9934d9181409ab2ac2cc3de26e68ccf0a28ffd627bce2ac2fa0994a9",
+      "matplotlib_gx/frontend/artists/pathcollection.py": "299e392e1597d40c42b598ecac33f02e39255b5bf5b0dc8afcec6ad644023be1",
+      "matplotlib_gx/frontend/artists/paths.py": "bcb21966fed5ce7248b06c4cae86e927acadbab8e349cecf44e79ac8301913c0",
+      "matplotlib_gx/frontend/artists/quadmesh.py": "5a8089c11b1ac2b68dd60ef3b2cb0b81872c9c2d1bb21c86c93e1ef28a65cb8a",
+      "matplotlib_gx/frontend/artists/quiver.py": "a75e5380af9dbfd159960c00b70f5ca72f40ca53238c8078c46cdcc6245d83de",
+      "matplotlib_gx/frontend/artists/rectangle.py": "86b0d03a83dcc87873cb041890ac8027f44399ab63ef12ca0343c2681d70ee8f",
+      "matplotlib_gx/frontend/axis_layout.py": "a48b4c1872c9fe016a63a95f454eb987b9ef774c5bb5584fd3ae169b7db562aa",
+      "matplotlib_gx/frontend/backend.py": "66c9cfbac8fb6077461d1df1c9ae5d961b899bb5060d9238a73ddcc904defa86",
+      "matplotlib_gx/frontend/composition.py": "8e8f96235a14a68199a640e5ec33c39ece1b8daf127bbaa2d3f9140b81cb288c",
+      "matplotlib_gx/frontend/errors.py": "5b30b297496718ca824e6ccf72ed3bacbbf0f6e72971fc7617f2781105a6fdb6",
+      "matplotlib_gx/frontend/events.py": "7743d86f4ff4c39ab2b1ca7af9cc71b79c2565368c9adc62a58ac73e0659e8c1",
+      "matplotlib_gx/frontend/metrics.py": "70c39a30c700363b9f4a6d4fb0b5b5a424bf4f2e2bff2b32d66ae3a361acfcf5",
+      "matplotlib_gx/frontend/numeric_math.py": "0ef50fbb8db4acc5fa5f76b8aa415fff28fd51eac50039bff113db2f1ee42546",
+      "matplotlib_gx/frontend/registry.py": "ba243fb43f0442dd3474d99521977341bbe222a84836c67116b9e71d2dd00685",
+      "matplotlib_gx/frontend/scales.py": "b14771c16ba417f78742a20a0d0155d1431132b5dd11a612102c22c787cceefd",
+      "matplotlib_gx/frontend/scene3d/__init__.py": "4b3e5134ca83f7306568889239718c79ee97606e3228abd5d6b8db7d051c1467",
+      "matplotlib_gx/frontend/scene3d/collections.py": "3bf8fa7e223830b89e5c74c81526c81878a0bd125c51ccf57fe6a9312c03cb06",
+      "matplotlib_gx/frontend/scene3d/lines.py": "58db39691902b6d2471d0803e7626ed20e50eb6a057baf415f5298001b834691",
+      "matplotlib_gx/frontend/scene3d/scene.py": "2eeac8e7c25a9aff5d787f7dae22c010aff0bd5cef71da87fcc8bd9bcbe6c11c",
+      "matplotlib_gx/frontend/semantics.py": "82b03a23a8dab562a682f95872d14baf58602678794629cfd24feb5af790c1c5",
+      "matplotlib_gx/frontend/windowing.py": "f5e50829c5f277cd60ca0a1d077e3b16dc9afc4aed23ad8264bdab05d825506e"
+    }
+  },
+  "changed": [
+    "matplotlib_gx/frontend/metrics.py"
+  ],
+  "pixel_checks": {
+    "font_height_pixels": "identical",
+    "checks": 108
+  },
+  "timing_gate": "incomplete; report all observed >5 ms frames",
+  "excluded": "Initial paired run overlapped a diagnostic workload; excluded from timing evidence.",
+  "artifacts": {
+    "font-height-paired-raw.json": "48e862013c4fac9d49b3a6552d460765625f613816d0b37cd900b637239546b5",
+    "font-height-paired.log": "fb705965f1898d6d575ba4914b7b1191e8983f7719c1502bb1d312e57cf1606e",
+    "font-height-pixel-guards.log": "bbd340da7ac7c6afa82f95d9dc7f1b9937dddb0cdee75a6963ff2783ee09b452"
+  }
+}

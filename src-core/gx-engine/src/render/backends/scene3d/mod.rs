@@ -1,21 +1,19 @@
 //! Resident multi-Artist 3D scene. Backend owns preparation, submission and output.
 use crate::{
     render::{
-        Mesh3dVertex, OffscreenRenderer, RenderError, Scatter3dPoint, TARGET_FORMAT,
-        backends::FigureSurface,
+        Mesh3dVertex, OffscreenRenderer, RenderError, Scatter3dPoint,
         primitives::{
-            mesh3d::{DEPTH_FORMAT, ResidentMesh},
+            mesh3d::ResidentMesh,
             scatter3d::ResidentScatter,
             stroke::{
                 LineTargetInfo,
                 projected3d::{ProjectedStroke3d, Stroke3dPipeline, Stroke3dStyle},
             },
-            text::resident::{FlushOutcome, OverlayLabel},
+            text::resident::OverlayLabel,
         },
         projection3d::{ProjectionPipeline, ResidentSegments},
     },
-    solve::camera3d::{Camera3dRequest, solve_camera3d},
-    text::TextService,
+    solve::camera3d::Camera3dRequest,
 };
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
@@ -78,43 +76,20 @@ pub struct Scene3d {
     mesh: wgpu::RenderPipeline,
     objects: HashMap<u64, Object>,
     size: [u32; 2],
-    depth: wgpu::TextureView,
+    camera_stamp: Option<CameraStamp>,
 }
 
-/// A submitted scene's source and ordering transfers (excluding text).
-#[derive(Default)]
-pub struct Scene3dReceipt {
-    /// Source position/color/index payload bytes installed this frame.
-    pub geometry_upload_bytes: u64,
-    /// Dynamic scatter order bytes.
-    pub index_upload_bytes: u64,
-    /// Camera uniform bytes written.
-    pub camera_upload_bytes: u64,
-    /// Resident Artist count, including optional axes geometry.
-    pub object_count: usize,
+#[derive(Clone, Copy, PartialEq)]
+struct CameraStamp {
+    request: Camera3dRequest,
+    bounds: [[f64; 2]; 2],
+    size: [u32; 2],
 }
+
+pub use crate::render::chart::figure::Scene3dReceipt;
 
 fn error(e: impl std::fmt::Display) -> RenderError {
     RenderError::Figure(e.to_string())
-}
-fn depth(renderer: &OffscreenRenderer) -> wgpu::TextureView {
-    renderer
-        .device
-        .create_texture(&wgpu::TextureDescriptor {
-            label: Some("GX managed scene depth"),
-            size: wgpu::Extent3d {
-                width: renderer.width,
-                height: renderer.height,
-                depth_or_array_layers: 1,
-            },
-            mip_level_count: 1,
-            sample_count: renderer.info.sample_count,
-            dimension: wgpu::TextureDimension::D2,
-            format: DEPTH_FORMAT,
-            usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
-            view_formats: &[],
-        })
-        .create_view(&Default::default())
 }
 
 /// One scene transaction, with an optional standard Figure surface.
@@ -134,4 +109,18 @@ pub struct Scene3dFrame<'a> {
 }
 
 mod frame;
+mod participant;
+mod pipelines;
 mod residency;
+pub(crate) use participant::Scene3dBatch;
+pub(crate) use pipelines::ScenePipelines;
+
+/// One native view participant. Labels are prepared once by the outer Figure;
+/// this request's `frame.labels` must be empty. Distinct mutable borrows isolate
+/// camera uniforms and projection/sort scratch across view instances.
+pub struct Scene3dView<'a> {
+    /// Retained resources, independent of painter position.
+    pub scene: &'a mut Scene3d,
+    /// Per-view camera, changed geometry and active painter list.
+    pub frame: Scene3dFrame<'a>,
+}

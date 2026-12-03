@@ -111,6 +111,7 @@ fn mixed_buffer_and_texture_recovery_fills_one_window() -> Result<(), Box<dyn st
         source: UploadSource::Other,
         payload: None,
         dropped: false,
+        recover: true,
     });
     uploads.arena.extend_from_slice(&[7u8; 16]);
 
@@ -244,6 +245,7 @@ fn push_span(uploads: &mut FrameUploads, source: UploadSource, offset: u64, byte
         source,
         payload: None,
         dropped: false,
+        recover: true,
     });
     uploads.writes += 1;
 }

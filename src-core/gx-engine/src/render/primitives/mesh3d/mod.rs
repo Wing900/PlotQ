@@ -143,6 +143,30 @@ impl ResidentMesh {
         camera: &Camera3d,
         request: Camera3dRequest,
     ) -> Result<(), String> {
+        let bytes = self.camera_bytes(camera, request)?;
+        queue.write_buffer(&self.uniform, 0, &bytes);
+        Ok(())
+    }
+
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn stage_camera(
+        &self,
+        uploads: &mut crate::render::core::memory::upload::FrameUploads,
+        token: crate::render::core::memory::upload::FrameToken,
+        camera: &Camera3d,
+        request: Camera3dRequest,
+    ) -> Result<(), String> {
+        let bytes = self.camera_bytes(camera, request)?;
+        uploads
+            .write_frame(token, &self.uniform, 0, &bytes)
+            .map_err(|e| format!("mesh frame upload: {e:?}"))
+    }
+
+    fn camera_bytes(
+        &self,
+        camera: &Camera3d,
+        request: Camera3dRequest,
+    ) -> Result<[u8; 80], String> {
         let mut m = camera.local_to_clip_matrix();
         let base = camera.data_origin();
         for row in &mut m {
@@ -180,8 +204,7 @@ impl ResidentMesh {
             }
             bytes[i * 4..i * 4 + 4].copy_from_slice(&v.to_le_bytes());
         }
-        queue.write_buffer(&self.uniform, 0, &bytes);
-        Ok(())
+        Ok(bytes)
     }
 
     pub(crate) fn draw(&self, pipeline: &wgpu::RenderPipeline, pass: &mut wgpu::RenderPass<'_>) {

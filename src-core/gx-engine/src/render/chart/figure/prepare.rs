@@ -71,6 +71,8 @@ impl FigureFrame<'_> {
                 }
                 #[cfg(feature = "gpu-fill")]
                 FigurePrimitive::Fill(_) => {}
+                #[cfg(feature = "experimental-depth")]
+                FigurePrimitive::Scene3d(_) => {}
                 FigurePrimitive::Text(id) => {
                     if !labels.contains(&id) {
                         return Err(error("unknown or stale text label id"));

@@ -4,6 +4,8 @@
 //! It owns no GPU resource and performs no submission. Backends remain the
 //! sole owners of encoders, targets and queue publication.
 
+pub mod composition;
+
 #[cfg(feature = "gpu")]
 pub mod figure;
 

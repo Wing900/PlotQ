@@ -112,21 +112,15 @@ impl OffscreenRenderer {
         service: &mut TextService,
         resources: FigureResources<'_>,
     ) -> Result<Option<FigureFrameReceipt>, RenderError> {
-        let Some(texture) = surface.acquire(self)? else {
-            return Ok(None);
-        };
-        let receipt = match self.draw_figure_transaction(
+        self.draw_composition_on_surface(
+            surface,
             frame,
             service,
-            resources,
-            Some((surface, &texture)),
-        ) {
-            Ok(receipt) => receipt,
-            Err(RenderError::FrameBusy) => return Ok(None),
-            Err(error) => return Err(error),
-        };
-        self.queue.present(texture);
-        Ok(Some(receipt))
+            super::composition::CompositionResources {
+                figure: resources,
+                ..Default::default()
+            },
+        )
     }
 }
 

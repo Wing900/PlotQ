@@ -62,6 +62,7 @@ impl OffscreenRenderer {
         #[cfg(all(feature = "experimental-depth", feature = "text"))]
         {
             self.figure_alpha = None;
+            self.composition_depth = None;
         }
         Ok(())
     }

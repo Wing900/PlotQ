@@ -9,14 +9,6 @@ pub(crate) mod diagnostics;
 mod draw;
 #[cfg(all(feature = "gpu", feature = "text"))]
 mod figure;
-#[cfg(all(feature = "experimental-depth", feature = "text"))]
-mod figure_alpha;
-#[cfg(all(feature = "gpu-fill", feature = "text"))]
-mod figure_fills;
-#[cfg(all(feature = "gpu-image", feature = "text"))]
-mod figure_images;
-#[cfg(all(feature = "gpu-marker", feature = "text"))]
-mod figure_markers;
 #[cfg(all(test, feature = "gpu", feature = "text"))]
 mod figure_recovery_tests;
 mod line3d;
@@ -175,6 +167,16 @@ impl OffscreenRenderer {
             figure_rect: None,
             #[cfg(all(feature = "experimental-depth", feature = "text"))]
             figure_alpha: None,
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            composition_depth: None,
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            scene3d_pipelines: std::cell::OnceCell::new(),
+            #[cfg(all(
+                feature = "experimental-depth",
+                feature = "text",
+                feature = "test-hooks"
+            ))]
+            composition_failure: None,
             #[cfg(all(feature = "gpu-marker", feature = "text"))]
             figure_marker: None,
             #[cfg(all(feature = "gpu-image", feature = "text"))]

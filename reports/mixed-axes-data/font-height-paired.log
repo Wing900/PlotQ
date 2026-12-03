@@ -1,0 +1,7 @@
+{"variant": "A", "round": 0, "exit_code": 0}
+{"variant": "B", "round": 0, "exit_code": 0}
+{"variant": "B", "round": 1, "exit_code": 0}
+{"variant": "A", "round": 1, "exit_code": 0}
+{"variant": "A", "round": 2, "exit_code": 0}
+{"variant": "B", "round": 2, "exit_code": 0}
+All six processes completed; all five images match in every round

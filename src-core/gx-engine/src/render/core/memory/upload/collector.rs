@@ -24,6 +24,12 @@ impl FrameUploads {
             next_trace_id: 1,
             copies: 0,
             last_flush: FlushOutcome::Nothing,
+            #[cfg(all(
+                feature = "test-hooks",
+                feature = "experimental-depth",
+                feature = "text"
+            ))]
+            refuse_next_flush: false,
             #[cfg(test)]
             stats: UploadCounters::default(),
         }
@@ -71,6 +77,57 @@ impl FrameUploads {
             queue.write_buffer(target, offset, bytes);
             return;
         }
+        self.record_write(target, offset, bytes, source, true);
+    }
+
+    /// Stage camera/sorting bytes whose CPU state is published only on submit.
+    /// Unlike resident updates, cancellation must discard these spans. This
+    /// never calls Queue::write_buffer, even for a foreign/closed transaction.
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn write_frame(
+        &mut self,
+        token: FrameToken,
+        target: &wgpu::Buffer,
+        offset: u64,
+        bytes: &[u8],
+    ) -> Result<(), FrameWriteError> {
+        if !self.transaction.accepts_open(token) {
+            return Err(FrameWriteError::ForeignToken);
+        }
+        if (bytes.len() as u64)
+            .checked_add(self.staged_len())
+            .is_none_or(|n| n > MAX_SLOT_BYTES)
+        {
+            return Err(FrameWriteError::Budget);
+        }
+        self.record_write(target, offset, bytes, UploadSource::Other, false);
+        Ok(())
+    }
+
+    /// Last flush result, including an empty frame. Consumers with frame-local
+    /// spans must defer rather than replay them through resident recovery.
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    pub(crate) fn last_flush(&self) -> FlushOutcome {
+        self.last_flush
+    }
+
+    #[cfg(all(
+        feature = "test-hooks",
+        feature = "experimental-depth",
+        feature = "text"
+    ))]
+    pub(crate) fn refuse_next_flush_for_probe(&mut self) {
+        self.refuse_next_flush = true;
+    }
+
+    fn record_write(
+        &mut self,
+        target: &wgpu::Buffer,
+        offset: u64,
+        bytes: &[u8],
+        source: UploadSource,
+        recover: bool,
+    ) {
         if bytes.is_empty() {
             return;
         }
@@ -93,6 +150,7 @@ impl FrameUploads {
             source,
             payload,
             dropped: false,
+            recover,
         };
         self.note_trace(&span);
         self.spans.push(span);
@@ -313,10 +371,33 @@ impl FrameUploads {
         }
         if !self.has_uploads() {
             let _ = self.transaction.mark_flushed(token);
+            self.last_flush = FlushOutcome::Nothing;
             return FlushOutcome::Nothing;
         }
         let used = self.staged_len();
-        let outcome = match self.acquire(used) {
+        let acquired = {
+            #[cfg(all(
+                feature = "test-hooks",
+                feature = "experimental-depth",
+                feature = "text"
+            ))]
+            {
+                if std::mem::take(&mut self.refuse_next_flush) {
+                    None
+                } else {
+                    self.acquire(used)
+                }
+            }
+            #[cfg(not(all(
+                feature = "test-hooks",
+                feature = "experimental-depth",
+                feature = "text"
+            )))]
+            {
+                self.acquire(used)
+            }
+        };
+        let outcome = match acquired {
             Some(id) => {
                 if self.encode_slot(id, used, encoder) {
                     self.flushed_slot = Some(id);

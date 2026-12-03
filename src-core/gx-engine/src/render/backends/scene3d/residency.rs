@@ -4,30 +4,16 @@ use super::*;
 impl Scene3d {
     /// Create shared pipelines on the existing Figure device.
     pub fn new(renderer: &OffscreenRenderer) -> Result<Self, RenderError> {
+        let pipelines = ScenePipelines::get(renderer)?;
         Ok(Self {
             device: renderer.device.clone(),
-            projection: ProjectionPipeline::new(&renderer.device)
-                .map_err(|e| error(format!("{e:?}")))?,
-            stroke: Stroke3dPipeline::new(
-                &renderer.device,
-                TARGET_FORMAT,
-                renderer.info.sample_count,
-            )?,
-            scatter: ResidentScatter::pipeline(
-                &renderer.device,
-                renderer.info.sample_count,
-                TARGET_FORMAT,
-            )
-            .map_err(error)?,
-            mesh: ResidentMesh::pipeline(
-                &renderer.device,
-                renderer.info.sample_count,
-                TARGET_FORMAT,
-            )
-            .map_err(error)?,
+            projection: pipelines.projection.clone(),
+            stroke: pipelines.stroke.clone(),
+            scatter: pipelines.scatter.clone(),
+            mesh: pipelines.mesh.clone(),
             objects: HashMap::new(),
             size: [renderer.width, renderer.height],
-            depth: depth(renderer),
+            camera_stamp: None,
         })
     }
 
@@ -131,18 +117,25 @@ impl Scene3d {
                 {
                     adapters.push((
                         id,
-                        ProjectedStroke3d::new(
-                            &renderer.device,
-                            &self.stroke,
-                            source,
-                            target,
-                            *style,
-                        )?,
+                        Object::Line {
+                            source: source.clone(),
+                            style: *style,
+                            draw: ProjectedStroke3d::new(
+                                &renderer.device,
+                                &self.stroke,
+                                source,
+                                target,
+                                *style,
+                            )?,
+                        },
                     ));
                 }
             }
         }
-        // Publish only after all replacements and resize adapters validate.
+        // Keep previous adapters as well as replaced geometry in the ledger.
+        // A failed multi-view frame must restore both kinds of resource.
+        pending.extend(adapters);
+        // Stage only after all replacements and resize adapters validate.
         let replaced: Vec<_> = pending.keys().copied().collect();
         let retired: Vec<_> = self
             .objects
@@ -155,13 +148,7 @@ impl Scene3d {
             .filter_map(|id| self.objects.remove(&id).map(|object| (id, object)))
             .collect();
         self.objects.extend(pending);
-        for (id, replacement) in adapters {
-            if let Some(Object::Line { draw, .. }) = self.objects.get_mut(&id) {
-                *draw = replacement;
-            }
-        }
         if resized {
-            self.depth = depth(renderer);
             self.size = [renderer.width, renderer.height];
         }
         Ok(SceneDelta {
