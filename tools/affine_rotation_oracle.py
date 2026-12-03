@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import struct
 import warnings
@@ -136,6 +137,30 @@ def capture(provider=False):
             return .3
         case(f'callback/writes/{stop}', base.copy(), None, writes)
 
+    if os.name == 'nt':
+        import ctypes
+        crt = ctypes.CDLL('ucrtbase.dll')
+        control = crt._controlfp_s
+        control.argtypes = [ctypes.POINTER(ctypes.c_uint), ctypes.c_uint, ctypes.c_uint]
+        control.restype = ctypes.c_int
+        current = ctypes.c_uint()
+        assert control(ctypes.byref(current), 0, 0) == 0
+        original_mode = current.value
+        for mode in [0x100, 0x200]:  # _RC_DOWN / _RC_UP, _MCW_RC = 0x300.
+            def rounding_write(obj, trace, mode=mode):
+                class Matrix(np.ndarray):
+                    def __setitem__(self, key, value):
+                        super().__setitem__(key, value)
+                        if key == (0, 0):
+                            assert control(ctypes.byref(current), mode, 0x300) == 0
+                            trace.append('rounding changed after first write')
+                obj._mtx = base.copy().view(Matrix)
+                return .3
+            try:
+                case(f'callback/rounding/{mode}', base.copy(), None, rounding_write)
+            finally:
+                assert control(ctypes.byref(current), original_mode, 0x300) == 0
+
     def foreign(obj, trace):
         class Number(float):
             def __rmul__(self, left):
@@ -144,6 +169,18 @@ def capture(provider=False):
         obj._mtx = np.array([[Number(value) for value in row] for row in base], dtype=object)
         return .3
     case('callback/foreign_scalar', base.copy(), None, foreign)
+    for returned in [7, True, 10**1000]:
+        def returned_integer(obj, trace, returned=returned):
+            class Number:
+                def __repr__(self):
+                    return 'ForeignProduct()'
+                def __rmul__(self, left):
+                    trace.append('foreign product')
+                    return returned
+            obj._mtx = np.full((3, 3), Number(), dtype=object)
+            return .3
+        case(f'callback/returned-integer/{type(returned).__name__}/{returned.bit_length()}',
+             base.copy(), None, returned_integer)
     for value in [10**1000, 'x', None, 1+2j]:
         matrix = base.astype(object)
         matrix[1, 1] = value

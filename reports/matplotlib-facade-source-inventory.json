@@ -13,6 +13,11 @@
           "line": 1908,
           "end_line": 1913,
           "source_sha256": "1fd3d15eeddd2c58ffd4dc17a36187772ccf1b718360b446af238465a701cac4"
+        },
+        "Affine2D.rotate": {
+          "line": 2032,
+          "end_line": 2053,
+          "source_sha256": "9ecd38d864a58636143df2798a907e4dbb21c379970bfb6395bd20282b9ad9f5"
         }
       }
     },

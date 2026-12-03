@@ -1,6 +1,8 @@
 {
   "file": "matplotlib/transforms.py",
-  "methods": {},
+  "methods": {
+    "Affine2D.rotate": "from matplotlib_gx.facade_affine import rotate\nreturn rotate(self, theta)"
+  },
   "imports": [
     {
       "module": "matplotlib._path",

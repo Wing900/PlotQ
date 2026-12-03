@@ -85,8 +85,14 @@ mod window;
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
     module.add_function(wrap_pyfunction!(affine_geometry::affine_transform, module)?)?;
-    module.add_function(wrap_pyfunction!(affine_geometry::rotation::affine_rotation_coefficient, module)?)?;
-    module.add_function(wrap_pyfunction!(affine_geometry::rotation::affine_rotate_matrix, module)?)?;
+    module.add_function(wrap_pyfunction!(
+        affine_geometry::rotation::affine_rotation_coefficient,
+        module
+    )?)?;
+    module.add_function(wrap_pyfunction!(
+        affine_geometry::rotation::affine_rotate_matrix,
+        module
+    )?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_predicate, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_positive_finite, module)?)?;
     module.add_function(wrap_pyfunction!(path_outline::path_edge_changes, module)?)?;

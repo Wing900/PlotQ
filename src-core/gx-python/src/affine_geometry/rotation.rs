@@ -44,13 +44,24 @@ fn combine<'py>(
     right: Bound<'py, PyAny>,
     subtract: bool,
 ) -> PyResult<Bound<'py, PyAny>> {
-    match (scalar(&left)?, scalar(&right)?) {
-        (Some(a), Some(b)) => Ok(object(
+    let builtin = |v: &Bound<'_, PyAny>| {
+        v.is_exact_instance_of::<PyFloat>() || v.is_exact_instance_of::<PyComplex>()
+    };
+    if builtin(&left)
+        && builtin(&right)
+        && let (Some(a), Some(b)) = (scalar(&left)?, scalar(&right)?)
+    {
+        return Ok(object(
             left.py(),
             rotation::combine(a, b, subtract).map_err(value)?,
-        )),
-        _ if subtract => left.sub(right),
-        _ => left.add(right),
+        ));
+    }
+    // Foreign multiplication may return arbitrary integers or another object.
+    // Preserve that explicit operator protocol without coercing its result.
+    if subtract {
+        left.sub(right)
+    } else {
+        left.add(right)
     }
 }
 
@@ -71,9 +82,14 @@ pub(crate) fn affine_rotate_matrix(
     x: [Bound<'_, PyAny>; 3],
     y: [Bound<'_, PyAny>; 3],
 ) -> PyResult<()> {
-    if x.iter()
-        .chain(y.iter())
-        .all(|v| v.is_exact_instance_of::<PyFloat>())
+    // Only exact binary64 ndarray writes have no overload or narrowing-warning
+    // callbacks. Other stores must compute each expression after the preceding
+    // write, including any user changes to the floating environment.
+    if matrix.is_exact_instance_of::<numpy::PyUntypedArray>()
+        && matrix.cast::<numpy::PyArrayDyn<f64>>().is_ok()
+        && x.iter()
+            .chain(y.iter())
+            .all(|v| v.is_exact_instance_of::<PyFloat>())
     {
         let input = [
             [x[0].extract()?, x[1].extract()?, x[2].extract()?],
