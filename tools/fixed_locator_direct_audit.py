@@ -42,8 +42,8 @@ def main():
     assert matplotlib.__version__ == '3.11.2', matplotlib.__version__
     rows = []
     for dtype in ('float16', 'float32', 'float64', 'int8', 'int16', 'int32',
-                  'int64', 'uint64', 'complex64', 'complex128', 'bool'):
-        data = [1+100j, 2+0j, 3+0j, 4+100j] if dtype.startswith('complex') else [8, 4, 2, 7, 1, 6]
+                  'int64', 'uint64', 'complex64', 'complex128', 'clongdouble', 'bool'):
+        data = [1+100j, 2+0j, 3+0j, 4+100j] if np.dtype(dtype).kind == 'c' else [8, 4, 2, 7, 1, 6]
         for bins in (None, 2, 3, 8):
             for storage in ('contiguous', 'reverse', 'readonly'):
                 source = np.array(data, dtype=dtype)
@@ -61,7 +61,7 @@ def main():
         from matplotlib_gx.facade_ticker import locate
         axis = Figure().subplots().xaxis
         rng = np.random.default_rng(20261203)
-        for dtype in ('complex64', 'complex128'):
+        for dtype in ('complex64', 'complex128', 'clongdouble'):
             # The real component is half of the complex storage width.
             real_dtype = np.dtype('float32' if dtype == 'complex64' else 'float64')
             info = np.finfo(real_dtype)
@@ -76,19 +76,22 @@ def main():
                 components = np.column_stack((np.cos(angles), np.sin(angles))).astype(real_dtype)
                 samples.append(components.reshape(-1).view(dtype))
             for index, source in enumerate(samples):
-                for storage in ('contiguous', 'reverse', 'readonly', 'endian', 'unaligned'):
+                for storage in ('contiguous', 'reverse', 'readonly', 'endian', 'unaligned',
+                                'endian_reverse', 'unaligned_reverse'):
                     data = source.copy()
                     if storage == 'reverse':
                         data = data[::-1]
                     elif storage == 'readonly':
                         data.setflags(write=False)
-                    elif storage == 'endian':
+                    elif storage.startswith('endian'):
                         data = data.astype(data.dtype.newbyteorder('>'))
-                    elif storage == 'unaligned':
+                    elif storage.startswith('unaligned'):
                         target = np.ndarray(data.shape, dtype=data.dtype,
                                             buffer=bytearray(data.nbytes+1), offset=1)
                         target[:] = data
                         data = target
+                    if storage.endswith('_reverse'):
+                        data = data[::-1]
                     for bins in (None, 2, 3, 8):
                         locator = ticker.FixedLocator(data, nbins=bins)
                         locator.set_axis(axis)

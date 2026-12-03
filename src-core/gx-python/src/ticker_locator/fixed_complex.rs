@@ -43,6 +43,7 @@ fn slice<'py>(
 fn minimum(source: &Bound<'_, PyAny>, fused: bool) -> PyResult<(f64, u8)> {
     let dtype = source.getattr("dtype")?;
     let bytes: usize = dtype.getattr("itemsize")?.extract()?;
+    let scalar_dtype = dtype.getattr("char")?.extract::<String>()? == "G";
     let native: bool = dtype.getattr("isnative")?.extract()?;
     let aligned: bool = source.getattr("flags")?.getattr("aligned")?.extract()?;
     let strides: Vec<isize> = source.getattr("strides")?.extract()?;
@@ -68,13 +69,14 @@ fn minimum(source: &Bound<'_, PyAny>, fused: bool) -> PyResult<(f64, u8)> {
     // NumPy buffers nonnative/unaligned storage before entering the arithmetic
     // loop. Its X86_V3 gather stride check uses unsigned sizeof division,
     // rejecting negative binary32 strides; the binary64 load has no limit.
-    let scalar = fused
-        && bytes == 8
-        && native
-        && aligned
-        && strides
-            .first()
-            .is_some_and(|&s| s < 0 || s as u128 / 4 > (i32::MAX as u128 / 8));
+    let scalar = scalar_dtype
+        || (fused
+            && bytes == 8
+            && native
+            && aligned
+            && strides
+                .first()
+                .is_some_and(|&s| s < 0 || s as u128 / 4 > (i32::MAX as u128 / 8)));
     let mode = if scalar {
         ComplexAbsoluteMode::Scalar
     } else {
