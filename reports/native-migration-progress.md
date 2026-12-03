@@ -18,10 +18,13 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `715c6ff`, merging the continuous built-in autoscale body into one
-native call. `native-autoscale-body-integration-acceptance.json` records this
-artifact, 22 targeted checks, 584 official autoscale transactions, 300 official
-3D margin setters and CPU-only compilation. The earlier `b5cc326` camera
+wheel from `c126805`, receiving 3D camera, viewport and demanded label inputs
+atomically into Figure snapshots. `native-scene-layout-integration-acceptance.json`
+records 29 checks, 32 exact GPU pixel cases and CPU-only compilation. The earlier
+`715c6ff` continuous autoscale checkpoint remains recorded in
+`native-autoscale-body-integration-acceptance.json`, with 22 targeted checks,
+584 official autoscale transactions and 300 official 3D margin setters.
+The earlier `b5cc326` camera
 checkpoint remains in `native-camera-input-integration-acceptance.json`, with
 its 25 checks and 32 exact GPU pixel comparisons.
 The earlier `99a75b3` frame-acknowledgement checkpoint and its 35 checks remain in
@@ -817,3 +820,24 @@ summaries, locator expansion/warnings, view-limit rounding and setter events
 still surround the merged body. This reduces Python sequencing for a continuous
 piece of the pipeline; Figure-owned shared-range state and full native scheduler
 integration remain required. No frame-time gate or C2/C7 completion is claimed.
+
+## Owned scene layout and atomic scene input receipt
+
+`c126805` receives camera, viewport and demanded 3D label declarations in one
+atomic batch. Decoration solving reads the resulting immutable snapshot; later
+Python metadata mutations affect the next frame. Text/viewport, font size and
+label color have independent Layout/Font/Style invalidation. Compiled scene
+clipping stays in typed native metadata instead of being copied through Python.
+
+The clean wheel passes 29 input/session/3D product checks and matches all
+12,724,704 pixels in 32 stored scenes with old projection/inverse calls blocked.
+All 52 baseline array hashes and all 76 packaged Python provider files were
+verified. CPU-only compilation is clean. The first candidate exposed a real
+acknowledgement bug: an on-target outer clip consumed Camera/Layout despite the
+scene's own viewport being off-target. Final acknowledgement requires nonempty
+solved scene extent; the original failing test passes unchanged.
+
+This connects another input domain to native ownership and accepted versions.
+It does not complete Figure dependency dispatch, 2D ranges/ticks/layout, scene
+geometry ownership or the performance gates. The Python triad dirty command
+still exists at this checkpoint and is the next native ownership removal.
