@@ -1,0 +1,18 @@
+[package]
+name = "gx-playground"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Independent demos: the engine and API never depend on this package.
+[workspace]
+
+[dependencies]
+gx-app = { path = "../src-core/gx-app" }
+matplotlib-gx-core = { path = "../src-core/gx-engine", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }
+sha2 = "0.10"
+winit = "=0.30.12"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,5 +1,5 @@
 //! Interactive thin-lens bench. All optical calculations live in this example.
-//! Run: cargo run -p gx-app --example optics --release
+//! Run: cargo run --manifest-path playground/Cargo.toml --example optics --release
 use gx_app::*;
 use sha2::{Digest, Sha256};
 

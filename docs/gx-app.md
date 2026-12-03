@@ -105,13 +105,13 @@ App::fonts 提供有授权的 fallback。每个标签暂预留 256 个字形实�
 - 尚未接入外壳：二维路径、矩形和三种 3D 对象。完整样式、统一错误枚举、多视图仍待设计。
 - 未运行测试套件或性能基准。其他验证遵从 AGENTS.md 的运行授权规则。
 
-单摆入口：[pendulum.rs](../src-core/gx-app/examples/pendulum.rs)。拖动/滚轮控制视图，
+单摆入口：[pendulum.rs](../playground/examples/pendulum.rs)。拖动/滚轮控制视图，
 D 删除摆球，C 清空画面；删除后示例停止更新相应句柄。
 
 ```powershell
 cargo check -p gx-app --examples --locked --offline
-cargo build -p gx-app --example pendulum --release --locked --offline
-cargo run -p gx-app --example pendulum --release --locked --offline
+cargo build --manifest-path playground/Cargo.toml --example pendulum --release --locked --offline
+cargo run --manifest-path playground/Cargo.toml --example pendulum --release --locked --offline
 ```
 
 ![单摆实际窗口截图](gx-app-pendulum.png)
@@ -124,10 +124,10 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 
 ## 当前代码量（本轮统计）
 
-`src-core/gx-app` 共 10 个 Rust 文件、2579 个物理行（含空行、注释和示例）。
-跨目录原引擎清理适配新增 20 行，FigureSurface 显示同步开关新增 25 行，
-运行源码共计 **2624 行**。保守再计入报告保存的测量时源码副本 260 行，合计
-**2884 行**，距离 5000 行上限剩余 **2116 行**。后续统计必须包含跨目录适配。
+所有临时演示已移到独立的 `playground/`，内核不包含实验模型和界面。
+`src-core/gx-app` 通用源码 1700 行，独立演示 1755 行，引擎跨目录适配 45 行，
+历史源码副本 260 行，保守合计 **3760 行**，距离 5000 行上限剩余 **1240 行**。
+迁移不改变示例的预算归属；统计包含全部空行、注释和跨目录代码。
 
 跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
 清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
@@ -140,7 +140,7 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 
 ## 光学实验台示例
 
-源码：[optics.rs](../src-core/gx-app/examples/optics.rs)。用户选择的第二个场景，使用
+源码：[optics.rs](../playground/examples/optics.rs)。用户选择的第二个场景，使用
 折线、虚线、散点、简单多边形填色和文字组合约 75 个保留对象。全部数学与交互代码
 都在示例中，没有向引擎加入透镜、箭头等专用图元。
 
@@ -172,5 +172,15 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 ![马卡龙配色的中文光学实验台](gx-optics-macaron.png)
 
 ```powershell
-cargo run -p gx-app --example optics --release --locked --offline
+cargo run --manifest-path playground/Cargo.toml --example optics --release --locked --offline
 ```
+
+## 临时碰撞场景
+
+用户要求替换斜抛演示，减少文字，移除坐标轴与预计轨迹。当前场景位于
+[collision.rs](../playground/examples/collision.rs)，按钮、物理运动和绘图组合全部在
+独立实验工程内，未新增绘图原语或物理求解 API。
+白底黑灰滑块、青绿色小球，播放/暂停、重置、弹性滑条，暂停时可重新放置小球。
+轨迹来自实际位置，附带阴影、球面高光与碰撞扩散环。
+Release 构建与打开窗口属于演示交付，未运行测试套件。
+独立 EXE 保存到 `D:\project_2\exports\gx-collision\GX-Collision.exe`。

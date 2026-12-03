@@ -93,7 +93,8 @@ impl Output {
         let manifest = FontManifest::new().with_face(FontFaceRecord {
             role: FontRole::Primary,
             family: "DejaVu Sans".into(),
-            path: std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("assets/DejaVuSans.ttf"),
+            path: std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../src-core/gx-app/assets/DejaVuSans.ttf"),
             sha256: "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22".into(),
             face_index: 0,
             weight: 400,

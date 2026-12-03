@@ -9,8 +9,5 @@ publish.workspace = true
 matplotlib-gx-core = { path = "../gx-engine", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }
 winit = "=0.30.12"
 
-[dev-dependencies]
-sha2 = "0.10"
-
 [lints]
 workspace = true

@@ -200,7 +200,7 @@ def controller(args):
         gx_route='native Rust FigureFrame + FigureSurface, same engine route used by gx-app',
         agg_route='official Matplotlib FigureCanvasTkAgg, full redraw, default simplification',
         native_sha256=sha256(args.gx), controller_sha256=sha256(__file__),
-        native_source_sha256=sha256(Path(__file__).resolve().parents[1] / 'src-core/gx-app/examples/interactive_perf.rs'),
+        native_source_sha256=sha256(Path(__file__).resolve().parents[1] / 'playground/examples/interactive_perf.rs'),
         colors=COLORS, linewidth_points=1.08, dpi=100, gx_msaa=4, runs=[], data=[])
     rows = []
     worker = None

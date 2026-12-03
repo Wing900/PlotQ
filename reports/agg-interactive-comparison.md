@@ -1,5 +1,10 @@
 # GX / Agg 交互重绘对比，2026-12-03
 
+后续整理：用户要求清理缓存，项目专用的两个 Cargo 构建缓存已由 cargo clean 清除。
+其他 Windows Temp 输入与截图的批量删除被自动审批拒绝，暂时仍保留。
+原始结果与必要截图继续保存在本报告的数据目录；输入可由脚本固定种子重新生成。
+窗口工作进程现位于独立 `playground/`，历史测量的源码副本保持原样。
+
 重测实际采用 Immediate，无 DwmFlush，每帧等待 GPU 完成。旧测量采用 FIFO 和
 DwmFlush，受显示同步限制，不能作为引擎最高速度。
 
@@ -71,12 +76,12 @@ GPU 顶点计算、图元组装、存储读取等具体子阶段尚未用硬件�
 
 ## 复现与证据
 
-[对比控制器](../tools/interactive_agg_compare.py)、[Rust 工作进程](../src-core/gx-app/examples/interactive_perf.rs)、
+[对比控制器](../tools/interactive_agg_compare.py)、[Rust 工作进程](../playground/examples/interactive_perf.rs)、
 [CPU/尺寸/Timestamp 诊断](../tools/gx_interactive_diagnose.py)。
 
 ```powershell
 $env:CARGO_TARGET_DIR='C:\Windows\Temp\gx-clean-verify-cargo'
-cargo build -p gx-app --example interactive_perf --release --locked --offline
+cargo build --manifest-path playground/Cargo.toml --example interactive_perf --release --locked --offline
 .venv-baseline/Scripts/python.exe tools/interactive_agg_compare.py --gx C:\Windows\Temp\gx-clean-verify-cargo\release\examples\interactive_perf.exe --output C:\Windows\Temp\gx-agg-interactive-new-run --counts 100000 1000000 --batches 3 --warmup 12 --samples 90
 ```
 

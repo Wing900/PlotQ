@@ -4,6 +4,7 @@
 /tmp/*
 !/tmp/.gitkeep
 /target/
+/playground/target/
 # Standalone experiments keep generated evidence/builds locally.
 /experiments/**/output/
 /experiments/**/target/

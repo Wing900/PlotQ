@@ -1,4 +1,4 @@
-//! Run with `cargo run -p gx-app --example pendulum --release`.
+//! Run with `cargo run --manifest-path playground/Cargo.toml --example pendulum --release`.
 use gx_app::*;
 
 struct Pendulum {
