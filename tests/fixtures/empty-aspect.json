@@ -1,0 +1,5333 @@
+{
+  "version": "3.11.2",
+  "rows": [
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          7,
+          4
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.45,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.4,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "C",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.65,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.6000000000000001,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": "NE",
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.4
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.5700000000000001,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.4,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.28,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": false,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": false,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": null
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "case": {
+        "size": [
+          3,
+          8
+        ],
+        "anchor": [
+          0.2,
+          0.8
+        ],
+        "extent": [
+          0.0,
+          0.0
+        ],
+        "explicit": true,
+        "subfigure": true,
+        "projection": "3d"
+      },
+      "expected": {
+        "position": [
+          0.2,
+          0.25,
+          0.0,
+          0.0
+        ],
+        "limits": [
+          [
+            8.0,
+            -3.0
+          ],
+          [
+            0.2,
+            0.8
+          ],
+          [
+            -10.0,
+            20.0
+          ]
+        ]
+      }
+    }
+  ]
+}

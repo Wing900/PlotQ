@@ -197,8 +197,8 @@ fn shrink(
     if [result.left, result.bottom, result.width, result.height]
         .iter()
         .all(|v| v.is_finite())
-        && width > 0.0
-        && height > 0.0
+        && width >= 0.0
+        && height >= 0.0
     {
         Ok(result)
     } else {
@@ -221,8 +221,12 @@ fn validate(request: AspectRequest) -> Result<(), AxisError> {
     ]
     .iter()
     .all(|v| v.is_finite())
-        || p.width <= 0.0
-        || p.height <= 0.0
+        || p.width < 0.0
+        || p.height < 0.0
+        // Box adjustment remains defined for empty viewports: shrink to an
+        // anchored point. Datalim adjustment divides by these extents.
+        || (request.adjustable == Adjustable::DataLimits
+            && (p.width == 0.0 || p.height == 0.0))
         || request.figure_aspect <= 0.0
         || [request.data_aspect, request.box_aspect]
             .into_iter()
