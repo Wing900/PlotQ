@@ -23,6 +23,8 @@ def execute(case):
         return (np.asarray(values)-1)/2
     options={'log':{'base':2},'symlog':{'linthresh':.3},'asinh':{'linear_width':2},
              'logit':{},'functionlog':{'base':2,'functions':(forward,backward)}}
+    if 'base' in case:
+        options['log']['base'] = (np.dtype(case['base_dtype']).type(case['base']) if case.get('base_dtype') else case['base'])
     ax.set_xscale(case['scale'],**options[case['scale']])
     ax.set_xlim(*([.8,.2] if case['reverse'] else [.2,.8]))
     ax.set_ylim(.3,.9)

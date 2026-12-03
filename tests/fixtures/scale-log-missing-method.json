@@ -1,0 +1,2865 @@
+[
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 0,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "aed64a294a4290bfaed64a294a42903faed64a294a42a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "ced70011044190bfced700110441903fced700110441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "10044110044190bf100441100441903f100441100441a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 1,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "53aba500410190bf53aba5004101903f53aba5004101a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "53aba500410190bf53aba5004101903f53aba5004101a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "53aba500410190bf53aba5004101903f53aba5004101a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "53aba500410190bf53aba5004101903f53aba5004101a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "6ed4bc00000090bf6ed4bc000000903f6ed4bc000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "6ed4bc00000090bf6ed4bc000000903f6ed4bc000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "6ed4bc00000090bf6ed4bc000000903f6ed4bc000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "6ed4bc00000090bf6ed4bc000000903f6ed4bc000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "00000000000090bf000000000000903f000000000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "00000000000090bf000000000000903f000000000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "None"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "00000000000090bf000000000000903f000000000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "00000000000090bf000000000000903f000000000000a03f",
+      "mask": [
+        false,
+        false,
+        false
+      ],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 2,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "dtype": "float64",
+      "bits": "",
+      "mask": [],
+      "fill": "7.0"
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 3,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float16",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float32",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": false,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": false,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": true,
+      "raw": false,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": false
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "base",
+      "value": 4,
+      "dtype": "float64",
+      "masked": true,
+      "raw": true,
+      "empty": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "log"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "log2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "log10"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable log10 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'log10'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "exp2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable exp2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'exp2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "sinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable sinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'sinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 0,
+      "operation": "arcsinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type int which has no callable arcsinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'int' object has no attribute 'arcsinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "log"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "log2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable log2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'log2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "log10"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable log10 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'log10'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "exp2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable exp2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'exp2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "sinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable sinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'sinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "arcsinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable arcsinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'arcsinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "log"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "log2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable log2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'log2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "log10"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable log10 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'log10'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "exp2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable exp2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'exp2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "sinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable sinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'sinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 2,
+      "operation": "arcsinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type bool which has no callable arcsinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'bool' object has no attribute 'arcsinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "log"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "log2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable log2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'log2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "log10"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable log10 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'log10'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "exp2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable exp2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'exp2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "sinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable sinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'sinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 3,
+      "operation": "arcsinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type NoneType which has no callable arcsinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'NoneType' object has no attribute 'arcsinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "log"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "log2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable log2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'log2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "log10"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable log10 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'log10'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "exp2"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable exp2 method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'exp2'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "sinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable sinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'sinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 4,
+      "operation": "arcsinh"
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type str which has no callable arcsinh method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'str' object has no attribute 'arcsinh'"
+      ],
+      "suppressed": true
+    }
+  },
+  {
+    "case": {
+      "kind": "object",
+      "value": 1,
+      "operation": "log",
+      "evil_item": true
+    },
+    "expected": {
+      "error": [
+        "TypeError",
+        "loop of ufunc does not support argument 0 of type float which has no callable log method"
+      ],
+      "cause": [
+        "AttributeError",
+        "'float' object has no attribute 'log'"
+      ],
+      "suppressed": true
+    }
+  }
+]

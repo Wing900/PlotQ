@@ -38,6 +38,7 @@ pub(crate) fn numeric_unary<'py>(
         "arcsinh" => Operation::Asinh,
         _ => return Err(error("unverified native unary operation")),
     };
+    crate::numeric_object::scalar_method_failure(py, data, operation.name())?;
     let mut half = Vec::new();
     let mut single = Vec::new();
     let mut double = Vec::new();

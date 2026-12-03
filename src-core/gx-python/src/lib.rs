@@ -47,6 +47,7 @@ mod ticker_protocol;
 mod ticker_locator;
 mod formatter_protocol;
 mod date_protocol;
+mod numeric_object;
 mod date_locale_protocol;
 mod numeric_storage;
 mod numeric_assignment;

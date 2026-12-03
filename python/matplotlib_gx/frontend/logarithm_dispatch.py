@@ -6,7 +6,7 @@ loops return a declaration to the caller until their source stage is verified.
 import numpy as np
 from .. import _native
 from .numeric_diagnostics import publish
-from .logarithmic_stages import log, inverse_binary
+from .logarithmic_stages import log_values, inverse_binary
 
 UNRESOLVED = object()
 
@@ -16,18 +16,31 @@ def forward(transform, values):
         function = transform._log_funcs.get(transform.base)
         if function:
             if function is np.log2:
-                return log(transform, values, name='log2')
-            if function is np.log10:
-                return log(transform, values, name='log10')
-            if function is np.log:
-                return UNRESOLVED
-            output = function(values)
+                output = log_values(values, 'log2')
+            elif function is np.log10:
+                output = log_values(values, 'log10')
+            elif function is np.log:
+                output = log_values(values, 'log')
+            else:
+                output = function(values)
             if transform._clip:
                 source, mask = np.broadcast_arrays(np.ma.getdata(values), np.ma.getmaskarray(values))
                 _, index, _ = _native.numeric_log_masks(source, mask, False, True, False)
                 _assign(output, index, isinstance(values, np.ma.MaskedArray), np.ma.getmaskarray(values))
             return output
-        return UNRESOLVED
+        numerator = log_values(values, 'log')
+        denominator = log_values(np.asanyarray(transform.base), 'log')
+        from .scale_stages import binary
+        from .masked_scale_stages import operation
+        if isinstance(numerator, np.ma.MaskedArray) or isinstance(denominator, np.ma.MaskedArray):
+            output = operation(numerator, denominator, 'divide')
+        else:
+            output = binary(numerator, denominator, 'divide')
+        if transform._clip:
+            source, mask = np.broadcast_arrays(np.ma.getdata(values), np.ma.getmaskarray(values))
+            _, index, _ = _native.numeric_log_masks(source, mask, False, True, False)
+            _assign(output, index, isinstance(values, np.ma.MaskedArray), np.ma.getmaskarray(values))
+        return output
 
 
 def inverse(transform, values):
@@ -71,7 +84,10 @@ def _assign(output, index, masked_index, index_mask):
 
 def plain_declaration(transform):
     """Only unchanged builtin map metadata permits a whole-transform query."""
-    if type(transform.base) not in (int, float, np.float32, np.float64):
+    base = transform.base
+    if type(base) not in (int, float):
+        return False
+    if not (1 < base < float('inf')) or (type(base) is int and base.bit_length() > 64):
         return False
     functions = vars(transform).get('_log_funcs')
     if type(functions) is not dict or len(functions) != 3:

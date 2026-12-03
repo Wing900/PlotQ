@@ -1,0 +1,42 @@
+{
+  "dependencies": [
+    "2163491",
+    "26fca87",
+    "cc17bb7"
+  ],
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-log-general-final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "23326c0eeb765b6e1b84856751b11411c9a803f35fbefb0460e8d885a02068b9",
+  "validation": {
+    "default_real_forward": 11520,
+    "baseline_real_forward": 11520,
+    "underflow_callbacks": 54,
+    "missing_method": 151,
+    "general_forward_callers": 28,
+    "existing_callers": 216,
+    "overrides": 720,
+    "previous_logarithms": 2016,
+    "callback_storage": 2880,
+    "previous_callbacks": 36,
+    "camera_tests": 5
+  },
+  "pending": {
+    "general_inverse_event_cases": 14,
+    "general_inverse_event_failures": 4,
+    "callable_object_loop": "not yet implemented",
+    "complex_logarithmic_transform_stages": "not yet implemented"
+  },
+  "fixtures": {
+    "scale-log-general.json": "44424c60e50381498de82e669303ebe845352bbcb5baea557c80f8591639186c",
+    "scale-log-general-baseline.json": "cf766a6a4d57e61e6867235f1023e28a8f2dc93e2e024cba355fd74997ae943f",
+    "scale-log-general-callbacks.json": "da80d808775d3755323c0cd0853108849f8489d612f58a0530fbcbf1fbe5e439",
+    "scale-log-missing-method.json": "8ec1e808745fb0ab9ebac7cac817fcec8562343f76723e8500627eeb671b11f6",
+    "scale-log-general-callers.json": "a0d36b15cc5e3236c3a3edeeabe4c5b49a6ed1e97fa4a6015e2cb9826b104598"
+  },
+  "item_override_regression": {
+    "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-log-item-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "wheel_sha256": "214fb6c297f654922f0380baa37728ae6f3914232336c2f75383e0394d08d185",
+    "missing_method_cases": 151,
+    "failures": 0,
+    "strict_clippy": "passed"
+  }
+}

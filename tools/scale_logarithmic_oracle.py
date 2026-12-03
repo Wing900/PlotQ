@@ -14,6 +14,8 @@ FIXTURE = ROOT / 'tests/fixtures/scale-logarithmic.json'
 def transform(case):
     kind, parameter, mode = case['transform']
     if kind == 'log':
+        if case.get('base_dtype', 'python') != 'python':
+            parameter = np.dtype(case['base_dtype']).type(parameter)
         value = scale.LogTransform(parameter, nonpositive=mode)
     elif kind == 'symlog':
         value = scale.SymmetricalLogTransform(parameter, 2., 1.4)
@@ -30,7 +32,7 @@ def execute(case, provider=None):
             info = np.finfo(dtype)
             data = np.array([-info.max, -info.smallest_subnormal, -0., info.smallest_subnormal,
                              info.max, np.inf, np.nan, np.nan], dtype=dtype)
-            data.view('u'+str(dtype.itemsize))[-1] = {2: 0x7c01, 4: 0x7f800001, 8: 0x7ff0000000000001}[dtype.itemsize]
+            data.view(('>' if dtype.byteorder == '>' else '')+'u'+str(dtype.itemsize))[-1] = {2: 0x7c01, 4: 0x7f800001, 8: 0x7ff0000000000001}[dtype.itemsize]
     else:
         data = np.array([0, 1, 2, 3, 0, 1, 2, 3], dtype=dtype)
         if case['extreme'] and dtype.kind != 'b':
@@ -41,8 +43,9 @@ def execute(case, provider=None):
     elif case['shape'] == 'empty': data = data[:0]
     if case['mask'] != 'plain':
         mask = np.zeros(data.shape, dtype=bool)
-        if case['mask'] == 'partial': mask.flat[::2] = True
-        data = np.ma.array(data, mask=mask, fill_value=7.)
+        if case['mask'] in ('partial', 'hard'): mask.flat[::2] = True
+        if case['mask'] == 'nomask': mask = np.ma.nomask
+        data = np.ma.array(data, mask=mask, fill_value=7., hard_mask=case['mask'] == 'hard')
     instance = transform(case)
     output = None
     error = None
