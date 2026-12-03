@@ -1,0 +1,51 @@
+{
+  "status": "supported Annotation draw preparation uses native arithmetic; generic path hit kernel and public Annotation queries remain separate work",
+  "commit": "e99a952d2aba19a2996556e9efeabbb0d451b8e4",
+  "checkout_status": "",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "1692f9381bcfae6b8728558b4acd2648a53362ef2f9a773fcfe009ae1ade4551",
+    "provider_entries": {
+      "matplotlib_gx/frontend/artists/annotation.py": "83e5d45dccdd63d77dd8215df17dc2bb3eeda715dde1b4ca92a884e3e4156835",
+      "matplotlib_gx/frontend/affine_declarations.py": "c7b4e823672b5dce2a14dbaac31e9f3cd4c678646a9614c193c4442e5ebd4c5e",
+      "matplotlib_gx/frontend/numeric_stages.py": "c23135642b6365aa168ded7a578f3a0c98bffb30958cc1ed6a9bff85ae712ae3",
+      "matplotlib_gx/frontend/decoration_geometry.py": "0ad5c1d2a412b65bb5a54debfc5e813d2c000c0e2ed66521aceee0224245148e"
+    }
+  },
+  "annotation": {
+    "cases": 1296,
+    "accepted": true,
+    "differences": [],
+    "legacy_helpers_blocked": true,
+    "fixture_sha256": "374ad0e0fc8b89f9921d911286dcd423789a6cf6c60af7ae5446bace7874cfef",
+    "source_sha256": "83e5d45dccdd63d77dd8215df17dc2bb3eeda715dde1b4ca92a884e3e4156835"
+  },
+  "decoration": {
+    "cases": 480,
+    "accepted": true,
+    "differences": [],
+    "native_operation_calls": {
+      "add": 1084,
+      "multiply": 240
+    },
+    "old_coordinate_arithmetic_absent": true,
+    "fixture_sha256": "71d34c4b12424a0b619484d507987ddff53dabc264c875687f6f5341a3d45131",
+    "source_sha256": "f2eb9eb298230a05cd3b653af926e786920ec46006ee75edb8c575fad98b74cf"
+  },
+  "product_check": {
+    "command": "python -m unittest test_math_engine_product.MathEngineContracts.test_annotation_offset_dpi_clip_and_update -v",
+    "cwd": "tests/python",
+    "exit_code": 0,
+    "log_sha256": "774ee76037d2b8ec29fc19c10ae9ad419cb6dddfd27281021fa2aca8d8bced46"
+  },
+  "build_log_sha256": "e8ae47eabad5dc80ea2ee6cfd82f7a247d616f83c93bac0e6ea1b514169b8411",
+  "limits": [
+    "Retains Axes.contains_point dispatch and existing native path hit kernel",
+    "No replacement of public Annotation layout methods outside GX drawing",
+    "No frame-level scheduler or GPU-completion performance acceptance"
+  ]
+}

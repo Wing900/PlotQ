@@ -701,3 +701,31 @@ accepted pixels unchanged. Both old and new wheels pass the corrected contract.
 Whole-frame native dependency dispatch, annotation/arrow and other remaining
 computation, DateFormatter activation, C7 deletion and C8/C9 gates remain open.
 No timing improvement or whole-frame 5 ms result is claimed.
+
+## Annotation draw preparation and whole-frame integration boundary
+
+`e99a952` replaces the GX Annotation adapter's `_check_xy` and
+`update_positions` calls with explicit input publication. Data coordinates
+retain `axes.transData`; offset-points and offset-pixels declarations use shared
+native arithmetic to build owned affine transforms. Unit conversion order and
+the repeated anchor read between clipping and positioning are retained. The
+generic sequence/masked operand adapter is shared with decoration geometry.
+
+The clean render wheel paired with gx.18 matches 1,296 frozen pre-cutover cases
+(three coordinate modes, clip policies, linear/log and inverted ranges, three
+DPIs, rectangle/circle clipping, interior/boundary/outside/nonfinite anchors).
+The same cases run with both old Annotation helper methods blocked. The 480
+decoration cases and the real annotation DPI/clip/update drawing test also pass.
+`native-annotation-integration-acceptance.json` records exact artifact identity.
+
+Axes.contains_point remains a public dispatch boundary into the existing path
+hit implementation. General path hit replacement and public Annotation query
+methods remain open; this change concerns the supported GX draw adapter.
+
+The user requested a clearer architecture/progress account. A prior estimate of
+10% counted ten phases equally and does not measure work completed or remaining;
+it is withdrawn as an overall percentage. Many native functions are currently
+sequenced by Python adapters. This intermediate state has not achieved the
+required native Figure dependency scheduling and complete FramePlan solving.
+Further work must prioritize that C2/C7 integration, not infer whole-system
+completion from increasing component test counts. Full C0–C9 scope is unchanged.
