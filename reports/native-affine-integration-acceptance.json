@@ -1,0 +1,198 @@
+{
+  "status": "targeted serial integration checks passed; full C0-C9 acceptance remains open",
+  "implementation_commit": "6489bfb21b813c91ec419aba8b48661b9166459d",
+  "validation_commit": "7e91b7343d963ef39128e2ffe04fa8e0360c2450",
+  "checkout": "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify",
+  "checkout_status": "",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.17-cp312-cp312-win_amd64.whl",
+    "sha256": "a66b4209402fca2123435c8695bc8d949ae06cdcebeb5dc311d70f0adb0c4006"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "5f4dc90c4c82dd6bda1d7bd3cd3a46c2c6ae71f09670799a31e03cccbd5f6265"
+  },
+  "python": "3.12.1",
+  "numpy": "2.5.4",
+  "package_policy": "unmodified wheels extracted to separate sites; no provider overlay",
+  "tests": [
+    {
+      "name": "array-validation",
+      "command": "tests/python/native_array_validation.py",
+      "exit_code": 0,
+      "tests": 3,
+      "cases_or_frames": 2044,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\array-validation.log",
+      "log_sha256": "e1d28611ac6d619958be7ffa6fa673b18cf7c42b273e973af343b0c3e22691e4",
+      "tail": [
+        "{'reduction_cases': 2044}",
+        "...",
+        "----------------------------------------------------------------------",
+        "Ran 3 tests in 0.121s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "scalar-source",
+      "command": "tools/formatter_source_guard.py --scope scalar --recipe tools/matplotlib_facade_patches/scalar_formatter.json",
+      "exit_code": 0,
+      "tests": null,
+      "cases_or_frames": 3154,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\scalar-source.log",
+      "log_sha256": "82e4641150476c2138099b81d1ae6fc359a2b8bb24daa014e3289855a3b80ea7",
+      "tail": [
+        "{'cases': 1756, 'oracle_sha256': '8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478', 'native_sha256': '5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59'}",
+        "{'cases': 1158, 'oracle_sha256': '12b5e31eafe0149d583ba0cd8fd6fe87a23f0daa0d3b14e2d6f09d9f8374ddca', 'native_sha256': '5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59'}",
+        "{'cases': 240, 'oracle_sha256': '08ffcb217a61265b7077764d2dd035e94c305cd0c34796282923ed14ee4b0acf', 'native_sha256': '5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59'}",
+        "{\"cases\": 3154, \"methods\": [\"ScalarFormatter._compute_offset\", \"ScalarFormatter._set_format\", \"ScalarFormatter._set_order_of_magnitude\"], \"virtual_dispatch\": true, \"agg_draw\": true}"
+      ]
+    },
+    {
+      "name": "math-log",
+      "command": "python -m unittest discover -s tests/python -p test_math_log_product.py -v",
+      "exit_code": 0,
+      "tests": 8,
+      "cases_or_frames": null,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\math-log.log",
+      "log_sha256": "13bf9c01877fe150e474f9b262ff3103824412394f3930a1328d3771437fce0d",
+      "tail": [
+        "test_scale_transition_and_custom_scale_refusal (test_math_log_product.LogContracts.test_scale_transition_and_custom_scale_refusal) ... ok",
+        "test_stable_style_view_resize_retain_log_points (test_math_log_product.LogContracts.test_stable_style_view_resize_retain_log_points) ... ok",
+        "test_three_entries_match_pretransformed_pixels (test_math_log_product.LogContracts.test_three_entries_match_pretransformed_pixels) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 8 tests in 7.685s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "scene-geometry",
+      "command": "tests/python/native_scene_geometry.py",
+      "exit_code": 0,
+      "tests": 4,
+      "cases_or_frames": 416,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\scene-geometry.log",
+      "log_sha256": "99e12adc1720ad32a3a65cbe15e51df1c51c2b4d282110b3e2e20df7a0785212",
+      "tail": [
+        "....",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 0.228s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "tick-update",
+      "command": "tools/tick_facade_update_check.py --site NATIVE_SITE (isolated official Matplotlib)",
+      "exit_code": 0,
+      "tests": null,
+      "cases_or_frames": 48,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\tick-update.log",
+      "log_sha256": "b64c6d68ee1822b3ef531b81137550e601300764315e5aba77f6d7baa7bf6fe4",
+      "tail": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\tick_facade_update_check.py:31: UserWarning: FixedFormatter should only be used together with FixedLocator",
+        "  axis.set_major_formatter(formatter())",
+        "48 direct Axis update facade cases passed"
+      ]
+    },
+    {
+      "name": "scene-pixels",
+      "command": "tests/python/native_scene_geometry_gpu.py BASELINE/gx-solo-geometry/geometry-pixels",
+      "exit_code": 0,
+      "tests": null,
+      "cases_or_frames": 20,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\scene-pixels.log",
+      "log_sha256": "abd6d4142491a4a39ead649dab50fdb5a3d6c38b356ce9086d5e004c6283af12",
+      "tail": [
+        "{'frames': 20, 'compared_pixels': 7837680, 'capture': False}"
+      ]
+    },
+    {
+      "name": "path-pixels",
+      "command": "tests/python/native_path_codes_gpu.py BASELINE/gx-path-codes/pixels",
+      "exit_code": 0,
+      "tests": null,
+      "cases_or_frames": 5,
+      "log_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\path-pixels.log",
+      "log_sha256": "6bdcd68aa8c1df9412388f4c537bd204f75cd1a6077eee805287eab98a37bb2a",
+      "tail": [
+        "{'frames': 5, 'compared_pixels': 1275000, 'capture': False}"
+      ]
+    }
+  ],
+  "affine": {
+    "cases": 140,
+    "failures": [],
+    "ownership": true,
+    "native_entry_calls": 3,
+    "old_kernel_guard": true,
+    "matplotlib": "3.11.2+gx.17",
+    "numpy": "2.5.4",
+    "fixture_sha256": "85df80edb82317a1659698856d3f6fd13b0d8d3f581e2d326512b8ebc7edad18",
+    "transforms_sha256": "7a1760a77cd107ea9e89bab07c50bd5920736f0d43082f9f367ba1e4c4127a30"
+  },
+  "scalar": {
+    "scope": "scalar",
+    "matplotlib": "3.11.2+gx.17",
+    "cases": 3154,
+    "checks": {
+      "scalar-format": {
+        "cases": 1756,
+        "oracle_sha256": "8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "scalar-selection": {
+        "cases": 1158,
+        "oracle_sha256": "12b5e31eafe0149d583ba0cd8fd6fe87a23f0daa0d3b14e2d6f09d9f8374ddca",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "scalar-predicate": {
+        "cases": 240,
+        "oracle_sha256": "08ffcb217a61265b7077764d2dd035e94c305cd0c34796282923ed14ee4b0acf",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      }
+    },
+    "methods": [
+      "ScalarFormatter._compute_offset",
+      "ScalarFormatter._set_format",
+      "ScalarFormatter._set_order_of_magnitude"
+    ],
+    "stage_calls": {
+      "cast_offset": 1552,
+      "locator_prepare": 8,
+      "locator_raw": 8,
+      "normalize": 1660,
+      "offset_finish": 331,
+      "offset_visible_candidate": 693,
+      "order_magnitude": 553,
+      "order_selected": 697,
+      "precision": 1268,
+      "predicate_cast": 2804,
+      "predicate_compare": 2780,
+      "predicate_select": 1390,
+      "predicate_view": 1414,
+      "subtract": 212,
+      "subtract_cast": 1504
+    },
+    "source_sha256": "1b50e5110a8dc539aaa50c4c3a49883cef74f0d8803f9fa2aa5d6bc94556c5fb",
+    "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59",
+    "recipe_sha256": "81fb0352e063f8232aea051bfda980dbf041d931790692c73537f4334a774d66",
+    "virtual_dispatch": true,
+    "agg_draw": true
+  },
+  "pixels": {
+    "scene_frames": 20,
+    "scene_pixels": 7837680,
+    "path_frames": 5,
+    "path_pixels": 1275000,
+    "equality": "exact"
+  },
+  "limitations": [
+    "No complete performance measurement or 5ms claim",
+    "Affine matrix construction, composition and inversion remain to migrate",
+    "Full formatter, locator and callback matrix remains open",
+    "No mainline merge or push"
+  ]
+}

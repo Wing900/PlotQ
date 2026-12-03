@@ -586,3 +586,39 @@ arrays produce `(0, 2)` output; nonempty zero-column declarations are rejected
 instead of reproducing the source unchecked row access. Matrix construction,
 composition and inversion still require their separate C3 migration; this
 commit does not close C3/C7 or the C8 performance gates.
+
+## Correction of the test-authorization interpretation
+
+The original user-goal record in this thread, timestamp
+`2026-12-02T15:08:58.803Z`, explicitly says: “我授权你一切测试，整个电脑交给你，请你完成整份文件。提交相关内核代码”.
+This already satisfies the AGENTS.md exception for user-requested tests.
+The preceding continuation incorrectly treated the repeated workspace rule as
+requiring a new authorization. There was no user revocation of the original
+test authorization. Targeted serial validation resumes; sub-agent execution
+remains prohibited. The earlier build-only records remain build-only evidence
+and are not retroactively presented as successful runtime checks.
+
+## Clean gx.17 affine/Axis/Scalar integration acceptance
+
+The untouched source and native render wheels built from clean `6489bfb` pass
+targeted serial integration. `native-affine-integration-acceptance.json` records
+both wheel identities, original log hashes, commands and the remaining limits.
+The independent affine fixture and entrypoint guard are committed as `7e91b73`
+and reproduced in its clean detached checkout without rebuilding unchanged
+product code. All 140 official Matplotlib 3.11.2 affine cases match exactly,
+including float storage, invalid shapes, safe matrix conversion, masked results,
+array protocols, virtual Getter calls, Path metadata and owned output. The three
+standard entry routes reach the native kernel while the old kernel is blocked.
+
+The same wheel pair passes 2,044 array-validation cases, 3,154 Scalar stage cases
+through their static source methods (including virtual dispatch and actual Agg
+drawing), eight log-product tests and four 3D geometry tests/416 fixture cases.
+The direct Axis adapter additionally matches 48 independent official cases.
+Twenty 3D update frames and five path update frames exactly match their retained
+same-renderer baselines: 9,112,680 compared pixels, with no tolerance relaxation.
+
+These results supersede the runtime-pending status for these specific checks in
+the preceding build-only records. They do not cover the full callback/extension
+domain or matrix construction/composition/inversion. C2–C9 integration, complete
+old-path deletion and the serial GPU-completion/5 ms matrix remain unfinished;
+no mainline merge or push has occurred.
