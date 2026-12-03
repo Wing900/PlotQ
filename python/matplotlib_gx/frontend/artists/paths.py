@@ -8,6 +8,7 @@ from .axesimage import ranges
 from ..errors import UnsupportedProfileError
 from ..scalar_colors import update_scalarmappable
 from ..numeric_diagnostics import publish
+from ..array_validation import all_values
 
 PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch)
 COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet, PolyQuadMesh)
@@ -44,9 +45,9 @@ def profile(artist, *, geometry=True):
             _fail('patch boundary requires miter join')
     else:
         update_scalarmappable(artist)
-        if not np.all(artist.get_antialiaseds()) and not (type(artist) is PolyQuadMesh or (type(artist) is QuadContourSet and artist.filled)):
+        if not all_values(artist.get_antialiaseds(), 'truth') and not (type(artist) is PolyQuadMesh or (type(artist) is QuadContourSet and artist.filled)):
             _fail('antialiasing required')
-        if np.any(artist.get_offsets() != 0) or len(artist.get_transforms()):
+        if not all_values(artist.get_offsets(), 'zero') or len(artist.get_transforms()):
             _fail('offsets/per-path transforms unsupported')
         if not artist.get_offset_transform().is_affine or not np.array_equal(artist.get_offset_transform().get_affine().get_matrix(),np.eye(3)):
             _fail('offset transform unsupported')
@@ -58,7 +59,7 @@ def profile(artist, *, geometry=True):
 
 def _rgba(values):
     a = np.asarray(values, dtype=float)
-    if a.shape != (4,) or not np.isfinite(a).all() or np.any((a < 0) | (a > 1)):
+    if a.shape != (4,) or not all_values(a, 'unit'):
         _fail('requires finite RGBA channels in [0,1]')
     return tuple(map(float,a))
 
@@ -190,7 +191,7 @@ class _PathsAdapter:
 
     def _sync_geometry(self, paths, scale, faces, edges, widths, *, force_coded=False):
         """Reusable resident ownership after an adapter resolves official geometry."""
-        if not np.isfinite(widths).all() or np.any(np.asarray(widths) < 0): _fail('invalid widths')
+        if not all_values(widths, 'finite') or not all_values(np.asarray(widths), 'not_negative'): _fail('invalid widths')
         while len(self.records) < len(paths): self.records.append(None)
         result = []
         for index,path in enumerate(paths):

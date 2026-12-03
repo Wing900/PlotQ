@@ -1,6 +1,6 @@
 //! Native mask reduction for declared broadcast numeric stages.
 use crate::numeric_array::{self, Scalar};
-use matplotlib_gx_core::numeric::mask;
+use matplotlib_gx_core::numeric::{diagnostics, float_storage, mask};
 use numpy::{
     IntoPyArray,
     ndarray::{ArrayD, IxDyn},
@@ -10,17 +10,128 @@ use pyo3::{exceptions::PyValueError, prelude::*};
 /// Streaming domain validation; no element mask or transformed array is created.
 #[pyfunction]
 pub(crate) fn numeric_all_positive_finite(data: &Bound<'_, PyAny>) -> PyResult<bool> {
+    all_values(data, mask::Predicate::Positive, None).map(|result| result.0)
+}
+
+#[pyfunction]
+#[pyo3(signature=(data, predicate, excluded=None))]
+pub(crate) fn numeric_all_predicate(
+    data: &Bound<'_, PyAny>,
+    predicate: &str,
+    excluded: Option<&Bound<'_, PyAny>>,
+) -> PyResult<(bool, (&'static str, u8, u8))> {
+    let predicate = match predicate {
+        "finite" => mask::Predicate::Finite,
+        "positive" => mask::Predicate::Positive,
+        "nonnegative" => mask::Predicate::Nonnegative,
+        "not_negative" => mask::Predicate::NotNegative,
+        "unit" => mask::Predicate::Unit,
+        "zero" => mask::Predicate::Zero,
+        "truth" => mask::Predicate::Truth,
+        _ => {
+            return Err(PyValueError::new_err(
+                "unknown numeric validation predicate",
+            ));
+        }
+    };
+    let (valid, flags) = all_values(data, predicate, excluded)?;
+    let operation = if matches!(predicate, mask::Predicate::Truth) {
+        "reduce"
+    } else {
+        "cast"
+    };
+    Ok((valid, (operation, flags, 0)))
+}
+
+fn all_values(
+    data: &Bound<'_, PyAny>,
+    predicate: mask::Predicate,
+    excluded: Option<&Bound<'_, PyAny>>,
+) -> PyResult<(bool, u8)> {
+    let mut mask = Vec::new();
+    if let Some(excluded) = excluded {
+        numeric_array::visit(excluded, |value| {
+            mask.push(value.integer()? != 0);
+            Ok(())
+        })?;
+    }
     let mut valid = true;
+    let mut finite = true;
+    let mut flags = 0;
+    let mut index = 0;
+    let mut included = 0;
     numeric_array::visit(data, |value| {
-        valid &= match value {
-            Scalar::Integer(value) => value > 0,
-            value => matplotlib_gx_core::numeric::float_storage::is_positive_finite_storage(
-                value.arithmetic_float(),
-            ),
+        let skip = if excluded.is_none() {
+            false
+        } else if mask.len() == 1 {
+            mask[0]
+        } else {
+            *mask
+                .get(index)
+                .ok_or_else(|| PyValueError::new_err("validation mask length mismatch"))?
         };
+        index += 1;
+        // MaskedArray._comparison converts the Python integer bound to an
+        // int64 ndarray. Promotion therefore casts binary32 input to binary64,
+        // including excluded storage, before applying the result mask.
+        if excluded.is_some()
+            && matches!(
+                predicate,
+                mask::Predicate::Positive
+                    | mask::Predicate::Nonnegative
+                    | mask::Predicate::NotNegative
+                    | mask::Predicate::Unit
+                    | mask::Predicate::Zero
+            )
+            && let Scalar::Single(value) = value
+        {
+            flags |= float_storage::cast_single(value).flags.bits();
+        }
+        if !skip {
+            included += 1;
+            // Binary16 truth uses storage classification; binary32/64 truth
+            // conversion reports invalid for a signaling NaN.
+            if matches!(predicate, mask::Predicate::Truth)
+                && matches!(value, Scalar::Single(_) | Scalar::Double(_))
+                && float_storage::is_signaling_nan_storage(value.arithmetic_float())
+            {
+                flags |= diagnostics::ErrorFlags::INVALID.bits();
+            }
+            if matches!(predicate, mask::Predicate::Unit) {
+                finite &= mask::Predicate::Finite.float(value.arithmetic_float());
+            }
+            valid &= match value {
+                Scalar::Integer(value) => predicate.integer(value),
+                value => predicate.float(value.arithmetic_float()),
+            };
+        }
         Ok(())
     })?;
-    Ok(valid)
+    if excluded.is_some() && mask.len() != 1 && mask.len() != index {
+        return Err(PyValueError::new_err("validation mask length mismatch"));
+    }
+    // Boolean comparison expressions collapse an empty mask to nomask. The
+    // finite ufunc produces an explicit empty mask even for a nomask input;
+    // direct truth preserves nomask and its ordinary empty-array identity.
+    let empty_identity = index == 0
+        && ((mask == [false] && matches!(predicate, mask::Predicate::Truth))
+            || matches!(
+                predicate,
+                mask::Predicate::Positive | mask::Predicate::Nonnegative
+            ));
+    let has_result = excluded.is_none() || included > 0 || empty_identity;
+    // Unit validation short-circuits after its finite reduction. A masked-out
+    // signaling value is cast only if that reduction accepts the other values.
+    if matches!(predicate, mask::Predicate::Unit) && !(finite && has_result) {
+        flags = 0;
+    }
+    let valid = valid
+        && (has_result
+            || matches!(
+                predicate,
+                mask::Predicate::Zero | mask::Predicate::NotNegative
+            ));
+    Ok((valid, flags))
 }
 
 /// Boolean-by-integer multiplication preserves integer storage without overflow.

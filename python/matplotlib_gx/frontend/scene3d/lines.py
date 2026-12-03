@@ -8,6 +8,7 @@ from matplotlib_gx import _native
 from mpl_toolkits.mplot3d.art3d import Line3D
 
 from ..errors import UnsupportedProfileError
+from ..array_validation import all_values
 
 
 @dataclass(frozen=True, eq=False)
@@ -64,10 +65,10 @@ def prepare_line(artist, previous=None):
     if artist.get_transform() is not artist.axes.transData:
         raise UnsupportedProfileError("GX Line3D requires the standard data transform")
     color = tuple(to_rgba(artist.get_color(), artist.get_alpha()))
-    if not np.isfinite(color).all() or color[3] != 1:
+    if not all_values(color, 'finite') or color[3] != 1:
         raise UnsupportedProfileError("GX Line3D requires an opaque finite color")
     width = float(artist.get_linewidth())
-    if not np.isfinite(width) or width < 0:
+    if not all_values(width, 'nonnegative'):
         raise UnsupportedProfileError("GX Line3D requires finite nonnegative width")
     sources = tuple(artist.get_data_3d())
     unchanged = previous is not None and all(

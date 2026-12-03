@@ -59,8 +59,7 @@ pub struct Outcome {
 }
 
 pub(super) fn signaling(value: f64) -> bool {
-    let magnitude = value.to_bits() & 0x7fffffffffffffff;
-    magnitude > 0x7ff0000000000000 && magnitude & (1_u64 << 51) == 0
+    super::float_storage::is_signaling_nan_storage(value)
 }
 fn minimum_normal(precision: Precision) -> f64 {
     match precision {

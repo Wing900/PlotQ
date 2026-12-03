@@ -1,6 +1,6 @@
 # GX Python 计算路径完全替换：执行路线与提交契约
 
-日期：2026-12-02。状态：执行中。用户已授权全部测试；按最新指令仅由主代理执行，禁止启动子代理；执行分支 `native-computation-replacement`。原调查结论保留，当前进度见 `native-migration-progress.md`。
+日期：2026-12-02；执行约束更新：2026-12-03。状态：执行中。按当前 AGENTS.md 指令，未经用户再次要求不启动测试；仅由主代理执行，禁止启动子代理。编译与源码审查继续，历史测试结果保留其原始源码身份，未验证修改不得记为验收通过。执行分支 `native-computation-replacement`。原调查结论保留，当前进度见 `native-migration-progress.md`。
 
 ## 1. 交付目标
 

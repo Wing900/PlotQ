@@ -457,3 +457,22 @@ accepted x-squared rendering, unknown-command rejection and preserved/recovered
 pixels. It passes on both wheels. The original failing logs and corrected
 acceptance, along with exact build/test identities, are retained in
 `native-log-domain-clean-acceptance.json`. C7/C8/C9 remain incomplete.
+
+## Shared validation candidate and current execution constraints
+
+The shared native predicate candidate replaces artist finite/domain/truth scans
+through one storage visitor and keeps masked finite validation separate from the
+unmasked width sign check. Prior execution found differences in empty masks,
+binary16 truth and masked binary32 signaling-NaN conversion. The current source
+corrects those cases: only direct truth retains the empty nomask identity;
+binary16 truth classifies storage; masked comparisons reuse the shared
+binary32-to-binary64 cast status, including excluded values. Signaling-NaN
+classification is shared with the numeric diagnostic implementation.
+
+On 2026-12-03, the current AGENTS.md instruction disallows starting tests unless
+the user requests them. Work continues with one agent, source review and library
+compilation. `cargo check -p matplotlib-gx-python --lib --offline` passed in the
+integration worktree using the existing CPU/text build cache. No tests were
+started during this continuation. The earlier failing candidate runs remain
+historical failures; this correction has not received runtime acceptance.
+Masked callback sequencing and the full adapter/render matrix remain open.

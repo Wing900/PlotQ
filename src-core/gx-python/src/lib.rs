@@ -83,6 +83,7 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_predicate, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_positive_finite, module)?)?;
     module.add_function(wrap_pyfunction!(path_outline::path_edge_changes, module)?)?;
     module.add_function(wrap_pyfunction!(path_outline::path_outline_ring, module)?)?;

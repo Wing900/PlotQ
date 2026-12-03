@@ -11,6 +11,7 @@ from matplotlib.transforms import IdentityTransform
 from ..errors import UnsupportedProfileError as Unsupported
 from .lines import _coordinates
 from matplotlib_gx import _native
+from ..array_validation import all_values
 
 
 @dataclass(frozen=True, eq=False)
@@ -22,7 +23,7 @@ class CollectionSnapshot:
 
 
 def _common(artist):
-    if not artist.get_clip_on() or not np.all(artist.get_antialiaseds()):
+    if not artist.get_clip_on() or not all_values(artist.get_antialiaseds(), 'truth'):
         raise Unsupported('GX 3D collections require antialiasing and Axes clipping')
     if artist.get_transform() is not artist.axes.transData and type(artist.get_transform()) is not IdentityTransform:
         raise Unsupported('GX 3D collections exclude custom transforms')
@@ -35,7 +36,7 @@ def _common(artist):
 
 def _color(colors, name):
     colors = np.asarray(colors)
-    if colors.shape != (1, 4) or not np.isfinite(colors).all() or colors[0, 3] != 1:
+    if colors.shape != (1, 4) or not all_values(colors, 'finite') or colors[0, 3] != 1:
         raise Unsupported(f'GX {name} requires one opaque color')
     return tuple(colors[0])
 
@@ -53,13 +54,13 @@ def prepare_scatter(artist, previous=None):
             or not np.array_equal(paths[0].codes, circle.codes)):
         raise Unsupported('GX scatter3d requires circular markers')
     sizes = np.asarray(artist.get_sizes())
-    if sizes.shape != (1,) or not np.isfinite(sizes).all() or sizes[0] <= 0:
+    if sizes.shape != (1,) or not all_values(sizes, 'positive'):
         raise Unsupported('GX scatter3d requires one positive size')
     color = _color(Collection.get_facecolor(artist), 'scatter3d')
     edges = Collection.get_edgecolor(artist)
     widths = artist.get_linewidths()
     # Same-color borders are represented exactly by enlarging the disk.
-    if len(widths) != 1 or not np.isfinite(widths).all() or widths[0] < 0:
+    if len(widths) != 1 or not all_values(widths, 'nonnegative'):
         raise Unsupported('GX scatter3d requires one finite nonnegative edge width')
     border = 0.
     if len(edges) and widths[0] > 0:
@@ -77,7 +78,7 @@ def prepare_surface(artist, previous=None):
     _common(artist)
     color = _color(artist._facecolor3d, 'surface (color=..., shade=False)')
     edges = artist._edgecolor3d
-    if len(edges) and np.any(np.asarray(edges)[:, 3]) and np.any(artist.get_linewidths()):
+    if len(edges) and not all_values(np.asarray(edges)[:, 3], 'zero') and not all_values(artist.get_linewidths(), 'zero'):
         raise Unsupported('GX surface excludes polygon edge strokes')
     if getattr(artist, '_codes3d', None) is not None:
         raise Unsupported('GX surface excludes custom polygon codes')

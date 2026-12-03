@@ -1,5 +1,54 @@
 //! Mask predicates shared by source arithmetic stages.
 
+/// Closed storage predicates shared by frontend validation domains.
+#[derive(Clone, Copy)]
+pub enum Predicate {
+    /// Exclude NaN and infinities.
+    Finite,
+    /// Finite, strictly positive values.
+    Positive,
+    /// Finite values greater than or equal to zero.
+    Nonnegative,
+    /// No ordered value is negative; NaN passes this comparison-only predicate.
+    NotNegative,
+    /// Finite values in the closed unit interval.
+    Unit,
+    /// Numeric zero, including either floating zero sign.
+    Zero,
+    /// Numeric truth, including nonzero nonfinite values.
+    Truth,
+}
+impl Predicate {
+    /// Evaluate floating storage without generating floating exceptions.
+    pub fn float(self, value: f64) -> bool {
+        let bits = value.to_bits();
+        let magnitude = bits & 0x7fff_ffff_ffff_ffff;
+        let finite = magnitude < 0x7ff0_0000_0000_0000;
+        let nonnegative = bits >> 63 == 0 || magnitude == 0;
+        match self {
+            Self::Finite => finite,
+            Self::Positive => super::float_storage::is_positive_finite_storage(value),
+            Self::Nonnegative => finite && nonnegative,
+            Self::NotNegative => magnitude > 0x7ff0_0000_0000_0000 || nonnegative,
+            Self::Unit => nonnegative && magnitude <= 1_f64.to_bits(),
+            Self::Zero => magnitude == 0,
+            Self::Truth => magnitude != 0,
+        }
+    }
+    /// Evaluate an exact integer without floating conversion or narrowing.
+    pub fn integer(self, value: i128) -> bool {
+        match self {
+            Self::Finite => true,
+            Self::Positive => value > 0,
+            Self::Nonnegative => value >= 0,
+            Self::NotNegative => value >= 0,
+            Self::Unit => (0..=1).contains(&value),
+            Self::Zero => value == 0,
+            Self::Truth => value != 0,
+        }
+    }
+}
+
 /// Source safe-division domain, with absolute operands prepared at source dtype.
 /// The source operation suppresses all floating errors for this predicate.
 pub fn division_domain(result: f64, numerator_absolute: f64, denominator_absolute: f64) -> bool {

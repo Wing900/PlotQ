@@ -5,6 +5,11 @@ pub fn is_nan_storage(value: f64) -> bool {
     value.to_bits() & 0x7fff_ffff_ffff_ffff > 0x7ff0_0000_0000_0000
 }
 
+/// Recognize a signaling NaN without quieting it or changing floating status.
+pub fn is_signaling_nan_storage(value: f64) -> bool {
+    is_nan_storage(value) && value.to_bits() & (1_u64 << 51) == 0
+}
+
 /// Strict positive finite classification, including subnormals and both zeros,
 /// without floating arithmetic or signaling-NaN quieting.
 pub fn is_positive_finite_storage(value: f64) -> bool {
