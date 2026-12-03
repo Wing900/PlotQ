@@ -18,9 +18,12 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `c126805`, receiving 3D camera, viewport and demanded label inputs
-atomically into Figure snapshots. `native-scene-layout-integration-acceptance.json`
-records 29 checks, 32 exact GPU pixel cases and CPU-only compilation. The earlier
+wheel from `55629b9`. It removes Python triad dirty state and derives axes
+replacement from the existing native resident object's geometry/width key.
+`native-scene-axes-integration-acceptance.json` records 32 checks, 32 exact GPU
+pixel cases and CPU-only compilation. The preceding `c126805` camera/viewport/
+label input snapshot checkpoint remains in
+`native-scene-layout-integration-acceptance.json`, with its 29 checks. The earlier
 `715c6ff` continuous autoscale checkpoint remains recorded in
 `native-autoscale-body-integration-acceptance.json`, with 22 targeted checks,
 584 official autoscale transactions and 300 official 3D margin setters.
@@ -841,3 +844,26 @@ This connects another input domain to native ownership and accepted versions.
 It does not complete Figure dependency dispatch, 2D ranges/ticks/layout, scene
 geometry ownership or the performance gates. The Python triad dirty command
 still exists at this checkpoint and is the next native ownership removal.
+
+## Native triad dependencies share GPU object lifetime
+
+`55629b9` removes the Python scene adapter's axes-key cache and dirty command.
+The native decoration solver emits typed segments/width; their exact-bit key is
+retained in the existing scene line object. Stable frames, camera rotation,
+label colors and pure resize preserve source geometry. Changed ranges/physical
+width and re-enabled axes create the required replacement without host hints.
+The shared line constructor and SceneDelta rollback serve both Artist lines and
+axes; no second cache or separate acceptance transaction is added.
+
+The clean wheel passes 32 serial input/session/product checks, including three
+new GPU residency checks. They prove zero axes geometry upload for unaffected
+dependencies, 128-byte uploads when required, and rollback/retry after a later
+scene fails native precision validation. The 32 guarded reference scenes still
+match all 12,724,704 pixels. All 76 packaged provider files and 52 baseline-array
+hashes match their sources; CPU-only compilation is clean. Full evidence is in
+`native-scene-axes-integration-acceptance.json`.
+
+General Artist geometry still arrives through scene change payloads. Moving
+that receipt under immutable Figure ownership, then completing range/tick/layout
+dependency dispatch, remains required alongside the rest of C0–C9. No complete
+cutover, overall percentage or 5 ms result is implied by this checkpoint.
