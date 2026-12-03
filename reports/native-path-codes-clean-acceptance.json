@@ -1,0 +1,35 @@
+{
+  "source_commit": "b96e7535f21d1e688bd3eb2184944ff57ffee29c",
+  "checkout_status": "clean before and after checks",
+  "scope": "Component acceptance only. C7 and C8 remain open.",
+  "logs": {
+    "clean-build.log": "\ud83c\udf79 Building a mixed python/rust project\n\ud83d\udc0d Found CPython 3.12 at D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe\n\ud83d\udd17 Found pyo3 bindings\n   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n   Compiling matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n   Compiling matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n   Compiling matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n   Compiling matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `release` profile [optimized] target(s) in 2m 08s\n\ud83d\udce6 Built wheel for CPython 3.12 to C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-path-codes/clean-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl\n",
+    "clean-core.log": "   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n   Compiling matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 50.59s\n     Running unittests src\\lib.rs (C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-date-pattern-build\\debug\\deps\\matplotlib_gx_core-95c95257a5112988.exe)\n\nrunning 1 test\ntest geometry::path_codes::tests::routing_and_validation_are_distinct ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 146 filtered out; finished in 0.00s\n\n",
+    "clean-clippy.log": "   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n    Checking matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n    Checking matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n    Checking matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n    Checking matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.86s\n",
+    "clean-commands.log": "{'command_streams': 12487}\n..\n----------------------------------------------------------------------\nRan 2 tests in 0.870s\n\nOK\n",
+    "clean-pixels.log": "{'frames': 5, 'compared_pixels': 1275000, 'capture': False}\n"
+  },
+  "sha256": {
+    "clean-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "fe594b493910edd30964e9f29c2e22085b29bb50e73d10a6ae2238ede7822024",
+    "clean-site/matplotlib_gx/_native.cp312-win_amd64.pyd": "56a40c5906116066a874c9a8fa93d067b8e80124bc1f1ba25bf4fcec40d62c0d",
+    "pixels/0.npy": "80fa7fae0cecf23f49ec2e32f152e74926e2b0409717ecd07a349bbd277bc3ac",
+    "pixels/1.npy": "8c1b0fec9d214e3d450c11671ee4fc7690da8ba9019af6e458bea2063396180b",
+    "pixels/2.npy": "733639fbf6e3e52258abe9e4f6c79d40c26a2585ef88b6294b4660ec9496f751",
+    "pixels/3.npy": "8deb2db3e8881b20d03cd305446e65884d56e72efd655282a87a7bed4c4c074d",
+    "pixels/4.npy": "bb5f1350c96c2829753184dc13f805e605de6c7662c78445c721e817dbb68767"
+  },
+  "commands": [
+    "cargo test -p matplotlib-gx-core --lib geometry::path_codes --locked --offline",
+    "cargo clippy -p matplotlib-gx-core -p matplotlib-gx-python --locked --offline -- -D warnings",
+    "maturin build --release --features render --locked --offline -i baseline-python --out clean-wheels",
+    "python tests/python/native_path_codes.py",
+    "python tests/python/native_path_codes_gpu.py pixels"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ]
+}

@@ -407,3 +407,20 @@ checks and all 52 guarded pixel frames. The checkout is clean before and after
 validation. `native-scene-geometry-checks/clean-manifest.json` records the exact
 source, commands, artifact hashes and all baseline array hashes. The execution
 plan now records the latest single-agent constraint; no sub-agents were started.
+
+## Native path command classification
+
+`b96e753` replaces NumPy command-stream scans in path routing and simple-path
+validation with a shared CPU iterator classifier. Borrowed uint8 views support
+positive/negative strides with no command-array copy. Routing still excludes
+the first command; the selected linear consumer validates MOVETO and terminal
+CLOSEPOLY independently. Artist, fill and stroke ownership remains unchanged.
+
+Clean detached acceptance passes one Rust test, strict CPU/text Clippy, a release
+render wheel, 12,487 frozen-source stream comparisons, an old-scan guard and five
+GPU frames (1,275,000 pixels, zero tolerance). Original logs, commands and wheel,
+binary and baseline-image hashes are recorded in
+`native-path-codes-clean-acceptance.json`. The checkout is clean before and after.
+
+Linear outline construction, arrow/annotation layout, other derived artists,
+complete source activation/deletion and C8 GPU completion acceptance remain open.
