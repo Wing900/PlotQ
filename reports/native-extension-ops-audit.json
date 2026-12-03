@@ -1,0 +1,148 @@
+{
+  "cases": 5118,
+  "accepted": false,
+  "differences": [
+    {
+      "input": "rint float16 float16 7c23 - system",
+      "output": "float16 7c23 0",
+      "actual": "float16 7e23 8"
+    },
+    {
+      "input": "rint float16 float16 fc23 - system",
+      "output": "float16 fc23 0",
+      "actual": "float16 fe23 8"
+    },
+    {
+      "input": "add float16 float16 7e23 fc23 system",
+      "output": "float16 fe23 8",
+      "actual": "float16 7e23 8"
+    },
+    {
+      "input": "add float16 float16 7c23 fc23 system",
+      "output": "float16 fe23 8",
+      "actual": "float16 7e23 8"
+    },
+    {
+      "input": "add float16 float16 fc23 7e23 system",
+      "output": "float16 7e23 8",
+      "actual": "float16 fe23 8"
+    },
+    {
+      "input": "add float16 float16 fc23 7c23 system",
+      "output": "float16 7e23 8",
+      "actual": "float16 fe23 8"
+    },
+    {
+      "input": "multiply float16 float16 7e23 fc23 system",
+      "output": "float16 fe23 8",
+      "actual": "float16 7e23 8"
+    },
+    {
+      "input": "multiply float16 float16 7c23 fc23 system",
+      "output": "float16 fe23 8",
+      "actual": "float16 7e23 8"
+    },
+    {
+      "input": "multiply float16 float16 fc23 7e23 system",
+      "output": "float16 7e23 8",
+      "actual": "float16 fe23 8"
+    },
+    {
+      "input": "multiply float16 float16 fc23 7c23 system",
+      "output": "float16 7e23 8",
+      "actual": "float16 fe23 8"
+    },
+    {
+      "input": "add float32 float32 7fc00123 ff800123 system",
+      "output": "float32 ffc00123 8",
+      "actual": "float32 7fc00123 8"
+    },
+    {
+      "input": "add float32 float32 7f800123 ff800123 system",
+      "output": "float32 ffc00123 8",
+      "actual": "float32 7fc00123 8"
+    },
+    {
+      "input": "add float32 float32 ff800123 7fc00123 system",
+      "output": "float32 7fc00123 8",
+      "actual": "float32 ffc00123 8"
+    },
+    {
+      "input": "add float32 float32 ff800123 7f800123 system",
+      "output": "float32 7fc00123 8",
+      "actual": "float32 ffc00123 8"
+    },
+    {
+      "input": "multiply float32 float32 7fc00123 ff800123 system",
+      "output": "float32 ffc00123 8",
+      "actual": "float32 7fc00123 8"
+    },
+    {
+      "input": "multiply float32 float32 7f800123 ff800123 system",
+      "output": "float32 ffc00123 8",
+      "actual": "float32 7fc00123 8"
+    },
+    {
+      "input": "multiply float32 float32 ff800123 7fc00123 system",
+      "output": "float32 7fc00123 8",
+      "actual": "float32 ffc00123 8"
+    },
+    {
+      "input": "multiply float32 float32 ff800123 7f800123 system",
+      "output": "float32 7fc00123 8",
+      "actual": "float32 ffc00123 8"
+    },
+    {
+      "input": "rint float64 float64 7ff0000000000123 - system",
+      "output": "float64 7ff8000000000123 8",
+      "actual": "float64 7ff0000000000123 8"
+    },
+    {
+      "input": "rint float64 float64 fff0000000000123 - system",
+      "output": "float64 fff8000000000123 8",
+      "actual": "float64 fff0000000000123 8"
+    },
+    {
+      "input": "add float64 float64 7ff8000000000123 fff0000000000123 system",
+      "output": "float64 fff8000000000123 8",
+      "actual": "float64 7ff8000000000123 8"
+    },
+    {
+      "input": "add float64 float64 7ff0000000000123 fff0000000000123 system",
+      "output": "float64 fff8000000000123 8",
+      "actual": "float64 7ff8000000000123 8"
+    },
+    {
+      "input": "add float64 float64 fff0000000000123 7ff8000000000123 system",
+      "output": "float64 7ff8000000000123 8",
+      "actual": "float64 fff8000000000123 8"
+    },
+    {
+      "input": "add float64 float64 fff0000000000123 7ff0000000000123 system",
+      "output": "float64 7ff8000000000123 8",
+      "actual": "float64 fff8000000000123 8"
+    },
+    {
+      "input": "multiply float64 float64 7ff8000000000123 fff0000000000123 system",
+      "output": "float64 fff8000000000123 8",
+      "actual": "float64 7ff8000000000123 8"
+    },
+    {
+      "input": "multiply float64 float64 7ff0000000000123 fff0000000000123 system",
+      "output": "float64 fff8000000000123 8",
+      "actual": "float64 7ff8000000000123 8"
+    },
+    {
+      "input": "multiply float64 float64 fff0000000000123 7ff8000000000123 system",
+      "output": "float64 7ff8000000000123 8",
+      "actual": "float64 fff8000000000123 8"
+    },
+    {
+      "input": "multiply float64 float64 fff0000000000123 7ff0000000000123 system",
+      "output": "float64 7ff8000000000123 8",
+      "actual": "float64 fff8000000000123 8"
+    }
+  ],
+  "fixture_sha256": "e733ea0018f3b570a7cf20456faf23da307eea41446cb05007a19a2e7b4b0f51",
+  "probe_sha256": "2a4dc5dbe780838e21b4163896323becb9672abb2ef6b4214dd25578ccd3ff06"
+}

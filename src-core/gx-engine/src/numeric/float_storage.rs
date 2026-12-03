@@ -1,5 +1,20 @@
 //! Exact storage widening without arithmetic or signaling-NaN quieting.
 
+/// Classify NaN storage without touching the caller's floating status.
+pub fn is_nan_storage(value: f64) -> bool {
+    value.to_bits() & 0x7fff_ffff_ffff_ffff > 0x7ff0_0000_0000_0000
+}
+
+/// Preserve the first source-priority NaN's sign/payload and set its quiet bit.
+/// Operand order is declared by the consuming instruction/ufunc, not inferred.
+pub fn propagate_nan(value: f64, operands: &[f64]) -> f64 {
+    operands
+        .iter()
+        .copied()
+        .find(|v| is_nan_storage(*v))
+        .map_or(value, |v| f64::from_bits(v.to_bits() | (1_u64 << 51)))
+}
+
 /// Expand binary32 bits into binary64 bits, preserving every NaN payload bit.
 pub fn widen_single(bits: u32) -> u64 {
     let sign = u64::from(bits & 0x80000000) << 32;

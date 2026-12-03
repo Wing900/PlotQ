@@ -74,3 +74,5 @@ pub use matplotlib_gx_numeric_runtime::scoped_kernel::run as scoped_kernel;
 
 /// Thread-bound explicit object-loop status across host number callbacks.
 pub use matplotlib_gx_numeric_runtime::object_status::ObjectOperation;
+
+pub mod extension_ops;

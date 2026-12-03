@@ -102,15 +102,11 @@ pub fn clip_unit(value: Value) -> Value {
 // NaN payload selection is an instruction/storage rule, separate from computing
 // the numeric result and IEEE flags. Source loops have distinct operand priority.
 fn storage_is_nan(value: f64) -> bool {
-    value.to_bits() & 0x7fff_ffff_ffff_ffff > 0x7ff0_0000_0000_0000
+    super::float_storage::is_nan_storage(value)
 }
 
 fn nan_storage(value: f64, operands: &[f64]) -> f64 {
-    operands
-        .iter()
-        .copied()
-        .find(|v| storage_is_nan(*v))
-        .map_or(value, |v| f64::from_bits(v.to_bits() | (1_u64 << 51)))
+    super::float_storage::propagate_nan(value, operands)
 }
 
 struct Arithmetic {
