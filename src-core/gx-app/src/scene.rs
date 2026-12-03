@@ -330,7 +330,7 @@ impl Scene {
                         line: model,
                         view: LineView::new(transform, 72. * scale).map_err(AppError::backend)?,
                         appearance: style.appearance,
-                        dash: None,
+                        dash: style.resolved_dash()?,
                     });
                     FigurePrimitive::Stroke(slot)
                 }

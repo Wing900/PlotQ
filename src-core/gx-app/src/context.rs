@@ -279,6 +279,10 @@ impl FrameCtx<'_> {
     pub fn dt(&self) -> f32 {
         self.delta
     }
+    /// Current canvas width and height in logical pixels.
+    pub fn viewport_size(&self) -> [f64; 2] {
+        self.logical
+    }
     /// Cursor position, or None when it is unknown or outside the window.
     pub fn mouse_pos(&self, space: Space) -> Option<[f64; 2]> {
         self.input.cursor.map(|p| match space {

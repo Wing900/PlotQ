@@ -51,7 +51,7 @@ FrameCtx 不提供 add；remove / clear 仅在 FrameCtx 开放，clear 后本次
 
 - `Line2D` 为原始数据的唯一来源。set_line 调用已有 commit，改颜色或线宽只更新
   样式版本；修改 z_index、Space、clip 不替换 Model。LineStyle 同时封装宽度、颜色、
-  cap、join 和 miter limit；外壳自动生成 LineRenderRequest。
+  cap、join、miter limit 和虚线；外壳自动生成 LineRenderRequest。
 - 外壳保存绘制属性，只有创建、删除或 z_index 变化时才重建全局顺序。
 - 图元使用已有 MarkerScene、FillScene、ImageScene，GPU Buffer/Arena/纹理由引擎管理。
 - 外壳 Handle 包含画布身份与单调递增编号，删除后从 CPU 容器移除，编号永不复用。
@@ -124,10 +124,38 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 
 ## 当前代码量（本轮统计）
 
-`src-core/gx-app` 共 8 个 Rust 文件、1708 个物理行（含空行、注释和示例）。
-本轮原引擎清理适配保守计入全部新增的 20 行，共计 **1728 行**，距离 5000 行上限
-剩余 **3272 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
+`src-core/gx-app` 共 9 个 Rust 文件、2269 个物理行（含空行、注释和两个示例）。
+原引擎清理适配继续保守计入全部新增的 20 行，共计 **2289 行**，距离 5000 行上限
+剩余 **2711 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
 
 跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
 清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
 `render/primitives/text/resident/overlay.rs` 的 has_labels（5 行）。
+
+## 光学实验台示例
+
+源码：[optics.rs](../src-core/gx-app/examples/optics.rs)。用户选择的第二个场景，使用
+折线、虚线、散点、简单多边形填色和文字组合约 75 个保留对象。全部数学与交互代码
+都在示例中，没有向引擎加入透镜、箭头等专用图元。
+
+- 拖动物体顶端改变物距与物高；拖动透镜改变透镜位置；拖动右侧焦点改变焦距绝对值。
+- C 切换会聚/发散透镜；按住 +/- 改变焦距；V 显隐虚像反向延长线；R 恢复默认状态。
+- 空白处拖动平移，滚轮缩放。顶部/底部读数固定在 Screen 空间，实验对象使用 World，
+  视图区统一裁剪。窗口大小变化时调整面板与文字位置。
+- 输出像距、放大率、实像/虚像与正倒立状态。像位于无穷远时隐藏有限位置的像箭头，
+  极远虚像的延长线限制在示意区域内，避免向渲染器提交极大坐标。
+
+物理模型采用薄透镜近轴近似：`1/f = 1/u + 1/v`，放大率 `m = -v/u`；
+每条光线在透镜处按 `slope_out = slope_in - hit_height/f` 改变斜率。
+透镜轮廓用于示意，不计算曲面逐次折射、色散、像差或多透镜系统。
+
+场景参数未改变时不重复提交几何；平移缩放由已有变换处理。透镜形状仅在位置或类型
+改变时重新三角化。示例为布局与虚像引入三个通用接口：`viewport_size()`、
+`App::background(Color)`、`LineStyle::dashed(pattern)`，虚线直接复用原生 LineDash。
+
+已完成 Release 构建；**尚未启动光学窗口，尚未验证画面与交互**。运行前遵从根目录
+AGENTS.md 的授权约定。没有运行测试套件或性能基准。
+
+```powershell
+cargo run -p gx-app --example optics --release --locked --offline
+```

@@ -77,6 +77,7 @@ pub struct LineStyle {
     pub(crate) width: f64,
     pub(crate) color: Color,
     pub(crate) appearance: matplotlib_gx_core::render::LineAppearance,
+    pub(crate) dash: Option<matplotlib_gx_core::render::primitives::stroke::LineDash>,
 }
 impl Default for LineStyle {
     fn default() -> Self {
@@ -84,6 +85,7 @@ impl Default for LineStyle {
             width: 1.,
             color: Color::BLACK,
             appearance: matplotlib_gx_core::render::LineAppearance::default(),
+            dash: None,
         }
     }
 }
@@ -116,6 +118,36 @@ impl LineStyle {
     pub fn miter_limit(mut self, limit: f32) -> Self {
         self.appearance.miter_limit = limit;
         self
+    }
+    /// Set alternating on/off lengths in logical pixels; validated using the engine's dash model.
+    pub fn dashed(mut self, pattern: &[f64]) -> Result<Self, AppError> {
+        self.dash = Some(
+            matplotlib_gx_core::render::primitives::stroke::LineDash::new(
+                pattern,
+                0.,
+                self.appearance.cap,
+                self.appearance.join,
+                self.appearance.miter_limit,
+            )
+            .map_err(AppError::backend)?,
+        );
+        Ok(self)
+    }
+    pub(crate) fn resolved_dash(
+        self,
+    ) -> Result<Option<matplotlib_gx_core::render::primitives::stroke::LineDash>, AppError> {
+        self.dash
+            .map(|dash| {
+                matplotlib_gx_core::render::primitives::stroke::LineDash::new(
+                    dash.intervals_points(),
+                    dash.offset_points(),
+                    self.appearance.cap,
+                    self.appearance.join,
+                    self.appearance.miter_limit,
+                )
+                .map_err(AppError::backend)
+            })
+            .transpose()
     }
 }
 /// Filled circular scatter, with a fixed diameter in logical pixels.

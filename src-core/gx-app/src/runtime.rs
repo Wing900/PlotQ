@@ -28,6 +28,7 @@ pub struct App {
     size: [u32; 2],
     view: View,
     fonts: FontManifest,
+    background: Color,
 }
 impl App {
     /// Window title and initial client size in logical pixels.
@@ -40,6 +41,7 @@ impl App {
                 height: 10.,
             },
             fonts: FontManifest::new(),
+            background: Color::WHITE,
         }
     }
     /// Initial equal-scale World view. Values are validated by run.
@@ -52,6 +54,11 @@ impl App {
         self.fonts = manifest;
         self
     }
+    /// Set the opaque canvas background. Alpha must be 255, checked by run.
+    pub fn background(mut self, color: Color) -> Self {
+        self.background = color;
+        self
+    }
     /// Run setup once, then update existing objects before each drawn frame.
     /// The main thread owns the event loop. Any callback or backend error exits and returns Err.
     pub fn run<S: 'static, I, U>(self, setup: I, update: U) -> Result<(), AppError>
@@ -60,6 +67,9 @@ impl App {
         U: FnMut(&mut S, &mut FrameCtx<'_>) -> Result<(), AppError>,
     {
         self.view.validate()?;
+        if self.background.0[3] != 255 {
+            return Err(AppError::new("window background must be opaque"));
+        }
         if self.size.contains(&0) {
             return Err(AppError::new("window dimensions must be positive"));
         }
@@ -135,7 +145,7 @@ where
         let renderer = OffscreenRenderer::new(RendererConfig::new(
             size.width.max(1),
             size.height.max(1),
-            Color::WHITE.0,
+            self.app.background.0,
         ))
         .map_err(AppError::backend)?;
         let surface = renderer
