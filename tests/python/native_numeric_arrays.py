@@ -63,7 +63,7 @@ class NumericArrays(unittest.TestCase):
 
     def test_unverified_operation_and_nonfloat_rejected(self):
         with self.assertRaisesRegex(ValueError,'unverified'):
-            _native.numeric_unary(np.array([1.]),'log')
+            _native.numeric_unary(np.array([1.]),'cos')
         for values in [np.array([1]),np.array([],dtype=np.int8)]:
             with self.assertRaisesRegex(ValueError,'floating ndarray'):
                 _native.numeric_unary(values,'sinh')
