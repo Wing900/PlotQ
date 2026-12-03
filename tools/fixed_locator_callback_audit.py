@@ -11,9 +11,10 @@ import numpy as np
 from matplotlib_gx.facade_locator import fixed_values
 
 
-def evaluate(implementation, action, policy, tiny):
-    scalar = np.finfo(np.float32).smallest_subnormal if tiny else np.finfo(np.float32).max
-    source = np.full(9, complex(scalar, scalar), dtype='complex64')[::-1]
+def evaluate(implementation, action, policy, tiny, dtype):
+    info = np.finfo(np.float32 if dtype == 'complex64' else np.float64)
+    scalar = info.smallest_subnormal if tiny else info.max
+    source = np.full(9, complex(scalar, scalar), dtype=dtype)[::-1]
     locator = ticker.FixedLocator(source, nbins=2)
     trace = []
 
@@ -63,13 +64,14 @@ def main():
     args = parser.parse_args()
     assert matplotlib.__version__ == '3.11.2'
     rows = []
-    for action in ('none', 'mutate', 'replace', 'ignore', 'raise_next', 'abort'):
-        for policy in ('warn', 'raise', 'call', 'ignore'):
-            for tiny in (False, True):
-                expected = evaluate(lambda loc: loc.tick_values(None, None), action, policy, tiny)
-                actual = evaluate(lambda loc: fixed_values(loc, None, None), action, policy, tiny)
-                rows.append(dict(action=action, policy=policy, tiny=tiny, expected=expected,
-                                 actual=actual, matches=actual == expected))
+    for dtype in ('complex64', 'complex128', 'clongdouble'):
+        for action in ('none', 'mutate', 'replace', 'ignore', 'raise_next', 'abort'):
+            for policy in ('warn', 'raise', 'call', 'ignore'):
+                for tiny in (False, True):
+                    expected = evaluate(lambda loc: loc.tick_values(None, None), action, policy, tiny, dtype)
+                    actual = evaluate(lambda loc: fixed_values(loc, None, None), action, policy, tiny, dtype)
+                    rows.append(dict(dtype=dtype, action=action, policy=policy, tiny=tiny, expected=expected,
+                                     actual=actual, matches=actual == expected))
     from matplotlib_gx import _native
     report = dict(cases=len(rows), differences=sum(not row['matches'] for row in rows),
                   absolute_dispatch=np._core._multiarray_umath.__cpu_targets_info__['absolute']['Ff']['current'],
