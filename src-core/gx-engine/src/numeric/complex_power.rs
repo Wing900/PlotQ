@@ -76,7 +76,7 @@ mod tests {
                 }],
                 &mut result,
             )
-            .unwrap();
+            .unwrap_or_else(|error| panic!("complex power failed: {error}"));
             if (
                 result[0].real.to_bits(),
                 result[0].imaginary.to_bits(),
@@ -117,7 +117,8 @@ mod tests {
                 };
                 cases.len()
             ];
-            let flags = power(precision, &input, &exponent, &mut result).unwrap();
+            let flags = power(precision, &input, &exponent, &mut result)
+                .unwrap_or_else(|error| panic!("complex power failed: {error}"));
             assert_eq!(
                 flags.bits(),
                 cases.iter().fold(0, |flags, case| flags | case.2)
@@ -134,7 +135,12 @@ mod tests {
                 Err(RuntimeError::Length)
             ));
             assert_eq!(result[0].real.to_bits(), before);
-            assert_eq!(power(precision, &[], &[], &mut []).unwrap().bits(), 0);
+            assert_eq!(
+                power(precision, &[], &[], &mut [])
+                    .unwrap_or_else(|error| panic!("complex power failed: {error}"))
+                    .bits(),
+                0
+            );
         }
         assert!(matches!(
             power(Precision::F16, &[], &[], &mut []),
@@ -163,7 +169,7 @@ mod tests {
                     }],
                     &mut output,
                 )
-                .unwrap();
+                .unwrap_or_else(|error| panic!("complex power failed: {error}"));
                 assert_eq!(status.bits(), 0);
                 assert_eq!(output[0].real.to_bits(), 1_f64.to_bits());
                 let status = power(
@@ -178,7 +184,7 @@ mod tests {
                     }],
                     &mut output,
                 )
-                .unwrap();
+                .unwrap_or_else(|error| panic!("complex power failed: {error}"));
                 assert_eq!(status.bits(), 8);
             });
             assert_eq!(code, 0, "mode {mode}");

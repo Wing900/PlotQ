@@ -1,6 +1,6 @@
 {
   "files": {
-    "src-core/gx-engine/src/numeric/complex_power.rs": "e44b3d18afa5ba42d3bfed434c0d4cde3f6a84b0bd2b5c975b4cbe727a030acc",
+    "src-core/gx-engine/src/numeric/complex_power.rs": "61dd88c3ebb9b4294d4f01d8e6034762ba6aa032cbd2b4b4d4db9b1c14c977f5",
     "src-core/gx-engine/src/numeric/complex_power_reference.rs": "9d11404b22d646a64e42d93907a69474360d91dcf8753aff337a08abace1f6c1",
     "src-core/gx-numeric-runtime/native/complex_power.c": "c2fb37cb3593e7bc998a5ffb9c1bbebd1889b9500a67fef608ee686eb8339f62",
     "src-core/gx-numeric-runtime/src/complex_power.rs": "4e674d1a761d33b85ba03b1d5913a3817bc1fa6861cf776ea3c5863a52cfaf4c",
@@ -22,5 +22,6 @@
     "core_tests": 3,
     "cpu_python_strict_clippy": "passed"
   },
-  "not_in_batch": "All LUT bridge/array/stages/frontend/fixtures; numeric_storage enhancements remain separate."
+  "not_in_batch": "All LUT bridge/array/stages/frontend/fixtures; numeric_storage enhancements remain separate.",
+  "post_acceptance_change": "After c0ce69e, test-only unwrap sites replaced with explicit error panic; production behavior unchanged."
 }
