@@ -286,6 +286,7 @@ impl FigureRenderer {
                     let index = u32::try_from(scene_payloads.len()).map_err(value)?;
                     let mut parsed = crate::scene3d::parse(
                         &d,
+                        &candidate.inputs,
                         [self.width, self.height],
                         self.dpi,
                         u32::try_from(labels.len()).map_err(value)?,

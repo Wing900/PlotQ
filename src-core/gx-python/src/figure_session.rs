@@ -492,6 +492,13 @@ impl NativeFigureSession {
             declarations,
         )
     }
+    fn update_camera_inputs(
+        &mut self,
+        expected_revision: u64,
+        declarations: &Bound<'_, pyo3::types::PyList>,
+    ) -> PyResult<u64> {
+        crate::figure_inputs::cameras::update(&self.state, expected_revision, declarations)
+    }
     fn query_range_input<'py>(
         &self,
         py: Python<'py>,

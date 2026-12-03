@@ -56,6 +56,8 @@ pub struct ViewDeclaration {
     pub kind: ViewKind,
     /// Per-coordinate input summaries; 2D views leave Z empty.
     pub axes: [AxisData; 3],
+    /// Owned render-camera declaration; absent until a 3D camera is supplied.
+    pub camera: Option<super::cameras::CameraInput>,
 }
 
 impl ViewDeclaration {
@@ -64,6 +66,7 @@ impl ViewDeclaration {
         Self {
             kind,
             axes: std::array::from_fn(|_| AxisData::default()),
+            camera: None,
         }
     }
 }

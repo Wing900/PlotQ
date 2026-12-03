@@ -65,24 +65,13 @@ fn query(
 pub(crate) fn solve(
     description: &Bound<'_, PyDict>,
     request: Camera3dRequest,
+    stored_box_aspect: [f64; 3],
     target: [u32; 2],
     dpi: f64,
     first_label: u32,
     service: &mut TextService,
 ) -> PyResult<SceneDecorationSolution> {
     let camera = solve_camera3d(request).map_err(|e| value(format!("camera: {e:?}")))?;
-    let camera_declaration = required(description, "camera")?.cast_into::<PyDict>()?;
-    let stored_box_aspect =
-        if let Some(aspect) = camera_declaration.get_item("normalized_box_aspect")? {
-            aspect.extract()?
-        } else {
-            matplotlib_gx_core::solve::camera3d::standard::normalize_box_aspect(
-                Some(request.box_aspect),
-                request.zoom,
-                2,
-            )
-            .map_err(|e| value(format!("camera aspect: {e:?}")))?
-        };
     let query = query(&camera, request, stored_box_aspect)?;
     let Some(viewport) = description.get_item("viewport_input")? else {
         // The old native ABI already supplies bounds/clip; it forwards the same

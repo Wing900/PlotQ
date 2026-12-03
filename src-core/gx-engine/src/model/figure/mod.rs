@@ -6,6 +6,7 @@
 
 mod types;
 pub use types::*;
+pub mod cameras;
 pub mod declarations;
 
 use super::Revision;

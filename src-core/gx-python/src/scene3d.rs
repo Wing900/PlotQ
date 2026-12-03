@@ -34,7 +34,6 @@ fn xyz(d: &Bound<'_, PyDict>) -> PyResult<Vec<[f64; 3]>> {
         .map(|r| [r[0], r[1], r[2]])
         .collect())
 }
-use crate::camera_protocol::camera;
 
 pub(crate) struct ParsedScene {
     pub id: matplotlib_gx_core::render::chart::composition::ViewId,
@@ -48,6 +47,9 @@ pub(crate) struct ParsedScene {
 }
 pub(crate) fn parse(
     entry: &Bound<'_, PyDict>,
+    inputs: &matplotlib_gx_core::model::figure::FigureSnapshot<
+        matplotlib_gx_core::model::figure::declarations::Declaration,
+    >,
     target: [u32; 2],
     dpi: f64,
     first_label: u32,
@@ -55,10 +57,12 @@ pub(crate) fn parse(
 ) -> PyResult<ParsedScene> {
     let id = crate::composition::view_id(&get(entry, "view_id")?)?;
     let description = get(entry, "scene")?.cast_into::<PyDict>()?;
-    let request = camera(&get(&description, "camera")?.cast_into::<PyDict>()?)?;
+    let camera = inputs.camera_input(id).map_err(err)?;
+    let request = camera.request;
     let decoration = crate::scene3d_decorations::solve(
         &description,
         request,
+        camera.stored_box_aspect,
         target,
         dpi,
         first_label,

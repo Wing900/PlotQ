@@ -240,6 +240,8 @@ impl CompositionState {
         {
             return Err(value("composition metadata budget exceeded"));
         }
+        let inputs =
+            crate::figure_inputs::cameras::capture(&self.session, &view_list, inputs, MAX_ITEMS)?;
         let indices: Vec<_> = (0..view_list.len()).collect();
         let mut views = Vec::with_capacity(view_list.len());
         let mut payloads = Vec::with_capacity(view_list.len());
@@ -341,11 +343,15 @@ impl CompositionState {
                 ..
             } = step
             {
-                // The composition planner reads membership/kind. Range, data,
-                // text and camera solvers must acknowledge their own domains.
+                // Camera solving below reads this same owned snapshot. Other
+                // solvers must acknowledge their own domains when integrated.
                 consumed.push(Consumption {
                     id: snapshot.id,
-                    domains: Domains::one(Domain::Structure),
+                    domains: if matches!(snapshot.content, ViewContent::Scene3d(_)) {
+                        Domains::one(Domain::Structure).union(Domains::one(Domain::Camera))
+                    } else {
+                        Domains::one(Domain::Structure)
+                    },
                 });
             }
             let items = match step {
