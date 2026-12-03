@@ -1,0 +1,6614 @@
+[
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.0",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "add",
+        "__call__"
+      ],
+      [
+        "less_equal",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "bitwise_and",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "bitwise_or",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.1",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "9a9999999999b93f9a9999999999b93f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "unhashable type: 'Box'"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "add",
+        "__call__"
+      ],
+      [
+        "less_equal",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "bitwise_and",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "bitwise_or",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "add",
+        "__call__"
+      ],
+      [
+        "less_equal",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "bitwise_and",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "bitwise_or",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.13",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03fa4703d0ad7a3c03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "add",
+        "__call__"
+      ],
+      [
+        "less_equal",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "bitwise_and",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "bitwise_or",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ],
+      [
+        "add",
+        "__call__"
+      ],
+      [
+        "less_equal",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "bitwise_and",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "bitwise_or",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "equal",
+        "__call__"
+      ],
+      [
+        "absolute",
+        "__call__"
+      ],
+      [
+        "log",
+        "__call__"
+      ],
+      [
+        "divide",
+        "__call__"
+      ],
+      [
+        "rint",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "0.5",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f000000000000e03f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type numpy.ndarray doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      1
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "subtract",
+        "__call__"
+      ],
+      [
+        "isfinite",
+        "__call__"
+      ],
+      [
+        "multiply",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "TypeError",
+      "type Box doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": false,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 0,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 1,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "RuntimeError",
+      "ufunc extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 2,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 3,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 4,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 5,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 6,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  },
+  {
+    "raw": "nan",
+    "shape": [
+      2
+    ],
+    "wrap": true,
+    "fail_at": 7,
+    "trace": [
+      [
+        "isfinite",
+        "__call__"
+      ]
+    ],
+    "error": [
+      "ValueError",
+      "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f000000000000f87f"
+  }
+]

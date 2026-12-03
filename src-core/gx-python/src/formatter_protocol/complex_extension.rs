@@ -1,4 +1,6 @@
 //! Explicit Python complex-subclass operators; numeric leaf stages remain native.
+#[path = "extension_ufunc.rs"]
+pub(super) mod ufunc;
 use crate::{numeric_array, protocol::value};
 use matplotlib_gx_core::{numeric::Precision, solve::axis::logit_array};
 use pyo3::{
@@ -51,6 +53,40 @@ fn scalar(source: &Bound<'_, PyAny>) -> PyResult<(f64, f64, Precision, bool)> {
 }
 
 fn decade(source: &Bound<'_, PyAny>) -> PyResult<bool> {
+    if ufunc::overridden(source)? {
+        if !ufunc::unary("isfinite", source)?.is_truthy()? {
+            return Ok(false);
+        }
+        if source.eq(0_f64)? {
+            return Ok(true);
+        }
+        let absolute = source
+            .py()
+            .import("operator")?
+            .call_method1("abs", (source,))?;
+        return array_absolute_decade(&absolute);
+    }
+    if source.cast::<numpy::PyUntypedArray>().is_ok() {
+        let stage = super::logit_array::single_decade(source)?;
+        let events: Vec<_> = stage
+            .diagnostics
+            .into_iter()
+            .map(|event| {
+                (
+                    event.operation,
+                    event.flags.bits(),
+                    event.ignored_flags.bits(),
+                )
+            })
+            .collect();
+        if !events.is_empty() {
+            source
+                .py()
+                .import("matplotlib_gx.frontend.numeric_diagnostics")?
+                .call_method1("publish", (events,))?;
+        }
+        return stage.result.map_err(super::error);
+    }
     let (real, imaginary, _, _) = scalar(source)?;
     if !real.is_finite() || !imaginary.is_finite() {
         return Ok(false);
@@ -62,6 +98,9 @@ fn decade(source: &Bound<'_, PyAny>) -> PyResult<bool> {
         .py()
         .import("operator")?
         .call_method1("abs", (source,))?;
+    if absolute.cast::<numpy::PyUntypedArray>().is_ok() || ufunc::overridden(&absolute)? {
+        return array_absolute_decade(&absolute);
+    }
     let (absolute, _, precision, _) = scalar(&absolute)?;
     let stage = logit_array::absolute_decade(absolute, precision);
     let diagnostics: Vec<_> = stage
@@ -82,6 +121,17 @@ fn decade(source: &Bound<'_, PyAny>) -> PyResult<bool> {
             .call_method1("publish", (diagnostics,))?;
     }
     stage.result.map_err(super::error)
+}
+
+fn array_absolute_decade(absolute: &Bound<'_, PyAny>) -> PyResult<bool> {
+    let logarithm = ufunc::unary("log", absolute)?;
+    let divisor = absolute
+        .py()
+        .import("numpy")?
+        .call_method1("float64", (std::f64::consts::LN_10,))?;
+    let logarithm = ufunc::binary("divide", &logarithm, &divisor)?;
+    let rounded = ufunc::unary("rint", &logarithm)?;
+    ufunc::close(&logarithm, &rounded)
 }
 
 fn integer_round(raw: f64, kind: &str) -> PyResult<f64> {

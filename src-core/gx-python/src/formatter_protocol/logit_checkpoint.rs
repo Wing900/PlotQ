@@ -37,6 +37,13 @@ fn integer_error(error: IntegerError) -> PyErr {
 
 fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
     if input.cast::<numpy::PyUntypedArray>().is_ok() {
+        if super::complex_extension::ufunc::overridden(input)? {
+            return Ok(Item {
+                result: super::complex_extension::ideal(input),
+                diagnostics: Vec::new(),
+                continuation: None,
+            });
+        }
         let outcome = super::logit_array::start(input)?;
         return Ok(Item {
             result: outcome.result,

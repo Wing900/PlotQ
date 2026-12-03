@@ -1,0 +1,7 @@
+# Explicit ndarray ufunc callback orchestration
+
+Logit scalar predicate dispatch now recognizes an explicit ndarray __array_ufunc__ override. Rust preserves original callback and short-circuit order; only explicit user overrides enter NumPy's ufunc dispatcher. Plain real leaves use the shared native expression operations and lossless ndarray transport. The original np.isclose algorithm is expanded into its native leaves and explicit extension calls. The source invalid-only policy context and full context-token restoration remain outside pure native scopes.
+
+The ndarray metadata path reuses numeric_storage::dtype_storage instead of a second dtype resolver. Scalar-sized base arrays share the existing decade reader. This component adds no cache or Figure state and does not activate its pending source recipe.
+
+Validation on original independent references: 240 user-ufunc trace/failure cases pass; a further 2430 cases cover nine floating/integer/complex carriers, three shapes, return wrapping, first/later callback failures and ignore/warn/raise policies. The default 6352 source-stage/dispatch/Agg guard and existing complex/scalar subclass component checks remain separately recorded. Whole real-leaf acceptance is in native-extension-ops.md. Broader array-function/wrap protocols, unusual extension result domains and unrelated direct ticker methods remain open before declaring full source closure.

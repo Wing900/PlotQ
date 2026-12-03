@@ -69,6 +69,10 @@ pub(crate) fn read_preserving_nan(value: &Bound<'_, PyAny>) -> PyResult<Buffer> 
 /// Resolve real storage metadata without reading or promoting array elements.
 pub(crate) fn storage(value: &Bound<'_, PyAny>) -> PyResult<Storage> {
     let dtype = value.getattr("dtype")?;
+    dtype_storage(&dtype)
+}
+
+pub(crate) fn dtype_storage(dtype: &Bound<'_, PyAny>) -> PyResult<Storage> {
     let kind = dtype.getattr("kind")?.extract::<char>()?;
     let width = dtype.getattr("itemsize")?.extract::<u8>()?;
     let storage = match (kind, width) {

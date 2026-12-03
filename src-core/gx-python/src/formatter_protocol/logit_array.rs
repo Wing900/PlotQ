@@ -248,6 +248,14 @@ fn advance(source: &Bound<'_, PyAny>, mut phase: Phase) -> PyResult<Outcome> {
 pub(super) fn start(source: &Bound<'_, PyAny>) -> PyResult<Outcome> {
     advance(source, Phase::Original)
 }
+
+/// One callback-free base-array decade predicate, sharing the existing reader.
+pub(super) fn single_decade(
+    source: &Bound<'_, PyAny>,
+) -> PyResult<matplotlib_gx_core::solve::axis::formatter_stages::Stage<bool>> {
+    let value = one(&read(source)?)?;
+    Ok(kernel::decade(value, false))
+}
 pub(super) fn resume(checkpoint: &Bound<'_, PyAny>) -> PyResult<Outcome> {
     let checkpoint: PyRef<'_, Checkpoint> = checkpoint.extract()?;
     advance(

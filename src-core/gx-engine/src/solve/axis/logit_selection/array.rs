@@ -34,6 +34,17 @@ fn event(operation: &'static str, flags: ErrorFlags) -> Vec<OperationEvent> {
 
 /// Scalar-sized array decade check. Shape truth is validated by the host first.
 pub fn decade(value: Value, scalar_absolute: bool) -> Stage<bool> {
+    match matplotlib_gx_numeric_runtime::scoped_kernel::run(|| decade_inner(value, scalar_absolute))
+    {
+        Ok((result, _)) => result,
+        Err(error) => Stage {
+            result: Err(super::formatter_stages::StageError::Environment(error)),
+            diagnostics: Vec::new(),
+        },
+    }
+}
+
+fn decade_inner(value: Value, scalar_absolute: bool) -> Stage<bool> {
     let mut diagnostics = Vec::new();
     let (absolute, precision, finite, zero) = match value {
         Value::Real(value, precision) => (value.abs(), precision, value.is_finite(), value == 0.),
@@ -75,7 +86,7 @@ pub fn decade(value: Value, scalar_absolute: bool) -> Stage<bool> {
             diagnostics: Vec::new(),
         };
     }
-    let tail = absolute_decade(absolute, precision);
+    let tail = absolute_decade_inner(absolute, precision);
     diagnostics.extend(tail.diagnostics);
     Stage {
         result: tail.result,
