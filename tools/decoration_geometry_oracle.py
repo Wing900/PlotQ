@@ -1,11 +1,14 @@
 """Freeze pre-cutover Artist descriptors and diagnostic/callback behavior."""
 import argparse
+import ast
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 import struct
 import sys
 from types import SimpleNamespace
+from unittest.mock import patch
 import warnings
 
 
@@ -120,7 +123,23 @@ def main():
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     sys.path[:0] = [str(args.matplotlib_site.resolve()), str(args.native_site.resolve())]
-    rows, source = capture()
+    calls = Counter()
+    if args.freeze:
+        rows, source = capture()
+    else:
+        from matplotlib_gx import _native
+        original = _native.numeric_binary
+        def observed(left, right, dtype, operation):
+            calls[operation] += 1
+            return original(left, right, dtype, operation)
+        with patch.object(_native, 'numeric_binary', observed):
+            rows, source = capture()
+        assert {'add', 'multiply'} <= calls.keys(), calls
+        tree = ast.parse(source.read_text(encoding='utf-8'))
+        for node in tree.body:
+            if isinstance(node, ast.FunctionDef) and node.name in ('_text', '_decoration_line'):
+                assert not any(isinstance(item, ast.BinOp) and isinstance(item.op, (ast.Add, ast.Mult))
+                               for item in ast.walk(node)), node.name
     rows = json.loads(json.dumps(rows))
     if args.freeze:
         args.fixture.write_text(json.dumps(dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
@@ -131,6 +150,7 @@ def main():
     assert len(rows) == len(expected)
     differences = [dict(expected=e, actual=a) for e, a in zip(expected, rows, strict=True) if e != a]
     report = dict(cases=len(rows), accepted=not differences, differences=differences,
+                  native_operation_calls=dict(calls), old_coordinate_arithmetic_absent=True,
                   fixture_sha256=hashlib.sha256(args.fixture.read_bytes()).hexdigest(),
                   source_sha256=hashlib.sha256(source.read_bytes()).hexdigest())
     args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
