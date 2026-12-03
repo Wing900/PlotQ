@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import operator
+import os
 from pathlib import Path
 import warnings
 
@@ -64,7 +65,7 @@ def operands():
             yield f'{dtype.name}/random/{i}', *pair
 
 
-def capture(native):
+def capture(native, *, floating_only=False):
     if native:
         from matplotlib_gx import _native
         from matplotlib_gx.frontend.numeric_diagnostics import publish
@@ -81,6 +82,8 @@ def capture(native):
 
     records = []
     for name, a, b in operands():
+        if floating_only and (a.dtype.kind not in 'fc' or '/random/' not in name):
+            continue
         for operation in ['add', 'subtract', 'multiply']:
             # Bool subtraction has no numeric loop. Its public TypeError belongs
             # to the future promotion/operator-dispatch layer, outside this ABI.
@@ -99,13 +102,43 @@ def capture(native):
     return records
 
 
+def rounding_capture(native):
+    """Changing caller rounding cannot be hidden by precomputed real results."""
+    if os.name != 'nt':
+        raise RuntimeError('rounding reference requires the pinned Windows runtime')
+    import ctypes
+    runtime = ctypes.CDLL('ucrtbase')
+    control = runtime._controlfp_s
+    control.argtypes = [ctypes.POINTER(ctypes.c_uint), ctypes.c_uint, ctypes.c_uint]
+    control.restype = ctypes.c_int
+    current = ctypes.c_uint()
+    if control(ctypes.byref(current), 0, 0) != 0:
+        raise RuntimeError('cannot read caller rounding mode')
+    original = current.value
+    records = []
+    try:
+        for mode in [0, 0x100, 0x200, 0x300]:
+            if control(ctypes.byref(current), mode, 0x300) != 0:
+                raise RuntimeError('cannot set caller rounding mode')
+            for record in capture(native, floating_only=True):
+                record['name'] = f'rounding/{mode}/{record["name"]}'
+                records.append(record)
+            if control(ctypes.byref(current), 0, 0) != 0 or current.value & 0x300 != mode:
+                raise RuntimeError('scalar evaluation changed the caller rounding mode')
+    finally:
+        if control(ctypes.byref(current), original, 0x300) != 0:
+            raise RuntimeError('cannot restore caller rounding mode')
+    return records
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', type=Path)
     parser.add_argument('--check', type=Path)
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--rounding-modes', action='store_true')
     args = parser.parse_args()
-    cases = capture(args.check is not None)
+    cases = (rounding_capture if args.rounding_modes else capture)(args.check is not None)
     identity = dict(source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     numpy_version=np.__version__)
     if args.write:
