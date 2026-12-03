@@ -58,6 +58,8 @@ pub struct ViewDeclaration {
     pub axes: [AxisData; 3],
     /// Owned render-camera declaration; absent until a 3D camera is supplied.
     pub camera: Option<super::cameras::CameraInput>,
+    /// Owned 3D viewport and axis label inputs.
+    pub scene_layout: Option<Arc<super::scene_layout::SceneLayoutInput>>,
 }
 
 impl ViewDeclaration {
@@ -67,6 +69,7 @@ impl ViewDeclaration {
             kind,
             axes: std::array::from_fn(|_| AxisData::default()),
             camera: None,
+            scene_layout: None,
         }
     }
 }

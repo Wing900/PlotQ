@@ -8,6 +8,8 @@ mod types;
 pub use types::*;
 pub mod cameras;
 pub mod declarations;
+pub mod scene_inputs;
+pub mod scene_layout;
 
 use super::Revision;
 use std::collections::HashSet;

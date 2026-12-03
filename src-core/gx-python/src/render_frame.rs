@@ -51,7 +51,7 @@ impl FigureRenderer {
             self.background,
             self.dpi,
         )?;
-        let candidate = decoded.candidate;
+        let mut candidate = decoded.candidate;
         let mut scene_payloads = Vec::new();
         #[cfg(feature = "render")]
         let collection_object = description.get_item("collections")?;
@@ -287,11 +287,23 @@ impl FigureRenderer {
                     let mut parsed = crate::scene3d::parse(
                         &d,
                         &candidate.inputs,
+                        &candidate.scene_commands,
                         [self.width, self.height],
                         self.dpi,
                         u32::try_from(labels.len()).map_err(value)?,
                         crate::text_authority::borrow_text(&self.text)?.service_mut()?,
                     )?;
+                    if let Some(consumed) =
+                        candidate.consumed.iter_mut().find(|c| c.id == parsed.id)
+                        && parsed.clip[2] > 0
+                        && parsed.clip[3] > 0
+                    {
+                        consumed.domains = consumed.domains.union(parsed.layout_consumed).union(
+                            matplotlib_gx_core::model::figure::Domains::one(
+                                matplotlib_gx_core::model::figure::Domain::Camera,
+                            ),
+                        );
+                    }
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Scene3d(index),
                         clip: clipping,

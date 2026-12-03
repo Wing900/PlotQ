@@ -1,6 +1,10 @@
 //! Native camera queries, viewport conversion and 3D axis decoration assembly.
-use crate::rendering::{required, rgba, style, value};
+use crate::rendering::{style, value};
 use matplotlib_gx_core::{
+    model::figure::{
+        Domain, Domains,
+        scene_layout::{SceneLayoutInput, SceneViewport},
+    },
     render::{
         backends::scene3d::Scene3dChange,
         primitives::{
@@ -14,10 +18,7 @@ use matplotlib_gx_core::{
     },
     text::TextService,
 };
-use pyo3::{
-    prelude::*,
-    types::{PyDict, PyList},
-};
+use pyo3::prelude::*;
 
 pub(crate) struct CameraQuery3d {
     pub matrix: [[f64; 4]; 4],
@@ -32,6 +33,7 @@ pub(crate) struct SceneDecorationSolution {
     pub labels: Vec<OverlayLabel>,
     pub triad: Option<Scene3dChange>,
     pub axes_enabled: bool,
+    pub consumed: Domains,
 }
 
 fn query(
@@ -63,52 +65,54 @@ fn query(
 }
 
 pub(crate) fn solve(
-    description: &Bound<'_, PyDict>,
-    request: Camera3dRequest,
-    stored_box_aspect: [f64; 3],
+    layout: &SceneLayoutInput,
+    commands: crate::figure_inputs::scenes::SceneCommands,
+    camera_input: matplotlib_gx_core::model::figure::cameras::CameraInput,
     target: [u32; 2],
     dpi: f64,
     first_label: u32,
     service: &mut TextService,
 ) -> PyResult<SceneDecorationSolution> {
+    let request = camera_input.request;
     let camera = solve_camera3d(request).map_err(|e| value(format!("camera: {e:?}")))?;
-    let query = query(&camera, request, stored_box_aspect)?;
-    let Some(viewport) = description.get_item("viewport_input")? else {
+    let query = query(&camera, request, camera_input.stored_box_aspect)?;
+    let SceneViewport::Axes { axes, projected } = &layout.viewport else {
         // The old native ABI already supplies bounds/clip; it forwards the same
         // native camera and frame protocol without frontend computation.
+        let SceneViewport::Bounds(bounds) = &layout.viewport else {
+            unreachable!()
+        };
         return Ok(SceneDecorationSolution {
-            bounds: required(description, "bounds")?.extract()?,
-            clip: required(description, "clip")?.extract()?,
+            bounds: *bounds,
+            clip: commands.clip,
             query,
             labels: Vec::new(),
             triad: None,
             axes_enabled: false,
+            consumed: Domains::one(Domain::Layout),
         });
     };
-    let viewport = viewport.cast_into::<PyDict>()?;
-    let solved = solve_viewport3d(
-        required(&viewport, "axes")?.extract()?,
-        required(&viewport, "projected")?.extract()?,
-        target,
-    )
-    .map_err(|e| value(format!("viewport: {e:?}")))?;
-    let axes = required(description, "axes_decorations")?.cast_into::<PyDict>()?;
-    let enabled: bool = required(&axes, "enabled")?.extract()?;
-    let dirty: bool = required(&axes, "dirty")?.extract()?;
+    let solved = solve_viewport3d(*axes, *projected, target)
+        .map_err(|e| value(format!("viewport: {e:?}")))?;
+    let enabled = layout.enabled;
+    let dirty = commands.triad_dirty;
+    let mut consumed = Domains::one(Domain::Layout);
     let mut metrics = [None; 3];
     let mut labels = Vec::new();
     let mut axis_indices = Vec::new();
     if enabled && solved.on_target {
-        for item in required(&axes, "labels")?.cast_into::<PyList>()?.iter() {
-            let item = item.cast_into::<PyDict>()?;
-            let axis: usize = required(&item, "axis")?.extract()?;
+        consumed = consumed
+            .union(Domains::one(Domain::Font))
+            .union(Domains::one(Domain::Style));
+        for item in layout.labels.iter() {
+            let axis = item.axis;
             if axis >= 3 || metrics[axis].is_some() {
                 return Err(value("invalid/repeated 3D axis label"));
             }
-            let text: String = required(&item, "text")?.extract()?;
-            let size: f64 = required(&item, "size")?.extract()?;
-            let color = rgba(&item)?;
-            let measured = service.measure(&text, style(size, dpi)).map_err(value)?;
+            let color = item.color;
+            let measured = service
+                .measure(&item.text, style(item.size, dpi))
+                .map_err(value)?;
             let m = &measured.shaped.metrics;
             metrics[axis] = Some(DecorationMetrics3d {
                 width: m.advance_px,
@@ -173,5 +177,6 @@ pub(crate) fn solve(
         labels,
         triad,
         axes_enabled: enabled,
+        consumed,
     })
 }

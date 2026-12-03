@@ -1,8 +1,6 @@
 //! Figure-owned camera inputs shared by immutable frame snapshots.
-use super::{
-    Domain, Domains, FigureInputError, FigureInputs, FigureSnapshot, InputUpdate, ViewId,
-    declarations::Declaration,
-};
+use super::scene_inputs::SceneInputUpdate;
+use super::{FigureInputError, FigureInputs, FigureSnapshot, ViewId, declarations::Declaration};
 use crate::{
     model::{Revision, composition::ViewKind},
     solve::camera3d::{Camera3dRequest, Projection3d},
@@ -54,43 +52,16 @@ impl FigureInputs<Declaration> {
         expected: Revision,
         declarations: Vec<(ViewId, CameraInput)>,
     ) -> Result<Revision, FigureInputError> {
-        self.ensure_open()?;
-        if self.revision() != expected {
-            return Err(FigureInputError::Conflict);
-        }
-        let mut seen = std::collections::HashSet::new();
-        seen.try_reserve(declarations.len())
-            .map_err(|_| FigureInputError::Allocation)?;
-        let mut updates = Vec::new();
-        updates
-            .try_reserve(declarations.len())
-            .map_err(|_| FigureInputError::Allocation)?;
-        for (id, camera) in declarations {
-            if !seen.insert(id) {
-                return Err(FigureInputError::DuplicateUpdate);
-            }
-            let Declaration::View(view) = self.input(id)? else {
-                return Err(FigureInputError::Identity(id));
-            };
-            if view.kind != ViewKind::Scene3d {
-                return Err(FigureInputError::Identity(id));
-            }
-            if view
-                .camera
-                .as_ref()
-                .is_some_and(|old| old.same_input(&camera))
-            {
-                continue;
-            }
-            let mut view = view.clone();
-            view.camera = Some(camera);
-            updates.push(InputUpdate {
-                id,
-                changes: Domains::one(Domain::Camera),
-                input: Declaration::View(view),
-            });
-        }
-        self.update_batch(expected, updates)
+        self.update_scene_inputs(
+            expected,
+            declarations
+                .into_iter()
+                .map(|(id, camera)| SceneInputUpdate {
+                    id,
+                    camera: Some(camera),
+                    layout: None,
+                }),
+        )
     }
 }
 

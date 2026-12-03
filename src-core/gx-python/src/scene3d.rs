@@ -44,11 +44,16 @@ pub(crate) struct ParsedScene {
     pub active: Vec<u64>,
     pub labels: Vec<matplotlib_gx_core::render::primitives::text::resident::OverlayLabel>,
     pub query: crate::scene3d_decorations::CameraQuery3d,
+    pub layout_consumed: matplotlib_gx_core::model::figure::Domains,
 }
 pub(crate) fn parse(
     entry: &Bound<'_, PyDict>,
     inputs: &matplotlib_gx_core::model::figure::FigureSnapshot<
         matplotlib_gx_core::model::figure::declarations::Declaration,
+    >,
+    commands: &std::collections::HashMap<
+        matplotlib_gx_core::model::figure::ViewId,
+        crate::figure_inputs::scenes::SceneCommands,
     >,
     target: [u32; 2],
     dpi: f64,
@@ -60,9 +65,11 @@ pub(crate) fn parse(
     let camera = inputs.camera_input(id).map_err(err)?;
     let request = camera.request;
     let decoration = crate::scene3d_decorations::solve(
-        &description,
-        request,
-        camera.stored_box_aspect,
+        inputs.scene_layout(id).map_err(err)?,
+        *commands
+            .get(&id)
+            .ok_or_else(|| err("missing captured scene commands"))?,
+        camera,
         target,
         dpi,
         first_label,
@@ -158,6 +165,7 @@ pub(crate) fn parse(
         active,
         labels: decoration.labels,
         query: decoration.query,
+        layout_consumed: decoration.consumed,
     })
 }
 impl FigureRenderer {

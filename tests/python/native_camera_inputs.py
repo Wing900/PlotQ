@@ -74,7 +74,9 @@ class CameraInputs(unittest.TestCase):
     def test_newer_native_camera_survives_older_frame_acceptance(self):
         view, = self.session.allocate_views(['scene3d'])
         original, newer = camera(), camera(80.)
-        captured = self.update(view, original)
+        self.update(view, original)
+        self.draw(self.frame({view: original}))  # Receive the initial scene layout too.
+        captured = self.revision()
         x = frames.CallbackFloat(lambda: self.update(view, newer))
         receipt = self.draw(self.frame({view: original}, x=x))
         self.assertEqual(receipt['accepted_input_revision'], captured)

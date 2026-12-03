@@ -37,6 +37,7 @@ pub(crate) struct Candidate {
     pub active_count: usize,
     pub inputs: FigureSnapshot<Declaration>,
     pub consumed: Vec<Consumption>,
+    pub scene_commands: HashMap<ViewId, crate::figure_inputs::scenes::SceneCommands>,
 }
 
 pub(crate) struct Decoded<'py> {
@@ -240,8 +241,15 @@ impl CompositionState {
         {
             return Err(value("composition metadata budget exceeded"));
         }
-        let inputs =
-            crate::figure_inputs::cameras::capture(&self.session, &view_list, inputs, MAX_ITEMS)?;
+        let captured = crate::figure_inputs::scenes::capture(
+            &self.session,
+            &view_list,
+            inputs,
+            MAX_ITEMS,
+            size,
+        )?;
+        let inputs = captured.inputs;
+        let mut scene_commands = captured.commands;
         let indices: Vec<_> = (0..view_list.len()).collect();
         let mut views = Vec::with_capacity(view_list.len());
         let mut payloads = Vec::with_capacity(view_list.len());
@@ -343,15 +351,11 @@ impl CompositionState {
                 ..
             } = step
             {
-                // Camera solving below reads this same owned snapshot. Other
-                // solvers must acknowledge their own domains when integrated.
+                // Scene solving acknowledges Camera/Layout below using its
+                // actual viewport; an outer scissor alone does not demand them.
                 consumed.push(Consumption {
                     id: snapshot.id,
-                    domains: if matches!(snapshot.content, ViewContent::Scene3d(_)) {
-                        Domains::one(Domain::Structure).union(Domains::one(Domain::Camera))
-                    } else {
-                        Domains::one(Domain::Structure)
-                    },
+                    domains: Domains::one(Domain::Structure),
                 });
             }
             let items = match step {
@@ -375,10 +379,11 @@ impl CompositionState {
                     let PlanStep::View { scissor, .. } = step else {
                         return Err(value("scene node cannot be a Figure decoration"));
                     };
-                    let entry = entry.copy()?;
-                    let scene = required(&entry, "scene")?.cast_into::<PyDict>()?.copy()?;
-                    scene.set_item("clip", scissor.unwrap_or([0; 4]))?;
-                    entry.set_item("scene", scene)?;
+                    let id = view_id(&required(&entry, "view_id")?)?;
+                    scene_commands
+                        .get_mut(&id)
+                        .ok_or_else(|| value("missing captured scene commands"))?
+                        .clip = scissor.unwrap_or([0; 4]);
                     entries.push(entry);
                 } else {
                     entries.push(entry);
@@ -397,6 +402,7 @@ impl CompositionState {
                 live: accepted_live,
                 inputs,
                 consumed,
+                scene_commands,
             },
             entries,
         })

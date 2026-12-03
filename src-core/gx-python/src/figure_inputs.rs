@@ -1,5 +1,7 @@
 //! Thin Python declarations for the Figure-owned native input registry.
 pub(crate) mod cameras;
+#[cfg(feature = "render")]
+pub(crate) mod scenes;
 use crate::{
     figure_session::FigureSessionState,
     protocol::{id_tuple, view_id},
