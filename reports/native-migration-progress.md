@@ -15,7 +15,25 @@ backup `../native-migration-baseline/source.zip` preserves those bytes. The
 original worktree remains available. Existing historical reports describe the
 source identities recorded in their own manifests, not subsequent commits.
 
-## Work in progress
+## Current verified integration checkpoint
+
+The latest accepted source facade is gx.18 (`30aba16`) with the unchanged
+native render wheel from `6489bfb`. The source entrypoints for affine point
+evaluation, Axis tick publication, Scalar selection/precision and Logit
+selection are active. Their exact component coverage and artifact identities
+are in `native-affine-integration-acceptance.json` and
+`native-logit-static-acceptance.json`. The Logit source guard at `c275006` adds
+actual range-update drawing coverage. Earlier sections below retain historical
+scope and artifact identities; their pending statements describe those earlier
+checkpoints.
+
+Full C2–C9 acceptance remains open. Remaining work includes complete native
+Figure dependency dispatch, transform/artist and direct ticker/date entrypoints,
+removal of residual Python/batch computation, the full structural/capability
+matrix and GPU-completion performance. No whole-frame 5 ms claim is supported.
+Execution is serial; all three previous subagents are interrupted.
+
+## Initial component checkpoint (historical)
 
 | Step | State | Evidence / outstanding work |
 | --- | --- | --- |
@@ -28,15 +46,16 @@ source identities recorded in their own manifests, not subsequent commits.
 | C6 | Draw-time camera/query publication committed | `d495ab5`, `4fb178f`: native inverse/unprojection, viewport/bounds/triad/label positions and transactional accepted camera publication. 32 reference scenes match; standard pre-draw queries and navigation still require source-level facade integration. |
 | C7–C9 | Pending | Frontend cutover, deletion guards, full performance and final clean-checkout acceptance remain required. |
 
-## Standard API integration boundary
+## Initial standard API integration boundary (historical)
 
 `native-query-navigation-integration.md` records the fixed-source audit and the
 required Matplotlib source facade. Backend dispatch alone cannot replace direct
 standard query/event methods while retaining existing Artist identities. The
 product requires a CPU-owned native Figure session and source-level delegation;
 runtime monkeypatches and provider-missing numerical fallbacks remain excluded.
-The unchanged official wheel remains an isolated oracle. This architecture has
-not yet been implemented or packaged.
+The unchanged official wheel remains an isolated oracle. At this initial
+checkpoint, the architecture had not yet been implemented or packaged; the
+later source-wheel acceptance records below supersede that implementation state.
 
 ## Component acceptance limits
 
