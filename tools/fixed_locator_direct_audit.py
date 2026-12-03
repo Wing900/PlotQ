@@ -37,6 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--extended', action='store_true')
+    parser.add_argument('--require-match', action='store_true')
     args = parser.parse_args()
     assert matplotlib.__version__ == '3.11.2', matplotlib.__version__
     rows = []
@@ -102,6 +103,8 @@ def main():
     digest = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
     report = dict(status='direct entrypoint capability comparison; source activation remains separate',
                   matplotlib=matplotlib.__version__, numpy=np.__version__,
+                  absolute_dispatch={key: np._core._multiarray_umath.__cpu_targets_info__['absolute'][key]['current']
+                                     for key in ('Ff', 'Dd')},
                   upstream_method_sha256=hashlib.sha256(inspect.getsource(ticker.FixedLocator.tick_values).encode()).hexdigest(),
                   native_sha256=digest(_native.__file__),
                   provider_sha256=digest(facade_locator.__file__),
@@ -110,6 +113,8 @@ def main():
                   mismatches=[row for row in rows if not row['matches']])
     args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
     print(json.dumps({key: report[key] for key in ('cases', 'differences')}))
+    if args.require_match:
+        assert not report['differences']
 
 
 if __name__ == '__main__':

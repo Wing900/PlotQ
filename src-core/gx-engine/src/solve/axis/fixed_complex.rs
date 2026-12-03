@@ -1,4 +1,6 @@
 //! Fixed-location magnitude reduction with explicit source loop semantics.
+//! Source formula: NumPy v2.5.4 loops_unary_complex.dispatch.c.src;
+//! its BSD license is retained in gx-numeric-runtime/native/NUMPY-LICENSE.txt.
 use super::AxisError;
 use crate::numeric::Precision;
 
@@ -8,7 +10,10 @@ pub enum ComplexAbsoluteMode {
     /// Scalar libm loop retains floating diagnostics.
     Scalar,
     /// SIMD source formula clears status; fused multiply-add follows the target.
-    Simd { fused: bool },
+    Simd {
+        /// Whether the selected source target fuses the ratio square and one.
+        fused: bool,
+    },
 }
 
 macro_rules! magnitude {
@@ -53,17 +58,21 @@ pub fn fixed_complex_minimum(
             name: "complex component precision",
         });
     }
+    let mut values = Vec::new();
+    values
+        .try_reserve_exact(locations.len())
+        .map_err(|_| AxisError::Allocation {
+            operation: "complex fixed magnitudes",
+        })?;
     let (values, flags) = matplotlib_gx_numeric_runtime::scoped_kernel::run(|| {
-        locations
-            .iter()
-            .map(|&[real, imaginary]| {
-                if precision == Precision::F32 {
-                    magnitude!(real as f32, imaginary as f32, mode) as f64
-                } else {
-                    magnitude!(real, imaginary, mode)
-                }
-            })
-            .collect::<Vec<_>>()
+        for &[real, imaginary] in locations {
+            values.push(if precision == Precision::F32 {
+                magnitude!(real as f32, imaginary as f32, mode) as f64
+            } else {
+                magnitude!(real, imaginary, mode)
+            });
+        }
+        values
     })
     .map_err(|_| AxisError::NumericLimit {
         operation: "complex absolute environment",

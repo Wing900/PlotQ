@@ -72,6 +72,7 @@ def main():
                                  actual=actual, matches=actual == expected))
     from matplotlib_gx import _native
     report = dict(cases=len(rows), differences=sum(not row['matches'] for row in rows),
+                  absolute_dispatch=np._core._multiarray_umath.__cpu_targets_info__['absolute']['Ff']['current'],
                   native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),
                   mismatches=[row for row in rows if not row['matches']])
     args.report.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')

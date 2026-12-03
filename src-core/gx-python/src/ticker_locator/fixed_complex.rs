@@ -47,6 +47,9 @@ fn minimum(source: &Bound<'_, PyAny>, fused: bool) -> PyResult<(f64, u8)> {
     let aligned: bool = source.getattr("flags")?.getattr("aligned")?.extract()?;
     let strides: Vec<isize> = source.getattr("strides")?.extract()?;
     let mut locations = Vec::new();
+    locations.try_reserve_exact(source.len()?).map_err(|_| {
+        pyo3::exceptions::PyMemoryError::new_err("cannot allocate fixed-location declaration")
+    })?;
     let declaration = numeric_array::visit_complex(source, |entry| {
         locations.push([
             entry.real.arithmetic_float(),
