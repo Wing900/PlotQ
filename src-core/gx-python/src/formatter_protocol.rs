@@ -1,4 +1,6 @@
 //! Ephemeral formatter phase products; no Figure/session state or cache.
+#[path = "formatter_protocol/complex_extension.rs"]
+mod complex_extension;
 #[path = "formatter_protocol/logit.rs"]
 mod logit;
 #[path = "formatter_protocol/logit_array.rs"]

@@ -75,6 +75,17 @@ pub fn decade(value: Value, scalar_absolute: bool) -> Stage<bool> {
             diagnostics: Vec::new(),
         };
     }
+    let tail = absolute_decade(absolute, precision);
+    diagnostics.extend(tail.diagnostics);
+    Stage {
+        result: tail.result,
+        diagnostics,
+    }
+}
+
+/// Continue a decade check after explicit user absolute-value conversion.
+/// Finite and zero guards apply to the original object before this operation.
+pub fn absolute_decade(absolute: f64, precision: Precision) -> Stage<bool> {
     let working = if precision == Precision::F16 {
         Precision::F32
     } else {
@@ -85,7 +96,7 @@ pub fn decade(value: Value, scalar_absolute: bool) -> Stage<bool> {
     let converted = cast_float(logarithm, precision);
     let logarithm = converted.value / 10_f64.ln();
     let rounded = logarithm.round_ties_even();
-    diagnostics.extend(event("log", flags.union(converted.flags)));
+    let diagnostics = event("log", flags.union(converted.flags));
     Stage {
         result: Ok(
             logarithm == rounded || (logarithm - rounded).abs() <= 1e-8 + 1e-7 * rounded.abs()

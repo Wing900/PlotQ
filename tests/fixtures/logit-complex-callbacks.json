@@ -1,0 +1,2475 @@
+[
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 0,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 2,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 3,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 4,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 5,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 6,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 7,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 8,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "complex",
+    "fail_at": 9,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 0,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 2,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 3,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 4,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 5,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 6,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 7,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 8,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "real",
+    "fail_at": 9,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 0,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 2,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 3,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 4,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 5,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 6,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 7,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 8,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "0j",
+    "behavior": "self",
+    "fail_at": 9,
+    "trace": [
+      "eq"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "00000000000000000000000000000000"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "complex",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "real",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "1j",
+    "behavior": "self",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "0000000000000000000000000000f03f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "complex",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "real",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.13+0.04j)",
+    "behavior": "self",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [
+      "(0.13+0.04j)"
+    ],
+    "locs": "a4703d0ad7a3c03f7b14ae47e17aa43f"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "complex",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "real",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "rmul",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 0,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float",
+      "rmul"
+    ],
+    "error": null,
+    "identity": null,
+    "warnings": [
+      "Casting complex values to real discards the imaginary part"
+    ],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 1,
+    "trace": [
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 2,
+    "trace": [
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 3,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 4,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 5,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 6,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 7,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 8,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(0.5+0j)",
+    "behavior": "self",
+    "fail_at": 9,
+    "trace": [
+      "eq",
+      "abs",
+      "rsub",
+      "eq",
+      "abs",
+      "rmul",
+      "round",
+      "float",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000e03f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 0,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 1,
+    "trace": [
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 2,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 3,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 4,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 5,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 6,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 7,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 8,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "complex",
+    "fail_at": 9,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "TypeError",
+      "type complex doesn't define __round__ method"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 0,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 1,
+    "trace": [
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 2,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 3,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 4,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 5,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 6,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 7,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 8,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "real",
+    "fail_at": 9,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 0,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 1,
+    "trace": [
+      "rsub"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 2,
+    "trace": [
+      "rsub",
+      "rmul"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 3,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "RuntimeError",
+      "complex extension sentinel"
+    ],
+    "identity": true,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 4,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 5,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 6,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 7,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 8,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  },
+  {
+    "raw": "(nan+0j)",
+    "behavior": "self",
+    "fail_at": 9,
+    "trace": [
+      "rsub",
+      "rmul",
+      "round"
+    ],
+    "error": [
+      "ValueError",
+      "cannot convert float NaN to integer"
+    ],
+    "identity": false,
+    "warnings": [],
+    "labelled": [],
+    "locs": "000000000000f87f0000000000000000"
+  }
+]

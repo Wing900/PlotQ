@@ -96,6 +96,13 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
         }
         Err(error) if error.is_instance_of::<PyAttributeError>(input.py()) => {
             if input.is_instance_of::<PyComplex>() {
+                if !input.get_type().is(input.py().get_type::<PyComplex>()) {
+                    return Ok(Item {
+                        result: super::complex_extension::ideal(input),
+                        diagnostics: Vec::new(),
+                        continuation: None,
+                    });
+                }
                 let outcome = super::logit_complex_scalar::ideal(input, false)?;
                 return Ok(Item {
                     result: outcome.result,

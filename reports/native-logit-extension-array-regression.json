@@ -1,0 +1,7 @@
+{
+  "cases": 2412,
+  "differences": [],
+  "accepted": true,
+  "oracle_sha256": "ec49881f76726d3908aa64281156dd396b35b7b4fe6db4ed5e3e2b2be82f3933",
+  "native_sha256": "c3767a6d7ef5f4ca651f4dad00b85520cabe03daec5cb394c208480380395d9d"
+}

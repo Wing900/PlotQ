@@ -1,0 +1,11 @@
+{
+  "files": {
+    "src-core/gx-engine/src/solve/axis/logit_selection/array.rs": "6856f2e7ca10320383faf9728457975fd9abe8e899ccf3fc9e7f636855825ef4",
+    "src-core/gx-python/src/formatter_protocol/complex_extension.rs": "3a0b6a29d4480a3905e09b1fcc7a4d38531256e75a814e8c4067c61a1c6a62c8",
+    "src-core/gx-python/src/formatter_protocol.rs": "4e6798bcbaf33d65ed6b2dd75d56b8e9394f49900087fdef48227d5942c8edbd",
+    "src-core/gx-python/src/formatter_protocol/logit_checkpoint.rs": "88860337906e69ae026f77f622c98bac696c3723de5b7c58b214242af57c7314"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\guard-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "35271f7cbc1fec64cc1841d7d28085a520a18ba885389f6e4645ec5220c6306a",
+  "native_sha256": "c3767a6d7ef5f4ca651f4dad00b85520cabe03daec5cb394c208480380395d9d"
+}
