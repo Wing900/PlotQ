@@ -1,0 +1,11 @@
+{
+  "cases": 14399,
+  "sha256": "8fd2a7ea7414ffb714388dfdf352a52f7f400925c2076d5c97383a6a6b053fe4",
+  "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+  "source": "https://github.com/python/cpython/blob/v3.12.1/Modules/_datetimemodule.c#L1462",
+  "method": "Capture only the original datetime wrapper result at its time.strftime call; no GX imports",
+  "source_commit": "2305ca51448552542b2414186252123a8dc87db7",
+  "source_sha256": "d9b3997d87ca3636edcedeba055b98c4e1cc7a725014882d03fa72b2dea77fba",
+  "validation": "14399 independent preprocessing cases pass; CPU no-default strict Clippy passes",
+  "build_note": "Initial expected Vec corpus caused LLVM optimizer stack overflow; changed frozen corpus representation to static slices, preserving scenario values. Subsequent compile and check pass."
+}

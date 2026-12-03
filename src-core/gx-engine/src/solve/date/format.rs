@@ -3,6 +3,8 @@ use super::{DateParts, civil_parts};
 use crate::solve::range::calendar::civil_days;
 use std::cell::Cell;
 
+pub mod prepare;
+
 /// Calendar names and expansion patterns, captured when locale inputs change.
 #[derive(Clone, Debug)]
 pub struct DateLocale<T = String> {

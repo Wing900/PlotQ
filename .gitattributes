@@ -124,3 +124,5 @@ src-core/gx-engine/src/numeric/complex_simd_reference.rs -text
 src-core/gx-engine/src/numeric/complex_order_reference.rs -text
 
 reports/native-complex-arithmetic-*-excerpt.c -text whitespace=-blank-at-eof
+
+src-core/gx-engine/src/solve/date/format/prepare_reference.rs -text
