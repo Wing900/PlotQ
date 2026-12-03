@@ -50,6 +50,7 @@ mod date_protocol;
 mod scene_geometry;
 mod path_geometry;
 mod path_outline;
+mod affine_geometry;
 mod numeric_object;
 mod date_locale_protocol;
 mod numeric_storage;
@@ -83,6 +84,7 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(affine_geometry::affine_transform, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_predicate, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_all_positive_finite, module)?)?;
     module.add_function(wrap_pyfunction!(path_outline::path_edge_changes, module)?)?;

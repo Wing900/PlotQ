@@ -6,6 +6,17 @@
   "provider_abi": 1,
   "files": [
     {
+      "path": "matplotlib/transforms.py",
+      "sha256": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8",
+      "symbols": {
+        "Affine2DBase.transform_affine": {
+          "line": 1908,
+          "end_line": 1913,
+          "source_sha256": "1fd3d15eeddd2c58ffd4dc17a36187772ccf1b718360b446af238465a701cac4"
+        }
+      }
+    },
+    {
       "path": "matplotlib/ticker.py",
       "sha256": "49d4586a18a4488387411b168d8064bb60e1f59d478e139965e2f7cef509e2ad",
       "symbols": {

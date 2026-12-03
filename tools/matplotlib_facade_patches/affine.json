@@ -1,0 +1,11 @@
+{
+  "file": "matplotlib/transforms.py",
+  "methods": {},
+  "imports": [
+    {
+      "module": "matplotlib._path",
+      "name": "affine_transform",
+      "provider": "matplotlib_gx.facade_affine"
+    }
+  ]
+}

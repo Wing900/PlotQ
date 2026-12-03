@@ -7,6 +7,9 @@
 
 use crate::model::{LineData, Point2};
 
+/// Shared affine point evaluation with explicit source arithmetic order.
+pub mod affine;
+
 /// Iterate finite runs containing at least one solid-line edge, without copying.
 ///
 /// Either non-finite coordinate breaks the path. Isolated points are skipped.

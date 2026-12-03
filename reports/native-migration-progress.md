@@ -559,3 +559,30 @@ native wheel SHA-256 is
 `native-axis-static-build.json` records the paired identities, build inputs and
 static package review. Neither artifact was imported or tested in this
 continuation, and no runtime/performance acceptance is claimed.
+
+## Shared affine point kernel and source binding (candidate)
+
+The gx.17 source recipe redirects the `matplotlib.transforms.affine_transform`
+import from `_path` to the GX declaration provider. The existing
+`Affine2DBase.transform_affine` wrapper retains matrix Getter dispatch, masked
+array reconstruction and the inherited Path construction flow. Both the module
+binding and standard affine class therefore reach the same Rust point kernel.
+The source assembler now handles reviewed import redirects, preserves other
+names on the same import, verifies the new binding, and rejects a residual old
+binding. No runtime monkeypatch or second numeric implementation is introduced.
+
+`geometry::affine` is reusable outside Python. It preserves two products, their
+sum and final translation in each output coordinate, reserves output capacity
+before evaluation, and restores FENV/errno through the existing numeric scope.
+The Python bridge borrows aligned float64 points, uses the shared bounded reader
+for unaligned storage, ignores the homogeneous matrix bottom row as the source
+converter does, and returns a fresh owned array. Python performs input dtype
+conversion only. Native point and matrix declaration shapes remain explicit.
+
+Library compilation and provider/stub syntax parsing pass. No tests were
+started. Source conversion/exception protocols, nonfinite arithmetic, masked
+alias behavior and full rendering acceptance remain unverified. Zero-row 2D
+arrays produce `(0, 2)` output; nonempty zero-column declarations are rejected
+instead of reproducing the source unchecked row access. Matrix construction,
+composition and inversion still require their separate C3 migration; this
+commit does not close C3/C7 or the C8 performance gates.

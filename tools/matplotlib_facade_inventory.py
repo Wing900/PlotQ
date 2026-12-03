@@ -13,6 +13,7 @@ from matplotlib_facade_build import resolve_symbol
 
 
 TARGETS = {
+    'matplotlib/transforms.py': {'Affine2DBase': ['transform_affine']},
     'matplotlib/ticker.py': {'LinearLocator': ['tick_values'], 'MaxNLocator': ['tick_values', '_raw_ticks'], 'ScalarFormatter': ['_compute_offset', '_set_order_of_magnitude', '_set_format'], 'LogitFormatter': ['set_locs']},
     'matplotlib/category.py': {'StrCategoryFormatter': ['format_ticks']},
     'matplotlib/quiver.py': {'Quiver': ['draw']},

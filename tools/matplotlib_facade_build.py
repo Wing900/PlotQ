@@ -39,6 +39,33 @@ def resolve_symbol(tree, symbol):
     return scope
 
 
+def import_replacements(tree, declarations):
+    """Redirect reviewed module bindings, preserving names and other imports."""
+    groups = {}
+    for declaration in declarations:
+        matches = [(node, alias) for node in tree.body
+                   if isinstance(node, ast.ImportFrom) and node.level == 0
+                   and node.module == declaration['module']
+                   for alias in node.names if alias.name == declaration['name']]
+        if len(matches) != 1:
+            raise ValueError(f'expected one source import for {declaration}')
+        node, alias = matches[0]
+        original, removed, providers = groups.setdefault(node.lineno, (node, set(), []))
+        if alias.name in removed:
+            raise ValueError(f'duplicate source import rewrite: {declaration}')
+        removed.add(alias.name)
+        providers.append(ast.ImportFrom(module=declaration['provider'], names=[alias], level=0))
+    replacements, expected = [], []
+    for original, removed, providers in groups.values():
+        remaining = [alias for alias in original.names if alias.name not in removed]
+        statements = ([ast.ImportFrom(module=original.module, names=remaining, level=original.level)]
+                      if remaining else []) + providers
+        replacements.append((original.lineno - 1, original.end_lineno,
+                             ''.join(ast.unparse(node) + '\n' for node in statements)))
+        expected.extend(statements)
+    return replacements, expected
+
+
 def assemble(source, output):
     source, output = source.resolve(), output.resolve()
     if output.exists() or source == output or source in output.parents:
@@ -58,7 +85,7 @@ def assemble(source, output):
         original = sources[rel].decode('utf-8')
         lines = original.splitlines(keepends=True)
         tree = ast.parse(original)
-        replacements = []
+        replacements, expected_imports = import_replacements(tree, spec.get('imports', []))
         for symbol, body in spec['methods'].items():
             method = resolve_symbol(tree, symbol)
             # Preserve signature, decorators and documentation, replace executable body.
@@ -82,6 +109,16 @@ def assemble(source, output):
             lines[start:end] = [replacement]
         transformed = ''.join(lines).encode('utf-8')
         checked = ast.parse(transformed)
+        actual_imports = [ast.dump(node) for node in checked.body if isinstance(node, ast.ImportFrom)]
+        for expected in expected_imports:
+            if ast.dump(expected) not in actual_imports:
+                raise ValueError(f'facade import verification failed: {ast.unparse(expected)}')
+        for declaration in spec.get('imports', []):
+            if any(isinstance(node, ast.ImportFrom) and node.level == 0
+                   and node.module == declaration['module']
+                   and any(alias.name == declaration['name'] for alias in node.names)
+                   for node in checked.body):
+                raise ValueError(f'old facade import remains: {declaration}')
         for symbol, body in spec['methods'].items():
             method = resolve_symbol(checked, symbol)
             statements = method.body
@@ -94,7 +131,10 @@ def assemble(source, output):
             if ast.dump(method) != ast.dump(ast.parse(definition).body[0]):
                 raise ValueError(f'new facade method verification failed: {symbol}')
         sources[rel] = transformed
-        rewrites.append(dict(file=rel, methods=sorted(spec['methods']), new_methods=sorted(spec.get('new_methods', {})), sha256=digest(transformed), patch_sha256=digest(patch.read_bytes())))
+        rewrite = dict(file=rel, methods=sorted(spec['methods']), new_methods=sorted(spec.get('new_methods', {})), sha256=digest(transformed), patch_sha256=digest(patch.read_bytes()))
+        if spec.get('imports'):
+            rewrite['imports'] = spec['imports']
+        rewrites.append(rewrite)
     if not rewrites:
         raise ValueError('no reviewed facade patches available')
     shutil.copytree(source, output, ignore=shutil.ignore_patterns('.git', '__pycache__', '*.pyc'))
@@ -104,7 +144,7 @@ def assemble(source, output):
     metadata = pyproject.read_text(encoding='utf-8')
     metadata = metadata.replace('dependencies = [\n', 'dependencies = [\n    "matplotlib-gx == 0.1.0",\n', 1)
     pyproject.write_text(metadata, encoding='utf-8', newline='\n')
-    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.16',
+    manifest = dict(schema_version=1, upstream_version=inventory['upstream_version'], product_version='3.11.2+gx.17',
                     inventory_sha256=digest(INVENTORY.read_bytes()), provider_abi=1,
                     upstream=json.loads(UPSTREAM.read_text(encoding='utf-8')),
                     status='partial static cutover; remaining inventory methods retain upstream bodies',
