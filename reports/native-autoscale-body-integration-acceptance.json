@@ -1,0 +1,66 @@
+{
+  "status": "Continuous builtin autoscale body integrated; full native Figure range scheduling remains open",
+  "commit": "715c6ff417471b9127b06fa881a69a05bdfeb664",
+  "checkout_status": "",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "db97527dc814ee60458d883762d8d95c5c9afe301e397fb82e70a403bacf7b25",
+    "extension_sha256": "8af472ab07504303ca1ce579b6ae06addd860f21939870c2965cf4d032046679",
+    "provider_sha256": "07ffad09a34548b6f48279e95c53bc5eb852403f5a7fd1d35b592432d9150b85"
+  },
+  "build": {
+    "command": "maturin build --release --locked --offline --features render --interpreter <baseline-python> --out <artifact>/wheels",
+    "exit_code": 0,
+    "log_sha256": "8c9867b8f5611fc42ff3b0af9a514ded8fc50fead630c32b20cbe68603a79f7d"
+  },
+  "checks": {
+    "checks": {
+      "command": "python -m unittest native_autoscale_body test_math_log_product test_product_c07_multiaxes -v",
+      "exit_code": 0,
+      "log_sha256": "1de67c0480cdc36c19e05853eff128af1b592fa33df415b174fe11080be343a7"
+    },
+    "autoscale-oracle": {
+      "command": "python tests/python/native_autoscale_facade.py",
+      "exit_code": 0,
+      "log_sha256": "07dbff32e73f05fb6711a83d0f95131c8f2b36b6fd13882e4ad08a71898f0551"
+    },
+    "margin3d-oracle": {
+      "command": "python tests/python/native_view_margin3d.py",
+      "exit_code": 0,
+      "log_sha256": "99dc10dcaa8130f1df38556c94bcf16dec35b24a067e581173e27adf63b18610"
+    },
+    "cpu-check": {
+      "command": "cargo check -p matplotlib-gx-python --no-default-features --locked --offline",
+      "exit_code": 0,
+      "log_sha256": "945287bf5009e34f17458fff21a0b4edc3ebfb1626523ace8c4cf77849c04354"
+    }
+  },
+  "counts": {
+    "unittest_cases": 22,
+    "builtin_call_count_cases": 40,
+    "diagnostic_policy_cases": 16,
+    "official_autoscale_cases": 584,
+    "official_3d_margin_cases": 300
+  },
+  "fixtures": {
+    "autoscale-facade.json": "a7ef24e192c02fad441ca6d04189a5653419851c449ceb7df570aff9620c3873",
+    "view-margin3d.json": "ffc246c9d88c37367cce7647f7699cd5684ca75369e2a47e80f15d1a923b15a8"
+  },
+  "evidence": [
+    "Merged built-in f64 body uses one native call instead of limit/transform_margin/clamp",
+    "Split helper calls are forbidden during merged-body checks",
+    "Sticky scalar identity and dtype, exact endpoint bits, diagnostics and error modes match staged behavior",
+    "Frozen official cases compare warnings, callback traces, limits and lazy queries",
+    "Real GPU log/shared/mosaic/twin/resize/recovery contracts pass"
+  ],
+  "limits": [
+    "User transforms, non-f64 endpoint transport and array margins retain explicit native stages",
+    "Shared summaries, locator expansion, rounding and setter callbacks remain outside this body",
+    "No Figure-owned shared-range dispatch completion",
+    "No whole-frame GPU-completion timing or 5 ms claim"
+  ]
+}

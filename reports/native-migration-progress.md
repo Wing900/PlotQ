@@ -18,9 +18,12 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `b5cc326`, connecting render-camera solving to owned Figure snapshots.
-`native-camera-input-integration-acceptance.json` records this artifact, 25
-targeted checks, CPU-only compilation and 32 exact GPU pixel comparisons.
+wheel from `715c6ff`, merging the continuous built-in autoscale body into one
+native call. `native-autoscale-body-integration-acceptance.json` records this
+artifact, 22 targeted checks, 584 official autoscale transactions, 300 official
+3D margin setters and CPU-only compilation. The earlier `b5cc326` camera
+checkpoint remains in `native-camera-input-integration-acceptance.json`, with
+its 25 checks and 32 exact GPU pixel comparisons.
 The earlier `99a75b3` frame-acknowledgement checkpoint and its 35 checks remain in
 `native-frame-input-integration-acceptance.json`. The current wheel includes
 shared decoration placement (`1a5c03d`) and
@@ -788,3 +791,29 @@ native stages and does not use the shared range input registry. That connection,
 standard camera-query ownership, full tick/text/layout dependency dispatch and
 performance remain unfinished. Camera declaration stability is not evidence
 that all camera solving is skipped or that C2/C7 as a whole is complete.
+
+## Continuous built-in autoscale body
+
+`715c6ff` moves the sequence of scale domain limiting, forward transform,
+transformed margin, inverse transform and sticky replacement into
+`solve/range/body.rs`. The normal built-in f64 scalar-margin path now declares
+this sequence once, replacing three bridge round trips. The direct 3D margin
+setter and the body share the same native transform-margin kernel. Sticky
+scalar identity/dtype and diagnostic publication remain explicit host boundaries.
+
+Clean-checkout verification pairs the untouched new native wheel with gx.18.
+Forty built-in/negative-margin/sticky combinations block the former split
+helpers and verify one `solve_body` call; sixteen arithmetic-policy cases match
+endpoint bits, callbacks, warnings and exceptions. All 22 focused and real-GPU
+log/multiAxes checks pass. The independent frozen official fixture verifies 584
+autoscale transactions, including shared/cross-Figure axes, lazy queries,
+locators and user transforms; 300 3D setter cases verify the reused kernel.
+CPU-only compilation passes without warnings. Artifact, provider and fixture
+hashes are in `native-autoscale-body-integration-acceptance.json`.
+
+User transforms, non-f64 endpoint declarations and mutable array margins retain
+their native numerical stages with explicit callback/dtype transport. Shared
+summaries, locator expansion/warnings, view-limit rounding and setter events
+still surround the merged body. This reduces Python sequencing for a continuous
+piece of the pipeline; Figure-owned shared-range state and full native scheduler
+integration remain required. No frame-time gate or C2/C7 completion is claimed.
