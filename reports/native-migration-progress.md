@@ -17,13 +17,22 @@ source identities recorded in their own manifests, not subsequent commits.
 
 ## Current verified integration checkpoint
 
-A subsequent prerequisite at `49b5930`/`ed5f794` adds shared native scalar
+The latest prerequisite, `f8f59a9`, adds builtin scalar promotion and explicit
+scalar/ufunc/Python-complex dispatch. Both NumPy CPU profiles pass 69,351 mixed
+operator cases each; the 61,952 resolved-leaf/rounding regression cases, seven
+ABI/provider checks and four affine product frames also pass. The artifact and
+failed candidates are recorded in
+`native-scalar-dispatch-integration-acceptance.json`. Array/object declarations
+and ordered Affine2D mutation source integration remain open; this is not an
+additional closed C0–C9 phase or whole-frame performance proof.
+
+The earlier prerequisite at `49b5930`/`ed5f794` adds shared native scalar
 arithmetic for ordered matrix updates. Its 31,952 scalar comparisons and
 30,000 rounding-mode comparisons match the pinned NumPy source; four ABI
 checks, CPU compilation and the existing four-frame affine product check pass.
 `native-scalar-arithmetic-integration-acceptance.json` records the artifact
 identity and the initial failed candidate. This does not activate translate,
-scale or skew: promotion/operator dispatch and matrix source integration remain
+scale or skew: array/object operator dispatch and matrix source integration remain
 open. C0–C9 phase status and the unproven performance target are unchanged.
 
 The latest component checkpoint pairs gx.19 with the native render wheel from
