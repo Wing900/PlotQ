@@ -1,0 +1,195 @@
+{
+  "status": "complex fixed-location provider verified; direct source activation and whole replacement remain open",
+  "implementation_commit": "8ad416a102cf1617ce7de3372a5d27be3b936b22",
+  "validation_commit": "f76d2b32f87b7f7abd6e05359b1ebddeeff97853",
+  "runtime_source_reuse": "git diff 8ad416a f76d2b3 -- src-core python is empty",
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "26feae7edc45d559c1bf10031d5f61cd06b1709b948c5dc144efd063f2fe9376",
+    "extension_sha256": "de1cd2aced4f6270ebb00cc860e18d2a2c22c5b8ca2fef5b3f85ee27fab39ac1"
+  },
+  "build": {
+    "command": "maturin build --release --locked --offline --features render --interpreter <baseline-python> --out <artifact>/wheels",
+    "exit_code": 0,
+    "log_sha256": "9cc27430f5a777e9e70b4ce23d6035a03fc3b288ae16cd4ce3ecd36111f3cb21"
+  },
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "checks": {
+    "extended-current": {
+      "command": "python tools/fixed_locator_direct_audit.py --extended --require-match --report <artifact>/extended-current.json",
+      "environment": {},
+      "exit_code": 0,
+      "cases": 17364,
+      "report_sha256": "980d3f44b38d401451eff0e70fc07a369a1da189b65b562144fe368d8ef07e67",
+      "log_sha256": "918d67482cfc44f185589af9af4c0ad86d469e45c1f6569b12e267b9b0b4cfe1",
+      "source_sha256": "e6865b97a45f0ac87cebf61bf6435d6cc501e2931c00e4f0043ae8d8c7139b54"
+    },
+    "callbacks-current": {
+      "command": "python tools/fixed_locator_callback_audit.py --report <artifact>/callbacks-current.json",
+      "environment": {},
+      "exit_code": 0,
+      "cases": 144,
+      "report_sha256": "b56a1a1abbce30037478881d2c4d337bebdd2170ca3ff31e74f4a990768975fc",
+      "log_sha256": "71bb39dc3ea7cc456d6c8b38841946b7de325660636afc83884431689385b9be",
+      "source_sha256": "4470bd8db4135af532a55b6e8163cbe4b6779e4dffe87e346f8fd00139c0ef7d"
+    },
+    "extended-baseline": {
+      "command": "python tools/fixed_locator_direct_audit.py --extended --require-match --report <artifact>/extended-baseline.json",
+      "environment": {
+        "NPY_DISABLE_CPU_FEATURES": "X86_V3"
+      },
+      "exit_code": 0,
+      "cases": 17364,
+      "report_sha256": "33e11ce1002e6fe2ca8f77dfad84e8d2fa5e26cb7ea3c5dbeef4e371574f65b3",
+      "log_sha256": "918d67482cfc44f185589af9af4c0ad86d469e45c1f6569b12e267b9b0b4cfe1",
+      "source_sha256": "e6865b97a45f0ac87cebf61bf6435d6cc501e2931c00e4f0043ae8d8c7139b54"
+    },
+    "callbacks-baseline": {
+      "command": "python tools/fixed_locator_callback_audit.py --report <artifact>/callbacks-baseline.json",
+      "environment": {
+        "NPY_DISABLE_CPU_FEATURES": "X86_V3"
+      },
+      "exit_code": 0,
+      "cases": 144,
+      "report_sha256": "29937563724f14f117ed989a777a0264e2baabaa122e0896cf9015ed306060c7",
+      "log_sha256": "71bb39dc3ea7cc456d6c8b38841946b7de325660636afc83884431689385b9be",
+      "source_sha256": "4470bd8db4135af532a55b6e8163cbe4b6779e4dffe87e346f8fd00139c0ef7d"
+    },
+    "axis-checks": {
+      "command": "python -m unittest native_axis_queries native_fixed_locator_alias -v",
+      "exit_code": 0,
+      "log_sha256": "0550eb9838e3bb82412997a2be6fe90cf0d7dfe0b3109dfd4170ae3b7ade8f17"
+    },
+    "product-checks": {
+      "command": "python -m unittest test_math_3d_product test_product_c07_multiaxes test_product_c07_lifecycle -v",
+      "exit_code": 0,
+      "log_sha256": "a5849911e1745c31ecf8c41bff6537eae56d9837eaeefc7c3fbab8d986aea7f1"
+    },
+    "cpu-check": {
+      "command": "cargo check -p matplotlib-gx-python --no-default-features --locked --offline",
+      "exit_code": 0,
+      "log_sha256": "8a6444783cd8ded310cfa721b52490fdf7524b288e19a48dedd0689627e73cd0"
+    },
+    "clippy": {
+      "command": "cargo clippy -p matplotlib-gx-python --features render --locked --offline",
+      "exit_code": 0,
+      "log_sha256": "77a6458ac226b0d14478fbd41044830cfad3bab1d3ccf71d984f6f05585698a0",
+      "warnings": 31,
+      "changed_file_warnings": 0,
+      "strict_warnings_gate_passed": false
+    }
+  },
+  "official_comparison_cases": 35016,
+  "focused_unit_cases": 3,
+  "product_gpu_cases": 31,
+  "provider_files_sha256": {
+    "matplotlib_gx/facade.py": "da263c323dbe2fc37f24e68789858940a79b8e8f2d5591a323400ab4dfbf2ea0",
+    "matplotlib_gx/facade_affine.py": "217aa26eb460240166a14911db5462a496df16014087a0abfdf905f8eb7259ed",
+    "matplotlib_gx/facade_aspect.py": "14b45c2c71a8dacf7b60320da2a64fd375b1e77cdd504aa087f5b5e77f6714a4",
+    "matplotlib_gx/facade_aspect3d.py": "03f43ed6df56540d90be9b1698d51e24d5d014fe3358211ab0367174a43aa4b0",
+    "matplotlib_gx/facade_autoscale.py": "07ffad09a34548b6f48279e95c53bc5eb852403f5a7fd1d35b592432d9150b85",
+    "matplotlib_gx/facade_axis_layout.py": "12271fea369e5fb283a11fd22581bc00c04529614865fa502a3ea620202a829e",
+    "matplotlib_gx/facade_axis_ticks.py": "5eb018c0c1dd1a60d37c2341ccc3ae389fc409de2440c60095d29792e11d5a83",
+    "matplotlib_gx/facade_category.py": "0c6ceef13068280a0f4ac388d5282760e14db6e0a39aa41d7710562e2340e26d",
+    "matplotlib_gx/facade_color.py": "cd5b33c2ab68e3ef8f7ed646a957e2eaca312d9fddc19a5f77d549c36cb3bdb8",
+    "matplotlib_gx/facade_color_bivariate.py": "e80a10cefffe4932ae48f159ed8174a3a336c69975755e54a2edf6c7ee242ac9",
+    "matplotlib_gx/facade_color_circle.py": "f54f5b0d73af05040ba52cbfe1733373cce2abe30344ee4433e0d357de659032",
+    "matplotlib_gx/facade_color_lut.py": "6a0b91ac6bbe55c693289d91a801755492d95c773f5cf045b214b4dd2487d402",
+    "matplotlib_gx/facade_color_multi.py": "b9880591ac305ebebf4e75d0b0397a9b9a4f5089365047a16537fb35ad161c89",
+    "matplotlib_gx/facade_color_scale.py": "547c2503aa8531ca8641dd1e9fe1f986df17ca7a1675d810b76cb440f0b5ddab",
+    "matplotlib_gx/facade_dates.py": "be21edfc462f80ed259ce4948868044f4e25414c6a416eec75b2d639cec42fe2",
+    "matplotlib_gx/facade_events.py": "81e1467d8b792ddb0e3ddb306bfe5fbb31bdf50056e5033268b88ec88a3b6877",
+    "matplotlib_gx/facade_formatter.py": "d440ac778afd7154450a511a8370cd561f960556227ddb8cf984ab655e71544e",
+    "matplotlib_gx/facade_locator.py": "03e1ce7ff5168fdc9b32df6732cba6bd1bde3eb406b27da00255537a4796adfe",
+    "matplotlib_gx/facade_logit.py": "81d6b99b9b582e0d3d73904b1a2d49993face36cda43a6f2b1a930271457f06a",
+    "matplotlib_gx/facade_navigation.py": "47d33b4970438008d018ab4880320d4c71d8a22c1089aef5b60e9f92ccb4c617",
+    "matplotlib_gx/facade_normalization.py": "fec06bc11bf4e9f52f81aa24e282c234236454fe3a103c703a912e8545aa258f",
+    "matplotlib_gx/facade_normalization_inverse.py": "135120f113e0d5028ca7d7dcb61654dc21c0c4a077ea760522bf738bf459b5d8",
+    "matplotlib_gx/facade_quiver.py": "c460544075b39ecb554c53687e1c7907c902a269768979a8cbf08a99515b9032",
+    "matplotlib_gx/facade_range.py": "f218ddff51d0db78af0b4605ae48c60bd595354f0411aafe6d6d5dc877b84b51",
+    "matplotlib_gx/facade_rgb.py": "4a243521d7f9281f53829da7407097af8a7ac80c29d2c8c921cef47ec8ef6b1e",
+    "matplotlib_gx/facade_text.py": "ec576571d13a76387c3ba37f85a1f935fce6407908c373a0d351c7e9e9c68ca2",
+    "matplotlib_gx/facade_text_wrap.py": "a6a3d4cc8bec57ea0cb54d1d6a3b3b83e53f5e0e1b7f90bfc56a5548b13ffbbd",
+    "matplotlib_gx/facade_ticker.py": "829abbe15b92f83e918a53eff70a72f0a2d910c2ecba98560f365831b300a28d",
+    "matplotlib_gx/__init__.py": "50d801a598202b129ff0a0385e06999af8daf61677e39dc4ddeaf6835a066848",
+    "matplotlib_gx/frontend/affine_declarations.py": "c7b4e823672b5dce2a14dbaac31e9f3cd4c678646a9614c193c4442e5ebd4c5e",
+    "matplotlib_gx/frontend/array_validation.py": "dfca1c5e5df9698aab0b3204b5124f5bc6c24cc62bcaa2e5706f0c4b774f5af5",
+    "matplotlib_gx/frontend/axis_layout.py": "ccbbd56f8fb95e4076cf555ef799fe56756b2fa5c5c9382b6b2cb9c2c2ada2ea",
+    "matplotlib_gx/frontend/backend.py": "e5d89a8a52532a1db1a4fcf667012147ef7ead6ed5bda4a1d8cf1f7f34290734",
+    "matplotlib_gx/frontend/color_tables.py": "368aeafeac3890a8374a4f50c268bdf6fbcb403f5ded1eefb13d50ea7349bff1",
+    "matplotlib_gx/frontend/composition.py": "13da115eceb9140d83a3bbbc69ce059b02bb9bcf13583d6367de3a047c5d3798",
+    "matplotlib_gx/frontend/decoration_geometry.py": "0ad5c1d2a412b65bb5a54debfc5e813d2c000c0e2ed66521aceee0224245148e",
+    "matplotlib_gx/frontend/errors.py": "08e2df3b7be4050000f6ac6c3e858eacb0c1b4b71d39d221ac60170ac14ccabf",
+    "matplotlib_gx/frontend/events.py": "25bf070900a4677e2088e5fc81d0f0c5b4197c37132cc3f00193d523f42738ad",
+    "matplotlib_gx/frontend/figure_authority.py": "182c959983483c2c60635cbe3bd096f812f7d44c4dc8260b8d0dccb3c8190afd",
+    "matplotlib_gx/frontend/font_declarations.py": "4574e338f2da607f51a12276ea52ac17cea0e13c1842f721fd8e19dcf28493c4",
+    "matplotlib_gx/frontend/logarithmic_stages.py": "bcabe388c3d02141f83d5869b77ce6440cc0a3ddd3395d6c4b3e9fcb51cacd90",
+    "matplotlib_gx/frontend/logarithm_dispatch.py": "29326db449b3cccc551a56c4eabac9e31d72c75a5f1befa78b6d3472685440b2",
+    "matplotlib_gx/frontend/masked_numeric_stages.py": "fb4fa5311979543c951371fdcb9c071ee00bc06554e7ba359bce9ddaed2539cf",
+    "matplotlib_gx/frontend/masked_scale_stages.py": "61fa0a8129e59a0ad3ba4631b7bcc807fe01a72a8715d311e6424d6f1dab0128",
+    "matplotlib_gx/frontend/metrics.py": "5e1617ea4fc2f85199267593630a12f6ea8b2062e1aa1e6b274eb21a43b693a2",
+    "matplotlib_gx/frontend/numeric_diagnostics.py": "8ad47d1477124f34d57c981654f01d98b196046b93ff8178be4249494edc0ed3",
+    "matplotlib_gx/frontend/numeric_math.py": "57924681fd11157a819ec80ac50f13b7abfe3d6d2d9a6093910021a480ac654d",
+    "matplotlib_gx/frontend/numeric_source_modes.py": "227dfad963b1d9ae2b01e9d54c8b2bf42480b66ae69cfbdd710dbec219870b0b",
+    "matplotlib_gx/frontend/numeric_stages.py": "c23135642b6365aa168ded7a578f3a0c98bffb30958cc1ed6a9bff85ae712ae3",
+    "matplotlib_gx/frontend/registry.py": "3eeb307aba14dbadcf65bbc2cc1ba6761adbdcebf8a353036f6d79c3ed71a6d3",
+    "matplotlib_gx/frontend/scalar_colors.py": "c93e86c2875811c2eb8ff5f7d5d795e7974efae36b97d0f161f3290212e690f3",
+    "matplotlib_gx/frontend/scales.py": "2769dcc7f036adfe1f42fa8396b22eaafe9165a47f6d7d9ea43b4edaa3bf5b31",
+    "matplotlib_gx/frontend/scale_stages.py": "44a0deef4959539fe9be2bf6473b7b8a24920cb74c57bb2ad7b53b36c4e8b1cf",
+    "matplotlib_gx/frontend/scale_transforms.py": "0e31ef0c2192da394d956c07326457e9813ae28b25c5d8486a6152e353d2deb2",
+    "matplotlib_gx/frontend/scientific_fonts.py": "617764e9b44b054ada6bb94b6b30898679591984b82dbe2df900cc22ed03ad34",
+    "matplotlib_gx/frontend/semantics.py": "f2eb9eb298230a05cd3b653af926e786920ec46006ee75edb8c575fad98b74cf",
+    "matplotlib_gx/frontend/text_layout.py": "378efe300e32279bde363be0251bf874085efcd45af60941fbdf7bfc2372092d",
+    "matplotlib_gx/frontend/text_queries.py": "c7a38fbf3e8e3309be7b67294dcb87395070ef424f444355d1ac0337ead688c5",
+    "matplotlib_gx/frontend/windowing.py": "0d1fe66b7b24c99fd69589b6f7e9572980c25eb55f61a768e3e0c481616b7620",
+    "matplotlib_gx/frontend/__init__.py": "213e2e0d287beb16af7126338c31d5342a6e641c62fb70e32959857b80e6c87d",
+    "matplotlib_gx/frontend/artists/annotation.py": "83e5d45dccdd63d77dd8215df17dc2bb3eeda715dde1b4ca92a884e3e4156835",
+    "matplotlib_gx/frontend/artists/arrow.py": "82bf4f795c34007f76dac13666be060a16ad1b3fe9a2bbc1375f0e077b946210",
+    "matplotlib_gx/frontend/artists/axesimage.py": "3df8ccd061a7e7b79e4a6adccf0dc829f6b95f7c40679df4ad4cf20dfb3151fd",
+    "matplotlib_gx/frontend/artists/fillbetween.py": "c2e1ac9634a6b6bf57a750e9f743f198dd94da807051148b1d4bdf23a5d2c529",
+    "matplotlib_gx/frontend/artists/line2d.py": "12d117364e33fa462f0e147527279d5fcc5e509dd38aeaa7f940f93d3bbab75e",
+    "matplotlib_gx/frontend/artists/linemarker.py": "55e128417e9358d882d8405cdeecb013f1270780743d5bc802b843b6619b23b9",
+    "matplotlib_gx/frontend/artists/pathcollection.py": "ff479dd22825a3209deeddd09c8eb549ce333a8f0091833f22784bdce2628db2",
+    "matplotlib_gx/frontend/artists/paths.py": "2a75758825b464a9e0325a169998a58923a11c57e016c49331c4a7135a0ca2c7",
+    "matplotlib_gx/frontend/artists/quadmesh.py": "4c2b77c723efe9a4e671e7e526c82af99494d42e8f510efc6cfd444124e64739",
+    "matplotlib_gx/frontend/artists/quiver.py": "c871fe2ef0a5ea9065ef979b63300aefa6ae6e3701f28a2934327281f3cb66b4",
+    "matplotlib_gx/frontend/artists/rectangle.py": "efe67283c3f1830883eb3a1d57f5c189e0d466f1d3f866c51cb789c4d94ff584",
+    "matplotlib_gx/frontend/artists/__init__.py": "219e003a9779bd3b4e769b6ec31eb46e8aeb961e8ab0edca8428f18399b9276a",
+    "matplotlib_gx/frontend/scene3d/collections.py": "0fe3cd65f86b23e8677843b827ccde695e9c71a328321f87f9239fb03765dc87",
+    "matplotlib_gx/frontend/scene3d/lines.py": "faad973790a362bc8066308f525f4db2277750e0e7024eb2bbecb5bec4426a3d",
+    "matplotlib_gx/frontend/scene3d/scene.py": "e53c797718fd1e2c224d2f82c56204cfaae1e2e2b373504ef80cfdbad39fa2d6",
+    "matplotlib_gx/frontend/scene3d/__init__.py": "975b920bf737d03706813bce35321a64cc86a4c62f86119a031be7564d59d29c"
+  },
+  "source_references": [
+    {
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/umath/loops_unary_complex.dispatch.c.src",
+      "sha256": "a551bc5b449a8ea8fcec40212345ae3f91180dff6571d3480cc46dd042fb5702"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/common/simd/simd.h",
+      "sha256": "fb3fa46b64e46d078bbc7d5f41be0b00cc1945b3944c967f53eb5fd970a54102"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/common/simd/avx2/avx2.h",
+      "sha256": "daa5a95f2134a2296b96dc473b488df8a92bb3c25ae912f31ac27e10615c4070"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/numpy/numpy/v2.5.4/numpy/_core/src/umath/loops_utils.h.src",
+      "sha256": "ed85d5b99f0b457cb7a316bf8c4acb884034bbbb81a89c5cedb62be80bf7c4f8"
+    }
+  ],
+  "corrected_candidate": {
+    "commit": "b317f6d",
+    "cases": 8332,
+    "differences": 1872,
+    "report_sha256": "9619a21a3d42e5d7016b981878b3aa20faf41be5a64b9ee85ac771961d7b0da2"
+  },
+  "limitations": [
+    "Direct FixedLocator source method remains unmodified pending object/subclass/noninteger-bin contracts.",
+    "Verified source loop profiles are pinned NumPy 2.5.4 X86_V3 and baseline(X86_V2) on Windows.",
+    "Whole Figure scheduling, source cutover and capability/resource/performance acceptance remain open."
+  ]
+}

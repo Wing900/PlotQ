@@ -17,17 +17,19 @@ source identities recorded in their own manifests, not subsequent commits.
 
 ## Current verified integration checkpoint
 
-The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `9219d68`. Its empty-viewport box-aspect repair passes 144 frozen
-official empty-box cases, 160 existing aspect cases, 96 existing 3D aspect cases,
-the mixed lifecycle and all five mixed-view guards; CPU-only compilation passes.
-`native-empty-aspect-integration-acceptance.json` records the artifact identity.
-The preceding `6dc8386` immutable scene geometry checkpoint has 60 focused
-checks and 52 exact GPU frames (20,562,384 pixels), recorded separately in
-`native-scene-owned-integration-acceptance.json`. Its initial mixed empty-viewport
-failure is closed by `9219d68`; all historical logs retain their source identity.
-The earlier camera/layout/axes and continuous autoscale reports remain valid for
-the source checkpoints named within them.
+The latest accepted source facade remains gx.18 (`30aba16`) with the native
+render wheel from `8ad416a`, validated by `f76d2b3` (identical runtime sources).
+The complex fixed-location provider passes 35,016 official comparisons across
+two process profiles, 3 axis/alias checks, 31 GPU product/lifecycle checks and
+CPU-only compilation. `native-fixed-complex-integration-acceptance.json` records
+its identity and the initial failed candidate. Direct FixedLocator source
+activation remains pending; this checkpoint fixes the shared provider.
+The preceding `9219d68` empty-box repair retains its 400 official aspect cases
+and mixed-view lifecycle/guard evidence in
+`native-empty-aspect-integration-acceptance.json`. The preceding `6dc8386`
+immutable scene geometry checkpoint retains its 60 focused checks and 52 exact
+GPU frames (20,562,384 pixels) in its own acceptance report. Historical reports
+retain their original source and wheel identities.
 The earlier `b5cc326` camera
 checkpoint remains in `native-camera-input-integration-acceptance.json`, with
 its 25 checks and 32 exact GPU pixel comparisons.
@@ -919,3 +921,21 @@ object callback behavior also still needs its own contract before activation.
 `native-fixed-locator-direct-audit.json` records concrete expected/actual bytes,
 warning sequences, alias/readonly state and the observed provider/binary hashes.
 This is failing capability evidence, not an accepted direct-entrypoint cutover.
+
+## Typed complex fixed selection and warning boundaries
+
+`8ad416a` closes the imaginary-component loss described in the pending direct
+FixedLocator audit. Its core reduction follows the pinned scalar/SIMD arithmetic
+semantics, while an ephemeral bridge continuation retains actual array views
+across warning callbacks. The existing Axis declaration adapter shares the
+provider. No-bin identity, readonly/endian/unaligned/negative-stride storage,
+Windows long-complex scalar loops, warning exceptions and callback replacement
+of mutable declarations have independent official comparisons.
+
+The clean wheel passes 17,364 selection cases and 144 warning cases in each of
+the two pinned CPU process profiles, plus 3 axis/alias and 31 real GPU product
+checks. CPU-only compilation passes without warnings. Clippy retains the same
+31 unchanged-file warnings. The first hypot-only candidate's 1,872 differences
+remain documented; tolerances were not relaxed. The standalone source method
+still needs object/subclass/noninteger-bin contracts before activation. This
+component result does not close C2/C7 scheduling, full cutover or C8/C9 gates.
