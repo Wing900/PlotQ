@@ -131,6 +131,8 @@ pub enum FigureInputError {
     DuplicateConsumption,
     /// One owner appears more than once in an atomic input batch.
     DuplicateUpdate,
+    /// Scene primitive batch cannot produce complete owned input.
+    SceneGeometry(super::scene_geometry::SceneGeometryError),
 }
 
 impl std::fmt::Display for FigureInputError {

@@ -114,7 +114,45 @@ impl FigureRenderer {
         // All Python parsing and semantic validation precede GPU frame encoding.
         let mut sources = Vec::new();
         for entry in entries.iter() {
-            let d = entry.clone();
+            if let crate::composition::FrameEntry::Scene { id, clip: clipping } = entry {
+                let index = u32::try_from(scene_payloads.len()).map_err(value)?;
+                let mut parsed = crate::scene3d::parse(
+                    *id,
+                    &candidate.inputs,
+                    &candidate.scene_commands,
+                    [self.width, self.height],
+                    self.dpi,
+                    u32::try_from(labels.len()).map_err(value)?,
+                    crate::text_authority::borrow_text(&self.text)?.service_mut()?,
+                )?;
+                if let Some(consumed) = candidate.consumed.iter_mut().find(|c| c.id == parsed.id)
+                    && parsed.clip[2] > 0
+                    && parsed.clip[3] > 0
+                {
+                    consumed.domains = consumed.domains.union(parsed.consumed).union(
+                        matplotlib_gx_core::model::figure::Domains::one(
+                            matplotlib_gx_core::model::figure::Domain::Camera,
+                        ),
+                    );
+                }
+                items.push(FigureItem {
+                    primitive: FigurePrimitive::Scene3d(index),
+                    clip: *clipping,
+                });
+                for label in parsed.labels.drain(..) {
+                    items.push(FigureItem {
+                        primitive: FigurePrimitive::Text(label.id),
+                        clip: None,
+                    });
+                    labels.push(label);
+                }
+                scene_payloads.push(parsed);
+                continue;
+            }
+            let crate::composition::FrameEntry::Item(d) = entry else {
+                unreachable!()
+            };
+            let d = d.clone();
             let kind: String = required(&d, "kind")?.extract()?;
             let clipping = clip(&d)?;
             match kind.as_str() {
@@ -282,41 +320,7 @@ impl FigureRenderer {
                         clip: clipping,
                     });
                 }
-                "scene3d" => {
-                    let index = u32::try_from(scene_payloads.len()).map_err(value)?;
-                    let mut parsed = crate::scene3d::parse(
-                        &d,
-                        &candidate.inputs,
-                        &candidate.scene_commands,
-                        [self.width, self.height],
-                        self.dpi,
-                        u32::try_from(labels.len()).map_err(value)?,
-                        crate::text_authority::borrow_text(&self.text)?.service_mut()?,
-                    )?;
-                    if let Some(consumed) =
-                        candidate.consumed.iter_mut().find(|c| c.id == parsed.id)
-                        && parsed.clip[2] > 0
-                        && parsed.clip[3] > 0
-                    {
-                        consumed.domains = consumed.domains.union(parsed.layout_consumed).union(
-                            matplotlib_gx_core::model::figure::Domains::one(
-                                matplotlib_gx_core::model::figure::Domain::Camera,
-                            ),
-                        );
-                    }
-                    items.push(FigureItem {
-                        primitive: FigurePrimitive::Scene3d(index),
-                        clip: clipping,
-                    });
-                    for label in parsed.labels.drain(..) {
-                        items.push(FigureItem {
-                            primitive: FigurePrimitive::Text(label.id),
-                            clip: None,
-                        });
-                        labels.push(label);
-                    }
-                    scene_payloads.push(parsed);
-                }
+                "scene3d" => return Err(value("scene kind changed after input capture")),
                 "scientific_text" => {
                     let parsed = self
                         .parse_scientific_labels(&d, u32::try_from(labels.len()).map_err(value)?)?;

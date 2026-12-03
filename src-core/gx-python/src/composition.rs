@@ -42,7 +42,39 @@ pub(crate) struct Candidate {
 
 pub(crate) struct Decoded<'py> {
     pub candidate: Candidate,
-    pub entries: Vec<Bound<'py, PyDict>>,
+    pub entries: Vec<FrameEntry<'py>>,
+}
+
+#[derive(Clone)]
+pub(crate) enum FrameEntry<'py> {
+    Item(Bound<'py, PyDict>),
+    Scene {
+        id: ViewId,
+        clip: Option<matplotlib_gx_core::draw::clip::ClipRect>,
+    },
+}
+
+fn frame_items<'py>(
+    items: &Bound<'py, PyList>,
+    view: Option<ViewId>,
+) -> PyResult<Vec<FrameEntry<'py>>> {
+    items
+        .iter()
+        .map(|item| {
+            let item = item.cast_into::<PyDict>()?;
+            if required(&item, "kind")?.extract::<String>()? != "scene3d" {
+                return Ok(FrameEntry::Item(item));
+            }
+            let id = view_id(&required(&item, "view_id")?)?;
+            if Some(id) != view {
+                return Err(value("foreign scene view reference"));
+            }
+            Ok(FrameEntry::Scene {
+                id,
+                clip: crate::rendering::clip(&item)?,
+            })
+        })
+        .collect()
 }
 
 pub(crate) use crate::protocol::{id_tuple, view_id};
@@ -265,16 +297,11 @@ impl CompositionState {
             if total_items > MAX_ITEMS {
                 return Err(value("Figure item budget exceeded"));
             }
-            let mut scenes = 0;
-            for item in items.iter() {
-                let item = item.cast_into::<PyDict>()?;
-                if required(&item, "kind")?.extract::<String>()? == "scene3d" {
-                    if view_id(&required(&item, "view_id")?)? != id {
-                        return Err(value("foreign scene view reference"));
-                    }
-                    scenes += 1;
-                }
-            }
+            let owned_items = frame_items(&items, Some(id))?;
+            let scenes = owned_items
+                .iter()
+                .filter(|item| matches!(item, FrameEntry::Scene { .. }))
+                .count();
             let viewport = rect(&required(&d, "viewport")?)?;
             let expected = usize::from(
                 kind_ == ViewKind::Scene3d && viewport.width > 0.0 && viewport.height > 0.0,
@@ -292,7 +319,7 @@ impl CompositionState {
                     ViewContent::Cartesian2d(&indices[index])
                 },
             });
-            payloads.push(items);
+            payloads.push(owned_items);
         }
         let mut decorations = Vec::with_capacity(decoration_list.len());
         for entry in decoration_list.iter() {
@@ -303,7 +330,7 @@ impl CompositionState {
             if total_items > MAX_ITEMS {
                 return Err(value("Figure item budget exceeded"));
             }
-            decorations.push(items);
+            decorations.push(frame_items(&items, None)?);
         }
         let decoration_indices: Vec<_> = (0..decorations.len()).collect();
         let mut order = Vec::with_capacity(order_list.len());
@@ -374,20 +401,16 @@ impl CompositionState {
                 return Err(value("expanded Figure item budget exceeded"));
             }
             for entry in items.iter() {
-                let entry = entry.cast_into::<PyDict>()?;
-                if required(&entry, "kind")?.extract::<String>()? == "scene3d" {
+                if let FrameEntry::Scene { id, .. } = entry {
                     let PlanStep::View { scissor, .. } = step else {
                         return Err(value("scene node cannot be a Figure decoration"));
                     };
-                    let id = view_id(&required(&entry, "view_id")?)?;
                     scene_commands
-                        .get_mut(&id)
+                        .get_mut(id)
                         .ok_or_else(|| value("missing captured scene commands"))?
                         .clip = scissor.unwrap_or([0; 4]);
-                    entries.push(entry);
-                } else {
-                    entries.push(entry);
                 }
+                entries.push(entry.clone());
             }
         }
         let mut accepted_live = HashMap::new();

@@ -1,4 +1,4 @@
-//! Atomic receiver for partial 3D camera and layout declarations.
+//! Atomic receiver for partial 3D camera, layout and primitive declarations.
 use super::{
     Domain, Domains, FigureInputError, FigureInputs, InputUpdate, ViewId, cameras::CameraInput,
     declarations::Declaration,
@@ -14,10 +14,12 @@ pub struct SceneInputUpdate {
     pub camera: Option<CameraInput>,
     /// Layout intent, or None to retain the current layout.
     pub layout: Option<Arc<super::scene_layout::SceneLayoutInput>>,
+    /// Complete active order and primitive changes, or None to retain geometry.
+    pub geometry: Option<super::scene_geometry::SceneGeometryUpdate>,
 }
 
 impl FigureInputs<Declaration> {
-    /// Publish camera and layout changes at one input revision, preserving the
+    /// Publish scene input changes at one input revision, preserving the
     /// independent invalidation stamps of every unaffected view/domain.
     pub fn update_scene_inputs(
         &mut self,
@@ -35,7 +37,13 @@ impl FigureInputs<Declaration> {
         updates
             .try_reserve(declarations.len())
             .map_err(|_| FigureInputError::Allocation)?;
-        for SceneInputUpdate { id, camera, layout } in declarations {
+        for SceneInputUpdate {
+            id,
+            camera,
+            layout,
+            geometry,
+        } in declarations
+        {
             if !seen.insert(id) {
                 return Err(FigureInputError::DuplicateUpdate);
             }
@@ -53,7 +61,7 @@ impl FigureInputs<Declaration> {
                     .as_ref()
                     .is_some_and(|old| old.same_input(&camera))
             {
-                view.camera = Some(camera);
+                view.camera = Some(Arc::new(camera));
                 changes = changes.union(Domains::one(Domain::Camera));
             }
             if let Some(layout) = layout {
@@ -66,6 +74,15 @@ impl FigureInputs<Declaration> {
                 if changed != Domains::NONE {
                     view.scene_layout = Some(layout);
                 }
+                changes = changes.union(changed);
+            }
+            if let Some(geometry) = geometry {
+                let (geometry, changed) = super::scene_geometry::SceneGeometryInput::receive(
+                    view.scene_geometry.as_ref(),
+                    geometry,
+                )
+                .map_err(FigureInputError::SceneGeometry)?;
+                view.scene_geometry = Some(geometry);
                 changes = changes.union(changed);
             }
             if changes == Domains::NONE {

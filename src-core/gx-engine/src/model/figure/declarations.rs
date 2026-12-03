@@ -57,9 +57,11 @@ pub struct ViewDeclaration {
     /// Per-coordinate input summaries; 2D views leave Z empty.
     pub axes: [AxisData; 3],
     /// Owned render-camera declaration; absent until a 3D camera is supplied.
-    pub camera: Option<super::cameras::CameraInput>,
+    pub camera: Option<Arc<super::cameras::CameraInput>>,
     /// Owned 3D viewport and axis label inputs.
     pub scene_layout: Option<Arc<super::scene_layout::SceneLayoutInput>>,
+    /// Owned scene primitives, independent of GPU renderer lifetime.
+    pub scene_geometry: Option<Arc<super::scene_geometry::SceneGeometryInput>>,
 }
 
 impl ViewDeclaration {
@@ -70,6 +72,7 @@ impl ViewDeclaration {
             axes: std::array::from_fn(|_| AxisData::default()),
             camera: None,
             scene_layout: None,
+            scene_geometry: None,
         }
     }
 }

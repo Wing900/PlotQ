@@ -56,7 +56,8 @@ class CameraInputs(unittest.TestCase):
             pending = self.session.input_status(view)['pending']
             self.assertNotIn('camera', pending)
             self.assertNotIn('structure', pending)
-            self.assertIn('data', pending)
+            self.assertNotIn('data', pending)
+            self.assertIn('range', pending)
 
     def test_mutated_python_declaration_cannot_change_captured_camera(self):
         view, = self.session.allocate_views(['scene3d'])

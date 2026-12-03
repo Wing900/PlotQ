@@ -45,6 +45,9 @@ class Scene:
         self.snapshots = {}
         self.next_id = 1
         self.ids = {}
+        # Input receipt precedes GPU acceptance. Until commit, a later draw may
+        # undo a received change and must redeclare the complete desired input.
+        self.unaccepted_geometry = False
 
     def prepare(self, figure, renderer):
         return self.prepare_axes(validate_figure(figure), renderer)
@@ -91,8 +94,9 @@ class Scene:
                 self.next_id += 1
             else:
                 identity = old[0]
-            if previous is None or snap.xyz is not previous.xyz or old[1] != style:
-                geometry = None if kind == 'line' and previous is not None and snap.xyz is previous.xyz else snap.xyz
+            if self.unaccepted_geometry or previous is None or snap.xyz is not previous.xyz or old[1] != style:
+                geometry = None if (not self.unaccepted_geometry and kind == 'line'
+                                    and previous is not None and snap.xyz is previous.xyz) else snap.xyz
                 changes.append(dict(id=identity, kind=kind, xyz=geometry, color=snap.color, **payload))
             snapshots[artist], identities[artist] = snap, (identity, style)
             active.append(identity)
@@ -115,10 +119,14 @@ class Scene:
                            viewport_input=dict(axes=tuple(ax.bbox.extents), projected=tuple(ax._viewLim.extents)),
                            axes_decorations=dict(enabled=enabled, labels=labels),
                            active=active, changes=changes)
+        # Keep the journal set across failures in this view or any later view.
+        # It contains no source copies and stable/camera-only frames leave it idle.
+        self.unaccepted_geometry |= bool(changes) or active != [row[0] for row in self.ids.values()]
         return description, (snapshots, identities, ax)
 
     def commit(self, pending, query):
         self.snapshots, self.ids, ax = pending
+        self.unaccepted_geometry = False
         # Boundary conversion of native query arrays; no matrix solve occurs here.
         ax.M = np.asarray(query['matrix'], dtype=np.float64)
         ax.invM = np.asarray(query['inverse_matrix'], dtype=np.float64)
@@ -127,3 +135,4 @@ class Scene:
     def close(self):
         self.snapshots.clear()
         self.ids.clear()
+        self.unaccepted_geometry = False

@@ -60,6 +60,7 @@ impl FigureInputs<Declaration> {
                     id,
                     camera: Some(camera),
                     layout: None,
+                    geometry: None,
                 }),
         )
     }
@@ -69,9 +70,11 @@ impl FigureSnapshot<Declaration> {
     /// Retrieve the exact owned camera used by this solve transaction.
     pub fn camera_input(&self, id: ViewId) -> Result<CameraInput, FigureInputError> {
         match self.get(id).map(|entry| entry.input()) {
-            Some(Declaration::View(view)) if view.kind == ViewKind::Scene3d => {
-                view.camera.ok_or(FigureInputError::Identity(id))
-            }
+            Some(Declaration::View(view)) if view.kind == ViewKind::Scene3d => view
+                .camera
+                .as_deref()
+                .copied()
+                .ok_or(FigureInputError::Identity(id)),
             _ => Err(FigureInputError::Identity(id)),
         }
     }

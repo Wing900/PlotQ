@@ -1,14 +1,10 @@
-//! Owned NumPy → scene descriptors. Python never enters the native render core.
+//! Solve scene snapshots and adapt native products to one render transaction.
 use crate::rendering::FigureRenderer;
 use matplotlib_gx_core::{
-    render::{
-        Mesh3dVertex, Scatter3dPoint,
-        backends::scene3d::Scene3dChange,
-        primitives::stroke::{LineAppearance, LineCap, LineJoin, projected3d::Stroke3dStyle},
-    },
+    model::figure::{Domain, Domains, declarations::Declaration},
+    render::backends::scene3d::Scene3dChange,
     solve::camera3d::Camera3dRequest,
 };
-use numpy::{PyReadonlyArray1, PyReadonlyArray2};
 use pyo3::{
     exceptions::PyValueError,
     prelude::*,
@@ -21,20 +17,6 @@ fn get<'py>(d: &Bound<'py, PyDict>, key: &str) -> PyResult<Bound<'py, PyAny>> {
     d.get_item(key)?
         .ok_or_else(|| err(format!("missing {key}")))
 }
-fn xyz(d: &Bound<'_, PyDict>) -> PyResult<Vec<[f64; 3]>> {
-    let value = get(d, "xyz")?;
-    let array: PyReadonlyArray2<'_, f64> = value.extract()?;
-    let view = array.as_array();
-    if view.ncols() != 3 {
-        return Err(err("expected XYZ shape (N,3)"));
-    }
-    Ok(view
-        .rows()
-        .into_iter()
-        .map(|r| [r[0], r[1], r[2]])
-        .collect())
-}
-
 pub(crate) struct ParsedScene {
     pub id: matplotlib_gx_core::render::chart::composition::ViewId,
     pub camera: Camera3dRequest,
@@ -44,10 +26,10 @@ pub(crate) struct ParsedScene {
     pub active: Vec<u64>,
     pub labels: Vec<matplotlib_gx_core::render::primitives::text::resident::OverlayLabel>,
     pub query: crate::scene3d_decorations::CameraQuery3d,
-    pub layout_consumed: matplotlib_gx_core::model::figure::Domains,
+    pub consumed: matplotlib_gx_core::model::figure::Domains,
 }
 pub(crate) fn parse(
-    entry: &Bound<'_, PyDict>,
+    id: matplotlib_gx_core::model::figure::ViewId,
     inputs: &matplotlib_gx_core::model::figure::FigureSnapshot<
         matplotlib_gx_core::model::figure::declarations::Declaration,
     >,
@@ -60,8 +42,6 @@ pub(crate) fn parse(
     first_label: u32,
     service: &mut matplotlib_gx_core::text::TextService,
 ) -> PyResult<ParsedScene> {
-    let id = crate::composition::view_id(&get(entry, "view_id")?)?;
-    let description = get(entry, "scene")?.cast_into::<PyDict>()?;
     let camera = inputs.camera_input(id).map_err(err)?;
     let request = camera.request;
     let decoration = crate::scene3d_decorations::solve(
@@ -77,80 +57,26 @@ pub(crate) fn parse(
     )?;
     let bounds = decoration.bounds;
     let clip = decoration.clip;
-    let mut active: Vec<u64> = get(&description, "active")?.extract()?;
+    let geometry = match inputs.get(id).map(|entry| entry.input()) {
+        Some(Declaration::View(view)) => view.scene_geometry.as_ref(),
+        _ => None,
+    }
+    .ok_or_else(|| err("missing owned scene geometry"))?;
+    let mut active = geometry.active().to_vec();
     if decoration.axes_enabled {
         active.insert(0, 0);
     }
-
     let mut changes = Vec::new();
-    for entry in get(&description, "changes")?.cast_into::<PyList>()?.iter() {
-        let d = entry.cast_into::<PyDict>()?;
-        let id = get(&d, "id")?.extract()?;
-        let kind: String = get(&d, "kind")?.extract()?;
-        let points = if get(&d, "xyz")?.is_none() {
-            None
-        } else {
-            Some(xyz(&d)?)
-        };
-        let color: [f32; 4] = get(&d, "color")?.extract()?;
-        if color[3] != 1.
-            || !color
-                .into_iter()
-                .all(|v| v.is_finite() && (0.0..=1.0).contains(&v))
-        {
-            return Err(err("scene requires opaque finite RGBA"));
-        }
-        changes.push(match kind.as_str() {
-            "line" => Scene3dChange::Line {
-                id,
-                points,
-                style: Stroke3dStyle {
-                    width_px: get(&d, "width")?.extract()?,
-                    rgb_srgb: [color[0], color[1], color[2]],
-                    appearance: LineAppearance {
-                        cap: match get(&d, "cap")?.extract::<String>()?.as_str() {
-                            "butt" => LineCap::Butt,
-                            "round" => LineCap::Round,
-                            "projecting" => LineCap::Square,
-                            _ => return Err(err("unsupported cap")),
-                        },
-                        join: match get(&d, "join")?.extract::<String>()?.as_str() {
-                            "miter" => LineJoin::Miter,
-                            "round" => LineJoin::Round,
-                            "bevel" => LineJoin::Bevel,
-                            _ => return Err(err("unsupported join")),
-                        },
-                        ..Default::default()
-                    },
-                    projected_bounds: [[-0.125, 0.125]; 2],
-                },
-            },
-            "scatter" => Scene3dChange::Scatter {
-                id,
-                points: points
-                    .ok_or_else(|| err("missing scatter geometry"))?
-                    .into_iter()
-                    .map(|xyz| Scatter3dPoint { xyz, rgba: color })
-                    .collect(),
-                diameter: get(&d, "diameter")?.extract()?,
-            },
-            "mesh" => {
-                let indices_value = get(&d, "indices")?;
-                let indices: PyReadonlyArray1<'_, u32> = indices_value.extract()?;
-                Scene3dChange::Mesh {
-                    id,
-                    vertices: points
-                        .ok_or_else(|| err("missing mesh geometry"))?
-                        .into_iter()
-                        .map(|xyz| Mesh3dVertex {
-                            xyz,
-                            rgb: [color[0], color[1], color[2]],
-                        })
-                        .collect(),
-                    indices: indices.as_array().iter().copied().collect(),
-                }
-            }
-            _ => return Err(err("unsupported scene primitive")),
+    changes
+        .try_reserve(geometry.active().len() + usize::from(decoration.axes_enabled))
+        .map_err(err)?;
+    for &id in geometry.active() {
+        changes.push(Scene3dChange::Input {
+            id,
+            input: geometry
+                .primitive(id)
+                .ok_or_else(|| err("missing owned primitive"))?
+                .clone(),
         });
     }
     if let Some(triad) = decoration.triad {
@@ -165,7 +91,10 @@ pub(crate) fn parse(
         active,
         labels: decoration.labels,
         query: decoration.query,
-        layout_consumed: decoration.consumed,
+        consumed: decoration
+            .consumed
+            .union(Domains::one(Domain::Data))
+            .union(Domains::one(Domain::Style)),
     })
 }
 impl FigureRenderer {

@@ -131,11 +131,11 @@ impl<'a> Scene3dBatch<'a> {
                 continue;
             }
             let camera_changed = scene.camera_stamp != Some(view.stamp);
-            for (&id, object) in &mut scene.objects {
+            for (&id, resident) in &mut scene.objects {
                 if !camera_changed && !dirty.contains(&id) {
                     continue;
                 }
-                match object {
+                match &mut resident.resource {
                     Object::Line { source, .. } => {
                         source
                             .stage_camera(uploads, token, &view.camera, 1e-5)
@@ -166,7 +166,7 @@ impl<'a> Scene3dBatch<'a> {
                 continue;
             };
             for id in &pending.compute {
-                if let Object::Line { source, draw, .. } = &view.input.scene.objects[id] {
+                if let Object::Line { source, draw, .. } = &view.input.scene.objects[id].resource {
                     source.encode(&view.input.scene.projection, encoder);
                     draw.encode_compaction(encoder);
                 }
@@ -214,7 +214,7 @@ impl<'a> Scene3dBatch<'a> {
             });
             pass.set_scissor_rect(x, y, width, height);
             for id in view.input.frame.active {
-                if let Object::Mesh(mesh) = &scene.objects[id] {
+                if let Object::Mesh(mesh) = &scene.objects[id].resource {
                     mesh.draw(&scene.mesh, &mut pass);
                 }
             }
@@ -227,7 +227,7 @@ impl<'a> Scene3dBatch<'a> {
             });
             pass.set_scissor_rect(x, y, width, height);
             for id in view.input.frame.active {
-                match &scene.objects[id] {
+                match &scene.objects[id].resource {
                     Object::Line { draw, .. } => draw.draw(&mut pass),
                     Object::Scatter(scatter) => scatter.draw(&scene.scatter, &mut pass),
                     Object::Mesh(_) => {}
@@ -267,8 +267,8 @@ impl Drop for Scene3dBatch<'_> {
             }
             scene.objects.extend(pending.delta.previous);
             scene.camera_stamp = None;
-            for object in scene.objects.values_mut() {
-                if let Object::Scatter(scatter) = object {
+            for resident in scene.objects.values_mut() {
+                if let Object::Scatter(scatter) = &mut resident.resource {
                     scatter.abort_frame();
                 }
             }

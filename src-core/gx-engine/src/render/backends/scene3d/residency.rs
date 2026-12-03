@@ -2,19 +2,23 @@
 use super::*;
 
 impl Scene3d {
-    fn line(
+    pub(super) fn line(
         &self,
         renderer: &OffscreenRenderer,
         id: u64,
-        points: Option<Vec<[f64; 3]>>,
+        points: Option<&[[f64; 3]]>,
         style: Stroke3dStyle,
         axes: Option<Axes3dInput>,
     ) -> Result<(Object, u64), RenderError> {
         let (source, bytes) = if let Some(points) = points {
-            let source = ResidentSegments::new(&renderer.device, &self.projection, &points)
+            let source = ResidentSegments::new(&renderer.device, &self.projection, points)
                 .map_err(|e| error(format!("{e:?}")))?;
             (Arc::new(source), points.len() as u64 * 16)
-        } else if let Some(Object::Line { source, .. }) = self.objects.get(&id) {
+        } else if let Some(ResidentObject {
+            resource: Object::Line { source, .. },
+            ..
+        }) = self.objects.get(&id)
+        {
             (source.clone(), 0)
         } else {
             return Err(error("missing line geometry"));
@@ -35,7 +39,7 @@ impl Scene3d {
                 source,
                 draw,
                 style,
-                axes,
+                axes: axes.map(Arc::new),
             },
             bytes,
         ))
@@ -79,7 +83,8 @@ impl Scene3d {
         };
         for change in changes {
             let id = match &change {
-                Scene3dChange::Axes { id, .. }
+                Scene3dChange::Input { id, .. }
+                | Scene3dChange::Axes { id, .. }
                 | Scene3dChange::Line { id, .. }
                 | Scene3dChange::Scatter { id, .. }
                 | Scene3dChange::Mesh { id, .. } => *id,
@@ -87,10 +92,31 @@ impl Scene3d {
             if !ids.contains(&id) || !seen.insert(id) {
                 return Err(error("invalid scene replacement identity"));
             }
+            let source_input = match &change {
+                Scene3dChange::Input { input, .. } => Some(input.clone()),
+                _ => None,
+            };
             let (id, object) = match change {
+                Scene3dChange::Input { id, input } => {
+                    if self
+                        .objects
+                        .get(&id)
+                        .and_then(|r| r.input.as_ref())
+                        .is_some_and(|old| Arc::ptr_eq(old, &input))
+                    {
+                        continue;
+                    }
+                    let (object, uploaded) = self.input(renderer, id, &input)?;
+                    bytes += uploaded;
+                    (id, object)
+                }
                 Scene3dChange::Axes { id, input } => {
-                    if let Some(Object::Line {
-                        axes: Some(old), ..
+                    if let Some(ResidentObject {
+                        resource:
+                            Object::Line {
+                                axes: Some(old), ..
+                            },
+                        ..
                     }) = self.objects.get(&id)
                         && old.same_input(input)
                     {
@@ -99,7 +125,7 @@ impl Scene3d {
                     let (object, uploaded) = self.line(
                         renderer,
                         id,
-                        Some(input.points()),
+                        Some(&input.points()),
                         input.style(),
                         Some(input),
                     )?;
@@ -107,7 +133,8 @@ impl Scene3d {
                     (id, object)
                 }
                 Scene3dChange::Line { id, points, style } => {
-                    let (object, uploaded) = self.line(renderer, id, points, style, None)?;
+                    let (object, uploaded) =
+                        self.line(renderer, id, points.as_deref(), style, None)?;
                     bytes += uploaded;
                     (id, object)
                 }
@@ -116,30 +143,27 @@ impl Scene3d {
                     points,
                     diameter,
                 } => {
-                    let object = ResidentScatter::new(
-                        &renderer.device,
-                        &self.scatter,
-                        &points,
-                        diameter,
-                        true,
-                    )
-                    .map_err(error)?;
-                    bytes += points.len() as u64 * 32;
-                    (id, Object::Scatter(Box::new(object)))
+                    let (object, uploaded) = self.scatter(renderer, &points, diameter)?;
+                    bytes += uploaded;
+                    (id, object)
                 }
                 Scene3dChange::Mesh {
                     id,
                     vertices,
                     indices,
                 } => {
-                    let object =
-                        ResidentMesh::new(&renderer.device, &self.mesh, &vertices, &indices)
-                            .map_err(error)?;
-                    bytes += vertices.len() as u64 * 24 + indices.len() as u64 * 4;
-                    (id, Object::Mesh(object))
+                    let (object, uploaded) = self.mesh(renderer, &vertices, &indices)?;
+                    bytes += uploaded;
+                    (id, object)
                 }
             };
-            pending.insert(id, object);
+            pending.insert(
+                id,
+                ResidentObject {
+                    resource: object,
+                    input: source_input,
+                },
+            );
         }
         if ids
             .iter()
@@ -152,7 +176,7 @@ impl Scene3d {
         let previous_size = self.size;
         let mut adapters = Vec::new();
         if resized {
-            for (&id, object) in &self.objects {
+            for (&id, resident) in &self.objects {
                 if ids.contains(&id)
                     && !pending.contains_key(&id)
                     && let Object::Line {
@@ -160,21 +184,24 @@ impl Scene3d {
                         style,
                         axes,
                         ..
-                    } = object
+                    } = &resident.resource
                 {
                     adapters.push((
                         id,
-                        Object::Line {
-                            source: source.clone(),
-                            style: *style,
-                            axes: *axes,
-                            draw: ProjectedStroke3d::new(
-                                &renderer.device,
-                                &self.stroke,
-                                source,
-                                target,
-                                *style,
-                            )?,
+                        ResidentObject {
+                            resource: Object::Line {
+                                source: source.clone(),
+                                style: *style,
+                                axes: axes.clone(),
+                                draw: ProjectedStroke3d::new(
+                                    &renderer.device,
+                                    &self.stroke,
+                                    source,
+                                    target,
+                                    *style,
+                                )?,
+                            },
+                            input: resident.input.clone(),
                         },
                     ));
                 }

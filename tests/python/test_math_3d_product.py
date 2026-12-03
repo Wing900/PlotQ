@@ -203,6 +203,38 @@ class Standard3D(unittest.TestCase):
         line.set_data_3d(values,values,values)
         np.testing.assert_array_equal(original,self.pixels(fig))
 
+    def test_received_input_undo_survives_later_view_failures(self):
+        fig = plt.figure(figsize=(6, 4), dpi=100)
+        first = fig.add_subplot(121, projection='3d')
+        last = fig.add_subplot(122, projection='3d')
+        lines = []
+        for ax in (first, last):
+            ax.set(xlim=(-2, 2), ylim=(-2, 2), zlim=(-2, 2))
+            ax.set_axis_off()
+            lines.append(ax.plot([0., 1.], [0., 1.], [0., 1.], color='red')[0])
+        a, b = lines
+        baseline = self.pixels(fig)
+        a.set_data_3d([0., 1e100], [0., 1.], [0., 1.])
+        with self.assertRaisesRegex(RuntimeError, 'Precision'):
+            fig.canvas.draw()
+        a.set_data_3d([0., 1.], [0., 1.], [0., 1.])
+        b.set_linestyle('--')  # Failure before input receipt must not lose the undo.
+        with self.assertRaises(UnsupportedProfileError):
+            fig.canvas.draw()
+        b.set_linestyle('-')
+        np.testing.assert_array_equal(self.pixels(fig), baseline)
+        a.set_visible(False)
+        b.set_data_3d([0., 1e100], [0., 1.], [0., 1.])
+        with self.assertRaisesRegex(RuntimeError, 'Precision'):
+            fig.canvas.draw()
+        np.testing.assert_array_equal(fig.canvas.buffer_rgba(), baseline)
+        a.set_visible(True)
+        b.set_data_3d([0., 1.], [0., 1.], [0., 1.])
+        np.testing.assert_array_equal(self.pixels(fig), baseline)
+        first.view_init(elev=20, azim=35)
+        fig.canvas.draw()
+        self.assertEqual(fig.canvas._gx_receipt['geometry_upload_bytes'], 0)
+
     def test_unsupported_styles_restore_last_frame(self):
         fig, ax = self.scene()
         line, = ax.plot([0,1],[0,1],[0,1])

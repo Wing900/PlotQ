@@ -1,4 +1,4 @@
-//! Receive immutable scene layout and camera input before frame solving.
+//! Receive immutable scene layout, camera and geometry before frame solving.
 use crate::{
     camera_protocol,
     figure_session::SharedFigure,
@@ -106,10 +106,13 @@ pub(crate) fn capture(
             let camera =
                 camera_protocol::camera_input(&required(&scene, "camera")?.cast_into::<PyDict>()?)?;
             let layout = layout(&scene, target)?;
+            let (geometry, count) = super::scene_geometry::receive(&scene, max_items - total)?;
+            total += count;
             updates.push(SceneInputUpdate {
                 id,
                 camera: Some(camera),
                 layout: Some(Arc::new(layout)),
+                geometry: Some(geometry),
             });
             commands.insert(id, SceneCommands { clip: [0; 4] });
         }

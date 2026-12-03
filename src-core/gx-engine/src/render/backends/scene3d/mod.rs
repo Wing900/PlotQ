@@ -20,6 +20,13 @@ use std::sync::Arc;
 
 /// Complete replacement for one changed object. Unchanged objects need no payload.
 pub enum Scene3dChange {
+    /// Complete Figure-owned primitive; stable input identity reuses residency.
+    Input {
+        /// Scene-local identity.
+        id: u64,
+        /// Immutable source and style, shared with the Figure snapshot.
+        input: Arc<crate::model::figure::scene_geometry::ScenePrimitive>,
+    },
     /// Native axes intent. Unchanged geometry/style retain the existing object.
     Axes {
         /// Scene-local identity.
@@ -62,16 +69,21 @@ enum Object {
         source: Arc<ResidentSegments>,
         draw: ProjectedStroke3d,
         style: Stroke3dStyle,
-        axes: Option<Axes3dInput>,
+        axes: Option<Arc<Axes3dInput>>,
     },
     Scatter(Box<ResidentScatter>),
     Mesh(ResidentMesh),
 }
 
+struct ResidentObject {
+    resource: Object,
+    input: Option<Arc<crate::model::figure::scene_geometry::ScenePrimitive>>,
+}
+
 struct SceneDelta {
     bytes: u64,
     replaced: Vec<u64>,
-    previous: HashMap<u64, Object>,
+    previous: HashMap<u64, ResidentObject>,
     previous_size: [u32; 2],
 }
 
@@ -82,7 +94,7 @@ pub struct Scene3d {
     stroke: Stroke3dPipeline,
     scatter: wgpu::RenderPipeline,
     mesh: wgpu::RenderPipeline,
-    objects: HashMap<u64, Object>,
+    objects: HashMap<u64, ResidentObject>,
     size: [u32; 2],
     camera_stamp: Option<CameraStamp>,
 }
@@ -119,6 +131,7 @@ pub struct Scene3dFrame<'a> {
 mod axes;
 pub use axes::Axes3dInput;
 mod frame;
+mod input;
 mod participant;
 mod pipelines;
 mod residency;

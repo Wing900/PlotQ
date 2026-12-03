@@ -8,6 +8,7 @@ mod types;
 pub use types::*;
 pub mod cameras;
 pub mod declarations;
+pub mod scene_geometry;
 pub mod scene_inputs;
 pub mod scene_layout;
 
