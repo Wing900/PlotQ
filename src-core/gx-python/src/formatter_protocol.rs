@@ -56,6 +56,9 @@ fn error(error: StageError) -> PyErr {
             "zero-size array to reduction operation maximum which has no identity",
         ),
         StageError::IntegerStorage => PyValueError::new_err("invalid integer storage"),
+        StageError::Environment(error) => {
+            pyo3::exceptions::PyRuntimeError::new_err(error.to_string())
+        }
     }
 }
 fn output<'py, T>(

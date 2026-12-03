@@ -1,0 +1,12 @@
+{
+  "files": {
+    "src-core/gx-engine/src/solve/axis/logit_selection/array.rs": "506db46d9cfebc46b945722672981fd96c309e76e3ab34b9602a1727d4ff6125",
+    "src-core/gx-engine/src/solve/axis/formatter_stages.rs": "47b677f36bbb826ff004888b972dcbdd0e5d1e00c5db6c7022187fe3263a372f",
+    "src-core/gx-python/src/formatter_protocol.rs": "84c030c80f8e51626159de7c5b6bb1260f7809cc62527ce564b8e6ee2e0f0f6b",
+    "src-core/gx-engine/examples/formatter_absolute_environment.rs": "2a10f4230abc53e3ed7b8f401768b093fd4f2f490bf4b6e62f29c0e2b123d913",
+    "tools/logit_environment_oracle.py": "cf79b99c3fd82e362f29cd60eff2243ce916e2666b409dab3077891acd5af6b8"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\absolute-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "5fa5642bc7216c7c27da0fe049dc48f62d7d54e9a005bf119e9eaffedb301070",
+  "native_sha256": "c479fd3c906e6eae6a608953179f7b4ecbc902548e9854ec6f7a5890dcbf57ff"
+}

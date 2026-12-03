@@ -86,6 +86,18 @@ pub fn decade(value: Value, scalar_absolute: bool) -> Stage<bool> {
 /// Continue a decade check after explicit user absolute-value conversion.
 /// Finite and zero guards apply to the original object before this operation.
 pub fn absolute_decade(absolute: f64, precision: Precision) -> Stage<bool> {
+    match matplotlib_gx_numeric_runtime::scoped_kernel::run(|| {
+        absolute_decade_inner(absolute, precision)
+    }) {
+        Ok((result, _)) => result,
+        Err(error) => Stage {
+            result: Err(super::formatter_stages::StageError::Environment(error)),
+            diagnostics: Vec::new(),
+        },
+    }
+}
+
+fn absolute_decade_inner(absolute: f64, precision: Precision) -> Stage<bool> {
     let working = if precision == Precision::F16 {
         Precision::F32
     } else {

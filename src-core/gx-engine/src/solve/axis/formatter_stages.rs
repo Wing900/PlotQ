@@ -20,6 +20,8 @@ pub enum StageError {
     EmptyMaximum,
     /// Unsupported integer storage declaration.
     IntegerStorage,
+    /// The pure numeric phase could not preserve its caller's floating environment.
+    Environment(matplotlib_gx_numeric_runtime::RuntimeError),
 }
 
 /// One pure numeric phase. The host publishes diagnostics before the result/error.
