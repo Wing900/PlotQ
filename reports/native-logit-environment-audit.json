@@ -1,0 +1,128 @@
+{
+  "source_commit": "6fe5e2c",
+  "cases": 24,
+  "accepted": false,
+  "capture": "Recorded console output before scoped-kernel edit; reproducer stored separately",
+  "rows": [
+    {
+      "case": "finite",
+      "mode": 0,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 1,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 2,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 3,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 4,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 5,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 6,
+      "status": 1
+    },
+    {
+      "case": "finite",
+      "mode": 7,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 0,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 1,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 2,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 3,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 4,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 5,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 6,
+      "status": 1
+    },
+    {
+      "case": "zero",
+      "mode": 7,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 0,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 1,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 2,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 3,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 4,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 5,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 6,
+      "status": 1
+    },
+    {
+      "case": "snan",
+      "mode": 7,
+      "status": 1
+    }
+  ]
+}

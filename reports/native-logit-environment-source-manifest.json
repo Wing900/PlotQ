@@ -1,0 +1,14 @@
+{
+  "files": {
+    "src-core/gx-numeric-runtime/native/scoped_kernel.c": "3b5d5e70ea2675b2fa2b2fe99299d314afbfae30f82b6f9dc78897fd9ac334fc",
+    "src-core/gx-numeric-runtime/src/scoped_kernel.rs": "ffb2d808cd9229946ffce05f2f76702d22bc4a8bd77699c2a0d72875d465d382",
+    "src-core/gx-numeric-runtime/src/lib.rs": "f33404f3d8fb13c548c2c1a85df8f940adfc47cb790375f3d6558b1936c968ca",
+    "src-core/gx-numeric-runtime/build.rs": "b2c80161e20b488e07e8c93eddeefd284d405ef15432f51e15d21e32569c5095",
+    "src-core/gx-engine/src/solve/axis/logit_selection/complex.rs": "eff4e77ba25c2e40e006bd4b37a5302d7c5084433124060355abbeba982d140c",
+    "src-core/gx-python/src/formatter_protocol/logit.rs": "e28a64de97c765ea107e00d08d936dacdb44489c84ebc9c175f25167509069bb",
+    "src-core/gx-engine/examples/logit_environment.rs": "04d592f66a71bdab376107766f69a0278810aea5c28ee370d9c7254642f4d4fb"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\guard-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "35271f7cbc1fec64cc1841d7d28085a520a18ba885389f6e4645ec5220c6306a",
+  "native_sha256": "c3767a6d7ef5f4ca651f4dad00b85520cabe03daec5cb394c208480380395d9d"
+}

@@ -51,6 +51,10 @@ fn arithmetic(
 
 /// Compute only source numeric intermediates; no owner state or labels are read.
 pub fn spacing(locations: &[Value], precision: Precision) -> Result<Spacing, RuntimeError> {
+    matplotlib_gx_numeric_runtime::scoped_kernel::run(|| spacing_inner(locations, precision))?.0
+}
+
+fn spacing_inner(locations: &[Value], precision: Precision) -> Result<Spacing, RuntimeError> {
     let one = Value {
         real: 1.,
         imaginary: 0.,
@@ -131,9 +135,24 @@ pub fn spacing(locations: &[Value], precision: Precision) -> Result<Spacing, Run
 ///
 /// NumPy complex scalar rich comparisons do not publish ufunc diagnostics.
 /// Calling the array comparison publisher here would add invalid warnings for NaNs.
-pub fn sorted(keys: &[Key], count: usize) -> Result<Sorted, logit_selection::SelectionError> {
+pub fn sorted(keys: &[Key], count: usize) -> Result<Sorted, SortError> {
+    matplotlib_gx_numeric_runtime::scoped_kernel::run(|| sorted_inner(keys, count))
+        .map_err(SortError::Environment)?
+        .0
+}
+
+/// Source index failures remain distinct from environment protection failures.
+#[derive(Debug)]
+pub enum SortError {
+    /// The current owner count exceeds the prepared keys.
+    Index,
+    /// The caller environment could not be saved or restored.
+    Environment(RuntimeError),
+}
+
+fn sorted_inner(keys: &[Key], count: usize) -> Result<Sorted, SortError> {
     if count > keys.len() {
-        return Err(logit_selection::SelectionError::Index);
+        return Err(SortError::Index);
     }
     let indices = logit_selection::sort_by(count, |a, b| {
         if a == b {

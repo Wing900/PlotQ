@@ -110,12 +110,19 @@ pub(super) fn query<'py>(d: &Bound<'py, PyDict>, stage: &str) -> PyResult<Bound<
                     keys,
                     required(d, "count")?.extract()?,
                 )
-                .map_err(|_| {
-                    PyIndexError::new_err(format!(
-                        "index {} is out of bounds for axis 0 with size {}",
-                        keys.len(),
-                        keys.len()
-                    ))
+                .map_err(|error| match error {
+                    matplotlib_gx_core::solve::axis::logit_complex::SortError::Index => {
+                        PyIndexError::new_err(format!(
+                            "index {} is out of bounds for axis 0 with size {}",
+                            keys.len(),
+                            keys.len()
+                        ))
+                    }
+                    matplotlib_gx_core::solve::axis::logit_complex::SortError::Environment(
+                        error,
+                    ) => pyo3::exceptions::PyRuntimeError::new_err(format!(
+                        "numeric environment: {error:?}"
+                    )),
                 })?;
                 let out = PyDict::new(d.py());
                 out.set_item(

@@ -8,6 +8,8 @@ fn main() {
     println!("cargo:rerun-if-changed=native/complex.c");
     println!("cargo:rerun-if-changed=native/complex_source.h");
     build.file("native/complex.c");
+    println!("cargo:rerun-if-changed=native/scoped_kernel.c");
+    build.file("native/scoped_kernel.c");
     println!("cargo:rerun-if-changed=native/test_environment.c");
     if std::env::var_os("CARGO_FEATURE_TEST_HOOKS").is_some() {
         build.file("native/test_environment.c");

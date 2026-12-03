@@ -1,12 +1,13 @@
 //! Isolated, safe batch interface to system libm with scoped floating status.
 //!
 //! Each operation evaluates once and restores the thread's original floating
-//! environment and errno. No callbacks or shared mutable state cross the FFI.
+//! environment and errno. No user callbacks or shared mutable state cross the FFI.
 pub mod complex;
 mod complex_ffi;
 #[cfg(test)]
 mod complex_tests;
 mod ffi;
+pub mod scoped_kernel;
 
 /// Native function selected through a checked, closed ABI enumeration.
 #[derive(Clone, Copy, Debug)]
