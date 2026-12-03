@@ -665,6 +665,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gx-app"
+version = "0.1.0"
+dependencies = [
+ "matplotlib-gx-core",
+ "winit",
+]
+
+[[package]]
 name = "gx-axis-ticks"
 version = "0.1.0"
 dependencies = [

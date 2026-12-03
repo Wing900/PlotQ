@@ -14,6 +14,7 @@
 - [对标 Agg 的绘制缺口](reports/agg-rendering-gaps.md)
 - [保留的结果与性能记录](reports/README.md)
 - [架构和模块](docx/02-architecture-and-modules.md)
+- [直接编写 Rust 的 gx-app 接口与开发计划](docs/gx-app.md)：独立 2D 保留绘制外壳，首个示例为单摆。
 
 ## 构建与验证入口
 
