@@ -66,3 +66,5 @@ pub mod fused;
 pub mod complex;
 
 pub mod complex_log;
+
+pub mod complex_power;

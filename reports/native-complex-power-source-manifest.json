@@ -1,0 +1,26 @@
+{
+  "files": {
+    "src-core/gx-engine/src/numeric/complex_power.rs": "e44b3d18afa5ba42d3bfed434c0d4cde3f6a84b0bd2b5c975b4cbe727a030acc",
+    "src-core/gx-engine/src/numeric/complex_power_reference.rs": "9d11404b22d646a64e42d93907a69474360d91dcf8753aff337a08abace1f6c1",
+    "src-core/gx-numeric-runtime/native/complex_power.c": "c2fb37cb3593e7bc998a5ffb9c1bbebd1889b9500a67fef608ee686eb8339f62",
+    "src-core/gx-numeric-runtime/src/complex_power.rs": "4e674d1a761d33b85ba03b1d5913a3817bc1fa6861cf776ea3c5863a52cfaf4c",
+    "src-core/gx-numeric-runtime/src/complex_power_ffi.rs": "099b4c0e233dc2d629ae821d958918524ed089d913dc05c2fdf22808c990eb2e",
+    "tools/complex_power_oracle.py": "fe34a347f9c3f6516a69292374dfa599513bf3be2d1bff8f902411d851946a68",
+    "reports/native-complex-power-upstream.json": "926073157d159b9b6c3efa622fdc20208b1bc2cd42093e6310378cec738fd4da",
+    "reports/native-complex-power-upstream-excerpt.c": "60d28fe7f5c03d82d7b282da0193c9c254c4630ae07db58be69cfa86de809359"
+  },
+  "shared_hunks": {
+    "src-core/gx-engine/src/numeric.rs": "pub mod complex_power; only",
+    "src-core/gx-numeric-runtime/src/lib.rs": "pub mod complex_power; mod complex_power_ffi; only",
+    "src-core/gx-numeric-runtime/build.rs": "complex_power.c rerun-if-changed and build.file only",
+    ".gitattributes": "three complex_power/complex-power reference/upstream entries only"
+  },
+  "checks": {
+    "strict_scalar_values_flags": 3036,
+    "combined_batches": 2,
+    "whole_environment_modes": 8,
+    "core_tests": 3,
+    "cpu_python_strict_clippy": "passed"
+  },
+  "not_in_batch": "All LUT bridge/array/stages/frontend/fixtures; numeric_storage enhancements remain separate."
+}

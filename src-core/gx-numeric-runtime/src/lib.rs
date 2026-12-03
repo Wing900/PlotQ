@@ -3,6 +3,8 @@
 //! Each operation evaluates once and restores the thread's original floating
 //! environment and errno. No user callbacks or shared mutable state cross the FFI.
 pub mod complex;
+pub mod complex_power;
+mod complex_power_ffi;
 mod complex_ffi;
 #[cfg(test)]
 mod complex_tests;

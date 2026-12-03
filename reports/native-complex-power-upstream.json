@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/numpy/numpy",
+  "tag": "v2.5.4",
+  "tag_object": "627ccd5805847ac16b1368f847109a818b356489",
+  "commit": "a3d0ef1df045b858e68115001fdabc930bb3b68c",
+  "source_path": "numpy/_core/src/npymath/npy_math_complex.c.src",
+  "source_url": "https://raw.githubusercontent.com/numpy/numpy/a3d0ef1df045b858e68115001fdabc930bb3b68c/numpy/_core/src/npymath/npy_math_complex.c.src",
+  "source_bytes": 52434,
+  "source_sha256": "fbbd6b0d44578fcad5e0bc45422b3d0b3dac9904ddabb031d63aa2f17b0d8865",
+  "source_git_blob": "72a7ae9b3f4ea7c5edccb9e64efd970214071bde",
+  "excerpt_path": "reports/native-complex-power-upstream-excerpt.c",
+  "excerpt_source_lines": [
+    [
+      1,
+      33
+    ],
+    [
+      80,
+      119
+    ],
+    [
+      427,
+      538
+    ]
+  ],
+  "excerpt_sha256": "60d28fe7f5c03d82d7b282da0193c9c254c4630ae07db58be69cfa86de809359",
+  "license_path": "src-core/gx-numeric-runtime/native/LICENSE-numpy-complex.txt",
+  "license_sha256": "1748752b90c4eef77f7d2440c4e793f2ecc54fa2efa17a411e3bf57dcf15e649",
+  "notices": "Retains the shared source introductory BSD notice; cmul/cdiv and npy_cpow integer shortcuts follow the pinned source. General powers use its system-cpow branch. No claim is made about the upstream wheel HAVE_CPOW build macro: this branch is supported by 3036 independent result-bit and flags comparisons on the fixed Windows baseline, and imports of cpow/cpowf were observed in that wheel.",
+  "tag_matches_commit_bytes": true
+}
