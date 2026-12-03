@@ -5,6 +5,7 @@
 //! This module owns no objects, revisions or cache; the Figure input transaction
 //! owns those lifetimes and publishes a solution only after frame acceptance.
 
+pub mod body;
 pub mod calendar;
 pub mod limits;
 pub mod margin_integer;

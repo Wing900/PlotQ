@@ -170,17 +170,31 @@ def autoscale_view(axes, tight=None, scalex=True, scaley=True):
         bounds = session.query_autoscale(dict(operation='sticky', limits=declared_limits(limits),
             values=raw_stickies, positive_only=axis.get_scale() == 'log'))['bounds']
         bounds = [None if v is None else raw_stickies.dtype.type(v) for v in bounds]
-        transform = inverse = None
-        if _scale(axis)['kind'] == 'user_transformed':
-            transform = axis.get_transform()
-            inverse = transform.inverted()
-        limits = limit_range(axis, limits, minpos, session)
-        limits = transformed_margin(axis, limits, margin, session, transform=transform, inverse=inverse)
-        clamped = session.query_autoscale(dict(operation='clamp', limits=declared_limits(limits), bounds=bounds))
-        limits = [bounds[i] if clamped['replaced'][i] else limits[i] for i in range(2)]
+        limits = finish_range(axis, limits, minpos, margin, bounds, session)
         if not axes._tight:
             limits = view_limits(axis, locator, limits, session)
         getattr(axes, 'set_'+name+'bound')(*limits)
+
+
+def finish_range(axis, limits, minpos, margin, bounds, session):
+    """Native continuous solve, with explicit transport for user transforms/dtypes."""
+    scale = _scale(axis)
+    if (scale['kind'] != 'user_transformed' and not isinstance(margin, np.ndarray)
+            and np.asanyarray(limits).dtype == np.dtype('float64')):
+        result = session.query_autoscale(dict(operation='solve_body',
+            limits=declared_limits(limits), scale=scale, minpos=minpos, margin=margin,
+            clip=getattr(axis.get_transform(), '_clip', False), bounds=bounds))
+        publish(result.get('diagnostics', ()))
+        values = np.asarray(result['limits'])
+        return [bounds[i] if result['replaced'][i] else values[i] for i in range(2)]
+    transform = inverse = None
+    if scale['kind'] == 'user_transformed':
+        transform = axis.get_transform()
+        inverse = transform.inverted()
+    limits = limit_range(axis, limits, minpos, session)
+    limits = transformed_margin(axis, limits, margin, session, transform=transform, inverse=inverse)
+    clamped = session.query_autoscale(dict(operation='clamp', limits=declared_limits(limits), bounds=bounds))
+    return [bounds[i] if clamped['replaced'][i] else limits[i] for i in range(2)]
 
 
 def autoscale_axis3d(axes, axis, v0, v1, minpos, margin, set_bound, tight):

@@ -246,31 +246,32 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
         "transform_margin" => {
             let scale =
                 crate::scale_protocol::scale(&required(d, "scale")?.cast_into::<PyDict>()?)?;
-            let raw = limits()?;
-            let clip: bool = required(d, "clip")?.extract()?;
-            let transformed = [
-                scale.forward_data(raw[0], clip).map_err(value)?,
-                scale.forward_data(raw[1], clip).map_err(value)?,
-            ];
-            let margin = scaled_margin_typed(
-                transformed,
+            let (result, margin) = matplotlib_gx_core::solve::range::body::transformed_margin(
+                scale,
+                limits()?,
                 required(d, "margin")?.extract()?,
-                Precision::F64,
-                Precision::F64,
-                true,
-            );
-            let skip: bool = required(d, "skip_nonfinite")?.extract()?;
-            let result = if skip && !margin.finite_delta {
-                raw
-            } else {
-                [
-                    scale.inverse_data(margin.limits[0]).map_err(value)?,
-                    scale.inverse_data(margin.limits[1]).map_err(value)?,
-                ]
-            };
+                required(d, "clip")?.extract()?,
+                required(d, "skip_nonfinite")?.extract()?,
+            )
+            .map_err(value)?;
             diagnostics(&output, &margin.diagnostics)?;
             output.set_item("limits", result)?;
             output.set_item("finite_delta", margin.finite_delta)?;
+        }
+        "solve_body" => {
+            let result = matplotlib_gx_core::solve::range::body::AutoscaleBody {
+                limits: limits()?,
+                scale: crate::scale_protocol::scale(&required(d, "scale")?.cast_into::<PyDict>()?)?,
+                minimum_positive: required(d, "minpos")?.extract()?,
+                margin: required(d, "margin")?.extract()?,
+                clip: required(d, "clip")?.extract()?,
+                sticky: required(d, "bounds")?.extract()?,
+            }
+            .solve()
+            .map_err(value)?;
+            diagnostics(&output, &result.diagnostics)?;
+            output.set_item("limits", result.limits)?;
+            output.set_item("replaced", result.sticky_replaced)?;
         }
         "clamp" => {
             let pair = limits()?;
