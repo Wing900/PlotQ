@@ -5,10 +5,15 @@ from . import _native
 
 def _update_entry(transform, key, operand, operation):
     """Capture the assignment target before evaluating its scalar operator."""
-    from .frontend.numeric_scalar_stages import operation as evaluate
+    from .frontend.numeric_scalar_stages import accepts, operation as evaluate
     matrix = transform._mtx
     current = matrix[key]
-    result = evaluate(current, operand, operation)
+    if type(current) in (bool, int, float, complex) and type(operand) in (bool, int, float, complex):
+        result = _native.numeric_builtin_binary(current, operand, operation)
+    elif accepts(current, operand):
+        result = evaluate(current, operand, operation)
+    else:
+        raise TypeError('affine mutation operand protocol still requires integration')
     matrix[key] = result
 
 

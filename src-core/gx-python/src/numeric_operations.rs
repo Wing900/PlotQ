@@ -1,5 +1,6 @@
 //! Pure numeric array query stages; Python publishes each returned source event.
 pub(crate) mod scalar;
+pub(crate) mod builtin;
 use crate::numeric_array::{self, Scalar};
 use matplotlib_gx_core::numeric::{
     Float16, Precision,

@@ -1,5 +1,46 @@
 //! Exact arithmetic over signed little-endian integer declarations.
 
+/// Negate a signed two's-complement declaration with one spare sign byte.
+pub fn negate_signed(input: &[u8]) -> Vec<u8> {
+    subtract_signed(&[0], input)
+}
+
+/// Add arbitrary signed declarations without narrowing to a machine integer.
+pub fn add_signed(left: &[u8], right: &[u8]) -> Vec<u8> {
+    subtract_signed(left, &negate_signed(right))
+}
+
+/// Multiply signed declarations through exact base-256 magnitudes.
+pub fn multiply_signed(left: &[u8], right: &[u8]) -> Vec<u8> {
+    let negative = |v: &[u8]| v.last().is_some_and(|b| b & 128 != 0);
+    let a = if negative(left) {
+        negate_signed(left)
+    } else {
+        left.to_vec()
+    };
+    let b = if negative(right) {
+        negate_signed(right)
+    } else {
+        right.to_vec()
+    };
+    let mut output = vec![0_u8; a.len() + b.len() + 1];
+    for (i, &a) in a.iter().enumerate() {
+        let mut carry = 0_u16;
+        for (j, &b) in b.iter().enumerate() {
+            let value = u16::from(a) * u16::from(b) + u16::from(output[i + j]) + carry;
+            output[i + j] = value as u8;
+            carry = value >> 8;
+        }
+        output[i + b.len()] = carry as u8;
+    }
+    if negative(left) != negative(right) {
+        negate_signed(&output)
+    } else {
+        // Reuse the shared canonical signed declaration codec.
+        subtract_signed(&output, &[0])
+    }
+}
+
 /// Subtract arbitrary signed two's-complement integers without a floating conversion.
 /// The returned canonical byte sequence retains one sign bit and represents zero as [0].
 pub fn subtract_signed(left: &[u8], right: &[u8]) -> Vec<u8> {
