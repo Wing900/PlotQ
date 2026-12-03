@@ -7,8 +7,12 @@ use matplotlib_gx_core::solve::{
 use pyo3::{
     exceptions::{PyAttributeError, PyOverflowError, PyValueError},
     prelude::*,
-    types::PyDict,
+    types::{PyDict, PyString},
 };
+
+use crate::date_locale_protocol::{NativeDateLocale, Resource};
+use matplotlib_gx_python_text::{code_points, from_code_points};
+use std::sync::Arc;
 
 fn rule(d: &Bound<'_, PyDict>) -> PyResult<TransitionRule> {
     let kind: String = required(d, "kind")?.extract()?;
@@ -29,8 +33,12 @@ fn rule(d: &Bound<'_, PyDict>) -> PyResult<TransitionRule> {
         at_seconds: required(d, "at_seconds")?.extract()?,
     })
 }
-fn zone(d: &Bound<'_, PyDict>) -> PyResult<ZoneTable> {
-    let offsets: Vec<(i64, i64, String)> = required(d, "offsets")?.extract()?;
+fn zone(d: &Bound<'_, PyDict>) -> PyResult<(ZoneTable, Vec<Vec<u32>>)> {
+    let offsets: Vec<(i64, i64, Bound<'_, PyString>)> = required(d, "offsets")?.extract()?;
+    let names = offsets
+        .iter()
+        .map(|(_, _, name)| code_points(name))
+        .collect::<PyResult<Vec<_>>>()?;
     let transitions: Vec<(i64, usize)> = required(d, "transitions")?.extract()?;
     let tail = required(d, "tail")?.cast_into::<PyDict>()?;
     let kind: String = required(&tail, "kind")?.extract()?;
@@ -48,10 +56,9 @@ fn zone(d: &Bound<'_, PyDict>) -> PyResult<ZoneTable> {
     ZoneTable::new(
         offsets
             .into_iter()
-            .map(|(microseconds, daylight_microseconds, name)| ZoneOffset {
+            .map(|(microseconds, daylight_microseconds, _name)| ZoneOffset {
                 microseconds,
                 daylight_microseconds,
-                name,
             })
             .collect(),
         required(d, "before")?.extract()?,
@@ -65,6 +72,7 @@ fn zone(d: &Bound<'_, PyDict>) -> PyResult<ZoneTable> {
         tail,
     )
     .and_then(|zone| zone.with_first_local_offset(first_local))
+    .map(|zone| (zone, names))
     .map_err(|e| value(format!("invalid timezone declaration: {e:?}")))
 }
 fn names<const N: usize>(d: &Bound<'_, PyDict>, key: &str) -> PyResult<[String; N]> {
@@ -88,12 +96,18 @@ fn locale(d: &Bound<'_, PyDict>) -> PyResult<date::format::DateLocale> {
     })
 }
 
+enum InputLocale {
+    Legacy(Box<date::format::DateLocale>),
+    Captured(Arc<Resource>),
+}
+
 /// Owned input resource reusable across direct and batched date queries.
 #[pyclass(frozen, module = "matplotlib_gx._native")]
 pub(crate) struct NativeDateInputs {
     zone: ZoneTable,
-    locale: date::format::DateLocale,
-    process_zones: [(String, String); 3],
+    zone_names: Vec<Vec<u32>>,
+    locale: InputLocale,
+    process_zones: [(Vec<u32>, Vec<u32>); 3],
     unknown_dst: bool,
 }
 #[pymethods]
@@ -102,45 +116,66 @@ impl NativeDateInputs {
     #[pyo3(signature=(zone_declaration, locale_declaration, process_zones, unknown_dst=false))]
     fn new(
         zone_declaration: &Bound<'_, PyDict>,
-        locale_declaration: &Bound<'_, PyDict>,
-        process_zones: Vec<(String, String)>,
+        locale_declaration: &Bound<'_, PyAny>,
+        process_zones: Vec<(Bound<'_, PyString>, Bound<'_, PyString>)>,
         unknown_dst: bool,
     ) -> PyResult<Self> {
+        let (zone, zone_names) = zone(zone_declaration)?;
         Ok(Self {
-            zone: zone(zone_declaration)?,
-            locale: locale(locale_declaration)?,
+            zone,
+            zone_names,
+            locale: if let Ok(resource) =
+                locale_declaration.extract::<PyRef<'_, NativeDateLocale>>()
+            {
+                InputLocale::Captured(Arc::clone(&resource.resource))
+            } else {
+                InputLocale::Legacy(Box::new(locale(locale_declaration.cast::<PyDict>()?)?))
+            },
             process_zones: process_zones
+                .into_iter()
+                .map(|(offset, name)| Ok((code_points(&offset)?, code_points(&name)?)))
+                .collect::<PyResult<Vec<_>>>()?
                 .try_into()
                 .map_err(|_| value("three process timezone states are required"))?,
             unknown_dst,
         })
     }
     #[pyo3(signature=(ordinal, epoch, pattern, usetex=false))]
-    fn format(&self, ordinal: f64, epoch: &str, pattern: &str, usetex: bool) -> PyResult<String> {
-        self.format_one(ordinal, epoch, pattern, usetex)
+    fn format<'py>(
+        &self,
+        py: Python<'py>,
+        ordinal: f64,
+        epoch: &str,
+        pattern: &Bound<'py, PyString>,
+        usetex: bool,
+    ) -> PyResult<Bound<'py, PyString>> {
+        self.format_one(py, ordinal, epoch, pattern, usetex)
     }
     #[pyo3(signature=(ordinals, epoch, pattern, usetex=false))]
-    fn format_many(
+    fn format_many<'py>(
         &self,
+        py: Python<'py>,
         ordinals: Vec<f64>,
         epoch: &str,
-        pattern: &str,
+        pattern: &Bound<'py, PyString>,
         usetex: bool,
-    ) -> PyResult<Vec<String>> {
+    ) -> PyResult<Vec<Bound<'py, PyString>>> {
         ordinals
             .into_iter()
-            .map(|ordinal| self.format_one(ordinal, epoch, pattern, usetex))
+            .map(|ordinal| self.format_one(py, ordinal, epoch, pattern, usetex))
             .collect()
     }
 }
+
 impl NativeDateInputs {
-    fn format_one(
+    fn format_one<'py>(
         &self,
+        py: Python<'py>,
         ordinal: f64,
         epoch: &str,
-        pattern: &str,
+        pattern: &Bound<'py, PyString>,
         usetex: bool,
-    ) -> PyResult<String> {
+    ) -> PyResult<Bound<'py, PyString>> {
         if ordinal.is_nan() {
             return Err(PyValueError::new_err("cannot convert float NaN to integer"));
         }
@@ -184,18 +219,40 @@ impl NativeDateInputs {
         } else {
             2
         };
-        let zone = date::format::DateZone {
-            microseconds: Some(offset.microseconds),
-            name: Some(&offset.name),
-            process_offset: &self.process_zones[process].0,
-            process_name: &self.process_zones[process].1,
+        let output = match &self.locale {
+            InputLocale::Captured(resource) => resource.format(
+                py,
+                local.parts,
+                &code_points(pattern)?,
+                date::format::DateZone::<[u32]> {
+                    microseconds: Some(offset.microseconds),
+                    name: Some(&self.zone_names[local.offset]),
+                    process_offset: &self.process_zones[process].0,
+                    process_name: &self.process_zones[process].1,
+                },
+                usetex,
+            )?,
+            InputLocale::Legacy(locale) => {
+                let process_offset = from_code_points(py, &self.process_zones[process].0)?;
+                let process_name = from_code_points(py, &self.process_zones[process].1)?;
+                let name = from_code_points(py, &self.zone_names[local.offset])?;
+                let zone = date::format::DateZone {
+                    microseconds: Some(offset.microseconds),
+                    name: Some(name.to_str()?),
+                    process_offset: process_offset.to_str()?,
+                    process_name: process_name.to_str()?,
+                };
+                let text =
+                    date::format::format_windows(pattern.to_str()?, local.parts, zone, locale)
+                        .map_err(value)?;
+                let text = if usetex {
+                    date::format::wrap_tex(&text)
+                } else {
+                    text
+                };
+                text.chars().map(u32::from).collect()
+            }
         };
-        let text = date::format::format_windows(pattern, local.parts, zone, &self.locale)
-            .map_err(value)?;
-        Ok(if usetex {
-            date::format::wrap_tex(&text)
-        } else {
-            text
-        })
+        from_code_points(py, &output)
     }
 }

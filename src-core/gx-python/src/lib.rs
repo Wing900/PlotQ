@@ -47,6 +47,7 @@ mod ticker_protocol;
 mod ticker_locator;
 mod formatter_protocol;
 mod date_protocol;
+mod date_locale_protocol;
 mod numeric_storage;
 mod numeric_assignment;
 mod numeric_array;
@@ -90,6 +91,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<color_mapping::ScalarMapping>()?;
     module.add_class::<color_table::ColorTable>()?;
     module.add_class::<date_protocol::NativeDateInputs>()?;
+    module.add_class::<date_locale_protocol::NativeDateLocale>()?;
     module.add_class::<figure_session::NativeFigureSession>()?;
     module.add_function(wrap_pyfunction!(ticker_protocol::ticker_query, module)?)?;
     #[cfg(feature = "text")]

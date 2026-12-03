@@ -1,0 +1,36 @@
+{
+  "files": {
+    "Cargo.lock": "0185d2728042d0bcdaa1cdab115e97b1ec47fc0f8fdf015fe2c60e97e87993d8",
+    "src-core/gx-python/Cargo.toml": "06534c4ced840336ba31aea2f4d63157b99dac582ab3794de374c0d8ee201520",
+    "src-core/gx-python/src/date_locale_protocol.rs": "a6a9b2b8628f36d242295b8ac84f9ba670771852afe872371af33d34f1ab93ed",
+    "src-core/gx-python/src/date_protocol.rs": "5e175804842d152ef5f64b11f73188877860381f8955cb2e1d02a1416db38ec5",
+    "src-core/gx-engine/src/solve/date/format.rs": "0e45917e6ab4f30e1f7ae986d6986a16dd14d48cc0b40899b403ac578d5ecde7",
+    "src-core/gx-engine/src/solve/date/timezone.rs": "19a0104fd8c906e153847bb197bff2a91eafa39c62bafaef2ab52f8b320b6ce6",
+    "src-core/gx-engine/src/solve/date/zoned_tests.rs": "6eea8faa8c07b3c7eada1afec6dfe64304b36cb3fb291bfed3f47f19de6c6c4a",
+    "python/matplotlib_gx/facade_dates.py": "c2f9ce3281aaf082084e56ce30a8ba46dfa457f0211cafbfdf3aa342393251aa",
+    "python/matplotlib_gx/_native.pyi": "6a830e51281e77e18a8abde337d02f8d83e2243c406bb86d603a7bdb8f9ec091",
+    "tools/date_locale_resource_oracle.py": "00261e84b914ee3be6d070f29fab410214412db9c6a138cd83695de881b67a0b",
+    "tools/date_locale_ordinals_oracle.py": "8b2b6f7744dc5fe7bd4754b7a14a390a572d46569c7920b9c6671353d7a05aed",
+    "tests/fixtures/date-locale-resource.json": "6487dc0154d86cfa93efc7c454e33e574c0f78e0eff37e9e486470cf3ab3b77c",
+    "tests/fixtures/date-locale-ordinals.json": "424ec9b4c032bf88e32d7dbae3ae9e2b23750bde6240b64fd9c9c0ac267f550a",
+    "tests/python/native_date_locale_resource.py": "6bbbf5dae3b012dd7d7ceb11531d4d6cd10544df84f27582880c4fdf81e896c5"
+  },
+  "shared_hunks": {
+    "src-core/gx-python/src/lib.rs": "mod date_locale_protocol; and NativeDateLocale class registration only; unrelated object modules and module reordering excluded"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-date-locale\\final-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "307609831b46ff6a1a7516594a3cc7d491d87cdce12460497c10a0b4ad5c21d9",
+  "native_sha256": "2f890d654e78961f3d9831943ecc684f9912b99f9b0c4cdff1f20d0e17be0c50",
+  "validation": {
+    "locale_calendar_cases": 24000,
+    "public_DateFormatter_ordinals": 12000,
+    "legacy_cases": 4752,
+    "batch_queries": 720,
+    "error_cases": 575,
+    "core_date_tests": 12,
+    "ownership_and_process_zone_tests": 3,
+    "process_zone_combinations": 90,
+    "cpu_no_default_strict_clippy": "passed"
+  },
+  "remaining": "Typed ordinal ingress, arbitrary epochs/custom tzinfo extension protocols, further locale families, public source activation and Figure input ownership are separate work."
+}

@@ -2,15 +2,14 @@
 use super::{DateError, DateParts, civil_parts};
 use crate::solve::range::calendar::civil_days;
 
-/// One named UTC offset, declared independently of a timestamp query.
+/// One UTC offset, declared independently of a timestamp query.
+/// Display labels belong to the calendar caller and are indexed by offset.
 #[derive(Debug, Clone)]
 pub struct ZoneOffset {
     /// Signed UTC offset in microseconds; strictly less than one day.
     pub microseconds: i64,
     /// Signed daylight-saving adjustment, including negative DST.
     pub daylight_microseconds: i64,
-    /// Display abbreviation from the resource.
-    pub name: String,
 }
 /// An explicit transition whose following interval uses the indexed offset.
 #[derive(Debug, Clone, Copy)]
@@ -461,10 +460,9 @@ mod tests {
                 reference
                     .offsets
                     .iter()
-                    .map(|&(microseconds, daylight_microseconds, name)| ZoneOffset {
+                    .map(|&(microseconds, daylight_microseconds, _name)| ZoneOffset {
                         microseconds,
                         daylight_microseconds,
-                        name: name.into(),
                     })
                     .collect(),
                 reference.before,
@@ -502,7 +500,7 @@ mod tests {
                     (
                         info.microseconds,
                         info.daylight_microseconds,
-                        info.name.as_str()
+                        reference.offsets[result.offset].2
                     ),
                     (offset, daylight, name),
                     "{}: {timestamp}",
@@ -517,7 +515,6 @@ mod tests {
         let offset = || ZoneOffset {
             microseconds: 0,
             daylight_microseconds: 0,
-            name: "UTC".into(),
         };
         assert!(ZoneTable::new(Vec::new(), 0, Vec::new(), ZoneTail::Offset(0)).is_err());
         assert!(
@@ -558,7 +555,6 @@ mod tests {
             vec![ZoneOffset {
                 microseconds: -1,
                 daylight_microseconds: 0,
-                name: "negative microsecond".into(),
             }],
             0,
             Vec::new(),

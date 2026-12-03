@@ -45,26 +45,37 @@ class DateZoneDeclaration(TypedDict):
     transitions: list[tuple[int, int]]
     tail: DateFixedTail | DateAnnualTail
 
-class DateLocaleDeclaration(TypedDict):
+class DateLocaleNames(TypedDict):
     abbreviated_weekdays: list[str]
     weekdays: list[str]
     abbreviated_months: list[str]
     months: list[str]
     periods: list[str]
+
+class DateLocaleDeclaration(DateLocaleNames):
     date: str
     time: str
     date_time: str
     long_date: str
     long_date_time: str
 
+class DateLocaleMetadata(DateLocaleNames):
+    probe_parts: list[list[int]]
+    probe_outputs: list[list[str]]
+
+class NativeDateLocale:
+    """Immutable locale bytes, charset snapshot and compiled calendar templates."""
+    def __init__(self, metadata: DateLocaleMetadata, ctype: str, time_code_page: int) -> None: ...
+    def format(self, fields: list[int], pattern: str, utc_offset: int | None = None, zone_name: str | None = None, process_offset: str | None = None, process_name: str | None = None, usetex: bool = False) -> str: ...
+
 class NativeDateInputs:
     """Immutable calendar input resource; caller owns revision and lifetime.
 
     Queries perform no host datetime/strftime call and retain no result cache.
-    The current bridge oracle covers Windows C locale and valid ordinals;
-    broader locale ingestion and public DateFormatter activation remain pending.
+    Locale resources preserve captured Windows byte encodings and Unicode.
+    Public DateFormatter source activation and typed ordinal ingress remain pending.
     """
-    def __init__(self, zone_declaration: DateZoneDeclaration, locale_declaration: DateLocaleDeclaration, process_zones: list[tuple[str, str]], unknown_dst: bool = False) -> None: ...
+    def __init__(self, zone_declaration: DateZoneDeclaration, locale_declaration: DateLocaleDeclaration | NativeDateLocale, process_zones: list[tuple[str, str]], unknown_dst: bool = False) -> None: ...
     def format(self, ordinal: float, epoch: str, pattern: str, usetex: bool = False) -> str: ...
     def format_many(self, ordinals: list[float], epoch: str, pattern: str, usetex: bool = False) -> list[str]: ...
 

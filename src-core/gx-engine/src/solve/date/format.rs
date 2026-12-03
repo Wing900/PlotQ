@@ -161,6 +161,26 @@ pub fn format_windows_bytes<T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized>(
         return Err(DateFormatError::InvalidDate);
     }
     let pattern = pattern.split(|&v| v == 0).next().unwrap_or(b"");
+    check_explicit_year(pattern, parts.year, zone.name.map(AsRef::as_ref))?;
+    let mut output = Vec::new();
+    Context {
+        parts,
+        zone,
+        locale,
+        days,
+        terminated: Cell::new(false),
+    }
+    .expand(pattern, &mut output, 0)?;
+    Ok(output)
+}
+
+/// Check the Windows Python explicit short-year rule before CRT conversion.
+/// The byte scan stops at NUL and at an inserted aware-name NUL, preserving
+/// datetime wrapper ordering. Other directive validation belongs to formatting.
+pub fn check_explicit_year(
+    pattern: &[u8], year: u16, zone_name: Option<&[u8]>,
+) -> Result<(), DateFormatError> {
+    let pattern = pattern.split(|&v| v == 0).next().unwrap_or(b"");
     // Python performs this scan before the CRT validates other directives.
     let mut chars = pattern.iter().copied();
     while let Some(c) = chars.next() {
@@ -172,25 +192,16 @@ pub fn format_windows_bytes<T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized>(
             }
             if code == Some(b'Z')
                 && !hash
-                && zone.name.is_some_and(|name| name.as_ref().contains(&0))
+                && zone_name.is_some_and(|name| name.contains(&0))
             {
                 break;
             }
-            if code == Some(b'y') && parts.year < 1900 {
+            if code == Some(b'y') && year < 1900 {
                 return Err(DateFormatError::EarlyYear);
             }
         }
     }
-    let mut output = Vec::new();
-    Context {
-        parts,
-        zone,
-        locale,
-        days,
-        terminated: Cell::new(false),
-    }
-    .expand(pattern, &mut output, 0)?;
-    Ok(output)
+    Ok(())
 }
 
 struct Context<'a, T: AsRef<[u8]>, Z: AsRef<[u8]> + ?Sized> {

@@ -27,10 +27,9 @@ fn zone(reference: &ZoneCase) -> Result<ZoneTable, DateError> {
         reference
             .offsets
             .iter()
-            .map(|&(microseconds, daylight_microseconds, name)| ZoneOffset {
+            .map(|&(microseconds, daylight_microseconds, _name)| ZoneOffset {
                 microseconds,
                 daylight_microseconds,
-                name: name.into(),
             })
             .collect(),
         reference.before,
@@ -57,7 +56,7 @@ fn independent_wall_offsets_and_local_ordinal_rounding() -> Result<(), DateError
             let index = zone.local_offset(parts(p), fold)?;
             let offset = &zone.offsets()[index];
             assert_eq!(
-                (offset.microseconds, offset.name.as_str()),
+                (offset.microseconds, reference.offsets[index].2),
                 (expected_offset, expected_name),
                 "{} wall={p:?} fold={fold}",
                 reference.name
@@ -73,7 +72,7 @@ fn independent_wall_offsets_and_local_ordinal_rounding() -> Result<(), DateError
                     actual.parts,
                     actual.fold,
                     offset.microseconds,
-                    offset.name.as_str()
+                    reference.offsets[actual.offset].2
                 ),
                 (parts(p), fold, expected_offset, expected_name),
                 "{} {epoch} ordinal={ordinal}",

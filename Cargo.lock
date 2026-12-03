@@ -1005,6 +1005,8 @@ name = "matplotlib-gx-python"
 version = "0.1.0"
 dependencies = [
  "matplotlib-gx-core",
+ "matplotlib-gx-locale-runtime",
+ "matplotlib-gx-python-text",
  "numpy",
  "pyo3",
  "winit",
