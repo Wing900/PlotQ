@@ -2,6 +2,17 @@
 
 ## Latest user direction — overrides the previous next steps
 
+Cleanup: `archive/compatibility-experiments` preserves the full committed tree at
+`3aefd09` before removal. The recent standalone scalar promotion/object-BigInt
+series and its unactivated affine providers are removed from the current branch.
+Their experimental validation scripts are archived on that branch as well.
+Historical reports below describe that archived code, not current capabilities.
+Earlier integrated complex/date/color paths have not been blindly removed;
+their consumers require separate inventory before deletion. The existing
+floating numeric runtime, source rotate binding and ordinary drawing paths
+remain. Next work is a complete float 2D interaction comparison, not continued
+compatibility adaptation.
+
 On 2026-12-03 the user paused all complex/BigInt/special-dtype, legacy warning
 and mid-computation callback compatibility work. Current work is ordinary
 floating-point plotting only. Do not continue the previously scheduled broad

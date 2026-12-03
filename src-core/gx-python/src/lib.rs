@@ -113,8 +113,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(numeric_copy::numeric_copy, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_unary, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_binary, module)?)?;
-    module.add_function(wrap_pyfunction!(numeric_operations::scalar::numeric_scalar_binary, module)?)?;
-    module.add_function(wrap_pyfunction!(numeric_operations::builtin::numeric_builtin_binary, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_weak_operand, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_operations::numeric_cast, module)?)?;
     module.add_class::<bindings::LineSession>()?;
