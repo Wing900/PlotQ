@@ -17,6 +17,12 @@ source identities recorded in their own manifests, not subsequent commits.
 
 ## Current verified integration checkpoint
 
+Ordered translate/scale providers now reuse the builtin native scalar dispatcher.
+Their 1,240 official provider comparisons match, including partial failures and
+matrix replacement from assignment callbacks. `native-affine-mutation-provider.md`
+records development validation identity and limits. The static source recipe is
+unchanged: array/object/custom-operator integration is required before cutover.
+
 The latest prerequisite, `f8f59a9`, adds builtin scalar promotion and explicit
 scalar/ufunc/Python-complex dispatch. Both NumPy CPU profiles pass 69,351 mixed
 operator cases each; the 61,952 resolved-leaf/rounding regression cases, seven

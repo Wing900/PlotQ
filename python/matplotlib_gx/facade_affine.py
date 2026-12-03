@@ -3,6 +3,34 @@ import numpy as np
 from . import _native
 
 
+def _update_entry(transform, key, operand, operation):
+    """Capture the assignment target before evaluating its scalar operator."""
+    from .frontend.numeric_scalar_stages import operation as evaluate
+    matrix = transform._mtx
+    current = matrix[key]
+    result = evaluate(current, operand, operation)
+    matrix[key] = result
+
+
+def translate(transform, tx, ty):
+    """Ordered native numeric-scalar provider, pending full source activation."""
+    _update_entry(transform, (0, 2), tx, 'add')
+    _update_entry(transform, (1, 2), ty, 'add')
+    transform.invalidate()
+    return transform
+
+
+def scale(transform, sx, sy=None):
+    """Reread the matrix after every assignment and diagnostic callback."""
+    if sy is None:
+        sy = sx
+    for row, operand in ((0, sx), (1, sy)):
+        for column in range(3):
+            _update_entry(transform, (row, column), operand, 'multiply')
+    transform.invalidate()
+    return transform
+
+
 def rotate(transform, theta):
     """Preserve coercion and publication boundaries around native matrix work."""
     a = _native.affine_rotation_coefficient(theta, True)
