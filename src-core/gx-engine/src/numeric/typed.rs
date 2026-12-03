@@ -2,6 +2,9 @@
 use super::Precision;
 use crate::numeric::diagnostics::{self, BinaryOperation, ErrorFlags, IntegerCast};
 
+/// Scalar operation semantics, distinct from ndarray loops and in-place casting.
+pub mod scalar;
+
 /// Lossless scalar storage for every supported real NumPy dtype.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Scalar {
