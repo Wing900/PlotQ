@@ -1,7 +1,8 @@
 //! Isolated, safe batch interface to system libm with scoped floating status.
 //!
-//! Each operation evaluates once and restores the thread's original floating
-//! environment and errno. No user callbacks or shared mutable state cross the FFI.
+//! Pure kernels evaluate once and restore the thread's floating environment and errno.
+//! Explicit object-operation tokens preserve the source loop status lifetime.
+//! No user callbacks or shared mutable state cross the FFI.
 pub mod complex;
 pub mod complex_power;
 mod complex_power_ffi;
@@ -10,6 +11,8 @@ mod complex_ffi;
 mod complex_tests;
 mod ffi;
 pub mod scoped_kernel;
+pub mod object_status;
+mod object_status_ffi;
 
 /// Native function selected through a checked, closed ABI enumeration.
 #[derive(Clone, Copy, Debug)]
@@ -49,6 +52,8 @@ pub enum RuntimeError {
     Operand,
     /// Defensive native declaration validation failed.
     Declaration,
+    /// The platform could not clear an explicit object-loop status boundary.
+    ClearStatus,
     /// The platform could not save/hold the floating environment.
     SaveEnvironment,
     /// The platform reported an environment restoration failure.
@@ -62,6 +67,7 @@ impl std::fmt::Display for RuntimeError {
             Self::Length => "numeric runtime slice lengths differ",
             Self::Operand => "numeric runtime operand arity differs",
             Self::Declaration => "invalid native numeric declaration",
+            Self::ClearStatus => "cannot clear object-operation floating status",
             Self::SaveEnvironment => "cannot save the floating environment",
             Self::RestoreEnvironment => "cannot restore the floating environment",
             Self::NativeStatus => "invalid native numeric status",

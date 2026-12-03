@@ -10,6 +10,8 @@ fn main() {
     build.file("native/complex.c");
     println!("cargo:rerun-if-changed=native/complex_power.c");
     build.file("native/complex_power.c");
+    println!("cargo:rerun-if-changed=native/object_status.c");
+    build.file("native/object_status.c");
     println!("cargo:rerun-if-changed=native/scoped_kernel.c");
     build.file("native/scoped_kernel.c");
     println!("cargo:rerun-if-changed=native/test_environment.c");
