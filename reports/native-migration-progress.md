@@ -17,8 +17,25 @@ source identities recorded in their own manifests, not subsequent commits.
 
 ## Current verified integration checkpoint
 
-The latest accepted source facade remains gx.18 (`30aba16`) with the native
-render wheel from `1fee850`. Immutable frame font snapshots pass 59 focused and
+The latest component checkpoint pairs gx.19 with the native render wheel from
+`beac617`. `Affine2D.rotate` now enters native coefficient/matrix arithmetic from
+the assembled source method. It passes 586 independent official comparisons,
+42 related product checks, 4 exact GPU frames (345,600 pixels), 16 numeric runtime
+tests, 2 runtime doc tests and CPU-only compilation. Source guards and the GX
+product observe the new entrypoint; the old source fails the guard. Artifact
+identities and failed candidate evidence are recorded in
+`native-affine-rotation-integration-acceptance.json`.
+
+General marker-path suites remain unresolved: 10 tests produce 29 error outcomes
+in both this checkpoint and the preceding gx.18/`1fee850` pair, with identical
+errors after supplying the required artifact identity. Missing broad marker
+profiles and `create_path_collection` are not counted as passed. The original
+`17f9634` frontend also limits markers to its canonical profile; the complete
+capability inventory must classify these pre-existing tests and implementation
+gaps explicitly. They were not removed or weakened for this checkpoint.
+
+The preceding gx.18 (`30aba16`)/`1fee850` immutable frame font snapshot checkpoint
+retains its 59 focused and
 product checks, including 6 font capture/cache/recovery cases, plus CPU-only
 compilation with and without text. Renderer text resources use the captured
 generation; failed font-change frames preserve the accepted image. The new

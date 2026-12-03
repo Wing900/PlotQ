@@ -46,3 +46,10 @@ it does not claim arbitrary rotated rectangles or custom markers are supported.
 Its direct standard API guard forbids Python sine/cosine, and its GX path records
 actual native rotation bridge calls. The integration manifest records final
 artifact identities and completed checks; this design note alone is no gate.
+
+The general marker-path suites also ran: 10 tests have 29 error outcomes in both
+the preceding gx.18/`1fee850` pair and the final gx.19 pair. Their broader profiles
+and `create_path_collection` remain absent; they are retained as unresolved
+capability-inventory evidence. The migration's original `17f9634` frontend also
+restricts line markers to the canonical profile. This checkpoint makes no
+all-tests or complete-capability claim.
