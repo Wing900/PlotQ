@@ -1,0 +1,38 @@
+{
+  "source_commit": "26fe36a649e31e824616cae3eb0e61e2401492b9",
+  "reference_commit": "8a5408d",
+  "reference_path": "python/matplotlib_gx/frontend/artists/paths.py",
+  "reference_sha256": "78c19ef80416e9fd6a8cbbe9678b15c6c98e9a8b8b05cc924746eb2cfa693494",
+  "checkout_status": "clean before and after checks",
+  "scope": "Polygon outline component acceptance; whole-frame performance is unmeasured.",
+  "counts": {
+    "geometry_policy_cases": 640,
+    "bridge_tests": 4,
+    "gpu_frames": 5,
+    "pixels": 1275000,
+    "tolerance": 0
+  },
+  "logs": {
+    "clean-build.log": "\ud83c\udf79 Building a mixed python/rust project\n\ud83d\udc0d Found CPython 3.12 at D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe\n\ud83d\udd17 Found pyo3 bindings\n   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n   Compiling matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n   Compiling matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n   Compiling matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n   Compiling matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `release` profile [optimized] target(s) in 1m 26s\n\ud83d\udce6 Built wheel for CPython 3.12 to C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-path-outline/clean-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl\n",
+    "clean-clippy.log": "   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n    Checking matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n    Checking matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n    Checking matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n    Checking matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.97s\n",
+    "clean-outline.log": "{'geometry_policy_cases': 640}\n....\n----------------------------------------------------------------------\nRan 4 tests in 0.503s\n\nOK\n",
+    "clean-gpu.log": "{'frames': 5, 'compared_pixels': 1275000, 'capture': False}\n"
+  },
+  "sha256": {
+    "clean-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "2199b19051fcc33e996a9301f04c4e7bbde707be542a33518e1335f45a99581c",
+    "clean-site/matplotlib_gx/_native.cp312-win_amd64.pyd": "dbef38dced058430eb73fb89d24eb24533118f010c28415930de4477e3d33544"
+  },
+  "commands": [
+    "cargo clippy -p matplotlib-gx-core -p matplotlib-gx-python --locked --offline -- -D warnings",
+    "maturin build --release --features render --locked --offline -i baseline-python --out clean-wheels",
+    "python tests/python/native_path_outline.py",
+    "python tests/python/native_path_codes_gpu.py gx-path-codes/pixels"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "transport": "Aligned f64 views stream synchronous borrowed iterators into kernels; unaligned inputs use the shared bounded byte transport. No borrow crosses a diagnostic callback."
+}

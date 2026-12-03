@@ -424,3 +424,21 @@ binary and baseline-image hashes are recorded in
 
 Linear outline construction, arrow/annotation layout, other derived artists,
 complete source activation/deletion and C8 GPU completion acceptance remain open.
+
+## Native polygon outlines
+
+`26fe36a` moves adjacent difference selection, ring gathering and closure,
+midpoint arithmetic, and stroke seam assembly into reusable CPU kernels.
+The adapter publishes diagnostics between source operations, so a subtraction
+callback can still modify the vertices subsequently gathered. Native scopes
+restore FENV/errno before callbacks; aligned vertex views stream without an
+intermediate input copy. Existing fill/stroke resources and snapshot identities
+retain their ownership; open and singleton outlines retain their previous alias.
+
+Clean detached acceptance passes strict CPU/text Clippy, the release render
+wheel, 640 independent geometry/policy cases, callback mutation, strided and
+unaligned input, an old-operation guard and five GPU frames (1,275,000 pixels,
+zero tolerance). Source, binary, wheel and original logs are recorded in
+`native-path-outline-clean-acceptance.json`. This closes linear outline
+construction at the adapter boundary. Arrow/annotation layout, remaining artist
+computation, C7 cutover/deletion and C8/C9 acceptance remain open.
