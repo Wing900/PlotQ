@@ -86,6 +86,17 @@ def main():
         axes.plot([0.,1.],[0.,1.]);figure.canvas.draw()
         assert any(tick.get_text() for tick in axes.get_xticklabels())
         plt.close(figure)
+        if args.scope == 'all':
+            figure,axes=plt.subplots()
+            axes.plot([.01,.2,.8,.99],[0.,1.,2.,3.])
+            axes.set_xscale('logit')
+            for limits in [(.001,.999),(.1,.9),(.9,.1)]:
+                before=calls['logit_ideal']
+                axes.set_xlim(limits)
+                figure.canvas.draw()
+                assert calls['logit_ideal'] > before
+                assert any(tick.get_text() for tick in axes.get_xticklabels())
+            plt.close(figure)
     finally:
         _native.ticker_query=original
     required={'cast_offset','subtract_cast','normalize','precision','predicate_cast','predicate_compare',
@@ -97,7 +108,8 @@ def main():
                 methods=sorted(recipe['methods']),stage_calls=dict(sorted(calls.items())),
                 source_sha256=hashlib.sha256(Path(ticker.__file__).read_bytes()).hexdigest(),
                 native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),
-                recipe_sha256=hashlib.sha256(args.recipe.read_bytes()).hexdigest(),virtual_dispatch=True,agg_draw=True)
+                recipe_sha256=hashlib.sha256(args.recipe.read_bytes()).hexdigest(),virtual_dispatch=True,agg_draw=True,
+                logit_draws=3 if args.scope == 'all' else 0)
     args.report.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps(dict(cases=result['cases'],methods=result['methods'],virtual_dispatch=True,agg_draw=True)))
 
