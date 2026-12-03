@@ -622,3 +622,25 @@ the preceding build-only records. They do not cover the full callback/extension
 domain or matrix construction/composition/inversion. C2–C9 integration, complete
 old-path deletion and the serial GPU-completion/5 ms matrix remain unfinished;
 no mainline merge or push has occurred.
+
+## gx.18 Logit selection source activation
+
+`30aba16` activates the existing `LogitFormatter.set_locs` source recipe. It uses
+the shared native typed stages and invocation-local continuations, retaining
+Python state publication and callback boundaries. The source wheel is built
+from a clean detached checkout. Its native provider is byte-for-byte the
+previously accepted `6489bfb` wheel: no product Python/Rust files changed between
+these commits, and no overlay or new numerical implementation was introduced.
+
+`native-logit-static-acceptance.json` records 17,700 passing cases through the
+standard source methods: 6,352 shared Scalar/Logit fixtures and 11,348 extension,
+storage and diagnostic cases. These include integer/floating selection, object
+callbacks, array checkpoints, unaligned/storage layouts, complex values and
+callbacks, ufunc dtype/callback behavior and NumPy scalar subclasses. Report
+acceptance flags are checked as well as process exit codes. The `c275006` guard
+also exercises three real Logit Agg draws across changed and inverted ranges,
+verifies native selection runs on each draw and retains subclass label dispatch.
+
+Other Formatter methods and the older explicit batch-selection service still
+require their own cutover/deletion work. This accepted source entrypoint does
+not close C4/C7 or establish C8 performance acceptance.

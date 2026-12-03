@@ -1,0 +1,301 @@
+{
+  "status": "static LogitFormatter.set_locs source activation accepted for the recorded matrix",
+  "source_commit": "30aba16b8f2660662faf24408a7781c299443c19",
+  "validation_commit": "c275006d70638b6b61031d373efb48f679ac7d33",
+  "native_commit": "6489bfb21b813c91ec419aba8b48661b9166459d",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "5f4dc90c4c82dd6bda1d7bd3cd3a46c2c6ae71f09670799a31e03cccbd5f6265"
+  },
+  "native_reuse": "git diff 6489bfb c275006 -- python src-core is empty; untouched gx-affine-native wheel reused",
+  "checkout_status": "",
+  "source_guard_command": [
+    "python",
+    "tools/formatter_source_guard.py",
+    "--matplotlib-site",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+    "--native-site",
+    "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-affine-native/site",
+    "--recipe",
+    "tools/matplotlib_facade_patches/logit_selection.json",
+    "--report",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\formatter-source.json"
+  ],
+  "source_guard": {
+    "scope": "all",
+    "matplotlib": "3.11.2+gx.18",
+    "cases": 6352,
+    "checks": {
+      "scalar-format": {
+        "cases": 1756,
+        "oracle_sha256": "8ef610bb5772e8ba09b78da2979085c4d311b36398f27cc44a6cb67692262478",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "scalar-selection": {
+        "cases": 1158,
+        "oracle_sha256": "12b5e31eafe0149d583ba0cd8fd6fe87a23f0daa0d3b14e2d6f09d9f8374ddca",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "scalar-predicate": {
+        "cases": 240,
+        "oracle_sha256": "08ffcb217a61265b7077764d2dd035e94c305cd0c34796282923ed14ee4b0acf",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "logit-float": {
+        "cases": 1965,
+        "oracle_sha256": "276df3b7f567db64f74c392684675515185bf4ab65106575785f1710e481dc12",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      },
+      "logit-integer": {
+        "cases": 1233,
+        "oracle_sha256": "2f897c321ffdf461921e2407692982cd7edba82182a803eb8a60186a8447e229",
+        "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59"
+      }
+    },
+    "methods": [
+      "LogitFormatter.set_locs"
+    ],
+    "stage_calls": {
+      "cast_offset": 1561,
+      "locator_prepare": 35,
+      "locator_raw": 35,
+      "logit_ideal": 1837,
+      "logit_sort": 745,
+      "logit_spacing": 790,
+      "logit_tail": 718,
+      "normalize": 1669,
+      "offset_finish": 331,
+      "offset_visible_candidate": 702,
+      "order_magnitude": 562,
+      "order_selected": 706,
+      "precision": 1277,
+      "predicate_cast": 2840,
+      "predicate_compare": 2816,
+      "predicate_select": 1408,
+      "predicate_view": 1432,
+      "subtract": 212,
+      "subtract_cast": 1513
+    },
+    "source_sha256": "2e1782988535cb61ff6c5a135d992a8b4d61be193443c65cd7fe1dc187f23289",
+    "native_sha256": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59",
+    "recipe_sha256": "e4ab58da50fe8e1e542453feb593804c1fe3d243f8aaad87265f61a136403e11",
+    "virtual_dispatch": true,
+    "agg_draw": true,
+    "logit_draws": 3
+  },
+  "source_guard_exit_code": 0,
+  "source_guard_log_sha256": "9bd60486d20d7c202d3b411ad32a57718acde2005c672cc33ed6c3a9a8a9a463",
+  "checks": [
+    {
+      "name": "logit-object-callbacks",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_object_callbacks_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-object-callbacks.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-object-callbacks.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 150,
+      "log_sha256": "ed51db32f213380564ad87cea1709a187811c64e8d1b13f608d8b2c3fa56c8e7",
+      "report_sha256": "610e50b689787b10ba858625c2fe31fd5afce690af37e885e047da5b307a8b95"
+    },
+    {
+      "name": "formatter-domain",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\formatter_domain_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\formatter-domain.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\formatter-domain.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 48,
+      "log_sha256": "f61daecdd189e70bd0839580a316c4c248f32bfa46c930fd191d71056ec5f892",
+      "report_sha256": "eebc62dc7906d59c437385e9b9257521d06c3295380ad4664707c50132b11f8a"
+    },
+    {
+      "name": "logit-array-checkpoint",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_array_checkpoint_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-array-checkpoint.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-array-checkpoint.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 504,
+      "log_sha256": "c654b455027087543df11905ab195fce906fffd7cb2cb5c00794f0d8d415b8ab",
+      "report_sha256": "369138cde58ddbf02891931779a5dc7b4c3cfeba914aa8bb402710c73242efe8"
+    },
+    {
+      "name": "logit-array-storage",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_array_checkpoint_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-array-storage.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-array-storage.json",
+        "--extended"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 2412,
+      "log_sha256": "44a5750fad85ab0eefff86a1d14ed7c7554bebcd270cea9c5a45950bc2396db9",
+      "report_sha256": "7feb270eaea76a6e8ec12654bb032ba01db83e957b666978eb192c7849450e1d"
+    },
+    {
+      "name": "logit-complex",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_complex_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-complex.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-complex.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 972,
+      "log_sha256": "865ebf01ff1a9f99d8083ff5d3bd7ef6d24313e06893d7f2d486d4f3cedf1a24",
+      "report_sha256": "00370c66f667095841ed47119c718f6e6b7023cd64e1ecfb9b9ffbb363eed1a6"
+    },
+    {
+      "name": "logit-complex-extended",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_complex_extended_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-complex-extended.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-complex-extended.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 1952,
+      "log_sha256": "245e17b2c3066fe3b3c4bb36fc282f5fd700c9562d5205ae626e9bd1ef1bb339",
+      "report_sha256": "acb412351164d0c62267f5582ff29d306fd9c500a40fa3793e9d51e67bf020db"
+    },
+    {
+      "name": "logit-complex-callbacks",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_complex_callbacks_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-complex-callbacks.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-complex-callbacks.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 150,
+      "log_sha256": "ed51db32f213380564ad87cea1709a187811c64e8d1b13f608d8b2c3fa56c8e7",
+      "report_sha256": "895ba8ebf6419bb84132caef94efe28a2c8ff697a6a2f7e762fa7b7c75224073"
+    },
+    {
+      "name": "logit-ufunc-dtypes",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_ufunc_dtype_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-ufunc-dtypes.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-ufunc-dtypes.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 2430,
+      "log_sha256": "e4ea7a354e6e82b3949bd353f8b810166d96d30c6de78ae7cc86b78644a78550",
+      "report_sha256": "136c9f7cc3be2ab2af26624d3fa36e709811bc2d3e901d04590807cd8c473c73"
+    },
+    {
+      "name": "logit-ufunc-callbacks",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_ufunc_callbacks_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-ufunc-callbacks.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-ufunc-callbacks.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 240,
+      "log_sha256": "6ae01ffdee31f39c271ca59d4711c3d139dd1a0e75cbf201e9eed53abc333647",
+      "report_sha256": "59e9ebdd6822527cbd816156d193c269ca2f783d4d3a2512dd8dbfc0508409df"
+    },
+    {
+      "name": "logit-scalar-subclasses",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tools\\logit_scalar_subclasses_oracle.py",
+        "--fixture",
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\fixtures\\logit-scalar-subclasses.json",
+        "--matplotlib-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\site",
+        "--native-site",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-native\\site",
+        "--report",
+        "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-logit-static-18\\logit-scalar-subclasses.json"
+      ],
+      "exit_code": 0,
+      "accepted": true,
+      "cases": 2490,
+      "log_sha256": "91ce08d7b1c022603ec78ed78be731842f26a1bf7ea482fe0fde7945de399be3",
+      "report_sha256": "79d7750549c001ded1ad276cf9e3d35e772a1129a798a0f056e6d8a1307f7365"
+    }
+  ],
+  "total_cases": 17700,
+  "build_log_sha256": "7f2275ce3272cc2de0b1fe3b5fe5eae257941bdc7867daf92a1383f3db73d554",
+  "limitations": [
+    "Other formatter methods and legacy batch selector remain separate migrations",
+    "No performance acceptance or mainline merge"
+  ]
+}
