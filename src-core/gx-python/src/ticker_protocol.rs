@@ -28,6 +28,9 @@ pub(crate) fn ticker_query<'py>(
     if operation == "locator_linear" {
         return crate::ticker_locator::linear(declaration);
     }
+    if operation == "locator_fixed_complex" {
+        return crate::ticker_locator::fixed_complex(declaration);
+    }
     if operation == "category" {
         let source = required(declaration, "mapping")?.cast_into::<PyDict>()?;
         let mapping = source

@@ -13,6 +13,10 @@ def _locate(declaration, view=(0., 1.), *, tick_space=9):
 def fixed_values(locator, _vmin, _vmax):
     if locator.nbins is None:
         return locator.locs
+    if locator.locs.dtype.kind == 'c':
+        phase, stride = _native.ticker_query(dict(operation='locator_fixed_complex',
+            locations=locator.locs, bins=locator.nbins))['fixed_slice']
+        return locator.raise_if_exceeds(locator.locs[phase::stride])
     declaration = dict(kind='fixed', locations=locator.locs, bins=locator.nbins)
     if locator.locs.dtype.kind in 'iu':
         declaration['integer_locations'] = locator.locs

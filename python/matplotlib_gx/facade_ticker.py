@@ -171,16 +171,15 @@ def locate(axis, locator):
     declaration = locator_declaration(locator)
     if declaration is None:
         return locator()  # Explicit user/domain extension callback.
+    if type(locator) is ticker.FixedLocator:
+        from .facade_locator import fixed_values
+        return fixed_values(locator, None, None)
     request = dict(view=tuple(axis.get_view_interval()), tick_space=axis.get_tick_space(),
                    locator=declaration, formatter=dict(kind='null'))
     if declaration['kind'] == 'index':
         request['data'] = tuple(axis.get_data_interval())
     result = _session(axis).query_axis(request)
-    if type(locator) is ticker.FixedLocator:
-        phase, stride = result['fixed_slice']
-        locations = locator.locs if locator.nbins is None else locator.locs[phase::stride]
-    else:
-        locations = np.asarray(result['locations'])
+    locations = np.asarray(result['locations'])
     return locator.raise_if_exceeds(locations)
 
 

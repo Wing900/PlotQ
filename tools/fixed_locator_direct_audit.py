@@ -9,6 +9,7 @@ import inspect
 import json
 from pathlib import Path
 import warnings
+from unittest.mock import patch
 
 import matplotlib
 from matplotlib import ticker
@@ -35,6 +36,7 @@ def observe(locator, implementation):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--extended', action='store_true')
     args = parser.parse_args()
     assert matplotlib.__version__ == '3.11.2', matplotlib.__version__
     rows = []
@@ -53,8 +55,52 @@ def main():
                 actual = observe(locator, lambda obj: facade_locator.fixed_values(obj, None, None))
                 rows.append(dict(dtype=dtype, bins=bins, storage=storage,
                                  matches=actual == expected, expected=expected, actual=actual))
+    if args.extended:
+        from matplotlib.figure import Figure
+        from matplotlib_gx.facade_ticker import locate
+        axis = Figure().subplots().xaxis
+        rng = np.random.default_rng(20261203)
+        for dtype in ('complex64', 'complex128'):
+            # The real component is half of the complex storage width.
+            real_dtype = np.dtype('float32' if dtype == 'complex64' else 'float64')
+            info = np.finfo(real_dtype)
+            samples = [np.array(data, dtype=dtype) for data in (
+                [], [0j], [complex(np.inf, np.nan), 2j, complex(np.nan, 0), 1j],
+                [complex(info.max, info.max), 2j, 3j, complex(info.max, 0)],
+                [complex(info.smallest_subnormal, info.smallest_subnormal), 0j, 1j, -0j])]
+            for _ in range(100):
+                components = rng.standard_normal((64, 2)).astype(real_dtype)
+                samples.append(components.reshape(-1).view(dtype))
+                angles = rng.uniform(-np.pi, np.pi, 64)
+                components = np.column_stack((np.cos(angles), np.sin(angles))).astype(real_dtype)
+                samples.append(components.reshape(-1).view(dtype))
+            for index, source in enumerate(samples):
+                for storage in ('contiguous', 'reverse', 'readonly', 'endian', 'unaligned'):
+                    data = source.copy()
+                    if storage == 'reverse':
+                        data = data[::-1]
+                    elif storage == 'readonly':
+                        data.setflags(write=False)
+                    elif storage == 'endian':
+                        data = data.astype(data.dtype.newbyteorder('>'))
+                    elif storage == 'unaligned':
+                        target = np.ndarray(data.shape, dtype=data.dtype,
+                                            buffer=bytearray(data.nbytes+1), offset=1)
+                        target[:] = data
+                        data = target
+                    for bins in (None, 2, 3, 8):
+                        locator = ticker.FixedLocator(data, nbins=bins)
+                        locator.set_axis(axis)
+                        with np.errstate(all='warn'):
+                            expected = observe(locator, lambda obj: obj.tick_values(None, None))
+                            with patch.object(np, 'abs', side_effect=AssertionError('old absolute loop')):
+                                actual = observe(locator, lambda obj: facade_locator.fixed_values(obj, None, None))
+                                adapted = observe(locator, lambda obj: locate(axis, obj))
+                        rows.append(dict(dtype=dtype, sample=index, bins=bins, storage=storage,
+                                         matches=actual == expected and adapted == expected,
+                                         expected=expected, actual=actual, adapted=adapted))
     digest = lambda path: hashlib.sha256(Path(path).read_bytes()).hexdigest()
-    report = dict(status='pending direct entrypoint audit; differences are unresolved',
+    report = dict(status='direct entrypoint capability comparison; source activation remains separate',
                   matplotlib=matplotlib.__version__, numpy=np.__version__,
                   upstream_method_sha256=hashlib.sha256(inspect.getsource(ticker.FixedLocator.tick_values).encode()).hexdigest(),
                   native_sha256=digest(_native.__file__),
