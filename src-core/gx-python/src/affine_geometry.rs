@@ -1,4 +1,5 @@
 //! Float64 declaration transport for the standard affine point entrypoint.
+pub(crate) mod rotation;
 use crate::numeric_array;
 use matplotlib_gx_core::geometry::affine::{self, Affine2};
 use numpy::{

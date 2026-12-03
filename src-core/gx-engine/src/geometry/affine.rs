@@ -2,6 +2,9 @@
 use matplotlib_gx_numeric_runtime::{RuntimeError, scoped_kernel};
 use std::collections::TryReserveError;
 
+/// Matrix rotation arithmetic, independent of host storage and callbacks.
+pub mod rotation;
+
 /// The two active rows of a homogeneous affine matrix, in row-major order.
 #[derive(Clone, Copy, Debug)]
 pub struct Affine2 {

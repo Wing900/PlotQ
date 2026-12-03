@@ -46,7 +46,11 @@ fn validate(
     if left != output || right.is_some_and(|count| count != left) {
         return Err(RuntimeError::Length);
     }
-    if matches!(operation, Operation::Power) != right.is_some() {
+    if matches!(
+        operation,
+        Operation::Power | Operation::Add | Operation::Subtract | Operation::Multiply
+    ) != right.is_some()
+    {
         return Err(RuntimeError::Operand);
     }
     Ok(())

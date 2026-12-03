@@ -4,15 +4,15 @@
 //! Explicit object-operation tokens preserve the source loop status lifetime.
 //! No user callbacks or shared mutable state cross the FFI.
 pub mod complex;
+mod complex_ffi;
 pub mod complex_power;
 mod complex_power_ffi;
-mod complex_ffi;
 #[cfg(test)]
 mod complex_tests;
 mod ffi;
-pub mod scoped_kernel;
 pub mod object_status;
 mod object_status_ffi;
+pub mod scoped_kernel;
 
 /// Native function selected through a checked, closed ABI enumeration.
 #[derive(Clone, Copy, Debug)]
@@ -42,13 +42,23 @@ pub enum Operation {
     Power = 11,
     /// Explicit NumPy binary32 AVX2/FMA source-loop semantics.
     LnFma32 = 12,
+    /// System sine, with independent argument reduction.
+    Sin = 13,
+    /// System cosine, with independent argument reduction.
+    Cos = 14,
+    /// Scalar addition with the system C evaluation order.
+    Add = 15,
+    /// Scalar subtraction with the system C evaluation order.
+    Subtract = 16,
+    /// Scalar multiplication with the system C evaluation order.
+    Multiply = 17,
 }
 /// Checked runtime boundary errors; no uninitialized result is exposed.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RuntimeError {
     /// Output or second operand length differs from the first operand length.
     Length,
-    /// A power operand is absent, or a unary operation was supplied a second operand.
+    /// A binary operand is absent, or a unary operation received a second operand.
     Operand,
     /// Defensive native declaration validation failed.
     Declaration,

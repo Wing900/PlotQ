@@ -3,6 +3,17 @@ import numpy as np
 from . import _native
 
 
+def rotate(transform, theta):
+    """Preserve coercion and publication boundaries around native matrix work."""
+    a = _native.affine_rotation_coefficient(theta, True)
+    b = _native.affine_rotation_coefficient(theta, False)
+    matrix = transform._mtx
+    (xx, xy, x0), (yx, yy, y0), _ = matrix.tolist()
+    _native.affine_rotate_matrix(matrix, a, b, (xx, xy, x0), (yx, yy, y0))
+    transform.invalidate()
+    return transform
+
+
 def affine_transform(points, trans):
     """The source module's points/trans ABI, with conversion before evaluation."""
     points = np.asarray(points, dtype=np.float64, order='C')

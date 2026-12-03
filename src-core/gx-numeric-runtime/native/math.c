@@ -28,7 +28,12 @@ enum {
     GX_EXPM1 = 9,
     GX_LOG1P = 10,
     GX_POWER = 11,
-    GX_LN_FMA32 = 12
+    GX_LN_FMA32 = 12,
+    GX_SIN = 13,
+    GX_COS = 14,
+    GX_ADD = 15,
+    GX_SUBTRACT = 16,
+    GX_MULTIPLY = 17
 };
 static double evaluate_f64(uint32_t operation, double x, double y) {
     switch (operation) {
@@ -43,6 +48,11 @@ static double evaluate_f64(uint32_t operation, double x, double y) {
     case GX_EXPM1: return expm1(x);
     case GX_LOG1P: return log1p(x);
     case GX_POWER: return pow(x, y);
+    case GX_SIN:   return sin(x);
+    case GX_COS:   return cos(x);
+    case GX_ADD:   return x + y;
+    case GX_SUBTRACT: return x - y;
+    case GX_MULTIPLY: return x * y;
     default:      return 0.;
     }
 }
@@ -61,6 +71,11 @@ static float evaluate_f32(uint32_t operation, float x, float y) {
     case GX_EXPM1: return expm1f(x);
     case GX_LOG1P: return log1pf(x);
     case GX_POWER: return powf(x, y);
+    case GX_SIN:   return sinf(x);
+    case GX_COS:   return cosf(x);
+    case GX_ADD:   return x + y;
+    case GX_SUBTRACT: return x - y;
+    case GX_MULTIPLY: return x * y;
     default:      return 0.f;
     }
 }
@@ -73,9 +88,10 @@ int gx_numeric_##SUFFIX(                                                        
     gx_scope scope;                                                             \
     int status;                                                                 \
     size_t index;                                                               \
-    if (!flags || operation < GX_LN || operation > GX_LN_FMA32 ||                \
+    if (!flags || operation < GX_LN || operation > GX_MULTIPLY ||                \
         (operation == GX_LN_FMA32 && sizeof(TYPE) != sizeof(float)) ||           \
-        (count && (!left || !output || (operation == GX_POWER && !right)))) {     \
+        (count && (!left || !output ||                                           \
+         ((operation == GX_POWER || operation >= GX_ADD) && !right)))) {         \
         return GX_DECLARATION;                                                  \
     }                                                                           \
     *flags = 0;                                                                 \
@@ -83,7 +99,7 @@ int gx_numeric_##SUFFIX(                                                        
     if (status != GX_OK) return status;                                          \
     for (index = 0; index < count; ++index) {                                     \
         output[index] = evaluate_##SUFFIX(                                       \
-            operation, left[index], operation == GX_POWER ? right[index] : 0     \
+            operation, left[index], right ? right[index] : 0                     \
         );                                                                      \
     }                                                                           \
     return gx_scope_finish(&scope, flags);                                      \
