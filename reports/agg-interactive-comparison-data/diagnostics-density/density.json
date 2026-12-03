@@ -1,0 +1,16 @@
+{
+  "method": "5000 equal-x buckets/line; first/min/max/last in original order; duplicate indices retained",
+  "original_points": 1000000,
+  "reduced_points": 100000,
+  "bucket_points": 40,
+  "preprocessing_ns": 22552800,
+  "preprocessing_timed": "extrema, index sorting and gather; excludes file IO",
+  "source_sha256": "1406192c3338e55f1fcab9d7527159a85339636ea78b9f938b2de682e2c2d88e",
+  "native_sha256": "f6e0140dc28409b7e393a6d79d9a2872b531069ec2064277b87f396e336c32d6",
+  "original_sha256": "dfe81ffaf4a8d657e34ec7b98e24de13961d05b80e98087f9b62b8abe1698d22",
+  "reduced_sha256": "b73908a1508f2dd14cae9357f8480622a6085ca4ce05dd89ccb62b95e73f216d",
+  "rgb_mean_absolute_error": 0.14117361111111112,
+  "pixels_max_channel_error_gt16_percent": 0.4153125,
+  "full_ink_pixels_outside_reduced_one_pixel_neighborhood_percent": 0.0020216314565854646,
+  "quality_scope": "one fixed view only; no exact image equivalence claim"
+}

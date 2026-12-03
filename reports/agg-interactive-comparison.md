@@ -83,7 +83,7 @@ cargo build -p gx-app --example interactive_perf --release --locked --offline
 输出目录须不存在。默认 1200×800、4× MSAA，复现勿设置 GX_BENCH_* 环境变量。
 [uncapped 原始结果](agg-interactive-comparison-data/uncapped/results.json) 同目录包含
 逐帧 CSV、适配器/Present Mode 日志、截图和该轮实际测量的源码副本。
-副本在添加诊断功能前保存，供核对源码 SHA-256，不参与构建或胶水层代码预算。
+副本在添加诊断功能前保存，供核对源码 SHA-256，不参与构建；代码预算已保守计入副本。
 旧数据独立保存在 [synchronized](agg-interactive-comparison-data/synchronized/results.json)。
 输入由固定种子 20261203 生成；JSON 含输入、源码和工作进程二进制 SHA-256。
 大块输入、RGBA 和编译输出保留 Windows Temp，不加入仓库。
@@ -92,3 +92,53 @@ cargo build -p gx-app --example interactive_perf --release --locked --offline
 [关闭 MSAA](agg-interactive-comparison-data/diagnostics-msaa1/diagnostics.json)、
 [十万点控制](agg-interactive-comparison-data/diagnostics-100k/diagnostics.json)。
 诊断 GPU Timestamp 属于 offscreen 对照，不能解释成已直接测量 Surface 呈现耗时。
+
+## 进一步定位：拐角成本与密集点处理
+
+用户要求继续查清算法优化空间，新增两组控制。原引擎渲染代码最终保持不变。
+
+### 暂时禁用拐角通道
+
+独立诊断二进制只将 stroke/renderer.rs 的
+`if item.join != LineJoin::Round {` 临时改为
+`if item.join != LineJoin::Round && false {`，其余保持相同，构建后立即恢复源码。
+保留全部百万点和 4× MSAA，1200×800，两轮 GPU 时间为 24.470 / 24.759 ms，
+窗口完成帧率为 32.75 / 32.85 FPS。拐角绘制合计只解释约 3～4 ms 的差异；
+线段绘制仍很重。不能将每点 12 次顶点调用简单解释为拐角通道占一半耗时。
+省略拐角改变画质，该诊断版本不作为正式优化，不替换正常构建。
+
+### 对同一百万点波形保留端点和极值
+
+每条原始曲线有 200,000 个点。将其分成 5000 个等宽 X 区间，每区间 40 个点，
+按原顺序保留首点、最低点、最高点、末点（重复索引保留），得到每条 20,000 点，
+总共 100,000 点。全部原始数据仍保留。归约在测量前由 NumPy 一次性完成，
+这仅验证绘图工作量减少的收益，未接入 Rust 产品实现。
+
+| 数据 | GPU 时间（两轮） | 实际窗口完成 FPS（两轮） |
+| --- | --- | --- |
+| 原始百万点 | 28.289 / 28.412 ms | 28.09 / 28.22 |
+| 同一波形保留端点和极值后 | 2.667 / 2.391 ms | 130.49 / 119.65 |
+
+GPU 时间约减少 91%，实际窗口完成吞吐约提升 4.4 倍。这里输入绘制点数发生变化，
+不可混入正式全量 GX/Agg 比较，也不等于当前产品已经获得此提升。
+一次性归约包括找极值、索引排序和采样，耗时 22.553 ms（不含文件读写）。
+如果每帧从头归约，此成本会抵消很大一部分收益；产品应保留原数据、缓存分级结果，
+数据改变时更新，缩放时选择足够精细的结果。缓存、选择成本尚未实现和测量。
+
+固定一个相同视图的两张输出已目视检查，曲线整体形状和波峰波谷相近。
+RGB 平均绝对差为 0.141/255，任一色通道差超过 16/255 的像素占全图 0.415%。
+原图有色像素中，落在简化图有色区域一像素邻域以外的比例为 0.00202%。
+背景占比很高，不能仅依靠全图平均差判断质量；这些指标仅覆盖一个视图，
+尚未证明深度缩放、任意折线、透明叠加、拐角和所有极细节都能保持一致。
+
+由此可以更明确地判断：当前 GPU 对远超屏幕可分辨密度的线段仍执行完整绘制，
+大量密集线段的工作量是本场景最值得先减少的部分。只优化拐角或关闭 MSAA 收益有限。
+GPU 内部细分到顶点指令、三角形组装和局部过绘的占比仍需硬件计数器，现有结果
+不支持给这些子项各报一个精确百分比。
+
+复现工具：[密集折线控制实验](../tools/gx_line_density_probe.py)。
+证据：[禁用拐角诊断](agg-interactive-comparison-data/diagnostics-no-join/diagnostics.json)、
+[归约方法与画面误差](agg-interactive-comparison-data/diagnostics-density/density.json)、
+[原始曲线](agg-interactive-comparison-data/diagnostics-density/full.png)、
+[保留端点和极值](agg-interactive-comparison-data/diagnostics-density/reduced.png)。
+数据目录保存全部计时与设备日志；大块输入、RGBA 和诊断二进制保留在 Windows Temp。
