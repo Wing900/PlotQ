@@ -268,7 +268,7 @@ fn fixed_indices_by<T, M: PartialOrd>(
     indices.extend((phase..locations.len()).step_by(step));
     Ok(indices)
 }
-pub(super) fn fixed_selection_by<T, M: PartialOrd>(
+fn fixed_selection_by<T, M: PartialOrd>(
     locations: &[T],
     bins: Option<usize>,
     budget: TickBudget,

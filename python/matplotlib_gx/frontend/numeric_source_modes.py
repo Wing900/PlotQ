@@ -6,6 +6,18 @@ This module declares source execution modes; it holds no numeric result cache.
 import numpy as np
 
 
+def complex_absolute_fused(dtype):
+    """Declare the pinned process's complex absolute arithmetic target."""
+    dtype = np.dtype(dtype)
+    signature = 'Ff' if dtype.itemsize == 8 else 'Dd'
+    target = np._core._multiarray_umath.__cpu_targets_info__['absolute'][signature]['current']
+    if target == 'X86_V3':
+        return True
+    if target == 'baseline(X86_V2)':
+        return False
+    raise RuntimeError(f'unverified complex absolute source loop: {target}')
+
+
 def unary_source_mode(operation, dtype):
     dtype = np.dtype(dtype)
     if operation not in ('log', 'log2', 'log10', 'exp2', 'sinh', 'arcsinh'):

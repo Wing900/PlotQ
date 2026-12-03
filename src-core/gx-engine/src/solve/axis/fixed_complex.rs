@@ -1,34 +1,87 @@
-//! Complex FixedLocator phase selection retains both source components.
-use super::{AxisError, TickBudget, basic::fixed_selection_by};
+//! Fixed-location magnitude reduction with explicit source loop semantics.
+use super::AxisError;
 use crate::numeric::Precision;
 
-/// Select a borrowed complex array's phase/stride without coercing its output.
-///
-/// Magnitudes use the component storage precision. Absolute/minimum operations
-/// suppress floating diagnostics in the source array loop; the native scope
-/// also prevents incidental status or errno from leaking into later operations.
-pub fn fixed_complex_selection(
+/// NumPy complex-absolute loop selected from process and storage metadata.
+#[derive(Clone, Copy)]
+pub enum ComplexAbsoluteMode {
+    /// Scalar libm loop retains floating diagnostics.
+    Scalar,
+    /// SIMD source formula clears status; fused multiply-add follows the target.
+    Simd { fused: bool },
+}
+
+macro_rules! magnitude {
+    ($real:expr, $imaginary:expr, $mode:expr) => {{
+        let x = ($real).abs();
+        let y = ($imaginary).abs();
+        match $mode {
+            ComplexAbsoluteMode::Scalar => x.hypot(y),
+            ComplexAbsoluteMode::Simd { fused } => {
+                if x.is_infinite() || y.is_infinite() {
+                    x.max(y)
+                } else if x.is_nan() || y.is_nan() {
+                    x + y
+                } else {
+                    let larger = x.max(y);
+                    let ratio = if larger == 0.0 {
+                        0.0
+                    } else {
+                        x.min(y) / larger
+                    };
+                    let square = if fused {
+                        ratio.mul_add(ratio, 1.0)
+                    } else {
+                        ratio * ratio + 1.0
+                    };
+                    square.sqrt() * larger
+                }
+            }
+        }
+    }};
+}
+
+/// Execute one source absolute/reduction stage. Return its minimum and status.
+/// The caller publishes status before reading the next mutable source slice.
+pub fn fixed_complex_minimum(
     locations: &[[f64; 2]],
     precision: Precision,
-    bins: Option<usize>,
-    budget: TickBudget,
-) -> Result<(usize, usize), AxisError> {
+    mode: ComplexAbsoluteMode,
+) -> Result<(Option<f64>, u8), AxisError> {
     if precision == Precision::F16 {
         return Err(AxisError::InvalidParameter {
             name: "complex component precision",
         });
     }
-    matplotlib_gx_numeric_runtime::scoped_kernel::run(|| {
-        fixed_selection_by(locations, bins, budget, |&[real, imaginary]| {
-            if precision == Precision::F32 {
-                (real as f32).hypot(imaginary as f32) as f64
-            } else {
-                real.hypot(imaginary)
-            }
-        })
+    let (values, flags) = matplotlib_gx_numeric_runtime::scoped_kernel::run(|| {
+        locations
+            .iter()
+            .map(|&[real, imaginary]| {
+                if precision == Precision::F32 {
+                    magnitude!(real as f32, imaginary as f32, mode) as f64
+                } else {
+                    magnitude!(real, imaginary, mode)
+                }
+            })
+            .collect::<Vec<_>>()
     })
     .map_err(|_| AxisError::NumericLimit {
-        operation: "complex fixed selection environment",
-    })?
-    .0
+        operation: "complex absolute environment",
+    })?;
+    let (minimum, _) = matplotlib_gx_numeric_runtime::scoped_kernel::run(|| {
+        values
+            .into_iter()
+            .reduce(|a, b| if a.is_nan() || a < b { a } else { b })
+    })
+    .map_err(|_| AxisError::NumericLimit {
+        operation: "complex minimum environment",
+    })?;
+    Ok((
+        minimum,
+        if matches!(mode, ComplexAbsoluteMode::Scalar) {
+            flags.bits()
+        } else {
+            0
+        },
+    ))
 }

@@ -14,9 +14,16 @@ def fixed_values(locator, _vmin, _vmax):
     if locator.nbins is None:
         return locator.locs
     if locator.locs.dtype.kind == 'c':
-        phase, stride = _native.ticker_query(dict(operation='locator_fixed_complex',
-            locations=locator.locs, bins=locator.nbins))['fixed_slice']
-        return locator.raise_if_exceeds(locator.locs[phase::stride])
+        from .frontend.numeric_source_modes import complex_absolute_fused
+        fused = complex_absolute_fused(locator.locs.dtype)
+        continuation = None
+        while True:
+            result = _native.ticker_query(dict(operation='locator_fixed_complex',
+                locator=locator, fused=fused, continuation=continuation))
+            publish(result['diagnostics'])
+            continuation = result.get('continuation')
+            if continuation is None:
+                return locator.raise_if_exceeds(result['locations'])
     declaration = dict(kind='fixed', locations=locator.locs, bins=locator.nbins)
     if locator.locs.dtype.kind in 'iu':
         declaration['integer_locations'] = locator.locs

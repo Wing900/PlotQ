@@ -47,7 +47,7 @@ pub use symmetric::{AsinhLocator, SymmetricalLogLocator};
 mod basic;
 pub use basic::{BasicLocator, fixed_integer_selection, fixed_selection};
 mod fixed_complex;
-pub use fixed_complex::fixed_complex_selection;
+pub use fixed_complex::{ComplexAbsoluteMode, fixed_complex_minimum};
 
 mod error;
 mod formatter;

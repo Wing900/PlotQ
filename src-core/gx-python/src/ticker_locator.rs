@@ -3,35 +3,11 @@ use crate::protocol::{required, value};
 use matplotlib_gx_core::solve::axis::{AxisError, AxisRange, TickBudget, nonsingular_interval};
 use pyo3::{prelude::*, types::PyDict};
 
+#[path = "ticker_locator/fixed_complex.rs"]
+mod fixed_complex;
+
 pub(crate) fn fixed_complex<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
-    use matplotlib_gx_core::{numeric::Precision, solve::axis::fixed_complex_selection};
-    let source = required(d, "locations")?;
-    let mut locations = Vec::new();
-    let storage = crate::numeric_array::visit_complex(&source, |entry| {
-        locations.push([
-            entry.real.arithmetic_float(),
-            entry.imaginary.arithmetic_float(),
-        ]);
-        Ok(())
-    })?;
-    if storage.shape.len() != 1 {
-        return Err(value("fixed locations must be one-dimensional"));
-    }
-    let precision = if storage.bytes == 8 {
-        Precision::F32
-    } else {
-        Precision::F64
-    };
-    let selected = fixed_complex_selection(
-        &locations,
-        precision,
-        required(d, "bins")?.extract()?,
-        TickBudget::default(),
-    )
-    .map_err(value)?;
-    let output = PyDict::new(d.py());
-    output.set_item("fixed_slice", selected)?;
-    Ok(output)
+    fixed_complex::query(d)
 }
 
 pub(crate) fn prepare<'py>(d: &Bound<'py, PyDict>) -> PyResult<Bound<'py, PyDict>> {
