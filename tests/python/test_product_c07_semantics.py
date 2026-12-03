@@ -68,8 +68,12 @@ class SemanticDrawingContracts(unittest.TestCase):
         self.assertTrue(np.array_equal(old, fig.canvas.buffer_rgba()))
         ax.set_xscale("linear")
         ax.set_title(r"$x^2$")
+        fig.canvas.draw()
+        accepted = fig.canvas.buffer_rgba().copy()
+        ax.set_title(r"$\gxunsupported{1}$")
         with self.assertRaises(ValueError):
             fig.canvas.draw()
+        np.testing.assert_array_equal(accepted, fig.canvas.buffer_rgba())
         ax.set_title("title")
         ax.title.set_fontweight("bold")
         with self.assertRaises(ValueError):
