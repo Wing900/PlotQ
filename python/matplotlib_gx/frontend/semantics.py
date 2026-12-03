@@ -1,5 +1,4 @@
 """Official Artist semantics to typed Rust descriptors; no user-point loops."""
-import math
 import numpy as np
 from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D, AxLine
@@ -26,6 +25,7 @@ from matplotlib.quiver import Quiver
 from .artists.quiver import profile as quiver_profile, _QuiverAdapter
 from .axis_layout import prepare_axis
 from .scales import validate_axes, validate_line, line_affine
+from .decoration_geometry import marker_vertices, text_position
 
 
 def _drawn(artist):
@@ -61,8 +61,8 @@ def _text(artist, renderer):
     result = []
     for line_index, (line, _, (x, y)) in enumerate(info):
         clean, ismath = artist._preprocess_math(line)
-        point = (float(position[0] + x), float(position[1] + y))
-        if not all(math.isfinite(v) for v in point):
+        point = text_position(position, x, y)
+        if point is None:
             continue
         if ismath:
             parsed = text_layout.scientific[line_index]
@@ -97,7 +97,7 @@ def _decoration_line(line, renderer):
         vertices = marker.get_transform().transform(marker.get_path().vertices)
         if len(vertices) != 2 or len(xy) != 1:
             raise UnsupportedProfileError("GX decoration profile requires standard line ticks")
-        vertices = vertices * renderer.points_to_pixels(line.get_markersize()) + xy[0]
+        vertices = marker_vertices(vertices, renderer.points_to_pixels(line.get_markersize()), xy)
         result.append(_stroke(vertices, line, line.get_markeredgecolor(), line.get_markeredgewidth(), _clip(line)))
     return result
 
