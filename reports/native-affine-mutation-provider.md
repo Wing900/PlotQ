@@ -25,3 +25,22 @@ builtin values and explicit custom operators remain necessary before activating
 translate/scale. The shared scalar dispatcher currently rejects those inputs;
 no public capability restriction is introduced by this unactivated provider.
 Skew, matrix composition/inversion and the full C0–C9 acceptance remain open.
+
+## Builtin object scalar prerequisite
+
+Commit `4304f66` adds shared arbitrary-precision signed integer addition and
+multiplication and a builtin scalar bridge. The provider now accepts exact
+Python bool/int/float/complex pairs from object-backed matrix elements without
+delegating their arithmetic to Python operators. Foreign and array operand
+protocols are still pending; the static source recipe remains unchanged.
+
+CPU compilation passed. An independent generated Rust harness compared 1,456
+integer operations against Python, including inputs up to 4,036 bits. Its source
+and executable are retained in `C:/Windows/Temp/gx-affine-builtin/`.
+`tools/builtin_binary_oracle.py` additionally compared the untouched render wheel
+built from the clean `4304f66` checkout against official Python builtin arithmetic:
+3,528 cases, zero differences in result type, integer value, floating/complex
+bytes and exceptions. Reference and report are `reference.json` and
+`build/oracle.json` in that directory; the build log and untouched wheel are
+under `build/`. These prerequisite checks do not establish complete mutation
+cutover, array/custom-operator support or whole-product acceptance.
