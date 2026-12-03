@@ -1,6 +1,7 @@
 use crate::{
     FontManifest,
-    context::{FrameCtx, InitCtx, Input},
+    context::{FrameCtx, Input},
+    init::InitCtx,
     scene::Scene,
     types::*,
 };
@@ -147,7 +148,7 @@ where
         self.state = Some(setup(&mut InitCtx {
             scene: &mut self.scene,
         })?);
-        self.scene.finish_setup();
+        self.scene.rebuild_order();
         self.output = Some(Output {
             renderer,
             surface,

@@ -1,99 +1,133 @@
-# gx-app：直接使用 Rust 的 2D 绘制接口
+# gx-app：Rust 保留式绘制 API 开发记录
 
-> **设计依据：[GX API Specification v0.1](gx-api-spec-v0.1.md)。胶水层必须遵循该规范，
-> 总代码量最多 5000 行。下文保留当前原型的接口与验证记录；与新规范有差异的内容
-> 仅描述现状，不再作为后续设计依据。新规范包含 10 类基础对象的目标清单，当前原型为 5 类 2D。**
+**强制设计依据：[GX API Specification v0.1](gx-api-spec-v0.1.md)。胶水层总量最多
+5000 行，禁止通过搬移职责规避统计。** 本页描述实际实现和验证状态；目标能力清单
+包含 10 类基础对象，当前外壳只接入其中 5 类 2D 对象。
 
-## 目标与边界
+## 按规范推进的代码预算
 
-用户和 AI 编写 Rust，直接调用现有 GX GPU 绘制能力。新增独立 crate
-`src-core/gx-app`，封装窗口、事件处理、逻辑像素换算和 Figure 提交。
-现有 Matplotlib 接入保持独立。此项由用户明确授权，不恢复已停止的原生计算迁移。
+| 模块 | 预计代码量 |
+| --- | --- |
+| Session、ID、Handle 管理 | 200～350 行 |
+| InitCtx / FrameCtx | 200～350 行 |
+| 对象存储与生命周期 | 200～350 行 |
+| z_index、Space、Clip、排序 | 250～400 行 |
+| 二维 7 类图元适配 | 700～1000 行 |
+| 三维 3 类图元适配 | 350～550 行 |
+| Style、Builder、错误处理 | 200～300 行 |
+| FigureFrame 组装与 Renderer 对接 | 200～300 行 |
+| **合计** | **2300～3600 行** |
 
-第一版只有保留对象：折线、散点、简单多边形、文字、RGBA8 图片。
-不实现自动范围、自动刻度、自动布局、图表推导、3D、临时画笔、路径构造器。
+此表是设计预算，不能作为实际进度或已实现能力的证明。各模块职责可以拆分文件，
+统计时同一行只计一次；不要求为了接近预算下限而增加代码。
+窗口、输入、字体装载、示例、测试、构建脚本等辅助 Rust 代码同样计入硬上限，
+不能因未在表中单列而漏算。预算上沿距离 5000 行尚有 1400 行空间，
+这些辅助职责使用该空间或纳入上述模块预算，最终总量绝不超过 5000 行。
 
-## 对外约定
+## 本轮实现范围
 
-- `App::run(setup, update)`：setup 返回 `Result<State, AppError>`；update
-  返回 `Result<(), AppError>`。错误回到 run 的调用者，停止运行，不静默忽略。
-- `InitCtx` 唯一拥有 add 接口；`FrameCtx` 只有更新与输入接口。
-  上下文构造器和内部场景私有，用户无法自行构造第二个初始化入口。
-- 五类 ID 类型独立，包含所属画布身份，不能跨画布使用。第一版不提供删除。
-- 全局按 `(z: i32, create_seq: u64)` 从小到大绘制，后画的盖住先画的。
-  一条折线、一组散点各占一个排序位置。
-- `Space::World` 使用 Y 向上的数学坐标；中心与可见高度决定等比例范围。
-  `Space::Screen` 使用左上原点、Y 向下的逻辑像素。
-- 线宽、散点直径、字号都是逻辑像素，随窗口 scale factor 换算，不随相机缩放。
-- 全部裁剪在画布内；最小化时暂停更新与提交，恢复时重新计算 dt。
-- `dt()` 是相邻更新的实际时间（秒），第一帧为零；物理示例自行限制步长。
-- 鼠标不在窗口或尚无位置时返回 `None`；失焦清空按键状态。
-- `set_view` 拒绝非有限中心和非正高度；缩放范围须能以 f64 表达。
-- `default_pan_zoom` 每帧至多应用一次：左键拖动、滚轮围绕鼠标缩放。
+创建接口改为内容优先，z_index、Space、clip 使用对象默认属性：
 
-## 数据与更新
+```rust
+let line = ctx.add_line([[0., 0.], [1., 2.]], LineStyle::new().width(2.))?;
+let scatter = ctx.add_scatter([[1., 2.]], ScatterStyle::new().size(24.).color(Color::BLUE))?;
+let fill = ctx.add_fill([[0., 0.], [2., 0.], [1., 1.]], FillStyle { color: Color::RED })?;
+let text = ctx.add_text("A", [1., 2.], TextStyle::default())?;
+let image = ctx.add_image(1, 1, &[255, 0, 0, 255])?;
+ctx.set_z_index(line, 10)?;
+ctx.set_space(text, Space::Screen)?;
+ctx.set_clip(line, Some(ClipRect::new(20., 20., 500., 400.)?))?;
+```
 
-添加后对象可以为空。线、点、文字和图片第一次更新后才显示；多边形取得有效
-顶点后才分配底层 FillHandle。数据切片在调用期间复制到 Rust 所有的存储中；
-不承诺零分配、零拷贝。没有 setter 调用时，不替换几何数据。
+以上是初始化闭包中的示例片段，句柄需要保存在用户 State 中。Space 默认 World，
+z_index 默认 0，clip 默认 None；同层按创建顺序绘制。无父子场景树或 Layer 系统。
 
-`set_polygon` 每次调用均检查简单外圈并重新三角化。改颜色、相机或普通重绘
-复用三角化结果。底层 FillScene 使用集合几何缓存：形状改变会重打包集合，
-上传范围再由字节差异决定；第一版只服务少量教学形状。
+FrameCtx 提供 `set_line`、`set_scatter`、`set_fill`、`set_text`、`set_image` 和图片局部
+更新；还提供 `set_line_style`、`set_color`、`set_visible`、`set_position(TextId, ...)`、
+`set_image_extent`。InitCtx 与 FrameCtx 都可设置 z_index、Space、clip 和图片范围。
+FrameCtx 不提供 add；remove / clear 仅在 FrameCtx 开放，clear 后本次会话无法再创建对象。
 
-散点共享缓冲扩容或布局移动可能连带上传其他集合。图片纹理尺寸/格式改变或
-缓存淘汰可能重新上传。文字改内容或 DPI 会重新排版，字体图集可复用。
+## 状态与资源边界
 
-文字样式包含初始位置（基线左端）；新增 `set_position(TextId, position)`
-供运动文字使用。图片使用显式 `set_image_extent` 指定所在空间的矩形。
-图片输入为逐行、从上到下的 straight RGBA8，入口转换为底层 premultiplied
-RGBA8。局部更新矩形严格校验，越界报错。`set_color` 支持线、点、面、文字；
-图片颜色通过像素更新控制，不承诺图片 RGB tint。
+- `Line2D` 为原始数据的唯一来源。set_line 调用已有 commit，改颜色或线宽只更新
+  样式版本；修改 z_index、Space、clip 不替换 Model。LineStyle 同时封装宽度、颜色、
+  cap、join 和 miter limit；外壳自动生成 LineRenderRequest。
+- 外壳保存绘制属性，只有创建、删除或 z_index 变化时才重建全局顺序。
+- 图元使用已有 MarkerScene、FillScene、ImageScene，GPU Buffer/Arena/纹理由引擎管理。
+- 外壳 Handle 包含画布身份与单调递增编号，删除后从 CPU 容器移除，编号永不复用。
+  对已删除句柄或其他画布句柄的更新返回 AppError。没有新增代数句柄池或 GPU 资源池。
+- remove 立即删除 CPU 对象；GPU 清理在下一次处理绘制时进行，窗口最小化期间允许延后。
+  折线调用原有 remove_line，散点/填色删除原生集合条目；图片原生缓存按源集合剔除
+  已删除条目，文字利用已有空请求流程释放标签实例。字体图集与共享缓冲容量继续复用。
+- clear 对所有当前对象执行相同删除语义，不重置 Arena、不重建 GPU device 或管线。
 
-默认内嵌带许可证的 DejaVu Sans（约 756 KB），使独立程序无需 Python 或源码目录。
-现有 Figure 接口即使没有文字也要求 TextService，因此初始化时加载该字体。
-引擎当前只接受字体文件路径：启动时独占创建临时文件、加载为内存数据后删除。
-可通过 `App::fonts(FontManifest)` 显式指定其他字体和中文 fallback；复用已有校验服务。
+本轮对原引擎仅补接两处既有清理流程：图片集合已删除条目的纹理剔除，以及最后一个
+文字标签消失时仍执行文字准备/提交；沿用原上传与回收机制。这些适配新增行也计入
+本轮代码预算，不能借放在引擎内规避 5000 行上限。
 
-## 开发与验证计划
+## 坐标、裁剪与数据约定
 
-1. 建立 crate、公共类型、两阶段上下文、句柄检查、等比例视口。
-2. 接通五类已有图元，生成统一 FigureFrame，复用现有 FigureSurface。
-3. 封装 winit 输入、DPI、resize、失焦、遮挡和错误退出；加入默认拖动缩放。
-4. 编译单摆示例；按用户要求启动窗口，检查摆杆与摆球及拖动缩放。
-5. 记录实际验证结果和剩余限制。不运行测试，除非用户明确要求。
+- World 为 Y 向上的数学坐标，中心与可见高度决定等比例范围；Screen 为左上原点、
+  Y 向下的逻辑像素。set_space 切换变换，保留原坐标值，不自动换算成相同屏幕位置。
+- 线宽、散点直径和字号使用逻辑像素；DPI 变化由窗口 scale factor 转为物理像素。
+- **ClipRect 始终使用左上原点的逻辑屏幕像素，与对象 Space 无关。** 外壳每帧转为
+  引擎的物理像素裁剪矩形，再与画布求交。None 表示画布范围；空矩形跳过绘制。
+- 图片输入为逐行、上到下的 straight RGBA8，入口转换为底层 premultiplied RGBA8。
+  图片矩形严格检查越界；set_image 仅更新既有尺寸的完整像素，局部更新使用
+  set_image_pixels。图片颜色通过像素修改，set_color 只接受线、点、面和文字。
+- 多边形每次 set_fill 均重新校验并三角化；改颜色和视图复用三角化结果。GPU 仍有
+  集合级重打包限制，不承诺大量动态多边形的独立增量上传。
+- 数据切片复制到 Rust 所有存储中，不承诺零拷贝、零分配。散点缓冲扩容或布局移动、
+  图片缓存淘汰、文字内容/DPI 改变，都可能触发更多准备和上传。
 
-运行入口：`cargo run -p gx-app --example pendulum --release`。
-完成标准是示例可运行、对象跨帧复用、错误可返回；编译通过仅证明接口可编译，
-窗口显示和交互须单独记录，不能以源码审查代替。
+## 窗口与默认行为
 
-## 本次实际交付（2026-12-03）
+App::run 的 setup 返回 Result<State, AppError>，update 返回 Result<(), AppError>；
+错误返回调用者并停止运行。窗口、事件、GPU 提交由外壳内部处理。
 
-开发步骤 1—3 的代码已接通，五类原语及单摆示例通过编译检查。
-第 4 步已完成 Release 构建并启动真实窗口：看到黑色摆杆和蓝色摆球；
-窗口调整为 1400×900 后仍正常显示，运行日志无报错。截图见下方。
+默认内嵌带许可证的 DejaVu Sans（约 756 KB），独立程序无需 Python 或源码目录。
+现有字体服务需要路径：启动时独占创建临时文件，加载到内存后删除。中文需要通过
+App::fonts 提供有授权的 fallback。每个标签暂预留 256 个字形实例。
 
-![Rust 单摆窗口](gx-app-pendulum.png)
+默认约 60 次/秒更新，Fifo 呈现。dt 为实际更新间隔，首帧为零；示例自行限制物理步长。
+鼠标未知/离窗返回 None，失焦清空按键；最小化暂停更新，恢复时重置 dt。
+拖动与滚轮由 default_pan_zoom 每帧至多应用一次，放大围绕鼠标位置进行。
 
-| 项目 | 已写代码 | 已运行画面验证 |
-|---|---|---|
-| 折线、散点 | 是 | 单摆窗口显示 |
-| 多边形、文字、图片 | 是 | 尚未进行 |
-| 跨类型 z 顺序、显隐 | 是 | 尚未逐项操作验证 |
-| 窗口 resize | 是 | 实际调整大小后显示 |
-| 拖动、滚轮、失焦与跨屏 DPI | 是 | 尚未逐项操作验证 |
-| 3D 原语和相机 | 未接入 gx-app | 无 |
+## 开发与验证记录
 
-执行的命令：`cargo check -p gx-app --examples --locked --offline` 和
-`cargo build -p gx-app --example pendulum --release --locked --offline`。
-随后直接运行构建出的 `pendulum.exe`，执行目录为 Windows 临时目录，
-不依赖 Python 或仓库内字体文件。未运行测试套件或性能基准。
+- 已写好：上述五类创建/更新、绘制属性、句柄失效、remove / clear、原生清理适配。
+- 已编译：gx-app 和单摆示例；编译通过不能替代图像或资源上传验证。
+- 本轮单摆窗口演示：已正常显示并动态更新；通过窗口键盘消息操作 D，看到摆球消失且
+  摆杆继续更新；再操作 C，看到画布清空，进程保持响应，stderr 无报错。
+  这些只证明演示中的可见行为，不证明 GPU 上传量或资源释放时刻。
+- 尚未验证：面、字、图的画面与删除；修改排序/Space/clip 后的完整画面和上传量；
+  失焦、跨屏 DPI 等边界操作。
+- 尚未接入外壳：二维路径、矩形和三种 3D 对象。完整样式、统一错误枚举、多视图仍待设计。
+- 未运行测试套件或性能基准。其他验证遵从 AGENTS.md 的运行授权规则。
 
-第一版默认请求约 60 次/秒的更新，呈现使用已有 Fifo 模式；没有测量流畅度和
-帧时间分布，也没有证明更快。每帧仍会创建临时提交描述，数据 setter 会复制切片，
-因此不承诺“零多余分配”。文字使用现有固定容量，每个标签预留 256 个字形实例；
-超出容量会返回底层错误。默认字体不含中文，中文内容须提供有授权的 fallback。
+单摆入口：[pendulum.rs](../src-core/gx-app/examples/pendulum.rs)。拖动/滚轮控制视图，
+D 删除摆球，C 清空画面；删除后示例停止更新相应句柄。
 
-下一项需用户授权运行的验证：用少量图元逐项确认多边形、文字、图片、透明穿插、
-鼠标交互与 DPI；通过后再讨论扩大能力。已有核心中的 3D 能力独立保留，
-此文档和第一版接口均不把它计作 gx-app 已交付功能。
+```powershell
+cargo check -p gx-app --examples --locked --offline
+cargo build -p gx-app --example pendulum --release --locked --offline
+cargo run -p gx-app --example pendulum --release --locked --offline
+```
+
+![单摆实际窗口截图](gx-app-pendulum.png)
+
+## 后续开发顺序
+
+1. 已完成本轮单摆的创建、动态更新、删除与清空演示并记录结果。
+2. 在获得对应运行授权后验证其余图元及绘制属性，检查画面与实际上传行为。
+3. 依据规范和预算分别接入路径、矩形与 3D；不扩大到数学求解或自动布局框架。
+
+## 当前代码量（本轮统计）
+
+`src-core/gx-app` 共 8 个 Rust 文件、1708 个物理行（含空行、注释和示例）。
+本轮原引擎清理适配保守计入全部新增的 20 行，共计 **1728 行**，距离 5000 行上限
+剩余 **3272 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
+
+跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
+清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
+`render/primitives/text/resident/overlay.rs` 的 has_labels（5 行）。

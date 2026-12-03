@@ -19,7 +19,7 @@ impl fmt::Display for AppError {
 }
 impl std::error::Error for AppError {}
 
-/// Coordinate system, fixed when an object is created.
+/// Coordinate system stored as object metadata; changing it preserves the model.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Space {
     /// Equal-scale mathematical coordinates, Y upwards.
@@ -36,6 +36,10 @@ impl Color {
     pub const BLACK: Self = Self([0, 0, 0, 255]);
     /// Opaque white.
     pub const WHITE: Self = Self([255, 255, 255, 255]);
+    /// Opaque blue.
+    pub const BLUE: Self = Self([50, 110, 210, 255]);
+    /// Opaque red.
+    pub const RED: Self = Self([210, 60, 50, 255]);
     /// Construct straight RGBA8.
     pub const fn rgba(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self([r, g, b, a])
@@ -58,26 +62,28 @@ pub(crate) struct Identity {
 /// Any object identity, accepted by visibility updates.
 #[derive(Clone, Copy, Debug)]
 pub struct ObjectId(pub(crate) Identity);
-handles!(LineId, ScatterId, PolygonId, TextId, ImageId);
+handles!(LineId, ScatterId, FillId, TextId, ImageId);
 /// An object with a uniform color. Images are deliberately excluded.
 #[derive(Clone, Copy, Debug)]
 pub struct ColoredId(pub(crate) Identity);
 macro_rules! colored { ($($name:ident),+) => {$(
     impl From<$name> for ColoredId { fn from(id: $name) -> Self { Self(id.0) } }
 )+}; }
-colored!(LineId, ScatterId, PolygonId, TextId);
+colored!(LineId, ScatterId, FillId, TextId);
 
 /// A line's fixed logical-pixel width and color.
 #[derive(Clone, Copy, Debug)]
 pub struct LineStyle {
     pub(crate) width: f64,
     pub(crate) color: Color,
+    pub(crate) appearance: matplotlib_gx_core::render::LineAppearance,
 }
 impl Default for LineStyle {
     fn default() -> Self {
         Self {
             width: 1.,
             color: Color::BLACK,
+            appearance: matplotlib_gx_core::render::LineAppearance::default(),
         }
     }
 }
@@ -94,6 +100,21 @@ impl LineStyle {
     /// Set straight RGBA8.
     pub fn color(mut self, color: Color) -> Self {
         self.color = color;
+        self
+    }
+    /// Set the line's end-cap shape without exposing a second style object.
+    pub fn cap(mut self, cap: LineCap) -> Self {
+        self.appearance.cap = cap;
+        self
+    }
+    /// Set how connected segments meet.
+    pub fn join(mut self, join: LineJoin) -> Self {
+        self.appearance.join = join;
+        self
+    }
+    /// Set the finite miter limit, at least one; checked when the style is applied.
+    pub fn miter_limit(mut self, limit: f32) -> Self {
+        self.appearance.miter_limit = limit;
         self
     }
 }
@@ -129,11 +150,11 @@ impl ScatterStyle {
 }
 /// A simple polygon's fill color.
 #[derive(Clone, Copy, Debug)]
-pub struct PolygonStyle {
+pub struct FillStyle {
     /// Straight RGBA8 fill.
     pub color: Color,
 }
-impl Default for PolygonStyle {
+impl Default for FillStyle {
     fn default() -> Self {
         Self {
             color: Color::BLACK,
@@ -143,8 +164,6 @@ impl Default for PolygonStyle {
 /// Single-line text. Position is the left end of the baseline in the chosen space.
 #[derive(Clone, Copy, Debug)]
 pub struct TextStyle {
-    /// Baseline position.
-    pub position: [f64; 2],
     /// Font size in logical pixels, independent of World zoom.
     pub size: f64,
     /// Straight RGBA8.
@@ -153,18 +172,45 @@ pub struct TextStyle {
 impl Default for TextStyle {
     fn default() -> Self {
         Self {
-            position: [0., 0.],
             size: 16.,
             color: Color::BLACK,
         }
     }
 }
-/// Image storage accepted by the first version.
-#[derive(Clone, Copy, Debug)]
-pub enum ImageFormat {
-    /// Row-major straight RGBA8; row zero is the top of the image.
-    Rgba8,
+
+/// A clip rectangle in top-left logical screen pixels, independent of object Space.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct ClipRect {
+    pub(crate) min: [f64; 2],
+    pub(crate) max: [f64; 2],
 }
+impl ClipRect {
+    /// Construct from opposite corners; reversed edges are normalized and empty clips are legal.
+    pub fn new(x0: f64, y0: f64, x1: f64, y1: f64) -> Result<Self, AppError> {
+        if ![x0, y0, x1, y1].iter().all(|v| v.is_finite()) {
+            return Err(AppError::new("clip edges must be finite"));
+        }
+        Ok(Self {
+            min: [x0.min(x1), y0.min(y1)],
+            max: [x0.max(x1), y0.max(y1)],
+        })
+    }
+    pub(crate) fn physical(
+        self,
+        height: u32,
+        scale: f64,
+    ) -> Result<matplotlib_gx_core::draw::clip::ClipRect, AppError> {
+        matplotlib_gx_core::draw::clip::ClipRect::from_display_pixels(
+            self.min[0] * scale,
+            f64::from(height) - self.max[1] * scale,
+            self.max[0] * scale,
+            f64::from(height) - self.min[1] * scale,
+        )
+        .map_err(AppError::backend)
+    }
+}
+
+pub use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineJoin};
 /// Half-open image update rectangle, measured in texels.
 #[derive(Clone, Copy, Debug)]
 pub struct PixelRect {

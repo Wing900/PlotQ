@@ -1,13 +1,18 @@
 use crate::types::*;
-use gx::model::{Line2D, LineData, LineUpdate};
+use gx::model::{Line2D, LineData};
 use gx::render::backends::FigureSurface;
 use gx::render::chart::figure::*;
 use gx::render::primitives::text::{TextLabelId, resident::OverlayLabel};
-use gx::render::primitives::{fill::*, image::*, marker::*};
-use gx::render::{LineAppearance, LineRenderRequest, LineView, OffscreenRenderer};
+use gx::render::primitives::{
+    fill::{FillHandle, FillScene},
+    image::*,
+    marker::*,
+};
+use gx::render::{LineRenderRequest, LineView, OffscreenRenderer};
 use gx::solve::LinearTransform;
 use gx::text::{ShapedText, TextService};
 use matplotlib_gx_core as gx;
+use std::collections::BTreeMap;
 use std::sync::{
     Arc,
     atomic::{AtomicU64, Ordering},
@@ -24,11 +29,12 @@ pub(crate) enum Kind {
         count: usize,
     },
     Polygon {
-        handle: Option<FillHandle>,
+        handle: FillHandle,
         color: Color,
     },
     Text {
         slot: u32,
+        position: [f64; 2],
         style: TextStyle,
         content: String,
         shaped: Option<Arc<ShapedText>>,
@@ -38,18 +44,21 @@ pub(crate) enum Kind {
         width: u32,
         height: u32,
         extent: [f64; 4],
-        ready: bool,
     },
 }
 pub(crate) struct Node {
     pub z: i32,
     pub space: Space,
     pub visible: bool,
+    pub clip: Option<ClipRect>,
     pub kind: Kind,
 }
 pub(crate) struct Scene {
     pub owner: u64,
-    pub nodes: Vec<Node>,
+    nodes: BTreeMap<usize, Node>,
+    next_index: usize,
+    order_dirty: bool,
+    removed_lines: Vec<gx::model::LineId>,
     pub markers: MarkerScene,
     pub fills: FillScene,
     pub images: ImageScene,
@@ -65,7 +74,10 @@ impl Scene {
             .map_err(|_| AppError::new("canvas identity exhausted"))?;
         Ok(Self {
             owner,
-            nodes: Vec::new(),
+            nodes: BTreeMap::new(),
+            next_index: 0,
+            order_dirty: false,
+            removed_lines: Vec::new(),
             markers: MarkerScene::new(),
             fills: FillScene::new(),
             images: ImageScene::new(),
@@ -74,18 +86,30 @@ impl Scene {
             scale: 0.,
         })
     }
-    pub fn push(&mut self, kind: Kind, z: i32, space: Space) -> Result<Identity, AppError> {
-        u32::try_from(self.nodes.len()).map_err(AppError::backend)?;
+    pub fn next_index(&self) -> usize {
+        self.next_index
+    }
+    pub fn push(&mut self, kind: Kind) -> Result<Identity, AppError> {
+        u32::try_from(self.next_index).map_err(AppError::backend)?;
         let id = Identity {
             owner: self.owner,
-            index: self.nodes.len(),
+            index: self.next_index,
         };
-        self.nodes.push(Node {
-            z,
-            space,
-            visible: true,
-            kind,
-        });
+        self.next_index = self
+            .next_index
+            .checked_add(1)
+            .ok_or_else(|| AppError::new("object ID exhausted"))?;
+        self.nodes.insert(
+            id.index,
+            Node {
+                z: 0,
+                space: Space::World,
+                visible: true,
+                clip: None,
+                kind,
+            },
+        );
+        self.order_dirty = true;
         Ok(id)
     }
     pub fn node_mut(&mut self, id: Identity) -> Result<&mut Node, AppError> {
@@ -93,19 +117,20 @@ impl Scene {
             return Err(AppError::new("handle belongs to another canvas"));
         }
         self.nodes
-            .get_mut(id.index)
-            .ok_or_else(|| AppError::new("invalid object handle"))
+            .get_mut(&id.index)
+            .ok_or_else(|| AppError::new("invalid or deleted object handle"))
     }
-    pub fn finish_setup(&mut self) {
-        self.order = (0..self.nodes.len()).collect();
+    pub fn rebuild_order(&mut self) {
+        self.order = self.nodes.keys().copied().collect();
         self.order
-            .sort_unstable_by_key(|&index| (self.nodes[index].z, index));
+            .sort_unstable_by_key(|&index| (self.nodes[&index].z, index));
+        self.order_dirty = false;
     }
     pub fn sync_scale(&mut self, scale: f64) -> Result<(), AppError> {
         if self.scale == scale {
             return Ok(());
         }
-        for node in &mut self.nodes {
+        for node in self.nodes.values_mut() {
             match &mut node.kind {
                 Kind::Scatter { handle, style, .. } => self
                     .markers
@@ -125,6 +150,80 @@ impl Scene {
         self.scale = scale;
         Ok(())
     }
+    pub fn set_z_index(&mut self, id: Identity, z: i32) -> Result<(), AppError> {
+        let node = self.node_mut(id)?;
+        if node.z != z {
+            node.z = z;
+            self.order_dirty = true;
+        }
+        Ok(())
+    }
+    pub fn set_space(&mut self, id: Identity, space: Space) -> Result<(), AppError> {
+        let node = self.node_mut(id)?;
+        if node.space == space {
+            return Ok(());
+        }
+        if let Kind::Image { handle, .. } = node.kind {
+            let mut style = self
+                .images
+                .style(handle)
+                .map_err(AppError::backend)?
+                .clone();
+            style.origin = match space {
+                Space::World => Origin::Upper,
+                Space::Screen => Origin::Lower,
+            };
+            self.images
+                .set_style(handle, style)
+                .map_err(AppError::backend)?;
+        }
+        self.node_mut(id)?.space = space;
+        Ok(())
+    }
+    pub fn set_image_extent(&mut self, id: Identity, extent: [f64; 4]) -> Result<(), AppError> {
+        if !extent.iter().all(|v| v.is_finite()) || extent[0] >= extent[1] || extent[2] >= extent[3]
+        {
+            return Err(AppError::new(
+                "image extent requires finite increasing bounds",
+            ));
+        }
+        let Kind::Image { extent: target, .. } = &mut self.node_mut(id)?.kind else {
+            return Err(AppError::new("object is not an image"));
+        };
+        *target = extent;
+        Ok(())
+    }
+    pub fn remove(&mut self, id: Identity) -> Result<(), AppError> {
+        self.node_mut(id)?;
+        let node = self
+            .nodes
+            .get(&id.index)
+            .ok_or_else(|| AppError::new("deleted handle"))?;
+        match &node.kind {
+            Kind::Line { model, .. } => self.removed_lines.push(model.id()),
+            Kind::Scatter { handle, .. } => {
+                self.markers.remove(*handle).map_err(AppError::backend)?
+            }
+            Kind::Polygon { handle, .. } => {
+                self.fills.remove(*handle).map_err(AppError::backend)?
+            }
+            Kind::Image { handle, .. } => self.images.remove(*handle).map_err(AppError::backend)?,
+            _ => {}
+        }
+        self.nodes.remove(&id.index);
+        self.order_dirty = true;
+        Ok(())
+    }
+    pub fn clear(&mut self) -> Result<(), AppError> {
+        let ids: Vec<_> = self.nodes.keys().copied().collect();
+        for index in ids {
+            self.remove(Identity {
+                owner: self.owner,
+                index,
+            })?;
+        }
+        Ok(())
+    }
     pub fn draw(
         &mut self,
         renderer: &mut OffscreenRenderer,
@@ -134,8 +233,19 @@ impl Scene {
         size: [u32; 2],
         scale: f64,
     ) -> Result<bool, AppError> {
+        for id in self.removed_lines.drain(..) {
+            renderer.remove_line(id);
+        }
+        if self.order_dirty {
+            self.rebuild_order();
+        }
         self.sync_scale(scale)?;
-        if self.text_count > 0 && renderer.resident_text().is_none() {
+        if renderer.resident_text().is_none()
+            && self.nodes.values().any(|node| {
+                node.visible
+                    && matches!(&node.kind, Kind::Text { content, .. } if !content.is_empty())
+            })
+        {
             renderer
                 .init_resident_text(self.text_count, 512, 2048, 256)
                 .map_err(AppError::backend)?;
@@ -154,21 +264,6 @@ impl Scene {
         .map_err(AppError::backend)?;
         let screen = LinearTransform::new([0., logical[0]], [logical[1], 0.], extent)
             .map_err(AppError::backend)?;
-        // Store logical widths at the public boundary; core takes points at this DPI.
-        for node in &mut self.nodes {
-            if let Kind::Line { model, style } = &mut node.kind {
-                let desired = gx::model::LineStyle {
-                    width_points: style.width,
-                    color: style.color.0.map(|v| f32::from(v) / 255.),
-                    visible: true,
-                };
-                if model.style() != desired {
-                    model
-                        .commit(LineUpdate::new(model.revisions().commit).with_style(desired))
-                        .map_err(AppError::backend)?;
-                }
-            }
-        }
         let mut strokes = Vec::new();
         let mut markers = Vec::new();
         let mut fills = Vec::new();
@@ -177,7 +272,10 @@ impl Scene {
         let mut items = Vec::new();
         // Shape text before borrowing the immutable line models into the frame.
         for &index in &self.order {
-            let node = &mut self.nodes[index];
+            let node = self
+                .nodes
+                .get_mut(&index)
+                .ok_or_else(|| AppError::new("invalid internal draw order"))?;
             if !node.visible {
                 continue;
             }
@@ -211,7 +309,10 @@ impl Scene {
             }
         }
         for &index in &self.order {
-            let node = &self.nodes[index];
+            let node = self
+                .nodes
+                .get(&index)
+                .ok_or_else(|| AppError::new("invalid internal draw order"))?;
             if !node.visible {
                 continue;
             }
@@ -220,7 +321,7 @@ impl Scene {
                 Space::Screen => screen,
             };
             let primitive = match &node.kind {
-                Kind::Line { model, .. } => {
+                Kind::Line { model, style } => {
                     if model.data().points().is_empty() {
                         continue;
                     }
@@ -228,7 +329,7 @@ impl Scene {
                     strokes.push(LineRenderRequest {
                         line: model,
                         view: LineView::new(transform, 72. * scale).map_err(AppError::backend)?,
-                        appearance: LineAppearance::default(),
+                        appearance: style.appearance,
                         dash: None,
                     });
                     FigurePrimitive::Stroke(slot)
@@ -245,9 +346,6 @@ impl Scene {
                     FigurePrimitive::Marker(slot)
                 }
                 Kind::Polygon { handle, .. } => {
-                    let Some(handle) = handle else {
-                        continue;
-                    };
                     let slot = fills.len() as u32;
                     fills.push(FigureFill {
                         handle: *handle,
@@ -255,15 +353,7 @@ impl Scene {
                     });
                     FigurePrimitive::Fill(slot)
                 }
-                Kind::Image {
-                    handle,
-                    extent,
-                    ready,
-                    ..
-                } => {
-                    if !ready {
-                        continue;
-                    }
+                Kind::Image { handle, extent, .. } => {
                     let slot = images.len() as u32;
                     images.push(FigureImage {
                         handle: *handle,
@@ -274,6 +364,7 @@ impl Scene {
                 }
                 Kind::Text {
                     slot,
+                    position,
                     style,
                     shaped,
                     content,
@@ -284,7 +375,7 @@ impl Scene {
                     let shaped = shaped
                         .as_ref()
                         .ok_or_else(|| AppError::new("missing text layout"))?;
-                    let p = transform.map(style.position).map_err(AppError::backend)?;
+                    let p = transform.map(*position).map_err(AppError::backend)?;
                     let id = TextLabelId::new(*slot, 0);
                     labels.push(OverlayLabel {
                         id,
@@ -301,7 +392,10 @@ impl Scene {
             };
             items.push(FigureItem {
                 primitive,
-                clip: None,
+                clip: node
+                    .clip
+                    .map(|clip| clip.physical(size[1], scale))
+                    .transpose()?,
             });
         }
         renderer
@@ -346,10 +440,14 @@ pub(crate) fn marker_color(color: Color) -> MarkerColor {
     let [r, g, b, a] = color.0;
     MarkerColor::new(r, g, b, a)
 }
-pub(crate) fn empty_line(index: usize, style: LineStyle) -> Result<Line2D, AppError> {
+pub(crate) fn make_line(
+    index: usize,
+    points: &[[f64; 2]],
+    style: LineStyle,
+) -> Result<Line2D, AppError> {
     Line2D::new(
         gx::model::LineId::new(index as u64 + 1),
-        LineData::default(),
+        LineData::from_points(points.to_vec()),
         gx::model::LineStyle {
             width_points: style.width,
             color: style.color.0.map(|v| f32::from(v) / 255.),
@@ -357,4 +455,12 @@ pub(crate) fn empty_line(index: usize, style: LineStyle) -> Result<Line2D, AppEr
         },
     )
     .map_err(AppError::backend)
+}
+
+pub(crate) fn model_style(style: LineStyle) -> gx::model::LineStyle {
+    gx::model::LineStyle {
+        width_points: style.width,
+        color: style.color.0.map(|v| f32::from(v) / 255.),
+        visible: true,
+    }
 }

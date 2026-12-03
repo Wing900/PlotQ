@@ -540,6 +540,11 @@ impl ResidentText {
         }
     }
 
+    /// Whether the next frame may need to retire previously prepared labels.
+    pub(crate) fn has_labels(&self) -> bool {
+        self.store.live_count() != 0
+    }
+
     /// Prepare one frame: pin the key set, resolve glyphs, stage the changes.
     ///
     /// Nothing is submitted and nothing reaches the device here: every write

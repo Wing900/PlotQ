@@ -384,6 +384,14 @@ impl ImageRenderer {
         }
     }
 
+    /// Release textures for objects explicitly deleted from the current CPU scene.
+    /// Hidden live images and entries belonging to other scenes remain cached.
+    pub(crate) fn retain_scene(&mut self, scene: &ImageScene) {
+        self.entries.retain(|key, _| {
+            key.owner != scene.owner_id() || scene.style_of(key.owner, key.slot).is_some()
+        });
+    }
+
     /// Drop residents until the cache is back under its bound.
     fn evict_least_recently_used(&mut self) {
         while self.entries.len() > RESIDENT_CACHE_LIMIT {

@@ -1,161 +1,17 @@
 use crate::{
-    scene::{Kind, Scene, empty_line, marker_color, validate_points},
+    scene::{Kind, Scene, marker_color, validate_points},
     types::*,
 };
 use matplotlib_gx_core::{
     model::{LineData, LineUpdate},
-    render::primitives::{fill::*, image::*, marker::*},
+    render::primitives::{
+        fill::{FillMesh, FillStyle as NativeFillStyle},
+        image::*,
+        marker::*,
+    },
 };
 use std::collections::HashSet;
 use winit::{event::MouseButton, keyboard::KeyCode};
-
-/// Setup-only access. Its constructor is private; it cannot be obtained from FrameCtx.
-pub struct InitCtx<'a> {
-    pub(crate) scene: &'a mut Scene,
-}
-impl InitCtx<'_> {
-    /// Add an initially empty line, with explicit layer and coordinate space.
-    pub fn add_line(&mut self, style: LineStyle, z: i32, space: Space) -> Result<LineId, AppError> {
-        nonnegative(style.width)?;
-        let model = empty_line(self.scene.nodes.len(), style)?;
-        self.scene
-            .push(Kind::Line { model, style }, z, space)
-            .map(LineId)
-    }
-    /// Add an initially empty collection of circular points.
-    pub fn add_scatter(
-        &mut self,
-        style: ScatterStyle,
-        z: i32,
-        space: Space,
-    ) -> Result<ScatterId, AppError> {
-        nonnegative(style.size)?;
-        if !(style.size * style.size).is_finite() {
-            return Err(AppError::new("scatter diameter too large"));
-        }
-        let handle = self
-            .scene
-            .markers
-            .insert(
-                Vec::new(),
-                MarkerGeometry {
-                    shape: MarkerShape::Circle,
-                    size: style.size * style.size,
-                    dpi: 72.,
-                },
-                MarkerStyle::filled(marker_color(style.color)),
-            )
-            .map_err(AppError::backend)?;
-        self.scene
-            .push(
-                Kind::Scatter {
-                    handle,
-                    style,
-                    count: 0,
-                },
-                z,
-                space,
-            )
-            .map(ScatterId)
-    }
-    /// Add an empty simple-ring polygon. Geometry is installed by set_polygon.
-    pub fn add_polygon(
-        &mut self,
-        style: PolygonStyle,
-        z: i32,
-        space: Space,
-    ) -> Result<PolygonId, AppError> {
-        self.scene
-            .push(
-                Kind::Polygon {
-                    handle: None,
-                    color: style.color,
-                },
-                z,
-                space,
-            )
-            .map(PolygonId)
-    }
-    /// Add empty text. Uses the bundled Latin font unless App::fonts supplies a manifest.
-    pub fn add_text(&mut self, style: TextStyle, z: i32, space: Space) -> Result<TextId, AppError> {
-        validate_points(&[style.position])?;
-        if !style.size.is_finite() || style.size <= 0. {
-            return Err(AppError::new("font size must be positive and finite"));
-        }
-        let slot = self.scene.text_count;
-        let next = slot
-            .checked_add(1)
-            .ok_or_else(|| AppError::new("too many text objects"))?;
-        let id = self
-            .scene
-            .push(
-                Kind::Text {
-                    slot,
-                    style,
-                    content: String::new(),
-                    shaped: None,
-                },
-                z,
-                space,
-            )
-            .map(TextId)?;
-        self.scene.text_count = next;
-        Ok(id)
-    }
-    /// Add transparent RGBA8 storage. Initial extent is [0,width] by [0,height] in its space.
-    pub fn add_image(
-        &mut self,
-        width: u32,
-        height: u32,
-        _format: ImageFormat,
-        z: i32,
-        space: Space,
-    ) -> Result<ImageId, AppError> {
-        let length = (width as usize)
-            .checked_mul(height as usize)
-            .and_then(|v| v.checked_mul(4))
-            .filter(|v| *v > 0 && *v <= 256 * 1024 * 1024)
-            .ok_or_else(|| AppError::new("invalid image dimensions or image exceeds 256 MiB"))?;
-        let mut bytes = Vec::new();
-        bytes.try_reserve_exact(length).map_err(AppError::backend)?;
-        bytes.resize(length, 0);
-        let lut = LutSpec::from_packed(2, vec![0; 20])
-            .ok_or_else(|| AppError::new("invalid internal image LUT"))?;
-        let handle = self
-            .scene
-            .images
-            .insert(
-                (height, width),
-                ImageData::Rgba8(bytes),
-                ImageStyle {
-                    vmin: 0.,
-                    vmax: 1.,
-                    clip: false,
-                    interp: InterpMode::Nearest,
-                    // Screen mapping inverts Y; origin must track that inversion.
-                    origin: match space {
-                        Space::World => Origin::Upper,
-                        Space::Screen => Origin::Lower,
-                    },
-                    lut,
-                },
-            )
-            .map_err(AppError::backend)?;
-        self.scene
-            .push(
-                Kind::Image {
-                    handle,
-                    width,
-                    height,
-                    extent: [0., f64::from(width), 0., f64::from(height)],
-                    ready: false,
-                },
-                z,
-                space,
-            )
-            .map(ImageId)
-    }
-}
 
 #[derive(Default)]
 pub(crate) struct Input {
@@ -185,6 +41,51 @@ pub struct FrameCtx<'a> {
     pub(crate) pan_applied: bool,
 }
 impl FrameCtx<'_> {
+    /// Change global draw order without modifying geometry revisions.
+    pub fn set_z_index(&mut self, id: impl Into<ObjectId>, z: i32) -> Result<(), AppError> {
+        self.scene.set_z_index(id.into().0, z)
+    }
+    /// Change coordinate space; source model and handle remain unchanged.
+    pub fn set_space(&mut self, id: impl Into<ObjectId>, space: Space) -> Result<(), AppError> {
+        self.scene.set_space(id.into().0, space)
+    }
+    /// Set a top-left logical-pixel clip, independent of object coordinates.
+    pub fn set_clip(
+        &mut self,
+        id: impl Into<ObjectId>,
+        clip: Option<ClipRect>,
+    ) -> Result<(), AppError> {
+        self.scene.node_mut(id.into().0)?.clip = clip;
+        Ok(())
+    }
+    /// Delete an object and invalidate its handle. Its ID is never reused.
+    pub fn remove(&mut self, id: impl Into<ObjectId>) -> Result<(), AppError> {
+        self.scene.remove(id.into().0)
+    }
+    /// Remove all objects, retaining renderer buffer capacity for reuse.
+    pub fn clear(&mut self) -> Result<(), AppError> {
+        self.scene.clear()
+    }
+    /// Replace line style while preserving the model and its data revision.
+    pub fn set_line_style(&mut self, id: LineId, style: LineStyle) -> Result<(), AppError> {
+        nonnegative(style.width)?;
+        style.appearance.validate().map_err(AppError::backend)?;
+        let Kind::Line {
+            model,
+            style: target,
+        } = &mut self.scene.node_mut(id.0)?.kind
+        else {
+            return Err(wrong_kind());
+        };
+        model
+            .commit(
+                LineUpdate::new(model.revisions().commit)
+                    .with_style(crate::scene::model_style(style)),
+            )
+            .map_err(AppError::backend)?;
+        *target = style;
+        Ok(())
+    }
     /// Replace a line's finite vertices. Empty input clears its content.
     pub fn set_line(&mut self, id: LineId, points: &[[f64; 2]]) -> Result<(), AppError> {
         validate_points(points)?;
@@ -215,41 +116,19 @@ impl FrameCtx<'_> {
         Ok(())
     }
     /// Replace a simple exterior ring. Every call revalidates and triangulates.
-    pub fn set_polygon(&mut self, id: PolygonId, exterior: &[[f64; 2]]) -> Result<(), AppError> {
-        let Kind::Polygon { handle, color } = self.scene.node_mut(id.0)?.kind else {
+    pub fn set_fill(&mut self, id: FillId, exterior: &[[f64; 2]]) -> Result<(), AppError> {
+        let Kind::Polygon { handle, .. } = self.scene.node_mut(id.0)?.kind else {
             return Err(wrong_kind());
         };
         let mesh = FillMesh::polygon(exterior).map_err(AppError::backend)?;
-        if let Some(handle) = handle {
-            self.scene
-                .fills
-                .set_mesh(handle, mesh)
-                .map_err(AppError::backend)?;
-        } else {
-            let handle = self
-                .scene
-                .fills
-                .insert(
-                    mesh,
-                    FillStyle {
-                        color: color.0,
-                        clip: None,
-                    },
-                )
-                .map_err(AppError::backend)?;
-            if let Kind::Polygon { handle: slot, .. } = &mut self.scene.node_mut(id.0)?.kind {
-                *slot = Some(handle);
-            }
-        }
-        Ok(())
+        self.scene
+            .fills
+            .set_mesh(handle, mesh)
+            .map_err(AppError::backend)
     }
     /// Replace single-line content. Identical content keeps the existing layout.
     pub fn set_text(&mut self, id: TextId, text: &str) -> Result<(), AppError> {
-        if text.contains(['\n', '\r']) {
-            return Err(AppError::new(
-                "first version supports single-line text only",
-            ));
-        }
+        validate_text(text)?;
         let Kind::Text {
             content, shaped, ..
         } = &mut self.scene.node_mut(id.0)?.kind
@@ -266,11 +145,30 @@ impl FrameCtx<'_> {
     /// Set a text baseline position in its creation space.
     pub fn set_position(&mut self, id: TextId, position: [f64; 2]) -> Result<(), AppError> {
         validate_points(&[position])?;
-        let Kind::Text { style, .. } = &mut self.scene.node_mut(id.0)?.kind else {
+        let Kind::Text {
+            position: target, ..
+        } = &mut self.scene.node_mut(id.0)?.kind
+        else {
             return Err(wrong_kind());
         };
-        style.position = position;
+        *target = position;
         Ok(())
+    }
+    /// Replace all pixels of an image without changing its dimensions or extent.
+    pub fn set_image(&mut self, id: ImageId, pixels: &[u8]) -> Result<(), AppError> {
+        let Kind::Image { width, height, .. } = self.scene.node_mut(id.0)?.kind else {
+            return Err(wrong_kind());
+        };
+        self.set_image_pixels(
+            id,
+            PixelRect {
+                x: 0,
+                y: 0,
+                width,
+                height,
+            },
+            pixels,
+        )
     }
     /// Update a strictly in-bounds rectangle with packed straight RGBA8 pixels.
     pub fn set_image_pixels(
@@ -305,13 +203,7 @@ impl FrameCtx<'_> {
         if bytes.len() != expected {
             return Err(AppError::new("image update byte length mismatch"));
         }
-        let mut premultiplied = bytes.to_vec();
-        for pixel in premultiplied.chunks_exact_mut(4) {
-            let alpha = u16::from(pixel[3]);
-            for value in &mut pixel[..3] {
-                *value = ((u16::from(*value) * alpha + 127) / 255) as u8;
-            }
-        }
+        let premultiplied = premultiply(bytes);
         self.scene
             .images
             .update_region(
@@ -325,24 +217,11 @@ impl FrameCtx<'_> {
                 ImageData::Rgba8(premultiplied),
             )
             .map_err(AppError::backend)?;
-        if let Kind::Image { ready, .. } = &mut self.scene.node_mut(id.0)?.kind {
-            *ready = true;
-        }
         Ok(())
     }
     /// Set [left, right, lower-y, upper-y] in the image's own coordinate space.
     pub fn set_image_extent(&mut self, id: ImageId, extent: [f64; 4]) -> Result<(), AppError> {
-        if !extent.iter().all(|v| v.is_finite()) || extent[0] >= extent[1] || extent[2] >= extent[3]
-        {
-            return Err(AppError::new(
-                "image extent requires finite increasing bounds",
-            ));
-        }
-        let Kind::Image { extent: target, .. } = &mut self.scene.node_mut(id.0)?.kind else {
-            return Err(wrong_kind());
-        };
-        *target = extent;
-        Ok(())
+        self.scene.set_image_extent(id.0, extent)
     }
     /// Hide or show an object without discarding its source data.
     pub fn set_visible(&mut self, id: impl Into<ObjectId>, visible: bool) -> Result<(), AppError> {
@@ -354,7 +233,16 @@ impl FrameCtx<'_> {
         let id = id.into().0;
         let node = self.scene.node_mut(id)?;
         match &mut node.kind {
-            Kind::Line { style, .. } => style.color = color,
+            Kind::Line { model, style } => {
+                let updated = LineStyle { color, ..*style };
+                model
+                    .commit(
+                        LineUpdate::new(model.revisions().commit)
+                            .with_style(crate::scene::model_style(updated)),
+                    )
+                    .map_err(AppError::backend)?;
+                *style = updated;
+            }
             Kind::Text { style, .. } => style.color = color,
             Kind::Scatter { handle, .. } => {
                 let handle = *handle;
@@ -372,18 +260,16 @@ impl FrameCtx<'_> {
             } => {
                 let handle = *handle;
                 *previous = color;
-                if let Some(handle) = handle {
-                    self.scene
-                        .fills
-                        .set_style(
-                            handle,
-                            FillStyle {
-                                color: color.0,
-                                clip: None,
-                            },
-                        )
-                        .map_err(AppError::backend)?;
-                }
+                self.scene
+                    .fills
+                    .set_style(
+                        handle,
+                        NativeFillStyle {
+                            color: color.0,
+                            clip: None,
+                        },
+                    )
+                    .map_err(AppError::backend)?;
             }
             Kind::Image { .. } => return Err(wrong_kind()),
         }
@@ -447,10 +333,30 @@ impl FrameCtx<'_> {
 fn wrong_kind() -> AppError {
     AppError::new("object handle has the wrong type")
 }
-fn nonnegative(value: f64) -> Result<(), AppError> {
+pub(crate) fn nonnegative(value: f64) -> Result<(), AppError> {
     if value.is_finite() && value >= 0. {
         Ok(())
     } else {
         Err(AppError::new("size must be finite and nonnegative"))
     }
+}
+
+pub(crate) fn validate_text(text: &str) -> Result<(), AppError> {
+    if text.contains(['\n', '\r']) {
+        Err(AppError::new(
+            "first version supports single-line text only",
+        ))
+    } else {
+        Ok(())
+    }
+}
+pub(crate) fn premultiply(bytes: &[u8]) -> Vec<u8> {
+    let mut result = bytes.to_vec();
+    for pixel in result.chunks_exact_mut(4) {
+        let alpha = u16::from(pixel[3]);
+        for value in &mut pixel[..3] {
+            *value = ((u16::from(*value) * alpha + 127) / 255) as u8;
+        }
+    }
+    result
 }

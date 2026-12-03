@@ -45,7 +45,12 @@ impl OffscreenRenderer {
         // Deliver completed mapping/submission callbacks before retaining the
         // next text frame. Poll is nonblocking: ordinary draws never wait for
         // GPU completion, and only confirmed work can release atlas pins.
-        self.poll_text_submission_room(!frame.labels.is_empty())?;
+        let text_prepared = !frame.labels.is_empty()
+            || self
+                .resident_text
+                .as_ref()
+                .is_some_and(|overlay| overlay.has_labels());
+        self.poll_text_submission_room(text_prepared)?;
         #[cfg(feature = "gpu-image")]
         let image_items = super::figure_images::preflight(
             &frame,
@@ -116,7 +121,6 @@ impl OffscreenRenderer {
         } else {
             0
         };
-        let text_prepared = !frame.labels.is_empty();
         if text_prepared && self.info.sample_count == 4 {
             self.resident_text
                 .as_mut()
@@ -277,6 +281,7 @@ impl OffscreenRenderer {
                 (images.as_ref(), self.figure_image.as_mut())
             {
                 renderer.begin_frame(source.scene.slot_count());
+                renderer.retain_scene(source.scene);
                 let mut uploads = self.line.shared_uploads(&plan)?;
                 let mut stats = crate::render::primitives::image::ImageStats::default();
                 for prepared in &image_items {
