@@ -376,7 +376,7 @@ impl FigureRenderer {
             renderer.remove_line(id);
         }
         let mut retained: std::collections::HashSet<_> = user_ids.iter().copied().collect();
-        let has_2d = candidate.live.iter().any(|v| {
+        let has_2d = candidate.live.values().any(|v| {
             v.kind == matplotlib_gx_core::render::chart::composition::ViewKind::Cartesian2d
         });
         for id in &self.user_ids {
@@ -430,6 +430,24 @@ impl FigureRenderer {
             figure: resources,
             scenes3d,
         };
+        // Validate and reserve acceptance before native preparation/submission.
+        // No Python callback runs while this exclusive input borrow is held.
+        // Dropping the guard on failure/defer leaves every pending stamp intact.
+        let figure = self.composition.session.clone();
+        let mut input_state = figure
+            .try_borrow_mut()
+            .map_err(|_| value("Figure session already borrowed"))?;
+        input_state.ensure_open()?;
+        // Hidden entries also belong to the accepted live registry. A callback
+        // may have retired/reused a slot while decoding a visible declaration.
+        for entry in candidate.live.values() {
+            input_state.inputs.input(entry.id).map_err(value)?;
+        }
+        let accepted_input_revision = candidate.inputs.revision().value();
+        let input_acceptance = input_state
+            .inputs
+            .prepare_accept(&candidate.inputs, &candidate.consumed)
+            .map_err(value)?;
         #[cfg(feature = "window")]
         let result = if let Some(surface) = self.surface.as_mut() {
             renderer.draw_composition_on_surface(surface, frame, service, resources)
@@ -462,6 +480,8 @@ impl FigureRenderer {
         }
         lease.commit();
         drop(lease);
+        input_acceptance.commit();
+        drop(input_state);
         let active_count = candidate.active_count;
         self.composition.accept(candidate);
         self.valid = true;
@@ -469,6 +489,7 @@ impl FigureRenderer {
         let result = PyDict::new(py);
         result.set_item("submitted", true)?;
         result.set_item("accepted_revision", self.composition.revision)?;
+        result.set_item("accepted_input_revision", accepted_input_revision)?;
         result.set_item("live_view_count", self.composition.live.len())?;
         result.set_item("active_view_count", active_count)?;
         let scene_rows = PyList::empty(py);

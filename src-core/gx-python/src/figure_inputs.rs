@@ -250,3 +250,39 @@ pub(crate) fn query_range<'py>(
     result.set_item("nonpositive_log_data", query.solution.nonpositive_log_data)?;
     Ok(result)
 }
+
+pub(crate) fn status<'py>(
+    state: &FigureSessionState,
+    py: Python<'py>,
+    id: (u64, u32, u64),
+) -> PyResult<Bound<'py, PyDict>> {
+    state.ensure_open()?;
+    let (owner, slot, generation) = id;
+    let id = matplotlib_gx_core::model::figure::ViewId {
+        owner,
+        slot,
+        generation,
+    };
+    let (revisions, pending) = state.inputs.status(id).map_err(value)?;
+    let stamps = PyDict::new(py);
+    let dirty = PyList::empty(py);
+    for (name, domain) in [
+        ("data", Domain::Data),
+        ("style", Domain::Style),
+        ("range", Domain::Range),
+        ("camera", Domain::Camera),
+        ("layout", Domain::Layout),
+        ("font", Domain::Font),
+        ("structure", Domain::Structure),
+        ("target", Domain::Target),
+    ] {
+        stamps.set_item(name, revisions.get(domain))?;
+        if pending.contains(domain) {
+            dirty.append(name)?;
+        }
+    }
+    let result = PyDict::new(py);
+    result.set_item("revisions", stamps)?;
+    result.set_item("pending", dirty)?;
+    Ok(result)
+}

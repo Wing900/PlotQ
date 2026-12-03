@@ -169,6 +169,11 @@ impl<T> FigureInputs<T> {
     pub fn input(&self, id: ViewId) -> Result<&T, FigureInputError> {
         Ok(&self.record(id)?.input)
     }
+    /// Read current domain stamps and pending work without allocating a snapshot.
+    pub fn status(&self, id: ViewId) -> Result<(InputRevisions, Domains), FigureInputError> {
+        let record = self.record(id)?;
+        Ok((record.revisions, record.revisions.dirty(record.consumed)))
+    }
     /// Declare a view, initially dirty in every domain.
     pub fn create_view(
         &mut self,

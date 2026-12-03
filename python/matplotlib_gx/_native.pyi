@@ -313,6 +313,10 @@ class FrameDescription(TypedDict):
 
 class FrameReceipt(TypedDict):
     submitted: Literal[True]
+    accepted_revision: int
+    accepted_input_revision: int
+    live_view_count: int
+    active_view_count: int
     frame_count: int
     submissions: int
     command_buffers: int
@@ -355,6 +359,11 @@ class RendererStats(TypedDict):
 class FigureSessionIdentity(TypedDict):
     owner: int
     input_revision: int
+    accepted_input_revision: int | None
+
+class FigureInputStatus(TypedDict):
+    revisions: dict[str, int]
+    pending: list[str]
 
 class CameraQuery(TypedDict):
     matrix: list[list[float]]
@@ -374,6 +383,7 @@ class NativeFigureSession:
     """
     def __init__(self) -> None: ...
     def identity(self) -> FigureSessionIdentity: ...
+    def input_status(self, id: tuple[int, int, int]) -> FigureInputStatus: ...
     def transition_views(self, removed: list[tuple[int, int, int]], kinds: list[str]) -> list[tuple[int, int, int]]: ...
     def allocate_views(self, kinds: list[str]) -> list[tuple[int, int, int]]: ...
     def release_views(self, ids: list[tuple[int, int, int]]) -> None: ...

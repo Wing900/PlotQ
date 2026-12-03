@@ -230,7 +230,7 @@ impl NativeFigureSession {
         dpi: f64,
         family: &str,
         quad_candidates: Vec<(usize, u32)>,
-        fonts: Option<&Bound<'_,PyDict>>,
+        fonts: Option<&Bound<'_, PyDict>>,
     ) -> PyResult<crate::text_scientific_protocol::ScientificOutput> {
         let owner = self.text_authority()?;
         crate::text_authority::borrow_text(&owner)?.measure_scientific_impl(
@@ -358,7 +358,22 @@ impl NativeFigureSession {
         let result = PyDict::new(py);
         result.set_item("owner", state.owner)?;
         result.set_item("input_revision", state.inputs.revision().value())?;
+        result.set_item(
+            "accepted_input_revision",
+            state.inputs.accepted_revision().map(|r| r.value()),
+        )?;
         Ok(result)
+    }
+    fn input_status<'py>(
+        &self,
+        py: Python<'py>,
+        id: (u64, u32, u64),
+    ) -> PyResult<Bound<'py, PyDict>> {
+        let state = self
+            .state
+            .try_borrow()
+            .map_err(|_| value("Figure session already mutably borrowed"))?;
+        crate::figure_inputs::status(&state, py, id)
     }
     fn close(&mut self) -> PyResult<()> {
         let mut state = self

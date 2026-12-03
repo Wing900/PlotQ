@@ -389,6 +389,16 @@ impl FigureRenderer {
         result.set_item("max_views", crate::composition::MAX_VIEWS)?;
         result.set_item("max_slots", crate::composition::MAX_INPUTS)?;
         result.set_item(
+            "accepted_input_revision",
+            self.composition
+                .session
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?
+                .inputs
+                .accepted_revision()
+                .map(|r| r.value()),
+        )?;
+        result.set_item(
             "input_revision",
             self.composition
                 .session

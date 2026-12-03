@@ -3,7 +3,7 @@ use crate::figure_session::{FigureSessionState, SharedFigure};
 pub(crate) use crate::figure_session::{MAX_INPUTS, MAX_VIEWS};
 use crate::rendering::{required, value};
 use matplotlib_gx_core::model::figure::{
-    InputKind, InputMutation,
+    Consumption, Domain, Domains, FigureSnapshot, InputKind, InputMutation,
     declarations::{Declaration, ViewDeclaration},
 };
 use matplotlib_gx_core::render::{
@@ -33,8 +33,10 @@ pub(crate) struct CompositionState {
 
 pub(crate) struct Candidate {
     pub revision: u64,
-    pub live: Vec<LiveView>,
+    pub live: HashMap<u32, LiveView>,
     pub active_count: usize,
+    pub inputs: FigureSnapshot<Declaration>,
+    pub consumed: Vec<Consumption>,
 }
 
 pub(crate) struct Decoded<'py> {
@@ -87,11 +89,7 @@ impl CompositionState {
 
     pub fn accept(&mut self, candidate: Candidate) {
         self.revision = candidate.revision;
-        self.live = candidate
-            .live
-            .into_iter()
-            .map(|entry| (entry.id.slot, entry))
-            .collect();
+        self.live = candidate.live;
         self.scenes.retain(|id, _| {
             self.live
                 .get(&id.slot)
@@ -193,6 +191,16 @@ impl CompositionState {
         background: [u8; 4],
         dpi: f64,
     ) -> PyResult<Decoded<'py>> {
+        // Freeze native input identity before any Python declaration conversion.
+        // Reentrant updates during parsing remain newer than this snapshot.
+        let inputs = {
+            let state = self
+                .session
+                .try_borrow()
+                .map_err(|_| value("Figure session already mutably borrowed"))?;
+            state.ensure_open()?;
+            state.inputs.snapshot().map_err(value)?
+        };
         let protocol = required(description, "composition")?.cast_into::<PyDict>()?;
         let owner: u64 = required(&protocol, "owner")?.extract()?;
         let generation: u64 = required(&protocol, "target_generation")?.extract()?;
@@ -217,15 +225,8 @@ impl CompositionState {
             let d = entry.cast_into::<PyDict>()?;
             let id = view_id(&required(&d, "id")?)?;
             let kind_ = kind(&required(&d, "kind")?)?;
-            match self
-                .session
-                .try_borrow()
-                .map_err(|_| value("Figure session already mutably borrowed"))?
-                .inputs
-                .input(id)
-                .map_err(value)?
-            {
-                Declaration::View(view) if view.kind == kind_ => {}
+            match inputs.get(id).map(|input| input.input()) {
+                Some(Declaration::View(view)) if view.kind == kind_ => {}
                 _ => return Err(value("view declaration kind differs from native registry")),
             }
             live.push(LiveView { id, kind: kind_ });
@@ -273,7 +274,7 @@ impl CompositionState {
             }
             views.push(ViewSnapshot {
                 id,
-                viewport: rect(&required(&d, "viewport")?)?,
+                viewport,
                 clip: rect(&required(&d, "clip")?)?,
                 content: if kind_ == ViewKind::Scene3d {
                     ViewContent::Scene3d(&indices[index])
@@ -331,7 +332,22 @@ impl CompositionState {
         )
         .map_err(value)?;
         let mut entries = Vec::with_capacity(total_items);
+        let mut consumed = Vec::new();
+        consumed.try_reserve(views.len()).map_err(value)?;
         for step in plan.steps() {
+            if let PlanStep::View {
+                snapshot,
+                scissor: Some(_),
+                ..
+            } = step
+            {
+                // The composition planner reads membership/kind. Range, data,
+                // text and camera solvers must acknowledge their own domains.
+                consumed.push(Consumption {
+                    id: snapshot.id,
+                    domains: Domains::one(Domain::Structure),
+                });
+            }
             let items = match step {
                 PlanStep::View { snapshot, .. } => match snapshot.content {
                     ViewContent::Cartesian2d(index) | ViewContent::Scene3d(index) => {
@@ -363,11 +379,18 @@ impl CompositionState {
                 }
             }
         }
+        let mut accepted_live = HashMap::new();
+        accepted_live.try_reserve(live.len()).map_err(value)?;
+        for entry in live {
+            accepted_live.insert(entry.id.slot, entry);
+        }
         Ok(Decoded {
             candidate: Candidate {
                 revision,
                 active_count: views.len(),
-                live,
+                live: accepted_live,
+                inputs,
+                consumed,
             },
             entries,
         })
