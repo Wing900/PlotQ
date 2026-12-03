@@ -1,0 +1,142 @@
+{
+  "status": "Empty box-aspect and mixed lifecycle verified; whole replacement remains open",
+  "commit": "9219d681a5a42093e213e2c690849e1feb93de54",
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "c8c8e85577d9a4deaf6962ec0e45870e9d6d98f8369e0d30b44de7bc8f1bd28a",
+    "extension_sha256": "7eaee4671de8ce3e2c9c987f18495dac490745b11c2cbfeaf092c12475863384"
+  },
+  "source_wheel": {
+    "version": "3.11.2+gx.18",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "checks": {
+    "native_empty_aspect": {
+      "command": "python tests/python/native_empty_aspect.py",
+      "exit_code": 0,
+      "log_sha256": "1d9a9bd11811630c1a16e92adc14ae53cb92826d391d192c581c155d525f3e43",
+      "cases": 144
+    },
+    "native_aspect_facade": {
+      "command": "python tests/python/native_aspect_facade.py",
+      "exit_code": 0,
+      "log_sha256": "ee04a3608b83d98ca0e9db418063cb027a51fcdc320357f066904b2c0093b94c",
+      "cases": 160
+    },
+    "native_aspect3d_facade": {
+      "command": "python tests/python/native_aspect3d_facade.py",
+      "exit_code": 0,
+      "log_sha256": "3d71a0994376bef91426eecd459d0aff526d0358fcd85a2a1aa7ba45e29ec029",
+      "cases": 96
+    },
+    "composition-guards": {
+      "command": "python experiments/mixed-axes-gpu/python_profile.py --rounds 0 --frames 1 --output <artifact>/composition-guards",
+      "exit_code": 0,
+      "log_sha256": "66d92a81d648986ef00dc9810ca41189b5bbdbdb08db9083eb68fcc967615afe",
+      "cases": 5
+    },
+    "cpu-check": {
+      "command": "cargo check -p matplotlib-gx-python --no-default-features --locked --offline",
+      "exit_code": 0,
+      "log_sha256": "f57795e2c2a7bcf8ddcd18f7bfdd1ac3d1bb565d8f7dd38e47f5b8e6e33f18ae",
+      "cases": null
+    }
+  },
+  "fixtures": {
+    "empty-aspect.json": "23ec335ef65588c0803206cee63e4783b9c21940bce70e6c480dcd87068fef34",
+    "aspect-facade.json": "b164b1dd74fe6ba09b5c94c4fcd9aaeeb5abb488aa80529c3b4f531f409535b2",
+    "aspect3d-facade.json": "59e88ada169136fd336a9381edf733633fea97296f961aa4af4c519a929ae90f"
+  },
+  "provider_files_sha256": {
+    "matplotlib_gx/facade.py": "da263c323dbe2fc37f24e68789858940a79b8e8f2d5591a323400ab4dfbf2ea0",
+    "matplotlib_gx/facade_affine.py": "217aa26eb460240166a14911db5462a496df16014087a0abfdf905f8eb7259ed",
+    "matplotlib_gx/facade_aspect.py": "14b45c2c71a8dacf7b60320da2a64fd375b1e77cdd504aa087f5b5e77f6714a4",
+    "matplotlib_gx/facade_aspect3d.py": "03f43ed6df56540d90be9b1698d51e24d5d014fe3358211ab0367174a43aa4b0",
+    "matplotlib_gx/facade_autoscale.py": "07ffad09a34548b6f48279e95c53bc5eb852403f5a7fd1d35b592432d9150b85",
+    "matplotlib_gx/facade_axis_layout.py": "12271fea369e5fb283a11fd22581bc00c04529614865fa502a3ea620202a829e",
+    "matplotlib_gx/facade_axis_ticks.py": "5eb018c0c1dd1a60d37c2341ccc3ae389fc409de2440c60095d29792e11d5a83",
+    "matplotlib_gx/facade_category.py": "0c6ceef13068280a0f4ac388d5282760e14db6e0a39aa41d7710562e2340e26d",
+    "matplotlib_gx/facade_color.py": "cd5b33c2ab68e3ef8f7ed646a957e2eaca312d9fddc19a5f77d549c36cb3bdb8",
+    "matplotlib_gx/facade_color_bivariate.py": "e80a10cefffe4932ae48f159ed8174a3a336c69975755e54a2edf6c7ee242ac9",
+    "matplotlib_gx/facade_color_circle.py": "f54f5b0d73af05040ba52cbfe1733373cce2abe30344ee4433e0d357de659032",
+    "matplotlib_gx/facade_color_lut.py": "6a0b91ac6bbe55c693289d91a801755492d95c773f5cf045b214b4dd2487d402",
+    "matplotlib_gx/facade_color_multi.py": "b9880591ac305ebebf4e75d0b0397a9b9a4f5089365047a16537fb35ad161c89",
+    "matplotlib_gx/facade_color_scale.py": "547c2503aa8531ca8641dd1e9fe1f986df17ca7a1675d810b76cb440f0b5ddab",
+    "matplotlib_gx/facade_dates.py": "be21edfc462f80ed259ce4948868044f4e25414c6a416eec75b2d639cec42fe2",
+    "matplotlib_gx/facade_events.py": "81e1467d8b792ddb0e3ddb306bfe5fbb31bdf50056e5033268b88ec88a3b6877",
+    "matplotlib_gx/facade_formatter.py": "d440ac778afd7154450a511a8370cd561f960556227ddb8cf984ab655e71544e",
+    "matplotlib_gx/facade_locator.py": "2791fbc441e3b69005c57c99cd90e19d4b7dd75c94ca56d77e85ce777613beeb",
+    "matplotlib_gx/facade_logit.py": "81d6b99b9b582e0d3d73904b1a2d49993face36cda43a6f2b1a930271457f06a",
+    "matplotlib_gx/facade_navigation.py": "47d33b4970438008d018ab4880320d4c71d8a22c1089aef5b60e9f92ccb4c617",
+    "matplotlib_gx/facade_normalization.py": "fec06bc11bf4e9f52f81aa24e282c234236454fe3a103c703a912e8545aa258f",
+    "matplotlib_gx/facade_normalization_inverse.py": "135120f113e0d5028ca7d7dcb61654dc21c0c4a077ea760522bf738bf459b5d8",
+    "matplotlib_gx/facade_quiver.py": "c460544075b39ecb554c53687e1c7907c902a269768979a8cbf08a99515b9032",
+    "matplotlib_gx/facade_range.py": "f218ddff51d0db78af0b4605ae48c60bd595354f0411aafe6d6d5dc877b84b51",
+    "matplotlib_gx/facade_rgb.py": "4a243521d7f9281f53829da7407097af8a7ac80c29d2c8c921cef47ec8ef6b1e",
+    "matplotlib_gx/facade_text.py": "ec576571d13a76387c3ba37f85a1f935fce6407908c373a0d351c7e9e9c68ca2",
+    "matplotlib_gx/facade_text_wrap.py": "a6a3d4cc8bec57ea0cb54d1d6a3b3b83e53f5e0e1b7f90bfc56a5548b13ffbbd",
+    "matplotlib_gx/facade_ticker.py": "38589505d0be3e3d45e3488d5418f9473c50975ba374edd1a52e160821d914bf",
+    "matplotlib_gx/__init__.py": "50d801a598202b129ff0a0385e06999af8daf61677e39dc4ddeaf6835a066848",
+    "matplotlib_gx/frontend/affine_declarations.py": "c7b4e823672b5dce2a14dbaac31e9f3cd4c678646a9614c193c4442e5ebd4c5e",
+    "matplotlib_gx/frontend/array_validation.py": "dfca1c5e5df9698aab0b3204b5124f5bc6c24cc62bcaa2e5706f0c4b774f5af5",
+    "matplotlib_gx/frontend/axis_layout.py": "ccbbd56f8fb95e4076cf555ef799fe56756b2fa5c5c9382b6b2cb9c2c2ada2ea",
+    "matplotlib_gx/frontend/backend.py": "e5d89a8a52532a1db1a4fcf667012147ef7ead6ed5bda4a1d8cf1f7f34290734",
+    "matplotlib_gx/frontend/color_tables.py": "368aeafeac3890a8374a4f50c268bdf6fbcb403f5ded1eefb13d50ea7349bff1",
+    "matplotlib_gx/frontend/composition.py": "13da115eceb9140d83a3bbbc69ce059b02bb9bcf13583d6367de3a047c5d3798",
+    "matplotlib_gx/frontend/decoration_geometry.py": "0ad5c1d2a412b65bb5a54debfc5e813d2c000c0e2ed66521aceee0224245148e",
+    "matplotlib_gx/frontend/errors.py": "08e2df3b7be4050000f6ac6c3e858eacb0c1b4b71d39d221ac60170ac14ccabf",
+    "matplotlib_gx/frontend/events.py": "25bf070900a4677e2088e5fc81d0f0c5b4197c37132cc3f00193d523f42738ad",
+    "matplotlib_gx/frontend/figure_authority.py": "182c959983483c2c60635cbe3bd096f812f7d44c4dc8260b8d0dccb3c8190afd",
+    "matplotlib_gx/frontend/font_declarations.py": "4574e338f2da607f51a12276ea52ac17cea0e13c1842f721fd8e19dcf28493c4",
+    "matplotlib_gx/frontend/logarithmic_stages.py": "bcabe388c3d02141f83d5869b77ce6440cc0a3ddd3395d6c4b3e9fcb51cacd90",
+    "matplotlib_gx/frontend/logarithm_dispatch.py": "29326db449b3cccc551a56c4eabac9e31d72c75a5f1befa78b6d3472685440b2",
+    "matplotlib_gx/frontend/masked_numeric_stages.py": "fb4fa5311979543c951371fdcb9c071ee00bc06554e7ba359bce9ddaed2539cf",
+    "matplotlib_gx/frontend/masked_scale_stages.py": "61fa0a8129e59a0ad3ba4631b7bcc807fe01a72a8715d311e6424d6f1dab0128",
+    "matplotlib_gx/frontend/metrics.py": "5e1617ea4fc2f85199267593630a12f6ea8b2062e1aa1e6b274eb21a43b693a2",
+    "matplotlib_gx/frontend/numeric_diagnostics.py": "8ad47d1477124f34d57c981654f01d98b196046b93ff8178be4249494edc0ed3",
+    "matplotlib_gx/frontend/numeric_math.py": "57924681fd11157a819ec80ac50f13b7abfe3d6d2d9a6093910021a480ac654d",
+    "matplotlib_gx/frontend/numeric_source_modes.py": "13b8d008d290858357836d80eb5e1ffa453905f2db031ed14cb8499f6d2ebbdc",
+    "matplotlib_gx/frontend/numeric_stages.py": "c23135642b6365aa168ded7a578f3a0c98bffb30958cc1ed6a9bff85ae712ae3",
+    "matplotlib_gx/frontend/registry.py": "3eeb307aba14dbadcf65bbc2cc1ba6761adbdcebf8a353036f6d79c3ed71a6d3",
+    "matplotlib_gx/frontend/scalar_colors.py": "c93e86c2875811c2eb8ff5f7d5d795e7974efae36b97d0f161f3290212e690f3",
+    "matplotlib_gx/frontend/scales.py": "2769dcc7f036adfe1f42fa8396b22eaafe9165a47f6d7d9ea43b4edaa3bf5b31",
+    "matplotlib_gx/frontend/scale_stages.py": "44a0deef4959539fe9be2bf6473b7b8a24920cb74c57bb2ad7b53b36c4e8b1cf",
+    "matplotlib_gx/frontend/scale_transforms.py": "0e31ef0c2192da394d956c07326457e9813ae28b25c5d8486a6152e353d2deb2",
+    "matplotlib_gx/frontend/scientific_fonts.py": "617764e9b44b054ada6bb94b6b30898679591984b82dbe2df900cc22ed03ad34",
+    "matplotlib_gx/frontend/semantics.py": "f2eb9eb298230a05cd3b653af926e786920ec46006ee75edb8c575fad98b74cf",
+    "matplotlib_gx/frontend/text_layout.py": "378efe300e32279bde363be0251bf874085efcd45af60941fbdf7bfc2372092d",
+    "matplotlib_gx/frontend/text_queries.py": "c7a38fbf3e8e3309be7b67294dcb87395070ef424f444355d1ac0337ead688c5",
+    "matplotlib_gx/frontend/windowing.py": "0d1fe66b7b24c99fd69589b6f7e9572980c25eb55f61a768e3e0c481616b7620",
+    "matplotlib_gx/frontend/__init__.py": "213e2e0d287beb16af7126338c31d5342a6e641c62fb70e32959857b80e6c87d",
+    "matplotlib_gx/frontend/artists/annotation.py": "83e5d45dccdd63d77dd8215df17dc2bb3eeda715dde1b4ca92a884e3e4156835",
+    "matplotlib_gx/frontend/artists/arrow.py": "82bf4f795c34007f76dac13666be060a16ad1b3fe9a2bbc1375f0e077b946210",
+    "matplotlib_gx/frontend/artists/axesimage.py": "3df8ccd061a7e7b79e4a6adccf0dc829f6b95f7c40679df4ad4cf20dfb3151fd",
+    "matplotlib_gx/frontend/artists/fillbetween.py": "c2e1ac9634a6b6bf57a750e9f743f198dd94da807051148b1d4bdf23a5d2c529",
+    "matplotlib_gx/frontend/artists/line2d.py": "12d117364e33fa462f0e147527279d5fcc5e509dd38aeaa7f940f93d3bbab75e",
+    "matplotlib_gx/frontend/artists/linemarker.py": "55e128417e9358d882d8405cdeecb013f1270780743d5bc802b843b6619b23b9",
+    "matplotlib_gx/frontend/artists/pathcollection.py": "ff479dd22825a3209deeddd09c8eb549ce333a8f0091833f22784bdce2628db2",
+    "matplotlib_gx/frontend/artists/paths.py": "2a75758825b464a9e0325a169998a58923a11c57e016c49331c4a7135a0ca2c7",
+    "matplotlib_gx/frontend/artists/quadmesh.py": "4c2b77c723efe9a4e671e7e526c82af99494d42e8f510efc6cfd444124e64739",
+    "matplotlib_gx/frontend/artists/quiver.py": "c871fe2ef0a5ea9065ef979b63300aefa6ae6e3701f28a2934327281f3cb66b4",
+    "matplotlib_gx/frontend/artists/rectangle.py": "efe67283c3f1830883eb3a1d57f5c189e0d466f1d3f866c51cb789c4d94ff584",
+    "matplotlib_gx/frontend/artists/__init__.py": "219e003a9779bd3b4e769b6ec31eb46e8aeb961e8ab0edca8428f18399b9276a",
+    "matplotlib_gx/frontend/scene3d/collections.py": "0fe3cd65f86b23e8677843b827ccde695e9c71a328321f87f9239fb03765dc87",
+    "matplotlib_gx/frontend/scene3d/lines.py": "faad973790a362bc8066308f525f4db2277750e0e7024eb2bbecb5bec4426a3d",
+    "matplotlib_gx/frontend/scene3d/scene.py": "e53c797718fd1e2c224d2f82c56204cfaae1e2e2b373504ef80cfdbad39fa2d6",
+    "matplotlib_gx/frontend/scene3d/__init__.py": "975b920bf737d03706813bce35321a64cc86a4c62f86119a031be7564d59d29c"
+  },
+  "outputs": {
+    "2d3d.png": "d721c3213423560b162b0f1c886ccdedaff6a8bb6d19d3a08ce9dbadc5a35408",
+    "2d4.png": "097bf3e5b848567d86782c8c76ea2cfbcbff26d9d4a9f6f2d24e1d7b482b00d6",
+    "3d2.png": "79a78202a894fb088726fe349a2c69312b54221a4e9d4992516ab0b069e6cb95",
+    "3d2d3d.png": "92ed18eeed1973bf818d11c196dbc908ffd2f68e8cde1deb84fd4b37ede4ba0f",
+    "3d4.png": "dc45291b04728fd176e44c90d461221408ce9bb8add1a6f270b441e0b42e4933",
+    "profile.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "runtime.json": "68077311dd8af038745f0e72a00a3f36d39278e4024da616b8e56e634eda096f"
+  },
+  "limitations": [
+    "Zero-extent datalim adjustment retains its existing rejection; this change covers box adjustment.",
+    "Mixed guard ran with rounds=0; no timing or 5 ms acceptance is claimed.",
+    "Full native dependency dispatch, cutover, capability/resource and performance gates remain open."
+  ]
+}

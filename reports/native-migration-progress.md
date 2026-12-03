@@ -18,15 +18,16 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `55629b9`. It removes Python triad dirty state and derives axes
-replacement from the existing native resident object's geometry/width key.
-`native-scene-axes-integration-acceptance.json` records 32 checks, 32 exact GPU
-pixel cases and CPU-only compilation. The preceding `c126805` camera/viewport/
-label input snapshot checkpoint remains in
-`native-scene-layout-integration-acceptance.json`, with its 29 checks. The earlier
-`715c6ff` continuous autoscale checkpoint remains recorded in
-`native-autoscale-body-integration-acceptance.json`, with 22 targeted checks,
-584 official autoscale transactions and 300 official 3D margin setters.
+wheel from `9219d68`. Its empty-viewport box-aspect repair passes 144 frozen
+official empty-box cases, 160 existing aspect cases, 96 existing 3D aspect cases,
+the mixed lifecycle and all five mixed-view guards; CPU-only compilation passes.
+`native-empty-aspect-integration-acceptance.json` records the artifact identity.
+The preceding `6dc8386` immutable scene geometry checkpoint has 60 focused
+checks and 52 exact GPU frames (20,562,384 pixels), recorded separately in
+`native-scene-owned-integration-acceptance.json`. Its initial mixed empty-viewport
+failure is closed by `9219d68`; all historical logs retain their source identity.
+The earlier camera/layout/axes and continuous autoscale reports remain valid for
+the source checkpoints named within them.
 The earlier `b5cc326` camera
 checkpoint remains in `native-camera-input-integration-acceptance.json`, with
 its 25 checks and 32 exact GPU pixel comparisons.
@@ -888,3 +889,19 @@ the native aspect solver rejects zero extents accepted by official Matplotlib.
 The mixed lifecycle gate remains open until this is repaired. Figure-wide
 range/tick/layout scheduling, target/font ownership, the capability/resource
 matrix and the whole-frame performance gates still require work.
+
+## Empty box-aspect and mixed lifecycle
+
+`9219d68` permits nonnegative box extents in the shared native aspect solver.
+Zero-width or zero-height boxes shrink to an anchored point, matching the pinned
+official 3.11.2 behavior. The independent 144-case fixture covers 2D and 3D,
+explicit and stored positions, three anchors, two figure sizes and SubFigures.
+The preceding wheel fails this new fixture. The clean candidate passes it with
+the old Bbox shrink/anchor methods blocked, plus 256 existing aspect cases.
+
+The previously failing mixed lifecycle now passes through empty extents,
+restoration, shared axes, animated views, DPI resize, view reuse and close.
+All five mixed 2D/3D compositions pass their stability, upload, independent-camera,
+identity and stale-revision guards. This run uses zero profiling rounds and
+provides no performance result. Empty datalim semantics remain a separate gap;
+full C0-C9 acceptance remains required.
