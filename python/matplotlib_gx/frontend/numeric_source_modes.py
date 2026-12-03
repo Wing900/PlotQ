@@ -6,6 +6,20 @@ This module declares source execution modes; it holds no numeric result cache.
 import numpy as np
 
 
+def complex_scalar_ufunc_mode(dtype):
+    """Declare the zero-dimensional complex multiplication source loop."""
+    dtype = np.dtype(dtype)
+    if dtype.char == 'G':
+        return 'baseline'
+    signature = dtype.char * 3
+    source = np._core._multiarray_umath.__cpu_targets_info__['multiply'][signature]['current']
+    if source == 'X86_V3':
+        return 'vector'
+    if source == 'baseline(X86_V2)':
+        return 'baseline'
+    raise RuntimeError(f'unverified scalar complex multiplication source loop: {source}')
+
+
 def complex_absolute_fused(dtype):
     """Declare the pinned process's complex absolute arithmetic target."""
     dtype = np.dtype(dtype)

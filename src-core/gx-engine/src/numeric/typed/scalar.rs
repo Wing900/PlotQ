@@ -152,7 +152,17 @@ pub fn complex(
             },
         )
     };
-    let value = if operation == Operation::Multiply {
+    let value = complex_steps(operation, left, right, &mut step)?;
+    Ok(complex::Outcome { value, flags })
+}
+
+fn complex_steps(
+    operation: Operation,
+    left: complex::Value,
+    right: complex::Value,
+    step: &mut impl FnMut(Operation, f64, f64) -> Result<f64, RuntimeError>,
+) -> Result<complex::Value, RuntimeError> {
+    Ok(if operation == Operation::Multiply {
         let rr = step(Operation::Multiply, left.real, right.real)?;
         let ii = step(Operation::Multiply, left.imaginary, right.imaginary)?;
         let real = step(Operation::Subtract, rr, ii)?;
@@ -167,6 +177,81 @@ pub fn complex(
             real: step(operation, left.real, right.real)?,
             imaginary: step(operation, left.imaginary, right.imaginary)?,
         }
-    };
+    })
+}
+
+/// Python complex operators retain the binary64 result without publishing
+/// NumPy's scalar diagnostic events.
+pub fn python_complex(
+    operation: Operation,
+    left: complex::Value,
+    right: complex::Value,
+) -> Result<complex::Value, RuntimeError> {
+    complex(Precision::F64, operation, left, right).map(|outcome| outcome.value)
+}
+
+/// Uncontracted multiplication with the declared source register priorities.
+/// Extended loops retain right commutative operands; baseline binary64 retains
+/// right multiplication operands and left addition operands.
+fn complex_unfused_ufunc(
+    precision: Precision,
+    left: complex::Value,
+    right: complex::Value,
+    extended: bool,
+) -> Result<complex::Outcome, RuntimeError> {
+    let mut flags = ErrorFlags::NONE;
+    let value = complex_steps(Operation::Multiply, left, right, &mut |operation, a, b| {
+        let result = floating(precision, operation, a, b)?;
+        flags = flags.union(result.flags);
+        let right_nan =
+            extended || (precision == Precision::F64 && operation == Operation::Multiply);
+        Ok(if operation == Operation::Subtract || !right_nan {
+            result.value
+        } else {
+            float_storage::propagate_nan(result.value, &[b, a])
+        })
+    })?;
     Ok(complex::Outcome { value, flags })
+}
+
+/// Zero-dimensional complex ufunc dispatch, with the declared extended-storage
+/// loop kept distinct even on Windows where it shares binary64 component size.
+pub fn complex_ufunc(
+    precision: Precision,
+    operation: Operation,
+    left: complex::Value,
+    right: complex::Value,
+    extended: bool,
+    fused: bool,
+) -> Result<complex::Outcome, RuntimeError> {
+    if operation == Operation::Multiply {
+        return if extended {
+            complex_unfused_ufunc(precision, left, right, true)
+        } else if !fused {
+            complex_unfused_ufunc(precision, left, right, false)
+        } else {
+            complex::binary(
+                crate::numeric::diagnostics::BinaryOperation::Multiply,
+                precision,
+                left,
+                right,
+                complex::MultiplyMode::Vector,
+            )
+        };
+    }
+    let mut result = complex(precision, operation, left, right)?;
+    if operation == Operation::Add {
+        let (first, second) = if extended {
+            (right, left)
+        } else {
+            (left, right)
+        };
+        result.value.real =
+            float_storage::propagate_nan(result.value.real, &[first.real, second.real]);
+        result.value.imaginary = float_storage::propagate_nan(
+            result.value.imaginary,
+            &[first.imaginary, second.imaginary],
+        );
+    }
+    Ok(result)
 }

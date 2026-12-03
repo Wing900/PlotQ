@@ -27,3 +27,12 @@ The real and complex NaN operand priorities are pinned Windows wheel behavior,
 verified independently; the portable source formulas alone do not specify
 NaN payload selection. Scalar complex arithmetic uses independent products,
 separate from the existing array SIMD/overlap FMA execution modes.
+
+The builtin Python complex branch also checks CPython v3.12.1
+`Objects/complexobject.c`, lines 23–55, SHA-256
+`9259f0c0d411abd31ca914b08609b1a089149769dd5997ff2e40623480104c92`:
+https://raw.githubusercontent.com/python/cpython/v3.12.1/Objects/complexobject.c
+Its license is retained in
+`src-core/gx-engine/src/solve/axis/logit_selection/LICENSE-cpython.txt` and is
+included in the wheel. The Python branch suppresses NumPy event publication;
+its arithmetic shares the explicit scalar operation sequence.
