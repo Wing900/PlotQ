@@ -1,0 +1,252 @@
+{
+  "status": "shared native decoration placement accepted for recorded descriptor, callback and pixel matrix",
+  "implementation_commit": "1a5c03dee658849f682e8a728fa219c0bca9676f",
+  "wheel_commit": "9475950d0f5d4edde1a33fd605053c670ea354d2",
+  "guard_commit": "5a5bf5af34b228a268f85964e80e701c1bdb867a",
+  "checkout_status": "",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "323c04a35f0ffddffbf0ee3d958a757f25213f0ced1de1eac4d1ca10a33d21ac",
+    "entries": {
+      "matplotlib_gx/_native.cp312-win_amd64.pyd": "5b3a26e924fb187222d045c15b38b1cf57283d4ce3cc24701685bc17c29bbe59",
+      "matplotlib_gx/frontend/decoration_geometry.py": "b1a3828964f00ae5ad61e8336126cfb54d70d1f5f27b7e326f5cbcf728a56798",
+      "matplotlib_gx/frontend/masked_numeric_stages.py": "fb4fa5311979543c951371fdcb9c071ee00bc06554e7ba359bce9ddaed2539cf",
+      "matplotlib_gx/frontend/masked_scale_stages.py": "61fa0a8129e59a0ad3ba4631b7bcc807fe01a72a8715d311e6424d6f1dab0128",
+      "matplotlib_gx/frontend/numeric_stages.py": "1dfc6733422ac61e6d6e975eb5741b2ef79c107bd2d0e2238b392d19f9ad4ae0",
+      "matplotlib_gx/frontend/scale_stages.py": "44a0deef4959539fe9be2bf6473b7b8a24920cb74c57bb2ad7b53b36c4e8b1cf",
+      "matplotlib_gx/frontend/semantics.py": "f2eb9eb298230a05cd3b653af926e786920ec46006ee75edb8c575fad98b74cf"
+    }
+  },
+  "build_log_sha256": "6bc6d30285bc39be2c658a312a02fa5a941aa2550082534a431fe498e9fc360d",
+  "geometry_guard": {
+    "cases": 480,
+    "accepted": true,
+    "differences": [],
+    "native_operation_calls": {
+      "add": 1084,
+      "multiply": 240
+    },
+    "old_coordinate_arithmetic_absent": true,
+    "fixture_sha256": "71d34c4b12424a0b619484d507987ddff53dabc264c875687f6f5341a3d45131",
+    "source_sha256": "f2eb9eb298230a05cd3b653af926e786920ec46006ee75edb8c575fad98b74cf"
+  },
+  "geometry_guard_command": [
+    "python",
+    "tools/decoration_geometry_oracle.py",
+    "--matplotlib-site",
+    "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-logit-static-18/site",
+    "--native-site",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+    "--fixture",
+    "tests/fixtures/decoration-geometry.json",
+    "--report",
+    "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\geometry.json"
+  ],
+  "checks": [
+    {
+      "name": "old-product-semantics",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/python",
+        "-p",
+        "test_product_c07_semantics.py",
+        "-v"
+      ],
+      "native_site": "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-affine-native/site",
+      "exit_code": 0,
+      "log_sha256": "b5705f023bc6c3c4ebef8bd94f655fb131761c477536a66f151efed86d5ae1f4",
+      "tail": [
+        "test_draw_event_mutation_remains_stale_without_recursive_submission (test_product_c07_semantics.SemanticDrawingContracts.test_draw_event_mutation_remains_stale_without_recursive_submission) ... ok",
+        "test_stable_draw_style_update_removal_and_draw_event (test_product_c07_semantics.SemanticDrawingContracts.test_stable_draw_style_update_removal_and_draw_event) ... ok",
+        "test_two_axes_shared_linear_limits_reversed_axes_and_pixels (test_product_c07_semantics.SemanticDrawingContracts.test_two_axes_shared_linear_limits_reversed_axes_and_pixels) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 1.663s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "product-semantics",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/python",
+        "-p",
+        "test_product_c07_semantics.py",
+        "-v"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "acf8fc1342a12241a80446814545684d602a8c9a3e856f9e9c99991252d50da6",
+      "tail": [
+        "test_draw_event_mutation_remains_stale_without_recursive_submission (test_product_c07_semantics.SemanticDrawingContracts.test_draw_event_mutation_remains_stale_without_recursive_submission) ... ok",
+        "test_stable_draw_style_update_removal_and_draw_event (test_product_c07_semantics.SemanticDrawingContracts.test_stable_draw_style_update_removal_and_draw_event) ... ok",
+        "test_two_axes_shared_linear_limits_reversed_axes_and_pixels (test_product_c07_semantics.SemanticDrawingContracts.test_two_axes_shared_linear_limits_reversed_axes_and_pixels) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 4 tests in 1.939s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "math-log",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/python",
+        "-p",
+        "test_math_log_product.py",
+        "-v"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "79513737d08cfb61f0a22a7d8d368fa5eb6e0722a30f85ae8beb101826f3e316",
+      "tail": [
+        "test_scale_transition_and_custom_scale_refusal (test_math_log_product.LogContracts.test_scale_transition_and_custom_scale_refusal) ... ok",
+        "test_stable_style_view_resize_retain_log_points (test_math_log_product.LogContracts.test_stable_style_view_resize_retain_log_points) ... ok",
+        "test_three_entries_match_pretransformed_pixels (test_math_log_product.LogContracts.test_three_entries_match_pretransformed_pixels) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 8 tests in 7.467s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "text-layout",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests/python",
+        "-p",
+        "test_native_text_layout.py",
+        "-v"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "913a22d36a1bf2719eaf97fdbfba54d5a03ee70f8ca2b0a19c2ff4f03ca32945",
+      "tail": [
+        "test_drawing_uses_native_composition_and_matches_old_pixels (test_native_text_layout.NativeTextLayout.test_drawing_uses_native_composition_and_matches_old_pixels) ... ok",
+        "test_mixed_lines_alignments_and_turns_match_official_layout (test_native_text_layout.NativeTextLayout.test_mixed_lines_alignments_and_turns_match_official_layout) ... ok",
+        "",
+        "----------------------------------------------------------------------",
+        "Ran 2 tests in 1.172s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "name": "scene-pixels",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "tests/python/native_scene_geometry_gpu.py",
+        "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-solo-geometry/geometry-pixels"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "abd6d4142491a4a39ead649dab50fdb5a3d6c38b356ce9086d5e004c6283af12",
+      "tail": [
+        "{'frames': 20, 'compared_pixels': 7837680, 'capture': False}"
+      ]
+    },
+    {
+      "name": "path-pixels",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "tests/python/native_path_codes_gpu.py",
+        "C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-path-codes/pixels"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "6bdcd68aa8c1df9412388f4c537bd204f75cd1a6077eee805287eab98a37bb2a",
+      "tail": [
+        "{'frames': 5, 'compared_pixels': 1275000, 'capture': False}"
+      ]
+    },
+    {
+      "name": "scale-callback",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "tools/scale_stage_callback_oracle.py",
+        "check"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "767da1144887ea9ceaf39893f8cbd3480a72973607b612194bca0252057111e4",
+      "tail": [
+        "{",
+        "  \"cases\": 96,",
+        "  \"failures\": 0,",
+        "  \"examples\": []",
+        "}"
+      ]
+    },
+    {
+      "name": "masked-scale-callback",
+      "command": [
+        "D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe",
+        "tools/masked_scale_callback_oracle.py",
+        "check"
+      ],
+      "native_site": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\9475950\\site",
+      "exit_code": 0,
+      "log_sha256": "a3cbf38733dd3e8f8f3a3596da8282563bf70b1357ddef43cc981a282dbadcd7",
+      "tail": [
+        "{",
+        "  \"cases\": 112,",
+        "  \"failures\": 0,",
+        "  \"examples\": []",
+        "}"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "scope": "masked coordinate audit",
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\eef248c\\geometry-masked-audit.json",
+      "sha256": "61f71db4a902cb1b641bb2c262f21ee74c5dff8f71323256991df4396e670d02",
+      "differences": 54
+    },
+    {
+      "scope": "plain Python coordinate audit",
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\ae75bff\\geometry-python-audit.json",
+      "sha256": "f4e3a36a2cd81ce129e855f449135dfbcf904d79c87e5db0b7bf9a5a2d9c1965",
+      "differences": 60
+    },
+    {
+      "scope": "pre-existing x^2 rejection assertion",
+      "path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-decoration-native\\old-semantics-test.log",
+      "sha256": "cb513b1be97f254d9b6db65aa13eeb5d95f845613705bed0ce68d10b6ef5fd5d",
+      "resolution": "9475950 asserts supported math succeeds and unknown command preserves accepted pixels; both baseline and candidate wheels pass"
+    }
+  ],
+  "pixel_equality": {
+    "frames": 25,
+    "pixels": 9112680,
+    "tolerance": 0
+  },
+  "limitations": [
+    "DateFormatter public activation still pending",
+    "Whole-frame dependency and remaining transform/artist computation remain open",
+    "No GPU-completion performance or 5ms claim"
+  ]
+}

@@ -17,8 +17,10 @@ source identities recorded in their own manifests, not subsequent commits.
 
 ## Current verified integration checkpoint
 
-The latest accepted source facade is gx.18 (`30aba16`) with the unchanged
-native render wheel from `6489bfb`. The source entrypoints for affine point
+The latest accepted source facade is gx.18 (`30aba16`) with the native render
+wheel from `9475950`, including shared decoration placement (`1a5c03d`).
+`native-decoration-integration-acceptance.json` records the current provider
+artifact and targeted checks. The source entrypoints for affine point
 evaluation, Axis tick publication, Scalar selection/precision and Logit
 selection are active. Their exact component coverage and artifact identities
 are in `native-affine-integration-acceptance.json` and
@@ -663,3 +665,39 @@ verifies native selection runs on each draw and retains subclass label dispatch.
 Other Formatter methods and the older explicit batch-selection service still
 require their own cutover/deletion work. This accepted source entrypoint does
 not close C4/C7 or establish C8 performance acceptance.
+
+## Shared native decoration placement
+
+`1a5c03d` removes the remaining text-line coordinate addition and axis-marker
+scale/translation arithmetic from `semantics._text` and `_decoration_line`.
+Plain and masked operations now live in reusable `numeric_stages` and
+`masked_numeric_stages` modules; the scale providers retain forwarding imports.
+The decoration adapter declares operands, publishes source-ordered diagnostics
+and converts output metadata. The existing native binary and finite-predicate
+kernels perform the arithmetic. No new numerical engine, cache or per-frame
+method patch is added.
+
+Multiplication completes before the current marker origin is read. Text X is
+completed before Y is read, preserving callback mutations. MaskedArray metadata
+uses the existing shared masked stages. Python-float input arithmetic retains
+its absence of NumPy diagnostic publication while still using the native kernel.
+The first two broader audits exposed 54 masked and 60 Python-input differences;
+both are corrected, and the original failed reports remain identified in the
+acceptance manifest.
+
+The clean `9475950` render wheel paired with untouched gx.18 passes all 480
+frozen pre-cutover descriptor/diagnostic cases, 96 plain plus 112 masked scale
+callback cases, 14 product/text/log drawing tests and 25 exact baseline frames
+(9,112,680 pixels). The `5a5bf5a` guard observes 1,084 native add and 240 native
+multiply calls and verifies the two frontend functions contain no old coordinate
+add/multiply expressions. Packaged provider bytes match the clean checkout.
+
+The semantic drawing suite contained an obsolete rejection of supported
+`$x^2$`; the unchanged baseline wheel reproduced that failure. `9475950` retains
+the supported draw and verifies rejection of an unknown command leaves the last
+accepted pixels unchanged. Both old and new wheels pass the corrected contract.
+
+`native-decoration-integration-acceptance.json` records hashes and commands.
+Whole-frame native dependency dispatch, annotation/arrow and other remaining
+computation, DateFormatter activation, C7 deletion and C8/C9 gates remain open.
+No timing improvement or whole-frame 5 ms result is claimed.
