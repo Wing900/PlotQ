@@ -85,7 +85,7 @@ pub use primitives::stroke::{
 };
 
 /// Target texture format used for the offscreen color target.
-pub const TARGET_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
+pub const TARGET_FORMAT: wgpu::TextureFormat = core::target::COLOR_FORMAT;
 
 /// Requested antialiasing mode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

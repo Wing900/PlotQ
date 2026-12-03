@@ -42,3 +42,5 @@ fn vs_dash(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
 fn fs_dash() -> @location(0) vec4<f32> {
     return u.color;
 }
+
+@fragment fn fs_dash_encoded() -> @location(0) vec4<f32> { return vec4<f32>(gx_encode_rgb(u.color.rgb), u.color.a); }

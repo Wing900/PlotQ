@@ -46,6 +46,7 @@ fn vs_dash(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
 }
 
 fn linear_to_srgb(value: f32) -> f32 {
+    if value >= 1.0 { return 1.0; }
     if (value <= 0.0031308) {
         return 12.92 * value;
     }

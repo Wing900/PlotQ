@@ -21,20 +21,8 @@ fn render(
         )
         .expect("rect frame")
 }
-fn linear(v: f64) -> f64 {
-    if v <= 0.04045 {
-        v / 12.92
-    } else {
-        ((v + 0.055) / 1.055).powf(2.4)
-    }
-}
 fn encoded(v: f64) -> u8 {
-    ((if v <= 0.0031308 {
-        12.92 * v
-    } else {
-        1.055 * v.powf(1. / 2.4) - 0.055
-    }) * 255.)
-        .round() as u8
+    (v * 255.).round() as u8
 }
 fn near(pixel: &[u8], expected: [u8; 4]) {
     for (actual, expected) in pixel.iter().zip(expected) {
@@ -109,7 +97,7 @@ fn rect_stroke_text_order_shares_one_pass_and_no_user_identity() {
 }
 
 #[test]
-fn fractional_alpha_uses_linear_light_source_over_in_both_orders() {
+fn fractional_alpha_uses_agg_encoded_source_over_in_both_orders() {
     let (mut renderer, mut service) = setup();
     let red = rect([0., 0., 128., 64.], [1., 0., 0., 0.5], None);
     let blue = rect([0., 0., 128., 64.], [0., 0., 1., 0.5], None);
@@ -135,9 +123,9 @@ fn fractional_alpha_uses_linear_light_source_over_in_both_orders() {
         &[rect([0., 0., 128., 64.], color, None)],
     );
     let expected = [
-        encoded(linear(f64::from(color[0])) * 0.5 + 0.5),
-        encoded(linear(f64::from(color[1])) * 0.5 + 0.5),
-        encoded(linear(f64::from(color[2])) * 0.5 + 0.5),
+        encoded(f64::from(color[0]) * 0.5 + 0.5),
+        encoded(f64::from(color[1]) * 0.5 + 0.5),
+        encoded(f64::from(color[2]) * 0.5 + 0.5),
         255,
     ];
     near(

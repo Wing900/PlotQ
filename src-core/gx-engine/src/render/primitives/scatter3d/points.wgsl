@@ -18,3 +18,8 @@ struct Out {
     if circle_distance(in.local, frame.diameter) > 0.0 { discard; }
     return in.color;
 }
+
+@fragment fn fs_encoded(in: Out) -> @location(0) vec4<f32> {
+    if circle_distance(in.local, frame.diameter) > 0.0 { discard; }
+    return vec4<f32>(gx_encode_rgb(in.color.rgb), in.color.a);
+}

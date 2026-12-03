@@ -213,6 +213,7 @@ fn coverage(distance: f32, aa_px: f32, shape: u32) -> f32 {
 }
 
 fn linear_to_srgb(value: f32) -> f32 {
+    if value >= 1.0 { return 1.0; }
     if (value <= 0.0031308) {
         return 12.92 * value;
     }
@@ -268,11 +269,9 @@ fn shade(in: VsOut, encode_srgb: bool) -> vec4<f32> {
     if (!encode_srgb) {
         return vec4<f32>(linear * out_alpha, out_alpha);
     }
-    let encoded = vec3<f32>(
-        linear_to_srgb(linear.r),
-        linear_to_srgb(linear.g),
-        linear_to_srgb(linear.b),
-    );
+    let stroke_encoded = vec3<f32>(linear_to_srgb(in.stroke.r), linear_to_srgb(in.stroke.g), linear_to_srgb(in.stroke.b));
+    let fill_encoded = vec3<f32>(linear_to_srgb(in.fill.r), linear_to_srgb(in.fill.g), linear_to_srgb(in.fill.b));
+    let encoded = stroke_encoded * stroke_weight + fill_encoded * fill_weight;
     return vec4<f32>(encoded * out_alpha, out_alpha);
 }
 

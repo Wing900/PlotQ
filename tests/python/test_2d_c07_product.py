@@ -165,7 +165,7 @@ class TwoDContracts(unittest.TestCase):
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)
         line.set_marker('s');line.set_linestyle('None');line.set_alpha(.5)
         line.set_markerfacecolor('blue');line.set_markeredgecolor('none');line.set_markersize(16)
-        fig.canvas.draw();self.color(fig,ax,(.1,.5),[187,187,255])
+        fig.canvas.draw();self.color(fig,ax,(.1,.5),[127,127,255])
         self.assertEqual(fig.canvas._gx_receipt['submissions'],1)
 
     def test_standard_dashes_scaling_updates_and_no_coordinate_recopy(self):
@@ -207,7 +207,7 @@ class TwoDContracts(unittest.TestCase):
     def test_vector_scatter_order_mask_and_invalid_style_retry(self):
         fig, ax = self.figure()
         scatter = ax.scatter([.5,.5,.8],[.5,.5,.8],s=[900,400,100], c=[(1,0,0,1),(0,0,1,.5),(0,1,0,1)],edgecolors='none')
-        fig.canvas.draw(); self.color(fig,ax,(.5,.5),[187,0,188])
+        fig.canvas.draw(); self.color(fig,ax,(.5,.5),[127,0,128])
         old=fig.canvas.buffer_rgba()
         scatter.set_sizes([100,float('nan'),100])
         with self.assertRaises(ValueError): fig.canvas.draw()

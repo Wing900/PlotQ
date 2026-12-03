@@ -51,7 +51,13 @@ pub(crate) fn create_pipelines(
     });
     let render_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX dash render WGSL"),
-        source: wgpu::ShaderSource::Wgsl(include_str!("dash_render.wgsl").into()),
+        source: wgpu::ShaderSource::Wgsl(
+            concat!(
+                include_str!("../../../core/target/encoded.wgsl"),
+                include_str!("dash_render.wgsl")
+            )
+            .into(),
+        ),
     });
 
     let scan_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
@@ -325,7 +331,11 @@ fn create_render_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: shader,
-            entry_point: Some("fs_dash"),
+            entry_point: Some(if format.is_srgb() {
+                "fs_dash"
+            } else {
+                "fs_dash_encoded"
+            }),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format,

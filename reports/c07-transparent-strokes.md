@@ -1,3 +1,5 @@
+> 颜色约定已更新：当前 Figure 与 Agg 一样在编码颜色上混合，见 [本次对齐结果](agg-color-alignment.md)。下文线性混色数值属于历史版本，不能用作当前预期。
+
 # C07 标准透明 Stroke 交付
 
 **COMMON_2D_ALPHA_STROKES_PASS；整体 C07 与全部二维保持 OPEN。** 本批接通已支持标准二维 Artist 的 Stroke alpha，与旧曲线／网格／二维目录使用同一交付 wheel 回归。通用 Marker／half fill 留给下一批。

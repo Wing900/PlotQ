@@ -84,7 +84,7 @@ impl OffscreenRenderer {
             slot.as_ref().unwrap(),
             points,
             diameter_px,
-            linear,
+            true,
         )
         .map_err(RenderError::Scatter3d)?;
         if !linear && self.scatter3d.encoded_view.is_none() {

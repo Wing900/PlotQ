@@ -50,7 +50,13 @@ pub(crate) fn create_depth_stages(
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let vertex = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX depth line vertex WGSL"),
-        source: wgpu::ShaderSource::Wgsl(include_str!("line.wgsl").into()),
+        source: wgpu::ShaderSource::Wgsl(
+            concat!(
+                include_str!("../../core/target/encoded.wgsl"),
+                include_str!("line.wgsl")
+            )
+            .into(),
+        ),
     });
     let fragment = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX depth line fragment WGSL"),

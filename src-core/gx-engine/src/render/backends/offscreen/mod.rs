@@ -37,7 +37,7 @@ pub use scatter3d::{Scatter3dBlend, Scatter3dFrameReceipt};
 
 use crate::render::{
     Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT, multisample_view,
-    primitives::stroke::LineRenderer, srgb8_to_linear,
+    primitives::stroke::LineRenderer,
 };
 
 impl OffscreenRenderer {
@@ -192,7 +192,7 @@ impl OffscreenRenderer {
             resolved_view,
             width: config.width,
             height: config.height,
-            background: srgb8_to_linear(config.background_srgb8),
+            background: crate::render::core::target::encoded_clear(config.background_srgb8),
             background_srgb8: config.background_srgb8,
             readback_staging: None,
             last_draw_submission: None,

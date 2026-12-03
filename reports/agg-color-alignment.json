@@ -1,0 +1,246 @@
+{
+  "status": "encoded-color blending implemented and scoped color scenes verified; full pixel equality/window/3D validation not claimed",
+  "matplotlib": "3.11.2",
+  "wheel_sha256": "4d3bba8a3fc080bc7df276d5cfe4ba4ef30fcb3b4fe830b422920f9d8fdadac5",
+  "scenes": [
+    {
+      "variant": "basic",
+      "agg": {
+        "backend": "agg",
+        "variant": "basic",
+        "matplotlib": "3.11.2",
+        "samples": {
+          "Line/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Line/(0.7, 0.5)": [
+            127,
+            63,
+            191,
+            255
+          ],
+          "Fill/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Fill/(0.7, 0.5)": [
+            127,
+            63,
+            191,
+            255
+          ],
+          "Scatter/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Scatter/(0.7, 0.5)": [
+            127,
+            127,
+            255,
+            255
+          ],
+          "Image/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Text/darkest_rgb": [
+            127,
+            127,
+            127
+          ]
+        },
+        "preview_source_sha256": "6831646ebc03eda65dbbb76d7016f1ea4b306a56c774671272befb9e736eb728"
+      },
+      "gx": {
+        "backend": "gx",
+        "variant": "basic",
+        "matplotlib": "3.11.2",
+        "samples": {
+          "Line/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Line/(0.7, 0.5)": [
+            127,
+            63,
+            191,
+            255
+          ],
+          "Fill/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Fill/(0.7, 0.5)": [
+            127,
+            63,
+            191,
+            255
+          ],
+          "Scatter/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Scatter/(0.7, 0.5)": [
+            127,
+            127,
+            255,
+            255
+          ],
+          "Image/(0.3, 0.5)": [
+            255,
+            127,
+            127,
+            255
+          ],
+          "Text/darkest_rgb": [
+            127,
+            127,
+            127
+          ]
+        },
+        "preview_source_sha256": "6831646ebc03eda65dbbb76d7016f1ea4b306a56c774671272befb9e736eb728",
+        "native_sha256": "079ae415fa3d9b4a8d633e37953d3cfbaf84f8922df040c35519e033d1d03cee"
+      },
+      "max_sample_channel_difference": 0
+    },
+    {
+      "variant": "mixed",
+      "agg": {
+        "backend": "agg",
+        "variant": "mixed",
+        "matplotlib": "3.11.2",
+        "samples": {
+          "Line/(0.3, 0.5)": [
+            101,
+            147,
+            175,
+            255
+          ],
+          "Line/(0.7, 0.5)": [
+            128,
+            122,
+            123,
+            255
+          ],
+          "Fill/(0.3, 0.5)": [
+            101,
+            147,
+            175,
+            255
+          ],
+          "Fill/(0.7, 0.5)": [
+            128,
+            122,
+            123,
+            255
+          ],
+          "Scatter/(0.3, 0.5)": [
+            101,
+            147,
+            175,
+            255
+          ],
+          "Scatter/(0.7, 0.5)": [
+            145,
+            120,
+            113,
+            255
+          ],
+          "Image/(0.3, 0.5)": [
+            191,
+            71,
+            79,
+            255
+          ],
+          "Text/darkest_rgb": [
+            63,
+            71,
+            79
+          ]
+        },
+        "preview_source_sha256": "6831646ebc03eda65dbbb76d7016f1ea4b306a56c774671272befb9e736eb728"
+      },
+      "gx": {
+        "backend": "gx",
+        "variant": "mixed",
+        "matplotlib": "3.11.2",
+        "samples": {
+          "Line/(0.3, 0.5)": [
+            101,
+            148,
+            175,
+            255
+          ],
+          "Line/(0.7, 0.5)": [
+            128,
+            123,
+            123,
+            255
+          ],
+          "Fill/(0.3, 0.5)": [
+            101,
+            148,
+            175,
+            255
+          ],
+          "Fill/(0.7, 0.5)": [
+            128,
+            123,
+            123,
+            255
+          ],
+          "Scatter/(0.3, 0.5)": [
+            101,
+            147,
+            175,
+            255
+          ],
+          "Scatter/(0.7, 0.5)": [
+            145,
+            121,
+            113,
+            255
+          ],
+          "Image/(0.3, 0.5)": [
+            192,
+            72,
+            80,
+            255
+          ],
+          "Text/darkest_rgb": [
+            64,
+            72,
+            80
+          ]
+        },
+        "preview_source_sha256": "6831646ebc03eda65dbbb76d7016f1ea4b306a56c774671272befb9e736eb728",
+        "native_sha256": "079ae415fa3d9b4a8d633e37953d3cfbaf84f8922df040c35519e033d1d03cee"
+      },
+      "max_sample_channel_difference": 1
+    }
+  ],
+  "build_log": "C:\\Windows\\Temp\\gx-agg-color-preview\\final\\build.log",
+  "color_regression_log": "C:\\Windows\\Temp\\gx-agg-color-preview\\final\\color-regression.log",
+  "limits": [
+    "AA coverage differs from Agg",
+    "mixed colors retain up to one byte of hardware blending quantization",
+    "no live-window display test",
+    "no new 3D transparency or occlusion algorithm",
+    "full historical suite not run"
+  ]
+}

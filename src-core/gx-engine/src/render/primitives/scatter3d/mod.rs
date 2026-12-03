@@ -42,6 +42,7 @@ impl ResidentScatter {
             label: Some("GX 3D scatter"),
             source: wgpu::ShaderSource::Wgsl(
                 concat!(
+                    include_str!("../../core/target/encoded.wgsl"),
                     include_str!("points.wgsl"),
                     include_str!("../marker/circle.wgsl")
                 )
@@ -68,7 +69,7 @@ impl ResidentScatter {
             },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
-                entry_point: Some("fs"),
+                entry_point: Some(if format.is_srgb() { "fs" } else { "fs_encoded" }),
                 compilation_options: Default::default(),
                 targets: &[Some(wgpu::ColorTargetState {
                     format,

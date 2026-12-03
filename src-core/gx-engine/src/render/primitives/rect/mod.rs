@@ -97,7 +97,13 @@ impl RectRenderer {
         let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("GX depthless rectangle"),
-            source: wgpu::ShaderSource::Wgsl(include_str!("rect.wgsl").into()),
+            source: wgpu::ShaderSource::Wgsl(
+                concat!(
+                    include_str!("../../core/target/encoded.wgsl"),
+                    include_str!("rect.wgsl")
+                )
+                .into(),
+            ),
         });
         let attrs = wgpu::vertex_attr_array![0=>Float32x4,1=>Float32x4];
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
@@ -124,7 +130,11 @@ impl RectRenderer {
             },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
-                entry_point: Some("fs_main"),
+                entry_point: Some(if format.is_srgb() {
+                    "fs_main"
+                } else {
+                    "fs_encoded"
+                }),
                 compilation_options: Default::default(),
                 targets: &[Some(wgpu::ColorTargetState {
                     format,

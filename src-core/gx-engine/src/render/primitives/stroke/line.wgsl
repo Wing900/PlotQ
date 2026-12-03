@@ -359,3 +359,8 @@ fn vs_disc_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) 
 fn fs_main() -> @location(0) vec4<f32> {
     return u.color;
 }
+
+@fragment
+fn fs_encoded() -> @location(0) vec4<f32> {
+    return vec4<f32>(gx_encode_rgb(u.color.rgb), u.color.a);
+}

@@ -3,10 +3,9 @@
 //! Two targets can carry text, and both are the same final colour result this
 //! crate resolves into:
 //!
-//! - the ordinary sRGB resolve (`TARGET_FORMAT`, `Rgba8UnormSrgb`), which the
-//!   legacy line pass writes;
-//! - the ordered depth route's resolve (`Rgba8Unorm`, sRGB-encoded
-//!   **premultiplied** bytes), which the depth pass writes.
+//! - the ordinary resolve (`TARGET_FORMAT`, `Rgba8Unorm`);
+//! - the ordered depth route's resolve, also `Rgba8Unorm` with sRGB-encoded
+//!   **premultiplied** bytes. Both blend authored encoded colors like Agg.
 //!
 //! [`OffscreenRenderer::draw_text_overlay`] keeps the historical convenience
 //! shape: it creates an encoder, encodes one pass and submits. The

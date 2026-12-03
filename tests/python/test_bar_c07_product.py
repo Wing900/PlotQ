@@ -142,13 +142,13 @@ class BarContracts(unittest.TestCase):
         fig.canvas.draw()
         image = fig.canvas.buffer_rgba()
         for x, y in [(27, 27), (32, 32), (27, 50), (32, 50)]:
-            np.testing.assert_allclose(image[-1-y, x, :3], [188]*3, atol=2)
+            np.testing.assert_allclose(image[-1-y, x, :3], [128]*3, atol=2)
         for x, y in [(23, 50), (37, 50), (50, 50)]:
             np.testing.assert_array_equal(image[-1-y, x, :3], [255]*3)
         rect.set_facecolor('red')
         fig.canvas.draw()
         image = fig.canvas.buffer_rgba()
-        np.testing.assert_allclose(image[-1-32, 32, :3], [188, 0, 0], atol=2)
+        np.testing.assert_allclose(image[-1-32, 32, :3], [128, 0, 0], atol=2)
         np.testing.assert_allclose(image[-1-50, 50, :3], [255, 0, 0], atol=2)
         self.assertEqual(fig.canvas._gx_receipt['submissions'], 1)
         from matplotlib.transforms import Bbox
@@ -157,7 +157,7 @@ class BarContracts(unittest.TestCase):
         fig.canvas.draw()
         clipped = fig.canvas.buffer_rgba()
         np.testing.assert_allclose(clipped[-1-50, 27, :3], [255]*3, atol=2)
-        np.testing.assert_allclose(clipped[-1-50, 32, :3], [188, 0, 0], atol=2)
+        np.testing.assert_allclose(clipped[-1-50, 32, :3], [128, 0, 0], atol=2)
 
     def test_border_width_dpi_negative_bounds_and_updates(self):
         fig, ax, rect = self.border_figure()

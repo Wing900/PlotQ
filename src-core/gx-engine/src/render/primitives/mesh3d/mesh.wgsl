@@ -7,3 +7,5 @@ struct Out { @builtin(position) position: vec4<f32>, @location(0) rgb: vec3<f32>
     return Out(vec4<f32>(8.0 * q.xy, dot(frame.depth, p), q.w), rgb);
 }
 @fragment fn fs(in: Out) -> @location(0) vec4<f32> { return vec4<f32>(in.rgb, 1.0); }
+
+@fragment fn fs_encoded(in: Out) -> @location(0) vec4<f32> { return vec4<f32>(gx_encode_rgb(in.rgb), 1.0); }

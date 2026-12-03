@@ -32,7 +32,13 @@ pub(crate) fn create_pipelines(
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("GX line WGSL"),
-        source: wgpu::ShaderSource::Wgsl(include_str!("line.wgsl").into()),
+        source: wgpu::ShaderSource::Wgsl(
+            concat!(
+                include_str!("../../core/target/encoded.wgsl"),
+                include_str!("line.wgsl")
+            )
+            .into(),
+        ),
     });
     let bind_group_layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
         label: Some("GX line bind group layout"),
@@ -177,7 +183,11 @@ fn create_pipeline(
         },
         fragment: Some(wgpu::FragmentState {
             module: shader,
-            entry_point: Some("fs_main"),
+            entry_point: Some(if spec.format.is_srgb() {
+                "fs_main"
+            } else {
+                "fs_encoded"
+            }),
             compilation_options: Default::default(),
             targets: &[Some(wgpu::ColorTargetState {
                 format: spec.format,

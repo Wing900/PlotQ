@@ -45,7 +45,7 @@ fn alpha_retracing_is_one_blend_per_sample_and_artists_stack() {
         assert_eq!(first.render_passes, 1);
         near(
             pixel(&renderer.readback().expect("pixels").rgba, 64, 32),
-            [255, 188, 188],
+            [255, 128, 128],
         );
         let two = [
             item(FigurePrimitive::Stroke(0), None),
@@ -65,7 +65,7 @@ fn alpha_retracing_is_one_blend_per_sample_and_artists_stack() {
         assert_eq!(receipt.command_buffers, 1);
         near(
             pixel(&renderer.readback().expect("pixels").rgba, 64, 32),
-            [255, 137, 137],
+            [255, 64, 64],
         );
     }
 }
@@ -107,7 +107,7 @@ fn alpha_text_rect_clip_and_prepare_failure_preserve_committed_pixels() {
         assert_eq!(receipt.render_passes, 3);
         let old = renderer.readback().expect("pixels").rgba;
         // Sample below the M glyph baseline, still inside the wide stroke.
-        near(pixel(&old, 50, 42), [188, 188, 0]);
+        near(pixel(&old, 50, 42), [128, 128, 0]);
         near(pixel(&old, 100, 42), [0, 255, 0]);
         assert!(
             old.chunks_exact(4)

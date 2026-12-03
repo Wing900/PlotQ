@@ -55,7 +55,7 @@ class MarkerPaths(unittest.TestCase):
         fig.canvas.draw();self.color(fig,ax,(.5,.5),[0,0,255])
         self.assertEqual(fig.canvas._gx_receipt['marker_draw_calls'],2)
         self.assertEqual(fig.canvas._gx_collections.stats()['live_points'],2)
-        line.set_markerfacecoloralt((0,0,1,.5));fig.canvas.draw();self.color(fig,ax,(.5,.5),[188,0,188])
+        line.set_markerfacecoloralt((0,0,1,.5));fig.canvas.draw();self.color(fig,ax,(.5,.5),[128,0,128])
         line.set_data([.5],[.5]);line.set_markersize(80);line.set_markerfacecoloralt('blue')
         for fill,red,blue in [('left',(.4,.5),(.6,.5)),('right',(.6,.5),(.4,.5)),('top',(.5,.6),(.5,.4)),('bottom',(.5,.4),(.5,.6))]:
             line.set_fillstyle(fill);fig.canvas.draw();self.color(fig,ax,red,[255,0,0]);self.color(fig,ax,blue,[0,0,255])
@@ -97,7 +97,7 @@ class MarkerPaths(unittest.TestCase):
     def test_mixed_order_clip_and_failed_draw_preserves_pixels(self):
         fig,ax=self.figure();image=ax.imshow(np.full((2,2,3),(0,255,0),np.uint8),origin='lower',extent=(0,1,0,1),interpolation='nearest',zorder=0)
         line,=ax.plot([.5],[.5],linestyle='None',marker='D',markersize=40,color='red',alpha=.5,zorder=2)
-        fig.canvas.draw();self.color(fig,ax,(.5,.5),[188,188,0]);old=fig.canvas.buffer_rgba()
+        fig.canvas.draw();self.color(fig,ax,(.5,.5),[128,128,0]);old=fig.canvas.buffer_rgba()
         line.set_marker(MarkerStyle('D',transform=Affine2D().scale(np.nan)))
         with self.assertRaises(ValueError):fig.canvas.draw()
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(),old)

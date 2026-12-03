@@ -3,9 +3,9 @@ mod depth_route;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
 mod scatter3d;
-mod scene3d;
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
 mod scene;
+mod scene3d;
 // The ordered window coordinator reports its own skip counter and target size
 // for every depth build, with or without text, so the accessors live here
 // rather than behind `gpu-text`.
@@ -24,7 +24,7 @@ use crate::draw::frame::FrameSlot;
 use crate::model::LineId;
 
 use crate::render::{
-    DrawCpuStages, RenderError, RendererConfig, TARGET_FORMAT, multisample_view,
+    DrawCpuStages, RenderError, RendererConfig, multisample_view,
     primitives::stroke::{
         CurveRenderRequest, LineDrawStats, LineFrameStats, LineRenderRequest, LineRenderer,
         LineTargetInfo,
@@ -240,14 +240,17 @@ impl<'window> SurfaceRenderer<'window> {
                         | wgpu::TextureFormatFeatureFlags::MULTISAMPLE_RESOLVE,
                 )
         };
-        surface_config.format = [TARGET_FORMAT, wgpu::TextureFormat::Bgra8UnormSrgb]
-            .into_iter()
-            .find(|&format| capabilities.formats.contains(&format) && supports_samples(format))
-            .ok_or_else(|| {
-                RenderError::Surface(format!(
-                    "no supported sRGB window format for {samples} samples"
-                ))
-            })?;
+        surface_config.format = [
+            wgpu::TextureFormat::Rgba8UnormSrgb,
+            wgpu::TextureFormat::Bgra8UnormSrgb,
+        ]
+        .into_iter()
+        .find(|&format| capabilities.formats.contains(&format) && supports_samples(format))
+        .ok_or_else(|| {
+            RenderError::Surface(format!(
+                "no supported sRGB window format for {samples} samples"
+            ))
+        })?;
         surface_config.usage = wgpu::TextureUsages::RENDER_ATTACHMENT;
         #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
         {

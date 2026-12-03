@@ -134,6 +134,7 @@ fn vs_segment(
 }
 
 fn linear_to_srgb(value: f32) -> f32 {
+    if value >= 1.0 { return 1.0; }
     if (value <= 0.0031308) {
         return 12.92 * value;
     }
@@ -150,3 +151,5 @@ fn fs_main(in: VsOut) -> @location(0) vec4<f32> {
     let alpha = in.color.a;
     return vec4<f32>(encoded * alpha, alpha);
 }
+
+@fragment fn fs_linear(in: VsOut) -> @location(0) vec4<f32> { return vec4<f32>(in.color.rgb * in.color.a, in.color.a); }

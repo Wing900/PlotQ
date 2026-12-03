@@ -1,8 +1,8 @@
 //! Lazy per-Figure stroke coverage, sharing resident line geometry/uniforms.
 //!
 //! Depth clears between stroke slots implement one Source-over per covered
-//! sample per path. The Figure attachment stays linear-light/sRGB, unlike the
-//! legacy encoded-byte experimental target. No queue submission/readback here.
+//! sample per path. The Figure attachment blends encoded sRGB, matching Agg's
+//! color arithmetic. No queue submission/readback here.
 use crate::render::primitives::stroke::{DepthStages, LineRenderer};
 use crate::render::{RenderError, TARGET_FORMAT};
 

@@ -124,9 +124,8 @@ impl OffscreenRenderer {
     }
 }
 
-// Figure's attachment is sRGB. DepthPresent consumes encoded bytes and handles
-// the swapchain transfer function itself. Sampling the default sRGB view here
-// would decode twice. The texture declares Rgba8Unorm as a compatible view.
+// Figure's attachment stores encoded color. DepthPresent handles the swapchain
+// transfer function; sampling this UNORM view must not decode the source bytes.
 fn encoded_view(texture: &wgpu::Texture) -> wgpu::TextureView {
     texture.create_view(&wgpu::TextureViewDescriptor {
         format: Some(wgpu::TextureFormat::Rgba8Unorm),

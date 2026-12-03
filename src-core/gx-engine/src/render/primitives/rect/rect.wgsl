@@ -21,3 +21,8 @@ fn fs_main(in: VertexOut) -> @location(0) vec4<f32> {
     // premultiplied source-over, and the sRGB attachment encodes the result.
     return vec4<f32>(in.color.rgb*in.color.a,in.color.a);
 }
+
+@fragment
+fn fs_encoded(in: VertexOut) -> @location(0) vec4<f32> {
+    return vec4<f32>(gx_encode_rgb(in.color.rgb)*in.color.a,in.color.a);
+}

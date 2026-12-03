@@ -110,7 +110,7 @@ impl OffscreenRenderer {
     /// Change the clear color without replacing device-owned Figure resources.
     pub fn set_background(&mut self, background_srgb8: [u8; 4]) {
         self.background_srgb8 = background_srgb8;
-        self.background = crate::render::srgb8_to_linear(background_srgb8);
+        self.background = crate::render::core::target::encoded_clear(background_srgb8);
     }
 
     /// Identity of the adapter, format, AA mode and coordinate mapping.

@@ -29,7 +29,7 @@ class GridContracts(unittest.TestCase):
         fig,ax=self.figure();rgba=np.array([[[1.,0,0,1],[0,0,1,.5]],[[0,1,0,1],[1,0,0,0]]])
         mesh=ax.pcolormesh([.5,1.5],[.5,1.5],rgba,shading='nearest')
         self.assertEqual(mesh.get_coordinates().shape,(3,3,2));fig.canvas.draw()
-        self.color(fig,ax,(.5,.5),[255,0,0]);self.color(fig,ax,(1.5,.5),[187,187,255]);self.color(fig,ax,(1.5,1.5),[255]*3)
+        self.color(fig,ax,(.5,.5),[255,0,0]);self.color(fig,ax,(1.5,.5),[127,127,255]);self.color(fig,ax,(1.5,1.5),[255]*3)
         mesh.remove();masked=np.ma.array([[0.,1.],[1.,0.]],mask=[[1,0],[0,0]])
         mesh=ax.pcolormesh(masked,shading='auto',cmap=ListedColormap(['red','blue']),vmin=0,vmax=1)
         fig.canvas.draw();self.color(fig,ax,(.5,.5),[255]*3);self.color(fig,ax,(1.5,.5),[0,0,255])

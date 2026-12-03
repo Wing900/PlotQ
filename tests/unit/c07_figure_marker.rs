@@ -551,7 +551,7 @@ fn figure_vector_marker_attributes_residency_order_and_abort() {
         draw(&mut gpu, &mut service, &scene, &requests, &items);
         let center = pixel(&mut gpu, 32, 32);
         assert!(
-            center[0].abs_diff(187) <= 2 && center[2].abs_diff(188) <= 2,
+            center[0].abs_diff(127) <= 2 && center[2].abs_diff(128) <= 2,
             "{center:?}"
         );
         assert_eq!(pixel(&mut gpu, 43, 32), [255, 0, 0, 255]);
@@ -714,7 +714,7 @@ fn native_glyph_half_global_order_and_shared_points() {
             .unwrap();
         assert_eq!(restyled.point_bytes, 0);
         let overlap = pixel(&mut gpu, 36, 32);
-        for (a, b) in overlap.into_iter().zip([188, 137, 225, 255]) {
+        for (a, b) in overlap.into_iter().zip([128, 64, 192, 255]) {
             assert!(a.abs_diff(b) <= 2, "overlap={overlap:?}");
         }
         let polygon: Vec<_> = (0..128)

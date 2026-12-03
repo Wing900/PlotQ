@@ -28,7 +28,16 @@ impl ResidentMesh {
         format: wgpu::TextureFormat,
     ) -> Result<wgpu::RenderPipeline, String> {
         let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
-        let shader = device.create_shader_module(wgpu::include_wgsl!("mesh.wgsl"));
+        let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some("GX mesh 3D"),
+            source: wgpu::ShaderSource::Wgsl(
+                concat!(
+                    include_str!("../../core/target/encoded.wgsl"),
+                    include_str!("mesh.wgsl")
+                )
+                .into(),
+            ),
+        });
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
             label: Some("GX opaque mesh 3D"),
             layout: None,
@@ -56,7 +65,7 @@ impl ResidentMesh {
             },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
-                entry_point: Some("fs"),
+                entry_point: Some(if format.is_srgb() { "fs" } else { "fs_encoded" }),
                 compilation_options: Default::default(),
                 targets: &[Some(format.into())],
             }),
