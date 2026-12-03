@@ -68,6 +68,7 @@ def execute(case, provider=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=['capture', 'check'])
+    parser.add_argument('--report', type=Path)
     args = parser.parse_args()
     if args.mode == 'capture':
         rows = []
@@ -98,7 +99,7 @@ def main():
         if actual != row['expected']:
             bad.append(dict(case=row['case'], actual=actual, expected=row['expected']))
     report = dict(cases=len(rows), failures=len(bad), examples=bad[:30])
-    (FIXTURE.parents[2]/'reports/native-log-callback-storage-audit.json').write_text(
+    (args.report or FIXTURE.parents[2]/'reports/native-log-callback-storage-audit.json').write_text(
         json.dumps(report, indent=2)+'\n', encoding='utf-8', newline='\n')
     print(json.dumps(dict(cases=len(rows), failures=len(bad))))
     if bad:

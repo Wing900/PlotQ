@@ -52,7 +52,7 @@ def execute(case,provider=None):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['capture','check']);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('mode',choices=['capture','check']);parser.add_argument('--report',type=Path);args=parser.parse_args()
     if args.mode=='capture':
         rows=[]
         for base in ['float','int','np32','np64','array0','array1','array2','float_sub','int_sub','bad_hash']:
@@ -67,7 +67,7 @@ def main():
         actual=execute(row['case'],apply)
         if actual!=row['expected']:bad.append(dict(case=row['case'],actual=actual,expected=row['expected']))
     report=dict(cases=len(rows),failures=len(bad),examples=bad[:10])
-    (FIXTURE.parents[2]/'reports/native-scale-base-audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
+    (args.report or FIXTURE.parents[2]/'reports/native-scale-base-audit.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(json.dumps(dict(cases=len(rows),failures=len(bad)),indent=2))
     if bad:raise SystemExit(1)
 
