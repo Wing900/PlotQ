@@ -29,3 +29,6 @@ pub mod scene3d;
 
 /// Shared path command routing and simple-polygon validation.
 pub mod path_codes;
+
+/// Staged polygon ring selection and stroke seam construction.
+pub mod path_outline;

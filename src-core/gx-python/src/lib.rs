@@ -49,6 +49,7 @@ mod formatter_protocol;
 mod date_protocol;
 mod scene_geometry;
 mod path_geometry;
+mod path_outline;
 mod numeric_object;
 mod date_locale_protocol;
 mod numeric_storage;
@@ -82,6 +83,10 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(path_outline::path_edge_changes, module)?)?;
+    module.add_function(wrap_pyfunction!(path_outline::path_outline_ring, module)?)?;
+    module.add_function(wrap_pyfunction!(path_outline::path_midpoint_step, module)?)?;
+    module.add_function(wrap_pyfunction!(path_outline::path_outline_seam, module)?)?;
     module.add_function(wrap_pyfunction!(path_geometry::path_requires_coded, module)?)?;
     module.add_function(wrap_pyfunction!(path_geometry::path_linear_closed, module)?)?;
     module.add_class::<scene_geometry::SceneCoordinateColumn>()?;

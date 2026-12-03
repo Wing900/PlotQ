@@ -7,6 +7,7 @@ from ... import _native
 from .axesimage import ranges
 from ..errors import UnsupportedProfileError
 from ..scalar_colors import update_scalarmappable
+from ..numeric_diagnostics import publish
 
 PATCH_TYPES = (Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch)
 COLLECTION_TYPES = (PolyCollection, LineCollection, QuadContourSet, PolyQuadMesh)
@@ -62,6 +63,22 @@ def _rgba(values):
     return tuple(map(float,a))
 
 
+def _outline(vertices):
+    selected, event = _native.path_edge_changes(vertices)
+    publish([event])
+    ring = _native.path_outline_ring(vertices, selected)
+    if len(ring) > 1:
+        left, event = _native.path_midpoint_step(ring[0], (.5, .5), False)
+        publish([event])
+        right, event = _native.path_midpoint_step(ring[1], (.5, .5), False)
+        publish([event])
+        midpoint, event = _native.path_midpoint_step(left, right, True)
+        publish([event])
+    else:
+        midpoint = ring[0]
+    return _native.path_outline_seam(ring, midpoint)
+
+
 class _OwnedPath:
     def __init__(self, lines, fills):
         self.lines, self.fills = lines, fills
@@ -77,13 +94,7 @@ class _OwnedPath:
             # CLOSEPOLY's final coordinate is a placeholder, not a vertex.
             self.vertices = path.vertices[:-1] if closed else path.vertices
             if closed and len(self.vertices) > 1:
-                ring = self.vertices[np.r_[True,np.any(np.diff(self.vertices,axis=0) != 0,axis=1)]]
-                if len(ring) > 1 and np.array_equal(ring[-1],ring[0]): ring=ring[:-1]
-                # The reusable linear stroke treats endpoints as open. Place
-                # its seam inside an edge so every official corner receives
-                # an interior join; no coordinate transform or offset geometry.
-                midpoint = ring[0] * .5 + ring[1] * .5 if len(ring) > 1 else ring[0]
-                self.outline = np.concatenate((midpoint[None],ring[1:],ring[:1],midpoint[None]))
+                self.outline = _outline(self.vertices)
             else:
                 self.outline = self.vertices
             self.path = path
