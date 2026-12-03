@@ -130,3 +130,6 @@ src-core/gx-engine/src/solve/date/format/prepare_reference.rs -text
 src-core/gx-engine/src/numeric/complex_power_reference.rs -text
 reports/native-complex-power-upstream-excerpt.c -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 reports/native-complex-power-upstream.json -text
+
+reports/native-migration-checks/3d81e4a-attempt/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+reports/native-migration-checks/89d2ee4/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

@@ -1,0 +1,13 @@
+....F
+======================================================================
+FAIL: test_unverified_operation_and_nonfloat_rejected (__main__.NumericArrays.test_unverified_operation_and_nonfloat_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\tests\python\native_numeric_arrays.py", line 65, in test_unverified_operation_and_nonfloat_rejected
+    with self.assertRaisesRegex(ValueError,'unverified'):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.055s
+
+FAILED (failures=1)

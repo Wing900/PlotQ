@@ -1,0 +1,54 @@
+{
+  "wheel_sha256": "98247c509b0a20d6d9eed7d4f77cfa019cb0608b635617363d833c77336dd64d",
+  "metadata_version": "2.4",
+  "notices": [
+    {
+      "path": "src-core/gx-engine/src/render/primitives/fill/NOTICE.md",
+      "sha256": "b45c4f1c143c496688bae6a74ee5e53695b24fdeb40362904b4c3d5cede2a40e"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/marker/NOTICE.md",
+      "sha256": "0069f3b24647086e8c3cc2403bd03d78418d5efada3a45c92be1f62a08097502"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/LICENSE-pygfx.txt",
+      "sha256": "ecb2a527c534d039f5ff86cc058fa9feab3ceb05f73bd30d876d0243b460dfdb"
+    },
+    {
+      "path": "src-core/gx-engine/src/render/primitives/stroke/NOTICE.md",
+      "sha256": "3422b53e47dc3ad2548740ab153e6a05d1b29da27993ea54310c59aeaa424324"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/LICENSE-matplotlib.txt",
+      "sha256": "8727104bcd93313371a7ea8a6798c2eadd5fac36b52f5aaa7a613f65dc69e90b"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/NOTICE.md",
+      "sha256": "ca337f0594e092b80d31dde96fceef94cfe6a8d9c369758456636d848ba310f9"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/logit_selection/LICENSE-cpython.txt",
+      "sha256": "343237e4be4e1787bb54019abcd61d48465ac7fc2e12f4183846fa68b8447371"
+    },
+    {
+      "path": "src-core/gx-engine/src/solve/axis/logit_selection/NOTICE.md",
+      "sha256": "148ef5b4b038f6d5fb7fe662c58a907469eed33a425a3034e55db41e2b4554f2"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/line_layout/NOTICE.md",
+      "sha256": "7a509c73ede4963b1ba75647c966612d1e96fc63f8e8d6bd92b3c10a40eaa6f4"
+    },
+    {
+      "path": "src-core/gx-engine/src/text/scientific/NOTICE.md",
+      "sha256": "f5d09aae88225182a40cc09266037a8038c79fe22ce1a1603b803d9965d5bdcc"
+    },
+    {
+      "path": "src-core/gx-numeric-runtime/native/LICENSE-numpy-complex.txt",
+      "sha256": "fe8f11e05e1588946ce51b5f877f409d1528c3d90db86dc50129a4c8d28639a9"
+    },
+    {
+      "path": "src-core/gx-numeric-runtime/native/NUMPY-LICENSE.txt",
+      "sha256": "5b76d36901cc7891bae1ee728c777745e9e0e5d7cb61a13bf2d0596a06c7cf6d"
+    }
+  ]
+}

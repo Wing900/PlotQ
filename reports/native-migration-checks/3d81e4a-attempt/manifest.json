@@ -1,0 +1,103 @@
+{
+  "commit": "3d81e4a",
+  "status": "failed",
+  "failure": "native_numeric_arrays.py retained the superseded rejection assertion for accepted log; production log was proven separately, so assertion changed to still-unverified cos in 749d67d",
+  "passed": [
+    "CPU/text and no-default strict Clippy",
+    "CPU unit tests",
+    "numeric runtime tests",
+    "numeric release tests",
+    "locale runtime tests and strict Clippy",
+    "runtime all-target strict Clippy",
+    "Python text tests and all-target strict Clippy",
+    "release wheel build",
+    "wheel license bundle",
+    "RGB/LUT/Norm/color/margins/autoscale/numeric diagnostics"
+  ],
+  "files": [
+    {
+      "path": "clippy-no-default.log",
+      "sha256": "5604fc8f0c276397a55db4bd7008236712075c0ad37d3b3a0f1fe362b1b85a36"
+    },
+    {
+      "path": "clippy.log",
+      "sha256": "8534795ff1f681e443219b4b5f34cb38fe230fe60bc7763c573e3c2f8c4ffa21"
+    },
+    {
+      "path": "cpu.log",
+      "sha256": "688b8429298632b9aa0135fd39e1634f26b9ca117e21fbd6114e58e6a172564b"
+    },
+    {
+      "path": "license-bundle.json",
+      "sha256": "ec1cc01384e5b553112df8cacae7c69657f2589630497879b216aacda912f6be"
+    },
+    {
+      "path": "license-bundle.log",
+      "sha256": "45f81ae83f2c86654c03e669c354838c1a4eeb0f2f38d0a53deec659475d512b"
+    },
+    {
+      "path": "locale-clippy.log",
+      "sha256": "7e3ac937a1cf33cc720b8992f8c42ed690b32e3dd404d66ada258ace0479e074"
+    },
+    {
+      "path": "locale-runtime.log",
+      "sha256": "dc4ea3d599fd9d6743cf15a4bc5591eedb688ebb1f952c0d0fbcb50a0e4105c2"
+    },
+    {
+      "path": "native_autoscale_facade.log",
+      "sha256": "07dbff32e73f05fb6711a83d0f95131c8f2b36b6fd13882e4ad08a71898f0551"
+    },
+    {
+      "path": "native_color_diagnostics.log",
+      "sha256": "2655730e15f49d0433652646a962f78c80cecd2b3dca204aec5a7fecd5055cab"
+    },
+    {
+      "path": "native_color_lut_diagnostics.log",
+      "sha256": "7faa0f97b4fe9e7dfcea6044dab51d4ad242946a0e3050415929059f7a546129"
+    },
+    {
+      "path": "native_color_norm_diagnostics.log",
+      "sha256": "f980301d77a9c58b78a0ece2651037a3d6a3ca19c3487fbfd1b7c395423ef74e"
+    },
+    {
+      "path": "native_color_rgb_diagnostics.log",
+      "sha256": "1305342477b5756e8a02c7e633fc1f1758fa740f7c28a4ca7b2f8db74fef6413"
+    },
+    {
+      "path": "native_margin_diagnostics.log",
+      "sha256": "7da9c200278f6f9838486fd1b0983cee1daef14b2b6d17ddb37179ee4e0b80b9"
+    },
+    {
+      "path": "native_numeric_arrays.log",
+      "sha256": "74b8adfcf885141a792aca8b922bfb93d998e7439772849c0dbb5ab11b8371f3"
+    },
+    {
+      "path": "native_numeric_diagnostics.log",
+      "sha256": "bbe2ac14785622c592e8cab7e3200f080ade0332ba7a948741b60749c7136bbc"
+    },
+    {
+      "path": "numeric-release.log",
+      "sha256": "42c4816de1eacac55b03f938d86913efcf6c49ebc93699ff065d9c54e636a1b0"
+    },
+    {
+      "path": "python-text-clippy.log",
+      "sha256": "ab1b740a076b4a5f25d63cb30549441e1be3fe512effcea16c6f392eb976226f"
+    },
+    {
+      "path": "python-text.log",
+      "sha256": "234ba5e7ece693d06742ebb9a0d05664a659195143e7aab08fe34668bb96c72a"
+    },
+    {
+      "path": "runtime-clippy.log",
+      "sha256": "b4fea58d9c6ffa4c3555257e14a95d53891f0b40cac25f6d6596cc0019b5976d"
+    },
+    {
+      "path": "runtime.log",
+      "sha256": "5329dfac8161bd9635ca9c9a0a07f1cfe97d44e90d2003366fa912343b5535e7"
+    },
+    {
+      "path": "wheel.log",
+      "sha256": "6a9a7b475b4afdee0abd17a2b60182202c6695bdb640edbc631662e45f2ff7ea"
+    }
+  ]
+}

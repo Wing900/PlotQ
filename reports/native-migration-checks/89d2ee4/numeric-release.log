@@ -1,0 +1,41 @@
+   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-numeric-runtime)
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `release` profile [optimized] target(s) in 2m 41s
+     Running unittests src\lib.rs (C:/Users/曾艺彬/AppData/Local/Temp/gx-clean-verify-cargo\release\deps\matplotlib_gx_core-c9fb4af55dd5743f.exe)
+
+running 32 tests
+test numeric::complex::tests::numpy_order_and_clip ... ok
+test numeric::diagnostics::tests::independent_numpy_unary_status ... ok
+test numeric::broadcast::tests::trailing_axes_and_zero_extent ... ok
+test numeric::fused::tests::whole_typed_fma_preserves_environment_including_storage_widening ... ok
+test numeric::diagnostics::tests::independent_numpy_power_status ... ok
+test numeric::complex_log::tests::whole_complex_adapter_preserves_storage_and_environment ... ok
+test numeric::complex::tests::payload_selection_is_pure_storage ... ok
+test numeric::float_storage::tests::storage_roundtrip_preserves_signaling_bits_until_explicit_cast ... ok
+test numeric::diagnostics::tests::signaling_nan_and_local_suppression_are_explicit ... ok
+test numeric::float_storage::tests::widening_preserves_finite_values_and_nan_payload_bits ... ok
+test numeric::diagnostics::tests::independent_numpy_float_cast_status_and_results ... ok
+test numeric::diagnostics::tests::independent_numpy_integer_conversion_status ... ok
+test numeric::mask::tests::integer_minimum_preserves_source_domain_at_finite_quotient ... ok
+test numeric::float_storage::tests::storage_inverse_preserves_environment_for_all_exponent_classes ... ok
+test numeric::diagnostics::tests::independent_numpy_binary_status_and_results ... ok
+test numeric::half_storage_tests::all_half_storage_roundtrips_include_nan_payloads ... ok
+test numeric::half_storage_tests::independent_f32_to_half_midpoint_oracle ... ok
+test numeric::transcendental::natural_reference_tests::fma_source_mode_rejects_other_storage_before_writing ... ok
+test numeric::half_storage_tests::independent_f64_to_half_midpoint_oracle ... ok
+test numeric::ratio::tests::independent_python_integer_reciprocals ... ok
+test numeric::transcendental::tests::half_error_and_empty_paths_preserve_environment ... ok
+test numeric::transcendental::tests::rejected_length_preserves_output ... ok
+test numeric::complex::tests::numpy_arithmetic ... ok
+test numeric::transcendental::tests::exhaustive_half_vector_results_and_aggregate_status ... ok
+test numeric::half_storage_tests::codec_is_independent_of_rounding_and_preserves_fenv ... ok
+test numeric::transcendental::tests::whole_half_adapter_thread_environments_are_independent ... ok
+test numeric::transcendental::tests::whole_half_adapter_preserves_environment ... ok
+test numeric::transcendental::log_reference_tests::independent_log2_log10_values_and_flags ... ok
+test numeric::transcendental::natural_reference_tests::natural_log_source_modes_match_independent_oracles ... ok
+test numeric::transcendental::tests::exhaustive_half_scalar_results_and_status ... ok
+test numeric::transcendental::natural_reference_tests::natural_log_whole_adapter_restores_fenv ... ok
+test numeric::transcendental::log_reference_tests::whole_logarithm_adapter_restores_fenv ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 120 filtered out; finished in 0.55s
+

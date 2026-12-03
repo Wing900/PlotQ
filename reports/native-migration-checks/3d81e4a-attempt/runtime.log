@@ -1,0 +1,28 @@
+   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-numeric-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.34s
+     Running unittests src\lib.rs (C:/Users/曾艺彬/AppData/Local/Temp/gx-clean-verify-cargo\debug\deps\matplotlib_gx_numeric_runtime-e1094a96626c4c9c.exe)
+
+running 14 tests
+test complex_tests::complex_lengths_empty_and_zero_status_are_checked ... ok
+test tests::single_evaluation_reports_operation_status ... ok
+test fma_tests::fused_rounding_cancellation_and_status_are_single_operation ... ok
+test fma_tests::ternary_lengths_and_empty_output_are_checked ... ok
+test tests::checked_operands_and_empty_batches ... ok
+test numpy_log_tests::fma_log_rejects_double_without_writing_output ... ok
+test tests::rounding_control_pending_flags_and_errno_survive_success_and_error ... ok
+test tests::test_trampoline_restores_environment_before_resuming_panic ... ok
+test complex_tests::complex_environment_and_errno_are_restored_in_each_thread ... ok
+test fma_tests::ternary_environment_is_thread_local_and_restored_on_errors ... ok
+test tests::floating_environments_are_thread_local ... ok
+test tests::numpy_exp2_sinh_asinh_values_and_status_match_all_source_layouts ... ok
+test numpy_log_tests::exact_numpy_fma_log_source_values_and_status ... ok
+test numpy_log_tests::fma_log_restores_environment ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+   Doc-tests matplotlib_gx_numeric_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

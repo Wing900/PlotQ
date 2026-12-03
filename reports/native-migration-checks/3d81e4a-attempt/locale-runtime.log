@@ -1,0 +1,17 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running unittests src\lib.rs (C:/Users/曾艺彬/AppData/Local/Temp/gx-clean-verify-cargo\debug\deps\matplotlib_gx_locale_runtime-11ecb58f0bfc25dd.exe)
+
+running 4 tests
+test tests::nul_precedes_encoding_failures_at_the_transport_boundary ... ok
+test tests::owned_resources_preserve_errno_and_support_concurrent_reads ... ok
+test tests::encoder_matches_independent_cpython_locale_transport ... ok
+test tests::decoder_matches_independent_cpython_whole_output_transport ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+   Doc-tests matplotlib_gx_locale_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,295 @@
+{
+  "cases": 48,
+  "accepted": true,
+  "rows": [
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    }
+  ],
+  "probe_sha256": "62a09dbfacb70a274303af49457ed10b798eace57ab2a7f38c2c9d4a5a268af1"
+}
