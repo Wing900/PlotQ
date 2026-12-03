@@ -372,3 +372,8 @@ Wheel METADATA 2.4 and every selected License-File archive entry match the retai
 Subsequent commits 56dc2ef (150 complex-subclass operator cases), d4215aa (120 complete absolute-tail environment cases) and c0ce69e (3036 complex-power exact-value/status cases) have targeted acceptance but are outside this clean artifact identity. Their separate manifests retain that boundary. Date preprocessing b51cea7 is included in the clean CPU suite and passes 14399 independently captured CPython cases.
 
 Remaining C2–C9 work stays open: general extension/typed public ticker and date entrypoints, full locale/ordinal caller integration, remaining transforms and artists, Figure dependency/cutover and deletion, and the complete serial GPU-completion performance matrix. None of these checks establishes the requested 5 ms whole-frame result or permits a completion claim.
+
+
+## Clean full CPU combination at 77aeb75
+
+The paused acceptance was restarted and completed against the unchanged detached 77aeb75 checkout. Every configured check passes and the checkout remains clean. Full original command/output hashes are in native-migration-checks/77aeb75/manifest.json. Wheel SHA-256: 39d62da246ddffd9e670d30ed72943d4d7706b8306a35bf6c140676dbc7931b8; native SHA-256: 082a88b7aea67a70946f8f28e32856bbdf7a62c072d635a249d939ba8bdcf4a1. This includes 24000 locale calendar cases, 12000 public DateFormatter ordinal/TeX products, 2490 NumPy scalar-subclass cases, 120 absolute-tail environment cases, both 11520-case logarithmic forward process profiles, 151 missing-method cases and prior color/ticker/camera guards. Source activation, remaining extension domains, C7 deletion and C8/C9 remain unfinished.

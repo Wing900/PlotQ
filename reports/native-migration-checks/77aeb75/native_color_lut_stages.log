@@ -1,0 +1,7 @@
+C:\Users\‘¯“’±Ú\AppData\Local\Temp\gx-clean-acceptance\77aeb75\site\matplotlib_gx\facade_color_lut.py:122: ComplexWarning: Casting complex values to real discards the imaginary part
+  publish([values.cast_double()])
+...
+----------------------------------------------------------------------
+Ran 3 tests in 1.293s
+
+OK

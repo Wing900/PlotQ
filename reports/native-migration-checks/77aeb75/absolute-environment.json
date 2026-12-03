@@ -1,0 +1,727 @@
+{
+  "cases": 120,
+  "accepted": true,
+  "rows": [
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F16",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F16",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F16",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F16",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F16",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F32",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "finite",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "zero",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "negative",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "infinite",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 0,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 1,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 2,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 3,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 4,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 5,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 6,
+      "status": 0
+    },
+    {
+      "case": "snan",
+      "precision": "F64",
+      "mode": 7,
+      "status": 0
+    }
+  ],
+  "probe_sha256": "bf75a8e9b559c15a8aed951c7afa1a7b6b614b65bf4f00ccd16db1a7dcbd5212"
+}

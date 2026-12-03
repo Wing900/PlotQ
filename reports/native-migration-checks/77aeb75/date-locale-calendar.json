@@ -1,0 +1,8 @@
+{
+  "cases": 24000,
+  "differences": 0,
+  "accepted": true,
+  "examples": [],
+  "fixture_sha256": "6487dc0154d86cfa93efc7c454e33e574c0f78e0eff37e9e486470cf3ab3b77c",
+  "native_sha256": "082a88b7aea67a70946f8f28e32856bbdf7a62c072d635a249d939ba8bdcf4a1"
+}

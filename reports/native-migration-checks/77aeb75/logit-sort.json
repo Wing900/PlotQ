@@ -1,0 +1,11 @@
+{
+  "cases": 750,
+  "source_comparisons": 750,
+  "pending_boundary_checks": 0,
+  "oracle_sha256": "1908d92a80894662f1efabdfd4ae98d3666aa0bb7a296dc67fcd2ed204a18fd8",
+  "source_sha256": {
+    "src-core\\gx-engine\\src\\solve\\axis\\logit_selection.rs": "cbebc46f2006ef51a9af5dac3a84263353e400097bd43e9d8a11cc6aa12683c9",
+    "src-core\\gx-engine\\src\\solve\\axis\\logit_selection\\sort.rs": "e3a286444a0b92edba9060ac3f760541d0b5dd1642fd92e03bdc5b3dbeafe9d5"
+  },
+  "standalone": true
+}

@@ -135,3 +135,5 @@ reports/native-migration-checks/3d81e4a-attempt/*.log -text whitespace=-blank-at
 reports/native-migration-checks/89d2ee4/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 
 src-core/gx-locale-runtime/src/sequence_reference.rs -text
+
+reports/native-migration-checks/77aeb75/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

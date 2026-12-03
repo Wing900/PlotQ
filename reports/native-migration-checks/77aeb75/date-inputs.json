@@ -1,0 +1,7 @@
+{
+  "cases": 4752,
+  "batch_queries": 720,
+  "immutable_declaration": true,
+  "oracle_sha256": "b7ea8b05ad70a539e2ed7fee1b91968ef98a149b6e2ca983c2b1823b15e0cc5f",
+  "native_sha256": "082a88b7aea67a70946f8f28e32856bbdf7a62c072d635a249d939ba8bdcf4a1"
+}

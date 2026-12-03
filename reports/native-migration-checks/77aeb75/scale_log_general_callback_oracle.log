@@ -1,0 +1,4 @@
+D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\tools\scale_log_general_callback_oracle.py:27: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+  if action == 'shape': values.shape = (1, 3)
+{'cases': 54, 'failures': 0}
