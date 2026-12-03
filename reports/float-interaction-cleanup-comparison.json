@@ -1,0 +1,66 @@
+{
+  "stable": {
+    "before": {
+      "p50": 8.7081,
+      "p95": 11.04278,
+      "max": 17.0247
+    },
+    "after": {
+      "p50": 8.440850000000001,
+      "p95": 11.325115,
+      "max": 18.6626
+    }
+  },
+  "pan": {
+    "before": {
+      "p50": 9.0773,
+      "p95": 16.945125,
+      "max": 39.9051
+    },
+    "after": {
+      "p50": 8.87795,
+      "p95": 15.575750000000001,
+      "max": 23.9884
+    }
+  },
+  "zoom": {
+    "before": {
+      "p50": 9.6231,
+      "p95": 15.725585,
+      "max": 23.1941
+    },
+    "after": {
+      "p50": 8.6098,
+      "p95": 13.919030000000001,
+      "max": 20.5856
+    }
+  },
+  "scope": "CPU setter+draw return, cleanup before vs after; not Python solver vs native solver, no GPU completion or visible window proof",
+  "images": "identical in all paired scenarios",
+  "runs": [
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-0-after\\result.json",
+      "sha256": "6be347ae49ee17cc99164ab0b43168c84aa81260dde8e5b53cecd0a942a348f8"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-0-before\\result.json",
+      "sha256": "c0b0ef809e3e148b66e8b2f853a24ec779024d1b4b08db4fd14e803403f67ed9"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-1-after\\result.json",
+      "sha256": "bafd68613e3d04c20683477b930d0ef82beeb37655ce2d64557e87fd23526976"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-1-before\\result.json",
+      "sha256": "f7eddbecc2425c36dabe856066dbd75a9b3e1f9d92d55459b38dd320bbaac9de"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-2-after\\result.json",
+      "sha256": "bdd581598c920be2ed6bcaa44dcaee33329d77e360e5e7ead85711b366725302"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-float-interaction\\pair-2-before\\result.json",
+      "sha256": "6370e3212b9203769fa00ea158dcb7da441b0f4c1563baa5706314406af9a750"
+    }
+  ]
+}
