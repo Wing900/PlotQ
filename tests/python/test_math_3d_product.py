@@ -198,7 +198,7 @@ class Standard3D(unittest.TestCase):
         original=self.pixels(fig)
         # Finite f64 values can exceed the anchored f32 primitive domain.
         line.set_data_3d([0.,1e100],[0.,1.],[0.,1.])
-        with self.assertRaises(ValueError):fig.canvas.draw()
+        with self.assertRaisesRegex(RuntimeError, 'GPU Figure: Precision'):fig.canvas.draw()
         np.testing.assert_array_equal(original,fig.canvas.buffer_rgba())
         line.set_data_3d(values,values,values)
         np.testing.assert_array_equal(original,self.pixels(fig))
