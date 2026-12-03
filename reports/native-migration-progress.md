@@ -18,9 +18,12 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `99a75b3`, connecting Figure input acknowledgement to submission.
-`native-frame-input-integration-acceptance.json` records this artifact and its
-35 targeted checks. It includes shared decoration placement (`1a5c03d`) and
+wheel from `b5cc326`, connecting render-camera solving to owned Figure snapshots.
+`native-camera-input-integration-acceptance.json` records this artifact, 25
+targeted checks, CPU-only compilation and 32 exact GPU pixel comparisons.
+The earlier `99a75b3` frame-acknowledgement checkpoint and its 35 checks remain in
+`native-frame-input-integration-acceptance.json`. The current wheel includes
+shared decoration placement (`1a5c03d`) and
 Annotation preparation (`e99a952`); their separate reports retain the numerical
 comparison evidence for those changes. The source entrypoints for affine point
 evaluation, Axis tick publication, Scalar selection/precision and Logit
@@ -753,3 +756,35 @@ contracts. These include actual GPU pixels, reentrant newer input, visible and
 hidden identity retirement, failed-frame retention and recovery, shared/twin
 axes, resize and callback behavior. The accompanying JSON records artifact and
 log hashes. Window deferral and performance are not covered by this checkpoint.
+
+## Render camera inputs owned by Figure snapshots
+
+`a25934a` adds per-view owned camera declarations and atomic camera input
+batches. Exact unchanged declaration bits preserve the current Camera stamp;
+updating one view preserves sibling and non-camera stamps. Composition receives
+camera inputs, freezes the resulting native snapshot and passes its camera to
+both scene and decoration solving. Those consumers no longer reparse the Python
+camera dictionary. Nonempty on-target 3D views acknowledge Camera together with
+Structure after submission. Reentrant newer native updates remain pending.
+
+The clean `b5cc326` wheel passes 25 input/session/3D product checks, including
+mutable Python camera declarations after capture, newer native camera updates,
+hidden views, invalid solve recovery and identity-batch atomicity. The 32-scene
+guard run matches 12,724,704 baseline pixels exactly with old projection/inverse
+calls blocked. All 52 stored baseline-array hashes were checked against the
+existing geometry manifest before comparison. CPU-only compilation passes
+without warnings; `ed48945` scopes the render intake helper to render builds.
+
+The expanded product run exposed historical tests still referencing the removed
+singleton scene, rejecting now-supported roll, and expecting ValueError for the
+shared renderer's precision RuntimeError. The previous accepted `99a75b3` wheel
+reproduced these failures. `451d47e` and `b5cc326` update the tests to per-view
+ownership and the current explicit error while preserving resource, matrix,
+pixel and retry assertions. Original failure logs remain identified in the
+new acceptance report.
+
+Range facade inspection confirmed that `facade_autoscale.py` still sequences
+native stages and does not use the shared range input registry. That connection,
+standard camera-query ownership, full tick/text/layout dependency dispatch and
+performance remain unfinished. Camera declaration stability is not evidence
+that all camera solving is skipped or that C2/C7 as a whole is complete.

@@ -1,0 +1,63 @@
+{
+  "status": "Render cameras use owned Figure snapshots and acknowledge Camera only after successful submission",
+  "commit": "b5cc3269e306dcd248902af34caf76483533982e",
+  "checkout_status": "",
+  "implementation_commit": "a25934a",
+  "cpu_feature_boundary_commit": "ed48945",
+  "test_contract_commits": [
+    "451d47e",
+    "b5cc326"
+  ],
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "47a35dadcd7ec0372bb7030190b187f7127e8e98b8adb1c9c94b51ec81e644ef",
+    "extension_sha256": "d02e3a2e4fd403fe563fbb0217c012dd005ac05a4cf0b8b9ff49d03ec4db64d2"
+  },
+  "build": {
+    "command": "maturin build --release --locked --offline --features render --interpreter <baseline-python> --out <artifact>/wheels",
+    "exit_code": 0,
+    "log_sha256": "5361b86416cc41ce9e4a886de261a911c2db7d8ac69f327dc278c08adab203ee"
+  },
+  "cpu_check": {
+    "command": "cargo check -p matplotlib-gx-python --no-default-features --locked --offline",
+    "exit_code": 0,
+    "warnings": 0,
+    "log_sha256": "3e8bd38383189bc60d77e75533542d63f0bf35de626608e9065e1cf96c531e7b"
+  },
+  "checks": {
+    "command": "python -m unittest native_camera_inputs native_frame_input_acceptance native_figure_inputs native_figure_session test_math_3d_product -v",
+    "cwd": "tests/python",
+    "exit_code": 0,
+    "tests": 25,
+    "log_sha256": "e649b9bf8538ddcd07b56919dc1482591d5c7c95a0d05e241767087cacfc2755"
+  },
+  "camera_pixels": {
+    "command": "python tests/python/native_scene3d.py <baseline>/camera-pixels --guard",
+    "exit_code": 0,
+    "cases": 32,
+    "compared_pixels": 12724704,
+    "captured": false,
+    "guarded": true,
+    "log_sha256": "f53b67332315808f96a3678f3aa25b1b9c92bcbdd47febe962076367ac236ab1",
+    "baseline_manifest": "reports/native-scene-geometry-checks/clean-manifest.json",
+    "baseline_manifest_sha256": "c9f2134ae442d8922e156f6ea62739c6c9b100aea2468d431ca195de5f5a71d6",
+    "baseline_array_hashes_verified": 52
+  },
+  "earlier_contract_failures": {
+    "previous_native_commit": "99a75b3",
+    "original_tests_log_sha256": "18da241e1236c84b5c89ee05b74a923e1000e2c1308139e99143c1f8c186e367",
+    "updated_tests_log_sha256": "a2b59a59e8c1d9336d210a972531d4a50e02d08acb4eb830b0ef38dd2e0ef051",
+    "explanation": "Previous wheel reproduces obsolete singleton scene fields, supported roll rejection, and ValueError expectation for shared renderer RuntimeError: GPU Figure: Precision. Updated assertions preserve lifetime, pixels, matrix and recovery checks."
+  },
+  "limits": [
+    "Frame input transport still receives camera metadata each draw",
+    "Unchanged camera declarations keep revisions; this does not claim all camera solvers skip work",
+    "Public standard camera queries still receive direct declarations",
+    "Full range/tick/layout input ownership and dependency dispatch remain open",
+    "No GPU-completion performance or whole-frame 5 ms acceptance"
+  ]
+}
