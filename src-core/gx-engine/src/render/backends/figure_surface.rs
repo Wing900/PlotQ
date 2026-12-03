@@ -15,9 +15,33 @@ pub struct FigureSurface {
     device: wgpu::Device,
     source: wgpu::Texture,
     reconfigure: bool,
+    present_modes: Vec<wgpu::PresentMode>,
 }
 
 impl FigureSurface {
+    /// Select FIFO synchronization or a supported uncapped presentation mode.
+    /// Refuse unsupported uncapped output instead of silently enabling VSync.
+    pub fn set_vsync(&mut self, enabled: bool) -> Result<(), RenderError> {
+        let mode = if enabled {
+            wgpu::PresentMode::Fifo
+        } else {
+            [wgpu::PresentMode::Immediate, wgpu::PresentMode::Mailbox]
+                .into_iter()
+                .find(|mode| self.present_modes.contains(mode))
+                .ok_or_else(|| RenderError::Surface("no uncapped present mode supported".into()))?
+        };
+        if self.config.present_mode != mode {
+            self.config.present_mode = mode;
+            self.reconfigure = true;
+        }
+        Ok(())
+    }
+
+    /// Actual mode used on the next acquired frame.
+    pub fn present_mode(&self) -> wgpu::PresentMode {
+        self.config.present_mode
+    }
+
     pub(crate) fn encode(
         &self,
         encoder: &mut wgpu::CommandEncoder,
@@ -100,6 +124,7 @@ impl OffscreenRenderer {
             device: self.device.clone(),
             source: self.resolved.clone(),
             reconfigure: false,
+            present_modes: caps.present_modes,
         })
     }
 

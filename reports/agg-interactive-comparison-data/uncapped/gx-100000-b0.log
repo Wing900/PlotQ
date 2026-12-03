@@ -1,0 +1,2 @@
+adapter=RendererInfo { adapter: "Intel(R) Iris(R) Xe Graphics", backend: "Dx12", device_type: "IntegratedGpu", driver: "31.0.101.4502", driver_info: "", format: "Rgba8Unorm", sample_count: 4, antialiasing: "msaa4-gpu-resolve", mapping: "display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top" }
+present_mode=Immediate; explicit_gpu_completion=true

@@ -124,13 +124,19 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 
 ## 当前代码量（本轮统计）
 
-`src-core/gx-app` 共 9 个 Rust 文件、2285 个物理行（含空行、注释和两个示例）。
-原引擎清理适配继续保守计入全部新增的 20 行，共计 **2305 行**，距离 5000 行上限
-剩余 **2695 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
+`src-core/gx-app` 共 10 个 Rust 文件、2579 个物理行（含空行、注释和示例）。
+跨目录原引擎清理适配新增 20 行，FigureSurface 显示同步开关新增 25 行，
+运行源码共计 **2624 行**。保守再计入报告保存的测量时源码副本 260 行，合计
+**2884 行**，距离 5000 行上限剩余 **2116 行**。后续统计必须包含跨目录适配。
 
 跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
 清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
 `render/primitives/text/resident/overlay.rs` 的 has_labels（5 行）。
+显示同步开关位于 `render/backends/figure_surface.rs`，复用已有 Surface 配置。
+
+用户明确要求的 GX / Agg 交互性能对比和瓶颈诊断见
+[实测报告](../reports/agg-interactive-comparison.md)。旧 FIFO/DwmFlush 结果单独保留；
+重测采用 Immediate 且不调用 DwmFlush，完成吞吐与物理屏幕扫描帧率分别解释。
 
 ## 光学实验台示例
 
