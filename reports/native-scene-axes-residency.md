@@ -19,5 +19,6 @@ are checked even when an unchanged axes declaration skips replacement.
 stable frames, camera/color/range changes, disable/re-enable, DPI/resize and a
 late-scene precision failure followed by retry. Existing product/pixel guards
 cover projection and frontend integration. This closes native triad update
-ownership, while scene Artist data receipt, complete native Figure scheduling
-and whole-frame performance remain open.
+ownership. Scene Artist data receipt now uses persistent Figure input snapshots;
+standard Artist source bookkeeping, complete native Figure scheduling and
+whole-frame performance remain open.

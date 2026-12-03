@@ -23,9 +23,9 @@ Camera/layout acknowledgement also requires the solved scene viewport to have
 nonzero extent. An on-target outer composition clip cannot consume off-target
 scene inputs.
 
-These domains describe captured 3D scene declarations. Figure-wide target/font
-face state, 2D layout, range/tick dispatch and persistent scene-geometry input
-ownership remain open.
+These domains describe captured 3D scene declarations. Scene geometry now shares
+the same owned snapshot (see `native-scene-geometry-input-ownership.md`).
+Figure-wide target/font face state, 2D layout and range/tick dispatch remain open.
 The change does not add a second text cache or claim full scheduler acceptance.
 
 `native_scene_layout_inputs.py` checks independent stamps, immutable current-frame

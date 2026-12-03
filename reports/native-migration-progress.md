@@ -867,3 +867,24 @@ General Artist geometry still arrives through scene change payloads. Moving
 that receipt under immutable Figure ownership, then completing range/tick/layout
 dependency dispatch, remains required alongside the rest of C0–C9. No complete
 cutover, overall percentage or 5 ms result is implied by this checkpoint.
+
+## Scene geometry joins immutable Figure inputs
+
+`6dc8386` receives line/scatter/mesh declarations into the same native snapshot
+as camera and layout. Stable primitive handles reuse GPU resources; line style
+changes retain coordinate ownership. Typed frame entries preserve view identity
+across Python callbacks. A bounded unaccepted-input journal replays desired
+Artist data after failed frames, including undo and removed-object recovery.
+
+The clean release wheel passes 60 input/session/product checks and 52 reference
+frames (20,562,384 exact pixels). CPU-only compilation passes. Clippy reports
+31 warnings in unchanged files, so the strict warning gate remains open.
+The artifact identity and commands are recorded in
+`native-scene-owned-integration-acceptance.json`.
+
+The expanded mixed driver at `64deafa` correctly injects its late GPU failure
+after atomic input receipt. It then exposes a separate empty-viewport issue:
+the native aspect solver rejects zero extents accepted by official Matplotlib.
+The mixed lifecycle gate remains open until this is repaired. Figure-wide
+range/tick/layout scheduling, target/font ownership, the capability/resource
+matrix and the whole-frame performance gates still require work.
