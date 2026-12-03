@@ -6506,5 +6506,1699 @@
         ]
       }
     }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            -2.3135424732945125
+          ],
+          [
+            -0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -0.5349508787855579
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            -0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            10.263914091679773
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            -0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            1.1230662800045335
+          ],
+          [
+            0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -1.5270143731938723
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            8.545609715030249
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            1.7183043766495232,
+            0.9920634944083147,
+            0.0,
+            -1.4543902849697512
+          ],
+          [
+            -0.4960317472041572,
+            0.8591521883247615,
+            1.288728282487143,
+            -0.7829667523876365
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            -0.8591521883247619,
+            1.4880952416124718,
+            -0.7440476208062359,
+            9.834337997517391
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            -1.7183043766495232,
+            0.9920634944083147,
+            0.0,
+            0.2639140916797721
+          ],
+          [
+            0.4960317472041572,
+            0.8591521883247615,
+            1.288728282487143,
+            -1.2789984995917936
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            0.8591521883247619,
+            1.4880952416124718,
+            -0.7440476208062359,
+            8.975185809192629
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            -2.3135424732945125
+          ],
+          [
+            -0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -0.5349508787855579
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            -0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            10.263914091679773
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            -0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            1.1230662800045335
+          ],
+          [
+            0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -1.5270143731938723
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            8.545609715030249
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            -2.3135424732945125
+          ],
+          [
+            -0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -0.5349508787855579
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            -0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            10.263914091679773
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "camera",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "matrix": [
+          [
+            -0.8591521883247616,
+            0.9920634944083147,
+            0.0,
+            1.1230662800045335
+          ],
+          [
+            0.2480158736020786,
+            0.8591521883247615,
+            1.288728282487143,
+            -1.5270143731938723
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            -10.0
+          ],
+          [
+            0.42957609416238096,
+            1.4880952416124718,
+            -0.7440476208062359,
+            8.545609715030249
+          ]
+        ],
+        "accepted": true
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.27857142857142847,
+          0.2,
+          0.34285714285714297,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.27857142857142847,
+          0.2,
+          0.34285714285714297,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "aspect",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          "map_inplace",
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "result": {
+        "position": [
+          0.10714285714285701,
+          0.2,
+          0.6857142857142859,
+          0.6000000000000001
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            3.5098967007938566,
+            0.5750000000000001
+          ],
+          [
+            3.5182479059240332,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_callback",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_callback",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            4.558538716077078,
+            0.5750000000000001
+          ],
+          [
+            4.547718190369466,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            1.3247446359192883,
+            0.5750000000000001
+          ],
+          [
+            1.3263197023953222,
+            0.5750000000000001
+          ],
+          [
+            1.3419079527727544,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_identity",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            1.5097249279383778,
+            0.5750000000000001
+          ],
+          [
+            1.5079320592071557,
+            0.5750000000000001
+          ],
+          [
+            1.3419079527727544,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped callback stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_lookup_error",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ]
+      ],
+      "error": "RuntimeError",
+      "message": "mapped lookup stopped"
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            3.5098967007938566,
+            0.5750000000000001
+          ],
+          [
+            3.5182479059240332,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_clip",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            4
+          ]
+        ],
+        [
+          "mapping.get",
+          {
+            "divide": "ignore",
+            "over": "warn",
+            "under": "ignore",
+            "invalid": "ignore"
+          }
+        ],
+        [
+          "mapped",
+          [
+            4
+          ]
+        ],
+        [
+          "map_clip",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            4.558538716077078,
+            0.5750000000000001
+          ],
+          [
+            4.547718190369466,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": false
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            4
+          ]
+        ],
+        [
+          "map_inplace",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            3.5098967007938566,
+            0.5750000000000001
+          ],
+          [
+            3.5182479059240332,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "case": {
+      "caller": "event",
+      "scale": "log",
+      "hook": "map_inplace",
+      "reverse": true
+    },
+    "expected": {
+      "events": [
+        [
+          "map_inplace",
+          [
+            4
+          ]
+        ],
+        [
+          "map_inplace",
+          [
+            4
+          ]
+        ]
+      ],
+      "result": {
+        "point": [
+          [
+            4.558538716077078,
+            0.5750000000000001
+          ],
+          [
+            4.547718190369466,
+            0.5750000000000001
+          ],
+          [
+            3.601433907429531,
+            0.5750000000000001
+          ]
+        ]
+      }
+    }
   }
 ]

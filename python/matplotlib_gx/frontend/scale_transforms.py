@@ -43,6 +43,10 @@ def declaration(transform, *, masked_input=False):
     if type(transform) in (scale.InvertedLogTransform, scale.InvertedSymmetricalLogTransform,
                           scale.InvertedAsinhTransform, scale.LogisticTransform):
         return None
+    if type(transform) is scale.LogTransform:
+        from .logarithm_dispatch import plain_declaration
+        if not plain_declaration(transform):
+            return None
     hooks = ('transform',) if type(transform) is transforms.IdentityTransform else (
         'transform', 'transform_non_affine', 'transform_affine', 'get_affine')
     if any(name in vars(transform) for name in hooks):
@@ -59,12 +63,12 @@ def _native_non_affine(transform, values):
     if type(transform) in (scale.AsinhTransform, scale.InvertedAsinhTransform):
         from .scale_stages import asinh
         return asinh(transform, values, inverse=inverse)
-    if type(transform) is scale.LogTransform and transform.base in (2, 10):
-        from .logarithmic_stages import log
-        return log(transform, values)
-    if type(transform) is scale.InvertedLogTransform and transform.base == 2:
-        from .logarithmic_stages import inverse_binary
-        return inverse_binary(values)
+    if type(transform) in (scale.LogTransform, scale.InvertedLogTransform):
+        from . import logarithm_dispatch
+        result = (logarithm_dispatch.inverse(transform, values) if inverse else
+                  logarithm_dispatch.forward(transform, values))
+        if result is not logarithm_dispatch.UNRESOLVED:
+            return result
     spec = _declaration(transform, masked_input=masked)
     if (type(transform) is scale.InvertedSymmetricalLogTransform
             and 'inverted' in vars(transform)):

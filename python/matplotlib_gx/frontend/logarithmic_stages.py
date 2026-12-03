@@ -16,8 +16,9 @@ def unary(values, name):
     return result
 
 
-def log(transform, values):
-    name = 'log2' if transform.base == 2 else 'log10'
+def log(transform, values, *, name=None):
+    if name is None:
+        name = 'log2' if transform.base == 2 else 'log10'
     with np.errstate(divide='ignore', invalid='ignore'):
         result = unary(values, name)
         masked = isinstance(values, np.ma.MaskedArray)

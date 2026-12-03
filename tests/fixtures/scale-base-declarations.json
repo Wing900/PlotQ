@@ -1,0 +1,2499 @@
+[
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np32",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "np64",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array0",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array1",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [],
+      "error": [
+        "ValueError",
+        "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "array2",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "TypeError",
+        "unhashable type: 'numpy.ndarray'"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "float.eq",
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "float_sub",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "float.hash",
+        "float.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "int.eq",
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "000000000000f0bf000000000000f03f0000000000000040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "0000000000001e4000000000000022400000000000002640"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq",
+        [
+          "callback",
+          [
+            3,
+            1
+          ]
+        ]
+      ],
+      "error": [
+        "RuntimeError",
+        "mapped function stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "int_sub",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "int.hash",
+        "int.eq"
+      ],
+      "error": null,
+      "result": {
+        "dtype": "float64",
+        "shape": [
+          3
+        ],
+        "bits": "cd3b7f669ea0f63f00000000000010400000000000003040"
+      }
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": false,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "default"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "get"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "callback"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "callback_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "get_raise"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get"
+      ],
+      "error": [
+        "RuntimeError",
+        "mapping get stopped"
+      ],
+      "result": null
+    }
+  },
+  {
+    "case": {
+      "base": "bad_hash",
+      "inverse": true,
+      "mapping": "mutate_clip"
+    },
+    "expected": {
+      "events": [
+        "query",
+        "mapping.get",
+        "hash.raise"
+      ],
+      "error": [
+        "RuntimeError",
+        "base hash stopped"
+      ],
+      "result": null
+    }
+  }
+]

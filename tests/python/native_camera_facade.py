@@ -12,6 +12,36 @@ ROOT=Path(__file__).resolve().parents[2]
 
 
 class StandardCameraFacade(unittest.TestCase):
+    def test_mapped_scale_failure_preserves_accepted_state(self):
+        axes = Figure().add_subplot(projection='3d')
+        axes.set_xscale('log', base=2)
+        axes.set_xlim(.2, .8)
+        axes.get_proj()  # Establish the view identity before the failed query.
+        matrix, inverse = np.eye(4), np.eye(4) * 2
+        axes.M, axes.invM = matrix, inverse
+        axes.stale = True
+        previous_box = axes._position.get_points().copy()
+        session = axes.get_figure()._gx_figure_session
+        previous_identity = session.identity()
+        transform = axes.xaxis.get_transform()
+        original = transform._log_funcs[2]
+        failure = RuntimeError('mapped query failed')
+        def fail(values):
+            raise failure
+        transform._log_funcs[2] = fail
+        with self.assertRaises(RuntimeError) as caught:
+            axes.get_proj()
+        self.assertIs(caught.exception, failure)
+        self.assertIs(axes.M, matrix)
+        self.assertIs(axes.invM, inverse)
+        self.assertTrue(axes.stale)
+        np.testing.assert_array_equal(axes._position.get_points(), previous_box)
+        self.assertEqual(session.identity(), previous_identity)
+        transform._log_funcs[2] = original
+        self.assertEqual(axes.get_proj().shape, (4, 4))
+        self.assertIs(axes.M, matrix)
+        self.assertIs(axes.invM, inverse)
+
     def test_static_bodies_and_standard_identity(self):
         self.assertTrue(matplotlib.__version__.startswith('3.11.2+gx.'))
         for method in [Axes3D.get_proj, Axes3D.set_box_aspect]:

@@ -33,7 +33,24 @@ def execute(case):
         def callback(values):
             events.append([hook,list(np.shape(values))])
             return np.asarray(values)*2+1
-        if hook == 'get_affine':
+        if hook == 'map_inplace':
+            transform._log_funcs[2] = callback
+        elif hook.startswith('map_'):
+            class Mapping(dict):
+                def get(self, key, default=None):
+                    events.append(['mapping.get', dict(np.geterr())])
+                    if hook == 'map_lookup_error':
+                        raise RuntimeError('mapped lookup stopped')
+                    if hook == 'map_clip':
+                        transform._clip = False
+                    def mapped(values):
+                        events.append(['mapped', list(np.shape(values))])
+                        if hook == 'map_error':
+                            raise RuntimeError('mapped callback stopped')
+                        return values if hook == 'map_identity' else callback(values)
+                    return mapped
+            transform._log_funcs = Mapping(transform._log_funcs)
+        elif hook == 'get_affine':
             from matplotlib.transforms import Affine2D
             def affine():
                 events.append(['get_affine'])
@@ -77,6 +94,11 @@ def main():
                     for reverse in [False,True]:
                         case=dict(caller=caller,scale=scale,hook=hook,reverse=reverse)
                         rows.append(dict(case=case,expected=execute(case)))
+        for caller in ['camera','aspect','event']:
+            for hook in ['map_callback','map_identity','map_error','map_lookup_error','map_clip','map_inplace']:
+                for reverse in [False,True]:
+                    case=dict(caller=caller,scale='log',hook=hook,reverse=reverse)
+                    rows.append(dict(case=case,expected=execute(case)))
         FIXTURE.write_text(json.dumps(rows,indent=2)+'\n',encoding='utf-8',newline='\n')
         print('captured',len(rows));return
     rows=json.loads(FIXTURE.read_text(encoding='utf-8'));failures=[]

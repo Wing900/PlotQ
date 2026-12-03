@@ -1,0 +1,19 @@
+{
+  "base": "26fca87",
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-base-assignment-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "00ad880596947f50c58328aa2db8bfb6be807a7d18b039eb50751f4d9eed167d",
+  "validation": {
+    "base_declarations": 120,
+    "callback_storage": 2880,
+    "scale_overrides": 720,
+    "proven_logarithmic": 2016,
+    "logarithmic_callbacks": 36,
+    "standard_callers": 216,
+    "camera_tests": 5
+  },
+  "fixtures": {
+    "tests/fixtures/scale-base-declarations.json": "d5203db606bcdbe5b5049d40b9482ce27f84d5820b959f9099cbfbf559c766b0",
+    "tests/fixtures/scale-log-callback-storage.json": "b7ae47b988473897678ab76e04e23b4c147aaefd99cbf2504c6b51c11df4b419",
+    "tests/fixtures/scale-callers.json": "a49f53c20bc7c0dd9b2e8c20acf081a6decdac52fc12bbca73795e539fa9aa8a"
+  }
+}

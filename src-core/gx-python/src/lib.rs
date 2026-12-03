@@ -48,6 +48,7 @@ mod ticker_locator;
 mod formatter_protocol;
 mod date_protocol;
 mod numeric_storage;
+mod numeric_assignment;
 mod numeric_array;
 mod numeric_operations;
 mod numeric_logarithm;
@@ -76,6 +77,7 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(numeric_assignment::numeric_assign_integer, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_logarithm::numeric_log_masks, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_mask, module)?)?;
     module.add_function(wrap_pyfunction!(numeric_masks::numeric_masked_integer, module)?)?;

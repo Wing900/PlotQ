@@ -66,7 +66,8 @@ pub(crate) fn read(value: &Bound<'_, PyAny>) -> PyResult<Buffer> {
 pub(crate) fn read_preserving_nan(value: &Bound<'_, PyAny>) -> PyResult<Buffer> {
     read_with_nan_mode(value, true)
 }
-fn read_with_nan_mode(value: &Bound<'_, PyAny>, preserve: bool) -> PyResult<Buffer> {
+/// Resolve real storage metadata without reading or promoting array elements.
+pub(crate) fn storage(value: &Bound<'_, PyAny>) -> PyResult<Storage> {
     let dtype = value.getattr("dtype")?;
     let kind = dtype.getattr("kind")?.extract::<char>()?;
     let width = dtype.getattr("itemsize")?.extract::<u8>()?;
@@ -83,6 +84,10 @@ fn read_with_nan_mode(value: &Bound<'_, PyAny>, preserve: bool) -> PyResult<Buff
             ));
         }
     };
+    Ok(storage)
+}
+fn read_with_nan_mode(value: &Bound<'_, PyAny>, preserve: bool) -> PyResult<Buffer> {
+    let storage = storage(value)?;
     let mut values = Vec::new();
     let declaration = crate::numeric_array::visit(value, |value| {
         values.push(match value {
