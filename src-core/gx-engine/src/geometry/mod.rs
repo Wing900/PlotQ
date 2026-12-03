@@ -26,3 +26,6 @@ pub mod quiver;
 
 /// Native 3D coordinate capture and perimeter triangulation.
 pub mod scene3d;
+
+/// Shared path command routing and simple-polygon validation.
+pub mod path_codes;

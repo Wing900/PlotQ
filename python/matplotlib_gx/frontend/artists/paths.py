@@ -1,6 +1,5 @@
 """Official simple linear Path ownership; loops are over paths, never vertices."""
 import numpy as np
-from matplotlib.path import Path
 from matplotlib.patches import Polygon, PathPatch, StepPatch, Wedge, Ellipse, Circle, FancyArrow, FancyArrowPatch
 from matplotlib.contour import QuadContourSet
 from matplotlib.collections import PolyCollection, LineCollection, FillBetweenPolyCollection, PolyQuadMesh
@@ -18,11 +17,10 @@ def _fail(message):
 
 
 def _linear(path):
-    codes = path.codes
-    if codes is not None and len(codes):
-        if codes[0] != Path.MOVETO or np.any(~np.isin(codes[1:], [Path.LINETO, Path.CLOSEPOLY])) or np.any(codes[1:-1] == Path.CLOSEPOLY):
-            _fail('curves, compound subpaths and interior CLOSEPOLY unsupported')
-    return codes is not None and len(codes) > 0 and codes[-1] == Path.CLOSEPOLY
+    closed = _native.path_linear_closed(path.codes)
+    if closed is None:
+        _fail('curves, compound subpaths and interior CLOSEPOLY unsupported')
+    return closed
 
 
 def profile(artist, *, geometry=True):
@@ -188,7 +186,7 @@ class _PathsAdapter:
             face = _rgba(faces[index % len(faces)]) if len(faces) else None
             edge = _rgba(edges[index % len(edges)]) if len(edges) else (0.,0.,0.,0.)
             width = float(widths[index % len(widths)]) if len(widths) else 0.
-            coded = force_coded or (path.codes is not None and np.any(~np.isin(path.codes[1:], [Path.LINETO, Path.CLOSEPOLY])))
+            coded = force_coded or _native.path_requires_coded(path.codes)
             cls = _CodedPath if coded else _OwnedPath
             record = self.records[index]
             if record is None or type(record) is not cls:

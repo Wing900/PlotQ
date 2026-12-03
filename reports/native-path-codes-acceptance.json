@@ -1,0 +1,41 @@
+{
+  "reference_commit": "8a5408d",
+  "scope": "Integration worktree component checks; clean checkout evidence follows.",
+  "counts": {
+    "command_streams": 12487,
+    "python_tests": 2,
+    "core_tests": 1,
+    "gpu_frames": 5,
+    "pixels": 1275000,
+    "tolerance": 0
+  },
+  "checks": {
+    "cpu_clippy": "passed with -D warnings",
+    "release_render_build": "passed",
+    "frozen_source_and_scan_guard": "passed",
+    "pixel_comparison": "passed"
+  },
+  "artifacts": {
+    "wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "3af4a098b2bd9c5131473726fefbb9d556dd8ccc9400290f7680ad28ef525988",
+    "site/matplotlib_gx/_native.cp312-win_amd64.pyd": "ee8b29870f9d5ca137879d42de361c643ce5aa0165652270d65992d8def88893"
+  },
+  "logs": {
+    "commands.log": "{'command_streams': 12487}\n..\n----------------------------------------------------------------------\nRan 2 tests in 0.937s\n\nOK\n",
+    "pixels.log": "{'frames': 5, 'compared_pixels': 1275000, 'capture': False}\n"
+  },
+  "source_sha256": {
+    "src-core/gx-engine/src/geometry/path_codes.rs": "83423e2582038dc5c8dc26e56cd3ab77830a71bd540b080c921e22c4159a03a0",
+    "src-core/gx-engine/src/geometry/mod.rs": "615481e8aad7d5b1ad2b6c7465bdf41e54d02aa9ea3f57e7064ab0e4776c1b04",
+    "src-core/gx-python/src/path_geometry.rs": "6dd672e4d339fd502eba847419bc5ff53cb77178ca43393fcaab0b63bb79ebf4",
+    "python/matplotlib_gx/frontend/artists/paths.py": "55a5684cefa38f294e2591116d78053edd8d851c20822f683dde930569e000bb",
+    "python/matplotlib_gx/_native.pyi": "af39cacd5a74033d004d9ce89b6cc7eaf80fa738836d7f8d160b263ed7fb1872",
+    "tests/python/native_path_codes.py": "368acb9e69a733b138355fd9014d177103e8beeb2c6ba70f50d9c88f511290dc",
+    "tests/python/native_path_codes_gpu.py": "7d1eb3fe0f26597933ca63e706a1fb3b4e9193c858dde174cf232f0ea3c438d2"
+  },
+  "remaining": [
+    "linear outline construction",
+    "arrow and annotation layout",
+    "complete frontend cutover",
+    "5 ms GPU completion acceptance"
+  ]
+}

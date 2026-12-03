@@ -48,6 +48,7 @@ mod ticker_locator;
 mod formatter_protocol;
 mod date_protocol;
 mod scene_geometry;
+mod path_geometry;
 mod numeric_object;
 mod date_locale_protocol;
 mod numeric_storage;
@@ -81,6 +82,8 @@ mod window;
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.py().import("numpy")?;
+    module.add_function(wrap_pyfunction!(path_geometry::path_requires_coded, module)?)?;
+    module.add_function(wrap_pyfunction!(path_geometry::path_linear_closed, module)?)?;
     module.add_class::<scene_geometry::SceneCoordinateColumn>()?;
     module.add_function(wrap_pyfunction!(scene_geometry::scene_coordinate_column,module)?)?;
     module.add_function(wrap_pyfunction!(scene_geometry::scene_mask_clear,module)?)?;
