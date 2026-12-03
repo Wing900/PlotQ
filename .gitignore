@@ -3,11 +3,6 @@
 !/output/.gitkeep
 /tmp/*
 !/tmp/.gitkeep
-# Retain the teaching demo referenced by the development report, not its run logs.
-!/tmp/gradient-descent/
-/tmp/gradient-descent/*
-!/tmp/gradient-descent/play.py
-!/tmp/gradient-descent/preview.png
 /target/
 # Standalone experiments keep generated evidence/builds locally.
 /experiments/**/output/

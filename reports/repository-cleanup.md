@@ -18,5 +18,16 @@
 同目录 `original-cleanup-plan.json` 与 `original-cleanup-result.json` 保存完整路径、
 删除原因及保存点。若后续需要某项历史证据，按路径从该压缩包或 Git 分支取回。
 
-本次没有删除忽略目录中的本地构建/运行产物或 Python 工具环境，也没有清理
-迁移工作树中的未提交代码。它们与本次针对原仓库文档/数据的整理分开处理。
+随后按用户要求继续清理本地目录：原项目的可重建输出、Python 缓存已通过限定
+路径的 Git 清理移除；剩余嵌套历史源码副本与上层 `_spec_tmp`、`tmp`、`output`、
+迁移基线目录、文件列表移到工作区 `archives/local-artifacts-retired-20261203/`。
+这是集中归档，不表示所有历史产物已经物理删除。此前通用目录删除操作被自动审批
+拒绝，未改用其他工具绕过删除；此轮使用限定范围的 Git 清理和归档移动。
+
+两个迁移工作树经压缩包 SHA-256 和保存 HEAD 核对后，使用 Git 工作树移除命令
+移除展开目录；分支与历史仍在。原项目 `output` 和 `tmp` 仅保留占位文件。
+保留的梯度下降示例从 `tmp/gradient-descent` 移至 `examples/gradient-descent`，
+未修改示例代码内容；移除已结束的 native-primitives 任务文件。
+
+Python 构建/对照环境、有效验证输入、被文档引用的官方 Matplotlib 参考源码、
+pygfx 参考源码及 `.crush`/`.rpi` 工具设置保留。没有运行测试或继续迁移开发。
