@@ -1,0 +1,66 @@
+{
+  "parent_commit": "b1fc2c9111f4d6db1a0a69a881da9657e991aafa",
+  "scope": "Integration worktree component acceptance; clean checkout verification recorded separately. No C7/C8 completion claim.",
+  "checks": {
+    "geometry-check": {
+      "exit_code": 0,
+      "log": "reports/native-scene-geometry-checks/geometry-check.log",
+      "sha256": "99acc1aaa38217783d11fc94e52d9dc945ad35375b3848dfaae20b27711d2d50"
+    },
+    "geometry-gpu": {
+      "exit_code": 0,
+      "log": "reports/native-scene-geometry-checks/geometry-gpu.log",
+      "sha256": "d09e76785d67c91798da719f6bf93e032c4447e9646ae30c06f217d53e11aae8"
+    },
+    "camera-gpu": {
+      "exit_code": 0,
+      "log": "reports/native-scene-geometry-checks/camera-gpu.log",
+      "sha256": "336662b4a1fbcab1df8f7f8013d9a2232ddb85fa71735d8ce2adfbf2d02dad65"
+    },
+    "render-build": {
+      "exit_code": 0,
+      "log": "reports/native-scene-geometry-checks/render-build.log",
+      "sha256": "db6346afe05bb8617982726c81ea781af2a4e764a918716a277b01602d298bdf"
+    }
+  },
+  "core_tests": {
+    "command": "cargo test -p matplotlib-gx-core --lib geometry::scene3d --locked --offline",
+    "passed": 2,
+    "reference_products": 240
+  },
+  "cpu_clippy": {
+    "command": "cargo clippy -p matplotlib-gx-core -p matplotlib-gx-python --locked --offline -- -D warnings",
+    "exit_code": 0
+  },
+  "gpu_comparisons": {
+    "geometry_frames": 20,
+    "geometry_pixels": 7837680,
+    "camera_frames": 32,
+    "camera_pixels": 12724704,
+    "tolerance": 0,
+    "failure_recovery": true
+  },
+  "artifact_sha256": {
+    "final-render-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "99ef5aa5ce14995754ce2ba1deb2ef1f6369a8dd82f855c6bec1734061f885e8",
+    "final-render-site/matplotlib_gx/_native.cp312-win_amd64.pyd": "627b6affa46def25dc710c5e2307ea4833ab228b60a44f1647980d9de82919e0",
+    "baseline-render-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "f29d28a45f1427a339cdd805778ee043922647862baecee392e5274cf5fa016d"
+  },
+  "source_bytes_sha256": {
+    "src-core/gx-engine/src/geometry/scene3d.rs": "0f8ae3f1fb968c0e8a615e5eaa152327f23be64018c77c453423ce0b4590ae67",
+    "src-core/gx-engine/src/geometry/scene3d_reference.rs": "470a414a7a8d8f7b3b036da0d1129b1bbc84d8007c5608ae94681af81afcbaf5",
+    "src-core/gx-python/src/scene_geometry.rs": "3b27fa89a842baf3cd43c7d3a44d71b1bdb3c38cff55d9b4a9cc36a12cd1094b",
+    "python/matplotlib_gx/frontend/scene3d/lines.py": "10772f05d7c8987a591aad89ea7e7fa49ce0cff2c49fc75e0968d23152c9813a",
+    "python/matplotlib_gx/frontend/scene3d/collections.py": "42c6ed2aaa5f69785447a5f9c85508e3c0692fa205f52da230af6c6079f8ea85",
+    "tests/fixtures/scene-geometry.json": "be6f3d49ad62d988f8cb95e370dd1fe6e6eff4c40f9def1fd1dfa46ebea3902b",
+    "tests/python/native_scene_geometry.py": "ef6ee30e4e25f0437d218ce40d88cad09eae99393c944667196acc388883091e",
+    "tests/python/native_scene_geometry_gpu.py": "b2de95e036838e0c0cd2794ecde1a1f83087af8434d35ca1fa37c512192918da",
+    "tools/scene_geometry_oracle.py": "e2c892c06a82b3c6c92b64c6e6dcc7e2ae9d38dbc7fed01194218a2f020b7d1e"
+  },
+  "remaining": [
+    "plot_surface API perimeter construction",
+    "style and remaining artist computation",
+    "complete built-in source activation and old solver deletion",
+    "serial GPU completion performance matrix and 5 ms gate"
+  ],
+  "render_clippy": "Strict GPU/render Clippy reports 31 pre-existing renderer lint violations; CPU/text strict Clippy passes. Release render build passes."
+}

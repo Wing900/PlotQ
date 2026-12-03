@@ -23,3 +23,6 @@ pub mod markevery;
 
 /// Native batched vector-field geometry.
 pub mod quiver;
+
+/// Native 3D coordinate capture and perimeter triangulation.
+pub mod scene3d;

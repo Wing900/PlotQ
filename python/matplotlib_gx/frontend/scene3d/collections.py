@@ -10,6 +10,7 @@ from matplotlib.markers import MarkerStyle
 from matplotlib.transforms import IdentityTransform
 from ..errors import UnsupportedProfileError as Unsupported
 from .lines import _coordinates
+from matplotlib_gx import _native
 
 
 @dataclass(frozen=True, eq=False)
@@ -68,9 +69,7 @@ def prepare_scatter(artist, previous=None):
     if previous is not None and not artist.stale:
         xyz = previous.xyz
     else:
-        xyz = _coordinates(tuple(artist._offsets3d))
-        if previous is not None and np.array_equal(xyz, previous.xyz):
-            xyz = previous.xyz
+        xyz = _coordinates(tuple(artist._offsets3d), None if previous is None else previous.xyz)
     return CollectionSnapshot(xyz, color, float(np.sqrt(sizes[0]) + border))
 
 
@@ -87,26 +86,8 @@ def prepare_surface(artist, previous=None):
     faces = np.asarray(artist._faces, dtype=np.float64)
     if faces.ndim != 3 or faces.shape[2] != 3:
         raise Unsupported('GX surface requires official polygon faces')
-    n, k, _ = faces.shape
-    invalid = np.broadcast_to(artist._invalid_vertices, (n, k))
-    valid = ~invalid
-    if not np.isfinite(faces[valid]).all():
-        raise Unsupported('GX surface requires finite vertices')
-    # Official plot_surface already selected row/column strides. Triangulate
-    # those exact perimeters; never sample the source grid a second time.
-    counts = valid.sum(axis=1)
-    if np.any(counts < 3) or np.any(valid != (np.arange(k) < counts[:, None])):
-        raise Unsupported('GX surface requires contiguous polygon perimeters')
-    xyz = np.array(faces.reshape(-1, 3), copy=True)
-    xyz[invalid.reshape(-1)] = 0  # ragged padding is not referenced by indices
-    if n * k > np.iinfo(np.uint32).max:
-        raise Unsupported('GX surface exceeds index capacity')
-    starts = np.arange(n, dtype=np.uint32)[:, None] * k
-    steps = np.arange(1, max(1, k-1), dtype=np.uint32)[None, :]
-    a, b = np.broadcast_arrays(starts, starts + steps)
-    triangles = np.stack([a, b, b+1], axis=-1)
-    indices = np.ascontiguousarray(triangles[steps + 1 < counts[:, None]].reshape(-1), dtype=np.uint32)
-    xyz.flags.writeable = indices.flags.writeable = False
-    if previous is not None and np.array_equal(xyz, previous.xyz) and np.array_equal(indices, previous.indices):
-        xyz, indices = previous.xyz, previous.indices
+    xyz, indices = _native.scene_surface_geometry(
+        faces, np.asarray(artist._invalid_vertices),
+        None if previous is None else previous.xyz,
+        None if previous is None else previous.indices)
     return CollectionSnapshot(xyz, color, indices=indices)

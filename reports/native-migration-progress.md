@@ -377,3 +377,26 @@ Remaining C2–C9 work stays open: general extension/typed public ticker and dat
 ## Clean full CPU combination at 77aeb75
 
 The paused acceptance was restarted and completed against the unchanged detached 77aeb75 checkout. Every configured check passes and the checkout remains clean. Full original command/output hashes are in native-migration-checks/77aeb75/manifest.json. Wheel SHA-256: 39d62da246ddffd9e670d30ed72943d4d7706b8306a35bf6c140676dbc7931b8; native SHA-256: 082a88b7aea67a70946f8f28e32856bbdf7a62c072d635a249d939ba8bdcf4a1. This includes 24000 locale calendar cases, 12000 public DateFormatter ordinal/TeX products, 2490 NumPy scalar-subclass cases, 120 absolute-tail environment cases, both 11520-case logarithmic forward process profiles, 151 missing-method cases and prior color/ticker/camera guards. Source activation, remaining extension domains, C7 deletion and C8/C9 remain unfinished.
+
+## Native 3D coordinate ownership and perimeter topology
+
+The scene adapters now delegate coordinate finite/mask checks, XYZ interleaving,
+previous snapshot equality, padded surface validation and fan triangulation to
+the CPU native geometry module. Aligned input borrows remain synchronous; the
+finished snapshot owns one interleaved allocation. An ephemeral validated source
+handle preserves later argument-conversion callbacks observing prior columns.
+Unaligned storage uses the existing bounded byte transport. No second cache or
+revision authority is introduced.
+
+The independent frozen Python adapters at `b1fc2c9` supply 416 input outcomes and
+240 core surface products. Two core tests, strict CPU/text Clippy and four bridge
+checks pass. The release renderer matches the unchanged renderer in all 20
+geometry and 32 camera frames: 20,562,384 pixels, zero tolerance. Invalid updates
+preserve the accepted frame and matrices; corrected input recovers. Original
+logs and artifact/source identities are in `native-scene-geometry-checks`. These
+initial checks use the integration worktree; a clean checkout is recorded
+separately. Strict render Clippy retains 31 existing renderer lint violations.
+
+This closes the scene adapter geometry segment of C5. The standard plot_surface
+API still constructs the source perimeters; style, other artists, complete C7
+cutover and the C8 GPU-completion/5 ms matrix remain open.

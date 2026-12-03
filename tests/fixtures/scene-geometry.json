@@ -1,0 +1,6858 @@
+{
+  "source_commit": "b1fc2c9",
+  "source_hashes": {
+    "python/matplotlib_gx/frontend/scene3d/lines.py": "58db39691902b6d2471d0803e7626ed20e50eb6a057baf415f5298001b834691",
+    "python/matplotlib_gx/frontend/scene3d/collections.py": "3bf8fa7e223830b89e5c74c81526c81878a0bd125c51ccf57fe6a9312c03cb06"
+  },
+  "rust_reference": {
+    "path": "src-core\\gx-engine\\src\\geometry\\scene3d_reference.rs",
+    "cases": 240,
+    "sha256": "470a414a7a8d8f7b3b036da0d1129b1bbc84d8007c5608ae94681af81afcbaf5"
+  },
+  "cases": [
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float16",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float32",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "float64",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": ">f8",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "int32",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "masked"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 0,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 1,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          1,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 3,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "unequal"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires equal-length XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "reverse"
+      },
+      "expected": {
+        "xyz": "00000000000018400000000000001c400000000000002040000000000000144000000000000018400000000000001c40000000000000104000000000000014400000000000001840000000000000084000000000000010400000000000001440000000000000004000000000000008400000000000001040000000000000f03f000000000000004000000000000008400000000000000000000000000000f03f0000000000000040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "unaligned"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "masked"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX Line3D requires unmasked finite XYZ",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "coordinates",
+      "spec": {
+        "dtype": "uint64",
+        "n": 7,
+        "case": "masked_clear"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000f03f0000000000000040000000000000f03f00000000000000400000000000000840000000000000004000000000000008400000000000001040000000000000084000000000000010400000000000001440000000000000104000000000000014400000000000001840000000000000144000000000000018400000000000001c4000000000000018400000000000001c400000000000002040",
+        "shape": [
+          7,
+          3
+        ],
+        "readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 0,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 1,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 2,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 1,
+        "k": 3,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 2,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float32",
+        "n": 3,
+        "k": 5,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 0,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 1,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 2,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 1,
+        "k": 3,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 2,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": "float64",
+        "n": 3,
+        "k": 5,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 0,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "",
+        "shape": [
+          0,
+          3
+        ],
+        "readonly": true,
+        "indices": "",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 0,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 1,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "ordinary"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "row_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 2,
+        "case": "column_mask"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "padding"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 1,
+        "k": 3,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f",
+        "shape": [
+          3,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000000000000000000000000000000000000000000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000000000000000000000000000000000000000",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000040000000500000006000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 2,
+        "k": 4,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740",
+        "shape": [
+          8,
+          3
+        ],
+        "readonly": true,
+        "indices": "000000000100000002000000000000000200000003000000040000000500000006000000040000000600000007000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "ordinary"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "padding"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "hole"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "nan"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "inf"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires finite vertices",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "masked_nan"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000000000000000000000000000000000000000000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000000000000000000000000000000000000000000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000000000000000000000000000000000000000",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000500000006000000070000000500000007000000080000000a0000000b0000000c0000000a0000000c0000000d000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_false"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "scalar_true"
+      },
+      "expected": {
+        "error": "UnsupportedProfileError",
+        "message": "Figure/GX: GX surface requires contiguous polygon perimeters",
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "row_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "surface",
+      "spec": {
+        "dtype": ">f8",
+        "n": 3,
+        "k": 5,
+        "case": "column_mask"
+      },
+      "expected": {
+        "xyz": "0000000000000000000000000000c03f000000000000d03f000000000000d83f000000000000e03f000000000000e43f000000000000e83f000000000000ec3f000000000000f03f000000000000f23f000000000000f43f000000000000f63f000000000000f83f000000000000fa3f000000000000fc3f000000000000fe3f00000000000000400000000000000140000000000000024000000000000003400000000000000440000000000000054000000000000006400000000000000740000000000000084000000000000009400000000000000a400000000000000b400000000000000c400000000000000d400000000000000e400000000000000f400000000000001040000000000080104000000000000011400000000000801140000000000000124000000000008012400000000000001340000000000080134000000000000014400000000000801440000000000000154000000000008015400000000000001640",
+        "shape": [
+          15,
+          3
+        ],
+        "readonly": true,
+        "indices": "0000000001000000020000000000000002000000030000000000000003000000040000000500000006000000070000000500000007000000080000000500000008000000090000000a0000000b0000000c0000000a0000000c0000000d0000000a0000000d0000000e000000",
+        "indices_dtype": "uint32",
+        "indices_readonly": true,
+        "warnings": []
+      }
+    }
+  ]
+}

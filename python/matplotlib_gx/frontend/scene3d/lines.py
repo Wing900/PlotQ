@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from matplotlib.colors import to_rgba
+from matplotlib_gx import _native
 from mpl_toolkits.mplot3d.art3d import Line3D
 
 from ..errors import UnsupportedProfileError
@@ -27,25 +28,17 @@ class LineSnapshot:
     sources: tuple = field(repr=False)
 
 
-def _coordinates(sources):
+def _coordinates(sources, previous=None):
     arrays = []
     for source in sources:
-        if np.ma.isMaskedArray(source) and np.any(np.ma.getmaskarray(source)):
+        if np.ma.isMaskedArray(source) and not _native.scene_mask_clear(np.ma.getmaskarray(source)):
             raise UnsupportedProfileError("GX Line3D requires unmasked finite XYZ")
         raw = np.asarray(source)
         if raw.ndim != 1 or raw.dtype.kind not in "iuf":
             raise UnsupportedProfileError("GX Line3D requires one-dimensional numeric XYZ")
         array = np.asarray(raw, dtype=np.float64)
-        if not np.isfinite(array).all():
-            raise UnsupportedProfileError("GX Line3D requires finite XYZ")
-        arrays.append(array)
-    if len({len(array) for array in arrays}) != 1:
-        raise UnsupportedProfileError("GX Line3D requires equal-length XYZ")
-    # column_stack owns a C-contiguous copy; caller mutation cannot race native
-    # consumption of an already prepared transaction.
-    xyz = np.column_stack(arrays)
-    xyz.flags.writeable = False
-    return xyz
+        arrays.append(_native.scene_coordinate_column(array))
+    return _native.scene_coordinates(arrays, previous)
 
 
 def prepare_line(artist, previous=None):
@@ -83,9 +76,7 @@ def prepare_line(artist, previous=None):
     if unchanged and not artist.stale:
         xyz = previous.xyz
     else:
-        xyz = _coordinates(sources)
-        if previous is not None and np.array_equal(xyz, previous.xyz):
-            xyz = previous.xyz
+        xyz = _coordinates(sources, None if previous is None else previous.xyz)
     return LineSnapshot(
         xyz, color, width,
         bool(artist.get_visible() and not artist.get_animated() and width > 0),
