@@ -102,17 +102,23 @@ class LogContracts(unittest.TestCase):
         ax.set_xscale('log', base=2); fig.canvas.draw()
         ax.lines[0].remove(); fig.canvas.draw()
 
-    def test_numeric_math_preserves_official_layout_and_rejects_general_math(self):
+    def test_numeric_math_layout_and_unsupported_command_recovery(self):
         fig, ax = plt.subplots(); ax.semilogx([1, 100], [1, 2]); fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
         label = next(t for t in ax.get_xticklabels() if '^' in t.get_text())
         parsed = renderer.numeric_math(label.get_text(), label.get_fontproperties())
         self.assertTrue(any(g[1] < label.get_fontsize() for g in parsed.glyphs))
         self.assertGreater(max(g[-1] for g in parsed.glyphs)-min(g[-1] for g in parsed.glyphs), 2)
-        bad = ax.text(10, 1.5, '$x^2$')
+        supported = ax.text(10, 1.5, '$x^2$')
+        fig.canvas.draw()
+        accepted = fig.canvas.buffer_rgba().copy()
+        bad = ax.text(10, 1.5, r'$\gxunsupported{1}$')
         with self.assertRaisesRegex(UnsupportedProfileError, 'numeric scientific'):
             fig.canvas.draw()
+        np.testing.assert_array_equal(fig.canvas.buffer_rgba(), accepted)
         bad.remove(); fig.canvas.draw()
+        np.testing.assert_array_equal(fig.canvas.buffer_rgba(), accepted)
+        supported.remove()
 
     def test_builtin_layout_transaction_matches_uncached_and_restores_on_error(self):
         fig, ax = plt.subplots()
