@@ -4,6 +4,7 @@ use crate::{
     figure_session::SharedFigure,
     protocol::{required, value, view_id},
 };
+#[cfg(feature = "render")]
 use matplotlib_gx_core::model::figure::{FigureSnapshot, declarations::Declaration};
 use pyo3::{
     prelude::*,
@@ -41,6 +42,7 @@ pub(crate) fn update(
         .value())
 }
 
+#[cfg(feature = "render")]
 pub(crate) fn capture(
     session: &SharedFigure,
     views: &Bound<'_, PyList>,
