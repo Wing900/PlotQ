@@ -1,5 +1,27 @@
 # Native computation migration execution ledger
 
+## Latest user direction — overrides the previous next steps
+
+On 2026-12-03 the user paused all complex/BigInt/special-dtype, legacy warning
+and mid-computation callback compatibility work. Current work is ordinary
+floating-point plotting only. Do not continue the previously scheduled broad
+affine operand compatibility integration. Preserve the existing implementations
+as historical work without expanding or wiring their special cases into the
+ordinary interaction path.
+
+The immediate deliverable is an honest end-to-end profile and interactive
+comparison for a complete ordinary floating-point 2D plotting/zoom/pan path.
+Measure where data resides, repeated boundary calls/copies, Python solving and
+whole-frame delays. Prove the selected path has zero Python builtin solving
+while retaining axes, ticks and text, and establish whether real interaction
+improves. Component parity is not evidence of a fast complete engine.
+
+The binding execution and reporting rules are in section 0 of
+`gx-native-computation-replacement-plan.md`. User reports must state only which
+complete feature has removed its old Python computation and whether the actual
+user operation is fast or stalls. Do not report phase codes, internal state
+management jargon, local test counts or unsupported total percentages.
+
 ## Scope and source identity
 
 The complete C0–C9 contract in `gx-native-computation-replacement-plan.md`
