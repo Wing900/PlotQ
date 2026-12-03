@@ -139,3 +139,4 @@ src-core/gx-locale-runtime/src/sequence_reference.rs -text
 reports/native-migration-checks/77aeb75/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 
 reports/native-color-object-search-upstream.cpp -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
+reports/native-scene-geometry-checks/*.log -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol

@@ -1,0 +1,6 @@
+   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-numeric-runtime)
+    Checking matplotlib-gx-locale-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-locale-runtime)
+    Checking matplotlib-gx-python-text v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-python-text)
+    Checking matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Checking matplotlib-gx-python v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-python)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.23s

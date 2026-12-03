@@ -1,0 +1,11 @@
+   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-numeric-runtime)
+   Compiling matplotlib-gx-core v0.1.0 (D:\project_2\matplotlib-GX-dev\matplotlib-GX-verify\src-core\gx-engine)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 42.46s
+     Running unittests src\lib.rs (C:\Users\曾艺彬\AppData\Local\Temp\gx-date-pattern-build\debug\deps\matplotlib_gx_core-95c95257a5112988.exe)
+
+running 2 tests
+test geometry::scene3d::tests::invalid_coordinate_declarations_and_numeric_reuse_rules ... ok
+test geometry::scene3d::tests::independent_python_perimeters_match_bits_indices_and_error_priority ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 144 filtered out; finished in 0.00s
+

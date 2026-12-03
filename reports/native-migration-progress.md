@@ -400,3 +400,10 @@ separately. Strict render Clippy retains 31 existing renderer lint violations.
 This closes the scene adapter geometry segment of C5. The standard plot_surface
 API still constructs the source perimeters; style, other artists, complete C7
 cutover and the C8 GPU-completion/5 ms matrix remain open.
+
+Clean detached `d3c31c1` repeats the component checks successfully: both core
+tests, strict CPU/text Clippy, untouched release render wheel, four bridge
+checks and all 52 guarded pixel frames. The checkout is clean before and after
+validation. `native-scene-geometry-checks/clean-manifest.json` records the exact
+source, commands, artifact hashes and all baseline array hashes. The execution
+plan now records the latest single-agent constraint; no sub-agents were started.

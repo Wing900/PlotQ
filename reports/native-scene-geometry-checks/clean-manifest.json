@@ -1,0 +1,113 @@
+{
+  "source_commit": "d3c31c1e71acaaaab0fce5d26309eaf8aaef58e9",
+  "checkout_status_before_and_after": "clean",
+  "artifact_policy": "Untouched release wheel extracted into an isolated directory; unchanged gx.13 source facade on PYTHONPATH; no provider overlays.",
+  "checks": {
+    "clean-core": {
+      "exit_code": 0,
+      "log": "clean-core.log",
+      "sha256": "ed55dc9621b82650bf456bad237522551b192abea194c8248c900a0f8d7dbd74"
+    },
+    "clean-clippy": {
+      "exit_code": 0,
+      "log": "clean-clippy.log",
+      "sha256": "53cc380c4307c1edfd4a21792a4ff57b33a11540f86975dd95fb5bd634087f8f"
+    },
+    "clean-render-build": {
+      "exit_code": 0,
+      "log": "clean-render-build.log",
+      "sha256": "26cef8d7aac64cfae5dc182e1303b5d1e434c0f5cc76f649ad63caef3e57d624"
+    },
+    "clean-geometry-check": {
+      "exit_code": 0,
+      "log": "clean-geometry-check.log",
+      "sha256": "5a672673ef2de07ab1fdd551ab9a9837b79b2a5237939baba5768302c6c165ec"
+    },
+    "clean-geometry-gpu": {
+      "exit_code": 0,
+      "log": "clean-geometry-gpu.log",
+      "sha256": "d09e76785d67c91798da719f6bf93e032c4447e9646ae30c06f217d53e11aae8"
+    },
+    "clean-camera-gpu": {
+      "exit_code": 0,
+      "log": "clean-camera-gpu.log",
+      "sha256": "336662b4a1fbcab1df8f7f8013d9a2232ddb85fa71735d8ce2adfbf2d02dad65"
+    }
+  },
+  "artifacts": {
+    "clean-render-wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "726e583848bd99626fec3fbc2ec3805a186670fb8a300bf59ebb16f72408af6b",
+    "clean-render-site/matplotlib_gx/_native.cp312-win_amd64.pyd": "78685b13ccf3abae833d4cb6bcf69c16be957ab4979121a3c4737faa903a8b3b"
+  },
+  "commands": [
+    "cargo test -p matplotlib-gx-core --lib geometry::scene3d --locked --offline",
+    "cargo clippy -p matplotlib-gx-core -p matplotlib-gx-python --locked --offline -- -D warnings",
+    "maturin build --release --features render --locked --offline -i baseline-python --out clean-render-wheels",
+    "python tests/python/native_scene_geometry.py",
+    "python tests/python/native_scene_geometry_gpu.py geometry-pixels",
+    "python tests/python/native_scene3d.py camera-pixels --guard"
+  ],
+  "counts": {
+    "rust_tests": 2,
+    "independent_surface_products": 240,
+    "bridge_tests": 4,
+    "independent_input_cases": 416,
+    "pixel_frames": 52,
+    "compared_pixels": 20562384,
+    "pixel_tolerance": 0
+  },
+  "baseline_array_sha256": {
+    "geometry-pixels/ortho-100-0.npy": "d477641ae55e874013e286fa90a102a538874f431d155642b594c7236414de41",
+    "geometry-pixels/ortho-100-1.npy": "a4eb233a3e9a0266712c14341ce10f347ca5468456216c767b9d8ad9d56ea21a",
+    "geometry-pixels/ortho-100-2.npy": "0d0b27e1aeadde3b82f2e073fe0dff4a87467b468308e10a3b6c179e1d14cfa5",
+    "geometry-pixels/ortho-100-3.npy": "9a2bca2a6049dab811269c4c6511d2900ecb4fd515c67f91b8da36ea74bfc274",
+    "geometry-pixels/ortho-100-4.npy": "ceb13a63e5718dd496bed79873ca6935831c717417ce59eee5fd216ea90c4bed",
+    "geometry-pixels/ortho-144-0.npy": "fb997ac6e7777b96d3428ede5376acf57c170ff4a6edf57988ebe00468d810df",
+    "geometry-pixels/ortho-144-1.npy": "914e3e178592d771ab1b7b869b0601432ebaeddbe28f2bc77e2b2dbf4a8058f3",
+    "geometry-pixels/ortho-144-2.npy": "104d2193afe49f525a17c83ca45106bb0334d57943f116a8849cd387048cb2b9",
+    "geometry-pixels/ortho-144-3.npy": "1dca320bd19280bd30957fb546d50589d1b7b1b5b15885ec330cc56b8aa29f66",
+    "geometry-pixels/ortho-144-4.npy": "3fdf694e9c5aa11d8db9b038da26e1949d22257eb0255602bac7ca50947d69f1",
+    "geometry-pixels/persp-100-0.npy": "6fa208d3bf3b79aa664f531d3cbab023b0121b97b22002c2ca55e17690e93098",
+    "geometry-pixels/persp-100-1.npy": "8167b7fe73e008aae696d3425e2386da50bf729ba7b0c2c8cb70e9bdf47ad668",
+    "geometry-pixels/persp-100-2.npy": "a196425b08df527c9002f486c2a2c3d3de1c118571f1d034c399642a3575e9e4",
+    "geometry-pixels/persp-100-3.npy": "d3910aece95e7f8044e205163399662af2916e175fc17afb7813224a99581aea",
+    "geometry-pixels/persp-100-4.npy": "bc71883c0af0ecf18c419d819ff5f7bface2c9a51dbb88b90921c1c5e565a51d",
+    "geometry-pixels/persp-144-0.npy": "edde207b6b5e5e411c494c8ffd595f9bc0fbf500737e59a6361268f4083d6ab9",
+    "geometry-pixels/persp-144-1.npy": "97a7a80af02af5e2f01ff540a8618650dde698fbc63eafcf2f529bded24f621d",
+    "geometry-pixels/persp-144-2.npy": "7573f0b0484a388d7771966a6e0a4dafdc2709a534994c6ce5e536a2437295bf",
+    "geometry-pixels/persp-144-3.npy": "8f7b2d52ba182d60e5b9fa165e7574964828b1975fbc85b61365a47f3621b8e2",
+    "geometry-pixels/persp-144-4.npy": "24c2d473cc489d1e94fb18c98f7c9373844242bdbd101e4d8b279e42c8ca2ace",
+    "camera-pixels/0-0.npy": "957ae266f3e721339c969cb2b3694e2ea0faf4538efd29c0423681f9fc2b2682",
+    "camera-pixels/0-1.npy": "a350c0b640d24e3a474386dddf67152458f1d116d52c925614470e99fbf814fa",
+    "camera-pixels/0-2.npy": "59cd36908aedfb7dc411a0e2d9ad86a0217b977cda7400a7a39515ab2766aacd",
+    "camera-pixels/0-3.npy": "a1e8917d94a261ffe533278e82d1b2d99873be1251fe272e103a9d20a71146ea",
+    "camera-pixels/1-0.npy": "444d7d1dc0b2692cefa35efeea160cb5027ceb6fedf7944ffd8f133f1b4ceaf0",
+    "camera-pixels/1-1.npy": "971726f9acc450d9e13e000f45fbc693f9a4e88c51b527bdc037189de8a2167e",
+    "camera-pixels/1-2.npy": "e892be8379877560f8e6b16c8db910513b27f0030c9786bb30d1e2c998530ef5",
+    "camera-pixels/1-3.npy": "c884a6439efc7a533da1eaf3aefc10c6e779f77129bd8feae80fa28aac1c2b74",
+    "camera-pixels/2-0.npy": "ac7fb9bc6de2cd6469c6e509687f0c89975ffe8f552bb486e2e357c11965e259",
+    "camera-pixels/2-1.npy": "c310daab1508a8d3fa9cf144da0087a2a3b24c45e88831aade4f632ca29da431",
+    "camera-pixels/2-2.npy": "abc4b055d2a3e82062a8094dca5dd3bd868db827779b23fef82d5a2cdf1593d2",
+    "camera-pixels/2-3.npy": "b03c2a9496a749015e21089975fa2d460432d3b682444c561a2a98c48a9e1075",
+    "camera-pixels/3-0.npy": "8c7a36124801fdaff0a15c34d612fb5aa781b646ed19d23cca32a7546d290215",
+    "camera-pixels/3-1.npy": "87e7fdb3ae6145919fc75eb7afd8cb9bb1ba5bce8ace93e1b5c534e9f2226034",
+    "camera-pixels/3-2.npy": "6dc7d2c7061479694c962898b57ebc9079e1869b213497b6670fc00750ffc619",
+    "camera-pixels/3-3.npy": "5c1b4e723389d498bef51495be4783072b1b6f71a224a394baf02d0d863544ca",
+    "camera-pixels/4-0.npy": "4167f08b59be295311ed516bac2e1f193596da52032bbbf41364d612dd0a3f76",
+    "camera-pixels/4-1.npy": "af0ef02037affc8c82f5b164ddee49fd2cff1626d4afceecb09f9a1131aae237",
+    "camera-pixels/4-2.npy": "cdb6451d511d701f7d79f542be6709649dbd935bdd283585f7fa2067331c50aa",
+    "camera-pixels/4-3.npy": "c8ff04455a38b10ccd8954c3dd67787aefe055fb655ed518a0ac0af373a670dd",
+    "camera-pixels/5-0.npy": "7e008dd0abfdf7442970fb6156069f722dc76720490e970bd24fee3dcef9f409",
+    "camera-pixels/5-1.npy": "4b830d87fbf6615591ab48b78d4d157eeb73b79482496647f70bb321b4adfe37",
+    "camera-pixels/5-2.npy": "c77cca6d93648cc4685f9361fbd6958cada2f3c9c12407e8aa861b31b07e24ff",
+    "camera-pixels/5-3.npy": "befa20d9b1196defc391893cf763cd23f48856bd3d26e7d2be6fac0ee3dfc285",
+    "camera-pixels/6-0.npy": "1beb000feb4f4f8546e901dc02683eb2bb289fc3db50ce0d1e3241f6f5bb7946",
+    "camera-pixels/6-1.npy": "676e8329eece6848ad9c34745a9d84b5d576db5aa98990a508534b789a42906c",
+    "camera-pixels/6-2.npy": "372fbb4ac2d5ab14e28a9ceb299ba3f98d738356bc088309417c29c431e2c6c0",
+    "camera-pixels/6-3.npy": "d61df607143b53ab341286b6dba4582551807c0541fd1421c5f286262fb5d995",
+    "camera-pixels/7-0.npy": "02d34370dc86c149df43b8d0b1d4deb8d79967db90f723e240b111e552e16eeb",
+    "camera-pixels/7-1.npy": "898863cb7f454048a6bc5a1c0a81975709dc3edf13944368b80e850b659c69ba",
+    "camera-pixels/7-2.npy": "42643bb85785053f5657e8310192cf876613c5b670ec9152ac3224073876715b",
+    "camera-pixels/7-3.npy": "68bb0534fd713230fd8894a3e1c6b2a036cbed4e8faee79bd40ca38ce9ec3137"
+  },
+  "performance_acceptance": "Not run; this component check measures semantic/pixel equivalence and recovery only."
+}
