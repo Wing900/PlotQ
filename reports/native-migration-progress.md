@@ -494,3 +494,22 @@ source rewrite hashes and packaged ticker identity. This is build evidence only;
 earlier formatter fixture results are not claimed for this wheel. The branch's
 source builder selects gx.15; the last accepted integration artifact remains
 gx.13 until runtime acceptance is available. C4/C7 and C8/C9 remain open.
+
+## Native ABI declaration inventory
+
+The extension stub now describes both registered color factories and their
+returned stage protocols in a separate color module. Shared text result shapes
+serve both the Figure owner and renderer; geometry protocols describe lazy
+quiver paths without presenting their owners as importable extension classes.
+The Figure text/layout/tick-selection methods, renderer composition/range
+methods, marker selection, quiver factory, wrap geometry and image profile
+exception are declared. A package `py.typed` marker is added; the prior inspected
+native wheel contained `_native.pyi` but no marker.
+
+`native-abi-source-inventory.json` records a static name inventory: all 15
+registered classes, 23 registered functions and 304 methods in 41 conventionally
+formatted PyO3 owner blocks have declarations. The inventory reads source text
+and parses stub syntax; it imports no native product and executes no tests.
+This is name coverage only, not proof of signature/type-checker or runtime
+acceptance. Library compilation also passes for the current validation source.
+Clean wheel packaging of the new stub modules is recorded separately.

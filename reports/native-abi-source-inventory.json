@@ -1,0 +1,677 @@
+{
+  "kind": "static source inventory; no runtime imports or tests",
+  "baseline_commit": "0367d8645187f1612b39b20b7c32aa539d7d9db4",
+  "limitation": "Name coverage from conventionally formatted PyO3 blocks. Does not prove type-checker acceptance, callable signatures, runtime behavior or performance.",
+  "exports": {
+    "classes": [
+      "scene_geometry::SceneCoordinateColumn",
+      "bindings::LineSession",
+      "color_mapping::ScalarMapping",
+      "color_table::ColorTable",
+      "date_protocol::NativeDateInputs",
+      "date_locale_protocol::NativeDateLocale",
+      "figure_session::NativeFigureSession",
+      "collections::CollectionSession",
+      "rendering::FigureRenderer",
+      "window::WindowHost",
+      "window::NativeWindow",
+      "images::ImageSession",
+      "fills::FillSession",
+      "fills::render_paths::RenderPath",
+      "fills::render_grid::RenderGrid"
+    ],
+    "functions": [
+      "numeric_masks::numeric_all_predicate",
+      "numeric_masks::numeric_all_positive_finite",
+      "path_outline::path_edge_changes",
+      "path_outline::path_outline_ring",
+      "path_outline::path_midpoint_step",
+      "path_outline::path_outline_seam",
+      "path_geometry::path_requires_coded",
+      "path_geometry::path_linear_closed",
+      "scene_geometry::scene_coordinate_column",
+      "scene_geometry::scene_mask_clear",
+      "scene_geometry::scene_coordinates",
+      "scene_geometry::scene_surface_geometry",
+      "numeric_assignment::numeric_assign_integer",
+      "numeric_logarithm::numeric_log_masks",
+      "numeric_masks::numeric_mask",
+      "numeric_masks::numeric_masked_integer",
+      "numeric_copy::numeric_copy",
+      "numeric_operations::numeric_unary",
+      "numeric_operations::numeric_binary",
+      "numeric_operations::numeric_weak_operand",
+      "numeric_operations::numeric_cast",
+      "ticker_protocol::ticker_query",
+      "text_wrapping_protocol::text_wrap_geometry"
+    ],
+    "missing": []
+  },
+  "owners": [
+    {
+      "owner": "LineSession",
+      "source": "src-core/gx-python/src/bindings.rs",
+      "methods": [
+        "__init__",
+        "close",
+        "create_line",
+        "info",
+        "remove_line",
+        "snapshot",
+        "stats",
+        "update_line"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "CollectionSession",
+      "source": "src-core/gx-python/src/collections.rs",
+      "methods": [
+        "__init__",
+        "close",
+        "create_collection",
+        "info",
+        "remove_collection",
+        "select_markers",
+        "set_geometry",
+        "set_offsets",
+        "set_point_styles",
+        "set_style",
+        "snapshot",
+        "stats"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "Normalized",
+      "source": "src-core/gx-python/src/color_mapping/normalization.rs",
+      "methods": [
+        "has_mask",
+        "len",
+        "query_mask",
+        "query_values"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RgbMapping",
+      "source": "src-core/gx-python/src/color_mapping/rgb.rs",
+      "methods": [
+        "apply_source_effects",
+        "query_mask",
+        "query_rgba",
+        "restyle",
+        "shares_input"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ScalarMapping",
+      "source": "src-core/gx-python/src/color_mapping.rs",
+      "methods": [
+        "__init__",
+        "limits",
+        "prepare",
+        "query_rgba",
+        "restyle",
+        "rgb",
+        "source_owner",
+        "validate_transform_bounds"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ScalarSource",
+      "source": "src-core/gx-python/src/color_mapping.rs",
+      "methods": [
+        "affine",
+        "centered_halfrange",
+        "clipped",
+        "has_mask",
+        "lookup",
+        "map",
+        "normalize",
+        "resolve_limits",
+        "select_domain",
+        "transform"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "PowerSelection",
+      "source": "src-core/gx-python/src/color_table/affine.rs",
+      "methods": [
+        "power",
+        "weak_operand"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "AffineArray",
+      "source": "src-core/gx-python/src/color_table/affine.rs",
+      "methods": [
+        "assign_positive",
+        "difference",
+        "fill_value",
+        "filled",
+        "positive",
+        "reciprocal",
+        "step",
+        "weak_operand"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "BivariateMapping",
+      "source": "src-core/gx-python/src/color_table/bivariate.rs",
+      "methods": [
+        "bytes",
+        "opacity",
+        "query"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "BivariateAxis",
+      "source": "src-core/gx-python/src/color_table/bivariate_stages.rs",
+      "methods": [
+        "prepare",
+        "scale",
+        "upper"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "BivariateIndices",
+      "source": "src-core/gx-python/src/color_table/bivariate_stages.rs",
+      "methods": [
+        "take"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "BivariateColors",
+      "source": "src-core/gx-python/src/color_table/bivariate_stages.rs",
+      "methods": [
+        "alpha",
+        "assign",
+        "cast_bytes",
+        "clear_bad",
+        "multiply_bytes",
+        "query"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ColorTableBuilder",
+      "source": "src-core/gx-python/src/color_table/builder.rs",
+      "methods": [
+        "channel",
+        "channel_values",
+        "finish",
+        "validate_channel_values"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ColorComposition",
+      "source": "src-core/gx-python/src/color_table/composition.rs",
+      "methods": [
+        "accumulate",
+        "finish"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "LookupCoordinates",
+      "source": "src-core/gx-python/src/color_table/lookup.rs",
+      "methods": [
+        "factor",
+        "finish",
+        "floating",
+        "multiply",
+        "over",
+        "upper_assign",
+        "upper_compare"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "LookupIndices",
+      "source": "src-core/gx-python/src/color_table/lookup.rs",
+      "methods": [
+        "bad",
+        "has_mask",
+        "take"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ColorValues",
+      "source": "src-core/gx-python/src/color_table/lookup.rs",
+      "methods": [
+        "cast_bytes",
+        "clip",
+        "multiply_bytes",
+        "multiply_masked_bytes"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "LookupColors",
+      "source": "src-core/gx-python/src/color_table/lookup.rs",
+      "methods": [
+        "alpha",
+        "clear_bad",
+        "clear_bad_live",
+        "query"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ObjectLut",
+      "source": "src-core/gx-python/src/color_table/lut_objects.rs",
+      "methods": [
+        "as_float",
+        "binary",
+        "clip",
+        "column",
+        "concatenate",
+        "declared_shape",
+        "decreasing",
+        "differences",
+        "endpoint",
+        "endpoints",
+        "event",
+        "interior",
+        "object_dtype",
+        "power",
+        "prepare_operand",
+        "promote_double",
+        "query",
+        "search",
+        "weak_operand"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ObjectIndices",
+      "source": "src-core/gx-python/src/color_table/lut_objects.rs",
+      "methods": [
+        "take"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "LutArray",
+      "source": "src-core/gx-python/src/color_table/lut_stages.rs",
+      "methods": [
+        "binary",
+        "cast_double",
+        "clip",
+        "column",
+        "concatenate",
+        "declared_shape",
+        "decreasing",
+        "differences",
+        "endpoint",
+        "endpoints",
+        "event",
+        "interior",
+        "object_dtype",
+        "power",
+        "prepare_operand",
+        "promote_double",
+        "query",
+        "search",
+        "weak_operand"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "LutIndices",
+      "source": "src-core/gx-python/src/color_table/lut_stages.rs",
+      "methods": [
+        "take"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "MaskedAffine",
+      "source": "src-core/gx-python/src/color_table/masked.rs",
+      "methods": [
+        "add",
+        "event",
+        "has_mask",
+        "query",
+        "query_mask",
+        "restore"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "MaskedStage",
+      "source": "src-core/gx-python/src/color_table/masked_stages.rs",
+      "methods": [
+        "binary",
+        "divide_domain",
+        "event",
+        "finish_sqrt",
+        "finish_square",
+        "outside",
+        "restore",
+        "restore_add",
+        "restore_product",
+        "scalar_result",
+        "sqrt",
+        "square",
+        "take"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "MaskedSelection",
+      "source": "src-core/gx-python/src/color_table/masked_stages.rs",
+      "methods": [
+        "assign"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "MaskedAssignment",
+      "source": "src-core/gx-python/src/color_table/masked_stages.rs",
+      "methods": [
+        "event",
+        "finish"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RgbAlpha",
+      "source": "src-core/gx-python/src/color_table/rgb.rs",
+      "methods": [
+        "cast",
+        "multiply",
+        "restore"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RgbPipeline",
+      "source": "src-core/gx-python/src/color_table/rgb.rs",
+      "methods": [
+        "alpha",
+        "alpha_bytes",
+        "apply_source_effects",
+        "byte_input",
+        "cast_bytes",
+        "clear_nan",
+        "final_mask",
+        "multiply_bytes",
+        "nomask",
+        "normalize_bytes",
+        "query",
+        "query_mask",
+        "restore_live",
+        "restore_multiply",
+        "shares_input",
+        "validate"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ColorTable",
+      "source": "src-core/gx-python/src/color_table.rs",
+      "methods": [
+        "affine_values",
+        "bivariate_axis",
+        "bivariate_clip",
+        "bivariate_image",
+        "bivariate_indices",
+        "bivariate_map",
+        "bivariate_segmented",
+        "composition",
+        "coordinates",
+        "from_rows",
+        "inverse_difference",
+        "inverse_multiply",
+        "listed",
+        "lut_objects",
+        "lut_positions",
+        "lut_values",
+        "masked_scalar",
+        "masked_values",
+        "positions",
+        "query_bytes",
+        "query_rgba",
+        "rgb_alpha",
+        "rgb_prepare",
+        "segmented",
+        "segmented_builder",
+        "update_extremes",
+        "values"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "NativeDateLocale",
+      "source": "src-core/gx-python/src/date_locale_protocol.rs",
+      "methods": [
+        "__init__",
+        "format"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "NativeDateInputs",
+      "source": "src-core/gx-python/src/date_protocol.rs",
+      "methods": [
+        "__init__",
+        "format",
+        "format_many"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "NativeFigureSession",
+      "source": "src-core/gx-python/src/figure_session.rs",
+      "methods": [
+        "__init__",
+        "allocate_views",
+        "box_aspect_declaration",
+        "close",
+        "compose_text",
+        "configure_fonts",
+        "configure_scientific_fonts",
+        "create_range_input",
+        "declared_font_height",
+        "font_height_metrics",
+        "identity",
+        "layout_text",
+        "measure_scientific",
+        "measure_text",
+        "normalize_box_aspect",
+        "query_aspect",
+        "query_autoscale",
+        "query_axis",
+        "query_axis_layout",
+        "query_camera",
+        "query_limits",
+        "query_navigation",
+        "query_range_input",
+        "query_standard_camera",
+        "query_tick_selection",
+        "release_views",
+        "text_stats",
+        "transition_views",
+        "update_range_data",
+        "update_range_input",
+        "wrap_text"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RenderGrid",
+      "source": "src-core/gx-python/src/fills/render_grid.rs",
+      "methods": [
+        "__init__",
+        "close",
+        "info",
+        "sync"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RenderPath",
+      "source": "src-core/gx-python/src/fills/render_paths.rs",
+      "methods": [
+        "__init__",
+        "info"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "RenderQuiver",
+      "source": "src-core/gx-python/src/fills/render_quiver/mod.rs",
+      "methods": [
+        "close",
+        "info",
+        "items",
+        "paths",
+        "query_materialize_paths",
+        "sync"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "QuiverPaths",
+      "source": "src-core/gx-python/src/fills/render_quiver/queries.rs",
+      "methods": [
+        "__getitem__",
+        "__len__"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "FillSession",
+      "source": "src-core/gx-python/src/fills.rs",
+      "methods": [
+        "__init__",
+        "close",
+        "create_collection",
+        "create_quiver",
+        "info",
+        "remove_collection",
+        "set_color",
+        "set_paths",
+        "stats"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "ImageSession",
+      "source": "src-core/gx-python/src/images.rs",
+      "methods": [
+        "__init__",
+        "close",
+        "create_image",
+        "info",
+        "remove_image",
+        "set_data",
+        "set_style",
+        "snapshot",
+        "stats"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "FigureRenderer",
+      "source": "src-core/gx-python/src/rendering.rs",
+      "methods": [
+        "__init__",
+        "allocate_views",
+        "attach_window",
+        "bind_collections",
+        "bind_fills",
+        "bind_images",
+        "close",
+        "composition_identity",
+        "configure_scientific_fonts",
+        "configure_target",
+        "create_range_input",
+        "draw_composition",
+        "draw_frame",
+        "draw_scene3d",
+        "font_height_metrics",
+        "layout_text",
+        "measure_scientific",
+        "measure_text",
+        "query_range_input",
+        "readback_rgba",
+        "release_views",
+        "stats",
+        "transition_views",
+        "update_range_data",
+        "update_range_input"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "NativeWindow",
+      "source": "src-core/gx-python/src/window.rs",
+      "methods": [
+        "id",
+        "request_redraw",
+        "resize",
+        "set_title",
+        "set_visible",
+        "size"
+      ],
+      "missing": []
+    },
+    {
+      "owner": "WindowHost",
+      "source": "src-core/gx-python/src/window.rs",
+      "methods": [
+        "__init__",
+        "create_window",
+        "pump"
+      ],
+      "missing": []
+    }
+  ],
+  "source_sha256": {
+    "python/matplotlib_gx/_native.pyi": "c84de26ee5d8f04a2b7d4fb49894ac77c8e7d19d75df8f1f184f239acfa2f54c",
+    "python/matplotlib_gx/_native_color.pyi": "a7bd302b996d8aded7d48b6887e420492cf0ba667e0e5ea90d45c73c86f60cdb",
+    "python/matplotlib_gx/_native_geometry.pyi": "b067f8f181f96b0ec6613a8f64ac19bc298d8bfc2c6bca665172154e46092fa8",
+    "python/matplotlib_gx/_native_text.pyi": "3e858063e133c49646f703d064bda70a69a1938c0bb4f5e948662c7f0596b0a1",
+    "src-core/gx-python/src/bindings.rs": "963944fc11230d3a8d3426787f8cb6e964266ff0d2810b675380273f8f710685",
+    "src-core/gx-python/src/collections.rs": "29b8dd1c78872f46be121268383148dd523f1573ad008ee659388284fd28ebd4",
+    "src-core/gx-python/src/color_mapping/normalization.rs": "5ceeef1f3ae638cd9ba87acf6957f927cb2fcfc0f9d7b16dea67f7b0eaf7a11f",
+    "src-core/gx-python/src/color_mapping/rgb.rs": "a22650d3a9af318c6f0cedb46f4c0cb8baefbaf2852a06ea00c67e4763d5fdca",
+    "src-core/gx-python/src/color_mapping.rs": "4fe335185089e60be74c37a472b20cb1d800a23181cf8dec7b1d909aad8ae831",
+    "src-core/gx-python/src/color_table/affine.rs": "b3a1c96a7fa77769dbf53798a5243d32bdac0fdc16becfbfaad9d122c623d9b6",
+    "src-core/gx-python/src/color_table/bivariate.rs": "8109ebcaad04ffa1124b579c9498e30be075fb38275eda8fa2a77195cde751ba",
+    "src-core/gx-python/src/color_table/bivariate_stages.rs": "34a4f40fe496addaf23b15b176363d2590fdaec7bcac1781ce92dadfad1e48df",
+    "src-core/gx-python/src/color_table/builder.rs": "9b862333a935d0556d6d4c6523d31e50b21febc5b387d0ef04d391fb5afcc2d8",
+    "src-core/gx-python/src/color_table/composition.rs": "bc090b1606c3c24f497a6688c5ac56c6d31eda8d4e6d44f26ecaa0b360afabce",
+    "src-core/gx-python/src/color_table/lookup.rs": "5c8c32855894065c14bbd18d31aaf14afaee1974b2ab1699f063e6ed1b8fbee5",
+    "src-core/gx-python/src/color_table/lut_objects.rs": "c196b3e16d3499471f72717e2f571f38cf45ea9680e84e1d7e5006ac143dae58",
+    "src-core/gx-python/src/color_table/lut_stages.rs": "1dc380046e76448ab340f2996f8e845e3ab1f083e45ee6d66abebbdc4aaeb3d6",
+    "src-core/gx-python/src/color_table/masked.rs": "05decd47ee749fbeac9bf1636f7ba8e9a5459420aa6f948dc5deb702a69db2d9",
+    "src-core/gx-python/src/color_table/masked_stages.rs": "67bf041f8cf7cd3f5c18d79da1d4b75ac4a16103cfc28efb17163aa7fd7cc6ba",
+    "src-core/gx-python/src/color_table/rgb.rs": "ce86295e96af9ff7d7c4356d8f02dfda57e97a4e451cb4b8670214047a45f8f5",
+    "src-core/gx-python/src/color_table.rs": "407f877d7385cd89e78fc97ff20d6d28932a4a34bb5ce851c786296e9c57a8ea",
+    "src-core/gx-python/src/date_locale_protocol.rs": "a6a9b2b8628f36d242295b8ac84f9ba670771852afe872371af33d34f1ab93ed",
+    "src-core/gx-python/src/date_protocol.rs": "5e175804842d152ef5f64b11f73188877860381f8955cb2e1d02a1416db38ec5",
+    "src-core/gx-python/src/figure_session.rs": "96c7fe51ba1697a7d7ea9cdba895be1aa243d8d1fdab69b423d035af3a82048e",
+    "src-core/gx-python/src/fills/render_grid.rs": "60e09a516172f425831d1b1bd427d49b0632029891ea3437d8cca3ed34158fc0",
+    "src-core/gx-python/src/fills/render_paths.rs": "bb94f590265d22f1de4626ad82e79c4a11f4c40a7f56d374edf5be6eb5242495",
+    "src-core/gx-python/src/fills/render_quiver/mod.rs": "b088a6f629aeb8c7a3954e543fed7acbb6f36799fdfece8b829c91927b1182eb",
+    "src-core/gx-python/src/fills/render_quiver/queries.rs": "f37f9af99e9696b87d0f66716a6e5bee987725d8e9ccdb37374c3725c654e024",
+    "src-core/gx-python/src/fills.rs": "f909292f28bdf0e7fd75d11722f75b9b5e71c3015532d856eb2ff18c8bd9043f",
+    "src-core/gx-python/src/images.rs": "cf8301e8ce7fe4a1c4e3671d8a05dae889160b2128e00fca3071fae174accc07",
+    "src-core/gx-python/src/rendering.rs": "74b637c46f95b7c8b5f859e1856047b4842fcc1d0bb30d786bde44362cd40cfd",
+    "src-core/gx-python/src/window.rs": "d052f04f08ffba381d22ecf04aa2145f071d1b210d5f40a7b721ff2a9a5141ca"
+  }
+}
