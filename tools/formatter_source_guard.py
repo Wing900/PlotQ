@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--native-site',type=Path,required=True)
     parser.add_argument('--recipe',type=Path,required=True)
     parser.add_argument('--report',type=Path,required=True)
+    parser.add_argument('--scope',choices=['all','scalar'],default='all')
     args=parser.parse_args()
     sys.path[:0]=[str(args.matplotlib_site.resolve()),str(args.native_site.resolve())]
     import matplotlib as mpl
@@ -54,6 +55,8 @@ def main():
                 ('scalar-predicate',scalar_predicate,'scalar-predicate.json',scalar_methods),
                 ('logit-float',logit_float,'logit-selection.json',lambda f,x:f.set_locs(x)),
                 ('logit-integer',logit_integer,'logit-integer-selection.json',lambda f,x:f.set_locs(x))]
+        if args.scope == 'scalar':
+            checks = [check for check in checks if check[0].startswith('scalar-')]
         with tempfile.TemporaryDirectory(prefix='gx-formatter-source-checks-') as temporary:
             for name,check,fixture,implementation in checks:
                 report=Path(temporary)/(name+'.json')
@@ -87,8 +90,10 @@ def main():
         _native.ticker_query=original
     required={'cast_offset','subtract_cast','normalize','precision','predicate_cast','predicate_compare',
               'offset_visible_candidate','order_selected','logit_ideal','logit_spacing','logit_sort','logit_tail'}
+    if args.scope == 'scalar':
+        required = {stage for stage in required if not stage.startswith('logit_')}
     assert required<=calls.keys(),required-calls.keys()
-    result=dict(matplotlib=mpl.__version__,cases=sum(value['cases'] for value in results.values()),checks=results,
+    result=dict(scope=args.scope,matplotlib=mpl.__version__,cases=sum(value['cases'] for value in results.values()),checks=results,
                 methods=sorted(recipe['methods']),stage_calls=dict(sorted(calls.items())),
                 source_sha256=hashlib.sha256(Path(ticker.__file__).read_bytes()).hexdigest(),
                 native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),

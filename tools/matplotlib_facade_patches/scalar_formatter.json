@@ -3,7 +3,6 @@
   "methods": {
     "ScalarFormatter._compute_offset": "from matplotlib_gx.facade_formatter import scalar_compute_offset\nreturn scalar_compute_offset(self)",
     "ScalarFormatter._set_order_of_magnitude": "from matplotlib_gx.facade_formatter import scalar_set_order\nreturn scalar_set_order(self)",
-    "ScalarFormatter._set_format": "from matplotlib_gx.facade_formatter import scalar_set_format\nreturn scalar_set_format(self)",
-    "LogitFormatter.set_locs": "from matplotlib_gx.facade_logit import logit_set_locs\nreturn logit_set_locs(self, locs)"
+    "ScalarFormatter._set_format": "from matplotlib_gx.facade_formatter import scalar_set_format\nreturn scalar_set_format(self)"
   }
 }

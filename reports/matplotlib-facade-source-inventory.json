@@ -23,6 +23,26 @@
           "line": 2301,
           "end_line": 2316,
           "source_sha256": "ae78ab16cc2dc2b3ab799e38e753a6d242ae007a84727de9c979e904f105c3ac"
+        },
+        "ScalarFormatter._compute_offset": {
+          "line": 804,
+          "end_line": 841,
+          "source_sha256": "23bb13af8af2bf5f1ba12a8844eeabd58c4335d2e846a11789d909ab02d4547c"
+        },
+        "ScalarFormatter._set_order_of_magnitude": {
+          "line": 843,
+          "end_line": 875,
+          "source_sha256": "5dc9b496c3b43c48f2a69fc50ed82925b7e4af1f77384e0b09660ae22e81ab3d"
+        },
+        "ScalarFormatter._set_format": {
+          "line": 877,
+          "end_line": 908,
+          "source_sha256": "bb2e73480641af9bd17245ff68b8f15caa4b6404f49314fa0706048702e390ea"
+        },
+        "LogitFormatter.set_locs": {
+          "line": 1299,
+          "end_line": 1339,
+          "source_sha256": "ad4d31af0ecae4ea6278aebba6aa0dfc60b22e15e8c887e2688690c71b58c8f1"
         }
       }
     },

@@ -476,3 +476,21 @@ integration worktree using the existing CPU/text build cache. No tests were
 started during this continuation. The earlier failing candidate runs remain
 historical failures; this correction has not received runtime acceptance.
 Masked callback sequencing and the full adapter/render matrix remain open.
+
+## ScalarFormatter static source entrypoints (build candidate)
+
+The source recipe now activates `_compute_offset`, `_set_order_of_magnitude`
+and `_set_format` through `facade_formatter` in `3.11.2+gx.15`. Their replaced
+method bodies delegate directly to native stage declarations; no runtime
+monkeypatch or old-method fallback is added. Logit selection has its own pending
+recipe so its unresolved extension contracts do not share an activation unit
+with Scalar. The source guard can select the Scalar-only scope, but has not been
+run for this artifact under the current no-tests instruction.
+
+The existing source build completed successfully. Wheel SHA-256:
+`ceb0f44a909d55582256ebe9b905311bfcf31e8a0688b8af4ff894abf6761827`.
+`native-scalar-activation-build.json` records upstream/dependency identities,
+source rewrite hashes and packaged ticker identity. This is build evidence only;
+earlier formatter fixture results are not claimed for this wheel. The branch's
+source builder selects gx.15; the last accepted integration artifact remains
+gx.13 until runtime acceptance is available. C4/C7 and C8/C9 remain open.

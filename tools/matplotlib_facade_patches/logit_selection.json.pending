@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/ticker.py",
+  "methods": {
+    "LogitFormatter.set_locs": "from matplotlib_gx.facade_logit import logit_set_locs\nreturn logit_set_locs(self, locs)"
+  }
+}

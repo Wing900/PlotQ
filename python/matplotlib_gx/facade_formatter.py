@@ -1,4 +1,4 @@
-"""Formatter stage metadata; static source activation awaits full typed acceptance."""
+"""Scalar formatter declarations for the static source facade's native stages."""
 import numpy as np
 from matplotlib_gx import _native
 from .frontend.numeric_diagnostics import publish
