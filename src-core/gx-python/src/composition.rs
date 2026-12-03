@@ -25,6 +25,7 @@ pub(crate) struct CompositionState {
     pub owner: u64,
     pub target_generation: u64,
     pub revision: u64,
+    pub accepted_font_generation: Option<u64>,
     pub live: HashMap<u32, LiveView>,
     pub session: SharedFigure,
     legacy_id: Option<ViewId>,
@@ -36,6 +37,7 @@ pub(crate) struct Candidate {
     pub live: HashMap<u32, LiveView>,
     pub active_count: usize,
     pub inputs: FigureSnapshot<Declaration>,
+    pub text: crate::text_authority::TextSnapshot,
     pub consumed: Vec<Consumption>,
     pub scene_commands: HashMap<ViewId, crate::figure_inputs::scenes::SceneCommands>,
 }
@@ -113,6 +115,7 @@ impl CompositionState {
             owner,
             target_generation: 0,
             revision: 0,
+            accepted_font_generation: None,
             live: HashMap::new(),
             session,
             legacy_id: None,
@@ -121,6 +124,7 @@ impl CompositionState {
     }
 
     pub fn accept(&mut self, candidate: Candidate) {
+        self.accepted_font_generation = Some(candidate.text.generation);
         self.revision = candidate.revision;
         self.live = candidate.live;
         self.scenes.retain(|id, _| {
@@ -226,13 +230,16 @@ impl CompositionState {
     ) -> PyResult<Decoded<'py>> {
         // Freeze native input identity before any Python declaration conversion.
         // Reentrant updates during parsing remain newer than this snapshot.
-        let inputs = {
+        let (inputs, text) = {
             let state = self
                 .session
                 .try_borrow()
                 .map_err(|_| value("Figure session already mutably borrowed"))?;
             state.ensure_open()?;
-            state.inputs.snapshot().map_err(value)?
+            (
+                state.inputs.snapshot().map_err(value)?,
+                crate::text_authority::borrow_text(&state.text)?.snapshot()?,
+            )
         };
         let protocol = required(description, "composition")?.cast_into::<PyDict>()?;
         let owner: u64 = required(&protocol, "owner")?.extract()?;
@@ -424,6 +431,7 @@ impl CompositionState {
                 active_count: views.len(),
                 live: accepted_live,
                 inputs,
+                text,
                 consumed,
                 scene_commands,
             },

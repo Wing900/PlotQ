@@ -12,6 +12,23 @@ use std::{
 pub(crate) type SharedText = Rc<RefCell<TextAuthority>>;
 pub(crate) type MetricFont = (String, String, String, u32, u16);
 
+/// One immutable font configuration with its existing shaping cache.
+/// Replacing the authority's configuration leaves captured frames on this owner.
+#[derive(Clone)]
+#[cfg(feature = "render")]
+pub(crate) struct TextSnapshot {
+    pub generation: u64,
+    service: Rc<RefCell<TextService>>,
+}
+#[cfg(feature = "render")]
+impl TextSnapshot {
+    pub(crate) fn service_mut(&self) -> PyResult<RefMut<'_, TextService>> {
+        self.service
+            .try_borrow_mut()
+            .map_err(|_| value("Figure text generation already borrowed"))
+    }
+}
+
 impl crate::figure_session::NativeFigureSession {
     pub(crate) fn text_authority(&self) -> PyResult<SharedText> {
         let state = self
@@ -30,12 +47,23 @@ pub(crate) fn borrow_text(text: &SharedText) -> PyResult<RefMut<'_, TextAuthorit
 
 #[derive(Default)]
 pub(crate) struct TextAuthority {
-    pub service: Option<TextService>,
+    pub service: Option<Rc<RefCell<TextService>>>,
     pub generation: u64,
     primary: Option<(String, String)>,
     query_faces: Vec<FontFaceRecord>,
 }
 impl TextAuthority {
+    #[cfg(feature = "render")]
+    pub(crate) fn snapshot(&self) -> PyResult<TextSnapshot> {
+        Ok(TextSnapshot {
+            generation: self.generation,
+            service: self
+                .service
+                .as_ref()
+                .ok_or_else(|| value("Figure fonts not configured"))?
+                .clone(),
+        })
+    }
     pub(crate) fn measure_text(
         &mut self,
         text: &str,
@@ -78,10 +106,7 @@ impl TextAuthority {
         Ok(true)
     }
     pub(crate) fn configure_metrics(&mut self, fonts: Vec<MetricFont>) -> PyResult<bool> {
-        let service = self
-            .service
-            .as_ref()
-            .ok_or_else(|| value("Figure fonts not configured"))?;
+        let service = self.service_mut()?;
         let primary = service
             .fonts()
             .iter()
@@ -111,6 +136,7 @@ impl TextAuthority {
         if service.fonts() == manifest.faces() {
             return Ok(false);
         }
+        drop(service);
         self.replace(&manifest)?;
         Ok(true)
     }
@@ -131,24 +157,28 @@ impl TextAuthority {
             license: "caller-provided licensed font".into(),
             covers_han: false,
         };
-        let service = self
-            .service
-            .as_ref()
-            .ok_or_else(|| value("Figure fonts not configured"))?;
+        let service = self.service_mut()?;
         let position = service.fonts().iter().position(|existing| {
             existing.path == face.path
                 && existing.sha256 == face.sha256
                 && existing.face_index == face.face_index
         });
-        let position = if let Some(position) = position {
-            position
-        } else {
+        if let Some(position) = position {
+            drop(service);
+            return Ok(self
+                .service_mut()?
+                .declared_font_height_metrics(position, style(size, dpi))
+                .map_err(value)?
+                .map(|font| (font.ascent, font.descent, font.gap)));
+        }
+        let position = {
             let mut manifest = FontManifest::new();
             for old in service.fonts() {
                 manifest = manifest.with_face(old.clone()).map_err(value)?;
             }
             let position = manifest.faces().len();
             manifest = manifest.with_face(face.clone()).map_err(value)?;
+            drop(service);
             let add_record = !self.query_faces.contains(&face);
             if add_record {
                 self.query_faces.try_reserve(1).map_err(value)?;
@@ -171,14 +201,16 @@ impl TextAuthority {
             .checked_add(1)
             .ok_or_else(|| value("font generation exhausted"))?;
         let replacement = TextService::new(manifest, TextLimits::default()).map_err(value)?;
-        self.service = Some(replacement);
+        self.service = Some(Rc::new(RefCell::new(replacement)));
         self.generation = generation;
         Ok(())
     }
-    pub(crate) fn service_mut(&mut self) -> PyResult<&mut TextService> {
+    pub(crate) fn service_mut(&self) -> PyResult<RefMut<'_, TextService>> {
         self.service
-            .as_mut()
-            .ok_or_else(|| value("Figure fonts not configured"))
+            .as_ref()
+            .ok_or_else(|| value("Figure fonts not configured"))?
+            .try_borrow_mut()
+            .map_err(|_| value("Figure text generation already borrowed"))
     }
 }
 

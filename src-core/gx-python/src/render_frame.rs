@@ -21,7 +21,6 @@ impl FigureRenderer {
         description: &Bound<'py, PyDict>,
     ) -> PyResult<Bound<'py, PyDict>> {
         self.ensure_open()?;
-        self.sync_text_generation()?;
         if let Some(lines) = lines
             && (!Arc::ptr_eq(&self.owner, &lines.owner) || lines.store.stats().closed)
         {
@@ -52,6 +51,7 @@ impl FigureRenderer {
             self.dpi,
         )?;
         let mut candidate = decoded.candidate;
+        self.sync_text_generation(candidate.text.generation);
         let mut scene_payloads = Vec::new();
         #[cfg(feature = "render")]
         let collection_object = description.get_item("collections")?;
@@ -123,7 +123,7 @@ impl FigureRenderer {
                     [self.width, self.height],
                     self.dpi,
                     u32::try_from(labels.len()).map_err(value)?,
-                    crate::text_authority::borrow_text(&self.text)?.service_mut()?,
+                    &mut *candidate.text.service_mut()?,
                 )?;
                 if let Some(consumed) = candidate.consumed.iter_mut().find(|c| c.id == parsed.id)
                     && parsed.clip[2] > 0
@@ -322,8 +322,11 @@ impl FigureRenderer {
                 }
                 "scene3d" => return Err(value("scene kind changed after input capture")),
                 "scientific_text" => {
-                    let parsed = self
-                        .parse_scientific_labels(&d, u32::try_from(labels.len()).map_err(value)?)?;
+                    let parsed = self.parse_scientific_labels(
+                        &d,
+                        u32::try_from(labels.len()).map_err(value)?,
+                        &candidate.text,
+                    )?;
                     for label in parsed {
                         items.push(FigureItem {
                             primitive: FigurePrimitive::Text(label.id),
@@ -342,8 +345,11 @@ impl FigureRenderer {
                     }
                 }
                 "text" => {
-                    let label =
-                        self.parse_label(&d, u32::try_from(labels.len()).map_err(value)?)?;
+                    let label = self.parse_label(
+                        &d,
+                        u32::try_from(labels.len()).map_err(value)?,
+                        &candidate.text,
+                    )?;
                     items.push(FigureItem {
                         primitive: FigurePrimitive::Text(label.id),
                         clip: clipping,
@@ -411,9 +417,7 @@ impl FigureRenderer {
             labels: &labels,
             items: &items,
         };
-        let text = self.text.clone();
-        let mut text_authority = crate::text_authority::borrow_text(&text)?;
-        let service = text_authority.service_mut()?;
+        let mut service = candidate.text.service_mut()?;
         let resources = matplotlib_gx_core::render::chart::figure::FigureResources {
             images: image_authority.as_ref().map(|images| {
                 matplotlib_gx_core::render::chart::figure::FigureImages {
@@ -467,15 +471,15 @@ impl FigureRenderer {
             .map_err(value)?;
         #[cfg(feature = "window")]
         let result = if let Some(surface) = self.surface.as_mut() {
-            renderer.draw_composition_on_surface(surface, frame, service, resources)
+            renderer.draw_composition_on_surface(surface, frame, &mut service, resources)
         } else {
             renderer
-                .draw_composition_frame(frame, service, resources)
+                .draw_composition_frame(frame, &mut service, resources)
                 .map(Some)
         };
         #[cfg(not(feature = "window"))]
         let result = renderer
-            .draw_composition_frame(frame, service, resources)
+            .draw_composition_frame(frame, &mut service, resources)
             .map(Some);
         let receipt = match result {
             Ok(receipt) => receipt,
@@ -499,6 +503,7 @@ impl FigureRenderer {
         drop(lease);
         input_acceptance.commit();
         drop(input_state);
+        drop(service);
         let active_count = candidate.active_count;
         self.composition.accept(candidate);
         self.valid = true;
@@ -507,6 +512,10 @@ impl FigureRenderer {
         result.set_item("submitted", true)?;
         result.set_item("accepted_revision", self.composition.revision)?;
         result.set_item("accepted_input_revision", accepted_input_revision)?;
+        result.set_item(
+            "accepted_font_generation",
+            self.composition.accepted_font_generation,
+        )?;
         result.set_item("live_view_count", self.composition.live.len())?;
         result.set_item("active_view_count", active_count)?;
         let scene_rows = PyList::empty(py);

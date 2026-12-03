@@ -19,6 +19,7 @@ impl FigureRenderer {
         &mut self,
         d: &Bound<'_, PyDict>,
         index: u32,
+        fonts: &crate::text_authority::TextSnapshot,
     ) -> PyResult<OverlayLabel> {
         let text: String = required(d, "text")?.extract()?;
         let size: f64 = required(d, "size")?.extract()?;
@@ -39,6 +40,7 @@ impl FigureRenderer {
                 angle,
             },
             index,
+            fonts,
         )
     }
 
@@ -46,9 +48,10 @@ impl FigureRenderer {
         &mut self,
         d: &Bound<'_, PyDict>,
         first: u32,
+        fonts: &crate::text_authority::TextSnapshot,
     ) -> PyResult<Vec<OverlayLabel>> {
         let generation: u64 = required(d, "font_generation")?.extract()?;
-        if generation != crate::text_authority::borrow_text(&self.text)?.generation {
+        if generation != fonts.generation {
             return Err(value(
                 "scientific product belongs to a stale font generation",
             ));
@@ -80,6 +83,7 @@ impl FigureRenderer {
                     angle,
                 },
                 index,
+                fonts,
             )?);
         }
         Ok(labels)
@@ -127,6 +131,7 @@ impl FigureRenderer {
         &mut self,
         placement: LabelPlacement<'_>,
         index: u32,
+        fonts: &crate::text_authority::TextSnapshot,
     ) -> PyResult<OverlayLabel> {
         let LabelPlacement {
             text,
@@ -144,8 +149,7 @@ impl FigureRenderer {
             return Err(value("text anchor must be finite"));
         }
         let measured = {
-            let mut authority = crate::text_authority::borrow_text(&self.text)?;
-            let service = authority.service_mut()?;
+            let mut service = fonts.service_mut()?;
             match glyph {
                 Some((face, glyph)) => {
                     service.measure_explicit_glyph(face, glyph, style(size, self.dpi))

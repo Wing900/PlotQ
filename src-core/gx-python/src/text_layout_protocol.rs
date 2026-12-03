@@ -27,9 +27,7 @@ impl TextAuthority {
             descent,
             gap,
         } = self
-            .service
-            .as_mut()
-            .ok_or_else(|| value("Figure fonts not configured"))?
+            .service_mut()?
             .font_height_metrics(style(size, dpi))
             .map_err(value)?;
         Ok((ascent, descent, gap))
@@ -59,10 +57,7 @@ impl TextAuthority {
             .transpose()?;
         let options = crate::text_layout_options::decode(d)?;
         let text_style = style(size, dpi);
-        let service = self
-            .service
-            .as_mut()
-            .ok_or_else(|| value("Figure fonts not configured"))?;
+        let mut service = self.service_mut()?;
         let font = service.font_height_metrics(text_style).map_err(value)?;
         let mut measured = Vec::new();
         let mut scientific = Vec::new();
@@ -78,7 +73,7 @@ impl TextAuthority {
                 scientific.push(None);
             } else if *math {
                 let product = crate::text_scientific_protocol::scientific_product(
-                    service,
+                    &mut service,
                     text,
                     text_style,
                     family,

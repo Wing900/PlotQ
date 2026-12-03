@@ -171,9 +171,12 @@ impl FigureRenderer {
         if width_px == 0 || height_px == 0 || !dpi.is_finite() || dpi <= 0. {
             return Err(value("invalid target size or DPI"));
         }
-        crate::text_authority::borrow_text(&self.text)?
-            .configure_primary(font_file, font_sha256)?;
-        self.sync_text_generation()?;
+        let generation = {
+            let mut text = crate::text_authority::borrow_text(&self.text)?;
+            text.configure_primary(font_file, font_sha256)?;
+            text.generation
+        };
+        self.sync_text_generation(generation);
         let resized = [self.width, self.height] != [width_px, height_px];
         if self.renderer.is_none() {
             let renderer = OffscreenRenderer::new(RendererConfig {
@@ -386,6 +389,10 @@ impl FigureRenderer {
         result.set_item("owner", self.composition.owner)?;
         result.set_item("target_generation", self.composition.target_generation)?;
         result.set_item("accepted_revision", self.composition.revision)?;
+        result.set_item(
+            "accepted_font_generation",
+            self.composition.accepted_font_generation,
+        )?;
         result.set_item("max_views", crate::composition::MAX_VIEWS)?;
         result.set_item("max_slots", crate::composition::MAX_INPUTS)?;
         result.set_item(
@@ -512,14 +519,11 @@ impl FigureRenderer {
     }
 }
 impl FigureRenderer {
-    pub(super) fn sync_text_generation(&mut self) -> PyResult<()> {
-        let generation = crate::text_authority::borrow_text(&self.text)?.generation;
+    pub(super) fn sync_text_generation(&mut self, generation: u64) {
         if generation != self.text_generation {
             self.text_resources = Default::default();
             self.text_generation = generation;
-            self.valid = false;
         }
-        Ok(())
     }
 
     pub(super) fn ensure_open(&self) -> PyResult<()> {

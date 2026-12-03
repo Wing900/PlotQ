@@ -258,7 +258,8 @@ impl NativeFigureSession {
         let result = PyDict::new(py);
         result.set_item("font_generation", text.generation)?;
         result.set_item("font_configured", text.service.is_some())?;
-        if let Some(service) = &text.service {
+        if text.service.is_some() {
+            let service = text.service_mut()?;
             result.set_item("shaping_calls", service.shaping_calls())?;
             result.set_item("numeric_calls", service.numeric_calls())?;
         }

@@ -8,8 +8,13 @@ impl FigureRenderer {
         &mut self,
         fonts: Vec<MetricFont>,
     ) -> PyResult<()> {
-        borrow_text(&self.text)?.configure_metrics(fonts)?;
-        self.sync_text_generation()
+        let generation = {
+            let mut text = borrow_text(&self.text)?;
+            text.configure_metrics(fonts)?;
+            text.generation
+        };
+        self.sync_text_generation(generation);
+        Ok(())
     }
     pub(crate) fn measure_scientific_impl(
         &mut self,

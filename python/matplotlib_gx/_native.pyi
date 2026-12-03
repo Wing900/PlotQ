@@ -315,6 +315,7 @@ class FrameReceipt(TypedDict):
     submitted: Literal[True]
     accepted_revision: int
     accepted_input_revision: int
+    accepted_font_generation: int
     live_view_count: int
     active_view_count: int
     frame_count: int

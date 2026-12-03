@@ -79,12 +79,15 @@ impl TextAuthority {
                     .ok_or_else(|| value("invalid metrics codepoint"))
             })
             .collect::<PyResult<Vec<_>>>()?;
-        let service = self
-            .service
-            .as_mut()
-            .ok_or_else(|| value("Figure fonts not configured"))?;
-        let output =
-            scientific_product(service, text, style(size, dpi), family, &candidates, fonts)?;
+        let mut service = self.service_mut()?;
+        let output = scientific_product(
+            &mut service,
+            text,
+            style(size, dpi),
+            family,
+            &candidates,
+            fonts,
+        )?;
         vector_output(output, self.generation)
     }
 }
