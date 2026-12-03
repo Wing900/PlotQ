@@ -1,3 +1,5 @@
+> **范围约束：千万不要做超过 Agg 以外的事情。** 全面计算迁移已停止并归档。只整理 Agg 绘制替代范围；当前缺口见 [绘制缺口清单](reports/agg-rendering-gaps.md)。
+
 # Matplotlib-GX
 
 ## 当前：标准 Python 离屏常用二维图种
