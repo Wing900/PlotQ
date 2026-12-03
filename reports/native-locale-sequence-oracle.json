@@ -1,0 +1,13 @@
+{
+  "system_ansi_code_page": 936,
+  "cases": 1560,
+  "sha256": "f04a1242d0c602fb9d2d9d7c9cc732ad6c9e5187bdd8c7df3260fc3667135607",
+  "rejected_approach": "LC_CTYPE mbstowcs validation disagreed for LC_TIME C and byte ff: C ctype maps Latin1, C time uses ANSI CP_ACP",
+  "method": "Official time.strftime raw surrogateescape format, LC_CTYPE C, fixed date fields; nonempty literal output distinguishes CRT conversion failure; empty input accepted separately, with no byte suffix that can complete a DBCS lead byte",
+  "installed_reference_files": {
+    "time/strftime.cpp": "ae7d0caf397441757adada2ac6336ab80af24b27c591f362b911046eab8e12c5",
+    "inc/corecrt_internal_win32_buffer.h": "52407763a7f753d61665203ff775cf199f2d50b1ba1e44f9ce4c3a376bda7eb5",
+    "locale/nlsdata.cpp": "bd5189d3c498bcf219de4db95f0e2f391cb5f797b8642af358fb4e35059f26be"
+  },
+  "validation": "1560 exact literal-byte results; 6 locale runtime tests and all-target strict Clippy pass; immutable code-page concurrency and LastError preservation pass"
+}

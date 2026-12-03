@@ -1,0 +1,7 @@
+# LC_TIME byte transport
+
+The immutable Encoding resource resolves an explicit Windows code page and performs bounded whole-string conversion through UTF-16. It supplies the byte transport around the pure calendar formatter; it performs no date formatting or process locale mutation. Code page zero snapshots GetACP at construction. Invalid multibyte input returns None, distinct from a valid empty string. Win32 LastError is restored on every exit; buffers and declarations are checked before FFI.
+
+The installed Windows SDK CRT strftime source converts the entire format and output using LC_TIME's code page. This differs from LC_CTYPE's special C-locale one-byte mapping. An initial attempt to reuse the LC_CTYPE decoder failed on byte ff; that rejection is retained in the oracle report. The independent official time.strftime capture compares 1560 literal byte products across C/ACP936, UTF-8, CP936, CP932 and CP1252. Captures use no sentinel suffix that could complete a dangling DBCS lead byte. The resolved ANSI page is frozen in the fixture, so validation does not silently change with the test machine.
+
+All exact byte comparisons, existing 3625 encoding and 8695 decoding cases, NUL/error-state checks and concurrent owned-resource reads pass. All six locale runtime tests and all-target strict Clippy pass. The source-file hashes, original oracle method and corpus hash are in the adjacent JSON. The resource currently has no product DateFormatter activation; immutable calendar caller integration follows next.

@@ -1,4 +1,6 @@
 //! Owned locale codecs for calendar resource transport; no date arithmetic.
+pub mod encoding;
+mod encoding_ffi;
 mod ffi;
 
 /// Failures from immutable codec creation or text transport.
