@@ -1,0 +1,40 @@
+{
+  "status": "Figure input snapshot acknowledgement connected to native render submission; full C2/C7 scheduler acceptance remains open",
+  "commit": "99a75b34bf5deb81a35ca1564f7fec24f67bbe6b",
+  "checkout_status": "",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.18-cp312-cp312-win_amd64.whl",
+    "sha256": "0f3d40c5009e8fd39f60a40c21c6ca40683dc09b07917cc48f6e828289160e63"
+  },
+  "native_wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "a09289d573055f55eb5579b4f47133296c6f89cfaa3c6bb4dfcca9a1a16c4dd1",
+    "extension_sha256": "c9a146cb2c01f525d0490cbef6b1b52c342d6d18ce287353e28ce796b326b6ba"
+  },
+  "build": {
+    "command": "maturin build --release --locked --offline --features render --interpreter <baseline-python> --out <artifact>/wheels",
+    "exit_code": 0,
+    "log_sha256": "8037bb465935b0dcc427864c197434c644e3583406687d88768fa1a938ead75e"
+  },
+  "checks": {
+    "command": "python -m unittest native_frame_input_acceptance native_figure_inputs native_figure_session test_product_c07_native_render test_product_c07_lifecycle test_product_c07_multiaxes -v",
+    "cwd": "tests/python",
+    "exit_code": 0,
+    "tests": 35,
+    "log_sha256": "696ba1f2844375043e939e851e2cb4349d8deb446b7427bb24fa75735a6d31a2"
+  },
+  "contracts": [
+    "Visible nonempty views consume Structure only",
+    "Hidden and empty views retain pending domains until actually consumed",
+    "Decode callbacks publish newer data without clearing pending stamps",
+    "Retired visible or hidden identities refuse before submission and preserve pixels",
+    "Failed native frame retains input acceptance and pixels; recovery submits the next frame"
+  ],
+  "limits": [
+    "Only Structure is currently consumed by this bridge",
+    "Python still prepares layout and artist declarations before native decoding",
+    "Surface deferral path has not received a real window check in this artifact",
+    "Full native dependency dispatch and whole-frame GPU-completion performance remain open",
+    "Post-submit Python receipt allocation remains fallible"
+  ]
+}

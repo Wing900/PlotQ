@@ -18,9 +18,11 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade is gx.18 (`30aba16`) with the native render
-wheel from `9475950`, including shared decoration placement (`1a5c03d`).
-`native-decoration-integration-acceptance.json` records the current provider
-artifact and targeted checks. The source entrypoints for affine point
+wheel from `99a75b3`, connecting Figure input acknowledgement to submission.
+`native-frame-input-integration-acceptance.json` records this artifact and its
+35 targeted checks. It includes shared decoration placement (`1a5c03d`) and
+Annotation preparation (`e99a952`); their separate reports retain the numerical
+comparison evidence for those changes. The source entrypoints for affine point
 evaluation, Axis tick publication, Scalar selection/precision and Logit
 selection are active. Their exact component coverage and artifact identities
 are in `native-affine-integration-acceptance.json` and
@@ -729,3 +731,25 @@ sequenced by Python adapters. This intermediate state has not achieved the
 required native Figure dependency scheduling and complete FramePlan solving.
 Further work must prioritize that C2/C7 integration, not infer whole-system
 completion from increasing component test counts. Full C0–C9 scope is unchanged.
+
+## Figure snapshot acceptance connected to render submission
+
+`99a75b3` captures the native input snapshot before composition conversion,
+validates live identities again before GPU preparation, holds the existing
+acceptance guard through submission, and commits it only after success. The
+accepted live registry is allocated before submission. Viewport conversion is
+performed once, so a custom numeric conversion cannot mutate inputs twice for
+one field. Removed/reused hidden entries are rejected along with visible ones.
+
+Only nonempty, on-target planned views consume Structure. Other domains remain
+pending; this deliberately does not claim that Python-prepared layout consumed
+native layout declarations. The separate accepted input revision and per-domain
+status expose this distinction. Full native solver dispatch remains unfinished.
+
+Clean checkout `99a75b3`, gx.18 and the untouched new render wheel passed 35
+serial checks: four new native submission contracts, Figure input/session
+lifetime checks, native renderer contracts, frontend lifecycle and multiAxes
+contracts. These include actual GPU pixels, reentrant newer input, visible and
+hidden identity retirement, failed-frame retention and recovery, shared/twin
+axes, resize and callback behavior. The accompanying JSON records artifact and
+log hashes. Window deferral and performance are not covered by this checkpoint.
