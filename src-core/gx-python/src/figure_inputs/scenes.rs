@@ -16,10 +16,9 @@ use pyo3::{
 };
 use std::{collections::HashMap, sync::Arc};
 
-/// Transient commands from the accepted scene adapter and the compiled FramePlan.
+/// Compiled FramePlan metadata, separate from persistent scene declarations.
 #[derive(Clone, Copy)]
 pub(crate) struct SceneCommands {
-    pub triad_dirty: bool,
     pub clip: [u32; 4],
 }
 
@@ -28,16 +27,13 @@ pub(crate) struct CapturedScenes {
     pub commands: HashMap<ViewId, SceneCommands>,
 }
 
-fn layout(d: &Bound<'_, PyDict>, target: [u32; 2]) -> PyResult<(SceneLayoutInput, bool)> {
+fn layout(d: &Bound<'_, PyDict>, target: [u32; 2]) -> PyResult<SceneLayoutInput> {
     let Some(viewport) = d.get_item("viewport_input")? else {
-        return Ok((
-            SceneLayoutInput {
-                viewport: SceneViewport::Bounds(required(d, "bounds")?.extract()?),
-                enabled: false,
-                labels: Arc::from([]),
-            },
-            false,
-        ));
+        return Ok(SceneLayoutInput {
+            viewport: SceneViewport::Bounds(required(d, "bounds")?.extract()?),
+            enabled: false,
+            labels: Arc::from([]),
+        });
     };
     let viewport = viewport.cast_into::<PyDict>()?;
     let axes = required(&viewport, "axes")?.extract()?;
@@ -48,7 +44,6 @@ fn layout(d: &Bound<'_, PyDict>, target: [u32; 2]) -> PyResult<(SceneLayoutInput
         .is_ok_and(|v| v.on_target);
     let decoration = required(d, "axes_decorations")?.cast_into::<PyDict>()?;
     let enabled = required(&decoration, "enabled")?.extract()?;
-    let dirty = required(&decoration, "dirty")?.extract()?;
     let mut labels = Vec::new();
     let mut seen = [false; 3];
     if enabled && on_target {
@@ -70,14 +65,11 @@ fn layout(d: &Bound<'_, PyDict>, target: [u32; 2]) -> PyResult<(SceneLayoutInput
             });
         }
     }
-    Ok((
-        SceneLayoutInput {
-            viewport: SceneViewport::Axes { axes, projected },
-            enabled,
-            labels: Arc::from(labels),
-        },
-        dirty,
-    ))
+    Ok(SceneLayoutInput {
+        viewport: SceneViewport::Axes { axes, projected },
+        enabled,
+        labels: Arc::from(labels),
+    })
 }
 
 pub(crate) fn capture(
@@ -113,19 +105,13 @@ pub(crate) fn capture(
             let scene = required(&item, "scene")?.cast_into::<PyDict>()?;
             let camera =
                 camera_protocol::camera_input(&required(&scene, "camera")?.cast_into::<PyDict>()?)?;
-            let (layout, dirty) = layout(&scene, target)?;
+            let layout = layout(&scene, target)?;
             updates.push(SceneInputUpdate {
                 id,
                 camera: Some(camera),
                 layout: Some(Arc::new(layout)),
             });
-            commands.insert(
-                id,
-                SceneCommands {
-                    triad_dirty: dirty,
-                    clip: [0; 4],
-                },
-            );
+            commands.insert(id, SceneCommands { clip: [0; 4] });
         }
     }
     if updates.is_empty() {

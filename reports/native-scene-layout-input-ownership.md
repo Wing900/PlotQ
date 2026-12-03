@@ -9,10 +9,10 @@ storage, and camera-only updates retain those handles without copying strings.
 
 The decoration solver receives typed layout and camera inputs from that snapshot.
 It no longer reads a Python dictionary for viewport, labels, sizes or colors.
-The compiler's scene scissor and the adapter's transient triad update command
-are retained in typed frame metadata. Changing a dirty command does not change
-input stamps, and the compiler no longer copies Python scene dictionaries to
-round-trip its native scissor through Python.
+The compiler's scene scissor is retained in typed frame metadata. The compiler
+no longer copies Python scene dictionaries to round-trip its native scissor
+through Python. Native axes residency now derives triad updates from geometry
+and physical width; the Python dirty command and its cached key are removed.
 
 Successful demanded scene solving acknowledges Layout alongside Camera and
 Structure; enabled on-target labels also consume the owned Style/Font inputs.
@@ -24,8 +24,8 @@ nonzero extent. An on-target outer composition clip cannot consume off-target
 scene inputs.
 
 These domains describe captured 3D scene declarations. Figure-wide target/font
-face state, 2D layout, range/tick dispatch, persistent scene-geometry input
-ownership and native replacement of the adapter's triad dirty hint remain open.
+face state, 2D layout, range/tick dispatch and persistent scene-geometry input
+ownership remain open.
 The change does not add a second text cache or claim full scheduler acceptance.
 
 `native_scene_layout_inputs.py` checks independent stamps, immutable current-frame

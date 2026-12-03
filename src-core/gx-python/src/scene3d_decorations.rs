@@ -6,11 +6,8 @@ use matplotlib_gx_core::{
         scene_layout::{SceneLayoutInput, SceneViewport},
     },
     render::{
-        backends::scene3d::Scene3dChange,
-        primitives::{
-            stroke::{LineAppearance, projected3d::Stroke3dStyle},
-            text::{TextLabelId, resident::OverlayLabel},
-        },
+        backends::scene3d::{Axes3dInput, Scene3dChange},
+        primitives::text::{TextLabelId, resident::OverlayLabel},
     },
     solve::camera3d::{
         Camera3d, Camera3dRequest, DecorationMetrics3d, solve_axis_decorations3d, solve_camera3d,
@@ -95,7 +92,6 @@ pub(crate) fn solve(
     let solved = solve_viewport3d(*axes, *projected, target)
         .map_err(|e| value(format!("viewport: {e:?}")))?;
     let enabled = layout.enabled;
-    let dirty = commands.triad_dirty;
     let mut consumed = Domains::one(Domain::Layout);
     let mut metrics = [None; 3];
     let mut labels = Vec::new();
@@ -149,22 +145,12 @@ pub(crate) fn solve(
         label.pen_x = x;
         label.baseline_y = y;
     }
-    let triad = if enabled && dirty {
-        let mut points = Vec::with_capacity(8);
-        for (axis, decoration) in decorations.iter().enumerate() {
-            if axis > 0 {
-                points.push([f64::NAN; 3]);
-            }
-            points.extend_from_slice(&decoration.segment);
-        }
-        Some(Scene3dChange::Line {
+    let triad = if enabled {
+        Some(Scene3dChange::Axes {
             id: 0,
-            points: Some(points),
-            style: Stroke3dStyle {
+            input: Axes3dInput {
+                segments: decorations.map(|d| d.segment),
                 width_px: (0.8 * dpi / 72.0) as f32,
-                rgb_srgb: [0.25; 3],
-                appearance: LineAppearance::default(),
-                projected_bounds: [[-0.125, 0.125]; 2],
             },
         })
     } else {

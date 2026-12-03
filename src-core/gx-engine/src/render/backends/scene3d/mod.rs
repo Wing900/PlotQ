@@ -20,6 +20,13 @@ use std::sync::Arc;
 
 /// Complete replacement for one changed object. Unchanged objects need no payload.
 pub enum Scene3dChange {
+    /// Native axes intent. Unchanged geometry/style retain the existing object.
+    Axes {
+        /// Scene-local identity.
+        id: u64,
+        /// Fixed-corner segments and physical line width.
+        input: Axes3dInput,
+    },
     /// Owned polyline coordinates and opaque style.
     Line {
         /// Scene-local identity.
@@ -55,6 +62,7 @@ enum Object {
         source: Arc<ResidentSegments>,
         draw: ProjectedStroke3d,
         style: Stroke3dStyle,
+        axes: Option<Axes3dInput>,
     },
     Scatter(Box<ResidentScatter>),
     Mesh(ResidentMesh),
@@ -108,6 +116,8 @@ pub struct Scene3dFrame<'a> {
     pub labels: &'a [OverlayLabel],
 }
 
+mod axes;
+pub use axes::Axes3dInput;
 mod frame;
 mod participant;
 mod pipelines;

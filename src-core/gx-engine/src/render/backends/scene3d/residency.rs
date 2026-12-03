@@ -2,6 +2,45 @@
 use super::*;
 
 impl Scene3d {
+    fn line(
+        &self,
+        renderer: &OffscreenRenderer,
+        id: u64,
+        points: Option<Vec<[f64; 3]>>,
+        style: Stroke3dStyle,
+        axes: Option<Axes3dInput>,
+    ) -> Result<(Object, u64), RenderError> {
+        let (source, bytes) = if let Some(points) = points {
+            let source = ResidentSegments::new(&renderer.device, &self.projection, &points)
+                .map_err(|e| error(format!("{e:?}")))?;
+            (Arc::new(source), points.len() as u64 * 16)
+        } else if let Some(Object::Line { source, .. }) = self.objects.get(&id) {
+            (source.clone(), 0)
+        } else {
+            return Err(error("missing line geometry"));
+        };
+        let draw = ProjectedStroke3d::new(
+            &renderer.device,
+            &self.stroke,
+            &source,
+            LineTargetInfo {
+                width: renderer.width,
+                height: renderer.height,
+                sample_count: renderer.info.sample_count,
+            },
+            style,
+        )?;
+        Ok((
+            Object::Line {
+                source,
+                draw,
+                style,
+                axes,
+            },
+            bytes,
+        ))
+    }
+
     /// Create shared pipelines on the existing Figure device.
     pub fn new(renderer: &OffscreenRenderer) -> Result<Self, RenderError> {
         let pipelines = ScenePipelines::get(renderer)?;
@@ -31,6 +70,7 @@ impl Scene3d {
             return Err(error("duplicate scene identity"));
         }
         let mut pending = HashMap::new();
+        let mut seen = HashSet::new();
         let mut bytes = 0;
         let target = LineTargetInfo {
             width: renderer.width,
@@ -38,34 +78,38 @@ impl Scene3d {
             sample_count: renderer.info.sample_count,
         };
         for change in changes {
+            let id = match &change {
+                Scene3dChange::Axes { id, .. }
+                | Scene3dChange::Line { id, .. }
+                | Scene3dChange::Scatter { id, .. }
+                | Scene3dChange::Mesh { id, .. } => *id,
+            };
+            if !ids.contains(&id) || !seen.insert(id) {
+                return Err(error("invalid scene replacement identity"));
+            }
             let (id, object) = match change {
-                Scene3dChange::Line { id, points, style } => {
-                    let source = if let Some(points) = points {
-                        let source =
-                            ResidentSegments::new(&renderer.device, &self.projection, &points)
-                                .map_err(|e| error(format!("{e:?}")))?;
-                        bytes += points.len() as u64 * 16;
-                        Arc::new(source)
-                    } else if let Some(Object::Line { source, .. }) = self.objects.get(&id) {
-                        source.clone()
-                    } else {
-                        return Err(error("missing line geometry"));
-                    };
-                    let draw = ProjectedStroke3d::new(
-                        &renderer.device,
-                        &self.stroke,
-                        &source,
-                        target,
-                        style,
-                    )?;
-                    (
+                Scene3dChange::Axes { id, input } => {
+                    if let Some(Object::Line {
+                        axes: Some(old), ..
+                    }) = self.objects.get(&id)
+                        && old.same_input(input)
+                    {
+                        continue;
+                    }
+                    let (object, uploaded) = self.line(
+                        renderer,
                         id,
-                        Object::Line {
-                            source,
-                            draw,
-                            style,
-                        },
-                    )
+                        Some(input.points()),
+                        input.style(),
+                        Some(input),
+                    )?;
+                    bytes += uploaded;
+                    (id, object)
+                }
+                Scene3dChange::Line { id, points, style } => {
+                    let (object, uploaded) = self.line(renderer, id, points, style, None)?;
+                    bytes += uploaded;
+                    (id, object)
                 }
                 Scene3dChange::Scatter {
                     id,
@@ -95,9 +139,7 @@ impl Scene3d {
                     (id, Object::Mesh(object))
                 }
             };
-            if !ids.contains(&id) || pending.insert(id, object).is_some() {
-                return Err(error("invalid scene replacement identity"));
-            }
+            pending.insert(id, object);
         }
         if ids
             .iter()
@@ -113,13 +155,19 @@ impl Scene3d {
             for (&id, object) in &self.objects {
                 if ids.contains(&id)
                     && !pending.contains_key(&id)
-                    && let Object::Line { source, style, .. } = object
+                    && let Object::Line {
+                        source,
+                        style,
+                        axes,
+                        ..
+                    } = object
                 {
                     adapters.push((
                         id,
                         Object::Line {
                             source: source.clone(),
                             style: *style,
+                            axes: *axes,
                             draw: ProjectedStroke3d::new(
                                 &renderer.device,
                                 &self.stroke,

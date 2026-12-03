@@ -43,7 +43,6 @@ def validate_axes(ax):
 class Scene:
     def __init__(self):
         self.snapshots = {}
-        self.axes_key = None
         self.next_id = 1
         self.ids = {}
 
@@ -97,7 +96,6 @@ class Scene:
                 changes.append(dict(id=identity, kind=kind, xyz=geometry, color=snap.color, **payload))
             snapshots[artist], identities[artist] = snap, (identity, style)
             active.append(identity)
-        axes_key = (limits, figure.dpi, ax.get_visible(), ax._axis3don)
         labels = []
         enabled = ax.get_visible() and ax._axis3don
         # Demand validation uses existing bbox metadata only. Fully off-target
@@ -115,12 +113,12 @@ class Scene:
                                        color=to_rgba(label.get_color(), label.get_alpha())))
         description = dict(camera=camera,
                            viewport_input=dict(axes=tuple(ax.bbox.extents), projected=tuple(ax._viewLim.extents)),
-                           axes_decorations=dict(enabled=enabled, dirty=axes_key != self.axes_key, labels=labels),
+                           axes_decorations=dict(enabled=enabled, labels=labels),
                            active=active, changes=changes)
-        return description, (snapshots, identities, axes_key, ax)
+        return description, (snapshots, identities, ax)
 
     def commit(self, pending, query):
-        self.snapshots, self.ids, self.axes_key, ax = pending
+        self.snapshots, self.ids, ax = pending
         # Boundary conversion of native query arrays; no matrix solve occurs here.
         ax.M = np.asarray(query['matrix'], dtype=np.float64)
         ax.invM = np.asarray(query['inverse_matrix'], dtype=np.float64)
@@ -129,4 +127,3 @@ class Scene:
     def close(self):
         self.snapshots.clear()
         self.ids.clear()
-        self.axes_key = None
