@@ -1,6 +1,7 @@
-"""First Annotation profile, evaluated through official coordinate semantics."""
+"""Annotation input publication with shared native coordinate arithmetic."""
 from matplotlib.text import Annotation
 from ..errors import UnsupportedProfileError
+from ..affine_declarations import points_scale, scaled_translation
 
 
 def profile(artist):
@@ -16,7 +17,27 @@ def profile(artist):
 
 def prepare(artist, renderer):
     profile(artist)
-    if not artist._check_xy(renderer):
-        return False
-    artist.update_positions(renderer)
+    if renderer is None:
+        renderer = artist.get_figure(root=True)._get_renderer()
+    clipping = artist.get_annotation_clip()
+    if clipping or (clipping is None and artist.xycoords == 'data'):
+        if not artist.axes.contains_point(_position(artist)):
+            return False
+    coords = artist.anncoords
+    if coords == 'data':
+        transform = artist.axes.transData
+    elif coords in ('offset points', 'offset pixels'):
+        origin = _position(artist)
+        scale = points_scale(artist.get_figure(root=True).dpi) if coords == 'offset points' else None
+        transform = scaled_translation(scale, origin)
+    else:
+        raise UnsupportedProfileError('GX annotation coordinate profile changed during input callbacks')
+    artist.set_transform(transform)
     return True
+
+
+def _position(artist):
+    x, y = artist.xy
+    x = float(artist.convert_xunits(x))
+    y = float(artist.convert_yunits(y))
+    return artist.axes.transData.transform((x, y))

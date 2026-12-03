@@ -4,6 +4,18 @@ from .. import _native
 from .numeric_diagnostics import publish
 
 
+def operation(left, right, name):
+    """Declare sequence or masked operands around the shared native arithmetic."""
+    if np.ma.isMaskedArray(left) or np.ma.isMaskedArray(right):
+        from .masked_numeric_stages import operation as masked_operation
+        return masked_operation(left, right, name)
+    if type(left) in (list, tuple):
+        left = np.asarray(left)
+    if type(right) in (list, tuple):
+        right = np.asarray(right)
+    return binary(left, right, name)
+
+
 def binary(left, right, operation):
     """Resolve dtype/shape metadata, then execute and publish one native ufunc."""
     scalar = (not isinstance(left, np.ndarray) and not isinstance(right, np.ndarray)

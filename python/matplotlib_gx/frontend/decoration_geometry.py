@@ -1,18 +1,7 @@
 """Decoration input transport using the shared native array operations."""
 import numpy as np
 from .array_validation import all_values
-from .numeric_stages import binary
-
-
-def _binary(left, right, operation):
-    if np.ma.isMaskedArray(left) or np.ma.isMaskedArray(right):
-        from .masked_numeric_stages import operation as masked_operation
-        return masked_operation(left, right, operation)
-    if type(left) in (list, tuple):
-        left = np.asarray(left)
-    if type(right) in (list, tuple):
-        right = np.asarray(right)
-    return binary(left, right, operation)
+from .numeric_stages import binary, operation as _binary
 
 
 def _coordinate(value, offset):
