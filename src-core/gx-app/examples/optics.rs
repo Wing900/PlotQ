@@ -1,15 +1,16 @@
 //! Interactive thin-lens bench. All optical calculations live in this example.
 //! Run: cargo run -p gx-app --example optics --release
 use gx_app::*;
+use sha2::{Digest, Sha256};
 
-const BACKGROUND: Color = Color::rgba(13, 20, 33, 255);
-const PANEL: Color = Color::rgba(19, 29, 46, 255);
-const GRID: Color = Color::rgba(29, 42, 61, 255);
-const MUTED: Color = Color::rgba(146, 165, 189, 255);
-const WHITE: Color = Color::rgba(231, 238, 248, 255);
-const CORAL: Color = Color::rgba(255, 135, 119, 255);
-const CYAN: Color = Color::rgba(112, 217, 230, 255);
-const GOLD: Color = Color::rgba(247, 201, 113, 255);
+const BACKGROUND: Color = Color::rgba(252, 249, 246, 255);
+const PANEL: Color = Color::rgba(244, 237, 247, 255);
+const GRID: Color = Color::rgba(233, 227, 233, 255);
+const MUTED: Color = Color::rgba(125, 118, 140, 255);
+const INK: Color = Color::rgba(79, 70, 91, 255);
+const CORAL: Color = Color::rgba(217, 119, 132, 255);
+const CYAN: Color = Color::rgba(98, 165, 167, 255);
+const GOLD: Color = Color::rgba(185, 139, 76, 255);
 const APERTURE: f64 = 2.35;
 const RAYS: usize = 9;
 
@@ -183,7 +184,7 @@ impl Bench {
         let lens_fill = ctx.add_fill(
             &shape,
             FillStyle {
-                color: Color::rgba(69, 160, 190, 65),
+                color: Color::rgba(176, 215, 213, 130),
             },
         )?;
         ctx.set_z_index(lens_fill, 10)?;
@@ -196,7 +197,7 @@ impl Bench {
             let color = match index {
                 0 => GOLD,
                 1 => CYAN,
-                _ => Color::rgba(110, 139, 166, 255),
+                _ => Color::rgba(157, 164, 198, 255),
             };
             let ray = stroke(
                 ctx,
@@ -248,8 +249,8 @@ impl Bench {
             label(ctx, "F", [-2.3, -0.4], 14., GOLD, false)?,
             label(ctx, "F'", [2.3, -0.4], 14., GOLD, false)?,
         ];
-        let object_label = label(ctx, "OBJECT", [-5.5, 2.1], 12., CORAL, false)?;
-        let image_label = label(ctx, "IMAGE", [4., -1.8], 12., CYAN, false)?;
+        let object_label = label(ctx, "物体", [-5.5, 2.1], 12., CORAL, false)?;
+        let image_label = label(ctx, "像", [4., -1.8], 12., CYAN, false)?;
         clipped.extend::<[ObjectId; 10]>([
             object.into(),
             object_head.into(),
@@ -268,21 +269,21 @@ impl Bench {
             ctx.set_space(panel, Space::Screen)?;
             ctx.set_z_index(panel, 100)?;
         }
-        label(ctx, "OPTICAL BENCH", [30., 46.], 27., WHITE, true)?;
+        label(ctx, "光学实验台", [30., 46.], 27., INK, true)?;
         label(
             ctx,
-            "Drag the object, lens or focal point. Drag empty space to pan; scroll to zoom.",
+            "拖动物体、透镜或焦点；拖动空白处平移，滚轮缩放。",
             [30., 78.],
             13.,
             MUTED,
             true,
         )?;
-        let mode = label(ctx, "CONVERGING LENS", [900., 46.], 14., CYAN, true)?;
-        let readout = label(ctx, "", [30., 700.], 17., WHITE, true)?;
+        let mode = label(ctx, "凸透镜 · 会聚", [900., 46.], 14., CYAN, true)?;
+        let readout = label(ctx, "", [30., 700.], 17., INK, true)?;
         let status = label(ctx, "", [30., 730.], 13., MUTED, true)?;
         let controls = label(
             ctx,
-            "C  lens type   +/-  focus   V  virtual rays   R  reset",
+            "C 切换透镜    +/- 调焦    V 虚线开关    R 复位",
             [30., 760.],
             13.,
             MUTED,
@@ -455,11 +456,7 @@ impl Bench {
             ctx.set_color(self.image_label, color)?;
             ctx.set_text(
                 self.image_label,
-                if virtual_image {
-                    "VIRTUAL IMAGE"
-                } else {
-                    "REAL IMAGE"
-                },
+                if virtual_image { "虚像" } else { "实像" },
             )?;
             ctx.set_position(
                 self.image_label,
@@ -471,44 +468,63 @@ impl Bench {
         }
         let u = p.lens - p.object[0];
         let mode = if p.focal > 0. {
-            "CONVERGING LENS"
+            "凸透镜 · 会聚"
         } else {
-            "DIVERGING LENS"
+            "凹透镜 · 发散"
         };
         ctx.set_text(self.mode, mode)?;
         let readout = match image {
             Some(point) => format!(
-                "u  {u:.2}     f  {:+.2}     v  {:+.2}     magnification  {:+.2}",
+                "物距 u  {u:.2}    焦距 f  {:+.2}    像距 v  {:+.2}    放大率  {:+.2}",
                 p.focal,
                 point[0] - p.lens,
                 -(point[0] - p.lens) / u
             ),
-            None => format!("u  {u:.2}     f  {:+.2}     image at infinity", p.focal),
+            None => format!("物距 u  {u:.2}    焦距 f  {:+.2}    像位于无穷远", p.focal),
         };
         ctx.set_text(self.readout, &readout)?;
         let description = if image.is_none() {
-            "Parallel outgoing rays"
+            "出射光线平行"
         } else if virtual_image {
-            "Virtual, upright image | dashed rays are backward extensions"
+            "虚像 · 正立 | 虚线为光线的反向延长线"
         } else {
-            "Real, inverted image | outgoing rays meet on the right"
+            "实像 · 倒立 | 出射光线在右侧会聚"
         };
-        ctx.set_text(
-            self.status,
-            &format!("{description} | thin-lens / paraxial model"),
-        )?;
+        ctx.set_text(self.status, &format!("{description} | 薄透镜近轴模型"))?;
         self.previous = Some(p);
         self.previous_extensions = self.extensions;
         Ok(())
     }
 }
 
+// Read the installed font; no proprietary font file is bundled with the example.
+fn chinese_fonts() -> Result<FontManifest, AppError> {
+    let windows =
+        std::env::var_os("WINDIR").ok_or_else(|| AppError::new("需要 Windows 系统字体目录"))?;
+    let path = std::path::PathBuf::from(windows).join("Fonts/msyh.ttc");
+    let bytes = std::fs::read(&path)
+        .map_err(|error| AppError::new(format!("无法读取微软雅黑：{error}")))?;
+    FontManifest::new()
+        .with_face(FontFaceRecord {
+            role: FontRole::Primary,
+            family: "Microsoft YaHei".into(),
+            path,
+            sha256: format!("{:x}", Sha256::digest(&bytes)),
+            face_index: 0,
+            weight: 400,
+            license: "Microsoft Windows system font; loaded from local installation".into(),
+            covers_han: true,
+        })
+        .map_err(|error| AppError::new(error.to_string()))
+}
+
 fn main() -> Result<(), AppError> {
     App::new(
-        "GX Optical Bench | C lens type | +/- focus | V extensions | R reset",
+        "GX 光学实验台 | C 切换透镜 | +/- 调焦 | V 虚线 | R 复位",
         1440,
         900,
     )
+    .fonts(chinese_fonts()?)
     .background(BACKGROUND)
     .view_world([0., 0.], 12.)
     .run(Bench::setup, Bench::redraw)

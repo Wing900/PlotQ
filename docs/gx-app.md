@@ -124,9 +124,9 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 
 ## 当前代码量（本轮统计）
 
-`src-core/gx-app` 共 9 个 Rust 文件、2269 个物理行（含空行、注释和两个示例）。
-原引擎清理适配继续保守计入全部新增的 20 行，共计 **2289 行**，距离 5000 行上限
-剩余 **2711 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
+`src-core/gx-app` 共 9 个 Rust 文件、2285 个物理行（含空行、注释和两个示例）。
+原引擎清理适配继续保守计入全部新增的 20 行，共计 **2305 行**，距离 5000 行上限
+剩余 **2695 行**。后续统计必须继续包含这些跨目录适配，不得只报 crate 内行数。
 
 跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
 清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
@@ -153,8 +153,17 @@ cargo run -p gx-app --example pendulum --release --locked --offline
 改变时重新三角化。示例为布局与虚像引入三个通用接口：`viewport_size()`、
 `App::background(Color)`、`LineStyle::dashed(pattern)`，虚线直接复用原生 LineDash。
 
-已完成 Release 构建；**尚未启动光学窗口，尚未验证画面与交互**。运行前遵从根目录
-AGENTS.md 的授权约定。没有运行测试套件或性能基准。
+已完成 Release 构建，用户已明确授权并打开光学窗口。已实际看到实像和反向虚线的
+光学画面；用户要求改为马卡龙配色和中文后，已再次打开并确认中文标题、参数读数、
+提示和浅色图形正常显示。完整交互边界和上传量仍未逐项验证，没有运行测试套件或
+性能基准。
+
+当前配色为奶油底、淡紫面板、粉色物体、薄荷色透镜及浅金光线；文字使用较深的
+灰紫色。中文示例通过现有 FontManifest / TextService 读取本机 Windows 的
+`Fonts/msyh.ttc`（微软雅黑），启动时计算字体 SHA-256；sha2 仅作为示例依赖。
+字体文件不打包进仓库。这个中文示例需要本机安装微软雅黑，字体缺失时返回明确错误。
+
+![马卡龙配色的中文光学实验台](gx-optics-macaron.png)
 
 ```powershell
 cargo run -p gx-app --example optics --release --locked --offline
