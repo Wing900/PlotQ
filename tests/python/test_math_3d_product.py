@@ -26,6 +26,9 @@ class Standard3D(unittest.TestCase):
         fig.canvas.draw()
         return fig.canvas.buffer_rgba().copy()
 
+    def native_scene(self, fig, ax):
+        return fig.canvas._gx_composition.registry.records[ax].scene
+
     def test_line_lifecycle_and_camera_residency(self):
         fig, ax = self.scene()
         t = np.linspace(0, 4*np.pi, 200)
@@ -55,9 +58,11 @@ class Standard3D(unittest.TestCase):
         line.remove()
         self.assertTrue(np.all(self.pixels(fig) == 255))
         self.assertEqual(fig.canvas._gx_receipt['scene_object_count'], 0)
+        native_scene = self.native_scene(fig, ax)
         plt.close(fig)
         self.assertTrue(fig.canvas._gx_renderer.stats()['closed'])
-        self.assertFalse(fig.canvas._gx_scene3d.snapshots)
+        self.assertFalse(native_scene.snapshots)
+        self.assertFalse(fig.canvas._gx_composition.registry.records)
 
     def test_multiple_lines_and_failure_retry(self):
         fig, ax = self.scene()
@@ -111,7 +116,7 @@ class Standard3D(unittest.TestCase):
         self.assertIs(type(surface), Poly3DCollection)
         image = self.pixels(fig)
         self.assertGreater(np.count_nonzero(image[:,:,0]<100), 100)
-        snap = fig.canvas._gx_scene3d.snapshots[surface]
+        snap = self.native_scene(fig, ax).snapshots[surface]
         valid = ~np.broadcast_to(surface._invalid_vertices, surface._faces.shape[:2])
         np.testing.assert_array_equal(snap.xyz.reshape(surface._faces.shape)[valid], surface._faces[valid])
         self.assertEqual(len(snap.indices)//3, int((valid.sum(axis=1)-2).sum()))
@@ -166,11 +171,13 @@ class Standard3D(unittest.TestCase):
         self.assertTrue(np.all(self.pixels(fig)==255))
         line, = ax.plot([-1,1],[-1,1],[-1,1])
         self.pixels(fig)
+        native_scene = self.native_scene(fig, ax)
         ax.remove()
         two = fig.add_subplot()
         two.plot([0,1],[0,1])
         self.pixels(fig)
-        self.assertFalse(fig.canvas._gx_scene3d.snapshots)
+        self.assertFalse(native_scene.snapshots)
+        self.assertNotIn(ax, fig.canvas._gx_composition.registry.records)
         two.remove()
         ax = fig.add_subplot(projection='3d')
         ax.plot([0,1],[0,1],[0,1])
@@ -183,7 +190,7 @@ class Standard3D(unittest.TestCase):
         original = self.pixels(fig)
         line.set_data_3d(values,values,values)
         self.pixels(fig)
-        snapshot = fig.canvas._gx_scene3d.snapshots[line]
+        snapshot = self.native_scene(fig, ax).snapshots[line]
         values[1] = 1.5
         np.testing.assert_array_equal(snapshot.xyz[:,0],[0.,1.])
         line.set_data_3d(values,values,values)
@@ -200,9 +207,15 @@ class Standard3D(unittest.TestCase):
         fig, ax = self.scene()
         line, = ax.plot([0,1],[0,1],[0,1])
         original = self.pixels(fig)
+        ax.view_init(roll=5)
+        expected_matrix = ax.get_proj().copy()
+        rolled = self.pixels(fig)
+        np.testing.assert_allclose(ax.M, expected_matrix, rtol=2e-13, atol=2e-13)
+        self.assertFalse(np.array_equal(original, rolled))
+        ax.view_init(roll=0)
+        original = self.pixels(fig)
         for bad, repair in [(lambda: line.set_linestyle('--'), lambda:line.set_linestyle('-')),
                             (lambda:line.set_alpha(.5), lambda:line.set_alpha(1)),
-                            (lambda:ax.view_init(roll=5), lambda:ax.view_init(roll=0)),
                             (lambda:ax.set_proj_type('persp',focal_length=2), lambda:ax.set_proj_type('persp'))]:
             bad()
             with self.assertRaises(UnsupportedProfileError):fig.canvas.draw()
