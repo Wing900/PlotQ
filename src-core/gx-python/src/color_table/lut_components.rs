@@ -70,15 +70,12 @@ pub(super) fn query<'py>(py: Python<'py>, values: &Array) -> PyResult<Bound<'py,
 }
 
 pub(super) fn concatenate(py: Python<'_>, arrays: [&Array; 3]) -> PyResult<Array> {
-    for (index, array) in arrays.iter().enumerate().skip(1) {
-        if array.real().shape.len() != arrays[0].real().shape.len() {
-            return Err(PyValueError::new_err(format!(
-                "all the input arrays must have same number of dimensions, but the array at index 0 has {} dimension(s) and the array at index {index} has {} dimension(s)",
-                arrays[0].real().shape.len(),
-                array.real().shape.len()
-            )));
-        }
-    }
+    crate::numeric_array::concatenate_ranks(
+        &arrays
+            .iter()
+            .map(|a| a.real().shape.as_slice())
+            .collect::<Vec<_>>(),
+    )?;
     if arrays
         .iter()
         .any(|v| v.real().shape.len() != 1 || v.real().storage != Storage::Float(Precision::F64))

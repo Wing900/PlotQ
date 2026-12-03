@@ -52,6 +52,7 @@ mod date_locale_protocol;
 mod numeric_storage;
 mod numeric_assignment;
 mod numeric_array;
+mod numeric_objects;
 mod numeric_operations;
 mod numeric_logarithm;
 mod numeric_masks;

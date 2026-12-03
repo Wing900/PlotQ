@@ -1,0 +1,13 @@
+{
+  "commit": "a3d0ef1df045b858e68115001fdabc930bb3b68c",
+  "source_path": "numpy/_core/src/npysort/binsearch.cpp",
+  "source_url": "https://raw.githubusercontent.com/numpy/numpy/a3d0ef1df045b858e68115001fdabc930bb3b68c/numpy/_core/src/npysort/binsearch.cpp",
+  "source_sha256": "e7b6079c56f33bf038ff6dbe12b3792b27fa6ef7903e8625b395c83ed6796863",
+  "excerpt_path": "reports/native-color-object-search-upstream.cpp",
+  "excerpt_lines": [
+    244,
+    287
+  ],
+  "excerpt_sha256": "c54c51ac15a7f70cf74de34c2d9bd46c533497330ad0462d496c084a3dab7938",
+  "license_path": "src-core/gx-numeric-runtime/native/NUMPY-LICENSE.txt"
+}

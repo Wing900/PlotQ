@@ -1,0 +1,9 @@
+# Resident object LUT protocol
+
+The shared numeric_objects owner retains Python object references without whole-array float coercion. Rust owns broadcasting, traversal, selection, concatenate, generic binary search and source publication order. Exact object-loop operators invoke Python number/rich-comparison protocols, preserving arbitrary integer precision, reflected operators and explicit user hooks. Numeric arrays keep their typed owner. The existing generic sorter and arithmetic kernels remain authoritative for their respective typed domains.
+
+The source object-operation token captures real hardware status around successful explicit callback loops; it preserves callback mutations and suppresses the outer diagnostic when a callback fails. Policy snapshots occur at each original array-operation boundary. The same lifecycle is validated by 240 independent callback/status cases.
+
+The first expanded 1176-case direct/initialization matrices each exposed 240 shape-error text differences. Numerical outputs and callback traces already matched; original failures are retained. Shared numeric_array shape diagnostics now serve both typed and object owners. All 1176 direct and 1176 initialization cases pass, together with 4704 typed direct cases (now checking original return type), 2116 typed provider plus 2116 static initialization cases and the old-numerical-entrypoint poison guard. The direct scalar result retains its original NumPy scalar type. No new direct-function static recipe has been activated in this commit.
+
+The actual unchanged standalone wheel, native hash, source/fixture identities and check-log hashes are recorded in native-color-object-acceptance.json. Core/Python strict Clippy and runtime all-target strict Clippy pass; sixteen runtime tests and both compile-fail thread-safety documentation checks pass. Final public source routing and broader mutation matrices remain separate acceptance work.

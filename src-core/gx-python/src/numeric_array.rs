@@ -1,6 +1,8 @@
 //! Shared ndarray storage transport; real and complex entrypoints stay explicit.
 #[path = "numeric_array/complex.rs"]
 mod complex;
+mod shapes;
+pub(crate) use shapes::{broadcast_error, concatenate_ranks};
 pub(crate) use complex::{ComplexScalar, visit_complex};
 use matplotlib_gx_core::numeric::{Float16, Precision};
 use numpy::{PyReadonlyArrayDyn, PyUntypedArray, PyUntypedArrayMethods};

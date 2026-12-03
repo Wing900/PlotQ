@@ -17,23 +17,18 @@ impl ColorTableBuilder {
         })
     }
 }
-#[pymethods]
 impl ColorTableBuilder {
-    fn validate_channel_values(&self, values: &super::lut_stages::LutArray) -> PyResult<()> {
+    fn validate_shape(&self, shape: &[usize], length: usize) -> PyResult<()> {
         let pending = self
             .pending
             .as_ref()
             .ok_or_else(|| error("colormap initialization already published"))?;
-        let source = values.values.real();
-        let first_axis = source
-            .shape
+        let first_axis = shape
             .iter()
             .position(|size| *size != 1)
-            .unwrap_or(source.shape.len().saturating_sub(1));
-        let broadcast_shape = &source.shape[first_axis..];
-        if broadcast_shape.len() > 1
-            || (source.values.len() != pending.count() && source.values.len() != 1)
-        {
+            .unwrap_or(shape.len().saturating_sub(1));
+        let broadcast_shape = &shape[first_axis..];
+        if broadcast_shape.len() > 1 || (length != pending.count() && length != 1) {
             let dimensions = broadcast_shape
                 .iter()
                 .map(usize::to_string)
@@ -47,12 +42,28 @@ impl ColorTableBuilder {
         }
         Ok(())
     }
+}
+#[pymethods]
+impl ColorTableBuilder {
+    fn validate_channel_values(&self, values: &Bound<'_, PyAny>) -> PyResult<()> {
+        if let Ok(values) = values.extract::<PyRef<'_, super::lut_objects::ObjectLut>>() {
+            return self.validate_shape(&values.values.shape, values.values.values.len());
+        }
+        let values = values.extract::<PyRef<'_, super::lut_stages::LutArray>>()?;
+        self.validate_shape(
+            &values.values.real().shape,
+            values.values.real().values.len(),
+        )
+    }
     fn channel_values(
         &mut self,
         index: usize,
         values: &super::lut_stages::LutArray,
     ) -> PyResult<()> {
-        self.validate_channel_values(values)?;
+        self.validate_shape(
+            &values.values.real().shape,
+            values.values.real().values.len(),
+        )?;
         let pending = self
             .pending
             .as_mut()

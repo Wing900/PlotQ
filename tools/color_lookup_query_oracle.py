@@ -6,8 +6,9 @@ from matplotlib.colors import _create_lookup_table
 
 
 def encoded(value):
+    result_type=type(value).__name__
     value=np.asarray(value)
-    return dict(dtype=str(value.dtype),shape=list(value.shape),bits=value.tobytes().hex())
+    return dict(type=result_type,dtype=str(value.dtype),shape=list(value.shape),bits=value.tobytes().hex())
 
 
 def run(spec,lookup=None):

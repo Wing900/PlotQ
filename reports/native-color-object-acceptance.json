@@ -1,0 +1,61 @@
+{
+  "wheel_sha256": "93e61a24571149cb2b6c08702803fd449f063ffde003b56d46172ab6623aee20",
+  "native_sha256": "87389fa3f8128fac38c0c1ca952d7ba287706b0060d0bcdff2c9051a221c5c7b",
+  "checks": [
+    {
+      "check": "native_object_status",
+      "exit_code": 0,
+      "log": "native_object_status-fixed.log",
+      "sha256": "646bdba2ee0cd599e4fc4319f3ab66a3b4ec3b248d9a850e83cdc4eab48811c0"
+    },
+    {
+      "check": "native_color_lookup_objects",
+      "exit_code": 0,
+      "log": "native_color_lookup_objects-fixed.log",
+      "sha256": "6db60670f96b323b5cc9682f84bb4f1597bb19ab126b795840fd97bf2181b2b3"
+    },
+    {
+      "check": "native_color_lookup_query",
+      "exit_code": 0,
+      "log": "native_color_lookup_query-fixed.log",
+      "sha256": "37c5d8033f299b5b9c85dbc30f8f69530f49327671ddf400ba0e272a395b2dab"
+    },
+    {
+      "check": "native_color_lut_stages",
+      "exit_code": 0,
+      "log": "native_color_lut_stages-fixed.log",
+      "sha256": "8478cb69e6a5acca9b90dcbc36753e1c6ffd13ab7a393e19060f3af278e937c3"
+    }
+  ],
+  "files": {
+    "src-core/gx-python/src/numeric_objects.rs": "e93ab8f176f65dede1d7f738cc2f879821a9108ffae3abae482a595c6605756a",
+    "src-core/gx-python/src/numeric_array.rs": "97846c837cdb57a65722ce0dbf52d76dd787e30e38daa06937636df4936a7ded",
+    "src-core/gx-python/src/numeric_array/shapes.rs": "30e2073561e917f99b789502095ff9522da9ded269365676188cda28a4cb9687",
+    "src-core/gx-python/src/color_table/lut_objects.rs": "c196b3e16d3499471f72717e2f571f38cf45ea9680e84e1d7e5006ac143dae58",
+    "src-core/gx-python/src/color_table/lut_stages.rs": "1dc380046e76448ab340f2996f8e845e3ab1f083e45ee6d66abebbdc4aaeb3d6",
+    "src-core/gx-python/src/color_table/lut_components.rs": "6d24b8cbda49111bf24fe770ff79ec3d7541ee041f131869ba1dd21c253a7212",
+    "src-core/gx-python/src/color_table/builder.rs": "9b862333a935d0556d6d4c6523d31e50b21febc5b387d0ef04d391fb5afcc2d8",
+    "python/matplotlib_gx/facade_color_lut.py": "136970b908c8565d3e676ec89353f0918bc5e63ee56f6626cf48f4212e1cb0d7",
+    "tools/color_lookup_object_oracle.py": "b693b73688972e403c034b225806e1baee40de084087306c269fe0f6586b55f7",
+    "tools/color_lookup_query_oracle.py": "9f746a969f7c7016fced41aa1f7376014c81b949dbe0e3593e732a14a54f2182",
+    "tools/object_status_oracle.py": "498d23161e992550d4cf822c711a0b6e99c8040e64b71f694aa8b21fe4b85b4a",
+    "tests/fixtures/color-init-object.json": "8bf4683954848ab4e8a13386c533589100ad9878699d6e5804c245de5ed502e6",
+    "tests/fixtures/color-lookup-object.json": "5983fa4b107d27dfce76ada6fac076fba08b1dd48d343763f47c6840ee90e829",
+    "tests/fixtures/color-lookup-query.json": "4a2d0579a77c89cea33f66a5788278cd7b1d75cf7a9cd95ab94555396192f79c",
+    "tests/fixtures/object-status.json": "6544cd57b21884c8ef25ad301f3027515918971f9d01344eeccb83b55a65d649",
+    "tests/python/native_color_lookup_objects.py": "bfb0903659d15e48b2afa911d66fee7df0bff1ac33767e7f993f0ed038eea215",
+    "tests/python/native_object_status.py": "174bf6605ca8a5128abd2df88c087cc0e174ea5d9a0f8083025838e1a98bf077",
+    "reports/native-color-object-search-upstream.cpp": "c54c51ac15a7f70cf74de34c2d9bd46c533497330ad0462d496c084a3dab7938",
+    "reports/native-color-object-search-upstream.json": "d2d33babc746749068271826f9a207a255b77b69939a0569f081a0207c061693"
+  },
+  "counts": {
+    "tests/fixtures/color-lookup-object.json": 1176,
+    "tests/fixtures/color-init-object.json": 1176,
+    "tests/fixtures/color-lookup-query.json": 4704,
+    "tests/fixtures/object-status.json": 240
+  },
+  "shared_hunks": {
+    "src-core/gx-python/src/lib.rs": "mod numeric_objects; only",
+    "src-core/gx-python/src/color_table.rs": "mod lut_objects, dynamic lut_values and lut_objects methods only"
+  }
+}

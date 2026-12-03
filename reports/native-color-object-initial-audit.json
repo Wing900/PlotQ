@@ -1,0 +1,9098 @@
+[
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "floats",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "integers",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "numpy",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "complex",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "none",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "string",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "callback",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "-1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "-1"
+        ],
+        [
+          "mul",
+          "1",
+          "-1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "1"
+        ],
+        [
+          "mul",
+          "0.5",
+          "1"
+        ],
+        [
+          "mul",
+          "1",
+          "1"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0.5",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "1.0"
+        ],
+        [
+          "lt",
+          "1",
+          "1.0"
+        ],
+        [
+          "gt",
+          "1",
+          "1.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "probe",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "ne",
+          "0",
+          "0.0"
+        ],
+        [
+          "ne",
+          "1",
+          "1.0"
+        ],
+        [
+          "sub",
+          "0.5",
+          "0"
+        ],
+        [
+          "sub",
+          "1",
+          "0.5"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "lt",
+          "0.5",
+          "0"
+        ],
+        [
+          "mul",
+          "0",
+          "4"
+        ],
+        [
+          "mul",
+          "0.5",
+          "4"
+        ],
+        [
+          "mul",
+          "1",
+          "4"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "0",
+          "0.0"
+        ],
+        [
+          "gt",
+          "0",
+          "0.0"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "gt",
+          "2.0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "0",
+          "2.0"
+        ],
+        [
+          "lt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "gt",
+          "4",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "2.0",
+          "2.8284271247461903"
+        ],
+        [
+          "lt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "gt",
+          "4",
+          "3.4641016151377544"
+        ],
+        [
+          "lt",
+          "4",
+          "4.0"
+        ],
+        [
+          "gt",
+          "4",
+          "4.0"
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan16",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan32",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "snan64",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "nan",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "infinity",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (0,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 0,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object operands cannot broadcast"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "operands could not be broadcast together with shapes (2,) (1,5) "
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 2,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "row",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "row",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "row",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "column",
+      "policy": "ignore"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "column",
+      "policy": "warn"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "kind": "huge",
+      "count": 5,
+      "gamma": "column",
+      "policy": "raise"
+    },
+    "actual": {
+      "error": [
+        "ValueError",
+        "object concatenate requires one-dimensional inputs"
+      ],
+      "warnings": [],
+      "calls": []
+    },
+    "expected": {
+      "error": [
+        "ValueError",
+        "all the input arrays must have same number of dimensions, but the array at index 0 has 1 dimension(s) and the array at index 1 has 2 dimension(s)"
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  }
+]

@@ -7,6 +7,7 @@ mod builder;
 mod composition;
 mod lookup;
 mod lut_stages;
+mod lut_objects;
 mod masked;
 mod masked_stages;
 mod numeric;
@@ -112,7 +113,9 @@ impl ColorTable {
 #[pymethods]
 impl ColorTable {
     #[staticmethod]
-    fn lut_values(value: &Bound<'_, PyAny>) -> PyResult<lut_stages::LutArray> { lut_stages::values(value) }
+    fn lut_values<'py>(value: &Bound<'py, PyAny>) -> PyResult<Bound<'py,PyAny>> { lut_objects::declaration(value) }
+    #[staticmethod]
+    fn lut_objects(value: &Bound<'_,PyAny>) -> PyResult<lut_objects::ObjectLut> {lut_objects::convert(value)}
     #[staticmethod]
     fn lut_positions(py: Python<'_>, count: usize) -> PyResult<lut_stages::LutArray> { lut_stages::positions(py, count) }
     #[staticmethod]

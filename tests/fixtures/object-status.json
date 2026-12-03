@@ -1,0 +1,8578 @@
+[
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 0,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        4,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": []
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          512
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 1,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          512
+        ],
+        [
+          "operand",
+          0,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          512
+        ],
+        [
+          "operand",
+          0,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          512
+        ],
+        [
+          "operand",
+          0,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          512
+        ],
+        [
+          "operand",
+          0,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 0,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          512
+        ],
+        [
+          "operand",
+          8,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          512
+        ],
+        [
+          "operand",
+          8,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          512
+        ],
+        [
+          "operand",
+          8,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        8,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          512
+        ],
+        [
+          "operand",
+          8,
+          512
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        8,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 8,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "operand",
+          8,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          1,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          8,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          512
+        ],
+        [
+          "operand",
+          16,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          512
+        ],
+        [
+          "operand",
+          16,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        16,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          512
+        ],
+        [
+          "operand",
+          16,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "invalid value encountered in subtract"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        16,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          512
+        ],
+        [
+          "operand",
+          16,
+          512
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 16,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "operand",
+          16,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          8,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          16,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          512
+        ],
+        [
+          "operand",
+          24,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "ignore",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "ignore",
+          "over": "ignore",
+          "under": "ignore",
+          "invalid": "ignore"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "warn",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          512
+        ],
+        [
+          "operand",
+          24,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "warn",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "warn",
+          "over": "warn",
+          "under": "warn",
+          "invalid": "warn"
+        }
+      ],
+      "warnings": [
+        [
+          "RuntimeWarning",
+          "divide by zero encountered in subtract"
+        ],
+        [
+          "RuntimeWarning",
+          "invalid value encountered in subtract"
+        ]
+      ],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "raise",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        512,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          512
+        ],
+        [
+          "operand",
+          24,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "raise",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "error": [
+        "FloatingPointError",
+        "divide by zero encountered in subtract"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "call",
+      "failure": true,
+      "round": false,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "error": [
+        "LookupError",
+        "operand stopped"
+      ],
+      "after": [
+        24,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": true,
+      "mutation": false,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        512,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          512
+        ],
+        [
+          "operand",
+          24,
+          512
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          512
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          512
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": true,
+      "reentrant": false
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        24,
+        0,
+        {
+          "divide": "raise",
+          "over": "raise",
+          "under": "raise",
+          "invalid": "raise"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "raise",
+            "over": "raise",
+            "under": "raise",
+            "invalid": "raise"
+          },
+          24,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "spec": {
+      "count": 3,
+      "flags": 24,
+      "policy": "call",
+      "failure": false,
+      "round": false,
+      "mutation": false,
+      "reentrant": true
+    },
+    "expected": {
+      "completed": true,
+      "after": [
+        0,
+        0,
+        {
+          "divide": "call",
+          "over": "call",
+          "under": "call",
+          "invalid": "call"
+        }
+      ],
+      "warnings": [],
+      "calls": [
+        [
+          "operand",
+          0,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "operand",
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "divide by zero",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          24,
+          0
+        ],
+        [
+          "diagnostic",
+          "invalid value",
+          9,
+          {
+            "divide": "call",
+            "over": "call",
+            "under": "call",
+            "invalid": "call"
+          },
+          0,
+          0
+        ]
+      ]
+    }
+  }
+]

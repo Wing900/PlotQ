@@ -27,7 +27,7 @@ fn kernel<T>(apply: impl FnOnce() -> T) -> PyResult<T> {
         .map(|(value, _status)| value)
         .map_err(|error| PyRuntimeError::new_err(error.to_string()))
 }
-type Event = (&'static str, u8, u8);
+pub(super) type Event = (&'static str, u8, u8);
 type ScalarResult<'py> = (Bound<'py, PyAny>, Event);
 fn event(value: OperationEvent) -> Event {
     (
@@ -73,7 +73,7 @@ impl From<Evaluated> for LutArray {
     }
 }
 impl LutArray {
-    fn owned(values: impl Into<Array>) -> Self {
+    pub(super) fn owned(values: impl Into<Array>) -> Self {
         Self {
             values: values.into(),
             event: ("cast", 0, 0),
@@ -85,22 +85,7 @@ impl LutArray {
         if matplotlib_gx_core::numeric::broadcast::shape(left, right).is_some() {
             return Ok(());
         }
-        let shape = |shape: &[usize]| {
-            format!(
-                "({}{})",
-                shape
-                    .iter()
-                    .map(usize::to_string)
-                    .collect::<Vec<_>>()
-                    .join(","),
-                if shape.len() == 1 { "," } else { "" }
-            )
-        };
-        Err(PyValueError::new_err(format!(
-            "operands could not be broadcast together with shapes {} {} ",
-            shape(left),
-            shape(right)
-        )))
+        Err(crate::numeric_array::broadcast_error(left, right))
     }
 }
 pub(super) fn values(value: &Bound<'_, PyAny>) -> PyResult<LutArray> {
@@ -113,6 +98,12 @@ pub(super) fn positions(py: Python<'_>, count: usize) -> PyResult<LutArray> {
 }
 #[pymethods]
 impl LutArray {
+    fn object_dtype(&self) -> bool {
+        false
+    }
+    fn declared_shape(&self) -> Vec<usize> {
+        self.values.real().shape.clone()
+    }
     fn event(&self) -> Event {
         self.event
     }
@@ -254,8 +245,9 @@ impl LutArray {
         self.values = result.values;
         Ok(event(result.event))
     }
-    fn clip(&mut self) -> PyResult<()> {
-        kernel(|| self.values.clip())
+    fn clip(&mut self) -> PyResult<Event> {
+        kernel(|| self.values.clip())?;
+        Ok(("clip", 0, 0))
     }
     fn search(&self, py: Python<'_>, queries: &Self) -> PyResult<LutIndices> {
         let indices = kernel(|| value_stages::searchsorted(&self.values, &queries.values))?
