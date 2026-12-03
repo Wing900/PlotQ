@@ -442,3 +442,18 @@ zero tolerance). Source, binary, wheel and original logs are recorded in
 `native-path-outline-clean-acceptance.json`. This closes linear outline
 construction at the adapter boundary. Arrow/annotation layout, remaining artist
 computation, C7 cutover/deletion and C8/C9 acceptance remain open.
+
+## Native positive finite line validation
+
+`9546eb9` replaces NumPy log-line domain scans with shared storage classification
+and a streaming native reduction. No intermediate masks or transformed points
+are allocated; the existing weak path/revision cache and rejection boundary
+remain unchanged. Clean acceptance passes 1,046 storage cases, invalidation and
+old-scan guards, strict CPU/text Clippy and the eight log product tests.
+
+The product suite exposed an obsolete x-squared rejection expectation, reproduced
+on the preceding `26fe36a` wheel. `cc8074d` updates only that test to require
+accepted x-squared rendering, unknown-command rejection and preserved/recovered
+pixels. It passes on both wheels. The original failing logs and corrected
+acceptance, along with exact build/test identities, are retained in
+`native-log-domain-clean-acceptance.json`. C7/C8/C9 remain incomplete.

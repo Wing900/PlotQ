@@ -1,0 +1,29 @@
+{
+  "implementation_commit": "9546eb98f39ed8738cb72fd9ad38cc1e2b0e424e",
+  "test_commit": "cc8074d78f925e8607038656537177cca1858fdb",
+  "checkout_status": "clean before and after checks",
+  "artifact_note": "Wheel built from clean 9546eb9; cc8074d changes only a regression test, no packaged source. Untouched extracted wheel paired with unchanged gx.13 source facade.",
+  "scope": "Native log-domain component acceptance; whole-frame performance unmeasured.",
+  "checks": {
+    "storage_cases": 1046,
+    "native_and_cache_tests": 2,
+    "log_product_tests": 8,
+    "baseline_corrected_math_test": 1,
+    "clippy": "passed strict CPU/text",
+    "render_build": "passed"
+  },
+  "logs": {
+    "build.log": "\ud83c\udf79 Building a mixed python/rust project\n\ud83d\udc0d Found CPython 3.12 at D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe\n\ud83d\udd17 Found pyo3 bindings\n   Compiling matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n   Compiling matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `release` profile [optimized] target(s) in 1m 20s\n\ud83d\udce6 Built wheel for CPython 3.12 to C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-log-domain/wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl\n",
+    "clippy.log": "   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n    Checking matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n    Checking matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n    Checking matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n    Checking matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.85s\n",
+    "domain.log": "{'storage_cases': 1046}\n..\n----------------------------------------------------------------------\nRan 2 tests in 0.080s\n\nOK\n",
+    "product.log": "....F...\n======================================================================\nFAIL: test_numeric_math_preserves_official_layout_and_rejects_general_math (test_math_log_product.LogContracts.test_numeric_math_preserves_official_layout_and_rejects_general_math)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\python\\test_math_log_product.py\", line 113, in test_numeric_math_preserves_official_layout_and_rejects_general_math\n    with self.assertRaisesRegex(UnsupportedProfileError, 'numeric scientific'):\nAssertionError: UnsupportedProfileError not raised\n\n----------------------------------------------------------------------\nRan 8 tests in 7.754s\n\nFAILED (failures=1)\n",
+    "baseline-math.log": "F\n======================================================================\nFAIL: test_numeric_math_preserves_official_layout_and_rejects_general_math (test_math_log_product.LogContracts.test_numeric_math_preserves_official_layout_and_rejects_general_math)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\tests\\python\\test_math_log_product.py\", line 113, in test_numeric_math_preserves_official_layout_and_rejects_general_math\n    with self.assertRaisesRegex(UnsupportedProfileError, 'numeric scientific'):\nAssertionError: UnsupportedProfileError not raised\n\n----------------------------------------------------------------------\nRan 1 test in 0.645s\n\nFAILED (failures=1)\n",
+    "product-updated.log": "........\n----------------------------------------------------------------------\nRan 8 tests in 7.865s\n\nOK\n",
+    "baseline-math-updated.log": ".\n----------------------------------------------------------------------\nRan 1 test in 0.659s\n\nOK\n"
+  },
+  "artifact_sha256": {
+    "wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl": "d5cccd5df97c9dc8d3f8f8f3e212c6e553cdfba433bcc7448ce94274b173d591",
+    "site/matplotlib_gx/_native.cp312-win_amd64.pyd": "a159fc4b357431cea2ccd29cb24d30c37e86a717284023e9a0a50d94bedc2f89"
+  },
+  "prior_failure": "The x-squared rejection expectation failed on both candidate and preceding 26fe36a wheel. Updated test requires accepted x-squared, rejects an unknown command, and checks accepted frame preservation and recovery."
+}
