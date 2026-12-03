@@ -1,0 +1,140 @@
+{
+  "status": "native resolved scalar arithmetic verified; affine mutation source cutover remains open",
+  "implementation_commit": "49b59306e2e8064a1c946c07656d6126f6499036",
+  "artifact_commit": "ed5f7948b43b7b2dab6939f561168132ee9a09ec",
+  "native_wheel": {
+    "path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "95c89c4ed8c88c659fa27ec139f5ff157c08b2e1c6d217d1792906bcd7e90f67"
+  },
+  "native_extension": {
+    "path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\site\\matplotlib_gx\\_native.cp312-win_amd64.pyd",
+    "sha256": "47c4b291f82b82606064744a56bb07ca257c27a50c446457b3c7b79fd220286d"
+  },
+  "native_extension_identical_to": "49b5930",
+  "source_wheel": {
+    "name": "matplotlib-3.11.2+gx.19-cp312-cp312-win_amd64.whl",
+    "sha256": "e373a423cc83d805e99ad9f773f4a5fc95e3836ac9b22b13f76ce02eb731dd41",
+    "transforms_sha256": "abfcc21204927258128a2d3311501200530599197ec295fe9b1dd7bb8f43f34f"
+  },
+  "import_identity": {
+    "python": "3.12.1 (tags/v3.12.1:2305ca5, Dec  7 2023, 22:03:25) [MSC v.1937 64 bit (AMD64)]",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2+gx.19",
+    "matplotlib_path": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-affine-static-19\\site\\matplotlib\\__init__.py",
+    "provider_path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\site\\matplotlib_gx\\__init__.py",
+    "native_path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\site\\matplotlib_gx\\_native.cp312-win_amd64.pyd",
+    "packaged_providers_matching": 76
+  },
+  "native_build": {
+    "command": "maturin build --release --locked --offline --features render --interpreter <baseline-python> --out <artifact>/wheels",
+    "log": {
+      "path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\build.log",
+      "sha256": "a161666aa20a933c37fefeba425970c3a8b9e752677887da9eb6afa664469721"
+    },
+    "exit_code": 0
+  },
+  "license_bundle": {
+    "path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\license-bundle.json",
+    "sha256": "46141e199ec6449394a013ff7c9b3b0c6965e06d74850d2b37a2212123595e3d"
+  },
+  "checks": {
+    "scalar": {
+      "report": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\49b5930\\oracle.json",
+        "sha256": "a06dbdc29a3a6c2d464daa3eb2746e31fa57ac8c4562a3f91971aa13899bd00d"
+      },
+      "cases": 31952,
+      "differences": 0,
+      "reference": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\reference.json",
+        "sha256": "ee73df48d39acb1606cb1fcf068cce7989c58a9df144619793e995970c0f7ab0"
+      },
+      "artifact_commit": "49b5930",
+      "exit_code": 0,
+      "command": "python tools/numeric_scalar_binary_oracle.py --check <reference> --report <report>"
+    },
+    "rounding": {
+      "report": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\49b5930\\rounding-oracle.json",
+        "sha256": "b7e27263efbe4c5eca1ef857cb565cc35cacdd0545aca0a425a00969339aee23"
+      },
+      "cases": 30000,
+      "differences": 0,
+      "reference": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\rounding-reference.json",
+        "sha256": "16329304e17ef9473eb42c06566fbfed6cc2dacdf7e9a6a39ec41f308b42e949"
+      },
+      "artifact_commit": "49b5930",
+      "exit_code": 0,
+      "command": "python tools/numeric_scalar_binary_oracle.py --rounding-modes --check <reference> --report <report>"
+    },
+    "product-check": {
+      "log": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\49b5930\\product-check.log",
+        "sha256": "5f921acda5f2328fc659bfc8f4e9c1d890adebce140796f5014193ff41614ae5"
+      },
+      "command": "python tests/python/native_affine_rotation_product.py <baseline> --check",
+      "exit_code": 0
+    },
+    "cpu-check": {
+      "log": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\49b5930\\cpu-check.log",
+        "sha256": "07423260fe6ebcf555ea6fa4267836129a41cb02674ea45583345e387ca8e1af"
+      },
+      "command": "cargo check -p matplotlib-gx-python --no-default-features --locked --offline",
+      "exit_code": 0
+    },
+    "clippy": {
+      "log": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\49b5930\\clippy.log",
+        "sha256": "d466defe68798fe4b43a32817ff863fd7ca3694c162b830cf2f932055c4751a3"
+      },
+      "command": "cargo clippy -p matplotlib-gx-python --features render --locked --offline",
+      "exit_code": 0
+    },
+    "contract": {
+      "log": {
+        "path": "C:\\Windows\\Temp\\gx-scalar-binary\\ed5f794\\contract.log",
+        "sha256": "0c28721bf6032d903442d789926fbd9eda6e909d7711f73c522a669a2bf40363"
+      },
+      "command": "python tests/python/native_scalar_binary_contract.py -v",
+      "exit_code": 0
+    }
+  },
+  "counts": {
+    "scalar_comparisons": 31952,
+    "rounding_comparisons": 30000,
+    "abi_tests": 4,
+    "product_frames": 4,
+    "exact_product_pixels": 345600,
+    "native_rotation_calls": 26,
+    "clippy_existing_warnings": 31,
+    "clippy_new_file_warnings": 0
+  },
+  "rejected_candidate": {
+    "commit": "342c4bc",
+    "report": {
+      "path": "C:\\Windows\\Temp\\gx-scalar-binary\\342c4bc\\oracle.json",
+      "sha256": "4d79f5b923a84720dda38bd0876888fc86b469db5a2397b3c61164c14e59a867"
+    },
+    "differences": 297
+  },
+  "source_references": [
+    {
+      "path": "C:\\Windows\\Temp\\gx-scalar-binary\\source-evidence\\scalarmath.c.src",
+      "sha256": "de88e3cb72bae1f44f7e1eab9ec8473ce5a36b3dadec297abf091ac23e3211b3"
+    },
+    {
+      "path": "C:\\Windows\\Temp\\gx-scalar-binary\\source-evidence\\templ_common.h.src",
+      "sha256": "dedc454689bab90b208d4ee949b1138488f69c1cd2a0b284873af4ca6c05375c"
+    }
+  ],
+  "remaining": [
+    "mixed-type scalar/array dispatch and weak operand conversion",
+    "ordered translate/scale/skew source integration",
+    "complete C0-C9 migration and acceptance",
+    "full capability inventory and unresolved marker suites",
+    "5 ms performance proof"
+  ],
+  "validation_scope": "resolved same-dtype scalar leaves; no claim of affine mutation cutover or full source replacement"
+}
