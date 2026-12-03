@@ -47,7 +47,7 @@ pub(super) fn prepare(value: &Bound<'_, PyAny>) -> PyResult<AffineArray> {
         data: value.clone().unbind(),
     })
 }
-fn weak_value<'py>(
+pub(super) fn weak_value<'py>(
     py: Python<'py>,
     value: &Bound<'py, PyAny>,
     storage: Storage,

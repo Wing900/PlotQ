@@ -1,4 +1,7 @@
 //! Colormap table construction from declarations, independent of Python and GPU.
+mod evaluate;
+pub mod stages;
+pub mod value_stages;
 use super::{ColorError, ColorLut, Precision};
 
 /// Explicit sentinel colors; absent under/over entries inherit the end stops.
@@ -28,79 +31,15 @@ pub enum Channel {
 
 /// NumPy linspace-equivalent sample positions, with an exact final endpoint.
 pub fn sample_positions(count: usize, gamma: f64) -> Result<Vec<f64>, ColorError> {
-    let mut positions = Vec::new();
-    positions
-        .try_reserve_exact(count)
-        .map_err(|_| ColorError::Capacity)?;
-    let step = if count > 1 {
-        1. / (count - 1) as f64
-    } else {
-        0.
-    };
-    for i in 0..count {
-        let value = if count > 1 && i + 1 == count {
-            1.
-        } else {
-            i as f64 * step
-        };
-        positions.push(value.powf(gamma));
-    }
-    Ok(positions)
+    Ok(evaluate::positions(count, gamma)?
+        .values
+        .iter()
+        .map(|v| v.float())
+        .collect())
 }
 
 fn channel(count: usize, gamma: f64, channel: &Channel) -> Result<Vec<f64>, ColorError> {
-    let clip = |v: f64| v.clamp(0., 1.);
-    match channel {
-        Channel::Samples(values) => {
-            if values.len() != count && values.len() != 1 {
-                return Err(ColorError::LutShape);
-            }
-            Ok((0..count)
-                .map(|i| clip(values[if values.len() == 1 { 0 } else { i }]))
-                .collect())
-        }
-        Channel::Segments { points, precision } => {
-            if count == 0
-                || points.is_empty()
-                || points[0][0] != 0.
-                || points[points.len() - 1][0] != 1.
-                || points.windows(2).any(|pair| pair[0][0] > pair[1][0])
-            {
-                return Err(ColorError::LutShape);
-            }
-            if count == 1 {
-                return Ok(vec![clip(points[points.len() - 1][1])]);
-            }
-            let positions = sample_positions(count, gamma)?;
-            let extent = (count - 1) as f64;
-            let position_of =
-                |point: &[f64; 3]| precision.round(point[0] * precision.round(extent));
-            let mut values = Vec::new();
-            values
-                .try_reserve_exact(count)
-                .map_err(|_| ColorError::Capacity)?;
-            for (i, position) in positions.into_iter().enumerate() {
-                let value = if i == 0 {
-                    points[0][2]
-                } else if i + 1 == count {
-                    points[points.len() - 1][1]
-                } else {
-                    let x = extent * position;
-                    let right = points.partition_point(|point| position_of(point) < x);
-                    if right == 0 || right >= points.len() {
-                        return Err(ColorError::LutShape);
-                    }
-                    let a = points[right - 1];
-                    let b = points[right];
-                    let distance =
-                        (x - position_of(&a)) / precision.round(position_of(&b) - position_of(&a));
-                    distance * precision.round(b[1] - a[2]) + a[2]
-                };
-                values.push(clip(value));
-            }
-            Ok(values)
-        }
-    }
+    evaluate::channel(count, gamma, channel)
 }
 
 /// Update sentinels in standard order, retaining empty-table alias behavior.
@@ -127,6 +66,10 @@ fn finish(mut rows: Vec<[f64; 4]>, extremes: Option<Extremes>) -> Result<ColorLu
 
 fn blank(count: usize, fill: f64) -> Result<Vec<[f64; 4]>, ColorError> {
     let size = count.checked_add(3).ok_or(ColorError::Capacity)?;
+    allocate_rows(size, fill)
+}
+
+fn allocate_rows(size: usize, fill: f64) -> Result<Vec<[f64; 4]>, ColorError> {
     let mut rows = Vec::new();
     rows.try_reserve_exact(size)
         .map_err(|_| ColorError::Capacity)?;
@@ -172,9 +115,17 @@ impl SegmentedBuilder {
             gamma,
         })
     }
+    /// Allocate an explicitly declared physical shape before channel validation.
+    /// This preserves the source initialization order for counts between -3 and -1.
+    pub fn with_rows(rows: usize, gamma: f64) -> Result<Self, ColorError> {
+        Ok(Self {
+            rows: allocate_rows(rows, 1.)?,
+            gamma,
+        })
+    }
     /// Resolve and store one channel while retaining the other declarations.
     pub fn set_channel(&mut self, index: usize, declaration: &Channel) -> Result<(), ColorError> {
-        let count = self.rows.len() - 3;
+        let count = self.rows.len().saturating_sub(3);
         self.set_channel_at(
             index,
             count,
@@ -194,7 +145,18 @@ impl SegmentedBuilder {
             return Err(ColorError::LutShape);
         }
         let values = channel(count, gamma, declaration)?;
-        let output_count = self.rows.len() - 3;
+        self.set_values(index, &values)
+    }
+    /// Number of regular rows captured when initialization allocated its local LUT.
+    pub fn count(&self) -> usize {
+        self.rows.len().saturating_sub(3)
+    }
+    /// Assign a completed native channel without recomputing its source arithmetic.
+    pub fn set_values(&mut self, index: usize, values: &[f64]) -> Result<(), ColorError> {
+        if index >= 4 {
+            return Err(ColorError::LutShape);
+        }
+        let output_count = self.rows.len().saturating_sub(3);
         if values.len() != output_count && values.len() != 1 {
             return Err(ColorError::LutShape);
         }

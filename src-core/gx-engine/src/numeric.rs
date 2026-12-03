@@ -68,3 +68,6 @@ pub mod complex;
 pub mod complex_log;
 
 pub mod complex_power;
+
+/// Protect a callback-free native kernel with the shared runtime environment.
+pub use matplotlib_gx_numeric_runtime::scoped_kernel::run as scoped_kernel;

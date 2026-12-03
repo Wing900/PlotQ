@@ -1,4 +1,6 @@
 //! Reusable staged operations on owned real color arrays.
+pub mod operations;
+pub mod values;
 use super::{
     indexing::Indices,
     typed::{Buffer, Operation, Scalar, Storage, TypedError},

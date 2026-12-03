@@ -1,0 +1,18 @@
+{
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-color-multi\\wheels-lut-scoped\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "53307efee8183c034de3501ce82008e0827f31b13a00ce59331c0c3a14e1cc90",
+  "lookup_cases": 4704,
+  "initializer_cases": 2116,
+  "static_initializer_cases": 2116,
+  "old_entrypoint_guard": "passed",
+  "environment_cases": 16,
+  "object_reference_cases": 288,
+  "object_product": "pending",
+  "sources": {
+    "python/matplotlib_gx/facade_color_lut.py": "3774bfe3745bb1ae8e8605e4774eea6bd53b7a8ee3b09724cd0c03314dfbb71e",
+    "src-core/gx-python/src/color_table/lut_stages.rs": "0ff0b189651ec3fc27d852cbbdfe53f8257192d4f2356c1a47da5482294ca040",
+    "src-core/gx-engine/src/color/array/values.rs": "c6c017565797c6e33a59ae31f078be68cd543e15edab2d709ba3811d28a1b72a",
+    "tests/fixtures/color-lookup-query.json": "faedda9b97c68d3158037eddbb267450fc58d0e93ccfc83f621752a1d978462c",
+    "tests/fixtures/color-lut-stages.json": "92ae285774684ad4ea6848855dda1246e3f754c79eb3eaecd2e5031aab208b62"
+  }
+}

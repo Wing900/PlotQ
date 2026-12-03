@@ -6,6 +6,7 @@ mod difference;
 mod builder;
 mod composition;
 mod lookup;
+mod lut_stages;
 mod masked;
 mod masked_stages;
 mod numeric;
@@ -110,6 +111,10 @@ impl ColorTable {
 
 #[pymethods]
 impl ColorTable {
+    #[staticmethod]
+    fn lut_values(value: &Bound<'_, PyAny>) -> PyResult<lut_stages::LutArray> { lut_stages::values(value) }
+    #[staticmethod]
+    fn lut_positions(py: Python<'_>, count: usize) -> PyResult<lut_stages::LutArray> { lut_stages::positions(py, count) }
     #[staticmethod]
     fn masked_values(py: Python<'_>, value: &Bound<'_, PyAny>) -> PyResult<masked_stages::MaskedStage> {
         masked_stages::values(py, value)
@@ -257,7 +262,7 @@ impl ColorTable {
     }
 
     #[staticmethod]
-    fn segmented_builder(count: usize, gamma: f64) -> PyResult<builder::ColorTableBuilder> {
+    fn segmented_builder(count: isize, gamma: f64) -> PyResult<builder::ColorTableBuilder> {
         builder::ColorTableBuilder::new(count, gamma)
     }
 

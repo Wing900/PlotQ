@@ -108,6 +108,19 @@ fn read_with_nan_mode(value: &Bound<'_, PyAny>, preserve: bool) -> PyResult<Buff
 }
 
 pub(crate) fn query<'py>(py: Python<'py>, buffer: &Buffer) -> PyResult<Bound<'py, PyAny>> {
+    query_mode(py, buffer, false)
+}
+pub(crate) fn query_preserving_nan<'py>(
+    py: Python<'py>,
+    buffer: &Buffer,
+) -> PyResult<Bound<'py, PyAny>> {
+    query_mode(py, buffer, true)
+}
+fn query_mode<'py>(
+    py: Python<'py>,
+    buffer: &Buffer,
+    preserve: bool,
+) -> PyResult<Bound<'py, PyAny>> {
     macro_rules! query {
         ($convert:expr) => {{
             let values = buffer
@@ -131,8 +144,18 @@ pub(crate) fn query<'py>(py: Python<'py>, buffer: &Buffer) -> PyResult<Bound<'py
         Storage::Unsigned(16) => query!(|v: Scalar| v.integer() as u16),
         Storage::Unsigned(32) => query!(|v: Scalar| v.integer() as u32),
         Storage::Unsigned(64) => query!(|v: Scalar| v.integer() as u64),
-        Storage::Float(Precision::F16) => query!(|v: Scalar| Float16::from_f64(v.float())),
-        Storage::Float(Precision::F32) => query!(|v: Scalar| v.float() as f32),
+        Storage::Float(Precision::F16) => query!(|v: Scalar| if preserve {
+            Float16::from_bits(
+                matplotlib_gx_core::numeric::half_storage::pack_double(v.float().to_bits()).0,
+            )
+        } else {
+            Float16::from_f64(v.float())
+        }),
+        Storage::Float(Precision::F32) => query!(|v: Scalar| if preserve {
+            matplotlib_gx_core::numeric::float_storage::narrow_single_storage(v.float())
+        } else {
+            v.float() as f32
+        }),
         Storage::Float(Precision::F64) => query!(|v: Scalar| v.float()),
         _ => Err(PyValueError::new_err("invalid integer color storage width")),
     }
