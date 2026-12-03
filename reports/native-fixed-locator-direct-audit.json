@@ -1,0 +1,823 @@
+{
+  "status": "pending direct entrypoint audit; differences are unresolved",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "upstream_method_sha256": "16ae1b04fb5031229b230ab331cb47761c350b70698b16897b6bedc7ac1d8b9e",
+  "native_sha256": "7eaee4671de8ce3e2c9c987f18495dac490745b11c2cbfeaf092c12475863384",
+  "provider_sha256": "2791fbc441e3b69005c57c99cd90e19d4b7dd75c94ca56d77e85ce777613beeb",
+  "cases": 132,
+  "differences": 18,
+  "passed": 114,
+  "mismatches": [
+    {
+      "dtype": "complex64",
+      "bins": 2,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000004000000000000080400000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c8420000404000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 2,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "000080400000c8420000004000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "00004040000000000000803f0000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 2,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000004000000000000080400000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c8420000404000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 3,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000004000000000000080400000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c8420000404000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 3,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "000080400000c8420000004000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "00004040000000000000803f0000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 3,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000004000000000000080400000c842",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c8420000404000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 8,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c84200000040000000000000404000000000000080400000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c84200000040000000000000404000000000000080400000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 8,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "000080400000c842000040400000000000000040000000000000803f0000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "000080400000c842000040400000000000000040000000000000803f0000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex64",
+      "bins": 8,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c84200000040000000000000404000000000000080400000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c8",
+        "bytes": "0000803f0000c84200000040000000000000404000000000000080400000c842",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 2,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000000040000000000000000000000000000010400000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f000000000000594000000000000008400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 2,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000001040000000000000594000000000000000400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "00000000000008400000000000000000000000000000f03f0000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 2,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000000040000000000000000000000000000010400000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f000000000000594000000000000008400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 3,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000000040000000000000000000000000000010400000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f000000000000594000000000000008400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 3,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000001040000000000000594000000000000000400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "00000000000008400000000000000000000000000000f03f0000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 3,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "0000000000000040000000000000000000000000000010400000000000005940",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f000000000000594000000000000008400000000000000000",
+        "shape": [
+          2
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 8,
+      "storage": "contiguous",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f0000000000005940000000000000004000000000000000000000000000000840000000000000000000000000000010400000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f0000000000005940000000000000004000000000000000000000000000000840000000000000000000000000000010400000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 8,
+      "storage": "reverse",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "000000000000104000000000000059400000000000000840000000000000000000000000000000400000000000000000000000000000f03f0000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000104000000000000059400000000000000840000000000000000000000000000000400000000000000000000000000000f03f0000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": true,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    },
+    {
+      "dtype": "complex128",
+      "bins": 8,
+      "storage": "readonly",
+      "matches": false,
+      "expected": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f0000000000005940000000000000004000000000000000000000000000000840000000000000000000000000000010400000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": []
+      },
+      "actual": {
+        "dtype": "<c16",
+        "bytes": "000000000000f03f0000000000005940000000000000004000000000000000000000000000000840000000000000000000000000000010400000000000005940",
+        "shape": [
+          4
+        ],
+        "original": false,
+        "shares_source": true,
+        "writable": false,
+        "warnings": [
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ],
+          [
+            "ComplexWarning",
+            "Casting complex values to real discards the imaginary part"
+          ]
+        ]
+      }
+    }
+  ]
+}

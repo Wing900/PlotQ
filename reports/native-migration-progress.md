@@ -905,3 +905,17 @@ All five mixed 2D/3D compositions pass their stability, upload, independent-came
 identity and stale-revision guards. This run uses zero profiling rounds and
 provides no performance result. Empty datalim semantics remain a separate gap;
 full C0-C9 acceptance remains required.
+
+## Pending direct FixedLocator capability audit
+
+`tools/fixed_locator_direct_audit.py` compares the existing native provider with
+isolated official 3.11.2, without patching either implementation. Across 132
+numeric dtype/bin/storage combinations, 114 match and 18 complex subsampling
+cases differ. The bridge currently extracts complex source scalars as f64,
+which discards imaginary components, changes phase selection and emits extra
+ComplexWarnings. No-bin identity remains correct. The direct source method
+must remain pending until typed complex magnitude and diagnostics are preserved;
+object callback behavior also still needs its own contract before activation.
+`native-fixed-locator-direct-audit.json` records concrete expected/actual bytes,
+warning sequences, alias/readonly state and the observed provider/binary hashes.
+This is failing capability evidence, not an accepted direct-entrypoint cutover.
