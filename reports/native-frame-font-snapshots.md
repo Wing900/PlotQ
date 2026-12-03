@@ -25,8 +25,9 @@ A font change invalidates renderer text resources, but preserves the previous
 accepted image. A failed preparation leaves that image and the accepted font
 generation intact. Target replacement retains its existing invalidation rules.
 
-`tests/python/native_frame_font_inputs.py` exercises callbacks before label
-capture, before label parsing and between labels, scientific glyph generations, 3D decorations,
+`tests/python/native_frame_font_inputs.py` exercises callbacks before frame
+capture, before label parsing and between labels, scientific glyph generations,
+3D decorations,
 failed preparation, two nested render targets and unchanged-frame shaping
 cache reuse. Both primary font files are DejaVu Sans variants supported by the
 existing primary-font declaration contract. The old wheel reproduces mixed

@@ -18,8 +18,16 @@ source identities recorded in their own manifests, not subsequent commits.
 ## Current verified integration checkpoint
 
 The latest accepted source facade remains gx.18 (`30aba16`) with the native
-render wheel from `8ad416a`, validated by `f76d2b3` (identical runtime sources).
-The complex fixed-location provider passes 35,016 official comparisons across
+render wheel from `1fee850`. Immutable frame font snapshots pass 59 focused and
+product checks, including 6 font capture/cache/recovery cases, plus CPU-only
+compilation with and without text. Renderer text resources use the captured
+generation; failed font-change frames preserve the accepted image. The new
+receipt field is target-local and does not acknowledge the generic Font domain.
+`native-frame-font-integration-acceptance.json` records the exact wheel, clean
+checkout, prior failing controls and unchanged Clippy warning baseline.
+
+The preceding `8ad416a` complex fixed-location provider, validated by `f76d2b3`
+(identical runtime sources), retains 35,016 official comparisons across
 two process profiles, 3 axis/alias checks, 31 GPU product/lifecycle checks and
 CPU-only compilation. `native-fixed-complex-integration-acceptance.json` records
 its identity and the initial failed candidate. Direct FixedLocator source
