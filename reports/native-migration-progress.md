@@ -547,3 +547,15 @@ entrypoint migrations, typed diagnostic acceptance, incremental reuse and the
 complete callback/pixel matrix remain open. Removing this Python cache is not
 performance evidence; C8 must measure repeated layout requests and account for
 their native dependency reuse. This change does not close all of C7 or C8/C9.
+
+Clean detached `3f7180e` builds both the release native render wheel and the
+gx.16 source wheel successfully; the checkout remains clean. The packaged
+`Axis._update_ticks` AST matches the replacement recipe. Static inspection of
+all packaged native-provider Python files finds no `log_layout_frame` helper
+or attribute assignment/deletion of `_update_ticks`. Source wheel SHA-256 is
+`8f7e88069cb5139990838b0b06a90708b1328ef7283b5f28575cff98bbc53fc2`;
+native wheel SHA-256 is
+`998ab242d71de4dc2675be16d9814da5d3a1219bcdd1d93aa59bc39c6d1c0bdf`.
+`native-axis-static-build.json` records the paired identities, build inputs and
+static package review. Neither artifact was imported or tested in this
+continuation, and no runtime/performance acceptance is claimed.
