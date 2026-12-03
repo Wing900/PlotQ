@@ -1,0 +1,1857 @@
+{
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.4",
+  "cases": [
+    {
+      "name": "module/identity/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000000000000000000f03f000000000000004000000000000008400000000000001040000000000000144000000000000018400000000000001c40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000000000000000000f03f000000000000004000000000000008400000000000001040000000000000144000000000000018400000000000001c40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f000000000000f03f000000000000f03f000000000000f03f000000000000f03f000000000000f03f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f000000000000f03f000000000000f03f000000000000f03f000000000000f03f000000000000f03f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "acf74e15927e68165a62d7d718e774e90000000000000cc00000000000001140000000000000f03f000000000000004000000000000000000000000000000000"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "acf74e15927e68165a62d7d718e774e90000000000000cc00000000000001140000000000000f03f000000000000004000000000000000000000000000000000"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f03f0000000000000040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f03f0000000000000040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f8ff000000000000f87f000000000000f87f000000000000f03f0000000000000000"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f8ff000000000000f87f000000000000f87f000000000000f03f0000000000000000"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "01000000000000000100000000000080a0c8eb85f3cce17fa0c8eb85f3cce1ff"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "01000000000000000100000000000080a0c8eb85f3cce17fa0c8eb85f3cce1ff"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/identity/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/identity/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9",
+          "mask": [
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "path/identity",
+      "expected": {
+        "vertices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "codes": {
+          "shape": [
+            4
+          ],
+          "dtype": "|u1",
+          "bytes": "0102024f"
+        },
+        "interpolation": 3,
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000004c0000000000000004000000000000004400000000000000cc00000000000001e4000000000000022c000000000000029400000000000002dc0"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000004c0000000000000004000000000000004400000000000000cc00000000000001e4000000000000022c000000000000029400000000000002dc0"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c00000000000001040000000000000e0bf000000000000f43f000000000000e0bf000000000000f43f000000000000e0bf000000000000f43f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c00000000000001040000000000000e0bf000000000000f43f000000000000e0bf000000000000f43f000000000000e0bf000000000000f43f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "5a62d7d718e764e95a62d7d718e784690000000000801fc0000000000000febf0000000000000000000000000000e8bf00000000000008c00000000000001040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "5a62d7d718e764e95a62d7d718e784690000000000801fc0000000000000febf0000000000000000000000000000e8bf00000000000008c00000000000001040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000000000000000000e8bf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000000000000000000e8bf"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f0ff000000000000f87f000000000000f87f000000000000f0bf0000000000000a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f0ff000000000000f87f000000000000f87f000000000000f0bf0000000000000a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c00000000000001040000000000000f07f000000000000f07f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c00000000000001040000000000000f07f000000000000f07f"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/general/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/general/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469",
+          "mask": [
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "path/general",
+      "expected": {
+        "vertices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008c000000000000010400000000000000000000000000000e8bf0000000000801fc0000000000000febf5a62d7d718e764e95a62d7d718e78469"
+        },
+        "codes": {
+          "shape": [
+            4
+          ],
+          "dtype": "|u1",
+          "bytes": "0102024f"
+        },
+        "interpolation": 3,
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/f64",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/f16",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000001440000000000000264000000000000026400000000000003d400000000000003140000000000080474000000000000037400000000000405040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000001440000000000000264000000000000026400000000000003d400000000000003140000000000080474000000000000037400000000000405040"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000840000000000000184000000000000018400000000000002e4000000000000018400000000000002e4000000000000018400000000000002e40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/boolean",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "0000000000000840000000000000184000000000000018400000000000002e4000000000000018400000000000002e4000000000000018400000000000002e40"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "5a62d7d718e784e9f03acd0ddf209ae900000000000020400000000000802a400000000000002040000000000000344000000000000008400000000000001840"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/reverse",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "5a62d7d718e784e9f03acd0ddf209ae900000000000020400000000000802a400000000000002040000000000000344000000000000008400000000000001840"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/fortran",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000020400000000000003440"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/one",
+      "expected": {
+        "value": {
+          "shape": [
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000020400000000000003440"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/empty",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/empty_wide",
+      "expected": {
+        "value": {
+          "shape": [
+            0,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": ""
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/empty_1d",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/rank_zero",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not0D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/rank_three",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must be 1D or 2D, not3D",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/bad_columns",
+      "expected": {
+        "error": "ValueError",
+        "message": "vertices must have shape (N, 2), got (2, 3)",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/bad_length",
+      "expected": {
+        "error": "RuntimeError",
+        "message": "Invalid vertices array.",
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f07f000000000000f87f000000000000f87f00000000000010400000000000002440"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/nonfinite",
+      "expected": {
+        "value": {
+          "shape": [
+            3,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000f07f000000000000f07f000000000000f87f000000000000f87f00000000000010400000000000002440"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008400000000000001840000000000000f0ff000000000000f8ff"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/subnormal",
+      "expected": {
+        "value": {
+          "shape": [
+            2,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000008400000000000001840000000000000f0ff000000000000f8ff"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "module/bottom_ignored/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "class/bottom_ignored/masked",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9",
+          "mask": [
+            [
+              false,
+              true
+            ],
+            [
+              true,
+              false
+            ],
+            [
+              false,
+              false
+            ],
+            [
+              true,
+              true
+            ]
+          ]
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "path/bottom_ignored",
+      "expected": {
+        "vertices": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "000000000000084000000000000018400000000000002040000000000000344000000000000020400000000000802a405a62d7d718e784e9f03acd0ddf209ae9"
+        },
+        "codes": {
+          "shape": [
+            4
+          ],
+          "dtype": "|u1",
+          "bytes": "0102024f"
+        },
+        "interpolation": 3,
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/none",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/sequence",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/integer",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/f32",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/complex",
+      "expected": {
+        "error": "ValueError",
+        "message": "Invalid affine transformation matrix",
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/object",
+      "expected": {
+        "error": "ValueError",
+        "message": "Invalid affine transformation matrix",
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/wrong_shape",
+      "expected": {
+        "error": "ValueError",
+        "message": "Invalid affine transformation matrix",
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/unaligned",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "matrix/swapped",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "protocol/array",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": [],
+        "trace": [
+          [
+            "points",
+            "float64",
+            null
+          ],
+          [
+            "matrix",
+            "float64",
+            null
+          ]
+        ]
+      }
+    },
+    {
+      "name": "protocol/getter",
+      "expected": {
+        "value": {
+          "shape": [
+            4,
+            2
+          ],
+          "dtype": "<f8",
+          "bytes": "00000000000000000000000000000000000000000000f03f00000000000000400000000000000cc00000000000001140acf74e15927e68165a62d7d718e774e9"
+        },
+        "warnings": [],
+        "trace": [
+          "get_matrix"
+        ]
+      }
+    }
+  ],
+  "ownership": true,
+  "transforms_sha256": "109bd2c25aa8395cd25c11a94a3ac78a6f0c6da3db04500f486cc3967a6be0e8"
+}
