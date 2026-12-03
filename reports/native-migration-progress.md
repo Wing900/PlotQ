@@ -513,3 +513,12 @@ and parses stub syntax; it imports no native product and executes no tests.
 This is name coverage only, not proof of signature/type-checker or runtime
 acceptance. Library compilation also passes for the current validation source.
 Clean wheel packaging of the new stub modules is recorded separately.
+
+Clean detached `99bb6bd` builds the release render wheel successfully after
+cleaning the workspace crate artifacts and preserving external dependency
+caches. Its checkout is clean before and after the build. Wheel SHA-256:
+`ae348bc9e7125c87ac61c412739b386e5c5e9910aad835f097e510c178e15d0f`.
+All four stub files and `py.typed` are packaged with bytes identical to that
+checkout. `native-current-clean-build.json` records the artifact identities and
+build log. No native import, runtime test or performance measurement was run;
+the validation correction and gx.15 integration remain runtime-unaccepted.

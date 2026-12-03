@@ -1,0 +1,28 @@
+{
+  "status": "clean release render build complete; runtime acceptance pending",
+  "implementation_commit": "99bb6bd4cb54a56fb1ec7955bba261421d3c7a1c",
+  "checkout_status_after": "",
+  "no_tests_started": true,
+  "target_cache": "Own workspace crates cleaned before build; external dependency cache retained",
+  "command": "maturin build --release --features render --offline --target-dir <temporary cargo target> --out <temporary wheels> --interpreter <baseline Python 3.12>",
+  "wheel": {
+    "name": "matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+    "sha256": "ae348bc9e7125c87ac61c412739b386e5c5e9910aad835f097e510c178e15d0f"
+  },
+  "package_entries": {
+    "matplotlib_gx/_native.cp312-win_amd64.pyd": "aa9e608057b604f316e49311bb2304df45fd059b2f14955dcf1f22bb70f0810e",
+    "matplotlib_gx/_native.pyi": "1d4d7cfaf398700c673b95764d207437226b52cb2b29a805edfc79f532c49a9b",
+    "matplotlib_gx/_native_color.pyi": "8d66e78b1e5a0936f42065e44ec999221fff47138b9b3594c0b3f9ee7f7c1a4f",
+    "matplotlib_gx/_native_geometry.pyi": "89d91d08b6a8cbdebcafa523e12f0d88161c1141e1db6b225e4983dd594e3e1a",
+    "matplotlib_gx/_native_text.pyi": "aceb35386b38056acb2ea2998b76136598dcad048d7278b585cb4a889f4ccd98",
+    "matplotlib_gx/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "packaged_stub_bytes_match_checkout": {
+    "matplotlib_gx/_native.pyi": true,
+    "matplotlib_gx/_native_color.pyi": true,
+    "matplotlib_gx/_native_geometry.pyi": true,
+    "matplotlib_gx/_native_text.pyi": true,
+    "matplotlib_gx/py.typed": true
+  },
+  "build_log": "\ud83c\udf79 Building a mixed python/rust project\n\ud83d\udc0d Found CPython 3.12 at D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX\\.venv-baseline\\Scripts\\python.exe\n\ud83d\udd17 Found pyo3 bindings\n   Compiling matplotlib-gx-numeric-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-numeric-runtime)\n   Compiling matplotlib-gx-locale-runtime v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-locale-runtime)\n   Compiling matplotlib-gx-python-text v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python-text)\n   Compiling matplotlib-gx-core v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-engine)\n   Compiling matplotlib-gx-python v0.1.0 (D:\\project_2\\matplotlib-GX-dev\\matplotlib-GX-verify\\src-core\\gx-python)\n    Finished `release` profile [optimized] target(s) in 1m 20s\n\ud83d\udce6 Built wheel for CPython 3.12 to C:/Users/\u66fe\u827a\u5f6c/AppData/Local/Temp/gx-current-native-build/wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl\n"
+}
