@@ -3,6 +3,7 @@ import locale
 import numpy as np
 from matplotlib import ticker, rcParams, _api
 from .frontend.figure_authority import authority
+from .facade_axis_ticks import update_ticks  # Compatibility for direct provider callers.
 
 
 def _session(axis):
@@ -197,35 +198,3 @@ def minor_locations(axis):
             view=transform.transform(axis.get_view_interval())))['indices']
         minor = minor[indices]
     return minor
-
-
-def update_ticks(axis):
-    groups = []
-    for which, parameters, locations, get_ticks in (
-            (axis.major, axis._major_tick_kw, axis.get_majorticklocs, axis.get_major_ticks),
-            (axis.minor, axis._minor_tick_kw, axis.get_minorticklocs, axis.get_minor_ticks)):
-        if (axis._tick_group_visible(parameters)
-                and not isinstance(which.locator, ticker.NullLocator)):
-            locs = locations()
-            labels = format_ticks(axis, which.formatter, locs)
-            ticks = get_ticks(len(locs))
-            for tick, loc, label in zip(ticks, locs, labels):
-                tick.update_position(loc)
-                tick.label1.set_text(label)
-                tick.label2.set_text(label)
-            groups.extend(ticks)
-    if not groups:
-        return []
-    view = _session(axis).query_tick_selection(dict(operation='interval',
-        view=tuple(axis.get_view_interval()), automargin3d=hasattr(axis, 'axes')
-        and axis.axes.name == '3d' and rcParams['axes3d.automargin']))['view']
-    interval = axis.get_transform().transform(view)
-    transformed = []
-    for tick in groups:
-        try:
-            transformed.append(axis.get_transform().transform(tick.get_loc()))
-        except AssertionError:
-            transformed.append(None)
-    indices = _session(axis).query_tick_selection(dict(operation='visible',
-        view=interval, locations=transformed))['indices']
-    return [groups[index] for index in indices]

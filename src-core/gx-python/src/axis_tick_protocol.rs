@@ -20,6 +20,10 @@ pub(crate) fn query<'py>(py: Python<'py>, d: &Bound<'py, PyDict>) -> PyResult<Bo
                 tick_selection::distinct_minor_indices(&minor, &major, view),
             )?;
         }
+        "contains" => {
+            let location: f64 = required(d, "location")?.extract()?;
+            result.set_item("contains", tick_selection::contains_close(view, location))?;
+        }
         "visible" => {
             let locations: Vec<Option<f64>> = required(d, "locations")?.extract()?;
             let indices = locations

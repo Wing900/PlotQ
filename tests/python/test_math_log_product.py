@@ -1,18 +1,29 @@
 """M5 real-wheel positive log geometry, ownership, layout and update gates."""
 import sys
 import unittest
-from contextlib import nullcontext
 from unittest.mock import patch
 import numpy as np
 import matplotlib
 matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.axis import Axis
 from matplotlib.ticker import LogLocator, LogFormatterSciNotation
 from matplotlib_gx.frontend.errors import UnsupportedProfileError
 
 
 class LogContracts(unittest.TestCase):
+    def draw_without_axis_overrides(self, figure):
+        original = Axis._update_ticks
+        visited = []
+        def update(axis):
+            self.assertNotIn('_update_ticks', vars(axis))
+            visited.append(axis)
+            return original(axis)
+        with patch.object(Axis, '_update_ticks', update):
+            figure.canvas.draw()
+        self.assertTrue(visited)
+
     def tearDown(self):
         plt.close('all')
         self.assertFalse('matplotlib.backends.backend_agg' in sys.modules, 'product imported Agg')
@@ -71,8 +82,7 @@ class LogContracts(unittest.TestCase):
             np.testing.assert_allclose(ax.xaxis.get_minor_locator().tick_values(*ax.get_xlim()),
                                        LogLocator(base=base, subs=[1., 1.5]).tick_values(*ax.get_xlim()))
             cached = fig.canvas.buffer_rgba().copy()
-            with patch('matplotlib_gx.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
-                fig.canvas.draw()
+            self.draw_without_axis_overrides(fig)
             np.testing.assert_array_equal(cached, fig.canvas.buffer_rgba())
             plt.close(fig)
 
@@ -120,14 +130,13 @@ class LogContracts(unittest.TestCase):
         np.testing.assert_array_equal(fig.canvas.buffer_rgba(), accepted)
         supported.remove()
 
-    def test_builtin_layout_transaction_matches_uncached_and_restores_on_error(self):
+    def test_builtin_layout_updates_without_axis_overrides_and_recovers(self):
         fig, ax = plt.subplots()
         ax.loglog([1., 10., 100.], [1., 4., 16.])
         for left in (.5, 2., 4.):
             ax.set_xlim(left, 120.)
             fig.canvas.draw(); cached = fig.canvas.buffer_rgba().copy()
-            with patch('matplotlib_gx.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
-                fig.canvas.draw()
+            self.draw_without_axis_overrides(fig)
             np.testing.assert_array_equal(cached, fig.canvas.buffer_rgba())
         ax.xaxis.get_major_ticks()[0].label1.set_fontweight('bold')
         # Make the modified first tick visible.

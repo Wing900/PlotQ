@@ -522,3 +522,28 @@ All four stub files and `py.typed` are packaged with bytes identical to that
 checkout. `native-current-clean-build.json` records the artifact identities and
 build log. No native import, runtime test or performance measurement was run;
 the validation correction and gx.15 integration remain runtime-unaccepted.
+
+## Axis tick publication source cutover (candidate)
+
+The gx.16 source recipe replaces `Axis._update_ticks` with the dedicated
+`facade_axis_ticks` adapter. The adapter calls the public major/minor locator
+getters and formatter methods at their original phase boundaries, publishes
+tick positions and text, and delegates draw-interval/visibility arithmetic to
+the native Figure selection service. Minor state is read after major callbacks.
+Each transformed location is consumed before the next transform call, so a
+callback can reuse output storage without retroactively changing earlier
+selection. A scalar `contains` request avoids the optional-value sentinel of
+the separate batch selection interface.
+
+The product's `log_layout_frame` cache and all per-frame assignment/deletion of
+`axis._update_ticks` are removed. Axis and title layout now use the statically
+assembled entrypoint. Existing log contract guards were adjusted to observe
+the absence of an instance override during the draw; they were not run under
+the current no-tests instruction. The old direct provider name forwards to the
+same implementation and contains no alternate solver.
+
+Location generation has a separate pending source recipe. Formatter/locator
+entrypoint migrations, typed diagnostic acceptance, incremental reuse and the
+complete callback/pixel matrix remain open. Removing this Python cache is not
+performance evidence; C8 must measure repeated layout requests and account for
+their native dependency reuse. This change does not close all of C7 or C8/C9.

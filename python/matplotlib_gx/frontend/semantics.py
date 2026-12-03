@@ -24,7 +24,7 @@ from .artists.axesimage import profile as image_profile, ranges as image_ranges,
 from .artists.quadmesh import profile as grid_profile, ranges as grid_ranges, _GridAdapter
 from matplotlib.quiver import Quiver
 from .artists.quiver import profile as quiver_profile, _QuiverAdapter
-from .axis_layout import prepare_axis, log_layout_frame
+from .axis_layout import prepare_axis
 from .scales import validate_axes, validate_line, line_affine
 
 
@@ -221,11 +221,10 @@ def describe_axes(ax, renderer, adapters, session):
     ax.apply_aspect(locator(ax, renderer) if locator else None)
     axis_ticks = {}
     if ax.axison:
-        with log_layout_frame(ax):
-            for axis in (ax.xaxis, ax.yaxis):
-                if axis.get_visible():
-                    axis_ticks[axis] = prepare_axis(axis, renderer)
-            ax._update_title_position(renderer)
+        for axis in (ax.xaxis, ax.yaxis):
+            if axis.get_visible():
+                axis_ticks[axis] = prepare_axis(axis, renderer)
+        ax._update_title_position(renderer)
     if ax.axison and ax.get_frame_on() and ax.patch.get_visible() and ax.patch.get_fill():
         if type(ax.patch) is not Rectangle:
             raise UnsupportedProfileError("GX requires rectangular Axes background")

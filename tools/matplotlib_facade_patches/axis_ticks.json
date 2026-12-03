@@ -1,0 +1,6 @@
+{
+  "file": "matplotlib/axis.py",
+  "methods": {
+    "Axis._update_ticks": "from matplotlib_gx.facade_axis_ticks import update_ticks\nreturn update_ticks(self)"
+  }
+}

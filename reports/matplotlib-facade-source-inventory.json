@@ -190,6 +190,11 @@
           "end_line": 1316,
           "source_sha256": "12fd330de248f8abb3a12db8b8f3c1dcde0f06d31a1d2eca2c295e2d167e9264"
         },
+        "Axis._update_ticks": {
+          "line": 1335,
+          "end_line": 1400,
+          "source_sha256": "122a695355d09d27b4a2e7c22c8429ae9af08857a2fb27e4ac4b9d3b2e442d8e"
+        },
         "Axis._get_ticklabel_bboxes": {
           "line": 1402,
           "end_line": 1409,

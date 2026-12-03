@@ -28,7 +28,7 @@ TARGETS = {
     },
     'matplotlib/figure.py': {'FigureBase': ['__init__']},
     'matplotlib/axis.py': {
-        'Axis': ['_set_lim', '_get_ticklabel_bboxes'],
+        'Axis': ['_set_lim', '_get_ticklabel_bboxes', '_update_ticks'],
         'XAxis': ['_update_label_position', '_update_offset_text_position'],
         'YAxis': ['_update_label_position', '_update_offset_text_position'],
     },
