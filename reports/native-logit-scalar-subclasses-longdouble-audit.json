@@ -1,0 +1,920 @@
+{
+  "cases": 2490,
+  "differences": [
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      },
+      "actual": {
+        "dtype": "clongdouble",
+        "raw": "(nan+0j)",
+        "behavior": "real",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f0000000000000000"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "complex",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 0,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 3,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 4,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 5,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 6,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 7,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 8,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    },
+    {
+      "expected": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert longdouble NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      },
+      "actual": {
+        "dtype": "longdouble",
+        "raw": "nan",
+        "behavior": "real",
+        "fail_at": 9,
+        "trace": [
+          "rsub",
+          "rmul"
+        ],
+        "error": [
+          "ValueError",
+          "cannot convert float NaN to integer"
+        ],
+        "identity": false,
+        "warnings": [],
+        "labelled": [],
+        "locs": "000000000000f87f"
+      }
+    }
+  ],
+  "accepted": false,
+  "fixture_sha256": "aa871ac3ca68a392df9343fcb91c2bec9230da60ae75ff08ede7798708e79591",
+  "native_sha256": "a3901771bfc110b38cd7952ff9a2be176eb0d9946ce5a1514720de1e74ccf1c2"
+}

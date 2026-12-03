@@ -46,6 +46,13 @@ fn item(input: &Bound<'_, PyAny>) -> PyResult<Item> {
     }
     match input.getattr("dtype") {
         Ok(dtype) => {
+            if !input.get_type().is(dtype.getattr("type")?) {
+                return Ok(Item {
+                    result: super::complex_extension::ideal(input),
+                    diagnostics: Vec::new(),
+                    continuation: None,
+                });
+            }
             if dtype.getattr("kind")?.extract::<String>()? == "c" {
                 let outcome = super::logit_complex_scalar::ideal(input, true)?;
                 return Ok(Item {

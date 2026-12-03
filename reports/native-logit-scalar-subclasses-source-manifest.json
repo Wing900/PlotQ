@@ -1,0 +1,9 @@
+{
+  "files": {
+    "src-core/gx-python/src/formatter_protocol/complex_extension.rs": "e50befe5ce7afab88f9efd344407f109bf51fb961ea63aa06a58be24af1d4920",
+    "src-core/gx-python/src/formatter_protocol/logit_checkpoint.rs": "0fc6bd7bc2a16f5705afa4da5c10ce887f8d83b3ce04f16a9ed5c2d9ade11c05"
+  },
+  "wheel": "C:\\Users\\\u66fe\u827a\u5f6c\\AppData\\Local\\Temp\\gx-formatter-domain\\scalar-subclass-all-wheels\\matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl",
+  "wheel_sha256": "be8ff87159e3c8247e56949366edd0de72585612a587bf5545a77730d759f53c",
+  "native_sha256": "93a7df15e749ce3333bfa5ce217f299a9fd62d94ff1caab08bb546dbb6bcd173"
+}

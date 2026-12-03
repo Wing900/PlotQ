@@ -23,8 +23,10 @@ fn scalar(source: &Bound<'_, PyAny>) -> PyResult<(f64, f64, Precision, bool)> {
     let bytes: usize = dtype.getattr("itemsize")?.extract()?;
     let precision = if bytes == 8 && kind == 'c' || bytes == 4 && kind == 'f' {
         Precision::F32
-    } else if bytes == 2 && kind == 'f' {
+    } else if (bytes == 2 && kind == 'f') || (bytes == 1 && matches!(kind, 'i' | 'u' | 'b')) {
         Precision::F16
+    } else if bytes == 2 && matches!(kind, 'i' | 'u') {
+        Precision::F32
     } else {
         Precision::F64
     };
@@ -82,14 +84,16 @@ fn decade(source: &Bound<'_, PyAny>) -> PyResult<bool> {
     stage.result.map_err(super::error)
 }
 
-fn integer_round(raw: f64) -> PyResult<f64> {
+fn integer_round(raw: f64, kind: &str) -> PyResult<f64> {
     if raw.is_nan() {
-        return Err(PyValueError::new_err("cannot convert float NaN to integer"));
+        return Err(PyValueError::new_err(format!(
+            "cannot convert {kind} NaN to integer"
+        )));
     }
     if raw.is_infinite() {
-        return Err(PyOverflowError::new_err(
-            "cannot convert float infinity to integer",
-        ));
+        return Err(PyOverflowError::new_err(format!(
+            "cannot convert {kind} infinity to integer"
+        )));
     }
     Ok(raw.round_ties_even())
 }
@@ -105,19 +109,50 @@ pub(super) fn ideal(source: &Bound<'_, PyAny>) -> PyResult<bool> {
         return Ok(true);
     }
     let doubled = operator.call_method1("mul", (2_i32, source))?;
+    // Class identity does not invoke a user object's dtype property merely to
+    // decide whether round belongs to its explicit extension protocol.
+    let numpy = py.import("numpy")?;
+    let mut builtin_numpy_float = false;
+    for name in [
+        "float16",
+        "float32",
+        "float64",
+        "longdouble",
+        "int8",
+        "int16",
+        "int32",
+        "int64",
+        "uint8",
+        "uint16",
+        "uint32",
+        "uint64",
+    ] {
+        builtin_numpy_float |= doubled.get_type().is(numpy.getattr(name)?);
+    }
     // The source calls round before math.isclose converts its first operand.
-    let (rounded, rounded_object) = if doubled.get_type().is(py.get_type::<PyFloat>()) {
-        (Some(integer_round(doubled.extract()?)?), None)
-    } else if doubled.get_type().is(py.get_type::<PyComplex>()) {
-        return Err(PyTypeError::new_err(
-            "type complex doesn't define __round__ method",
-        ));
-    } else {
-        (
-            None,
-            Some(py.import("builtins")?.call_method1("round", (&doubled,))?),
-        )
-    };
+    let (rounded, rounded_object) =
+        if doubled.get_type().is(py.get_type::<PyFloat>()) || builtin_numpy_float {
+            (
+                Some(integer_round(
+                    doubled.extract()?,
+                    if doubled.get_type().is(numpy.getattr("longdouble")?) {
+                        "longdouble"
+                    } else {
+                        "float"
+                    },
+                )?),
+                None,
+            )
+        } else if doubled.get_type().is(py.get_type::<PyComplex>()) {
+            return Err(PyTypeError::new_err(
+                "type complex doesn't define __round__ method",
+            ));
+        } else {
+            (
+                None,
+                Some(py.import("builtins")?.call_method1("round", (&doubled,))?),
+            )
+        };
     let raw: f64 = doubled.extract()?;
     let rounded = match (rounded, rounded_object) {
         (Some(value), _) => value,
@@ -144,5 +179,13 @@ pub(super) fn ideal(source: &Bound<'_, PyAny>) -> PyResult<bool> {
             ),
         )?;
     }
-    Ok(integer_round(real)? == 1.)
+    let long = second
+        .get_type()
+        .is_subclass(numpy.getattr("longdouble")?.cast::<pyo3::types::PyType>()?)?
+        || second.get_type().is_subclass(
+            numpy
+                .getattr("clongdouble")?
+                .cast::<pyo3::types::PyType>()?,
+        )?;
+    Ok(integer_round(real, if long { "longdouble" } else { "float" })? == 1.)
 }

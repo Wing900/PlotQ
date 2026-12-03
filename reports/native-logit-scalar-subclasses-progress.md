@@ -1,0 +1,11 @@
+# NumPy scalar subclass dtype and operator dispatch
+
+NumPy scalar subclasses now enter the explicit operator protocol rather than bypassing user methods through the raw scalar loop. Exact built-in NumPy scalar classes continue through the existing native fast path. Their class identity is compared with the declared dtype's scalar class; no second scalar reader or cache is introduced.
+
+The shared extension adapter preserves real-valued absolute-result precision: integer widths of 8 and 16 bits select the source float16 and float32 logarithm loops, respectively; wider integers select float64. Built-in round leaves are recognized by exact class identity, avoiding an extra read of a user object's dtype property. Custom round and float conversion remain explicit callbacks in their original order. Platform longdouble integer-conversion errors retain the source type-specific wording.
+
+The independent fixture contains 2,490 cases over complex64/128/clongdouble, float16/32/64/longdouble, all signed integer widths and all unsigned integer widths. It covers zero, powers, nonideal values, NaNs where representable, integer endpoints, ordinary-real/subclass arithmetic results, and sentinel failures at callback positions. An early harness's accidental self-recursive float conversion was corrected to call the base scalar conversion before the accepted fixture was frozen; no recursive callback equivalence is claimed. The retained initial fast-path audit has 2,490 differences. A later 24-difference audit isolates the longdouble exception wording, subsequently corrected.
+
+All 2,490 cases pass on the unmodified `scalar-subclass-all-wheels` binary. The same binary passes 150 Python complex-subclass callback regressions and 6,352 standard-source cases, including virtual dispatch and an actual Agg draw. CPU strict Clippy passes. Exact product and wheel identities are in `native-logit-scalar-subclasses-source-manifest.json`; every accepted comparison report pins its fixture and native binary.
+
+This batch retains the gx.14 pending recipe. The fixture covers conventional real-valued absolute results and declared scalar storage on the pinned Windows environment. Arbitrary user absolute-result types and ndarray `__array_ufunc__` chains remain separate support-closure work, with the existing 240-case extension failure audit retained.
