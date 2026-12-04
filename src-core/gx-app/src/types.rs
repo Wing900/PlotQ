@@ -2,19 +2,56 @@ use std::fmt;
 
 /// A validation, window or rendering failure, returned to the application's caller.
 #[derive(Debug)]
-pub struct AppError(pub(crate) String);
+pub struct AppError {
+    kind: AppErrorKind,
+    message: String,
+}
+/// Stable error categories; Display retains details from the failed operation.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub enum AppErrorKind {
+    /// Invalid geometry, size, indices or camera parameters.
+    InvalidInput,
+    /// Foreign, deleted or incorrectly typed object handle.
+    InvalidHandle,
+    /// A requested feature is outside the primitive's supported domain.
+    Unsupported,
+    /// Window, font service, renderer or device failure.
+    Backend,
+    /// An error explicitly constructed by application code.
+    Application,
+}
 impl AppError {
     pub(crate) fn backend(error: impl fmt::Display) -> Self {
-        Self(error.to_string())
+        Self::categorized(AppErrorKind::Backend, error)
+    }
+    pub(crate) fn input(error: impl fmt::Display) -> Self {
+        Self::categorized(AppErrorKind::InvalidInput, error)
+    }
+    pub(crate) fn handle(error: impl fmt::Display) -> Self {
+        Self::categorized(AppErrorKind::InvalidHandle, error)
+    }
+    pub(crate) fn unsupported(error: impl fmt::Display) -> Self {
+        Self::categorized(AppErrorKind::Unsupported, error)
+    }
+    fn categorized(kind: AppErrorKind, error: impl fmt::Display) -> Self {
+        Self {
+            kind,
+            message: error.to_string(),
+        }
+    }
+    /// Inspect the category without parsing the diagnostic text.
+    pub fn kind(&self) -> AppErrorKind {
+        self.kind
     }
     /// Construct an application error, for example from a simulation failure.
     pub fn new(message: impl Into<String>) -> Self {
-        Self(message.into())
+        Self::categorized(AppErrorKind::Application, message.into())
     }
 }
 impl fmt::Display for AppError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        self.0.fmt(f)
+        self.message.fmt(f)
     }
 }
 impl std::error::Error for AppError {}
@@ -62,14 +99,38 @@ pub(crate) struct Identity {
 /// Any object identity, accepted by visibility updates.
 #[derive(Clone, Copy, Debug)]
 pub struct ObjectId(pub(crate) Identity);
-handles!(LineId, ScatterId, FillId, TextId, ImageId);
+handles!(
+    LineId,
+    ScatterId,
+    FillId,
+    TextId,
+    ImageId,
+    PathId,
+    RectId,
+    Line3dId,
+    Scatter3dId,
+    Mesh3dId
+);
 /// An object with a uniform color. Images are deliberately excluded.
 #[derive(Clone, Copy, Debug)]
 pub struct ColoredId(pub(crate) Identity);
 macro_rules! colored { ($($name:ident),+) => {$(
     impl From<$name> for ColoredId { fn from(id: $name) -> Self { Self(id.0) } }
 )+}; }
-colored!(LineId, ScatterId, FillId, TextId);
+colored!(
+    LineId,
+    ScatterId,
+    FillId,
+    TextId,
+    PathId,
+    RectId,
+    Line3dId,
+    Scatter3dId,
+    Mesh3dId
+);
+
+pub use matplotlib_gx_core::model::PathCommand;
+pub use matplotlib_gx_core::solve::camera3d::{Camera3dRequest, Projection3d};
 
 /// A line's fixed logical-pixel width and color.
 #[derive(Clone, Copy, Debug)]
@@ -129,7 +190,7 @@ impl LineStyle {
                 self.appearance.join,
                 self.appearance.miter_limit,
             )
-            .map_err(AppError::backend)?,
+            .map_err(AppError::input)?,
         );
         Ok(self)
     }
@@ -145,7 +206,7 @@ impl LineStyle {
                     self.appearance.join,
                     self.appearance.miter_limit,
                 )
-                .map_err(AppError::backend)
+                .map_err(AppError::input)
             })
             .transpose()
     }
@@ -193,6 +254,17 @@ impl Default for FillStyle {
         }
     }
 }
+impl FillStyle {
+    /// Opaque black fill, shared by polygons, rectangles and meshes.
+    pub fn new() -> Self {
+        Self::default()
+    }
+    /// Set straight RGBA8; 3D meshes currently require opaque alpha.
+    pub fn color(mut self, color: Color) -> Self {
+        self.color = color;
+        self
+    }
+}
 /// Single-line text. Position is the left end of the baseline in the chosen space.
 #[derive(Clone, Copy, Debug)]
 pub struct TextStyle {
@@ -220,7 +292,7 @@ impl ClipRect {
     /// Construct from opposite corners; reversed edges are normalized and empty clips are legal.
     pub fn new(x0: f64, y0: f64, x1: f64, y1: f64) -> Result<Self, AppError> {
         if ![x0, y0, x1, y1].iter().all(|v| v.is_finite()) {
-            return Err(AppError::new("clip edges must be finite"));
+            return Err(AppError::input("clip edges must be finite"));
         }
         Ok(Self {
             min: [x0.min(x1), y0.min(y1)],
@@ -238,7 +310,7 @@ impl ClipRect {
             self.max[0] * scale,
             f64::from(height) - self.min[1] * scale,
         )
-        .map_err(AppError::backend)
+        .map_err(AppError::input)
     }
 }
 
@@ -267,7 +339,7 @@ impl View {
         {
             Ok(self)
         } else {
-            Err(AppError::new(
+            Err(AppError::input(
                 "view requires finite center and positive finite height",
             ))
         }

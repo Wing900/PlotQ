@@ -68,10 +68,10 @@ impl App {
     {
         self.view.validate()?;
         if self.background.0[3] != 255 {
-            return Err(AppError::new("window background must be opaque"));
+            return Err(AppError::input("window background must be opaque"));
         }
         if self.size.contains(&0) {
-            return Err(AppError::new("window dimensions must be positive"));
+            return Err(AppError::input("window dimensions must be positive"));
         }
         let events = EventLoop::new().map_err(AppError::backend)?;
         let scene = Scene::new()?;
@@ -154,7 +154,7 @@ where
         let setup = self
             .setup
             .take()
-            .ok_or_else(|| AppError::new("setup already consumed"))?;
+            .ok_or_else(|| AppError::input("setup already consumed"))?;
         self.state = Some(setup(&mut InitCtx {
             scene: &mut self.scene,
         })?);
@@ -185,7 +185,7 @@ where
         let state = self
             .state
             .as_mut()
-            .ok_or_else(|| AppError::new("missing application state"))?;
+            .ok_or_else(|| AppError::input("missing application state"))?;
         (self.update)(
             state,
             &mut FrameCtx {
@@ -203,7 +203,7 @@ where
         self.input.clear_frame();
         self.scene.draw(
             &mut output.renderer,
-            &mut output.surface,
+            Some(&mut output.surface),
             &mut self.service,
             self.app.view,
             [size.width, size.height],

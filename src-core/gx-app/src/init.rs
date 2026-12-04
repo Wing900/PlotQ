@@ -36,7 +36,7 @@ impl InitCtx<'_> {
         validate_points(points)?;
         crate::context::nonnegative(style.size)?;
         if !(style.size * style.size).is_finite() {
-            return Err(AppError::new("scatter diameter too large"));
+            return Err(AppError::input("scatter diameter too large"));
         }
         let handle = self
             .scene
@@ -94,12 +94,12 @@ impl InitCtx<'_> {
         validate_points(&[position])?;
         crate::context::validate_text(content)?;
         if !style.size.is_finite() || style.size <= 0. {
-            return Err(AppError::new("font size must be positive and finite"));
+            return Err(AppError::input("font size must be positive and finite"));
         }
         let slot = self.scene.text_count;
         let next = slot
             .checked_add(1)
-            .ok_or_else(|| AppError::new("too many text objects"))?;
+            .ok_or_else(|| AppError::input("too many text objects"))?;
         let id = self
             .scene
             .push(Kind::Text {
@@ -124,12 +124,12 @@ impl InitCtx<'_> {
             .checked_mul(height as usize)
             .and_then(|v| v.checked_mul(4))
             .filter(|v| *v > 0 && *v <= 256 * 1024 * 1024)
-            .ok_or_else(|| AppError::new("invalid image dimensions or image exceeds 256 MiB"))?;
+            .ok_or_else(|| AppError::input("invalid image dimensions or image exceeds 256 MiB"))?;
         if pixels.len() != length {
-            return Err(AppError::new("image byte length mismatch"));
+            return Err(AppError::input("image byte length mismatch"));
         }
         let lut = LutSpec::from_packed(2, vec![0; 20])
-            .ok_or_else(|| AppError::new("invalid internal image LUT"))?;
+            .ok_or_else(|| AppError::input("invalid internal image LUT"))?;
         let handle = self
             .scene
             .images

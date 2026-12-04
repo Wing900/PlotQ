@@ -19,6 +19,15 @@ use std::sync::{
 };
 
 pub(crate) enum Kind {
+    Path {
+        model: gx::model::Path2D,
+        style: LineStyle,
+    },
+    Rect {
+        corners: [[f64; 2]; 2],
+        color: Color,
+    },
+    Three(Box<crate::native3d::Object3d>),
     Line {
         model: Line2D,
         style: LineStyle,
@@ -59,6 +68,8 @@ pub(crate) struct Scene {
     next_index: usize,
     order_dirty: bool,
     removed_lines: Vec<gx::model::LineId>,
+    removed_paths: Vec<gx::model::PathId>,
+    pub native: crate::native3d::Native3d,
     pub markers: MarkerScene,
     pub fills: FillScene,
     pub images: ImageScene,
@@ -71,13 +82,15 @@ impl Scene {
         static OWNERS: AtomicU64 = AtomicU64::new(1);
         let owner = OWNERS
             .try_update(Ordering::Relaxed, Ordering::Relaxed, |v| v.checked_add(1))
-            .map_err(|_| AppError::new("canvas identity exhausted"))?;
+            .map_err(|_| AppError::input("canvas identity exhausted"))?;
         Ok(Self {
             owner,
             nodes: BTreeMap::new(),
             next_index: 0,
             order_dirty: false,
             removed_lines: Vec::new(),
+            removed_paths: Vec::new(),
+            native: Default::default(),
             markers: MarkerScene::new(),
             fills: FillScene::new(),
             images: ImageScene::new(),
@@ -98,7 +111,7 @@ impl Scene {
         self.next_index = self
             .next_index
             .checked_add(1)
-            .ok_or_else(|| AppError::new("object ID exhausted"))?;
+            .ok_or_else(|| AppError::input("object ID exhausted"))?;
         self.nodes.insert(
             id.index,
             Node {
@@ -114,11 +127,11 @@ impl Scene {
     }
     pub fn node_mut(&mut self, id: Identity) -> Result<&mut Node, AppError> {
         if id.owner != self.owner {
-            return Err(AppError::new("handle belongs to another canvas"));
+            return Err(AppError::handle("handle belongs to another canvas"));
         }
         self.nodes
             .get_mut(&id.index)
-            .ok_or_else(|| AppError::new("invalid or deleted object handle"))
+            .ok_or_else(|| AppError::handle("invalid or deleted object handle"))
     }
     pub fn rebuild_order(&mut self) {
         self.order = self.nodes.keys().copied().collect();
@@ -160,6 +173,9 @@ impl Scene {
     }
     pub fn set_space(&mut self, id: Identity, space: Space) -> Result<(), AppError> {
         let node = self.node_mut(id)?;
+        if matches!(node.kind, Kind::Three(_)) && space != Space::World {
+            return Err(AppError::unsupported("3D objects require World space"));
+        }
         if node.space == space {
             return Ok(());
         }
@@ -183,12 +199,12 @@ impl Scene {
     pub fn set_image_extent(&mut self, id: Identity, extent: [f64; 4]) -> Result<(), AppError> {
         if !extent.iter().all(|v| v.is_finite()) || extent[0] >= extent[1] || extent[2] >= extent[3]
         {
-            return Err(AppError::new(
+            return Err(AppError::input(
                 "image extent requires finite increasing bounds",
             ));
         }
         let Kind::Image { extent: target, .. } = &mut self.node_mut(id)?.kind else {
-            return Err(AppError::new("object is not an image"));
+            return Err(AppError::handle("object is not an image"));
         };
         *target = extent;
         Ok(())
@@ -198,8 +214,9 @@ impl Scene {
         let node = self
             .nodes
             .get(&id.index)
-            .ok_or_else(|| AppError::new("deleted handle"))?;
+            .ok_or_else(|| AppError::handle("deleted handle"))?;
         match &node.kind {
+            Kind::Path { model, .. } => self.removed_paths.push(model.id()),
             Kind::Line { model, .. } => self.removed_lines.push(model.id()),
             Kind::Scatter { handle, .. } => {
                 self.markers.remove(*handle).map_err(AppError::backend)?
@@ -227,19 +244,25 @@ impl Scene {
     pub fn draw(
         &mut self,
         renderer: &mut OffscreenRenderer,
-        surface: &mut FigureSurface,
+        surface: Option<&mut FigureSurface>,
         service: &mut TextService,
         view: View,
         size: [u32; 2],
         scale: f64,
-    ) -> Result<bool, AppError> {
+    ) -> Result<Option<FigureFrameReceipt>, AppError> {
         for id in self.removed_lines.drain(..) {
             renderer.remove_line(id);
+        }
+        for id in self.removed_paths.drain(..) {
+            renderer.remove_path(id);
         }
         if self.order_dirty {
             self.rebuild_order();
         }
         self.sync_scale(scale)?;
+        let mut groups = self
+            .native
+            .prepare(renderer, &self.nodes, &self.order, scale)?;
         if renderer.resident_text().is_none()
             && self.nodes.values().any(|node| {
                 node.visible
@@ -265,6 +288,7 @@ impl Scene {
         let screen = LinearTransform::new([0., logical[0]], [logical[1], 0.], extent)
             .map_err(AppError::backend)?;
         let mut strokes = Vec::new();
+        let mut paths = Vec::new();
         let mut markers = Vec::new();
         let mut fills = Vec::new();
         let mut images = Vec::new();
@@ -275,7 +299,7 @@ impl Scene {
             let node = self
                 .nodes
                 .get_mut(&index)
-                .ok_or_else(|| AppError::new("invalid internal draw order"))?;
+                .ok_or_else(|| AppError::input("invalid internal draw order"))?;
             if !node.visible {
                 continue;
             }
@@ -312,7 +336,7 @@ impl Scene {
             let node = self
                 .nodes
                 .get(&index)
-                .ok_or_else(|| AppError::new("invalid internal draw order"))?;
+                .ok_or_else(|| AppError::input("invalid internal draw order"))?;
             if !node.visible {
                 continue;
             }
@@ -321,6 +345,40 @@ impl Scene {
                 Space::Screen => screen,
             };
             let primitive = match &node.kind {
+                Kind::Three(_) => {
+                    let Some(slot) = groups.iter().position(|g| g.first == index) else {
+                        continue;
+                    };
+                    FigurePrimitive::Scene3d(slot as u32)
+                }
+                Kind::Path { model, style } => {
+                    if model.data().is_empty() {
+                        continue;
+                    }
+                    let slot = paths.len() as u32;
+                    paths.push(gx::render::primitives::stroke::CurveRenderRequest {
+                        path: model,
+                        view: LineView::new(transform, 72. * scale).map_err(AppError::backend)?,
+                        appearance: style.appearance,
+                        tolerance: Default::default(),
+                        limits: Default::default(),
+                        dash: None,
+                    });
+                    FigurePrimitive::Path(slot)
+                }
+                Kind::Rect { corners, color } => {
+                    let a = transform.map(corners[0]).map_err(AppError::backend)?;
+                    let b = transform.map(corners[1]).map_err(AppError::backend)?;
+                    FigurePrimitive::Rect(FigureRect {
+                        bounds: [
+                            a[0].min(b[0]),
+                            a[1].min(b[1]),
+                            a[0].max(b[0]),
+                            a[1].max(b[1]),
+                        ],
+                        color: color.0.map(|v| f32::from(v) / 255.),
+                    })
+                }
                 Kind::Line { model, style } => {
                     if model.data().points().is_empty() {
                         continue;
@@ -374,7 +432,7 @@ impl Scene {
                     }
                     let shaped = shaped
                         .as_ref()
-                        .ok_or_else(|| AppError::new("missing text layout"))?;
+                        .ok_or_else(|| AppError::input("missing text layout"))?;
                     let p = transform.map(*position).map_err(AppError::backend)?;
                     let id = TextLabelId::new(*slot, 0);
                     labels.push(OverlayLabel {
@@ -398,33 +456,43 @@ impl Scene {
                     .transpose()?,
             });
         }
-        renderer
-            .draw_figure_on_surface(
-                surface,
-                FigureFrame {
-                    strokes: &strokes,
-                    labels: &labels,
-                    items: &items,
-                },
-                service,
-                FigureResources {
-                    markers: Some(FigureMarkers {
-                        scene: &self.markers,
-                        requests: &markers,
-                    }),
-                    fills: Some(FigureFills {
-                        scene: &self.fills,
-                        requests: &fills,
-                    }),
-                    images: Some(FigureImages {
-                        scene: &self.images,
-                        requests: &images,
-                    }),
-                    ..Default::default()
-                },
-            )
-            .map(|receipt| receipt.is_some())
-            .map_err(AppError::backend)
+        let frame = FigureFrame {
+            strokes: &strokes,
+            labels: &labels,
+            items: &items,
+        };
+        let resources = gx::render::backends::composition::CompositionResources {
+            scenes3d: self.native.views(&mut groups, size),
+            figure: FigureResources {
+                paths: &paths,
+                markers: Some(FigureMarkers {
+                    scene: &self.markers,
+                    requests: &markers,
+                }),
+                fills: Some(FigureFills {
+                    scene: &self.fills,
+                    requests: &fills,
+                }),
+                images: Some(FigureImages {
+                    scene: &self.images,
+                    requests: &images,
+                }),
+                ..Default::default()
+            },
+        };
+        let receipt = match surface {
+            Some(surface) => {
+                renderer.draw_composition_on_surface(surface, frame, service, resources)
+            }
+            None => renderer
+                .draw_composition_frame(frame, service, resources)
+                .map(Some),
+        }
+        .map_err(AppError::backend)?;
+        if receipt.is_some() {
+            self.native.commit(&groups, &mut self.nodes, scale);
+        }
+        Ok(receipt)
     }
 }
 
@@ -432,7 +500,7 @@ pub(crate) fn validate_points(points: &[[f64; 2]]) -> Result<(), AppError> {
     if points.iter().flatten().all(|v| v.is_finite()) {
         Ok(())
     } else {
-        Err(AppError::new("coordinates must be finite"))
+        Err(AppError::input("coordinates must be finite"))
     }
 }
 

@@ -14,6 +14,8 @@ pub enum FigurePrimitive {
     Rect(FigureRect),
     /// Index in FigureFrame::strokes; every stroke must occur exactly once.
     Stroke(u32),
+    /// Index in FigureResources::paths; every path must occur exactly once.
+    Path(u32),
     /// Exact slot and generation from FigureFrame::labels; may repeat.
     Text(TextLabelId),
     /// Index in the additive FigureMarkers requests; each occurs exactly once.

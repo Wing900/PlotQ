@@ -10,6 +10,7 @@ pub(super) struct GraphicsInput<'a, 'b, 'c> {
     pub plan: &'a LineFramePlan,
     pub bindings: Option<&'a OverlayBindings>,
     pub alpha_frame: bool,
+    pub paths: &'a [crate::render::primitives::stroke::CurveRenderRequest<'b>],
     #[cfg(feature = "experimental-depth")]
     pub scenes: &'a crate::render::backends::scene3d::Scene3dBatch<'c>,
     #[cfg(all(feature = "test-hooks", feature = "experimental-depth"))]
@@ -46,6 +47,7 @@ impl OffscreenRenderer {
             plan,
             bindings,
             alpha_frame,
+            paths,
             #[cfg(feature = "experimental-depth")]
             scenes,
             #[cfg(all(feature = "test-hooks", feature = "experimental-depth"))]
@@ -57,6 +59,8 @@ impl OffscreenRenderer {
             #[cfg(feature = "gpu-fill")]
             fill_items,
         } = input;
+        #[cfg(not(feature = "experimental-depth"))]
+        let _ = paths;
         let mut rect_draws = 0;
         #[cfg(feature = "gpu-marker")]
         let mut marker_draws = 0;
@@ -92,6 +96,9 @@ impl OffscreenRenderer {
                         .is_some_and(|item| match item.primitive {
                             FigurePrimitive::Stroke(stroke) => {
                                 frame.strokes[stroke as usize].line.style().color[3] != 1.0
+                            }
+                            FigurePrimitive::Path(path) => {
+                                paths[path as usize].path.style().color[3] != 1.0
                             }
                             _ => false,
                         })
@@ -203,7 +210,7 @@ impl OffscreenRenderer {
                             }
                             rect_index += 1;
                         }
-                        FigurePrimitive::Stroke(_) => {
+                        FigurePrimitive::Stroke(_) | FigurePrimitive::Path(_) => {
                             let stats = {
                                 #[cfg(feature = "experimental-depth")]
                                 {

@@ -60,6 +60,10 @@ impl OffscreenRenderer {
     pub fn remove_line(&mut self, id: LineId) -> bool {
         self.line.remove_line(id)
     }
+    /// Release the existing curve-path cache after its owning model is deleted.
+    pub fn remove_path(&mut self, id: crate::model::PathId) -> bool {
+        self.line.remove_path(id)
+    }
 
     /// Drop all resident line buffers and bind groups.
     pub fn clear_line_resources(&mut self) {
@@ -100,8 +104,7 @@ impl OffscreenRenderer {
         requests: &[LineRenderRequest<'_>],
         labels: &[crate::render::primitives::text::resident::OverlayLabel],
         service: &mut crate::text::TextService,
-    ) -> Result<crate::render::primitives::text::resident::ResidentFrameReceipt, RenderError>
-    {
+    ) -> Result<crate::render::primitives::text::resident::ResidentFrameReceipt, RenderError> {
         self.draw_with_resident_requests(requests, &[], None, labels, service)
     }
 
@@ -176,7 +179,8 @@ impl OffscreenRenderer {
         paths: &[CurveRenderRequest<'_>],
         slots: Option<&[FrameSlot]>,
     ) -> Result<(), RenderError> {
-        self.draw_frame_body(requests, paths, slots, None).map(|_| ())
+        self.draw_frame_body(requests, paths, slots, None)
+            .map(|_| ())
     }
 
     /// One offscreen frame with the resident transaction owned by the renderer.

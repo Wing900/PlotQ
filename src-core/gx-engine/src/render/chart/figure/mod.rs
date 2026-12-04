@@ -17,6 +17,8 @@ pub use fills::{FigureFill, FigureFills};
 /// Optional borrowed native authorities; existing FigureFrame literals stay valid.
 #[derive(Default)]
 pub struct FigureResources<'a> {
+    /// Borrowed retained curve paths in the same global painter order as strokes.
+    pub paths: &'a [crate::render::primitives::stroke::CurveRenderRequest<'a>],
     /// Resident marker collections, when that feature is enabled.
     #[cfg(feature = "gpu-marker")]
     pub markers: Option<FigureMarkers<'a>>,

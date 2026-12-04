@@ -1,10 +1,14 @@
-//! Retained 2D drawing directly from Rust. See `docs/gx-app.md` in the repository.
+//! Retained drawing directly from Rust. See `docs/gx-app.md` in the repository.
 mod context;
 mod fonts;
+mod geometry;
 mod init;
+mod native3d;
 mod runtime;
 mod scene;
 mod types;
+#[cfg(test)]
+mod acceptance;
 
 pub use context::FrameCtx;
 pub use init::InitCtx;

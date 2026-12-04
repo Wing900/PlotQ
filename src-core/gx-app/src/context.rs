@@ -189,19 +189,19 @@ impl FrameCtx<'_> {
         let right = rect
             .x
             .checked_add(rect.width)
-            .ok_or_else(|| AppError::new("image rectangle overflow"))?;
+            .ok_or_else(|| AppError::input("image rectangle overflow"))?;
         let bottom = rect
             .y
             .checked_add(rect.height)
-            .ok_or_else(|| AppError::new("image rectangle overflow"))?;
+            .ok_or_else(|| AppError::input("image rectangle overflow"))?;
         if rect.width == 0 || rect.height == 0 || right > width || bottom > height {
-            return Err(AppError::new(
+            return Err(AppError::input(
                 "image update rectangle is empty or out of bounds",
             ));
         }
         let expected = rect.width as usize * rect.height as usize * 4;
         if bytes.len() != expected {
-            return Err(AppError::new("image update byte length mismatch"));
+            return Err(AppError::input("image update byte length mismatch"));
         }
         let premultiplied = premultiply(bytes);
         self.scene
@@ -233,6 +233,18 @@ impl FrameCtx<'_> {
         let id = id.into().0;
         let node = self.scene.node_mut(id)?;
         match &mut node.kind {
+            Kind::Path { model, style } => {
+                let updated = LineStyle { color, ..*style };
+                model
+                    .commit(
+                        matplotlib_gx_core::model::PathUpdate::new(model.revisions().commit)
+                            .with_style(crate::scene::model_style(updated)),
+                    )
+                    .map_err(AppError::backend)?;
+                *style = updated;
+            }
+            Kind::Rect { color: target, .. } => *target = color,
+            Kind::Three(object) => object.set_color(color)?,
             Kind::Line { model, style } => {
                 let updated = LineStyle { color, ..*style };
                 model
@@ -335,19 +347,19 @@ impl FrameCtx<'_> {
     }
 }
 fn wrong_kind() -> AppError {
-    AppError::new("object handle has the wrong type")
+    AppError::handle("object handle has the wrong type")
 }
 pub(crate) fn nonnegative(value: f64) -> Result<(), AppError> {
     if value.is_finite() && value >= 0. {
         Ok(())
     } else {
-        Err(AppError::new("size must be finite and nonnegative"))
+        Err(AppError::input("size must be finite and nonnegative"))
     }
 }
 
 pub(crate) fn validate_text(text: &str) -> Result<(), AppError> {
     if text.contains(['\n', '\r']) {
-        Err(AppError::new(
+        Err(AppError::unsupported(
             "first version supports single-line text only",
         ))
     } else {

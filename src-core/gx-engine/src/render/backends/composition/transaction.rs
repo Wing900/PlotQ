@@ -27,6 +27,7 @@ impl OffscreenRenderer {
         #[cfg(feature = "experimental-depth")]
         let scene_requests = resources.scenes3d;
         let resources = resources.figure;
+        let paths = resources.paths;
         #[cfg(feature = "gpu-marker")]
         let markers = resources.markers;
         #[cfg(feature = "gpu-image")]
@@ -34,7 +35,7 @@ impl OffscreenRenderer {
         #[cfg(feature = "gpu-fill")]
         let fills = resources.fills;
         let _ = resources._lifetime;
-        let metadata = frame.prepare(self.width, self.height)?;
+        let metadata = frame.prepare(self.width, self.height, paths.len())?;
         #[cfg(feature = "experimental-depth")]
         let mut scenes = crate::render::backends::scene3d::Scene3dBatch::preflight(
             self,
@@ -136,7 +137,10 @@ impl OffscreenRenderer {
         let alpha_frame = frame
             .strokes
             .iter()
-            .any(|request| request.line.style().color[3] != 1.0);
+            .any(|request| request.line.style().color[3] != 1.0)
+            || paths
+                .iter()
+                .any(|request| request.path.style().color[3] != 1.0);
         #[cfg(not(feature = "experimental-depth"))]
         let alpha_frame = false;
         #[cfg(feature = "experimental-depth")]
@@ -157,7 +161,7 @@ impl OffscreenRenderer {
                 sample_count: self.info.sample_count,
             },
             frame.strokes,
-            &[],
+            paths,
             &metadata.slots,
         ) {
             Ok(plan) => plan,
@@ -370,6 +374,7 @@ impl OffscreenRenderer {
                     plan: &plan,
                     bindings: bindings.as_ref(),
                     alpha_frame,
+                    paths,
                     #[cfg(feature = "experimental-depth")]
                     scenes: &scenes,
                     #[cfg(all(feature = "test-hooks", feature = "experimental-depth"))]

@@ -14,7 +14,12 @@ pub(crate) struct PreparedFigure {
     pub rect_visible: Vec<bool>,
 }
 impl FigureFrame<'_> {
-    pub(crate) fn prepare(&self, width: u32, height: u32) -> Result<PreparedFigure, RenderError> {
+    pub(crate) fn prepare(
+        &self,
+        width: u32,
+        height: u32,
+        path_count: usize,
+    ) -> Result<PreparedFigure, RenderError> {
         let error = |message: &str| RenderError::Figure(message.to_owned());
         let target = ClipTarget::new(width, height).map_err(|e| error(&e.to_string()))?;
         let mut labels = HashSet::with_capacity(self.labels.len());
@@ -24,6 +29,7 @@ impl FigureFrame<'_> {
             }
         }
         let mut used = vec![false; self.strokes.len()];
+        let mut used_paths = vec![false; path_count];
         let mut slots = Vec::with_capacity(self.strokes.len());
         let mut requests = Vec::with_capacity(self.items.len());
         let mut order = Vec::with_capacity(self.items.len());
@@ -44,8 +50,9 @@ impl FigureFrame<'_> {
                     rect_bytes.extend_from_slice(&bytes);
                     rect_visible.push(visible);
                 }
-                FigurePrimitive::Stroke(stroke) => {
-                    let visited = used
+                FigurePrimitive::Stroke(stroke) | FigurePrimitive::Path(stroke) => {
+                    let is_path = matches!(item.primitive, FigurePrimitive::Path(_));
+                    let visited = if is_path { &mut used_paths } else { &mut used }
                         .get_mut(stroke as usize)
                         .ok_or_else(|| error("unknown stroke index"))?;
                     if *visited {
@@ -53,8 +60,12 @@ impl FigureFrame<'_> {
                     }
                     *visited = true;
                     slots.push(FrameSlot {
-                        slot: stroke,
-                        target: FrameTarget::Line(stroke),
+                        slot: slots.len() as u32,
+                        target: if is_path {
+                            FrameTarget::Path(stroke)
+                        } else {
+                            FrameTarget::Line(stroke)
+                        },
                         zorder: 0.,
                         insertion_index: u64::from(slot),
                         clip: item.clip,
@@ -80,7 +91,7 @@ impl FigureFrame<'_> {
                 }
             }
         }
-        if used.iter().any(|used| !used) {
+        if used.iter().chain(&used_paths).any(|used| !used) {
             return Err(error("unreferenced stroke request"));
         }
         let clips = resolve_clip(target, &order, &requests).map_err(|e| error(&e.to_string()))?;

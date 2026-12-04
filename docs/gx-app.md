@@ -2,7 +2,9 @@
 
 **强制设计依据：[GX API Specification v0.1](gx-api-spec-v0.1.md)。胶水层总量最多
 5000 行，禁止通过搬移职责规避统计。** 本页描述实际实现和验证状态；目标能力清单
-包含 10 类基础对象，当前外壳只接入其中 5 类 2D 对象。
+包含 10 类基础对象，当前已接入 7 类 2D 和 3 类 3D 对象的外壳接口。
+新增路径、矩形与 3D 已完成本机像素、上传量、生命周期及窗口验收，
+详见 [验收报告](../reports/gx-app-primitives-acceptance.md)。未进行性能基准或跨设备验收。
 
 ## 按规范推进的代码预算
 
@@ -93,7 +95,7 @@ App::fonts 提供有授权的 fallback。每个标签暂预留 256 个字形实�
 鼠标未知/离窗返回 None，失焦清空按键；最小化暂停更新，恢复时重置 dt。
 拖动与滚轮由 default_pan_zoom 每帧至多应用一次，放大围绕鼠标位置进行。
 
-## 开发与验证记录
+## 初始五类 2D 对象的开发与验证记录（历史）
 
 - 已写好：上述五类创建/更新、绘制属性、句柄失效、remove / clear、原生清理适配。
 - 已编译：gx-app 和单摆示例；编译通过不能替代图像或资源上传验证。
@@ -102,7 +104,7 @@ App::fonts 提供有授权的 fallback。每个标签暂预留 256 个字形实�
   这些只证明演示中的可见行为，不证明 GPU 上传量或资源释放时刻。
 - 尚未验证：面、字、图的画面与删除；修改排序/Space/clip 后的完整画面和上传量；
   失焦、跨屏 DPI 等边界操作。
-- 尚未接入外壳：二维路径、矩形和三种 3D 对象。完整样式、统一错误枚举、多视图仍待设计。
+- 本轮后续已接入路径、矩形和三种 3D 对象，见下节；完整样式、统一错误枚举、多视图仍待设计。
 - 未运行测试套件或性能基准。其他验证遵从 AGENTS.md 的运行授权规则。
 
 单摆入口：[pendulum.rs](../playground/examples/pendulum.rs)。拖动/滚轮控制视图，
@@ -120,19 +122,65 @@ cargo run --manifest-path playground/Cargo.toml --example pendulum --release --l
 
 1. 已完成本轮单摆的创建、动态更新、删除与清空演示并记录结果。
 2. 在获得对应运行授权后验证其余图元及绘制属性，检查画面与实际上传行为。
-3. 依据规范和预算分别接入路径、矩形与 3D；不扩大到数学求解或自动布局框架。
+3. 路径、矩形与 3D 已完成外壳接入及本机验收，当前证据见新增五类原语报告。
 
 ## 当前代码量（本轮统计）
 
 所有临时演示已移到独立的 `playground/`，内核不包含实验模型和界面。
-`src-core/gx-app` 通用源码 1700 行，独立演示 1755 行，引擎跨目录适配 45 行，
-历史源码副本 260 行，保守合计 **3760 行**，距离 5000 行上限剩余 **1240 行**。
+`src-core/gx-app` 源码及验收测试 2726 行，独立演示 1827 行，既有引擎跨目录适配 45 行，
+历史源码副本 260 行，本轮引擎适配按全部新增物理行保守计入 44 行，
+合计 **4902 行**，距离 5000 行上限剩余 **98 行**。
 迁移不改变示例的预算归属；统计包含全部空行、注释和跨目录代码。
 
 跨目录计数位置：`render/backends/composition/transaction.rs` 的文字清理条件与图片
 清理调用（7 行新增）；`render/primitives/image/prepare.rs` 的 retain_scene（8 行）；
 `render/primitives/text/resident/overlay.rs` 的 has_labels（5 行）。
 显示同步开关位于 `render/backends/figure_surface.rs`，复用已有 Surface 配置。
+
+## 路径、矩形与 3D 接入
+
+实现分别位于 `src-core/gx-app/src/geometry.rs`、`native3d.rs`；通用对象管理继续
+使用 Scene，未新增 GPU Buffer 池或场景树。路径经 FigureResources::paths 进入
+同一个 Figure 事务，Line/Path 使用独立请求索引与连续帧槽位，保持混合绘制顺序。
+
+| 对象 | 创建 / 数据更新 | 样式 |
+| --- | --- | --- |
+| 路径 | `add_path(commands, style)` / `set_path(id, commands)` | LineStyle；`set_path_style` |
+| 矩形 | `add_rect([[x0,y0],[x1,y1]], style)` / `set_rect(id, corners)` | FillStyle；`set_rect_style` |
+| 3D 折线 | `add_line3d(points, style)` / `set_line3d(id, points)` | LineStyle；`set_line3d_style` |
+| 3D 散点 | `add_scatter3d(points, style)` / `set_scatter3d(id, points)` | ScatterStyle；`set_scatter3d_style` |
+| 3D 网格 | `add_mesh3d(points, indices, style)` / `set_mesh3d(id, points, indices)` | FillStyle；`set_mesh3d_style` |
+
+所有对象复用稳定强类型句柄、z_index、clip、显隐及 remove/clear；路径与矩形支持
+World/Screen。矩形边界归一化，零面积合法。路径接收公开的 PathCommand，支持
+多子路径、二次/三次 Bezier 与闭合描边；虚线在 API 边界拒绝，填色仍由 Fill 负责。
+PathUpdate 保留既有 Revision，颜色更新不修改路径数据版本。
+
+3D 绘制前须在 InitCtx 或 FrameCtx 调用 `set_camera3d(Camera3dRequest { ... })`。
+相机参数来自用户，沿用已有求解器；无自动范围或自动相机。对象只接受 World，
+设置 Screen 返回错误。折线仅支持不透明实线，网格仅支持不透明统一色；散点
+使用固定逻辑像素直径。无穷或 NaN 坐标、非法索引与不支持的样式会返回错误。
+空线/空散点/顶点和索引同时为空的网格合法，不产生绘制。
+
+全局顺序中连续且 clip 相同的 3D 对象组成原生 Scene3d 段；二维对象或不同裁剪
+分隔深度段，各段按 painter order 合成。段内沿用现有引擎的 mesh 深度绘制与
+line/scatter 前景绘制：线与散点暂不参加 mesh 遮挡，跨段不共享深度。
+
+未改变的对象不提交几何变化；相机变化复用 XYZ。折线仅改样式时提交 points=None，
+复用源缓冲；scatter/mesh 样式变化沿用原生资源替换路径。数据或样式的 dirty 状态
+在提交成功后清除；窗口暂不可用或事务失败会保留状态。对象移入另一深度段时向
+该段提交其源数据；删除、隐藏或清空通过现有 active 清单与 Scene3d drop 释放资源。
+本机硬件验收已核对稳定帧、相机与样式更新的上传计数，具体边界见验收报告。
+
+示例：[primitives.rs](../playground/examples/primitives.rs)，组合全部五类新增对象。
+五类对象均有样式更新接口；AppError::kind() 可区分参数无效、句柄失效、不支持的能力、
+后端失败和用户应用错误。FillStyle 提供 `new().color(...)`，仍支持原有字段构造。
+
+已运行四个外壳验收用例及原有 Figure/Curve/Scene3d 回归，共 42 个测试通过。
+原生窗口已确认动画、D 隐藏网格与 C 清空；1440×1080 客户区截图见下图。
+窗口退出码 0，stderr 为空。没有性能基准或普遍速度结论。
+
+![新增五类原语实际窗口](gx-app-primitives.png)
 
 用户明确要求的 GX / Agg 交互性能对比和瓶颈诊断见
 [实测报告](../reports/agg-interactive-comparison.md)。旧 FIFO/DwmFlush 结果单独保留；

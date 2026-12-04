@@ -1,5 +1,7 @@
 # 当前保留的结果记录
 
+- [Rust 外壳新增五类原语验收](gx-app-primitives-acceptance.md)
+
 - [当前透明颜色与 Agg 对齐结果](agg-color-alignment.md)
 
 优先阅读绘制缺口和二维能力总表。其他报告保留其历史源码身份，不能当作当前运行验收。
