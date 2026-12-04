@@ -2,11 +2,11 @@ use crate::{
     scene::{Kind, Scene, make_line, marker_color, validate_points},
     types::*,
 };
-use plotq_core::render::primitives::{
-    fill::{FillMesh, FillStyle as NativeFillStyle},
-    image::*,
-    marker::*,
-};
+#[cfg(feature = "fill")]
+use plotq_core::render::primitives::fill::{FillMesh, FillStyle as NativeFillStyle};
+#[cfg(feature = "image")]
+use plotq_core::render::primitives::image::*;
+use plotq_core::render::primitives::marker::*;
 
 /// Setup-only object creation. FrameCtx cannot construct or obtain this context.
 pub struct InitCtx<'a> {
@@ -60,6 +60,7 @@ impl InitCtx<'_> {
             .map(ScatterId)
     }
     /// Create a filled simple polygon. This call validates and triangulates its exterior.
+    #[cfg(feature = "fill")]
     pub fn add_fill(
         &mut self,
         exterior: impl AsRef<[[f64; 2]]>,
@@ -114,6 +115,7 @@ impl InitCtx<'_> {
         Ok(id)
     }
     /// Create a straight RGBA8 image, with row zero at the top. Initial extent is [0,width,0,height].
+    #[cfg(feature = "image")]
     pub fn add_image(
         &mut self,
         width: u32,
@@ -173,6 +175,7 @@ impl InitCtx<'_> {
         Ok(())
     }
     /// Set an image's [left,right,lower-y,upper-y] bounds in its chosen space.
+    #[cfg(feature = "image")]
     pub fn set_image_extent(&mut self, id: ImageId, extent: [f64; 4]) -> Result<(), AppError> {
         self.scene.set_image_extent(id.0, extent)
     }

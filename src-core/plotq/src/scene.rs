@@ -2,12 +2,12 @@ use crate::types::*;
 use gx::model::{Line2D, LineData};
 use gx::render::backends::FigureSurface;
 use gx::render::chart::figure::*;
+#[cfg(feature = "fill")]
+use gx::render::primitives::fill::{FillHandle, FillScene};
+#[cfg(feature = "image")]
+use gx::render::primitives::image::*;
+use gx::render::primitives::marker::*;
 use gx::render::primitives::text::{TextLabelId, resident::OverlayLabel};
-use gx::render::primitives::{
-    fill::{FillHandle, FillScene},
-    image::*,
-    marker::*,
-};
 use gx::render::{LineRenderRequest, LineView, OffscreenRenderer};
 use gx::solve::LinearTransform;
 use gx::text::{ShapedText, TextService};
@@ -37,6 +37,7 @@ pub(crate) enum Kind {
         style: ScatterStyle,
         count: usize,
     },
+    #[cfg(feature = "fill")]
     Polygon {
         handle: FillHandle,
         color: Color,
@@ -48,6 +49,7 @@ pub(crate) enum Kind {
         content: String,
         shaped: Option<Arc<ShapedText>>,
     },
+    #[cfg(feature = "image")]
     Image {
         handle: ImageHandle,
         width: u32,
@@ -71,7 +73,9 @@ pub(crate) struct Scene {
     removed_paths: Vec<gx::model::PathId>,
     pub native: crate::native3d::Native3d,
     pub markers: MarkerScene,
+    #[cfg(feature = "fill")]
     pub fills: FillScene,
+    #[cfg(feature = "image")]
     pub images: ImageScene,
     pub text_count: u32,
     order: Vec<usize>,
@@ -92,7 +96,9 @@ impl Scene {
             removed_paths: Vec::new(),
             native: Default::default(),
             markers: MarkerScene::new(),
+            #[cfg(feature = "fill")]
             fills: FillScene::new(),
+            #[cfg(feature = "image")]
             images: ImageScene::new(),
             text_count: 0,
             order: Vec::new(),
@@ -179,6 +185,7 @@ impl Scene {
         if node.space == space {
             return Ok(());
         }
+        #[cfg(feature = "image")]
         if let Kind::Image { handle, .. } = node.kind {
             let mut style = self
                 .images
@@ -196,6 +203,7 @@ impl Scene {
         self.node_mut(id)?.space = space;
         Ok(())
     }
+    #[cfg(feature = "image")]
     pub fn set_image_extent(&mut self, id: Identity, extent: [f64; 4]) -> Result<(), AppError> {
         if !extent.iter().all(|v| v.is_finite()) || extent[0] >= extent[1] || extent[2] >= extent[3]
         {
@@ -221,9 +229,11 @@ impl Scene {
             Kind::Scatter { handle, .. } => {
                 self.markers.remove(*handle).map_err(AppError::backend)?
             }
+            #[cfg(feature = "fill")]
             Kind::Polygon { handle, .. } => {
                 self.fills.remove(*handle).map_err(AppError::backend)?
             }
+            #[cfg(feature = "image")]
             Kind::Image { handle, .. } => self.images.remove(*handle).map_err(AppError::backend)?,
             _ => {}
         }
@@ -302,7 +312,9 @@ impl Scene {
         let mut strokes = Vec::new();
         let mut paths = Vec::new();
         let mut markers = Vec::new();
+        #[cfg(feature = "fill")]
         let mut fills = Vec::new();
+        #[cfg(feature = "image")]
         let mut images = Vec::new();
         let mut labels = Vec::new();
         let mut items = Vec::new();
@@ -415,6 +427,7 @@ impl Scene {
                     });
                     FigurePrimitive::Marker(slot)
                 }
+                #[cfg(feature = "fill")]
                 Kind::Polygon { handle, .. } => {
                     let slot = fills.len() as u32;
                     fills.push(FigureFill {
@@ -423,6 +436,7 @@ impl Scene {
                     });
                     FigurePrimitive::Fill(slot)
                 }
+                #[cfg(feature = "image")]
                 Kind::Image { handle, extent, .. } => {
                     let slot = images.len() as u32;
                     images.push(FigureImage {
@@ -481,10 +495,12 @@ impl Scene {
                     scene: &self.markers,
                     requests: &markers,
                 }),
+                #[cfg(feature = "fill")]
                 fills: Some(FigureFills {
                     scene: &self.fills,
                     requests: &fills,
                 }),
+                #[cfg(feature = "image")]
                 images: Some(FigureImages {
                     scene: &self.images,
                     requests: &images,

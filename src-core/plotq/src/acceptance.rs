@@ -27,7 +27,7 @@ impl Harness {
         Self {
             scene: Scene::new().unwrap(),
             gpu,
-            fonts: crate::fonts::service(&FontManifest::new()).unwrap(),
+            fonts: crate::fonts::service(&crate::fonts::FontSource::Default).unwrap(),
             input: Input::default(),
             view: View {
                 center: [0., 0.],

@@ -27,7 +27,7 @@ pub struct App {
     title: String,
     pub(crate) size: [u32; 2],
     pub(crate) view: View,
-    pub(crate) fonts: FontManifest,
+    pub(crate) fonts: crate::fonts::FontSource,
     pub(crate) background: Color,
 }
 impl App {
@@ -40,7 +40,7 @@ impl App {
                 center: [0., 0.],
                 height: 10.,
             },
-            fonts: FontManifest::new(),
+            fonts: crate::fonts::FontSource::Default,
             background: Color::WHITE,
         }
     }
@@ -51,7 +51,12 @@ impl App {
     }
     /// Override the bundled Latin font with explicit fonts, including optional CJK fallback.
     pub fn fonts(mut self, manifest: FontManifest) -> Self {
-        self.fonts = manifest;
+        self.fonts = crate::fonts::FontSource::Manifest(manifest);
+        self
+    }
+    /// Embed a work-specific font. Replaces a previously supplied font manifest.
+    pub fn font(mut self, font: crate::EmbeddedFont) -> Self {
+        self.fonts = crate::fonts::FontSource::Embedded(font);
         self
     }
     /// Set the opaque canvas background. Alpha must be 255, checked by run.

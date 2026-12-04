@@ -30,6 +30,41 @@
 
 ## 第一个窗口
 
+默认启用 `image`、`fill`、`bundled-font`。视频由 `video` 单独启用。
+交互作品可以关闭默认能力：
+
+```toml
+[dependencies]
+plotq = { path = "../PlotQ/src-core/plotq", default-features = false }
+
+[profile.dist]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+```
+
+这个组合保留曲线、路径、矩形、散点、文字、3D 和窗口交互，移除图片、
+多边形填充、完整内嵌字体及视频编码。文字排版和 GPU 公共基础仍会参与编译。
+关闭内嵌字体后，用 `.fonts(FontManifest)` 提供文件，或将作品字体子集编入 EXE：
+
+```rust
+let app = App::new("Experiment", 1280, 800).font(EmbeddedFont {
+    family: "DejaVu Sans",
+    bytes: include_bytes!("../assets/subset.ttf"),
+    sha256: "填写该文件的 SHA-256",
+    license: "Bitstream Vera / DejaVu",
+});
+```
+
+`EmbeddedFont` 用于单个常规字重 TTF；多字重、TTC 或多字体回退继续使用
+`FontManifest`。字体仍经过 SHA-256 和现有字族校验。字体子集须包含作品实际字符，
+分发时附带原字体许可证。未提供字体来源时初始化返回错误。
+`font` 与 `fonts` 最后一次设置生效。`panic = "abort"` 使 panic 终止进程，
+正常的 `Result` 错误返回保持有效。此配置优先体积，性能尚未重新测量。
+
 在项目内依赖 `plotq`，导入 `use plotq::*;`。以下为完整 `main.rs`：
 
 ```rust

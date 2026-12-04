@@ -59,6 +59,19 @@ Buffer、Arena Lease、Uniform、Texture、Pipeline 完全交给现有 Renderer 
 
 ## 二、确定对外 API
 
+### 分发能力边界（2026-12-04）
+
+按需编译保持同一套 Model、Scene 与 Renderer。`plotq` 的 `image`、`fill`、
+`bundled-font` 为默认启用的可选 feature；关闭时相应 API/资源不参与作品构建。
+视频继续由 `video` 显式启用。文字、散点与原生窗口暂为公共基础能力，尚未全面拆分。
+Cargo feature 是能力声明，不根据用户循环中的实际绘制自动推断。
+
+字体来源沿用显式配置：`App::fonts(FontManifest)` 读取可核验的字体文件；
+新增 `App::font(EmbeddedFont)` 接受程序内嵌的单个常规字重 TTF，包含 family、bytes、
+sha256、license 四项元数据，复用现有字体校验和排版服务。两种设置最后调用者生效。
+关闭 `bundled-font` 且未配置字体时返回明确错误；不偷偷读取系统字体或下载资源。
+字体子集由作品构建方准备，内核不分析场景文本、不自行删减字形。
+
 ### 1. 初始化：创建对象
 
 保留 `InitCtx`。

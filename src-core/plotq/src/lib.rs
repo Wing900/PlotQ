@@ -21,6 +21,7 @@ pub use video::{VideoComplexity, VideoOptions, VideoSummary, VideoWriter};
 mod acceptance;
 
 pub use context::FrameCtx;
+pub use fonts::EmbeddedFont;
 pub use init::InitCtx;
 pub use plotq_core::text::{FontFaceRecord, FontManifest, FontRole};
 pub use runtime::App;

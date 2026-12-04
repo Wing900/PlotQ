@@ -2,13 +2,13 @@ use crate::{
     scene::{Kind, Scene, marker_color, validate_points},
     types::*,
 };
+#[cfg(feature = "fill")]
+use plotq_core::render::primitives::fill::{FillMesh, FillStyle as NativeFillStyle};
+#[cfg(feature = "image")]
+use plotq_core::render::primitives::image::*;
 use plotq_core::{
     model::{LineData, LineUpdate},
-    render::primitives::{
-        fill::{FillMesh, FillStyle as NativeFillStyle},
-        image::*,
-        marker::*,
-    },
+    render::primitives::marker::*,
 };
 use std::collections::HashSet;
 use winit::{event::MouseButton, keyboard::KeyCode};
@@ -116,6 +116,7 @@ impl FrameCtx<'_> {
         Ok(())
     }
     /// Replace a simple exterior ring. Every call revalidates and triangulates.
+    #[cfg(feature = "fill")]
     pub fn set_fill(&mut self, id: FillId, exterior: &[[f64; 2]]) -> Result<(), AppError> {
         let Kind::Polygon { handle, .. } = self.scene.node_mut(id.0)?.kind else {
             return Err(wrong_kind());
@@ -155,6 +156,7 @@ impl FrameCtx<'_> {
         Ok(())
     }
     /// Replace all pixels of an image without changing its dimensions or extent.
+    #[cfg(feature = "image")]
     pub fn set_image(&mut self, id: ImageId, pixels: &[u8]) -> Result<(), AppError> {
         let Kind::Image { width, height, .. } = self.scene.node_mut(id.0)?.kind else {
             return Err(wrong_kind());
@@ -171,6 +173,7 @@ impl FrameCtx<'_> {
         )
     }
     /// Update a strictly in-bounds rectangle with packed straight RGBA8 pixels.
+    #[cfg(feature = "image")]
     pub fn set_image_pixels(
         &mut self,
         id: ImageId,
@@ -220,6 +223,7 @@ impl FrameCtx<'_> {
         Ok(())
     }
     /// Set [left, right, lower-y, upper-y] in the image's own coordinate space.
+    #[cfg(feature = "image")]
     pub fn set_image_extent(&mut self, id: ImageId, extent: [f64; 4]) -> Result<(), AppError> {
         self.scene.set_image_extent(id.0, extent)
     }
@@ -266,6 +270,7 @@ impl FrameCtx<'_> {
                     style.color = color;
                 }
             }
+            #[cfg(feature = "fill")]
             Kind::Polygon {
                 handle,
                 color: previous,
@@ -283,6 +288,7 @@ impl FrameCtx<'_> {
                     )
                     .map_err(AppError::backend)?;
             }
+            #[cfg(feature = "image")]
             Kind::Image { .. } => return Err(wrong_kind()),
         }
         Ok(())
@@ -366,6 +372,7 @@ pub(crate) fn validate_text(text: &str) -> Result<(), AppError> {
         Ok(())
     }
 }
+#[cfg(feature = "image")]
 pub(crate) fn premultiply(bytes: &[u8]) -> Vec<u8> {
     let mut result = bytes.to_vec();
     for pixel in result.chunks_exact_mut(4) {
