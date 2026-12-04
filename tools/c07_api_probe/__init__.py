@@ -1,1 +1,1 @@
-"""Headless official-reference probes; no GX binding or import side effects."""
+"""Headless official-reference probes; no PlotQ binding or import side effects."""

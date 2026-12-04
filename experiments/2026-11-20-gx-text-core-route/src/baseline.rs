@@ -147,7 +147,7 @@ fn run_test(
             "--release",
             "--locked",
             "-p",
-            "matplotlib-gx-core",
+            "plotq-core",
             "--features",
             "gpu-text,experimental-depth,test-hooks",
             "--test",

@@ -12,18 +12,18 @@
 
 use std::collections::HashSet;
 
-use matplotlib_gx_core::render::chart::{ChartTextAdapter, ChartTextStyle, ChartTextStyles};
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::solve::axes::layout::assembly::{
+use plotq_core::render::chart::{ChartTextAdapter, ChartTextStyle, ChartTextStyles};
+use plotq_core::render::primitives::text::TextLabelId;
+use plotq_core::solve::axes::layout::assembly::{
     ChartLayoutSolver, ChartRequest, TickStepHint,
 };
-use matplotlib_gx_core::solve::axes::layout::axis_work::AxisText;
-use matplotlib_gx_core::solve::axes::layout::product_cache::ChartProductStats;
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::layout::axis_work::AxisText;
+use plotq_core::solve::axes::layout::product_cache::ChartProductStats;
+use plotq_core::solve::axes::{
     AxesRect, AxesRequest, AxisConfig, Canvas, LabelStyle, TickDirection, TickStyle, YLabelSide,
 };
-use matplotlib_gx_core::solve::{AxisRange, OffsetMode};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::solve::{AxisRange, OffsetMode};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
@@ -118,26 +118,26 @@ fn solve(solver: &mut ChartLayoutSolver, service: &mut TextService, req: &ChartR
 }
 
 struct Stats {
-    layout: std::sync::Arc<matplotlib_gx_core::solve::axes::ChartLayout>,
+    layout: std::sync::Arc<plotq_core::solve::axes::ChartLayout>,
     stats: ChartProductStats,
 }
 
 /// Measurer backed by the real text service.
 struct ServiceMeasurer<'a>(&'a mut TextService);
 
-impl matplotlib_gx_core::solve::axes::layout::LabelMeasurer for ServiceMeasurer<'_> {
+impl plotq_core::solve::axes::layout::LabelMeasurer for ServiceMeasurer<'_> {
     fn measure_label(
         &mut self,
         text: &str,
     ) -> Result<
-        matplotlib_gx_core::solve::axes::layout::LabelMetrics,
-        matplotlib_gx_core::solve::axes::layout::MeasureError,
+        plotq_core::solve::axes::layout::LabelMetrics,
+        plotq_core::solve::axes::layout::MeasureError,
     > {
         let output = self.0.measure(text, text_style()).map_err(|error| {
-            matplotlib_gx_core::solve::axes::layout::MeasureError::measure(error.to_string())
+            plotq_core::solve::axes::layout::MeasureError::measure(error.to_string())
         })?;
         Ok(
-            matplotlib_gx_core::solve::axes::layout::LabelMetrics::from_text_metrics(
+            plotq_core::solve::axes::layout::LabelMetrics::from_text_metrics(
                 &output.shaped.metrics,
             ),
         )
@@ -147,7 +147,7 @@ impl matplotlib_gx_core::solve::axes::layout::LabelMeasurer for ServiceMeasurer<
 fn prepare(
     adapter: &mut ChartTextAdapter,
     service: &mut TextService,
-    layout: &matplotlib_gx_core::solve::axes::ChartLayout,
+    layout: &plotq_core::solve::axes::ChartLayout,
     style: TextStyle,
 ) -> (Vec<TextLabelId>, u64) {
     let request = adapter
@@ -161,7 +161,7 @@ fn a_stable_frame_reuses_every_label_identity_and_shapes_nothing() {
     let mut service = service();
     let mut solver = ChartLayoutSolver::new();
     let mut adapter = ChartTextAdapter::new();
-    let req = request(10.0, "Time", "GX chart");
+    let req = request(10.0, "Time", "PlotQ chart");
 
     let first = solve(&mut solver, &mut service, &req);
     let (ids_first, shaping_first) =
@@ -202,7 +202,7 @@ fn a_content_change_refreshes_only_the_affected_label() {
     let before = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let (ids_before, shaping_before) =
         prepare(&mut adapter, &mut service, &before.layout, text_style());
@@ -249,7 +249,7 @@ fn a_style_change_refreshes_every_label_without_reallocating_slots() {
     let before = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let (ids_before, _) = prepare(&mut adapter, &mut service, &before.layout, text_style());
     let slots_before: HashSet<u32> = ids_before.iter().map(|id| id.slot).collect();
@@ -261,7 +261,7 @@ fn a_style_change_refreshes_every_label_without_reallocating_slots() {
     let after = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let (ids_after, _) = prepare(&mut adapter, &mut service, &after.layout, bigger);
     let slots_after: HashSet<u32> = ids_after.iter().map(|id| id.slot).collect();
@@ -281,7 +281,7 @@ fn a_color_change_reuses_every_identity() {
     let mut service = service();
     let mut solver = ChartLayoutSolver::new();
     let mut adapter = ChartTextAdapter::new();
-    let req = request(10.0, "Time", "GX chart");
+    let req = request(10.0, "Time", "PlotQ chart");
 
     let layout = solve(&mut solver, &mut service, &req);
     let (ids_before, shaping_before) =
@@ -333,7 +333,7 @@ fn a_position_change_reuses_every_identity() {
     let first = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let (ids_before, shaping_before) =
         prepare(&mut adapter, &mut service, &first.layout, text_style());
@@ -343,7 +343,7 @@ fn a_position_change_reuses_every_identity() {
     let resized = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let request = adapter
         .prepare(
@@ -376,7 +376,7 @@ fn a_removed_label_is_retired_and_does_not_reappear() {
     let named = solve(
         &mut solver,
         &mut service,
-        &request(10.0, "Time", "GX chart"),
+        &request(10.0, "Time", "PlotQ chart"),
     );
     let (ids_named, _) = prepare(&mut adapter, &mut service, &named.layout, text_style());
     let resident_named = adapter.resident_labels();

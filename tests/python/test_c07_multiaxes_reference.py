@@ -1,4 +1,4 @@
-"""New official-only multiAxes facts; run separately from GX product catalog."""
+"""New official-only multiAxes facts; run separately from PlotQ product catalog."""
 import unittest
 
 import numpy as np

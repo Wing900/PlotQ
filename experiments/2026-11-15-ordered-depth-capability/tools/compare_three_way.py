@@ -80,7 +80,7 @@ def _add_artist(ax, artist):
         dash = style.get("dash")
         if dash:
             # Matplotlib scales a dash pattern by the line width, the same way
-            # the GX dash does (points * width_points * dpi / 72). Pass the raw
+            # the PlotQ dash does (points * width_points * dpi / 72). Pass the raw
             # pattern; pre-multiplying by lw here would double-scale it.
             line.set_linestyle((dash["offset_points"], tuple(dash["pattern"])))
             line.set_dash_capstyle(CAP[dash["cap"]])
@@ -106,7 +106,7 @@ def render_agg(scene):
     rectangle can be applied as an exact pixel mask, then the layers are
     alpha-composited in painter order over the background. Matplotlib's own
     clip path does not reliably clip a line to a display-pixel box, so the mask
-    is applied in pixel space, which is what the GX clip does.
+    is applied in pixel space, which is what the PlotQ clip does.
     """
     spec = scene["frame"]
     w, h = spec["width"], spec["height"]
@@ -226,7 +226,7 @@ def alpha_diff(a, b):
 def hard_failure(metrics, changed_limit=0.04, ssim_floor=0.95):
     """Structural divergence, tolerant of antialiasing edges.
 
-    GX renders with MSAA and Agg with coverage AA, so every stroke edge differs
+    PlotQ renders with MSAA and Agg with coverage AA, so every stroke edge differs
     by a sub-pixel amount. A real regression moves whole regions: it changes
     far more than a few percent of pixels, or drops global SSIM. The verdict
     keys on those two signals; MAE and RMSE stay reported for reference but do

@@ -11,7 +11,7 @@ OPEN_DEFECTS = [
         "id": "K01",
         "severity": "blocker",
         "title": "gpu-fill and gpu-image do not compile on their own",
-        "location": "src-core/gx-engine/src/render/backends/scene/mod.rs:14-15 vs :311",
+        "location": "src-core/plotq-core/src/render/backends/scene/mod.rs:14-15 vs :311",
         "detail": (
             "FrameToken is imported under cfg(feature = \"gpu-marker\") but used unconditionally. "
             "cargo check --all-targets --features gpu-fill and --features gpu-image both fail with 101 errors."
@@ -26,7 +26,7 @@ OPEN_DEFECTS = [
         "title": "RETRACTED: image over-range sentinel is not a product defect",
         "location": "experiments/native-primitives-validation/src/gx.rs vs python/agg_oracle.py",
         "detail": (
-            "The two arms used different colormaps: GX packed over=[50,60,70,80] premultiplied, which "
+            "The two arms used different colormaps: PlotQ packed over=[50,60,70,80] premultiplied, which "
             "demultiplies to exactly the observed (159,191,223,80), while Agg used opaque yellow. The device "
             "rendered the row it was given. After moving the colormap into the scene JSON and having both arms "
             "consume it, all five image scenes drop to interior mismatch 0.00000."
@@ -97,7 +97,7 @@ NEXT_ACTIONS = [
 
 KERNEL_DISCLOSURE = {
     "edit_made": True,
-    "file": "src-core/gx-engine/src/render/primitives/image/prepare.rs",
+    "file": "src-core/plotq-core/src/render/primitives/image/prepare.rs",
     "what": (
         "During V3 a hypothesis edit was applied to the kernel: three hunks (a redundant bind_group "
         "reset in both the rebuild and rebuild_lut branches, a LUT-change predicate, and a commit(scene) "

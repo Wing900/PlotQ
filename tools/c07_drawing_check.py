@@ -26,7 +26,7 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
     env = os.environ.copy()
     env.update(PYTHONPATH=metadata["artifact"], PYTHONNOUSERSITE="1",
                MPLCONFIGDIR=str(output / "mplconfig"),
-               MPLBACKEND="module://matplotlib_gx.frontend.backend")
+               MPLBACKEND="module://plotq.frontend.backend")
     pattern = ('test_2d_c07_*.py' if two_d else
                'test_fill_between_c07_*.py' if fills else
                'test_imshow_c07_*.py' if images else
@@ -187,7 +187,7 @@ def run_check(wheel, output, *, scatter=False, bars=False, images=False, fills=F
                     required_image_tests=list(required_images) if images else [],
                     required_fill_tests=list(required_fills) if fills else [],
                     required_bar_tests=list(required_bars) if bars else [],
-                    product_backend="module://matplotlib_gx.frontend.backend",
+                    product_backend="module://plotq.frontend.backend",
                     source_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                     source_status=subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True).splitlines())
     (output / "evidence.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")

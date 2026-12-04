@@ -1,5 +1,5 @@
 ﻿//! Candidate side of the fixed CPU-readable-output paired benchmark.
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{
         Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
         PathUpdate,
@@ -193,7 +193,7 @@ fn build_paths(specs: &[PathSpec]) -> Result<Vec<Path2D>, Box<dyn Error>> {
 
 fn curve_gate(
     input: &Input,
-    stats: matplotlib_gx_core::render::primitives::stroke::LineDrawStats,
+    stats: plotq_core::render::primitives::stroke::LineDrawStats,
     paths: usize,
 ) -> Result<(), Box<dyn Error>> {
     if stats.buffer_creations != 0 || usize::try_from(stats.curve_count)? != paths {

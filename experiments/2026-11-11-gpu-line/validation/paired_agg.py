@@ -103,7 +103,7 @@ def main():
         raise ValueError("unsupported cap/join")
     if not np.isfinite(width_points) or width_points <= 0:
         raise ValueError("invalid width_points")
-    # GX "square" is Matplotlib/Agg solid_capstyle="projecting".
+    # PlotQ "square" is Matplotlib/Agg solid_capstyle="projecting".
     capstyle = "projecting" if cap == "square" else cap
     dash = workload.get("dash")
     if dash is not None:

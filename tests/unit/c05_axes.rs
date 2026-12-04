@@ -12,12 +12,12 @@
 //!   marked drawn or undrawn, never deleted or clamped.
 //! - Tick direction changes both the mark and the label pad.
 //! - Non-square canvases scale each axis independently.
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::{
     AxesError, AxesRect, AxesRequest, AxesSolution, AxisConfig, AxisName, Canvas, HorizontalAlign,
     LabelStyle, SpineSide, TickDirection, TickGeometry, TickSolution, TickStyle, VerticalAlign,
     solve_axes,
 };
-use matplotlib_gx_core::solve::{AxisError, AxisRange, MAX_TICKS, OffsetMode};
+use plotq_core::solve::{AxisError, AxisRange, MAX_TICKS, OffsetMode};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 

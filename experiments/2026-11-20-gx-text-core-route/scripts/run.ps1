@@ -1,7 +1,7 @@
-# Run the GX text core route experiment.
+# Run the PlotQ text core route experiment.
 #
 # The experiment is a separate workspace whose only product dependency is a
-# path dependency on `src-core/gx-engine`, so nothing here can change the
+# path dependency on `src-core/plotq-core`, so nothing here can change the
 # product. Every suite writes under `output/<date>/gx-text-core-route/<run-id>/`
 # and refuses to reuse a directory that already holds a `protected-before.json`
 # from a different source fingerprint.

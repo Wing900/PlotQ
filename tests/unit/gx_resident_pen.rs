@@ -7,7 +7,7 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::text::SubpixelBucket;
+use plotq_core::text::SubpixelBucket;
 
 /// Reimplement the product's `pen_origin` rule from its documented contract:
 /// cosmic's integer origin plus its bucket.
@@ -154,7 +154,7 @@ fn crossing_a_bucket_boundary_changes_both_position_and_bitmap() {
 #[test]
 #[cfg(feature = "gpu")]
 fn a_fractional_label_position_moves_the_bucket_like_the_reference() {
-    use matplotlib_gx_core::render::primitives::text::resident::pen_origin_matches_reference;
+    use plotq_core::render::primitives::text::resident::pen_origin_matches_reference;
 
     // Every fraction that crosses a quarter-pixel boundary, at a label origin
     // with a nonzero fraction of its own, so the sum lands in a different bin

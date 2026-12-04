@@ -11,7 +11,7 @@
 //! frames, that `Auto` falls back before touching resources, or that a frame
 //! renders correctly. Those need a device and belong to the GPU run.
 
-use matplotlib_gx_core::render::{DepthFrameReport, DepthUnsupported};
+use plotq_core::render::{DepthFrameReport, DepthUnsupported};
 
 #[test]
 fn every_rejection_reason_names_the_offending_input() {

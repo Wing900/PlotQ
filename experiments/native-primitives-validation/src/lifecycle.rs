@@ -10,15 +10,15 @@ use std::io::Write;
 use std::path::Path;
 use std::time::Duration;
 
-use matplotlib_gx_core::render::primitives::fill::{FillMesh, FillScene, FillStyle};
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::render::primitives::fill::{FillMesh, FillScene, FillStyle};
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, Origin,
 };
-use matplotlib_gx_core::render::primitives::marker::{
+use plotq_core::render::primitives::marker::{
     MarkerColor, MarkerDraw, MarkerGeometry, MarkerHandle, MarkerScene, MarkerShape, MarkerStyle,
 };
-use matplotlib_gx_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
+use plotq_core::solve::LinearTransform;
 
 use crate::gx;
 use crate::json::Value;
@@ -55,9 +55,9 @@ struct State {
     marker_handles: Vec<MarkerHandle>,
     marker_draws: Vec<MarkerDraw>,
     fills: FillScene,
-    fill_handles: Vec<matplotlib_gx_core::render::primitives::fill::FillHandle>,
+    fill_handles: Vec<plotq_core::render::primitives::fill::FillHandle>,
     images: ImageScene,
-    image_handles: Vec<matplotlib_gx_core::render::primitives::image::ImageHandle>,
+    image_handles: Vec<plotq_core::render::primitives::image::ImageHandle>,
     image_draws: Vec<ImageDraw>,
     order: Vec<SceneItem>,
     view: LinearTransform,
@@ -183,7 +183,7 @@ fn frame(state: &State) -> SceneFrame<'_> {
     scene_frame
 }
 
-fn stage(name: &str, report: &matplotlib_gx_core::render::SceneReport) -> Value {
+fn stage(name: &str, report: &plotq_core::render::SceneReport) -> Value {
     Value::object([
         ("stage", name.into()),
         ("marker_collections", report.marker.collections.into()),
@@ -218,7 +218,7 @@ fn draw(
     renderer: &mut OffscreenRenderer,
     state: &State,
     label: &str,
-) -> Result<matplotlib_gx_core::render::SceneReport, String> {
+) -> Result<plotq_core::render::SceneReport, String> {
     let report = renderer
         .draw_scene_depth(frame(state))
         .map_err(|e| format!("{label} draw: {e}"))?;

@@ -5,7 +5,7 @@ Opaque surfaces depth-test internally; mixed lines/circles are foreground.
 """
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend')
+matplotlib.use('module://plotq.frontend.backend')
 from matplotlib import pyplot as plt
 
 
@@ -26,7 +26,7 @@ def create_scene():
             state[1] = not state[1]
             ax.set_proj_type('ortho' if state[1] else 'persp'); fig.canvas.draw_idle()
     fig.canvas.mpl_connect('key_press_event',key)
-    fig.canvas.manager.set_window_title('GX M6 surface | Space: parameter | P: projection | Drag / Wheel')
+    fig.canvas.manager.set_window_title('PlotQ M6 surface | Space: parameter | P: projection | Drag / Wheel')
     return fig,ax,update
 
 

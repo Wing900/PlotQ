@@ -1,5 +1,5 @@
 use super::*;
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, projected3d::Stroke3dStyle};
+use plotq_core::render::primitives::stroke::{LineAppearance, projected3d::Stroke3dStyle};
 fn style() -> Stroke3dStyle {
     Stroke3dStyle {
         width_px: 3.,
@@ -202,7 +202,7 @@ fn check_one_record(n: usize) {
         .unwrap();
     assert_eq!(
         redraw,
-        matplotlib_gx_core::render::Transfer3dStats {
+        plotq_core::render::Transfer3dStats {
             uniform_bytes: 80,
             uniform_writes: 1,
             ..Default::default()
@@ -214,7 +214,7 @@ fn check_one_record(n: usize) {
 #[test]
 #[ignore = "DX12 blend-preserving patches and f64 invalidation"]
 fn patches_keep_blend_and_invalidate_f64_even_when_f32_is_unchanged() {
-    use matplotlib_gx_core::render::Scatter3dBlend;
+    use plotq_core::render::Scatter3dBlend;
     for blend in [Scatter3dBlend::LinearLight, Scatter3dBlend::EncodedSrgb] {
         let mut gx = renderer(128, Antialiasing::None);
         let view = camera(0., 0.);

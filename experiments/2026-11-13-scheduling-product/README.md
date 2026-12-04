@@ -1,7 +1,7 @@
 # 2026-11-13 scheduling product verification (C)
 
 Independent verification driver for the round-3 product integration. It builds
-against the live product tree (`src-core/gx-engine`), never a frozen copy, and
+against the live product tree (`src-core/plotq-core`), never a frozen copy, and
 reads the frozen `gx.scheduling.workload/1` inputs from round 2.
 
 ## Arms
@@ -60,4 +60,4 @@ authorization. Build/check commands compile the drivers without executing them.
 
 `render_once` and `read_image` in `src/main.rs` are the only places that touch
 the product's strategy selection. Keep orchestration here and product rendering
-inside `gx-engine`; avoid copying product algorithms into this driver.
+inside `plotq-core`; avoid copying product algorithms into this driver.

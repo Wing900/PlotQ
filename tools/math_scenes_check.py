@@ -15,7 +15,7 @@ def main():
     root = Path(__file__).resolve().parents[1]
     sys.path.insert(0, str(root / "examples"))
     import matplotlib
-    matplotlib.use("module://matplotlib_gx.frontend.backend" if args.backend == "gx" else "Agg")
+    matplotlib.use("module://plotq.frontend.backend" if args.backend == "gx" else "Agg")
     import numpy as np
     from matplotlib import pyplot as plt
     from PIL import Image

@@ -1,4 +1,4 @@
-//! Thin C06 candidate adapter over [`matplotlib_gx_core::text::TextService`].
+//! Thin C06 candidate adapter over [`plotq_core::text::TextService`].
 //!
 //! ```text
 //! scenes.json ──decode──> TextStyle ──TextService::measure──> ShapedText
@@ -245,7 +245,7 @@ fn run() -> Result<(), String> {
 fn measure_scene(
     scene: &SceneInput,
     frozen: &input::Frozen,
-    service: &mut matplotlib_gx_core::text::TextService,
+    service: &mut plotq_core::text::TextService,
     font_revision: u64,
 ) -> Result<emit::SceneOut, String> {
     let style = build_style(scene, frozen)
@@ -402,7 +402,7 @@ fn next_value(arguments: &mut impl Iterator<Item = String>, flag: &str) -> Resul
 
 fn print_usage() {
     println!(
-        "gx-text-candidate-adapter: thin C06 candidate over matplotlib-gx-core text::TextService\n\
+        "gx-text-candidate-adapter: thin C06 candidate over plotq-core text::TextService\n\
          \n\
          --scenes <path> --output <path> [--overwrite]\n\
          \n\

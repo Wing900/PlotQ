@@ -11,11 +11,11 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::PathBuf;
 
-use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineJoin, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use tiny_skia::{IntSize, Pixmap};
 
 const WIDTH: u32 = 800;

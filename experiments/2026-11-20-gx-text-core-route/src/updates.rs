@@ -24,10 +24,10 @@
 use std::path::Path;
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     FrameState, OverlayLabel, ResidentText,
 };
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
+use plotq_core::render::primitives::text::TextLabelId;
 use serde_json::json;
 
 use crate::config;

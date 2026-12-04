@@ -1,11 +1,11 @@
 //! Visible-window acceptance. Opt-in separately from the hidden contract test.
 
 use super::*;
-use matplotlib_gx_core::render::Antialiasing;
+use plotq_core::render::Antialiasing;
 #[cfg(feature = "gpu-text")]
 #[path = "gx_surface_text_closeout.rs"]
 mod closeout;
-use matplotlib_gx_core::render::primitives::text::ClipRect;
+use plotq_core::render::primitives::text::ClipRect;
 use std::io::Write;
 use std::time::{Duration, Instant};
 use winit::dpi::PhysicalSize;
@@ -24,7 +24,7 @@ impl ApplicationHandler for Visible {
             self.window = Some(Arc::new(
                 el.create_window(
                     Window::default_attributes()
-                        .with_title("GX text acceptance: 5000 labels")
+                        .with_title("PlotQ text acceptance: 5000 labels")
                         .with_inner_size(SIZE),
                 )
                 .expect("visible window"),
@@ -99,7 +99,7 @@ pub(super) fn run(el: &mut EventLoop<()>) {
         &mut service,
         LABELS as u32,
         0,
-        "GX Atlas",
+        "PlotQ Atlas",
         1136.0,
         300.0,
         [20, 60, 120, 255],

@@ -9,17 +9,17 @@
 //! abort recovery and the upload budget.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::render::primitives::marker::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::render::primitives::marker::{
     DEFAULT_BUDGET_PX, INSTANCE_STRIDE_BYTES, InstanceDescriptor, MarkerColor, MarkerDraw,
     MarkerError, MarkerGeometry, MarkerHandle, MarkerScene, MarkerShape, MarkerStyle,
     UNIFORM_STRIDE_BYTES, check_budget, check_size_budget, choose_anchor, quad_template, size_px,
 };
-use matplotlib_gx_core::render::{
+use plotq_core::render::{
     LineInstancing, OffscreenRenderer, RenderError, RendererConfig, SceneFrame, SceneItem,
     StorageStrategy,
 };
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::solve::LinearTransform;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 

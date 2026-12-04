@@ -6,7 +6,7 @@ device. Only an explicitly authorized `resources --execute` invocation can, and
 that invocation has not been performed.
 
 The driver and the acceptance adapter compile the exact same gate source:
-`tools/gx-acceptance/src/resources/` is included here by path. There is one
+`tools/plotq-acceptance/src/resources/` is included here by path. There is one
 implementation of the invariants and one implementation of the verdict rules.
 
 ## Commands
@@ -86,7 +86,7 @@ starts nothing.
 It requires `Standard.resources`, a spec under
 `experiments/2026-11-12-c03-resources/specs/`, and `timeout_seconds` in 1..=600.
 The program, working directory and argument vector are fixed in
-`tools/gx-acceptance/src/resource_exec.rs`; a standard cannot supply a shell
+`tools/plotq-acceptance/src/resource_exec.rs`; a standard cannot supply a shell
 command. The build is capped at 180 s and the probe at the configured timeout.
 
 Execution exit codes: EXECUTED=0, FAILED=1, NOT_AUTHORIZED=3, UNSUPPORTED=4,

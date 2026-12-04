@@ -105,12 +105,12 @@ GPU 锁沿用 `tmp/primitive-spikes/gpu.lock`，遇占用排队，20 分钟仍�
 
 ```powershell
 # 静态检查，不执行测试或 GPU：
-cargo check -p matplotlib-gx-core --all-targets --features gpu-fill,gpu-text --locked
+cargo check -p plotq-core --all-targets --features gpu-fill,gpu-text --locked
 
 # 以下在用户要求相应验证后执行：
-cargo test -p matplotlib-gx-core --features gpu-fill --test gpu_fill_contract --locked
-cargo test -p matplotlib-gx-core --features gpu-fill --test gpu_fill_contract --locked -- --ignored
-cargo run -p matplotlib-gx-core --example fill_product --features gpu-fill --release --locked -- --count 1000 --frames 150 --rounds 5 --output tmp/fill-product/run-001.json
+cargo test -p plotq-core --features gpu-fill --test gpu_fill_contract --locked
+cargo test -p plotq-core --features gpu-fill --test gpu_fill_contract --locked -- --ignored
+cargo run -p plotq-core --example fill_product --features gpu-fill --release --locked -- --count 1000 --frames 150 --rounds 5 --output tmp/fill-product/run-001.json
 ```
 
 Probe 不替代正式五轮配对、输入/源码 manifest 与官方 Agg 对照，不输出统一验收

@@ -54,7 +54,7 @@ pub struct PhaseAttributionRow {
 /// product's b3 scene steps `frame % 8` eighths, so eight frames cover the cycle
 /// and every eighth maps to one of the four buckets.
 pub fn attribute(scene: &str, labels: usize, factors: u32) -> PhaseAttributionRow {
-    use matplotlib_gx_core::text::{RasterKey, SubpixelBucket};
+    use plotq_core::text::{RasterKey, SubpixelBucket};
     use std::collections::HashSet;
 
     let face = super::capacity::face_for_attribution();

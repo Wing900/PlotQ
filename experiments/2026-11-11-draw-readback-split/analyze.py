@@ -3,7 +3,7 @@
 
 Historical analysis only; not applicable to the GPU line route.
 """
-"""Separate draw-completion wait from readback wait for GX stroke frames.
+"""Separate draw-completion wait from readback wait for PlotQ stroke frames.
 
 Input: a run directory containing raw/*.json produced by
 `gx-gpu-offscreen diagnose` and `gx-gpu-offscreen diagnose-split`.

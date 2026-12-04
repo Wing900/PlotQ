@@ -13,7 +13,7 @@
 ## 2. 当前真实状态
 
 - 官方源码镜像已存在；锁定信息见项目 README。
-- GX 已实现 experimental Line2D 数据/原子更新、f64 LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线与线性轴刻度；旧 CPU/lyon StrokeGenerator 和旧 mesh renderer 已删除。旧 4 组官方 Agg 与 tiny-skia CPU 网格诊断、四场景 GPU 候选均为历史结果（REVIEW_REQUIRED），对应实现已退出，不能证明新管线正确或更快。本次完成删除、首版 GPU 管线、接口、构建与真实 GPU 验证：核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66、23 帧官方 Agg 对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、typed rejection 与六组五轮配对测速。`gpu-line-v2` 主端点为更新到绘制完成、无像素读回；干净运行总状态 REVIEW_REQUIRED，图像/性能待审、资源 NOT_RUN。
+- PlotQ 已实现 experimental Line2D 数据/原子更新、f64 LinearTransform、finite-run 分段、`render/line` 首版 GPU 折线与线性轴刻度；旧 CPU/lyon StrokeGenerator 和旧 mesh renderer 已删除。旧 4 组官方 Agg 与 tiny-skia CPU 网格诊断、四场景 GPU 候选均为历史结果（REVIEW_REQUIRED），对应实现已退出，不能证明新管线正确或更快。本次完成删除、首版 GPU 管线、接口、构建与真实 GPU 验证：核心 47/47、验收工具 19/19、workspace 全 feature 测试 66/66、23 帧官方 Agg 对照（0 硬失败，REVIEW_REQUIRED）、窗口捕获、typed rejection 与六组五轮配对测速。`gpu-line-v2` 主端点为更新到绘制完成、无像素读回；干净运行总状态 REVIEW_REQUIRED，图像/性能待审、资源 NOT_RUN。
 - 尚无本项目已验收的 GPU 图表、Baseline 图集或冻结性能预算；统一测试/图像入口已运行，资源 runner 仍未实现。
 - Cargo workspace 与依赖锁已建立；旧几何诊断实验 target 已删除，Python 绑定和 pyproject.toml 按后续任务建设。Line2D 模型契约见 [07](07-line2d-first-module.md)，旧描边契约已退役见 [09](09-stroke-generator.md)，新 GPU line 入口见 [12](12-gpu-line-primary-route.md)，其他候选模块的实现状态由模块文档和最近交接分别记录。
 - 独立 `.venv-baseline/` 已核验 Matplotlib 3.11.2 wheel、导入路径和 Agg；系统 Python 的 3.10.8 保持独立。尚无经审核冻结的图像 Baseline 和阈值；当前实验产物以实际报告为准。
@@ -23,7 +23,7 @@
 
 旧项目 `D:/projects/plotkitycat-web` 的报告表明：单独替换光栅器仍可能受文字、坐标轴与准备工作限制；局部 Native kernel 很快时，Python 属性提取和逐对象提交仍可能昂贵。每帧遍历 Artist 后重新组装 Native Table 的方案存在边界成本。
 
-这些证据支持研究更完整的原生执行路径。旧实验偏重 3D、版本和环境不统一，部分归因已经被后续审查纠正，不能把旧毫秒数当作 GX 基线。研究来源与边界见 `reports/2026-11-10-architecture-literature-directions.md`。
+这些证据支持研究更完整的原生执行路径。旧实验偏重 3D、版本和环境不统一，部分归因已经被后续审查纠正，不能把旧毫秒数当作 PlotQ 基线。研究来源与边界见 `reports/2026-11-10-architecture-literature-directions.md`。
 
 ## 4. 当前确定事项与候选事项
 

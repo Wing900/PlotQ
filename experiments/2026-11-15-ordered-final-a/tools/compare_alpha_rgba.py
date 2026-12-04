@@ -105,7 +105,7 @@ def _add_artist(ax, artist):
         dash = style.get("dash")
         if dash:
             # Matplotlib scales a dash pattern by the line width, the same way
-            # the GX dash does. Pass the raw pattern; pre-multiplying by lw
+            # the PlotQ dash does. Pass the raw pattern; pre-multiplying by lw
             # here would double-scale it.
             line.set_linestyle((dash["offset_points"], tuple(dash["pattern"])))
             line.set_dash_capstyle(CAP[dash["cap"]])
@@ -267,7 +267,7 @@ def canvas_to_straight(canvas):
     stroke reports `(128, 0, 0, 128)` in the raw buffer and a half-alpha green
     self-overlap reports `(44, 160, 44, 82)`, which is the straight value scaled
     by alpha. The raw buffer is therefore divided by alpha here so the oracle
-    speaks the same straight language as the exported GX images.
+    speaks the same straight language as the exported PlotQ images.
 
     The division is only valid where the stored RGB is already the product of
     the straight color and alpha. Agg keeps fully covered pixels with a

@@ -198,7 +198,7 @@ fn put_u32(bytes: &mut [u8], offset: usize, value: u32) {
 /// `instance_index`, so one draw covers the whole Collection.
 pub fn create_bind_group_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
     device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-        label: Some("GX marker bind group layout"),
+        label: Some("PlotQ marker bind group layout"),
         entries: &[
             wgpu::BindGroupLayoutEntry {
                 binding: 0,
@@ -347,12 +347,12 @@ pub fn create_sdf_pipeline(
     layout: &wgpu::BindGroupLayout,
 ) -> Result<wgpu::RenderPipeline, MarkerError> {
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
-    let shader = shader_module(device, "GX marker SDF WGSL", include_str!("marker.wgsl"));
+    let shader = shader_module(device, "PlotQ marker SDF WGSL", include_str!("marker.wgsl"));
     let pipeline = common_pipeline(
         device,
         layout,
         &shader,
-        "GX marker SDF pipeline",
+        "PlotQ marker SDF pipeline",
         "vs_main",
         "fs_main",
         &[None],
@@ -377,7 +377,7 @@ pub fn create_vertex_buffer_pipeline(
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = shader_module(
         device,
-        "GX marker vertex-buffer WGSL",
+        "PlotQ marker vertex-buffer WGSL",
         include_str!("marker_vertex.wgsl"),
     );
     let buffers = [Some(instance_vertex_layout())];
@@ -385,7 +385,7 @@ pub fn create_vertex_buffer_pipeline(
         device,
         layout,
         &shader,
-        "GX marker vertex-buffer pipeline",
+        "PlotQ marker vertex-buffer pipeline",
         "vs_main",
         "fs_main",
         &buffers,
@@ -408,12 +408,12 @@ pub fn create_mesh_pipeline(
     layout: &wgpu::BindGroupLayout,
 ) -> Result<wgpu::RenderPipeline, MarkerError> {
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
-    let shader = shader_module(device, "GX marker mesh WGSL", include_str!("mesh.wgsl"));
+    let shader = shader_module(device, "PlotQ marker mesh WGSL", include_str!("mesh.wgsl"));
     let pipeline = common_pipeline(
         device,
         layout,
         &shader,
-        "GX marker mesh pipeline",
+        "PlotQ marker mesh pipeline",
         "vs_main",
         "fs_main",
         &[None],

@@ -1,12 +1,12 @@
 //! Mandatory resident Fill Figure hardware contracts.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
-use matplotlib_gx_core::render::chart::figure::{
+use plotq_core::render::chart::figure::{
     FigureFill, FigureFills, FigureFrame, FigureItem, FigurePrimitive, FigureRect, FigureResources,
 };
-use matplotlib_gx_core::render::primitives::fill::{FillHandle, FillMesh, FillScene, FillStyle};
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
-use matplotlib_gx_core::solve::LinearTransform;
-use matplotlib_gx_core::text::{TextLimits, TextService};
+use plotq_core::render::primitives::fill::{FillHandle, FillMesh, FillScene, FillStyle};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::solve::LinearTransform;
+use plotq_core::text::{TextLimits, TextService};
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
 fn setup(aa: Antialiasing) -> (OffscreenRenderer, TextService) {
@@ -44,7 +44,7 @@ fn draw(
     scene: &FillScene,
     requests: &[FigureFill],
     items: &[FigureItem],
-) -> matplotlib_gx_core::render::chart::figure::FigureFrameReceipt {
+) -> plotq_core::render::chart::figure::FigureFrameReceipt {
     gpu.draw_figure_with_resources(
         FigureFrame {
             strokes: &[],
@@ -357,8 +357,8 @@ fn figure_fills_prepare_failure_retry_matches_cold() {
 #[cfg(feature = "gpu-image")]
 #[test]
 fn figure_fills_staged_upload_then_image_failure_is_retryable() {
-    use matplotlib_gx_core::render::chart::figure::{FigureImage, FigureImages};
-    use matplotlib_gx_core::render::primitives::image::{
+    use plotq_core::render::chart::figure::{FigureImage, FigureImages};
+    use plotq_core::render::primitives::image::{
         ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, LutSpec, Origin,
     };
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {

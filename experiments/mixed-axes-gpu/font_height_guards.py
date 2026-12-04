@@ -4,8 +4,8 @@ from unittest.mock import patch
 
 import numpy as np
 from matplotlib.figure import Figure
-from matplotlib_gx.frontend.backend import FigureCanvasGX
-from matplotlib_gx.frontend.metrics import MetricsRenderer
+from plotq.frontend.backend import FigureCanvasGX
+from plotq.frontend.metrics import MetricsRenderer
 
 
 def main():

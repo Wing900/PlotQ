@@ -158,12 +158,12 @@ impl std::fmt::Display for SuiteReport {
 
 /// Fingerprint of the protected product sources.
 ///
-/// Covers the whole `src-core/gx-engine/src/` tree including files git does not
+/// Covers the whole `src-core/plotq-core/src/` tree including files git does not
 /// track, plus the root manifests and the product benchmark. A commit id cannot
 /// stand in for this: the working tree carries uncommitted product code.
 pub fn source_fingerprint(repo_root: &Path) -> std::io::Result<String> {
     let mut lines = Vec::new();
-    let engine_src = repo_root.join("src-core/gx-engine/src");
+    let engine_src = repo_root.join("src-core/plotq-core/src");
     let mut files = Vec::new();
     collect_files(&engine_src, &mut files)?;
     files.sort();
@@ -178,7 +178,7 @@ pub fn source_fingerprint(repo_root: &Path) -> std::io::Result<String> {
     for extra in [
         "Cargo.toml",
         "Cargo.lock",
-        "src-core/gx-engine/Cargo.toml",
+        "src-core/plotq-core/Cargo.toml",
         "tests/unit/gx_product_benchmark.rs",
     ] {
         let path = repo_root.join(extra);
@@ -208,7 +208,7 @@ fn collect_files(dir: &Path, out: &mut Vec<PathBuf>) -> std::io::Result<()> {
 pub fn fingerprint_manifest(repo_root: &Path) -> std::io::Result<serde_json::Value> {
     let mut entries = serde_json::Map::new();
     let mut files = Vec::new();
-    collect_files(&repo_root.join("src-core/gx-engine/src"), &mut files)?;
+    collect_files(&repo_root.join("src-core/plotq-core/src"), &mut files)?;
     files.sort();
     for path in &files {
         let relative = path
@@ -224,7 +224,7 @@ pub fn fingerprint_manifest(repo_root: &Path) -> std::io::Result<serde_json::Val
     for extra in [
         "Cargo.toml",
         "Cargo.lock",
-        "src-core/gx-engine/Cargo.toml",
+        "src-core/plotq-core/Cargo.toml",
         "tests/unit/gx_product_benchmark.rs",
     ] {
         entries.insert(

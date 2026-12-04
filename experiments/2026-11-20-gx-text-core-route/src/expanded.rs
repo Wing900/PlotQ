@@ -11,7 +11,7 @@
 //! Both prototype arms share everything in [`super::shared`]; this module adds
 //! only the per-frame expansion that the indirect arm removes.
 
-use matplotlib_gx_core::text::{ShapedText, SubpixelBucket, TextService, TextStyle};
+use plotq_core::text::{ShapedText, SubpixelBucket, TextService, TextStyle};
 
 use crate::descriptors::{FamilyKey, FamilyHandle};
 use crate::shared::{self, AtlasEntry, LabelGpu};
@@ -20,7 +20,7 @@ use crate::shared::{self, AtlasEntry, LabelGpu};
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct ExpandedInstance {
-    /// Bitmap top-left relative to the label origin, GX `+Y` up.
+    /// Bitmap top-left relative to the label origin, PlotQ `+Y` up.
     pub local: [f32; 2],
     /// Bitmap size in pixels.
     pub size: [f32; 2],

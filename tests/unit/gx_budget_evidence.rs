@@ -10,10 +10,10 @@
 //! The table this prints is the evidence the review asks for. A class with no
 //! refusal path is reported as such rather than described as bounded.
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     AtlasError, ResidentAtlas, ResidentGlyphKey,
 };
-use matplotlib_gx_core::text::{RasterKey, SubpixelBucket, TextLimits};
+use plotq_core::text::{RasterKey, SubpixelBucket, TextLimits};
 
 fn key(glyph_id: u16, x_bucket: SubpixelBucket) -> ResidentGlyphKey {
     ResidentGlyphKey {
@@ -179,7 +179,7 @@ fn the_resource_budget_table_is_complete() {
 
 #[test]
 fn the_shape_cache_stays_inside_its_capacity_and_still_answers() {
-    use matplotlib_gx_core::text::{TextService, TextStyle, TextWrap};
+    use plotq_core::text::{TextService, TextStyle, TextWrap};
 
     #[path = "../fixtures/gx-t1-text/manifest.rs"]
     mod manifest;
@@ -245,7 +245,7 @@ fn the_shape_cache_stays_inside_its_capacity_and_still_answers() {
 /// The raster cache under pressure: same three states, driven through `raster`.
 #[test]
 fn the_raster_cache_keeps_serving_past_its_budget() {
-    use matplotlib_gx_core::text::{TextService, TextStyle, TextWrap};
+    use plotq_core::text::{TextService, TextStyle, TextWrap};
 
     #[path = "../fixtures/gx-t1-text/manifest.rs"]
     mod manifest;
@@ -281,7 +281,7 @@ fn the_raster_cache_keeps_serving_past_its_budget() {
                 shaped.style.weight,
                 x_bucket,
                 glyph.y_bucket,
-                matplotlib_gx_core::text::CacheFlags::empty(),
+                plotq_core::text::CacheFlags::empty(),
             );
             assert!(
                 image.is_ok(),

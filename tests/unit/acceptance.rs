@@ -1,7 +1,7 @@
 //! Acceptance boundary specifications; execution requires explicit authorization.
 
-use gx_acceptance::resource_exec::ExecutionStatus;
-use gx_acceptance::{
+use plotq_acceptance::resource_exec::ExecutionStatus;
+use plotq_acceptance::{
     ENDPOINT_READBACK, ENDPOINT_RENDER_COMPLETION, ExecutionFlags, Gate, GateOutcome, Standard,
     Status, aggregate, workspace_path,
 };
@@ -17,7 +17,7 @@ fn gate(status: Status, required: bool) -> GateOutcome {
 }
 
 #[test]
-fn required_fail_dominates_pending_review_and_missing_evidence() -> gx_acceptance::Result<()> {
+fn required_fail_dominates_pending_review_and_missing_evidence() -> plotq_acceptance::Result<()> {
     assert_eq!(
         aggregate(&[
             gate(Status::NotRun, true),
@@ -30,7 +30,7 @@ fn required_fail_dominates_pending_review_and_missing_evidence() -> gx_acceptanc
 }
 
 #[test]
-fn review_and_missing_evidence_cannot_aggregate_to_pass() -> gx_acceptance::Result<()> {
+fn review_and_missing_evidence_cannot_aggregate_to_pass() -> plotq_acceptance::Result<()> {
     assert_eq!(
         aggregate(&[
             gate(Status::Pass, true),
@@ -57,7 +57,7 @@ fn empty_required_set_is_configuration_error() {
 }
 
 #[test]
-fn optional_unimplemented_gate_does_not_redefine_explicit_scope() -> gx_acceptance::Result<()> {
+fn optional_unimplemented_gate_does_not_redefine_explicit_scope() -> plotq_acceptance::Result<()> {
     assert_eq!(
         aggregate(&[gate(Status::Pass, true), gate(Status::Unsupported, false)])?,
         Status::Pass
@@ -72,7 +72,7 @@ fn default_execution_does_not_authorize_tests_images_or_benchmarks() {
 }
 
 #[test]
-fn unknown_standard_fields_and_unknown_gate_are_rejected() -> gx_acceptance::Result<()> {
+fn unknown_standard_fields_and_unknown_gate_are_rejected() -> plotq_acceptance::Result<()> {
     let mut value: serde_json::Value = serde_json::from_str(include_str!(
         "../../acceptance/standards/engineering-v1.json"
     ))?;
@@ -87,7 +87,7 @@ fn unknown_standard_fields_and_unknown_gate_are_rejected() -> gx_acceptance::Res
 }
 
 #[test]
-fn empty_image_cases_and_duplicate_gates_are_invalid() -> gx_acceptance::Result<()> {
+fn empty_image_cases_and_duplicate_gates_are_invalid() -> plotq_acceptance::Result<()> {
     let mut standard: Standard = serde_json::from_str(include_str!(
         "../../acceptance/standards/engineering-v1.json"
     ))?;
@@ -106,7 +106,7 @@ fn traversal_and_absolute_fixture_paths_are_rejected() {
 }
 
 #[test]
-fn gpu_line_profile_freezes_scope_without_self_approving() -> gx_acceptance::Result<()> {
+fn gpu_line_profile_freezes_scope_without_self_approving() -> plotq_acceptance::Result<()> {
     let standard: Standard =
         serde_json::from_str(include_str!("../../acceptance/standards/gpu-line-v1.json"))?;
     standard.validate()?;
@@ -124,7 +124,7 @@ fn roi_contains(bounds: [u32; 4], point: [u32; 2]) -> bool {
 }
 
 #[test]
-fn gpu_line_rois_cover_join_tips_and_precision_path() -> gx_acceptance::Result<()> {
+fn gpu_line_rois_cover_join_tips_and_precision_path() -> plotq_acceptance::Result<()> {
     let standard: Standard =
         serde_json::from_str(include_str!("../../acceptance/standards/gpu-line-v1.json"))?;
     for (case_id, roi_name) in [
@@ -137,7 +137,7 @@ fn gpu_line_rois_cover_join_tips_and_precision_path() -> gx_acceptance::Result<(
         let Some(roi) = case.rois.iter().find(|roi| roi.name == roi_name) else {
             panic!("frozen join ROI: {roi_name}");
         };
-        // Official Agg tip and GX miter-limited bevel tip both lie on y=240.
+        // Official Agg tip and PlotQ miter-limited bevel tip both lie on y=240.
         assert!(
             roi_contains(roi.bounds, [392, 240]),
             "{case_id} reference tip"
@@ -165,7 +165,7 @@ fn gpu_line_rois_cover_join_tips_and_precision_path() -> gx_acceptance::Result<(
 }
 
 #[test]
-fn gpu_line_v2_declares_render_completion_without_readback() -> gx_acceptance::Result<()> {
+fn gpu_line_v2_declares_render_completion_without_readback() -> plotq_acceptance::Result<()> {
     let standard: Standard =
         serde_json::from_str(include_str!("../../acceptance/standards/gpu-line-v2.json"))?;
     standard.validate()?;
@@ -182,7 +182,7 @@ fn gpu_line_v2_declares_render_completion_without_readback() -> gx_acceptance::R
 }
 
 #[test]
-fn calibrated_image_profile_requires_every_numeric_limit() -> gx_acceptance::Result<()> {
+fn calibrated_image_profile_requires_every_numeric_limit() -> plotq_acceptance::Result<()> {
     let value: serde_json::Value = serde_json::from_str(include_str!(
         "../../acceptance/standards/gpu-line-close-v1.json"
     ))?;
@@ -205,7 +205,7 @@ fn calibrated_image_profile_requires_every_numeric_limit() -> gx_acceptance::Res
     Ok(())
 }
 
-fn resource_value() -> gx_acceptance::Result<serde_json::Value> {
+fn resource_value() -> plotq_acceptance::Result<serde_json::Value> {
     let mut value: serde_json::Value = serde_json::from_str(include_str!(
         "../../acceptance/standards/engineering-v1.json"
     ))?;
@@ -261,7 +261,7 @@ fn resource_execution_is_opt_in_with_distinct_failure_codes() {
 }
 
 #[test]
-fn resource_standard_rejects_shell_commands_and_outside_specs() -> gx_acceptance::Result<()> {
+fn resource_standard_rejects_shell_commands_and_outside_specs() -> plotq_acceptance::Result<()> {
     let mut value = resource_value()?;
     value["resources"]["command"] = serde_json::json!("run anything");
     assert!(serde_json::from_value::<Standard>(value.clone()).is_err());

@@ -1,7 +1,7 @@
 //! Formal model regression cases; execution requires an explicit user request.
 
-use matplotlib_gx_core::geometry::finite_runs;
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate, ModelError};
+use plotq_core::geometry::finite_runs;
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate, ModelError};
 
 fn line() -> Result<Line2D, ModelError> {
     Line2D::new(

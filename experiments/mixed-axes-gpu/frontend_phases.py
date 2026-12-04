@@ -48,8 +48,8 @@ def main():
     from matplotlib.axes import Axes
     from matplotlib.figure import Figure
     from matplotlib.text import Text
-    from matplotlib_gx.frontend import semantics, composition
-    from matplotlib_gx.frontend.scene3d.scene import Scene
+    from plotq.frontend import semantics, composition
+    from plotq.frontend.scene3d.scene import Scene
 
     scopes = Scopes()
     hooks = [

@@ -1,6 +1,6 @@
-"""Dynamic scalar / direction / streamline fields. Requires a GX window wheel."""
+"""Dynamic scalar / direction / streamline fields. Requires a PlotQ window wheel."""
 import matplotlib
-matplotlib.use("module://matplotlib_gx.frontend.backend")
+matplotlib.use("module://plotq.frontend.backend")
 from matplotlib import pyplot as plt
 from interactive_math.fields import create_scene
 

@@ -1,7 +1,7 @@
 # E0/E1 frozen card
 
 Independent two-Artist scatter, seed 20261205, fixed visible linear axes/title,
-white background, 960×720 physical offscreen pixels, 100 DPI, GX 4×MSAA.
+white background, 960×720 physical offscreen pixels, 100 DPI, PlotQ 4×MSAA.
 N=0/1000/10000/100000; uniform and fixed vector RGBA/sizes separate groups.
 Actions: stable explicit draw, control-only offsets, background-only offsets,
 background-only color, idle without draw. No autoscale or per-frame readback.
@@ -24,7 +24,7 @@ missing measurements are explicit, never inferred from draw duration.
 ```powershell
 $env:CARGO_INCREMENTAL='0'
 .venv-gx-build/Scripts/python.exe -m maturin build --release --features window --locked --offline --interpreter .venv-baseline/Scripts/python.exe --out output/interaction-perf-20261205-build/wheels
-.venv-baseline/Scripts/python.exe experiments/2026-12-05-gx-interaction-perf/run.py --wheel output/interaction-perf-20261205-build/wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-e1-original
+.venv-baseline/Scripts/python.exe experiments/2026-12-05-gx-interaction-perf/run.py --wheel output/interaction-perf-20261205-build/wheels/plotq-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-e1-original
 .venv-baseline/Scripts/python.exe experiments/2026-12-05-gx-interaction-perf/summarize.py output/interaction-perf-e1-original
 ```
 

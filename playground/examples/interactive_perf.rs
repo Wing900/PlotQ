@@ -1,6 +1,6 @@
 //! Native FigureSurface worker for the explicitly requested interactive Agg comparison.
 //! A separate controller supplies identical view commands to both real-window workers.
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{Line2D, LineData, LineId, LineStyle},
     render::{
         LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RendererConfig,
@@ -48,7 +48,7 @@ impl Output {
         let window = Arc::new(
             events.create_window(
                 Window::default_attributes()
-                    .with_title("GX interactive performance - five waveforms")
+                    .with_title("PlotQ interactive performance - five waveforms")
                     .with_inner_size(PhysicalSize::new(width, height))
                     .with_position(PhysicalPosition::new(40, 40))
                     .with_resizable(false),
@@ -80,7 +80,7 @@ impl Output {
         }
         let mut config = RendererConfig::new(width, height, [255; 4]);
         if std::env::var("GX_BENCH_MSAA").as_deref() == Ok("1") {
-            config.antialiasing = matplotlib_gx_core::render::Antialiasing::None;
+            config.antialiasing = plotq_core::render::Antialiasing::None;
         }
         let renderer = OffscreenRenderer::new(config)?;
         eprintln!("adapter={:?}", renderer.info());
@@ -94,7 +94,7 @@ impl Output {
             role: FontRole::Primary,
             family: "DejaVu Sans".into(),
             path: std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../src-core/gx-app/assets/DejaVuSans.ttf"),
+                .join("../src-core/plotq/assets/DejaVuSans.ttf"),
             sha256: "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22".into(),
             face_index: 0,
             weight: 400,

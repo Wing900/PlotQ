@@ -2,12 +2,12 @@
 //! No opt-out: this target must fail if a hardware adapter is unavailable.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::{
     TextLabelId,
     resident::{OverlayLabel, ResidentText},
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;

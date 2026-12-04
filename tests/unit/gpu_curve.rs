@@ -9,14 +9,14 @@
 
 use std::time::Duration;
 
-use matplotlib_gx_core::model::{
+use plotq_core::model::{
     LineStyle, Path2D, PathCommand, PathData, PathError, PathId, PathUpdate,
 };
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurvePreparer, CurveRenderRequest, CurveStatus, CurveTolerance, LineAppearance,
     LineCap, LineDrawStats, LineError, LineJoin, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -260,7 +260,7 @@ fn dash_curve_is_rejected_with_a_typed_error() -> Result<()> {
     }
     let path = quad_path(5)?;
     let mut renderer = renderer()?;
-    let dash = matplotlib_gx_core::render::primitives::stroke::LineDash::new(
+    let dash = plotq_core::render::primitives::stroke::LineDash::new(
         &[4.0, 2.0],
         0.0,
         LineCap::Butt,
@@ -787,7 +787,7 @@ fn pixel_of(view: &LineView, data: [f64; 2], height: usize) -> [usize; 2] {
 }
 
 fn is_dark(
-    image: &matplotlib_gx_core::render::RenderImage,
+    image: &plotq_core::render::RenderImage,
     point: [usize; 2],
     radius: usize,
 ) -> bool {
@@ -804,7 +804,7 @@ fn is_dark(
     false
 }
 
-fn dark_pixels(image: &matplotlib_gx_core::render::RenderImage) -> usize {
+fn dark_pixels(image: &plotq_core::render::RenderImage) -> usize {
     image
         .rgba
         .as_chunks::<4>()
@@ -900,7 +900,7 @@ fn closed_triangle_differs_from_the_open_polyline_only_at_the_seam() -> Result<(
     )?;
     let view = view()?;
     let mut renderer = renderer()?;
-    let mut render = |path: &Path2D| -> Result<matplotlib_gx_core::render::RenderImage> {
+    let mut render = |path: &Path2D| -> Result<plotq_core::render::RenderImage> {
         renderer.draw_path(CurveRenderRequest {
             path,
             view,
@@ -967,7 +967,7 @@ fn closed_subpaths_do_not_connect_across_runs() -> Result<()> {
     )?;
     let view = LineView::from_ranges([0.0, 16.0], [0.0, 10.0], [640.0, 480.0], 100.0)?;
     let mut renderer = renderer()?;
-    let mut render = |path: &Path2D| -> Result<matplotlib_gx_core::render::RenderImage> {
+    let mut render = |path: &Path2D| -> Result<plotq_core::render::RenderImage> {
         renderer.draw_path(CurveRenderRequest {
             path,
             view,
@@ -1013,7 +1013,7 @@ fn mixed_open_and_closed_subpaths_cap_only_the_open_run() -> Result<()> {
     let view = view()?;
     let mut renderer = renderer()?;
     let mut render =
-        |appearance: LineAppearance| -> Result<matplotlib_gx_core::render::RenderImage> {
+        |appearance: LineAppearance| -> Result<plotq_core::render::RenderImage> {
             renderer.draw_path(CurveRenderRequest {
                 path: &path,
                 view,
@@ -1040,7 +1040,7 @@ fn mixed_open_and_closed_subpaths_cap_only_the_open_run() -> Result<()> {
     let closed_seam = pixel_of(&view, [1.0, 1.0], butt.height as usize);
     let width = butt.width as usize;
     let box_size = 12;
-    let crop = |image: &matplotlib_gx_core::render::RenderImage| {
+    let crop = |image: &plotq_core::render::RenderImage| {
         let mut cropped = Vec::new();
         for dy in closed_seam[1] - box_size..=closed_seam[1] + box_size {
             for dx in closed_seam[0] - box_size..=closed_seam[0] + box_size {
@@ -1088,7 +1088,7 @@ fn degenerate_closed_run_caps_match_the_open_segment() -> Result<()> {
         ..LineAppearance::default()
     };
     let mut renderer = renderer()?;
-    let mut render = |path: &Path2D| -> Result<matplotlib_gx_core::render::RenderImage> {
+    let mut render = |path: &Path2D| -> Result<plotq_core::render::RenderImage> {
         renderer.draw_path(CurveRenderRequest {
             path,
             view,
@@ -1139,7 +1139,7 @@ fn closed_seam_join_covers_a_returning_curve_corner() -> Result<()> {
     let mut renderer = renderer()?;
     let mut render = |path: &Path2D,
                       appearance: LineAppearance|
-     -> Result<matplotlib_gx_core::render::RenderImage> {
+     -> Result<plotq_core::render::RenderImage> {
         renderer.draw_path(CurveRenderRequest {
             path,
             view,

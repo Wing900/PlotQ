@@ -1,0 +1,21 @@
+[package]
+name = "plotq"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+video = ["dep:openh264", "dep:mp4"]
+
+[dependencies]
+plotq-core = { path = "../plotq-core", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }
+winit = "=0.30.12"
+openh264 = { version = "=0.9.10", optional = true }
+mp4 = { version = "=0.14.0", optional = true }
+
+[dev-dependencies]
+plotq-core = { path = "../plotq-core", features = ["test-hooks"] }
+
+[lints]
+workspace = true

@@ -7,10 +7,10 @@ default-run = "gx-chart-frame"
 [workspace]
 
 [features]
-acceptance = ["matplotlib-gx-core/test-hooks"]
+acceptance = ["plotq-core/test-hooks"]
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth", "gpu-image"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["gpu-text", "experimental-depth", "gpu-image"] }
 png = "0.18"
 serde_json = "1"
 winit = "=0.30.12"

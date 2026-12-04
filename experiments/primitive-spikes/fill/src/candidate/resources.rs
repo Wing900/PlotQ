@@ -387,7 +387,7 @@ impl FillResources {
             self.point_capacity = grow(point_bytes);
             self.point_buffer = Some(create_storage(
                 device,
-                "GX fill points",
+                "PlotQ fill points",
                 self.point_capacity,
             ));
             self.buffer_generation = self.buffer_generation.wrapping_add(1);
@@ -397,7 +397,7 @@ impl FillResources {
         }
         if self.index_capacity < index_bytes {
             self.index_capacity = grow(index_bytes);
-            self.index_buffer = Some(create_index(device, "GX fill indices", self.index_capacity));
+            self.index_buffer = Some(create_index(device, "PlotQ fill indices", self.index_capacity));
             self.buffer_generation = self.buffer_generation.wrapping_add(1);
             stats.buffer_creations += 1;
             self.resident_topology = None;
@@ -470,7 +470,7 @@ impl FillResources {
                 .ok_or(FillError::AllocationFailed)?;
             let offset = uniform_offset(uniform_slot);
             self.bind_group = Some(device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("GX fill bind group"),
+                label: Some("PlotQ fill bind group"),
                 layout,
                 entries: &[
                     wgpu::BindGroupEntry {

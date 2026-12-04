@@ -12,7 +12,7 @@ use crate::resources::types::{
     Churn, Identity, Phase, Provenance, ScenarioRecord, ScenarioStep, SpecLine, SpecPath,
 };
 use crate::resources::{ProbeResult, ProbeSpec};
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{
         Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
         PathUpdate,
@@ -403,7 +403,7 @@ pub fn run(bytes: Vec<u8>, output: &str, identities: Identities) -> Result<(), B
     // Frozen resource invariants measure per-line allocation and growth.
     // Keep this explicit when product defaults evolve to shared arenas.
     let options = RendererConfig {
-        storage: matplotlib_gx_core::render::StorageStrategy::PerLine,
+        storage: plotq_core::render::StorageStrategy::PerLine,
         width: spec.width,
         height: spec.height,
         background_srgb8: [255; 4],

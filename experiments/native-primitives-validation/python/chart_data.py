@@ -1,7 +1,7 @@
 """Extract whatever round data is complete enough to chart.
 
 Writes a small JSON the HTML page embeds. Agg samples are only used where a
-matching GX frame with the same input digest exists, so a partial Agg arm still
+matching PlotQ frame with the same input digest exists, so a partial Agg arm still
 produces honest pairs.
 """
 

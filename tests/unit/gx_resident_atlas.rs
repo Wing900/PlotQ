@@ -9,10 +9,10 @@
 
 use std::collections::HashSet;
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     AtlasError, ResidentAtlas, ResidentGlyphKey, ShelfPacker, PackError,
 };
-use matplotlib_gx_core::text::{RasterKey, SubpixelBucket};
+use plotq_core::text::{RasterKey, SubpixelBucket};
 
 fn raster(glyph_id: u16) -> RasterKey {
     RasterKey {

@@ -1,6 +1,6 @@
 """M5: positive log axes using official setters and data inverse picking."""
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend')
+matplotlib.use('module://plotq.frontend.backend')
 from matplotlib import pyplot as plt
 from interactive_math.logarithmic import create_scene
 from interactive_math.drag import DragUpperLimit

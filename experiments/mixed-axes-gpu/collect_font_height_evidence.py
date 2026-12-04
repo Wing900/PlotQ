@@ -26,7 +26,7 @@ def main():
     packages = {key: identity(args.run/key) for key in ('A', 'B')}
     assert packages['A'].keys() == packages['B'].keys()
     changed = [name for name in packages['A'] if packages['A'][name] != packages['B'][name]]
-    assert changed == ['matplotlib_gx/frontend/metrics.py'], changed
+    assert changed == ['plotq/frontend/metrics.py'], changed
     summary = []
     for run in paired['runs']:
         assert run['exit_code'] == 0

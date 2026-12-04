@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate locked Matplotlib 3.11.2/Agg references for validation frames.
 
-The GX validation runner writes each frame.json first. This script only reads
+The PlotQ validation runner writes each frame.json first. This script only reads
 those frames and writes reference.png / baseline-identity.json with create-new
 semantics. It does not compare images or set thresholds.
 """
@@ -56,7 +56,7 @@ PATH_CODE = {
 
 
 def build_path(commands):
-    """Translate GX path commands into a Matplotlib Path.
+    """Translate PlotQ path commands into a Matplotlib Path.
 
     The public Path constructor validates the code/vertex count, so a malformed
     oracle case fails here instead of being silently repaired.
@@ -71,7 +71,7 @@ def build_path(commands):
         matplotlib_code, count = PATH_CODE[code]
         points = command["points"]
         if code == "close":
-            # CLOSEPOLY carries exactly one vertex that Agg never reads. GX
+            # CLOSEPOLY carries exactly one vertex that Agg never reads. PlotQ
             # closes back to the subpath start, so that is the value recorded
             # here whenever the command omits it.
             if len(points) > 1:
@@ -97,7 +97,7 @@ def build_path(commands):
 
 
 def cap_style(value: str) -> str:
-    # GX names the Agg square_cap rule "square". Matplotlib exposes that same
+    # PlotQ names the Agg square_cap rule "square". Matplotlib exposes that same
     # rule as solid_capstyle="projecting"; passing "square" would be rejected.
     return "projecting" if value == "square" else value
 
@@ -197,8 +197,8 @@ def render_frame(frame: dict, directory: Path) -> dict:
         ),
         "limitations": [
             "Matplotlib Line2D does not expose stroke miter-limit control",
-            "GX miter_limit defaults to 4.0 while Matplotlib sets it to the line width in pixels",
-            "Agg antialiasing differs from GX MSAA 4x",
+            "PlotQ miter_limit defaults to 4.0 while Matplotlib sets it to the line width in pixels",
+            "Agg antialiasing differs from PlotQ MSAA 4x",
             "No image threshold is declared by this script",
         ],
     }

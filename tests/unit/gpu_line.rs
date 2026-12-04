@@ -4,8 +4,8 @@
 //! execution, rasterization and image correctness require a separate explicit
 //! GPU run authorization.
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineCapabilities, LineError, LineJoin, LinePreparer, LineResourcePlan,
     LineSupport, LineView,
 };

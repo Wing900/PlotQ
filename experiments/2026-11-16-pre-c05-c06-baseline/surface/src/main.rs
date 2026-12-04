@@ -19,9 +19,9 @@
 
 use std::time::Instant;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
+use plotq_core::render::{
     Antialiasing, LineInstancing, RendererConfig, StorageStrategy, SurfaceRenderer,
 };
 use serde_json::json;
@@ -151,7 +151,7 @@ impl ApplicationHandler for App {
             let window = std::sync::Arc::new(
                 event_loop.create_window(
                     Window::default_attributes()
-                        .with_title("GX pre-C05/C06 surface endpoint")
+                        .with_title("PlotQ pre-C05/C06 surface endpoint")
                         .with_visible(false)
                         .with_inner_size(winit::dpi::PhysicalSize::new(WIDTH, HEIGHT)),
                 )?,
@@ -211,7 +211,7 @@ impl ApplicationHandler for App {
                 let points: Vec<[f64; 2]> = base.iter().map(|p| [p[0], p[1] + shift]).collect();
                 let revision = line.revisions().commit;
                 line.commit(
-                    matplotlib_gx_core::model::LineUpdate::new(revision)
+                    plotq_core::model::LineUpdate::new(revision)
                         .with_data(LineData::from_points(points)),
                 )
                 .expect("commit");
@@ -229,7 +229,7 @@ impl ApplicationHandler for App {
             .collect();
         match renderer.draw_frame_timed(&requests) {
             Ok((outcome, timing)) => {
-                let skipped = matches!(outcome, matplotlib_gx_core::render::PresentOutcome::Skipped);
+                let skipped = matches!(outcome, plotq_core::render::PresentOutcome::Skipped);
                 if self.frame >= WARMUP && !skipped {
                     self.frames.push(Frame {
                         scenario: scene.name,

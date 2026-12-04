@@ -44,7 +44,7 @@ the previous single-view paths. Python and window coverage are separate gates.
 
 Use the build runtime `.venv-baseline/Scripts/python.exe` and set `PYTHONPATH`
 to an extracted candidate wheel. `frontend_phases.py --output <file.json>`
-measures exclusive CPU scopes around official layout and GX adaptation; nested
+measures exclusive CPU scopes around official layout and PlotQ adaptation; nested
 scopes are subtracted before accounting. The sum plus `unscoped_ns` equals each
 observed frame. This is an instrumented attribution run, separate from ordinary
 frame acceptance. `native_call_ns` includes bridge/driver CPU work, never a GPU

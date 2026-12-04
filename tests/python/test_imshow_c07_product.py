@@ -3,11 +3,11 @@ import sys
 import unittest
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from matplotlib.colors import ListedColormap, LogNorm
 from matplotlib.image import AxesImage
-from matplotlib_gx.frontend.errors import UnsupportedProfileError
+from plotq.frontend.errors import UnsupportedProfileError
 
 
 class ImshowContracts(unittest.TestCase):
@@ -168,7 +168,7 @@ class ImshowContracts(unittest.TestCase):
         self.color(fig, ax, (1, 0), [0, 255, 0])
 
     def test_missing_foreign_closed_and_duplicate_image_authority(self):
-        from matplotlib_gx import _native
+        from plotq import _native
         fig, ax = self.figure()
         artist = ax.imshow([[0.,1.]],interpolation='nearest')
         fig.canvas.draw()

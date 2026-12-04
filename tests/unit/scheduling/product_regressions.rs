@@ -1,7 +1,7 @@
 ﻿//! Product integration regressions. GPU cases are compiled but opt-in to run.
 
 use super::*;
-use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
+use plotq_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 

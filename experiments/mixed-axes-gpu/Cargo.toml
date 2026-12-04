@@ -7,10 +7,10 @@ publish = false
 [workspace]
 
 [features]
-hooks = ["matplotlib-gx-core/test-hooks"]
+hooks = ["plotq-core/test-hooks"]
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu", "text", "experimental-depth", "gpu-marker", "gpu-fill", "gpu-image"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["gpu", "text", "experimental-depth", "gpu-marker", "gpu-fill", "gpu-image"] }
 
 [profile.release]
 lto = "thin"

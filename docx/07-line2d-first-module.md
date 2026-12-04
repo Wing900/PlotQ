@@ -1,6 +1,6 @@
 # 第一个 Rust 模块：Line2D 输入与更新契约
 
-状态：experimental。本文描述 `src-core/gx-engine/src/model/` 的 Line2D 输入/更新契约，以及 `geometry::finite_runs` 的原始有限段迭代器。旧 `geometry::StrokeGenerator`/`render::stroke` 已于 2026-11-11 删除；新 GPU 折线入口在 `render/line/`，首版 prepare、静态 WGSL 与 Surface/离屏接入已实现，详见 [GPU 折线主路线](12-gpu-line-primary-route.md)。Python 绑定与完整图表兼容性尚未验收。
+状态：experimental。本文描述 `src-core/plotq-core/src/model/` 的 Line2D 输入/更新契约，以及 `geometry::finite_runs` 的原始有限段迭代器。旧 `geometry::StrokeGenerator`/`render::stroke` 已于 2026-11-11 删除；新 GPU 折线入口在 `render/line/`，首版 prepare、静态 WGSL 与 Surface/离屏接入已实现，详见 [GPU 折线主路线](12-gpu-line-primary-route.md)。Python 绑定与完整图表兼容性尚未验收。
 
 ## 1. 职责与支持范围
 
@@ -15,7 +15,7 @@
 
 坐标使用数据空间 f64。空数据、单点、NaN、±Inf 均可存储；任一坐标非有限就断开路径。`finite_runs` 仅产出至少两个点的段，单点当前无法产生实线边。非有限原值保留在模型，禁止预先删点后跨断点连接。
 
-宽度单位为 typographic point，1 point = 1/72 inch；允许有限非负值，零宽度表示无 stroke。RGBA 为未预乘 sRGB，四通道分别限制在有限 [0, 1]。这些是 GX 初始输入契约，尚未对 Matplotlib 行为做完整对照。
+宽度单位为 typographic point，1 point = 1/72 inch；允许有限非负值，零宽度表示无 stroke。RGBA 为未预乘 sRGB，四通道分别限制在有限 [0, 1]。这些是 PlotQ 初始输入契约，尚未对 Matplotlib 行为做完整对照。
 
 LineStyle 当前未直接表达 dash、marker、cap/join、clip、zorder、scale、transform、自动范围、axis 或 text；Dash 通过 `LineDash` 独立请求提供 pattern/offset 与 dash cap/join，新增几何请求通过独立类型提供初期变换/描边选项。`finite_runs` 本身仍不处理 log scale 非法域、显示空间溢出或裁剪。后续适配器需要逐项报告实际支持状态，不能把初始类型当作完整 Matplotlib Line2D。
 
@@ -24,7 +24,7 @@ LineStyle 当前未直接表达 dash、marker、cap/join、clip、zorder、scale
 `LineId` 由未来 session 层分配并保证唯一；单个 `Line2D` 不提供全局注册表、删除后句柄校验或跨 session ID 检查。所有 u64 ID 均可用。`Revision` 只在同一条线内比较，调用者负责把更新路由到目标对象。
 
 ```rust
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 
 fn update_example() -> Result<(), Box<dyn std::error::Error>> {
     let mut line = Line2D::new(
@@ -70,7 +70,7 @@ fn update_example() -> Result<(), Box<dyn std::error::Error>> {
 
 workspace 默认只选择核心 crate；`cargo build --workspace` 才连同实验一起构建。核心已不再直接依赖 lyon；旧描边 Adapter 及其 mesh 类型已删除。Line2D 模型仍不依赖第三方类型。wgpu 30.0.1 与 pollster 0.4.0 用于 `gpu` feature 的 Surface/离屏目标和 `render/line` 骨架，准确解析版本保存在 Cargo.lock。原设备探针只启用 std/dx12；新 GPU line 的首版绘制已实现，图像/性能验证未执行。
 
-在 GX 根目录可构建与运行以下开发入口；这些命令不会启动正式测试：
+在 PlotQ 根目录可构建与运行以下开发入口；这些命令不会启动正式测试：
 
 ```powershell
 cargo fmt --all -- --check

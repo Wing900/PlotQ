@@ -35,7 +35,7 @@ class NumpyProxy:
 
 class Probe:
     def __init__(self):
-        from matplotlib_gx.frontend.artists import pathcollection as pc
+        from plotq.frontend.artists import pathcollection as pc
         from matplotlib.collections import PathCollection
         self.context='other'; self.artists={}; self.data=defaultdict(int)
         pc.np=NumpyProxy(np,self)
@@ -49,7 +49,7 @@ class Probe:
                 self.add('profile.calls',1); self.add('profile.ns',perf_counter_ns()-start)
                 self.context=previous
         pc.profile=profile
-        from matplotlib_gx.frontend import semantics
+        from plotq.frontend import semantics
         semantics.collection_profile=profile
         original_sync=pc._ScatterAdapter.sync
         @wraps(original_sync)

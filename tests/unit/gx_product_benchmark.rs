@@ -28,10 +28,10 @@
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::render::primitives::text::resident::{FrameState, OverlayLabel};
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::primitives::text::TextLabelId;
+use plotq_core::render::primitives::text::resident::{FrameState, OverlayLabel};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 const WIDTH: u32 = 1600;
 const HEIGHT: u32 = 1000;
@@ -226,7 +226,7 @@ fn service() -> TextService {
     TextService::new(&fixture_manifest(), limits).expect("fonts")
 }
 
-fn fixture_manifest() -> matplotlib_gx_core::text::FontManifest {
+fn fixture_manifest() -> plotq_core::text::FontManifest {
     // Reuse the fixture manifest the other text contracts load.
     #[path = "../fixtures/gx-t1-text/manifest.rs"]
     mod manifest;
@@ -393,7 +393,7 @@ fn reference_frame(
     scene: Scene,
     frame: u32,
 ) -> (Duration, Option<FrameState>, Option<f64>) {
-    use matplotlib_gx_core::render::primitives::text::{
+    use plotq_core::render::primitives::text::{
         GlyphonPlacement, TextBatchRequest, TextLabelSpec,
     };
 

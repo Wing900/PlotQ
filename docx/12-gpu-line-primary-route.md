@@ -12,7 +12,7 @@
 matplotlib-GX-dev/
 ├── matplotlib/       # 官方源码，CPU/Agg 正确性参考
 ├── pygfx/            # GPU 算法源码参考，独立 Git 仓库，只读
-└── matplotlib-GX/    # GX 产品、实验与证据
+└── matplotlib-GX/    # PlotQ 产品、实验与证据
 ```
 
 pygfx 从 `matplotlib-GX/tmp/gpu-line-research/pygfx/` 移到工作区同级，完整保留 Git 元数据。固定参考 commit：`ef3907c3c7e8767b9028318b0be8cde63358ea9e`，BSD-2-Clause。旧研究报告中的路径为历史位置；按相同仓库内路径在新位置查找。不复制 Python 框架作为产品运行依赖，不增加指向参考 checkout 的 Cargo/path 依赖。移植源码须同时保留许可证、版权声明和修改说明，随实际移植进入版本管理；报告引用作者文章时单独遵守文章许可。
@@ -21,7 +21,7 @@ pygfx 从 `matplotlib-GX/tmp/gpu-line-research/pygfx/` 移到工作区同级，�
 
 - CPU 保留 f64 权威输入、Revision、事件、刻度、布局和资源调度。
 - 仅数据改变时，CPU 扫描有限 run、选择 anchor、编码 local 点并上传。现有 model 仅支持全量替换，不虚构 append/脏区间 API。
-- GPU 从驻留 storage 点读取邻接数据，完成坐标变换、线宽、Join/Cap 展开及光栅化。参考 pygfx 的每节点 6 虚拟顶点方案；GX 用 segment/join 两条 strip，每 strip 6 顶点/node，合计 12N 顶点、每 run 2 draw。独立实现静态 WGSL。
+- GPU 从驻留 storage 点读取邻接数据，完成坐标变换、线宽、Join/Cap 展开及光栅化。参考 pygfx 的每节点 6 虚拟顶点方案；PlotQ 用 segment/join 两条 strip，每 strip 6 顶点/node，合计 12N 顶点、每 run 2 draw。独立实现静态 WGSL。
 - 支持范围内的静态重绘、平移、缩放、Resize/DPI 变化不做 CPU 全点变换、三角化或点上传。按 line/chunk 更新少量参数，另记录 chunk/run 数和调度成本。
 - 普通显示只走 GPU Surface；离屏和按需读回复用既有设施。官方 Agg 继续独立 CPU 出图，作为图像参考。
 - 不建设自动 CPU 几何 fallback；不支持的能力、超出精度预算和设备限制均显式报错。
@@ -147,7 +147,7 @@ LineRenderer::encode(&pass, &plan)     // 复用 segment/join/cap pipeline，ind
 
 保留：common finite-run 语义、`Line2D`、Revision、`solve`/axis、f64 变换数学定义、Surface、离屏、读回和通用诊断设施。历史报告和原始证据保留，不篡改旧结果。
 
-没有保留兼容 mesh，没有把旧三角化搬到别处换名，也没有自动 CPU fallback。官方 Agg 继续作为独立正确性参考；GX CPU mesh 不再承担图像 oracle。
+没有保留兼容 mesh，没有把旧三角化搬到别处换名，也没有自动 CPU fallback。官方 Agg 继续作为独立正确性参考；PlotQ CPU mesh 不再承担图像 oracle。
 
 ## 5. 分阶段交付状态
 
@@ -156,7 +156,7 @@ LineRenderer::encode(&pass, &plan)     // 复用 segment/join/cap pipeline，ind
 3. 接入：**首版完成**。Surface/离屏/窗口 demo/诊断已改用 `LineRenderRequest`；同帧先 prepare，再在一个已有 render pass 中 clear 一次并编码多线/多 run。
 4. 验证：**已执行**。核心契约 52/52、验收工具 19/19；真实 Intel Iris Xe / DX12 / MSAA4 离屏 23 帧基础图像与 24 帧 Round 图像对照官方 Agg，硬性失败 0，图像 REVIEW_REQUIRED；窗口捕获为历史证据；静态/缩放/更新性能已测量。
 5. 统一验收：**C03 基础版收尾与 Round 复验已执行**。C03 历史运行 `152403` 的 `gpu-line-v1` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。最终 `gpu-line-v2` 运行 `output/2026-11-11/165452-final-gpu-line-v2/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN；最终 `gpu-line-round-v2` 运行 `output/2026-11-11/164521-optimized-round-v2/` 同状态。源码 `570be9e7…`，23+24 帧无硬失败；small p95 与 dense p95 仍退化，预算未冻结。图像阈值、Baseline、SSIM、资源 runner 在这些 profile 上仍未冻结/实现；闭合路径 profile 于 2026-11-12 单独冻结了 Baseline 与阈值并启用 SSIM 重算。详见 复验与优化报告（历史记录已归档：`reports/2026-11-11-round-verification-optimization.md`）。
-6. 主性能端点：**已改为 render-target completion**。`gpu-line-v2` 从更新前计到官方 Agg `canvas.draw()` 返回或 GX 本次 submission 的 `Device::poll(Wait)` 完成，双方无 CPU 像素读回；`gpu-line-v1` 保留为历史读回/导出 profile。最终 `165452` 与 `164521` 均为 REVIEW_REQUIRED，small p95 与 dense-update p95 仍退化，预算未冻结。详见 主端点交接（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`） 与 复验与优化报告（历史记录已归档：`reports/2026-11-11-round-verification-optimization.md`）。
+6. 主性能端点：**已改为 render-target completion**。`gpu-line-v2` 从更新前计到官方 Agg `canvas.draw()` 返回或 PlotQ 本次 submission 的 `Device::poll(Wait)` 完成，双方无 CPU 像素读回；`gpu-line-v1` 保留为历史读回/导出 profile。最终 `165452` 与 `164521` 均为 REVIEW_REQUIRED，small p95 与 dense-update p95 仍退化，预算未冻结。详见 主端点交接（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`） 与 复验与优化报告（历史记录已归档：`reports/2026-11-11-round-verification-optimization.md`）。
 7. 后续：C04 矩形绘图区裁剪已实现 `draw/clip` 与 coverage/composite 的逐 slot 接线，并在 `experimental-composite` 下有显式 Offscreen/Surface 入口，但尚未 GPU 验证、默认产品入口未开放、验收未完成；Round cap/join 已实现并完成 24 帧复验，仍保持 experimental。join 采用外侧半圆扇区加内侧三角，cap 保留完整圆盘；Round/Round 每 run 4 draw。曲线描边已实现 `line.wgsl`/`curve.wgsl` 双 pass（count→scan→emit）与 15 帧冻结图像、8 组配对测速，运行 `000600` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN。`ClosePath` 已在同一曲线路线上实现：闭合子路径的首尾在生成点层面重复，接缝因此是普通内部 join，`RUN_CLOSED` 位让 Square cap 不外扩，全闭合路径不产生 cap 点；33 帧冻结图像对官方 Agg、8 组 `curve-closed-v1` 配对测速的运行 `084902` 已冻结 Baseline 与图像阈值（含 SSIM 重算），为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN。填充、裁剪与曲线+Dash 仍拒绝。详见 曲线报告（历史记录已归档：`reports/2026-11-11-gpu-line-curve.md`） 与 闭合路径报告（历史记录已归档：`reports/2026-11-12-gpu-line-close.md`）。
 
 ## 6. 精度和验收

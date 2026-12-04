@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend',force=True)
+matplotlib.use('module://plotq.frontend.backend',force=True)
 from matplotlib import pyplot as plt
 from matplotlib.path import Path as MPath
 from matplotlib.patches import Wedge, Ellipse, PathPatch
@@ -43,7 +43,7 @@ def main():
         plt.close(fig)
     evidence['closed']=[s.stats()['closed']for s in sessions]
     (out/'evidence.json').write_text(json.dumps(evidence,indent=2,allow_nan=False)+'\n',encoding='utf-8')
-    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>GX curved and compound 2D</title><h1>Official pie / curved Path / contour</h1><p>Explicit RGBA readback; no Agg drawing or savefig.</p><h2>First</h2><img width="1296" src="first.png"><h2>Updated</h2><img width="1296" src="updated.png">',encoding='utf-8')
+    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>PlotQ curved and compound 2D</title><h1>Official pie / curved Path / contour</h1><p>Explicit RGBA readback; no Agg drawing or savefig.</p><h2>First</h2><img width="1296" src="first.png"><h2>Updated</h2><img width="1296" src="updated.png">',encoding='utf-8')
     print(json.dumps(evidence,indent=2))
 
 if __name__=='__main__':main()

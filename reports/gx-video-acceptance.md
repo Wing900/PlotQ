@@ -42,14 +42,14 @@ OpenH264 的屏幕内容模式提示自动关闭 AdaptiveQuant/BackgroundDetecti
 ## 复现
 
 在新的输出目录运行 Release `video.exe`，该示例相对当前目录写入 `orbit.mp4`。
-构建 NASM/CARGO_HOME 配置见 [构建说明](../docs/gx-video.md#构建)。
+构建 NASM/CARGO_HOME 配置见 [构建说明](../docs/plotq-video.md#构建)。
 
 ```powershell
-.venv-baseline/Scripts/python.exe tools/verify-gx-video.py output/video-validation-20261204-151415
+.venv-baseline/Scripts/python.exe tools/verify-plotq-video.py output/video-validation-20261204-151415
 cargo test -p gx-app --lib --features video --locked --offline
 $env:GX_GPU_TESTS='1'
 cargo test -p matplotlib-gx-core --features gpu-marker,gpu-fill,gpu-image,text,test-hooks --test c07_figure_frame_contract --test m6_scene3d_contract --test gpu_curve_contract --locked --offline -- --test-threads=1 --nocapture
-./tools/check-gx-glue-budget.ps1
+./tools/check-plotq-glue-budget.ps1
 ```
 
 验证脚本依赖 Python、NumPy、FFmpeg 和 FFprobe；这些工具只参与验收。

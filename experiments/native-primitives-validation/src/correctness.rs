@@ -5,7 +5,7 @@
 
 use std::path::Path;
 
-use matplotlib_gx_core::render::SceneReport;
+use plotq_core::render::SceneReport;
 
 use crate::gx;
 use crate::json::Value;
@@ -30,7 +30,7 @@ pub struct Rendered {
 ///
 /// A message naming the failing stage.
 pub fn render_scene(
-    renderer: &mut matplotlib_gx_core::render::OffscreenRenderer,
+    renderer: &mut plotq_core::render::OffscreenRenderer,
     scene: &Scene,
 ) -> Result<Rendered, String> {
     let built = gx::build(scene).map_err(|error| format!("build {}: {error}", scene.name))?;

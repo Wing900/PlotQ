@@ -35,7 +35,7 @@ Line2D f64
 
 ## 替代入口
 
-新主路线是 `src-core/gx-engine/src/render/line/`：
+新主路线是 `src-core/plotq-core/src/render/line/`：
 
 - `prepare.rs`：数据 revision 变化时做 finite-run、f64 anchor、f32 local
   编码和精度 guard；视图变化只做 O(1) 精度复核。

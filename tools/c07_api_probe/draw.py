@@ -1,4 +1,4 @@
-"""Agg-only draw reference facts, without a GUI coalescing or GX claim."""
+"""Agg-only draw reference facts, without a GUI coalescing or PlotQ claim."""
 import hashlib
 import math
 from pathlib import Path
@@ -113,12 +113,12 @@ def collect_draw() -> list[CaseResult]:
         with agg_figure(figsize=(2, 2), dpi=dpi) as (_, canvas):
             renderer = canvas.get_renderer()
             points.append(float(renderer.points_to_pixels(10)))
-            metrics.append([float(v) for v in renderer.get_text_width_height_descent("GX C07", font, False)])
+            metrics.append([float(v) for v in renderer.get_text_width_height_descent("PlotQ C07", font, False)])
     cases.append(CaseResult("draw.metrics",
         {"points_match": True, "finite_nonzero_metrics": True, "larger_dpi_wider": True, "font_identity_recorded": True},
         {"points_match": all(math.isclose(a, b, rel_tol=1e-12) for a, b in zip(points, (10, 20))),
          "finite_nonzero_metrics": all(all(math.isfinite(v) for v in row) and row[0] > 0 and row[1] > 0 and row[2] >= 0 for row in metrics),
          "larger_dpi_wider": metrics[1][0] > metrics[0][0], "font_identity_recorded": len(font_hash) == 64},
-        {"font_file": str(font_path), "font_sha256": font_hash, "size_pt": 12, "text": "GX C07", "dpi": [72, 144],
+        {"font_file": str(font_path), "font_sha256": font_hash, "size_pt": 12, "text": "PlotQ C07", "dpi": [72, 144],
          "points_px": points, "width_height_descent_px": metrics}))
     return cases

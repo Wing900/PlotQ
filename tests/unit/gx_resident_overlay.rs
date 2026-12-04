@@ -13,10 +13,10 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::core::memory::upload::FlushOutcome;
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::core::memory::upload::FlushOutcome;
+use plotq_core::render::primitives::text::TextLabelId;
+use plotq_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
@@ -515,7 +515,7 @@ fn an_aborted_frame_publishes_nothing_and_the_next_frame_recovers() {
 // see: a wrong blend, a wrong clip, a wrong quad orientation or a UV that
 // samples the wrong mask. They need a device and run only with GX_GPU_TESTS=1.
 
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
 
 /// Create a target plus an overlay on the *same* device and draw once.
 ///
@@ -842,7 +842,7 @@ fn a_clipped_label_draws_less_than_an_unclipped_one() {
     let (unclipped, _w, _h) = render_with_new_overlay(&mut service, &full);
 
     let mut clipped = full.clone();
-    clipped[0].clip = Some(matplotlib_gx_core::render::primitives::text::ClipRect {
+    clipped[0].clip = Some(plotq_core::render::primitives::text::ClipRect {
         left_px: 0.0,
         top_px: 60.0,
         width_px: 12.0,
@@ -1017,7 +1017,7 @@ fn a_frame_whose_bytes_never_reached_an_encoder_does_not_publish() {
     let outcome = renderer.encode_resident_frame(&mut encoder);
     assert_eq!(
         outcome,
-        matplotlib_gx_core::render::primitives::text::resident::FlushOutcome::Encoded,
+        plotq_core::render::primitives::text::resident::FlushOutcome::Encoded,
         "a first frame on a fresh pool encodes its copies"
     );
 
@@ -1166,7 +1166,7 @@ fn staging_cost_after(
     renderer: &mut OffscreenRenderer,
     service: &mut TextService,
     label: OverlayLabel,
-) -> matplotlib_gx_core::render::primitives::text::resident::FrameState {
+) -> plotq_core::render::primitives::text::resident::FrameState {
     let state = renderer
         .prepare_resident_text(service, &[label])
         .expect("prepare for cost measurement");
@@ -1957,7 +1957,7 @@ fn submitting_past_the_in_flight_ceiling_is_a_typed_refusal() {
     // registers a completion callback each time and never recycles, which is
     // exactly the stuck-fence case.
     let limit =
-        matplotlib_gx_core::render::primitives::text::resident::ResidentAtlas::max_in_flight();
+        plotq_core::render::primitives::text::resident::ResidentAtlas::max_in_flight();
     let mut accepted = 0usize;
     let mut refusal = None;
     for _ in 0..(limit + 4) {
@@ -2002,7 +2002,7 @@ fn the_staging_pool_reports_a_bounded_byte_budget() {
     let Some((device, queue, mut overlay)) = overlay() else {
         return;
     };
-    use matplotlib_gx_core::render::core::memory::upload::max_staging_slot_bytes;
+    use plotq_core::render::core::memory::upload::max_staging_slot_bytes;
 
     let mut service = service();
     let labels: Vec<OverlayLabel> = (0..24u32)

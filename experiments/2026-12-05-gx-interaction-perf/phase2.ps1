@@ -13,7 +13,7 @@ function Invoke-Experiment([string]$Name,[string[]]$Arguments) {
     Write-Output "$Name completed"
 }
 Invoke-Experiment 'interaction-perf-e5-A0' @("$driver/e5.py",'--artifact',$original,'--output','output/interaction-perf-e5-A0','--batch','0')
-Invoke-Experiment 'interaction-perf-candidate-package' @("$driver/candidate.py",'--wheel','output/interaction-perf-20261205-build/wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl','--output','output/interaction-perf-e5-candidate')
+Invoke-Experiment 'interaction-perf-candidate-package' @("$driver/candidate.py",'--wheel','output/interaction-perf-20261205-build/wheels/plotq-0.1.0-cp312-cp312-win_amd64.whl','--output','output/interaction-perf-e5-candidate')
 foreach ($pair in @(@('B','0'),@('B','1'),@('A','1'),@('A','2'),@('B','2'))) {
     $build=$pair[0]; $batch=$pair[1]
     $artifact=if ($build -eq 'A') {$original} else {$candidate}

@@ -26,12 +26,12 @@
 //! `axes/_base.py::_AxesBase.draw` for zorder and child-list order,
 //! `src/_backend_agg.h::RendererAgg::set_clipbox` for the pixel rectangle.
 
-use matplotlib_gx_core::draw::clip::{
+use plotq_core::draw::clip::{
     ClipError, ClipOutcome, ClipPlan, ClipRect, ClipRequest, ClipTarget, ScissorAction,
     ScissorRect, resolve_clip,
 };
-use matplotlib_gx_core::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::draw::order::{OrderEntry, OrderPlan, plan_order};
+use plotq_core::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
+use plotq_core::draw::order::{OrderEntry, OrderPlan, plan_order};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 

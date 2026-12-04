@@ -28,16 +28,16 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Instant;
 
-use matplotlib_gx_core::solve::axes::layout::{
+use plotq_core::solve::axes::layout::{
     AxisLayoutCache, AxisRoundWork, FormatterKey, LabelBox, LabelMeasurer, LayoutKey, LayoutState,
     MarginInputs, Margins, MeasureError, MockMeasurer, RoundWork, ServiceMeasurer, Side,
 };
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::{
     AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, LabelStyle, TickDirection, TickStyle,
 };
-use matplotlib_gx_core::solve::OffsetMode;
-use matplotlib_gx_core::text::{FontFaceRecord, FontManifest, FontRole, TextLimits, TextService, TextStyle, TextWrap};
-use matplotlib_gx_core::solve::AxisRange;
+use plotq_core::solve::OffsetMode;
+use plotq_core::text::{FontFaceRecord, FontManifest, FontRole, TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::solve::AxisRange;
 use serde::Serialize;
 
 const WARMUP: usize = 32;
@@ -168,7 +168,7 @@ impl RoundWork for BenchWork {
             let anchor = bottom - self.inputs.anchor_offset_px();
             boxes.push(LabelBox {
                 value: *value,
-                bounds: matplotlib_gx_core::solve::axes::layout::Box2::new(
+                bounds: plotq_core::solve::axes::layout::Box2::new(
                     x - metrics.ink_width() / 2.0,
                     anchor - metrics.ink_height(),
                     x + metrics.ink_width() / 2.0,
@@ -184,7 +184,7 @@ impl RoundWork for BenchWork {
         let mut required = Margins::default();
         required.set(
             Side::Bottom,
-            matplotlib_gx_core::solve::axes::layout::margins::side_margin_for_label(
+            plotq_core::solve::axes::layout::margins::side_margin_for_label(
                 self.inputs,
                 extent,
             ),
@@ -288,7 +288,7 @@ fn record(
     case: &'static str,
     iteration: usize,
     elapsed: u128,
-    cost: matplotlib_gx_core::solve::axes::layout::LayoutCost,
+    cost: plotq_core::solve::axes::layout::LayoutCost,
     out: &mut Vec<Sample>,
 ) {
     out.push(Sample {
@@ -634,7 +634,7 @@ fn run_real_font_case(
     for iteration in 0..WARMUP + ITERATIONS {
         let request = real_request((0.0, 10.0), 6, 100.0);
         let mut work = AxisRoundWork::from_request(&request, AxisName::X)
-            .with_text(matplotlib_gx_core::solve::axes::layout::AxisText {
+            .with_text(plotq_core::solve::axes::layout::AxisText {
                 axis_name: std::sync::Arc::from("时间 (秒)"),
                 title: std::sync::Arc::from("温度曲线"),
             });

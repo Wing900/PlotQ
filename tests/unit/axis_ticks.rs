@@ -3,7 +3,7 @@
 //! Test targets are not part of ordinary builds. The suite was last executed
 //! with explicit authorization on 2026-11-11.
 
-use matplotlib_gx_core::solve::{
+use plotq_core::solve::{
     AutoLocator, AxisError, AxisRange, FormattedTicks, MAX_TICKS, MaxNLocator, OffsetMode, Prune,
     ScalarFormatter,
 };

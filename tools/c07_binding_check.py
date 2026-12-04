@@ -38,9 +38,9 @@ def unpack_wheel(wheel: Path, output: Path) -> dict:
                 raise ValueError(f"duplicate archive entry: {name!r}")
             seen.add(key)
         names = [info.filename for info in members]
-        native = [name for name in names if name.startswith("matplotlib_gx/_native") and name.endswith(".pyd")]
+        native = [name for name in names if name.startswith("plotq/_native") and name.endswith(".pyd")]
         wheel_records = [name for name in names if name.endswith(".dist-info/WHEEL")]
-        if len(native) != 1 or "matplotlib_gx/__init__.py" not in names or len(wheel_records) != 1:
+        if len(native) != 1 or "plotq/__init__.py" not in names or len(wheel_records) != 1:
             raise ValueError("wheel must contain one native extension, package init and WHEEL record")
         tags = archive.read(wheel_records[0]).decode("utf-8").splitlines()
         if f"Tag: {TAG}" not in tags:

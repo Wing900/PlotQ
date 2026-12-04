@@ -1,6 +1,6 @@
 //! Pixel guards and failure recovery outside measured performance samples.
 use super::{Result, Workload, scene};
-use matplotlib_gx_core::render::chart::figure::{FigureFrame, FigurePrimitive};
+use plotq_core::render::chart::figure::{FigureFrame, FigurePrimitive};
 
 pub fn validate(work: &mut Workload) -> Result<()> {
     let image = work.renderer.readback()?;
@@ -64,7 +64,7 @@ pub fn failure_and_order(samples: u32) -> Result<()> {
     work.draw(false, 0.0, false, vec![])?;
     let before = work.renderer.readback()?.rgba;
     let mut invalid = scene::plane(1, -1.0, [0.0, 0.0, 1.0]);
-    if let matplotlib_gx_core::render::backends::scene3d::Scene3dChange::Mesh { indices, .. } =
+    if let plotq_core::render::backends::scene3d::Scene3dChange::Mesh { indices, .. } =
         &mut invalid
     {
         indices.push(u32::MAX);
@@ -110,7 +110,7 @@ pub fn failure_and_order(samples: u32) -> Result<()> {
         .renderer
         .draw_managed_scene3d(
             &mut single.scenes[0],
-            matplotlib_gx_core::render::backends::scene3d::Scene3dFrame {
+            plotq_core::render::backends::scene3d::Scene3dFrame {
                 camera: scene::camera(0, 0.0),
                 bounds: scene::bounds(single.scene_clips[0]),
                 clip: single.scene_clips[0],
@@ -131,8 +131,8 @@ pub fn failure_and_order(samples: u32) -> Result<()> {
     );
     #[cfg(feature = "hooks")]
     for failure in [
-        matplotlib_gx_core::render::backends::composition::CompositionFailure::AfterView(1),
-        matplotlib_gx_core::render::backends::composition::CompositionFailure::UploadPressure,
+        plotq_core::render::backends::composition::CompositionFailure::AfterView(1),
+        plotq_core::render::backends::composition::CompositionFailure::UploadPressure,
     ] {
         work.renderer.refuse_next_composition_for_probe(failure);
         let refused = work.draw(
@@ -144,10 +144,10 @@ pub fn failure_and_order(samples: u32) -> Result<()> {
         assert!(refused.is_err(), "armed refusal did not fire: {failure:?}");
         let reason = refused.as_ref().err().expect("refusal");
         match failure {
-            matplotlib_gx_core::render::backends::composition::CompositionFailure::UploadPressure => {
-                assert!(matches!(reason.downcast_ref::<matplotlib_gx_core::render::RenderError>(),Some(matplotlib_gx_core::render::RenderError::FrameBusy)));
+            plotq_core::render::backends::composition::CompositionFailure::UploadPressure => {
+                assert!(matches!(reason.downcast_ref::<plotq_core::render::RenderError>(),Some(plotq_core::render::RenderError::FrameBusy)));
             }
-            matplotlib_gx_core::render::backends::composition::CompositionFailure::AfterView(_) => {
+            plotq_core::render::backends::composition::CompositionFailure::AfterView(_) => {
                 assert!(reason.to_string().contains("injected refusal after scene encoding"));
             }
         }

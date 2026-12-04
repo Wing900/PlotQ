@@ -6,8 +6,8 @@
 //! E2/C0 image comparison runs on identical input. The remaining targeted
 //! scenes isolate one state change each.
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
 
 /// Target width in physical pixels, matching the scheduling experiment.
 pub const WIDTH: u32 = 640;

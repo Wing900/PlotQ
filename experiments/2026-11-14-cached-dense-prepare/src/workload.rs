@@ -10,7 +10,7 @@
 //! commits nothing. The driver asserts the counts, so a data measurement can
 //! never be credited with uniform work it did not isolate.
 
-use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineJoin};
+use plotq_core::render::primitives::stroke::{LineCap, LineJoin};
 
 /// Target width in physical pixels.
 pub const WIDTH: u32 = 640;

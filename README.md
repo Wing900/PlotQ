@@ -33,21 +33,21 @@ Fast、Interactive、Beautiful 是长期追求；已验证范围和性能证据�
 不将它们解释为所有场景已经达成的性能或画质保证。
 
 PlotQ 为引擎名称；**PlotCat** 为计划中的网站名称，网站尚未在本仓库交付。
-本轮先更新品牌与开发文档，现有 crate、目录和 Python 导入标识仍沿用旧名称，
-技术迁移步骤见 [改名计划](docs/plotq-rename-plan.md)。
+Rust API 已统一为 `plotq`，内核为 `plotq-core`，Python 命名空间为 `plotq`；
+迁移映射和保存点见 [改名记录](docs/plotq-rename-plan.md)。
 
 ## 文档与开发方向
 
-- [PlotQ Rust API 使用手册](docs/gx-api.md)：原语、坐标、样式、错误与视频输出。
+- [PlotQ Rust API 使用手册](docs/plotq-api.md)：原语、坐标、样式、错误与视频输出。
 - [Rust 内核导航](src-core/README.md) 与 [文档索引](docs/README.md)。
-- [按需编译与多平台](docs/gx-distribution-plan.md)。
-- [持续优化绘制性能与算法](docs/gx-performance-plan.md)。
+- [按需编译与多平台](docs/plotq-distribution-plan.md)。
+- [持续优化绘制性能与算法](docs/plotq-performance-plan.md)。
 - [项目改名计划与保存点](docs/plotq-rename-plan.md)。
 
 ## Matplotlib 兼容路径与历史证据
 
 仓库保留原有 Matplotlib 接入，入口为
-`matplotlib.use("module://matplotlib_gx.frontend.backend")`。
+`matplotlib.use("module://plotq.frontend.backend")`。
 这条路径由 Matplotlib 负责范围、刻度、布局等计算；既有全面原生计算迁移仍处于
 停止和归档状态。接入支持范围有限，项目不等于完整替代 Agg，也尚未证明普遍更快。
 
@@ -56,9 +56,9 @@ PlotQ 为引擎名称；**PlotCat** 为计划中的网站名称，网站尚未�
 - [对标 Agg 的绘制缺口](reports/agg-rendering-gaps.md)
 - [保留的结果与性能记录](reports/README.md)
 - [架构和模块](docx/02-architecture-and-modules.md)
-- [PlotQ API Specification v0.1](docs/gx-api-spec-v0.1.md)：胶水层强制设计依据，总代码量最多 7000 行。
-- [被动视频输出](docs/gx-video.md)：用户显式循环、抓拍和封口，内嵌 OpenH264；基础样片验收通过，故障与压力覆盖仍有缺口。
-- [gx-app 开发记录](docs/gx-app.md)：保留式 2D/3D 外壳的实现、预算和演示记录。
+- [PlotQ API Specification v0.1](docs/plotq-api-spec-v0.1.md)：胶水层强制设计依据，总代码量最多 7000 行。
+- [被动视频输出](docs/plotq-video.md)：用户显式循环、抓拍和封口，内嵌 OpenH264；基础样片验收通过，故障与压力覆盖仍有缺口。
+- [plotq 开发记录](docs/plotq-app.md)：保留式 2D/3D 外壳的实现、预算和演示记录。
 
 ## 构建与验证入口
 
@@ -69,7 +69,7 @@ Rust 工作区和依赖版本由 `Cargo.toml`、`Cargo.lock`、`rust-toolchain.t
 cargo run --manifest-path playground/Cargo.toml --example primitives --release --locked
 ```
 
-视频示例额外启用 `--features video --example video`，完整命令见 [视频说明](docs/gx-video.md)。
+视频示例额外启用 `--features video --example video`，完整命令见 [视频说明](docs/plotq-video.md)。
 Matplotlib 兼容包的 Python 构建由 `pyproject.toml` 定义，GPU wheel 需显式启用 `render` 功能。
 默认 CPU 构建不能当作完整 GPU 后端。构建示例：
 
@@ -91,7 +91,7 @@ Matplotlib 兼容包的 Python 构建由 `pyproject.toml` 定义，GPU wheel 需
 
 ## 目录
 
-- `src-core/`：gx-engine 绘制内核、gx-app Rust 外壳、gx-python 绑定，详见模块导航。
+- `src-core/`：plotq-core 绘制内核、plotq Rust 外壳、plotq-python 绑定，详见模块导航。
 - `python/`：Matplotlib 绘图接入。
 - `tools/`、`acceptance/`、`tests/`：可复现验证工具、标准与输入。
 - `examples/`：使用示例。

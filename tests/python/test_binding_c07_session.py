@@ -1,4 +1,4 @@
-"""Contracts against the actual compiled GX extension, never a Python stub."""
+"""Contracts against the actual compiled PlotQ extension, never a Python stub."""
 import importlib.machinery
 import os
 from pathlib import Path
@@ -6,7 +6,7 @@ import subprocess
 import unittest
 
 import numpy as np
-from matplotlib_gx import _native
+from plotq import _native
 
 
 class NativeSessionTests(unittest.TestCase):
@@ -19,7 +19,7 @@ class NativeSessionTests(unittest.TestCase):
         module = Path(_native.__file__).resolve()
         self.assertTrue(module.is_relative_to(artifact))
         self.assertTrue(any(str(module).endswith(s) for s in importlib.machinery.EXTENSION_SUFFIXES))
-        self.assertEqual(_native.LineSession.__module__, "matplotlib_gx._native")
+        self.assertEqual(_native.LineSession.__module__, "plotq._native")
 
     def test_roundtrip_and_both_sides_are_owned(self):
         xy = np.array([[1., 2.], [3., 4.]])
@@ -179,7 +179,7 @@ class NativeSessionTests(unittest.TestCase):
 import importlib.util
 assert importlib.util.find_spec('numpy') is None
 try:
-    import matplotlib_gx._native
+    import plotq._native
 except ImportError as error:
     assert 'numpy' in str(error), str(error)
     print('EXPECTED_NUMPY_IMPORT_ERROR')

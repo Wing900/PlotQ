@@ -189,7 +189,7 @@ try {
     for ($attempt = 0; $attempt -lt 100 -and $hwnd -eq [IntPtr]::Zero; $attempt++) {
         Start-Sleep -Milliseconds 100
         $process.Refresh()
-        if ($process.MainWindowTitle -eq 'GX Surface Demo - GPU line') {
+        if ($process.MainWindowTitle -eq 'PlotQ Surface Demo - GPU line') {
             $hwnd = $process.MainWindowHandle
         }
     }

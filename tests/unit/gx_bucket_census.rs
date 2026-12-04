@@ -10,9 +10,9 @@
 
 use std::collections::HashMap;
 
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::primitives::text::TextLabelId;
+use plotq_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;

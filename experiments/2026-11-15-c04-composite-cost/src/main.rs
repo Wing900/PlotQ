@@ -50,18 +50,18 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::draw::clip::ClipTarget;
-use matplotlib_gx_core::model::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
+use plotq_core::draw::clip::ClipTarget;
+use plotq_core::model::{
     Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
     PathUpdate,
 };
-use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde::Deserialize;
 use serde_json::json;
 
@@ -408,7 +408,7 @@ impl Scene {
             };
             let clip = match artist.clip.as_ref() {
                 Some(rect) => Some(
-                    matplotlib_gx_core::draw::clip::ClipRect::from_display_pixels(
+                    plotq_core::draw::clip::ClipRect::from_display_pixels(
                         rect.x0, rect.y0, rect.x1, rect.y1,
                     )
                     .map_err(|error| format!("clip: {error}"))?,
@@ -630,8 +630,8 @@ fn point(command: &Command, index: usize) -> Result<[f64; 2], String> {
         .ok_or_else(|| format!("command {} is missing point {index}", command.code))
 }
 
-fn parse_cap(text: &str) -> Result<matplotlib_gx_core::render::primitives::stroke::LineCap, String> {
-    use matplotlib_gx_core::render::primitives::stroke::LineCap;
+fn parse_cap(text: &str) -> Result<plotq_core::render::primitives::stroke::LineCap, String> {
+    use plotq_core::render::primitives::stroke::LineCap;
     match text {
         "butt" => Ok(LineCap::Butt),
         "round" => Ok(LineCap::Round),
@@ -640,8 +640,8 @@ fn parse_cap(text: &str) -> Result<matplotlib_gx_core::render::primitives::strok
     }
 }
 
-fn parse_join(text: &str) -> Result<matplotlib_gx_core::render::primitives::stroke::LineJoin, String> {
-    use matplotlib_gx_core::render::primitives::stroke::LineJoin;
+fn parse_join(text: &str) -> Result<plotq_core::render::primitives::stroke::LineJoin, String> {
+    use plotq_core::render::primitives::stroke::LineJoin;
     match text {
         "miter" => Ok(LineJoin::Miter),
         "round" => Ok(LineJoin::Round),

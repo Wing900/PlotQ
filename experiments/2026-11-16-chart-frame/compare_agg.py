@@ -1,4 +1,4 @@
-"""Visual comparison using GX's final plot rect and shared fixed input."""
+"""Visual comparison using PlotQ's final plot rect and shared fixed input."""
 import json
 import sys
 import time
@@ -41,7 +41,7 @@ for tick in ax.get_xticklabels() + ax.get_yticklabels():
     tick.set_fontproperties(font)
 ax.set_xlabel("Time", fontproperties=font)
 ax.set_ylabel("Amplitude", fontproperties=font)
-ax.set_title("GX product chart", fontproperties=font)
+ax.set_title("PlotQ product chart", fontproperties=font)
 canvas.draw()
 if "--bench" in sys.argv:
     samples = []
@@ -59,11 +59,11 @@ panel = Image.new("RGB", (1600, 640), "#e8e8e8")
 panel.paste(gx, (0, 40))
 panel.paste(agg, (800, 40))
 draw = ImageDraw.Draw(panel)
-draw.text((20, 12), "GX / wgpu / MSAA4", fill="black")
+draw.text((20, 12), "PlotQ / wgpu / MSAA4", fill="black")
 draw.text((820, 12), "Matplotlib 3.11.2 / Agg", fill="black")
 panel.save(folder / "comparison.png")
 (folder / "comparison-notes.json").write_text(json.dumps({
     "reference": matplotlib.__version__, "plot_rect": scene["plot_rect"],
-    "scope": "Shared font, data, DPI, canvas and GX final plot rect; each engine computes its own label placement. Visual preview, no acceptance verdict.",
+    "scope": "Shared font, data, DPI, canvas and PlotQ final plot rect; each engine computes its own label placement. Visual preview, no acceptance verdict.",
 }, indent=2))
 print(folder / "comparison.png")

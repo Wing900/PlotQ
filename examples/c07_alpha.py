@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend',force=True)
+matplotlib.use('module://plotq.frontend.backend',force=True)
 from matplotlib import pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.patches import Circle,Wedge
@@ -54,6 +54,6 @@ def main():
     assert receipt['submissions']==receipt['command_buffers']==1
     plt.close(fig);metrics['closed']=[s.stats()['closed']for s in sessions];assert all(metrics['closed'])
     (out/'metrics.json').write_text(json.dumps(metrics,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>C07 alpha strokes</title><h1>GX transparent standard strokes</h1><p>Explicit RGBA exports; submit does not prove scanout. No model visual acceptance.</p><h2>First</h2><img width="100%" src="first.png"><h2>Standard Setter updates</h2><img width="100%" src="updated.png">',encoding='utf-8')
+    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>C07 alpha strokes</title><h1>PlotQ transparent standard strokes</h1><p>Explicit RGBA exports; submit does not prove scanout. No model visual acceptance.</p><h2>First</h2><img width="100%" src="first.png"><h2>Standard Setter updates</h2><img width="100%" src="updated.png">',encoding='utf-8')
     print(json.dumps(metrics,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

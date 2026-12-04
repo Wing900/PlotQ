@@ -1,6 +1,6 @@
 """M3: press R to resample, V to change only view limits. Requires window wheel."""
 import matplotlib
-matplotlib.use("module://matplotlib_gx.frontend.backend")
+matplotlib.use("module://plotq.frontend.backend")
 from matplotlib import pyplot as plt
 import numpy as np
 from interactive_math.statistics import create_scene

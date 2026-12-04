@@ -1,4 +1,4 @@
-﻿//! Real GX candidate entry: neutral scene -> ordered clipped frame -> PNG.
+﻿//! Real PlotQ candidate entry: neutral scene -> ordered clipped frame -> PNG.
 //!
 //! The driver builds the same slot metadata the product validates, checks the
 //! resolved order and scissor against the scene file *before* drawing, then
@@ -8,16 +8,16 @@
 use std::collections::HashMap;
 use std::path::Path;
 
-use matplotlib_gx_core::draw::clip::{ClipOutcome, ClipTarget};
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::model::{
+use plotq_core::draw::clip::{ClipOutcome, ClipTarget};
+use plotq_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
+use plotq_core::model::{
     Line2D, LineData, LineId, LineStyle, Path2D, PathCommand, PathData, PathId,
 };
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineDrawStats,
     LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, RendererInfo};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, RendererInfo};
 use serde_json::json;
 
 use crate::scene::{

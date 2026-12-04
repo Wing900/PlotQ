@@ -11,10 +11,10 @@ artifact=root/'output/interaction-perf-diagnostic-artifact-v5'
 sys.path.insert(0,str(artifact))
 sys.path.insert(0,str(root/'experiments/2026-12-05-gx-interaction-perf'))
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend')
+matplotlib.use('module://plotq.frontend.backend')
 from matplotlib import pyplot as plt
-from matplotlib_gx import _native
-from matplotlib_gx.frontend.semantics import describe
+from plotq import _native
+from plotq.frontend.semantics import describe
 from scene import create_scene
 results=[]
 try:

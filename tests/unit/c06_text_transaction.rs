@@ -10,11 +10,11 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used, dead_code, unused_imports)]
 
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::{
     BatchState, TextBatchRequest, TextBatchStats, TextBatchTransaction, TextLabelId, TextLabelSpec,
     TextRenderError,
 };
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
@@ -38,7 +38,7 @@ fn shaped_spec(id: TextLabelId) -> TextLabelSpec {
             },
         )
         .expect("shapes");
-    use matplotlib_gx_core::render::primitives::text::GlyphonPlacement;
+    use plotq_core::render::primitives::text::GlyphonPlacement;
     TextLabelSpec {
         id,
         shaped,

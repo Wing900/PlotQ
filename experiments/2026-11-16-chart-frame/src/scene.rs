@@ -1,5 +1,5 @@
 //! CPU chart assembly shared by the interactive host's events.
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::chart::{ChartTextAdapter, ChartTextStyle, ChartTextStyles},
     render::primitives::text::TextBatchRequest,

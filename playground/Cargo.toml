@@ -1,5 +1,5 @@
 [package]
-name = "gx-playground"
+name = "plotq-playground"
 version = "0.1.0"
 edition = "2024"
 publish = false
@@ -8,15 +8,15 @@ publish = false
 [workspace]
 
 [features]
-video = ["gx-app/video"]
+video = ["plotq/video"]
 
 [[example]]
 name = "video"
 required-features = ["video"]
 
 [dependencies]
-gx-app = { path = "../src-core/gx-app" }
-matplotlib-gx-core = { path = "../src-core/gx-engine", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }
+plotq = { path = "../src-core/plotq" }
+plotq-core = { path = "../src-core/plotq-core", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }
 sha2 = "0.10"
 winit = "=0.30.12"
 

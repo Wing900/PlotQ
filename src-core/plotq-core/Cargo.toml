@@ -1,0 +1,313 @@
+[package]
+name = "plotq-core"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Device-independent CPU text measurement and shaping service. Off by default so
+# model/solve consumers keep an empty dependency set.
+text = ["dep:cosmic-text", "dep:sha2", "dep:swash", "dep:unicode-script"]
+# GPU line preparation and outer target integration. Off by default so model/solve/
+# finite-run consumers stay device-independent.
+gpu = ["dep:wgpu", "dep:pollster"]
+# Compile-only opt-in for the ordered MSAA depth route for translucent artists.
+# It shares the line renderer's device, queue and resident resources.
+experimental-depth = ["gpu"]
+# T3 reference text baseline: stock glyphon on the same device, queue and
+# target as the curves. Off by default; requires the CPU text service.
+gpu-text = ["gpu", "text", "dep:glyphon"]
+# Resident fill meshes share the ordered route and its upload transaction.
+gpu-fill = ["experimental-depth", "dep:earcut"]
+# Resident image textures share the ordered route and its upload transaction.
+# Independent of gpu-fill: it pulls in no tessellator.
+gpu-image = ["experimental-depth"]
+# Resident marker collections share the ordered route and its upload
+# transaction. Off by default; it pulls in no tessellator and no text stack.
+gpu-marker = ["experimental-depth"]
+# Test-only hooks that let a contract test drive a subsystem into a state the
+# product only reaches under device pressure (for example an exhausted staging
+# pool). Never enabled by a product build: the hooks bypass frame invariants.
+test-hooks = []
+
+[dependencies]
+earcut = { version = "=0.4.12", optional = true }
+cosmic-text = { version = "=0.19.0", optional = true }
+glyphon = { version = "=0.12.0", optional = true }
+pollster = { version = "=0.4.0", optional = true }
+sha2 = { version = "0.10", optional = true }
+unicode-script = { version = "=0.5.9", optional = true }
+swash = { version = "=0.2.10", default-features = false, features = ["render", "scale"], optional = true }
+wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
+
+[dev-dependencies]
+# The surface acquisition contract needs a real window surface to acquire from.
+winit = "=0.30.12"
+
+[lints]
+workspace = true
+
+[[example]]
+name = "fill_product"
+required-features = ["gpu-fill"]
+
+[[example]]
+name = "image_product"
+required-features = ["gpu-image"]
+
+[[example]]
+name = "image_bench"
+required-features = ["gpu-image"]
+
+[[test]]
+name = "gpu_fill_contract"
+path = "../../tests/unit/gpu_fill.rs"
+required-features = ["gpu-fill"]
+
+[[test]]
+name = "gpu_image_contract"
+path = "../../tests/unit/gpu_image.rs"
+required-features = ["gpu-image"]
+
+[[test]]
+name = "gpu_marker_contract"
+path = "../../tests/unit/gpu_marker.rs"
+required-features = ["gpu-marker"]
+
+[[test]]
+name = "line2d_contract"
+path = "../../tests/unit/line2d.rs"
+
+[[test]]
+name = "gx_t1_text_contract"
+path = "../../tests/unit/gx_t1_text.rs"
+required-features = ["text"]
+
+[[test]]
+name = "axis_ticks_contract"
+path = "../../tests/unit/axis_ticks.rs"
+
+[[test]]
+name = "c05_axes_contract"
+path = "../../tests/unit/c05_axes.rs"
+
+[[test]]
+name = "c06_text_primitives_contract"
+path = "../../tests/unit/c06_text_primitives.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "c06_text_transaction_contract"
+path = "../../tests/unit/c06_text_transaction.rs"
+required-features = ["gpu-text"]
+
+[[test]]
+name = "gx_resident_rotation_contract"
+path = "../../tests/unit/gx_resident_rotation.rs"
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "c07_figure_frame_contract"
+path = "../../tests/unit/c07_figure_frame.rs"
+required-features = ["gpu-fill", "text"]
+
+[[test]]
+name = "c07_figure_fill_contract"
+path = "../../tests/unit/c07_figure_fill.rs"
+required-features = ["gpu-fill", "text"]
+
+[[test]]
+name = "c07_figure_image_contract"
+path = "../../tests/unit/c07_figure_image.rs"
+required-features = ["gpu-image", "text"]
+
+[[test]]
+name = "c07_figure_marker_contract"
+path = "../../tests/unit/c07_figure_marker.rs"
+required-features = ["gpu-marker", "text"]
+
+[[test]]
+name = "c07_resident_selection_contract"
+path = "../../tests/unit/c07_resident_selection.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_resident_overlay_contract"
+path = "../../tests/unit/gx_resident_overlay.rs"
+required-features = ["gpu", "text", "test-hooks"]
+
+[[test]]
+name = "gx_resident_parameter_frames_contract"
+path = "../../tests/unit/gx_resident_parameter_frames.rs"
+required-features = ["gpu-text", "experimental-depth", "test-hooks"]
+
+[[test]]
+name = "gx_resident_reuse_contract"
+path = "../../tests/unit/gx_resident_reuse.rs"
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "gx_bucket_census_contract"
+path = "../../tests/unit/gx_bucket_census.rs"
+required-features = ["gpu-text", "experimental-depth", "test-hooks"]
+
+[[test]]
+name = "gx_resident_pen_contract"
+path = "../../tests/unit/gx_resident_pen.rs"
+required-features = ["text"]
+
+[[test]]
+name = "gx_resident_abi_contract"
+path = "../../tests/unit/gx_resident_abi.rs"
+
+[[test]]
+name = "gx_resident_encode_contract"
+path = "../../tests/unit/gx_resident_encode.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_resident_atlas_contract"
+path = "../../tests/unit/gx_resident_atlas.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_budget_evidence"
+path = "../../tests/unit/gx_budget_evidence.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_resident_store_contract"
+path = "../../tests/unit/gx_resident_store.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "gx_numeric_eligibility_contract"
+path = "../../tests/unit/gx_numeric_eligibility.rs"
+required-features = ["text"]
+
+[[test]]
+name = "gx_t2_layout_contract"
+path = "../../tests/unit/gx_t2_layout.rs"
+required-features = ["text"]
+
+[[test]]
+name = "c05_chart_layout_contract"
+path = "../../tests/unit/c05_chart_layout.rs"
+required-features = ["text"]
+
+[[test]]
+name = "gx_t3_text_render_contract"
+path = "../../tests/unit/gx_t3_text_render.rs"
+# The suite exercises the depth overlay unconditionally, so it needs the
+# depth feature in addition to the text one.
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "gpu_line_contract"
+path = "../../tests/unit/gpu_line.rs"
+required-features = ["gpu"]
+
+[[test]]
+name = "c04_order_contract"
+path = "../../tests/unit/c04_order.rs"
+
+[[test]]
+name = "c04_clip_contract"
+path = "../../tests/unit/c04_clip.rs"
+
+[[test]]
+name = "c04_frame_contract"
+path = "../../tests/unit/c04_frame.rs"
+
+[[test]]
+name = "c04_order_clip_contract"
+path = "../../tests/unit/c04_order_clip.rs"
+
+[[test]]
+name = "gpu_curve_contract"
+path = "../../tests/unit/gpu_curve.rs"
+required-features = ["gpu"]
+
+[[test]]
+name = "depth_route_contract"
+path = "../../tests/unit/depth_route.rs"
+required-features = ["experimental-depth"]
+
+[[test]]
+name = "c06_chart_text_adapter_contract"
+path = "../../tests/unit/c06_chart_text_adapter.rs"
+required-features = ["gpu", "text"]
+
+[[test]]
+name = "surface_acquire_contract"
+path = "../../tests/unit/surface_acquire.rs"
+required-features = ["experimental-depth"]
+
+[[test]]
+name = "gx_surface_resident_frame_contract"
+path = "../../tests/unit/gx_surface_resident_frame.rs"
+required-features = ["gpu", "text", "test-hooks"]
+
+[[test]]
+name = "scheduling_abi_contract"
+path = "../../tests/unit/scheduling/abi_contract.rs"
+
+[[test]]
+name = "scheduling_policy_contract"
+path = "../../tests/unit/scheduling/policy_contract.rs"
+required-features = ["experimental-depth"]
+
+
+[[test]]
+name = "gx_product_benchmark"
+path = "../../tests/unit/gx_product_benchmark.rs"
+required-features = ["gpu-text", "experimental-depth"]
+
+[[test]]
+name = "c09_camera3d_contract"
+path = "../../tests/unit/c09_camera3d.rs"
+
+[[test]]
+name = "m6_scene3d_contract"
+path = "../../tests/unit/m6_scene3d.rs"
+required-features = ["experimental-depth", "text"]
+
+[[test]]
+name = "gpu_projection3d_contract"
+path = "../../tests/unit/gpu_projection3d.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "stroke3d_probe"
+required-features = ["gpu"]
+
+[[example]]
+name = "stroke3d_ab"
+required-features = ["gpu", "test-hooks"]
+
+[[test]]
+name = "gpu_sort3d_keys"
+path = "../../tests/unit/gpu_sort3d_keys.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "scatter3d_probe"
+required-features = ["gpu"]
+
+[[test]]
+name = "gpu_scatter3d_contract"
+path = "../../tests/unit/gpu_scatter3d.rs"
+required-features = ["gpu"]
+
+[[example]]
+name = "native3d_ripple"
+required-features = ["gpu"]
+
+[[example]]
+name = "native3d_window"
+required-features = ["gpu"]
+
+[[example]]
+name = "c10_drag_probe"
+required-features = ["gpu"]

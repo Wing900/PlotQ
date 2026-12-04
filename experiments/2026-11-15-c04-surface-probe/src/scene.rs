@@ -1,5 +1,5 @@
 //! Fixed resident short-line scene shared by every surface phase.
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::frame::{FrameSlot, FrameTarget},
     model::{Line2D, LineData, LineId, LineStyle},
     render::composite::{LayerPaint, Paint, Srgba8},

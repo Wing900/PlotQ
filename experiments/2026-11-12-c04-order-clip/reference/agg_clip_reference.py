@@ -128,7 +128,7 @@ def agg_clipbox(rect: list[float] | None, width: int, height: int) -> dict[str, 
             "status": "all-zero-sentinel",
             "raw": [0, 0, width, height],
             "normalized": [0, 0, width, height],
-            "note": "Agg treats an all-zero rect as no clip. GX resolves it to Empty and documents the divergence.",
+            "note": "Agg treats an all-zero rect as no clip. PlotQ resolves it to Empty and documents the divergence.",
         }
     raw = [
         max(math.floor(x1 + 0.5), 0),

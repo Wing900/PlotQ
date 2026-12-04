@@ -3,7 +3,7 @@
 //! The gate module is included by path so this test compiles the exact text that
 //! the acceptance adapter will use. Nothing here starts a GPU or reads pixels.
 
-#[path = "../../tools/gx-acceptance/src/resources/mod.rs"]
+#[path = "../../tools/plotq-acceptance/src/resources/mod.rs"]
 mod resources;
 
 use resources::{

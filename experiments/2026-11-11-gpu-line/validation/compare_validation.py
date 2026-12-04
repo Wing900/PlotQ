@@ -189,7 +189,7 @@ def main() -> None:
         f"- Status: `{status}`",
         "- Thresholds: none frozen",
         "- Reference: official Matplotlib 3.11.2 / Agg",
-        "- Candidate: GX offscreen GPU line, MSAA 4x",
+        "- Candidate: PlotQ offscreen GPU line, MSAA 4x",
         "",
         "| case/frame | MAE | RMSE | max | changed | ref FG | cand FG | ROI hard fail |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",

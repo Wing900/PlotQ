@@ -20,10 +20,10 @@
 
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
+use plotq_core::render::{
     Antialiasing, DepthFrameReport, LineInstancing, OffscreenRenderer, RenderError, RendererConfig,
     RendererInfo, StorageStrategy,
 };

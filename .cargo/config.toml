@@ -2,4 +2,4 @@
 target-dir = "output/build/cargo"
 
 [alias]
-accept = "run --locked -p gx-acceptance --"
+accept = "run --locked -p plotq-acceptance --"

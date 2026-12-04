@@ -1,9 +1,9 @@
-"""Real-window pan/zoom comparison: native GX FigureSurface versus official TkAgg.
+"""Real-window pan/zoom comparison: native PlotQ FigureSurface versus official TkAgg.
 
 The controller times the SAME pipe command -> worker completion endpoint.
 Optional --dwm-sync adds desktop synchronization; the default has no DwmFlush.
 Neither endpoint measures physical scanout or mouse latency.
-GX explicitly waits for GPU completion; Agg completes rasterization, Tk blit and repaint.
+PlotQ explicitly waits for GPU completion; Agg completes rasterization, Tk blit and repaint.
 """
 import argparse
 import csv
@@ -197,7 +197,7 @@ def controller(args):
         physical_scanout='NOT_MEASURED', mouse_hardware_latency='NOT_MEASURED',
         python=sys.executable, platform=platform.platform(), physical_size=[WIDTH, HEIGHT],
         samples=args.samples, warmup=args.warmup, batches=args.batches, seed=20261203,
-        gx_route='native Rust FigureFrame + FigureSurface, same engine route used by gx-app',
+        gx_route='native Rust FigureFrame + FigureSurface, same engine route used by plotq',
         agg_route='official Matplotlib FigureCanvasTkAgg, full redraw, default simplification',
         native_sha256=sha256(args.gx), controller_sha256=sha256(__file__),
         native_source_sha256=sha256(Path(__file__).resolve().parents[1] / 'playground/examples/interactive_perf.rs'),
@@ -231,7 +231,7 @@ def controller(args):
                     ready = worker.response()
                     if ready != f'READY,{WIDTH},{HEIGHT}':
                         raise RuntimeError(f'bad ready: {ready}')
-                    window = window_info(f'{"GX" if backend == "gx" else "Agg"} interactive performance - five waveforms')
+                    window = window_info(f'{"PlotQ" if backend == "gx" else "Agg"} interactive performance - five waveforms')
                     report['runs'].append(dict(tag=tag, window=window, startup_ms=(time.perf_counter_ns()-startup)/1e6))
                     for index in range(-args.warmup, args.samples):
                         bounds = view(index, args.samples)

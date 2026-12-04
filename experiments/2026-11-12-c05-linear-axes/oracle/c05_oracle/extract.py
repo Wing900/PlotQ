@@ -1,7 +1,7 @@
 """Official Matplotlib object construction and transform extraction.
 
 Imported only after the input file has been validated and the Agg backend
-has been selected. Every value comes from official objects; no GX module is
+has been selected. Every value comes from official objects; no PlotQ module is
 used.
 """
 

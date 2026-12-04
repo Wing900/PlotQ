@@ -1,5 +1,5 @@
 //! Neutral scene input: schema decode, override replay and the single
-//! conversion into [`matplotlib_gx_core::text`] requests.
+//! conversion into [`plotq_core::text`] requests.
 //!
 //! The adapter owns no font system, shaper or metric logic. `TextService::new`
 //! and `TextService::measure` are the gates; this module only decodes the
@@ -9,7 +9,7 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     FontFaceRecord, FontManifest, FontRole, TextError, TextLimits, TextService, TextStyle, TextWrap,
 };
 use serde::Deserialize;

@@ -28,7 +28,7 @@
 
 use std::collections::HashMap;
 
-use matplotlib_gx_core::text::{ShapedText, SubpixelBucket, TextService, TextStyle};
+use plotq_core::text::{ShapedText, SubpixelBucket, TextService, TextStyle};
 
 use crate::descriptors::{
     FamilyHandle, FamilyKey, FamilyMeta, GlyphVariantDesc, PhaseMode, StaticGlyphInstance,

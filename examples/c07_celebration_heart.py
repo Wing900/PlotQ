@@ -1,7 +1,7 @@
-"""Celebrate the first GX closure with GPU-rendered heart curves."""
+"""Celebrate the first PlotQ closure with GPU-rendered heart curves."""
 from pathlib import Path
 import matplotlib
-matplotlib.use("module://matplotlib_gx.frontend.backend")
+matplotlib.use("module://plotq.frontend.backend")
 from matplotlib import pyplot as plt
 import numpy as np
 from PIL import Image
@@ -22,7 +22,7 @@ def main():
     ax.set_xlim(-20, 20)
     ax.set_ylim(-21, 18)
     ax.set_axis_off()
-    ax.set_title("GX!", color="#ffffff", fontsize=26, pad=16)
+    ax.set_title("PlotQ!", color="#ffffff", fontsize=26, pad=16)
     ax.text(0, -19.4, "GPU",
             color="#b9c9eb", ha="center", fontsize=11)
     try:

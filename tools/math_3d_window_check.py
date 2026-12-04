@@ -35,7 +35,7 @@ def main():
             canvas.mpl_connect('close_event',lambda e:events.append('close'))
             canvas.mpl_connect('button_release_event',lambda e:events.append('release'))
             canvas.mpl_connect('draw_event',lambda e:receipts.append(dict(canvas._gx_receipt)))
-            title = 'GX M6 OS acceptance '+name
+            title = 'PlotQ M6 OS acceptance '+name
             canvas.manager.set_window_title(title)
             plt.show(block=False)
             hwnd = user.FindWindowW(None,title)

@@ -3,7 +3,7 @@ import unittest
 import sys
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.collections import LineCollection
@@ -248,7 +248,7 @@ class TwoDContracts(unittest.TestCase):
         self.color(fig,ax,(.5,.5),[0,255,0])
 
     def test_owned_point_styles_dtype_strides_atomic_and_budget(self):
-        from matplotlib_gx import _native
+        from plotq import _native
         session=_native.CollectionSession(max_points=3);self.addCleanup(session.close)
         xy=np.array([[0.,0.],[1.,1.]],dtype=np.float64)
         sizes=np.array([100.,400.])[::-1];faces=np.asfortranarray([[1.,0.,0.,1.],[0.,0.,1.,1.]])

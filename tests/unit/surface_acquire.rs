@@ -17,8 +17,8 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::{
     PresentOutcome, RenderError, RendererConfig, SurfaceAcquire, SurfaceRenderer,
     primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
 };

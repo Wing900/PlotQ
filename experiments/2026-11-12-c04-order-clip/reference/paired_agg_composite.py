@@ -3,7 +3,7 @@
 
 The endpoint is `update_and_draw_to_render_target_completion`: the timer spans
 the artist state update and `canvas.draw()`. Nothing is read back: no
-`buffer_rgba()`, no `print_png`, no copy. The GX candidate stops at
+`buffer_rgba()`, no `print_png`, no copy. The PlotQ candidate stops at
 `wait_for_last_draw`, so both sides end when the render target is complete.
 
 Before timing starts this side derives a per-artist change mask from the two

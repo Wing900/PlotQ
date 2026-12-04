@@ -1,4 +1,4 @@
-//! GX candidate entry for the C04 order/clip image scenes.
+//! PlotQ candidate entry for the C04 order/clip image scenes.
 //!
 //! Usage:
 //!
@@ -106,7 +106,7 @@ fn run() -> Result<()> {
     let record = serde_json::json!({
         "schema": "gx.c04.order_clip.candidate/2",
         "status": "REVIEW_REQUIRED",
-        "scope": "GX offscreen ordered clipped frames; no threshold is frozen and no comparison is performed here",
+        "scope": "PlotQ offscreen ordered clipped frames; no threshold is frozen and no comparison is performed here",
         "crate": env!("CARGO_PKG_NAME"),
         "crate_version": env!("CARGO_PKG_VERSION"),
         "source_commit": options.source_commit,

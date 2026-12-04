@@ -66,11 +66,11 @@ def main():
         target = DESTINATION / image.name
         shutil.copyfile(image, target)
         artifacts.append(record(target))
-    sources = [path for path in (ROOT / "src-core/gx-engine/src").rglob("*")
+    sources = [path for path in (ROOT / "src-core/plotq-core/src").rglob("*")
                if path.suffix in (".rs", ".wgsl")]
     sources.extend((ROOT / "experiments/mixed-axes-gpu/src").glob("*.rs"))
     sources.extend(ROOT / path for path in (
-        "Cargo.lock", "src-core/gx-engine/Cargo.toml",
+        "Cargo.lock", "src-core/plotq-core/Cargo.toml",
         "experiments/mixed-axes-gpu/Cargo.toml", "experiments/mixed-axes-gpu/Cargo.lock",
         "tests/fixtures/gx-t1-text/manifest.rs", "tests/fixtures/gx-t1-text/DejaVuSans.ttf",
         "experiments/mixed-axes-gpu/collect_evidence.py",
@@ -92,7 +92,7 @@ def main():
         "case_order": ["2D x 4", "3D x 2", "2D + 3D", "3D + 2D + 3D", "3D x 4"],
         "profile": {"size": [256, 256], "samples": [1, 4], "rounds": 3,
                     "warmup": 10, "measured_frames": 100, "separate_gpu_samples": 20,
-                    "cases": 90, "text": "one globally identified GX label per view",
+                    "cases": 90, "text": "one globally identified PlotQ label per view",
                     "source_per_3d_view": "32x32-cell mesh, 1024-point line, 128 circles"},
         "cpu_endpoint": "borrowed request construction plus native prepare/encode/submit; caller mutation and completion wait excluded",
         "completion_endpoint": "same CPU start to exact frame completion; includes GPU work and scheduler/wake latency",

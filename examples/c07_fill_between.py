@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend',force=True)
+matplotlib.use('module://plotq.frontend.backend',force=True)
 from matplotlib import pyplot as plt
 from PIL import Image
 
@@ -34,7 +34,7 @@ def main():
     evidence=dict(artists=[type(band).__name__,type(side).__name__],renderer=canvas._gx_renderer.stats(),receipt=canvas._gx_receipt,stable=stable,fills=canvas._gx_fills.stats(),accepted_data_delta=canvas._gx_fills.stats()['accepted_data_bytes']-accepted,changed_channel_bytes=int(np.count_nonzero(first!=updated)))
     plt.close(fig);evidence['closed']=canvas._gx_fills.stats()['closed']
     (args.output/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
-    (args.output/'index.html').write_text('<meta charset="utf-8"><title>GX fill_between</title><style>body{font:18px sans-serif;background:#eee}img{max-width:100%}</style><h1>Standard fill_between / fill_betweenx</h1><h2>First</h2><img src="first.png"><h2>Updated official paths / facecolors</h2><img src="updated.png">',encoding='utf-8')
+    (args.output/'index.html').write_text('<meta charset="utf-8"><title>PlotQ fill_between</title><style>body{font:18px sans-serif;background:#eee}img{max-width:100%}</style><h1>Standard fill_between / fill_betweenx</h1><h2>First</h2><img src="first.png"><h2>Updated official paths / facecolors</h2><img src="updated.png">',encoding='utf-8')
     print(json.dumps(evidence,indent=2))
 
 

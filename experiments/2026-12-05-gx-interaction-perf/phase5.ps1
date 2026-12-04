@@ -20,7 +20,7 @@ try {
     & $buildPython -m maturin build --release --features window,perf-diagnostics --locked --offline --interpreter $python --out ../interaction-perf-diagnostic-wheels-v5 *> ../interaction-perf-diagnostic-build-v5.log
     Check 'diagnostic-build-v5'
 } finally {Pop-Location}
-& $python -m zipfile -e output/interaction-perf-diagnostic-wheels-v5/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl output/interaction-perf-diagnostic-artifact-v5
+& $python -m zipfile -e output/interaction-perf-diagnostic-wheels-v5/plotq-0.1.0-cp312-cp312-win_amd64.whl output/interaction-perf-diagnostic-artifact-v5
 Check 'diagnostic-unpack-v5'
 & $python "$driver/queue.py" --artifact output/interaction-perf-diagnostic-artifact-v5 --output output/interaction-perf-queue-v5 *> output/interaction-perf-queue-v5.log
 Check 'queue-v5'

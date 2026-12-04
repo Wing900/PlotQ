@@ -1,5 +1,5 @@
 //! Run with `cargo run --manifest-path playground/Cargo.toml --example pendulum --release`.
-use gx_app::*;
+use plotq::*;
 
 struct Pendulum {
     rod: Option<LineId>,
@@ -9,7 +9,7 @@ struct Pendulum {
 }
 
 fn main() -> Result<(), AppError> {
-    App::new("GX Rust | drag/wheel | D: remove bob | C: clear", 1280, 720)
+    App::new("PlotQ Rust | drag/wheel | D: remove bob | C: clear", 1280, 720)
         .view_world([0., -1.], 4.)
         .run(
             |ctx| {

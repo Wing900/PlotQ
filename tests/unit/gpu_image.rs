@@ -6,17 +6,17 @@
 //! that keep an unsupported request from rendering as something else. Device
 //! cases pin the product path: shared upload transaction, resident reuse,
 //! zero-matrix-byte view/style changes, abort recovery and the upload budget.
-use matplotlib_gx_core::draw::clip::{ClipRect, ClipTarget};
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::draw::clip::{ClipRect, ClipTarget};
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageError, ImageHandle, ImageScene, ImageStyle, InterpMode, LutSpec,
     NormParams, Origin, TexelRect, color_of, merge_rects, padded_row_bytes, plan_uploads, quantize,
     resolve_image_clips,
 };
-use matplotlib_gx_core::render::{
+use plotq_core::render::{
     LineInstancing, OffscreenRenderer, RenderError, RendererConfig, SceneFrame, SceneItem,
     StorageStrategy,
 };
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::solve::LinearTransform;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -538,7 +538,7 @@ fn off_canvas_image_clip_skips_the_draw() -> Result<()> {
     let clips = resolve_image_clips(target, &slots, &draws)?;
     assert_eq!(
         clips.action(0, 0)?,
-        matplotlib_gx_core::draw::clip::ScissorAction::SkipDraw
+        plotq_core::draw::clip::ScissorAction::SkipDraw
     );
     Ok(())
 }
@@ -676,8 +676,8 @@ fn scene_owner_distinguishes_two_scenes() -> Result<()> {
 /// receives for both origins at the same geometry.
 #[test]
 fn lower_origin_maps_target_row_zero_to_source_row_zero() -> Result<()> {
-    use matplotlib_gx_core::render::primitives::image::{DataPath, ImageRequest};
-    use matplotlib_gx_core::render::primitives::image::{build_params, params_bytes};
+    use plotq_core::render::primitives::image::{DataPath, ImageRequest};
+    use plotq_core::render::primitives::image::{build_params, params_bytes};
 
     let request = |origin: Origin| ImageRequest {
         dims: (8, 16),
@@ -732,8 +732,8 @@ fn resident_slot_generation_is_the_handle_generation() -> Result<()> {
 /// R1-2: the shader params carry the painter depth, not a fixed zero.
 #[test]
 fn params_carry_the_painter_depth() -> Result<()> {
-    use matplotlib_gx_core::render::primitives::image::{DataPath, ImageRequest};
-    use matplotlib_gx_core::render::primitives::image::{build_params, params_bytes};
+    use plotq_core::render::primitives::image::{DataPath, ImageRequest};
+    use plotq_core::render::primitives::image::{build_params, params_bytes};
     let req = ImageRequest {
         dims: (4, 4),
         extent: [0.0, 128.0, 0.0, 128.0],

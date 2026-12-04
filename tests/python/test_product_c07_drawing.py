@@ -3,7 +3,7 @@ import sys
 import unittest
 import numpy as np
 import matplotlib
-matplotlib.use("module://matplotlib_gx.frontend.backend", force=True)
+matplotlib.use("module://plotq.frontend.backend", force=True)
 from matplotlib import pyplot as plt
 
 
@@ -14,7 +14,7 @@ class DrawingClosure(unittest.TestCase):
     def test_standard_plot_update_draw_readback_and_close(self):
         fig, ax = plt.subplots(figsize=(4, 3), dpi=100)
         line, = ax.plot([0, 1, 2], [0, 1, 0], color="red", linewidth=3)
-        ax.set(title="GX closure", xlabel="time", ylabel="value")
+        ax.set(title="PlotQ closure", xlabel="time", ylabel="value")
         # The product must never use the user's Artist.draw implementation.
         line.draw = lambda renderer: (_ for _ in ()).throw(AssertionError("Line2D.draw called"))
         fig.canvas.draw()
@@ -23,7 +23,7 @@ class DrawingClosure(unittest.TestCase):
         self.assertGreater(np.count_nonzero((first[:, :, 0] > 180) & (first[:, :, 1] < 100)), 100)
         self.assertGreater(np.count_nonzero(np.all(first[:, :, :3] < 100, axis=2)), 100)
         stats = fig.canvas._gx_renderer.stats()
-        print("GX native renderer:", stats)
+        print("PlotQ native renderer:", stats)
         self.assertEqual(stats["backend"], "Dx12")
         self.assertEqual(stats.get("sample_count"), 4)
         self.assertEqual(stats.get("antialiasing"), "msaa4-gpu-resolve")
@@ -33,7 +33,7 @@ class DrawingClosure(unittest.TestCase):
         self.assertEqual(fig.canvas._gx_renderer.stats()["readback_count"], 1)
         second = np.array(fig.canvas.buffer_rgba())
         self.assertFalse(np.array_equal(first, second))
-        self.assertEqual(ax.get_title(), "GX closure")
+        self.assertEqual(ax.get_title(), "PlotQ closure")
         self.assertGreater(len(ax.get_xticklabels()), 0)
         native = fig.canvas._gx_renderer
         plt.close(fig)

@@ -20,7 +20,7 @@ def main():
     args=p.parse_args(); args.output.mkdir(parents=True,exist_ok=False)
     sys.path.insert(0,str(args.artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     import numpy as np
     from matplotlib import pyplot as plt
     from scene import create_scene,trajectory
@@ -64,7 +64,7 @@ def main():
                         last_submit=now
                     for name,callback in (('button_press_event',press),('motion_notify_event',move),('button_release_event',release),('draw_event',drawn)):
                         canvas.mpl_connect(name,callback)
-                    title=f'GX E1 E2 {batch} {style} {n}'
+                    title=f'PlotQ E1 E2 {batch} {style} {n}'
                     canvas.manager.set_window_title(title); scene.figure.show()
                     hwnd=user.FindWindowW(None,title); assert hwnd
                     outer=wintypes.RECT(); client=wintypes.RECT()
@@ -115,7 +115,7 @@ def main():
         with (args.output/'frames.csv').open('w',newline='',encoding='utf-8') as stream:
             writer=csv.DictWriter(stream,fieldnames=keys); writer.writeheader()
             for row in report['rows']: writer.writerow({k:json.dumps(v) if isinstance(v,dict) else v for k,v in row.items()})
-        from matplotlib_gx import _native
+        from plotq import _native
         (args.output/'manifest.json').write_text(json.dumps(dict(command=sys.argv,status=report.get('status'),endpoint=report['endpoint'],native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),dpi=100,physical_size=[960,720],present='NOT_MEASURED',scanout='NOT_MEASURED'),indent=2),encoding='utf-8')
 
 if __name__=='__main__': main()

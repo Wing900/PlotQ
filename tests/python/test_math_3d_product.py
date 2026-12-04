@@ -3,11 +3,11 @@ import sys
 import unittest
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import proj3d
 from mpl_toolkits.mplot3d.art3d import Line3D, Path3DCollection, Poly3DCollection
-from matplotlib_gx.frontend.errors import UnsupportedProfileError
+from plotq.frontend.errors import UnsupportedProfileError
 
 
 class Standard3D(unittest.TestCase):

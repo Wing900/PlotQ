@@ -104,7 +104,7 @@ For every measured label the adapter emits `status: "measured"` and:
   when `metrics.ink` is `None`. Reported separately from `advance_px` so
   clipping and pen movement are not conflated.
 
-Values are physical pixels in GX display space (bottom-left origin, `+Y` up).
+Values are physical pixels in PlotQ display space (bottom-left origin, `+Y` up).
 No unit is converted in the adapter. `physical_px` is the only conversion and
 it happens once inside the product's `TextStyle::physical_px`.
 

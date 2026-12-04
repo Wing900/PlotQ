@@ -1,5 +1,5 @@
 //! Neutral scene input: schema decode, override replay and the single
-//! conversion into [`matplotlib_gx_core::solve::axes`] requests.
+//! conversion into [`plotq_core::solve::axes`] requests.
 //!
 //! The adapter owns no range, style or formatter validation. `AxesRequest::new`
 //! and the shared locator/formatter are the gates; this module only decodes the
@@ -12,7 +12,7 @@
 
 use std::collections::BTreeMap;
 
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::{
     AxesError, AxesRect, AxesRequest, AxisConfig, AxisRange, Canvas, LabelStyle, OffsetMode,
     TickDirection, TickStyle,
 };
@@ -500,7 +500,7 @@ fn axis_range(limits: &[LooseNumber; 2], axis: &str) -> Result<AxisRange, Adapte
     let low = limits[0].as_f64(&format!("{axis}.limits[0]"))?;
     let high = limits[1].as_f64(&format!("{axis}.limits[1]"))?;
     AxisRange::new(low, high).map_err(|error| match error {
-        matplotlib_gx_core::solve::AxisError::NonFiniteRange => AdapterError::reject(
+        plotq_core::solve::AxisError::NonFiniteRange => AdapterError::reject(
             "non_finite_limit",
             format!("{axis} limits contain a non-finite value"),
         ),
@@ -572,7 +572,7 @@ pub(crate) fn axes_error(error: AxesError) -> AdapterError {
             };
             AdapterError::reject(category, format!("rejected style parameter {name}"))
         }
-        AxesError::Axis(matplotlib_gx_core::solve::AxisError::InvalidParameter {
+        AxesError::Axis(plotq_core::solve::AxisError::InvalidParameter {
             name: "nbins",
         }) => AdapterError::reject("zero_nbins", "nbins is outside 1..=MAX_TICKS"),
         other => AdapterError::unsupported(format!("unexpected solve error: {other}")),

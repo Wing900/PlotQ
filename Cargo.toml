@@ -1,8 +1,8 @@
 [workspace]
 members = [
-    "src-core/gx-engine",
-    "src-core/gx-app",
-    "src-core/gx-python",
+    "src-core/plotq-core",
+    "src-core/plotq",
+    "src-core/plotq-python",
     "experiments/2026-11-10-line2d",
     "experiments/2026-11-10-wgpu-probe",
     "experiments/2026-11-10-text-metrics",
@@ -11,9 +11,9 @@ members = [
     "experiments/2026-11-15-gx-t1-text",
     "experiments/2026-11-15-gx-t3-glyphon",
     "experiments/gx-window-demo",
-    "tools/gx-acceptance",
+    "tools/plotq-acceptance",
 ]
-default-members = ["src-core/gx-engine"]
+default-members = ["src-core/plotq-core"]
 resolver = "3"
 
 [workspace.package]

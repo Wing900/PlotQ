@@ -1,4 +1,4 @@
-"""Line-only Agg latency peer for the GX stroke3d_probe example."""
+"""Line-only Agg latency peer for the PlotQ stroke3d_probe example."""
 from math import cos, sin, tau
 from time import perf_counter_ns
 

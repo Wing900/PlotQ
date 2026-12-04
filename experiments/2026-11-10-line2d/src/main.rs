@@ -1,7 +1,7 @@
 //! Manual module caller. No rendering, assertions or performance claims.
 
-use matplotlib_gx_core::geometry::finite_runs;
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::geometry::finite_runs;
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut line = Line2D::new(

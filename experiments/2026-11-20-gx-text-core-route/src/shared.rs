@@ -19,7 +19,7 @@
 
 use std::collections::HashMap;
 
-use matplotlib_gx_core::text::{RasterKey, SubpixelBucket, TextService};
+use plotq_core::text::{RasterKey, SubpixelBucket, TextService};
 
 use crate::descriptors::{FamilyHandle, FamilyKey};
 
@@ -27,7 +27,7 @@ use crate::descriptors::{FamilyHandle, FamilyKey};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AtlasEntry {
     /// Placement inside the mask texture, in pixels.
-    pub placement: matplotlib_gx_core::render::primitives::text::resident::Placement,
+    pub placement: plotq_core::render::primitives::text::resident::Placement,
     /// Horizontal bearing of the bitmap's left edge from the glyph origin.
     pub left: i32,
     /// Vertical bearing of the bitmap's top edge, positive upward.
@@ -43,7 +43,7 @@ pub struct AtlasEntry {
 /// Placement uses the product's `ShelfPacker` so both arms and the capacity
 /// experiment share one packer; nothing here re-invents placement.
 pub struct MaskAtlas {
-    packer: matplotlib_gx_core::render::primitives::text::resident::ShelfPacker,
+    packer: plotq_core::render::primitives::text::resident::ShelfPacker,
     entries: HashMap<FamilyKey, AtlasEntry>,
     handles: HashMap<FamilyKey, FamilyHandle>,
     next_slot: u32,
@@ -73,7 +73,7 @@ impl MaskAtlas {
     /// A fresh atlas at `edge` pixels square.
     pub fn new(edge: u32) -> Self {
         Self {
-            packer: matplotlib_gx_core::render::primitives::text::resident::ShelfPacker::new(edge),
+            packer: plotq_core::render::primitives::text::resident::ShelfPacker::new(edge),
             entries: HashMap::new(),
             handles: HashMap::new(),
             next_slot: 0,
@@ -139,7 +139,7 @@ impl MaskAtlas {
             // A blank glyph has no mask; it is placed with zero extent so callers
             // get a definite answer rather than a silent skip.
             let entry = AtlasEntry {
-                placement: matplotlib_gx_core::render::primitives::text::resident::Placement {
+                placement: plotq_core::render::primitives::text::resident::Placement {
                     x: 0,
                     y: 0,
                     width: 0,
@@ -250,7 +250,7 @@ const _: () = assert!(std::mem::size_of::<LabelGpu>() == 48);
 impl LabelGpu {
     /// Build one label uniform.
     ///
-    /// `baseline_y` is a GX display y; the prototype shaders work in the same
+    /// `baseline_y` is a PlotQ display y; the prototype shaders work in the same
     /// `+Y`-up space as the product resident shader, so no flip happens here.
     pub fn new(
         pen_x: f64,
@@ -326,7 +326,7 @@ pub fn bin_of(position: f32) -> (i32, SubpixelBucket) {
     (integer, bucket)
 }
 
-/// The device row a GX height lands on.
+/// The device row a PlotQ height lands on.
 ///
 /// The product snaps the label origin through this rule
 /// (`snap_gx_row` in `render/primitives/text/adapt.rs`) so the resident and T3

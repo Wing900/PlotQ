@@ -1,5 +1,5 @@
 //! Explicit loop: `cargo run --manifest-path playground/Cargo.toml --features video --example video`.
-use gx_app::*;
+use plotq::*;
 
 fn main() -> Result<(), AppError> {
     let size = [1280, 720];

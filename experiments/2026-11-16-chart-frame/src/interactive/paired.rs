@@ -1,6 +1,6 @@
 //! Visible, same-Surface comparison using the interactive scene and frame inputs.
 use crate::scene;
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::frame::FrameSlot,
     render::{
         PresentOutcome, SurfaceRenderer,

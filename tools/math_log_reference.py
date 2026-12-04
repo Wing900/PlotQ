@@ -1,4 +1,4 @@
-"""Capture official ticks/transforms/vector numeric layout on GX or Agg."""
+"""Capture official ticks/transforms/vector numeric layout on PlotQ or Agg."""
 import argparse
 import json
 from pathlib import Path
@@ -11,7 +11,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(); args.output.mkdir(parents=True, exist_ok=False)
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend' if args.backend == 'gx' else 'Agg')
+    matplotlib.use('module://plotq.frontend.backend' if args.backend == 'gx' else 'Agg')
     import numpy as np
     from matplotlib import pyplot as plt
     from matplotlib.mathtext import MathTextParser

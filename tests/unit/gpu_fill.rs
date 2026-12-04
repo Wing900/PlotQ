@@ -1,17 +1,17 @@
 //! Product fill integration contracts. Device cases are explicitly ignored;
 //! compile checks do not execute them or imply image/performance acceptance.
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::primitives::fill::{FillError, FillMesh, FillScene, FillStyle};
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::primitives::fill::{FillError, FillMesh, FillScene, FillStyle};
 #[cfg(feature = "gpu-image")]
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, LutSpec, Origin,
 };
-use matplotlib_gx_core::render::{LineAppearance, LineRenderRequest, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::render::{LineAppearance, LineRenderRequest, LineView};
+use plotq_core::render::{
     LineInstancing, OffscreenRenderer, RendererConfig, SceneFrame, SceneItem, StorageStrategy,
 };
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::solve::LinearTransform;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
@@ -478,11 +478,11 @@ fn failed_prepare_then_return_to_a_matches_cold_rebuild() -> Result<()> {
 #[cfg(all(feature = "gpu-text", feature = "gpu-image"))]
 #[ignore = "requires explicitly authorized DX12 image validation"]
 fn text_fill_and_image_share_one_submit_and_recover() -> Result<()> {
-    use matplotlib_gx_core::render::primitives::text::GlyphonPlacement;
-    use matplotlib_gx_core::render::primitives::text::{
+    use plotq_core::render::primitives::text::GlyphonPlacement;
+    use plotq_core::render::primitives::text::{
         TextBatchRequest, TextLabelId, TextLabelSpec,
     };
-    use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+    use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
     #[path = "../fixtures/gx-t1-text/manifest.rs"]
     mod manifest;

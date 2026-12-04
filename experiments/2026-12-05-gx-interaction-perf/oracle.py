@@ -9,7 +9,7 @@ def main():
     p=argparse.ArgumentParser(__doc__); p.add_argument('--artifact',type=Path,required=True); p.add_argument('--output',type=Path,required=True)
     args=p.parse_args(); args.output.mkdir(parents=True,exist_ok=False); sys.path.insert(0,str(args.artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     import numpy as np
     from PIL import Image
     from matplotlib import pyplot as plt
@@ -51,7 +51,7 @@ def main():
             # Failure inside the transaction must restore all temporary methods.
             scene.axes.xaxis.set_major_locator(AutoLocator())
             scene.axes.yaxis.set_major_formatter(ScalarFormatter())
-            import matplotlib_gx.frontend.axis_layout as layout
+            import plotq.frontend.axis_layout as layout
             original=scene.axes.xaxis._update_ticks
             class Sentinel(Exception): pass
             try:

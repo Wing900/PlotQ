@@ -28,8 +28,8 @@ gx-engine 已关闭 wgpu 默认 features，仅启用 std/dx12/wgsl，其他平�
 gx-app 当前强制启用图元、图片和文字功能；字体服务在初始化时创建，默认字体通过
 include_bytes 内嵌。是否保留某项图形在场景中，不能代替编译期开关与实际链接分析。
 
-源码出处：`tmp/wave-lab/Cargo.toml`、`src-core/gx-app/Cargo.toml`、
-`src-core/gx-app/src/fonts.rs`、`src-core/gx-engine/Cargo.toml`。
+源码出处：`tmp/wave-lab/Cargo.toml`、`src-core/plotq/Cargo.toml`、
+`src-core/plotq/src/fonts.rs`、`src-core/plotq-core/Cargo.toml`。
 
 ## 可执行路线
 

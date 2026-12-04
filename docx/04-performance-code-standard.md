@@ -144,7 +144,7 @@ GPU 折线主路线的专项规则：数据 revision 不变时，禁止 CPU 全�
 
 当前 Cargo workspace 的实际约束还包括 `missing_docs = warn`、Clippy `unwrap_used = warn` 和 `expect_used = warn`。采用严格 lint 时使用 `cargo clippy --workspace --lib --bins --locked -- -D warnings`，检查产品库和实验二进制并把 warning 升为错误；此命令不启动正式测试，也不表示测试或图像验收通过。格式检查使用 `cargo fmt --all -- --check`。配置更改应同步本节，禁止文档声明强于实际执行。
 
-第三方几何、字体或光栅库通过局部 Adapter 接入，公开协议采用 GX 类型；禁止把第三方私有布局散布到 model、Python 薄层和 renderer 调度。依赖记录准确版本/feature/lock、官方来源、许可证与通知义务，以及可替换范围。重点审查 f64/f32、tolerance、cap/join、退化输入、色彩空间和 straight/premultiplied Alpha 的差异。库已生成 Mesh 或像素并不等于满足 GX 语义；依赖升级必须对应受影响的对照和回归，未执行时保留 pending。
+第三方几何、字体或光栅库通过局部 Adapter 接入，公开协议采用 PlotQ 类型；禁止把第三方私有布局散布到 model、Python 薄层和 renderer 调度。依赖记录准确版本/feature/lock、官方来源、许可证与通知义务，以及可替换范围。重点审查 f64/f32、tolerance、cap/join、退化输入、色彩空间和 straight/premultiplied Alpha 的差异。库已生成 Mesh 或像素并不等于满足 PlotQ 语义；依赖升级必须对应受影响的对照和回归，未执行时保留 pending。
 
 ## 8. 审查提交时必须回答
 

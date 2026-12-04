@@ -1,6 +1,6 @@
 //! Required hardware gate for ordered multisampled Figure composition.
 use super::*;
-use matplotlib_gx_core::render::chart::figure::FigureRect;
+use plotq_core::render::chart::figure::FigureRect;
 
 pub(super) fn setup_msaa() -> (OffscreenRenderer, TextService) {
     let mut renderer = OffscreenRenderer::new(RendererConfig {

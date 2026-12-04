@@ -131,7 +131,7 @@ pub fn run_suite(out: &Path) -> StageResult {
 
     // Labels in the shape the builders take, with no clip so the comparison is
     // about layout only.
-    let labels: Vec<(u32, &matplotlib_gx_core::text::ShapedText, f64, f64, [u8; 4], Option<[f64; 4]>)> =
+    let labels: Vec<(u32, &plotq_core::text::ShapedText, f64, f64, [u8; 4], Option<[f64; 4]>)> =
         shaped
             .iter()
             .enumerate()

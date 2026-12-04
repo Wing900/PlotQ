@@ -1,7 +1,7 @@
-//! Scene catalogue shared by the GX driver and the Agg oracle.
+//! Scene catalogue shared by the PlotQ driver and the Agg oracle.
 //!
 //! Every scene is described once, as data, and both arms consume the same
-//! description. The GX arm builds product objects from it; the Agg arm builds
+//! description. The PlotQ arm builds product objects from it; the Agg arm builds
 //! Matplotlib artists from it. Neither arm derives geometry from the other.
 
 use crate::json::Value;

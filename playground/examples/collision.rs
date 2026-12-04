@@ -1,6 +1,6 @@
-//! Standalone collision toy; physics, controls and trails stay outside gx-app.
+//! Standalone collision toy; physics, controls and trails stay outside plotq.
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
-use gx_app::*;
+use plotq::*;
 use sha2::{Digest, Sha256};
 use std::collections::VecDeque;
 
@@ -415,7 +415,7 @@ fn fonts() -> Result<FontManifest, AppError> {
         .map_err(|e| AppError::new(e.to_string()))
 }
 fn main() -> Result<(), AppError> {
-    App::new("GX · 碰撞", 1200, 800)
+    App::new("PlotQ · 碰撞", 1200, 800)
         .fonts(fonts()?)
         .background(Color::WHITE)
         .run(Toy::setup, Toy::update)

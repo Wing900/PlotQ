@@ -2,7 +2,7 @@
 
 `requirements.in` 声明官方 Matplotlib 3.11.2；`requirements.lock` 记录全部解析版本与包哈希。当前环境使用 CPython 3.12.1 / Windows x64，安装官方 wheel，位置为项目根 `.venv-baseline/`。系统 Python 的 Matplotlib 3.10.8 保持独立。
 
-从 GX 根创建/恢复：
+从 PlotQ 根创建/恢复：
 
 ```powershell
 uv venv --python D:\python\python.exe .venv-baseline

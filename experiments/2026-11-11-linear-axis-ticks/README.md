@@ -2,7 +2,7 @@
 
 状态：validation evidence present; not accepted。历史记录：axis 24/24、当时核心测试 43/43（含已删除的 stroke 用例）、验收入口 8/8、官方对照 15/15 MATCH；微基准已测量，阈值未冻结。2026-11-11 GPU line 骨架任务未运行测试。证据：`output/2026-11-11/110516-axis-ticks/`。
 
-本 crate 只依赖产品 crate `matplotlib-gx-core`。它调用 `solve::axis` 的公开接口，不包含产品算法。官方 Python 脚本与 Rust 比较器分别记录官方输入和 GX 结果；运行产物必须写入新的 `output/YYYY-MM-DD/HHMMSS-.../`。
+本 crate 只依赖产品 crate `plotq-core`。它调用 `solve::axis` 的公开接口，不包含产品算法。官方 Python 脚本与 Rust 比较器分别记录官方输入和 PlotQ 结果；运行产物必须写入新的 `output/YYYY-MM-DD/HHMMSS-.../`。
 
 ## 文件
 
@@ -18,11 +18,11 @@
 
 ```powershell
 cargo fmt --all -- --check
-cargo build -p matplotlib-gx-core --locked
+cargo build -p plotq-core --locked
 cargo build -p gx-axis-ticks --locked
-cargo clippy -p matplotlib-gx-core --lib --bins -- -D warnings
+cargo clippy -p plotq-core --lib --bins -- -D warnings
 cargo clippy -p gx-axis-ticks --all-targets -- -D warnings
-cargo test -p matplotlib-gx-core --test axis_ticks_contract --locked
+cargo test -p plotq-core --test axis_ticks_contract --locked
 
 $date = Get-Date -Format yyyy-MM-dd
 $run = "output/$date/" + (Get-Date -Format HHmmss) + '-axis-ticks'

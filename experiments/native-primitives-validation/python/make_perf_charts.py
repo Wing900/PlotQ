@@ -45,7 +45,7 @@ INK = "#2f3336"
 INK_SOFT = "#6b7378"
 INK_FAINT = "#9aa1a5"
 LINE = "#e8e5df"
-GX = "#7ba7a0"
+PlotQ = "#7ba7a0"
 AGG = "#d9a08f"
 
 
@@ -123,10 +123,10 @@ for ax, (scene, workload) in zip(axes, chosen):
     hi = max(gx_vals.max(), agg_vals.max()) * 1.25
     bins = np.logspace(np.log10(lo), np.log10(hi), 36)
 
-    ax.hist(gx_vals, bins=bins, color=GX, alpha=0.85, label="我们的引擎", edgecolor="none")
+    ax.hist(gx_vals, bins=bins, color=PlotQ, alpha=0.85, label="我们的引擎", edgecolor="none")
     ax.hist(agg_vals, bins=bins, color=AGG, alpha=0.55, label="Matplotlib", edgecolor="none")
     ax.set_xscale("log")
-    ax.axvline(np.median(gx_vals), color=GX, lw=1.2, ls=(0, (4, 3)))
+    ax.axvline(np.median(gx_vals), color=PlotQ, lw=1.2, ls=(0, (4, 3)))
     ax.axvline(np.median(agg_vals), color=AGG, lw=1.2, ls=(0, (4, 3)))
 
     ax.set_title(
@@ -161,8 +161,8 @@ fig, ax = plt.subplots(figsize=(13.5, 6.2), facecolor=PAPER)
 style_axes(ax)
 x = np.arange(len(labels))
 w = 0.19
-ax.bar(x - 1.5 * w, gx_p50, w, color=GX, label="我们的引擎 · 中位")
-ax.bar(x - 0.5 * w, gx_p95, w, color=GX, alpha=0.45, hatch="///",
+ax.bar(x - 1.5 * w, gx_p50, w, color=PlotQ, label="我们的引擎 · 中位")
+ax.bar(x - 0.5 * w, gx_p95, w, color=PlotQ, alpha=0.45, hatch="///",
        edgecolor=PAPER, linewidth=0, label="我们的引擎 · 95%")
 ax.bar(x + 0.5 * w, agg_p50, w, color=AGG, label="Matplotlib · 中位")
 ax.bar(x + 1.5 * w, agg_p95, w, color=AGG, alpha=0.45, hatch="///",
@@ -192,7 +192,7 @@ fig, ax = plt.subplots(figsize=(11, 5.6), facecolor=PAPER)
 style_axes(ax)
 names = [f"{SCENE_LABEL.get(s, s)} · {WORKLOAD_LABEL.get(w, w)}" for _, s, w, _ in ratios]
 vals = [r for r, _, _, _ in ratios]
-colors = [AGG if (s, w) == ("marker-1k", "size") else GX for _, s, w, _ in ratios]
+colors = [AGG if (s, w) == ("marker-1k", "size") else PlotQ for _, s, w, _ in ratios]
 bars = ax.barh(range(len(vals)), vals, color=colors, height=0.58)
 ax.set_yticks(range(len(vals)))
 ax.set_yticklabels(names, fontsize=9.5, color=INK_SOFT)
@@ -222,7 +222,7 @@ for ax, scene in zip(axes, ("marker-1k", "marker-100k")):
     if not xs:
         ax.set_axis_off()
         continue
-    ax.scatter(xs, ys, s=9, color=GX, alpha=0.30, edgecolors="none")
+    ax.scatter(xs, ys, s=9, color=PlotQ, alpha=0.30, edgecolors="none")
     lo = min(min(xs), min(ys)) * 0.8
     hi = max(max(xs), max(ys)) * 1.25
     ax.plot([lo, hi], [lo, hi], color=INK_FAINT, lw=1.0, ls=(0, (4, 4)))

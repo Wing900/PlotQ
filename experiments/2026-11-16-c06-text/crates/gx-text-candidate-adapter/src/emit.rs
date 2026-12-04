@@ -4,7 +4,7 @@
 //! The adapter adds no shaper, metric or placement math; it only reads the
 //! product's normalized glyph list and metrics.
 
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     InkBounds, LayoutOutput, ShapeCacheStatus, SubpixelBucket, TextMetrics,
 };
 use serde::Serialize;
@@ -133,7 +133,7 @@ fn style_echo(style: &StyleInput) -> Result<StyleEcho, String> {
     })
 }
 
-fn glyph_out(glyph: &matplotlib_gx_core::text::GlyphPlacement) -> GlyphOut {
+fn glyph_out(glyph: &plotq_core::text::GlyphPlacement) -> GlyphOut {
     GlyphOut {
         face_index: glyph.face_index,
         glyph_id: glyph.glyph_id,

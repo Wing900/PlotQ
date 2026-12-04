@@ -1,6 +1,6 @@
 //! Required sample1/4 alpha union, order and failed-prepare recovery.
 use super::*;
-use matplotlib_gx_core::render::chart::figure::FigureRect;
+use plotq_core::render::chart::figure::FigureRect;
 fn alpha_line(id: u64, points: Vec<[f64; 2]>) -> Line2D {
     Line2D::new(
         LineId::new(id),

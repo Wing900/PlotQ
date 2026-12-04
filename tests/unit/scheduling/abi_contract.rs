@@ -35,7 +35,7 @@ const EXPECTED_UNIFORM_BYTES: u64 = 80;
 const EXPECTED_POINT_BASE_OFFSET: u64 = 64;
 const DYNAMIC_OFFSET_ALIGNMENT: u64 = 256;
 
-/// `src-core/gx-engine`. `GX_ENGINE_ROOT` overrides it so the same file can be
+/// `src-core/plotq-core`. `GX_ENGINE_ROOT` overrides it so the same file can be
 /// exercised from a scratch crate before A registers the real test target.
 fn engine_root() -> PathBuf {
     match std::env::var_os("GX_ENGINE_ROOT") {

@@ -1,8 +1,8 @@
 //! Fixed source geometry and per-view camera metadata for the performance probe.
-use matplotlib_gx_core::render::backends::scene3d::Scene3dChange;
-use matplotlib_gx_core::render::primitives::stroke::projected3d::Stroke3dStyle;
-use matplotlib_gx_core::render::{LineAppearance, Mesh3dVertex, Scatter3dPoint};
-use matplotlib_gx_core::solve::camera3d::{Camera3dRequest, Projection3d};
+use plotq_core::render::backends::scene3d::Scene3dChange;
+use plotq_core::render::primitives::stroke::projected3d::Stroke3dStyle;
+use plotq_core::render::{LineAppearance, Mesh3dVertex, Scatter3dPoint};
+use plotq_core::solve::camera3d::{Camera3dRequest, Projection3d};
 
 pub const SIZE: u32 = 256;
 pub const ACTIVE: &[u64] = &[1, 2, 3];

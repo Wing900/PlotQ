@@ -1,4 +1,4 @@
-"""Draw contracts and evidence/CLI safety, without a GX binding or GUI."""
+"""Draw contracts and evidence/CLI safety, without a PlotQ binding or GUI."""
 import contextlib
 import hashlib
 import io

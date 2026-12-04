@@ -12,13 +12,13 @@
 
 | 对照 | 用途 | 禁止用途 |
 |---|---|---|
-| 锁定官方 Matplotlib + Agg | 定义目标语义与官方参考画面 | 随 GX 输出变化自动更新参考图 |
-| 上一个已验收 GX 版本 | 查找 GX 内部回归 | 代替官方证明本来就存在的错误合理 |
-| GX full-recompute 与 incremental | 验证状态失效、缓存和更新序列 | 共同错误时互相证明科研语义正确 |
+| 锁定官方 Matplotlib + Agg | 定义目标语义与官方参考画面 | 随 PlotQ 输出变化自动更新参考图 |
+| 上一个已验收 PlotQ 版本 | 查找 PlotQ 内部回归 | 代替官方证明本来就存在的错误合理 |
+| PlotQ full-recompute 与 incremental | 验证状态失效、缓存和更新序列 | 共同错误时互相证明科研语义正确 |
 
 官方源码镜像与实际运行包分别记录。当前锁定源码为 v3.11.2 / `d3ca9172e392048ec242b90e8423e88d1a3000b2`；独立 `.venv-baseline/` 已安装官方 Matplotlib 3.11.2 wheel，并核验实际导入路径和 Agg backend。此 wheel 单独安装，未从该 checkout 本地构建；系统 Python 的另一个版本不能替代该环境。环境锁见 [官方环境说明](../environments/baseline/README.md)。字体、rcParams、图像 manifest、场景阈值和首次 Baseline 仍需逐项冻结，import 成功无法代表图像验收完成。
 
-Baseline 在独立官方环境生成，GPU 候选在 GX 环境生成；使用相同 scene_id、输入数组、样式、字体、画布与 frame_id。对照场景通过中立的输入规格共享，禁止两边各生成一份“看起来一样”的随机数据。
+Baseline 在独立官方环境生成，GPU 候选在 PlotQ 环境生成；使用相同 scene_id、输入数组、样式、字体、画布与 frame_id。对照场景通过中立的输入规格共享，禁止两边各生成一份“看起来一样”的随机数据。
 
 ## 3. 每个场景需要一份规格
 
@@ -55,7 +55,7 @@ manifest 至少记录：
 
 ### 5.1 准备条件
 
-先检查 PNG/RGBA 尺寸、通道、非空、背景、输入/frame_id 与文件哈希。官方和 GX 像素在同一约定颜色/Alpha 表示下比较；若需规范化，算法固定并记录，保留原图。
+先检查 PNG/RGBA 尺寸、通道、非空、背景、输入/frame_id 与文件哈希。官方和 PlotQ 像素在同一约定颜色/Alpha 表示下比较；若需规范化，算法固定并记录，保留原图。
 
 不允许自动平移对齐、缩放、裁边、模糊、重采样或修复候选来提高相似度。透明画面分别比较 Alpha，并在固定浅色和深色背景合成后检查颜色，防止透明区域或预乘错误被掩盖。
 
@@ -94,7 +94,7 @@ manifest 至少记录：
 2. 经授权生成官方原始输出，进入 output。
 3. 审核场景是否完整、参考画面和关键区域是否合理；建立可检测错误的负例。
 4. 显式审核冻结，把选定参考图、manifest 与输入规格放 tests/baseline。
-5. GX 输出与之比较；候选更新不会自动覆盖 Baseline。
+5. PlotQ 输出与之比较；候选更新不会自动覆盖 Baseline。
 6. 上游版本/字体/指标变化时建立新 Baseline 版本，保留旧 manifest、变更理由及审核。禁止先改门槛再把回归解释为通过。
 
 维护者审核权可由用户明确委托；未经委托，首次 Baseline 和阈值变更由用户审核。自动审核拒绝或缺少审核记录时保持待定。
@@ -106,8 +106,8 @@ CPU 官方 Matplotlib/Agg 出图持续作为图像一致性参考，独立环境
 | 测量场景 | 计时终点与用途 | 对照要求 |
 |---|---|---|
 | GPU 窗口 | 输入更新到请求显示、帧间隔、跳过和积压；可靠反馈可用时再测实际呈现 | 固定尺寸、DPI、刷新/同步策略、输入序列与功能；原版窗口链路同条件测量，记录窗口后端差异 |
-| GPU render target 完成（当前主性能） | 更新开始到绘制实际完成；GX 等待本次 submission，Agg 停在 `canvas.draw()` 返回；双方无像素读回 | 同输入、尺寸、DPI、AA、cap/join；不含窗口 present/vsync；`gpu-line-v2` |
-| 离屏导出 | 更新数据到取得 CPU RGBA；包含 GX 读回和 Agg 图像复制 | 两边实际画相同内容，像素尺寸和可用结果一致；PNG 编码另列；`gpu-line-v1` 历史端点 |
+| GPU render target 完成（当前主性能） | 更新开始到绘制实际完成；PlotQ 等待本次 submission，Agg 停在 `canvas.draw()` 返回；双方无像素读回 | 同输入、尺寸、DPI、AA、cap/join；不含窗口 present/vsync；`gpu-line-v2` |
+| 离屏导出 | 更新数据到取得 CPU RGBA；包含 PlotQ 读回和 Agg 图像复制 | 两边实际画相同内容，像素尺寸和可用结果一致；PNG 编码另列；`gpu-line-v1` 历史端点 |
 | 几何准备 | 数据到网格，记录点/顶点/索引数量和分配 | 用于定位 CPU 工作，整帧测量仍包含此成本 |
 | GPU 阶段 | 显卡上的绘制与纹理复制，优先使用设备时间戳 | 记录支持能力；CPU 等待时间单独报告 |
 
@@ -125,7 +125,7 @@ CPU 官方 Matplotlib/Agg 出图持续作为图像一致性参考，独立环境
 
 窗口直显记录 `input_received`、`commit`、`cpu_submit` 和 `present_requested`。GPU 完成与窗口提交显示分别记录，提交显示可以先于 GPU 完成。能获取实际呈现反馈时再报告 `presentation_confirmed`。按视图版本核对最新输入是否出现在后续帧中，并记录事件合并、跳过的帧和取帧背压。
 
-主性能端点记录从数据/视图更新前到 render target 绘制实际完成。GX 使用 `Device::poll(PollType::Wait { submission_index: Some(本次提交), timeout })`，只接受 `WaitSucceeded/QueueEmpty`；不读回像素。官方 Agg 停在 `canvas.draw()` 返回。CPU 完成通知等待属于该项墙钟时间，不能称为纯 GPU kernel 时间或实际上屏延迟。
+主性能端点记录从数据/视图更新前到 render target 绘制实际完成。PlotQ 使用 `Device::poll(PollType::Wait { submission_index: Some(本次提交), timeout })`，只接受 `WaitSucceeded/QueueEmpty`；不读回像素。官方 Agg 停在 `canvas.draw()` 返回。CPU 完成通知等待属于该项墙钟时间，不能称为纯 GPU kernel 时间或实际上屏延迟。
 
 离屏导出记录从数据更新到 CPU 取得像素的耗时，包含复制、等待和读回；它保留为 PNG/图像验证与历史 `gpu-line-v1` 端点。窗口直显与离屏导出分别建立对照。窗口提交时间按代理延迟报告，实际呈现延迟使用相应呈现反馈。CPU/GPU 时间域未校准时禁止直接相减。不同端点的样本不得拼接成加速结论。
 

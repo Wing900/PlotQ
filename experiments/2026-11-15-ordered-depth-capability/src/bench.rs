@@ -40,17 +40,17 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::clip::ClipTarget;
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::model::{
+use plotq_core::draw::clip::ClipTarget;
+use plotq_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
+use plotq_core::model::{
     Line2D, LineData, LineId, LineStyle, Path2D, PathCommand, PathData, PathId,
 };
-use matplotlib_gx_core::render::composite::{Background, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::composite::{Background, LayerPaint, Paint, Srgba8};
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineInstancing,
     LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde_json::json;
 
 use crate::scene::{Artist, Document, Scene, error, parse_cap, parse_color, parse_join};
@@ -526,7 +526,7 @@ fn measure_composite(
 }
 
 fn depth_counters(
-    report: &matplotlib_gx_core::render::DepthFrameReport,
+    report: &plotq_core::render::DepthFrameReport,
 ) -> serde_json::Value {
     json!({
         "route": "ordered-msaa",

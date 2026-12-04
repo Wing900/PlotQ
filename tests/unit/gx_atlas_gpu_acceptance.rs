@@ -1,7 +1,7 @@
 //! GPU acceptance for growth, retained glyphs, and a bounded failure/recovery.
 
 use super::*;
-use matplotlib_gx_core::render::primitives::text::resident::{AtlasError, OverlayError};
+use plotq_core::render::primitives::text::resident::{AtlasError, OverlayError};
 
 const W: usize = 1200;
 const H: usize = 280;

@@ -14,8 +14,8 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::solve::AxisRange;
-use matplotlib_gx_core::solve::axes::layout::{
+use plotq_core::solve::AxisRange;
+use plotq_core::solve::axes::layout::{
     AxisLayoutCache, HideReason, LabelBox, LabelMeasurer, LabelMetrics, LayoutKey, LayoutState,
     MarginInputs, Margins, MeasureError, MockMeasurer, RecomputeCounts, RoundWork, Side,
     VisibilityMask, collision, dependencies, margins, rotated_ink_box,
@@ -182,7 +182,7 @@ fn key(limits: (f64, f64), nbins: usize) -> LayoutKey {
     key.font_revision = 42;
     key.font_weight = 400;
     key.font_italic = false;
-    key.formatter = matplotlib_gx_core::solve::axes::layout::FormatterKey {
+    key.formatter = plotq_core::solve::axes::layout::FormatterKey {
         unicode_minus: true,
         offset_mode: 0,
         scientific: true,
@@ -455,7 +455,7 @@ fn shrink_moves_the_edges_inward_by_the_margins() {
 fn zero_rotation_returns_the_original_ink_box() {
     let metrics = LabelMetrics {
         advance_px: 30.0,
-        ink: Some(matplotlib_gx_core::text::InkBounds {
+        ink: Some(plotq_core::text::InkBounds {
             min_x: 0.0,
             min_y: 0.0,
             max_x: 30.0,
@@ -476,7 +476,7 @@ fn zero_rotation_returns_the_original_ink_box() {
 fn ninety_degree_rotation_swaps_width_and_height_exactly() {
     let metrics = LabelMetrics {
         advance_px: 30.0,
-        ink: Some(matplotlib_gx_core::text::InkBounds {
+        ink: Some(plotq_core::text::InkBounds {
             min_x: 0.0,
             min_y: 0.0,
             max_x: 30.0,
@@ -499,10 +499,10 @@ fn rotated_box_grows_the_margin_a_long_label_needs() {
 
     let mut measurer = mock();
     let flat =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut horizontal, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut horizontal, &mut measurer, None)
             .expect("layout succeeds");
     let tall =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut vertical, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut vertical, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -530,10 +530,10 @@ fn long_labels_crowd_the_axis_and_hide_more_neighbours() {
 
     let mut measurer = mock();
     let short_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut short, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut short, &mut measurer, None)
             .expect("layout succeeds");
     let long_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut long, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut long, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -561,10 +561,10 @@ fn long_labels_widen_the_rotated_bottom_margin() {
 
     let mut measurer = mock();
     let short_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut short, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut short, &mut measurer, None)
             .expect("layout succeeds");
     let long_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut long, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut long, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -582,10 +582,10 @@ fn offset_text_reserves_extra_bottom_margin() {
 
     let mut measurer = mock();
     let plain =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut without, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut without, &mut measurer, None)
             .expect("layout succeeds");
     let offset =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut with, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut with, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -766,9 +766,9 @@ fn a_recomputation_bumps_only_the_states_it_touched() {
 
 // ── Real locator, formatter and placement through AxisRoundWork ─────────────
 
-use matplotlib_gx_core::solve::OffsetMode;
-use matplotlib_gx_core::solve::axes::layout::AxisRoundWork;
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::OffsetMode;
+use plotq_core::solve::axes::layout::AxisRoundWork;
+use plotq_core::solve::axes::{
     AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, LabelStyle, TickDirection, TickStyle,
 };
 
@@ -813,7 +813,7 @@ fn real_locator_and_formatter_drive_the_layout() {
     let mut measurer = mock();
 
     let outcome =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
             .expect("real axis layout succeeds");
 
     let located = work.located();
@@ -841,7 +841,7 @@ fn real_layout_reports_the_formatter_offset_text() {
     let mut measurer = mock();
 
     let outcome =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -860,7 +860,7 @@ fn real_placement_anchors_x_labels_below_the_spine() {
     let mut work = AxisRoundWork::from_request(&request, AxisName::X);
     let mut measurer = mock();
 
-    matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+    plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
         .expect("layout succeeds");
 
     let (_, bottom, _, _) = work.available();
@@ -978,7 +978,7 @@ fn real_long_labels_crowd_and_hide() {
     let mut measurer = MockMeasurer::new(9.0, 10.0, 3.0);
 
     let outcome =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -1001,12 +1001,12 @@ fn real_rotation_swaps_the_margin_extent() {
 
     let mut flat = AxisRoundWork::from_request(&request, AxisName::X);
     let flat_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut flat, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut flat, &mut measurer, None)
             .expect("layout succeeds");
 
     let mut turned = AxisRoundWork::from_request(&request, AxisName::X).with_rotation(1, 90.0);
     let turned_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut turned, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut turned, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -1017,14 +1017,14 @@ fn real_rotation_swaps_the_margin_extent() {
 
 #[test]
 fn real_axis_name_and_title_grow_their_sides() {
-    use matplotlib_gx_core::solve::axes::layout::AxisText;
+    use plotq_core::solve::axes::layout::AxisText;
 
     let request = real_request((800, 600), (100.0, 50.0, 400.0, 300.0), (0.0, 10.0), 5);
     let mut measurer = mock();
 
     let mut plain = AxisRoundWork::from_request(&request, AxisName::X);
     let plain_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut plain, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut plain, &mut measurer, None)
             .expect("layout succeeds");
 
     let text = AxisText {
@@ -1033,7 +1033,7 @@ fn real_axis_name_and_title_grow_their_sides() {
     };
     let mut dressed = AxisRoundWork::from_request(&request, AxisName::X).with_text(text);
     let dressed_out =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut dressed, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut dressed, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -1053,7 +1053,7 @@ fn real_y_axis_grows_the_left_margin() {
     let mut measurer = mock();
 
     let outcome =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
             .expect("layout succeeds");
 
     assert!(
@@ -1108,8 +1108,8 @@ mod manifest;
 
 #[test]
 fn real_font_labels_produce_a_positive_plot_rect() {
-    use matplotlib_gx_core::solve::axes::layout::ServiceMeasurer;
-    use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+    use plotq_core::solve::axes::layout::ServiceMeasurer;
+    use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
     let mut service = TextService::new(&manifest::latin_and_han(), TextLimits::default())
         .expect("fixture fonts must load");
@@ -1126,7 +1126,7 @@ fn real_font_labels_produce_a_positive_plot_rect() {
     let mut measurer = ServiceMeasurer::new(&mut service, style);
 
     let outcome =
-        matplotlib_gx_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
+        plotq_core::solve::axes::layout::layout_once(&mut work, &mut measurer, None)
             .expect("real labels must measure");
 
     assert!(outcome.plot_rect.2 > 0.0);
@@ -1137,8 +1137,8 @@ fn real_font_labels_produce_a_positive_plot_rect() {
 
 #[test]
 fn chinese_labels_measure_through_the_declared_fallback() {
-    use matplotlib_gx_core::solve::axes::layout::ServiceMeasurer;
-    use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+    use plotq_core::solve::axes::layout::ServiceMeasurer;
+    use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
     let mut service = TextService::new(&manifest::latin_and_han(), TextLimits::default())
         .expect("fixture fonts must load");
@@ -1164,8 +1164,8 @@ fn chinese_labels_measure_through_the_declared_fallback() {
 
 #[test]
 fn a_missing_han_face_fails_measurement_instead_of_skipping() {
-    use matplotlib_gx_core::solve::axes::layout::ServiceMeasurer;
-    use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+    use plotq_core::solve::axes::layout::ServiceMeasurer;
+    use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
     let mut service = TextService::new(&manifest::latin_only(), TextLimits::default())
         .expect("latin fixture loads");

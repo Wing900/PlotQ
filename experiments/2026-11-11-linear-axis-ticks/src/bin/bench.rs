@@ -11,7 +11,7 @@ use std::hint::black_box;
 use std::path::PathBuf;
 use std::time::Instant;
 
-use matplotlib_gx_core::solve::{AutoLocator, AxisRange, ScalarFormatter};
+use plotq_core::solve::{AutoLocator, AxisRange, ScalarFormatter};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn Error>> {

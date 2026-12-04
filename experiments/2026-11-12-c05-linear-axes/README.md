@@ -49,7 +49,7 @@ label size and zero `nbins`.
 ## Ordered runbook
 
 Every command below is a draft. Steps 1-5 need explicit user authorization;
-none has been run in this round. Run them from the GX repository root.
+none has been run in this round. Run them from the PlotQ repository root.
 
 ### 0. Preflight: neutral input
 
@@ -67,10 +67,10 @@ rewriting it.
 ### 1. Product regression
 
 ```powershell
-cargo test -p matplotlib-gx-core --test c05_axes_contract --locked
+cargo test -p plotq-core --test c05_axes_contract --locked
 ```
 
-The test target is registered in `src-core/gx-engine/Cargo.toml`; it has not
+The test target is registered in `src-core/plotq-core/Cargo.toml`; it has not
 been executed. A failure here stops the sequence: comparing against a product
 that fails its own contract would measure the wrong thing.
 

@@ -53,7 +53,7 @@ ROWS = [
             f"{RUN}/failures/X01-agg-large-offset/README.md",
             f"{RUN}/correctness/marker-large-offset/metrics.json",
         ],
-        "note": "GX draws 4308 covered pixels at base 1e6 while Agg draws none, so the scene is NOT_COMPARABLE and the requirement is unverified. Agg's own get_window_extent collapses to an empty bbox, so the reference cannot arbitrate. No typed precision reject was observed",
+        "note": "PlotQ draws 4308 covered pixels at base 1e6 while Agg draws none, so the scene is NOT_COMPARABLE and the requirement is unverified. Agg's own get_window_extent collapses to an empty bbox, so the reference cannot arbitrate. No typed precision reject was observed",
     },
     {
         "id": "M05",

@@ -22,7 +22,7 @@
 | 长度换算 | `pt * dpi / 72` | 只在 display 边界做一次；轴锚点全部用 `f64` |
 | 字体 | `font.family=["sans-serif"]`，`font.sans-serif=["DejaVu Sans"]` | 本切片只记录身份；字形与 bbox 归 C06 |
 
-官方参考：本地只读源码 `../matplotlib/`，tag `v3.11.2`，commit `d3ca9172e392048ec242b90e8423e88d1a3000b2`。运行环境为 GX 根目录独立 `.venv-baseline/` 中的官方 Matplotlib 3.11.2 wheel，Agg backend；wheel 并非该 checkout 的本地构建，两者分别记录。
+官方参考：本地只读源码 `../matplotlib/`，tag `v3.11.2`，commit `d3ca9172e392048ec242b90e8423e88d1a3000b2`。运行环境为 PlotQ 根目录独立 `.venv-baseline/` 中的官方 Matplotlib 3.11.2 wheel，Agg backend；wheel 并非该 checkout 的本地构建，两者分别记录。
 
 ## 2. `scenes.json`
 
@@ -380,14 +380,14 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
     "notes": "可选"
   },
   "product": {
-    "name": "matplotlib-gx-core",
+    "name": "plotq-core",
     "version": "0.1.0",
     "git_revision": null,
     "git_dirty": null,
     "manifest_scope": "c05_executed_subset",
     "source_files_sha256": {
-      "src-core/gx-engine/Cargo.toml": "<64 hex>",
-      "src-core/gx-engine/src/solve/axes/mod.rs": "<64 hex>"
+      "src-core/plotq-core/Cargo.toml": "<64 hex>",
+      "src-core/plotq-core/src/solve/axes/mod.rs": "<64 hex>"
     }
   },
   "adapter": {

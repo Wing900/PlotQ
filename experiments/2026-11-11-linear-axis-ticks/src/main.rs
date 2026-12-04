@@ -3,7 +3,7 @@
 //! This binary does not render text, claim Matplotlib compatibility or measure
 //! performance. Validation commands are documented in the experiment README.
 
-use matplotlib_gx_core::solve::{AutoLocator, AxisRange, MaxNLocator, ScalarFormatter};
+use plotq_core::solve::{AutoLocator, AxisRange, MaxNLocator, ScalarFormatter};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let cases = [

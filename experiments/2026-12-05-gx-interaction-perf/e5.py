@@ -25,7 +25,7 @@ def main():
     scene_sha256=hashlib.sha256(Path(__file__).with_name('scene.py').read_bytes()).hexdigest()
     sys.path.insert(0,str(args.artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     import numpy as np
     from matplotlib import pyplot as plt
     from matplotlib.axis import Axis
@@ -97,7 +97,7 @@ def main():
         with (args.output/'frames.csv').open('w',newline='',encoding='utf-8') as stream:
             writer=csv.DictWriter(stream,fieldnames=list(rows[0]) if rows else ['status']); writer.writeheader()
             for row in rows: writer.writerow({k:json.dumps(v) if isinstance(v,dict) else v for k,v in row.items()})
-    from matplotlib_gx import _native
+    from plotq import _native
     (args.output/'manifest.json').write_text(json.dumps(dict(status=status,command=sys.argv,probe=args.probe,cpu_clock=args.cpu_clock,driver_sha256=driver_sha256,scene_sha256=scene_sha256,seed=20261205,physical_size=[960,720],dpi=100,msaa=4,baseline_provenance='output/interaction-perf-e1-original/manifest.json',environment='output/interaction-perf-20261205-build/environment.json',artifact=str(args.artifact.resolve()),native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest(),samples=len(rows),cold_samples=len(cold),cold_only=args.cold_only,endpoint='setter to async submit return',scene='E5-v1: uniform N=0/100k; fixed/follow-position/follow-numeric-text; 20 warmup,240samples',atlas_upload='ONLY_AVAILABLE_IN_DIAGNOSTIC_NATIVE_RECEIPTS'),indent=2),encoding='utf-8')
 
 if __name__=='__main__': main()

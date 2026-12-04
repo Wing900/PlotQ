@@ -661,7 +661,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "gx-acceptance"
+name = "plotq-acceptance"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -671,10 +671,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "gx-app"
+name = "plotq"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "mp4",
  "openh264",
  "winit",
@@ -684,7 +684,7 @@ dependencies = [
 name = "gx-axis-ticks"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "serde",
  "serde_json",
 ]
@@ -693,7 +693,7 @@ dependencies = [
 name = "gx-gpu-line"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "pollster",
  "serde",
  "serde_json",
@@ -706,14 +706,14 @@ dependencies = [
 name = "gx-line2d-experiment"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
 ]
 
 [[package]]
 name = "gx-t1-text"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "serde",
  "serde_json",
  "sha2",
@@ -723,7 +723,7 @@ dependencies = [
 name = "gx-t3-glyphon"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "pollster",
  "serde",
  "serde_json",
@@ -752,7 +752,7 @@ dependencies = [
 name = "gx-window-demo"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "winit",
 ]
 
@@ -988,7 +988,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
 
 [[package]]
-name = "matplotlib-gx-core"
+name = "plotq-core"
 version = "0.1.0"
 dependencies = [
  "cosmic-text",
@@ -1003,10 +1003,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "matplotlib-gx-python"
+name = "plotq-python"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "numpy",
  "pyo3",
  "winit",

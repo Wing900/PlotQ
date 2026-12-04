@@ -30,12 +30,12 @@ For each label:
 
 - `advance_px` from the FreeType advance of the shaped run.
 - `ink_bounds` from `Text.get_window_extent()` converted to baseline-relative
-  GX pixels (bottom-left origin, +Y up).
+  PlotQ pixels (bottom-left origin, +Y up).
 - `ascent_px` / `descent_px` / `line_height_px` / `baseline_px` from the
   FreeType face metrics at the requested physical size.
 - `glyph_count` from the `TextPath` glyph sequence.
 - `glyphs` with `glyph_id` / `face_index` / `x` / `y` / `advance_px` from the
-  `TextPath` vertices, normalised to GX orientation.
+  `TextPath` vertices, normalised to PlotQ orientation.
 
 The oracle never loads OS fonts: it resolves the frozen DejaVu Sans from the
 matplotlib wheel's `mpl-data/fonts/ttf` directory and records the file

@@ -15,7 +15,7 @@ def main():
     args.output.mkdir(parents=True,exist_ok=False)
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'examples'))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     from matplotlib import pyplot as plt
     from interactive_math.logarithmic import create_scene
     scene=create_scene()

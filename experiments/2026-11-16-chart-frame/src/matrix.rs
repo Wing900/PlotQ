@@ -8,7 +8,7 @@
 //! The matrix is evidence, not an acceptance verdict: a case names the
 //! condition and the observable it pins, and the JSON carries the numbers a
 //! reader needs to check the claim.
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::clip::ClipRect,
     draw::frame::{FrameSlot, FrameTarget},
     model::{Line2D, LineData, LineId, LineStyle},
@@ -120,7 +120,7 @@ impl Case {
             y_limits: [-1.0, 1.0],
             x_name: "Time",
             y_name: "Amplitude",
-            title: "GX product chart",
+            title: "PlotQ product chart",
             alpha: 1.0,
             clip: None,
             reverse_image_extent: false,
@@ -322,9 +322,9 @@ fn render(case: &Case, folder: &Path, force_t3: bool) -> Fallible<Option<Outcome
         })
         .collect::<Vec<_>>();
     let mut order = (0..lines.len())
-        .map(|i| matplotlib_gx_core::render::SceneItem::Stroke(i as u32))
+        .map(|i| plotq_core::render::SceneItem::Stroke(i as u32))
         .collect::<Vec<_>>();
-    order.insert(0, matplotlib_gx_core::render::SceneItem::Image(0));
+    order.insert(0, plotq_core::render::SceneItem::Image(0));
     let slots = (0..lines.len())
         .map(|i| FrameSlot {
             slot: i as u32,
@@ -340,12 +340,12 @@ fn render(case: &Case, folder: &Path, force_t3: bool) -> Fallible<Option<Outcome
 
     // The image quad is mapped in the same display-pixel space the layout
     // produced, so the transform spans the plot rect and not the data limits.
-    let transform = matplotlib_gx_core::solve::LinearTransform::new(
+    let transform = plotq_core::solve::LinearTransform::new(
         [left, left + width],
         [bottom, bottom + height],
         [width, height],
     )?;
-    let mut frame = matplotlib_gx_core::render::SceneFrame::new(transform, &order);
+    let mut frame = plotq_core::render::SceneFrame::new(transform, &order);
     frame.lines = &requests;
     frame.stroke_slots = &slots;
     frame.images = &scene;
@@ -422,7 +422,7 @@ fn cases() -> Vec<Case> {
     let mut list = Vec::new();
 
     let mut base = Case::new("01-base", "baseline frame at 800x600, 100 dpi");
-    base.title = "GX product chart";
+    base.title = "PlotQ product chart";
     list.push(base);
 
     let mut reversed_x = Case::new("02-reverse-x", "x limits supplied high to low");
@@ -531,7 +531,7 @@ fn main() -> Fallible<()> {
         "12-restore-baseline",
         "baseline rendered after the shrink, for a byte comparison",
     );
-    base.title = "GX product chart";
+    base.title = "PlotQ product chart";
     let _ = render(&base, &restore_folder, force_t3)?;
     let shrink = render(
         &{
@@ -547,7 +547,7 @@ fn main() -> Fallible<()> {
     let restored = render(
         &{
             let mut back = Case::new("12-restore-after", "rendered at 800x600 after the shrink");
-            back.title = "GX product chart";
+            back.title = "PlotQ product chart";
             back
         },
         &restore_folder,

@@ -8,11 +8,11 @@
 //! because an integration test cannot construct a `wgpu` device without a
 //! dev-dependency.
 
-use matplotlib_gx_core::draw::clip::{
+use plotq_core::draw::clip::{
     ClipError, ClipOutcome, ClipRect, ClipTarget, ScissorAction, ScissorRect,
 };
-use matplotlib_gx_core::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::draw::order::OrderError;
+use plotq_core::draw::frame::{FrameError, FrameSlot, FrameTarget, plan_frame};
+use plotq_core::draw::order::OrderError;
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 

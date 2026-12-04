@@ -4,28 +4,28 @@
 
 | 目的 | 入口 |
 | --- | --- |
-| 用 Rust 创建图形/导出视频 | [PlotQ API 使用手册](../docs/gx-api.md) |
-| 核对设计边界、7000 行约束 | [API 总纲](../docs/gx-api-spec-v0.1.md) |
-| 看实现与验证状态 | [开发记录](../docs/gx-app.md)、[原语验收](../reports/gx-app-primitives-acceptance.md)、[视频验收](../reports/gx-video-acceptance.md) |
-| 从 Matplotlib 使用 GX | [仓库入口](../README.md) |
+| 用 Rust 创建图形/导出视频 | [PlotQ API 使用手册](../docs/plotq-api.md) |
+| 核对设计边界、7000 行约束 | [API 总纲](../docs/plotq-api-spec-v0.1.md) |
+| 看实现与验证状态 | [开发记录](../docs/plotq-app.md)、[原语验收](../reports/gx-app-primitives-acceptance.md)、[视频验收](../reports/gx-video-acceptance.md) |
+| 从 Matplotlib 使用 PlotQ | [仓库入口](../README.md) |
 
 ## 三个 crate
 
 ```text
-Rust 应用 ------ gx-app -----------+
+Rust 应用 ------ plotq -----------+
                                   |
-Matplotlib ---- gx-python --------+---> gx-engine ---> wgpu/GPU
+Matplotlib ---- plotq-python --------+---> plotq-core ---> wgpu/GPU
 ```
 
-- `gx-app`：面向 Rust 应用的保留式外壳，场景、类型化 Handle、窗口和离屏 Canvas。
+- `plotq`：面向 Rust 应用的保留式外壳，场景、类型化 Handle、窗口和离屏 Canvas。
   可选 video 模块读取 Canvas 当前画面，内嵌 OpenH264 编码与 MP4 封装。
-- `gx-engine`：底层数据模型、变更追踪、几何、文字、渲染和 GPU 资源。
-- `gx-python`：Python/Rust 绑定，连接 Matplotlib 绘制入口。
+- `plotq-core`：底层数据模型、变更追踪、几何、文字、渲染和 GPU 资源。
+- `plotq-python`：Python/Rust 绑定，连接 Matplotlib 绘制入口。
 
-普通绘图应用使用 gx-app；渲染能力和 GPU 缓冲的通用实现放入 gx-engine。
+普通绘图应用使用 plotq；渲染能力和 GPU 缓冲的通用实现放入 plotq-core。
 Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按现有使用边界复用。
 
-## gx-app 文件职责
+## plotq 文件职责
 
 | 文件 | 职责 |
 | --- | --- |
@@ -42,7 +42,7 @@ Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按�
 | `src/video.rs` | 可选被动 capture/finish，H.264/MP4 |
 | `src/acceptance.rs` | 既有离屏验收用例 |
 
-## gx-engine 目录职责
+## plotq-core 目录职责
 
 | 目录 | 阅读方向 |
 | --- | --- |
@@ -55,10 +55,10 @@ Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按�
 
 ## 演示、实验与产物归属
 
-通用外壳留在 gx-app，通用渲染留在 gx-engine；场景物理、玩法和控制面板属于
+通用外壳留在 plotq，通用渲染留在 plotq-core；场景物理、玩法和控制面板属于
 `playground/` 或独立实验。`output/`、`tmp/` 为本地产物，排查目录状态时与源码区分。
 `experiments/` 中有现存工作区成员，整理前须核对 Cargo 与复现脚本引用。
 
 胶水层上限 **7000 个正常格式 Rust 物理行**，包含同职责的跨目录适配、示例和测试。
-当前计数 4998，剩余 2002；使用 `tools/check-gx-glue-budget.ps1` 更新逐文件清单。
+当前计数 4998，剩余 2002；使用 `tools/check-plotq-glue-budget.ps1` 更新逐文件清单。
 测试仅在用户明确要求时启动。目录整理不隐式运行测试，也不改变原语支持承诺。

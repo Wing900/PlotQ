@@ -7,7 +7,7 @@ import hashlib
 from pathlib import Path
 import numpy as np
 from matplotlib.figure import Figure
-from matplotlib_gx.frontend.backend import FigureCanvasGX
+from plotq.frontend.backend import FigureCanvasGX
 
 
 def make_figure(kinds):
@@ -29,7 +29,7 @@ def make_figure(kinds):
             ax.plot(np.linspace(0, 1, 1024), np.sin(np.linspace(0, 6, 1024)))
             ax.set(xlabel='x', ylabel='y', xlim=(0, 1), ylim=(-1, 1))
         axes.append(ax)
-    figure.text(.5, .98, 'GX views', ha='center', va='top')
+    figure.text(.5, .98, 'PlotQ views', ha='center', va='top')
     return figure, canvas, axes
 
 
@@ -99,11 +99,11 @@ def main():
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     import matplotlib
-    import matplotlib_gx
-    from matplotlib_gx import _native
+    import plotq
+    from plotq import _native
     runtime = dict(python=sys.version, executable=sys.executable,
                    matplotlib=matplotlib.__version__, numpy=np.__version__,
-                   package=matplotlib_gx.__file__, native=_native.__file__,
+                   package=plotq.__file__, native=_native.__file__,
                    native_sha256=hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest())
     (args.output/'runtime.json').write_text(json.dumps(runtime, indent=2))
     rows = []
@@ -263,7 +263,7 @@ def legacy_scissor():
     """Old native single-scene ABI retains its explicit Axes clip."""
     import hashlib
     from matplotlib import font_manager
-    from matplotlib_gx import _native
+    from plotq import _native
     lines = _native.LineSession()
     renderer = _native.FigureRenderer(lines)
     try:

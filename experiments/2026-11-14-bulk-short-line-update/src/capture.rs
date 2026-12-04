@@ -14,7 +14,7 @@
 use std::fs;
 use std::path::Path;
 
-use matplotlib_gx_core::render::{OffscreenRenderer, RenderImage};
+use plotq_core::render::{OffscreenRenderer, RenderImage};
 
 use crate::png;
 use crate::sha256::sha256_hex;

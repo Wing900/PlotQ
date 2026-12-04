@@ -14,7 +14,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "examples"))
     import matplotlib
-    matplotlib.use("module://matplotlib_gx.frontend.backend")
+    matplotlib.use("module://plotq.frontend.backend")
     from matplotlib import pyplot as plt
     import numpy as np
     from PIL import Image, ImageGrab
@@ -35,7 +35,7 @@ def main():
     for name in ("button_press_event", "motion_notify_event", "button_release_event", "resize_event", "close_event"):
         canvas.mpl_connect(name, lambda event: report["events"].append(dict(name=event.name,
             x=getattr(event, "x", None), y=getattr(event, "y", None))))
-    title = "GX M1 automated Surface acceptance"
+    title = "PlotQ M1 automated Surface acceptance"
     canvas.manager.set_window_title(title)
 
     def pump(seconds=.15):

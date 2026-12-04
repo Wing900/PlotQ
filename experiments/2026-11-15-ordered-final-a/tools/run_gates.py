@@ -3,7 +3,7 @@
 Usage:
     python tools/run_gates.py <manifest.json> <scenes.json> [--out gates.json]
 
-For every scene the gate compares the GX depth export against the reference
+For every scene the gate compares the PlotQ depth export against the reference
 the scene family allows:
 
     the official Agg canvas   when the canvas can express the scene

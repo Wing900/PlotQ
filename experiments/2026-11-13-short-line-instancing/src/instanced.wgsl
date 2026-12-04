@@ -1,11 +1,11 @@
 // Instanced short-line shader for the single-owner instancing experiment.
 //
-// Geometry source: `src-core/gx-engine/src/render/line/line.wgsl::vs_segment`
+// Geometry source: `src-core/plotq-core/src/render/line/line.wgsl::vs_segment`
 // (12 vertices per 2-point line, one triangle strip). Direction is derived in
 // screen space, exactly like the product, so a non-uniform `scale` produces the
 // same cross-sections.
 //
-// Fragment source: `src-core/gx-engine/src/render/line/depth_fs.wgsl`. The
+// Fragment source: `src-core/plotq-core/src/render/line/depth_fs.wgsl`. The
 // target stores sRGB-encoded premultiplied bytes and the fixed premultiplied
 // Source-over blend reproduces the encoded-byte arithmetic.
 //

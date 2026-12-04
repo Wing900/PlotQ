@@ -1,6 +1,6 @@
 //! Native projectile lab: retained primitives, analytic motion, screen-space controls.
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
-use gx_app::*;
+use plotq::*;
 use sha2::{Digest, Sha256};
 
 const INK: Color = Color::rgba(30, 34, 38, 255);
@@ -446,7 +446,7 @@ fn chinese_fonts() -> Result<FontManifest, AppError> {
 }
 
 fn main() -> Result<(), AppError> {
-    App::new("GX 斜抛运动实验", 1280, 820)
+    App::new("PlotQ 斜抛运动实验", 1280, 820)
         .fonts(chinese_fonts()?)
         .background(Color::WHITE)
         .run(Lab::setup, Lab::update)

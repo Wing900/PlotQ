@@ -20,19 +20,19 @@ try {
     & $buildPython -m maturin build --release --features window,perf-diagnostics --locked --offline --interpreter $python --out ../interaction-perf-diagnostic-wheels-v4 *> ../interaction-perf-diagnostic-build-v4.log
     Check 'diagnostic-build-v4'
 } finally {Pop-Location}
-& $python "$driver/run.py" --wheel output/interaction-perf-diagnostic-wheels-v3/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-paired-D2-retry --probe --batches 1 --counts 0 100000 --actions stable control *> output/interaction-perf-paired-D2-retry.log
+& $python "$driver/run.py" --wheel output/interaction-perf-diagnostic-wheels-v3/plotq-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-paired-D2-retry --probe --batches 1 --counts 0 100000 --actions stable control *> output/interaction-perf-paired-D2-retry.log
 Check 'D2-retry'
 & $python "$driver/summarize.py" output/interaction-perf-paired-D2-retry
 Check 'D2-retry-summary'
-& $python "$driver/run.py" --wheel output/interaction-perf-20261205-build/wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-paired-A2 --batches 1 --counts 0 100000 --actions stable control *> output/interaction-perf-paired-A2.log
+& $python "$driver/run.py" --wheel output/interaction-perf-20261205-build/wheels/plotq-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-paired-A2 --batches 1 --counts 0 100000 --actions stable control *> output/interaction-perf-paired-A2.log
 Check 'A2'
 & $python "$driver/summarize.py" output/interaction-perf-paired-A2
 Check 'A2-summary'
 # Unpack the diagnostic wheel by reusing the checked candidate packager;
 # it changes only the Python layout variable for the candidate counterpart.
-& $python "$driver/candidate.py" --wheel output/interaction-perf-diagnostic-wheels-v4/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-e5-diagnostic-candidate *> output/interaction-perf-diagnostic-package.log
+& $python "$driver/candidate.py" --wheel output/interaction-perf-diagnostic-wheels-v4/plotq-0.1.0-cp312-cp312-win_amd64.whl --output output/interaction-perf-e5-diagnostic-candidate *> output/interaction-perf-diagnostic-package.log
 Check 'diagnostic-candidate'
-& $python -m zipfile -e output/interaction-perf-diagnostic-wheels-v4/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl output/interaction-perf-diagnostic-artifact-v4
+& $python -m zipfile -e output/interaction-perf-diagnostic-wheels-v4/plotq-0.1.0-cp312-cp312-win_amd64.whl output/interaction-perf-diagnostic-artifact-v4
 Check 'diagnostic-unpack-v4'
 & $python "$driver/queue.py" --artifact output/interaction-perf-diagnostic-artifact-v4 --output output/interaction-perf-queue-v4 *> output/interaction-perf-queue-v4.log
 Check 'queue-v4'
@@ -48,14 +48,14 @@ for ($batch=0; $batch -lt 3; $batch++) {
 Check 'native-prepare'
 Push-Location $source
 try {
-    cargo test -p matplotlib-gx-core --release --features gpu-text --locked --offline --example native3d_window -- --test-threads=1 *> ../interaction-perf-c10-protocol.log
+    cargo test -p plotq-core --release --features gpu-text --locked --offline --example native3d_window -- --test-threads=1 *> ../interaction-perf-c10-protocol.log
     Check 'c10-protocol'
-    cargo run -p matplotlib-gx-core --release --locked --offline --example c10_interaction_probe *> ../interaction-perf-c10-warm.log
+    cargo run -p plotq-core --release --locked --offline --example c10_interaction_probe *> ../interaction-perf-c10-warm.log
     Check 'c10-warm'
     for ($batch=0; $batch -lt 3; $batch++) {
-        cargo run -p matplotlib-gx-core --release --locked --offline --example c10_interaction_probe -- --cold-overlap *> "../interaction-perf-c10-cold-$batch.log"
+        cargo run -p plotq-core --release --locked --offline --example c10_interaction_probe -- --cold-overlap *> "../interaction-perf-c10-cold-$batch.log"
         Check "c10-cold-$batch"
     }
-    cargo run -p matplotlib-gx-core --release --features gpu-text --locked --offline --example c10_drag_probe *> ../interaction-perf-c10-drag.log
+    cargo run -p plotq-core --release --features gpu-text --locked --offline --example c10_drag_probe *> ../interaction-perf-c10-drag.log
     Check 'c10-drag'
 } finally {Pop-Location}

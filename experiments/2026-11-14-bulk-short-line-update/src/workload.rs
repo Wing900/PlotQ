@@ -15,7 +15,7 @@
 //! `View` and `Style` scenes change something other than the data, which is
 //! what tells a point-upload optimisation from a uniform one.
 
-use matplotlib_gx_core::render::primitives::stroke::LineCap;
+use plotq_core::render::primitives::stroke::LineCap;
 
 /// Target width in physical pixels.
 pub const WIDTH: u32 = 640;

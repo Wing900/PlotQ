@@ -1,6 +1,6 @@
 //! Minimal equivalent reproduction of the product's frame upload protocol.
 //!
-//! Reproduced from `src-core/gx-engine/src/render/upload/mod.rs`
+//! Reproduced from `src-core/plotq-core/src/render/upload/mod.rs`
 //! (sha256 `b68b9d6f03dadccc...`) and `budget.rs` (`f8c06422a8038100...`) at
 //! product HEAD `e9d2784f78d92d60a2406503692b4b8808f653bb`.
 //!

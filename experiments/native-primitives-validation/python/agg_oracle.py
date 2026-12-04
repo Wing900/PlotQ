@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agg oracle for the native primitives validation.
 
-Renders every scene the GX driver wrote under `--scene-dir` with the LOCKED
+Renders every scene the PlotQ driver wrote under `--scene-dir` with the LOCKED
 Matplotlib 3.11.2 baseline and writes `agg.rgba` (straight RGBA8, row 0 = top)
 next to the driver's `gx.rgba`.
 

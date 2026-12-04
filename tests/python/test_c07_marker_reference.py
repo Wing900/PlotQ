@@ -1,4 +1,4 @@
-"""Official-only Marker facts, independent of GX renderer and support claims."""
+"""Official-only Marker facts, independent of PlotQ renderer and support claims."""
 import unittest
 
 import numpy as np

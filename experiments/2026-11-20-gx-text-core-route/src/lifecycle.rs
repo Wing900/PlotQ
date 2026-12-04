@@ -4,7 +4,7 @@
 //! The whole point of this suite is that the mechanisms under test live in the
 //! product: slot generations, the in-flight pin, `grow` re-placement and
 //! `discard_unuploaded`. A reimplementation here would measure itself. The
-//! atlas is therefore imported straight from `matplotlib_gx_core`, and every
+//! atlas is therefore imported straight from `plotq_core`, and every
 //! claim below is read out of its own accessors.
 //!
 //! Scope note. Cases 1, 3, 4 and 5 are booked at this layer because their
@@ -20,7 +20,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     AtlasSlot, ResidentAtlas, ResidentGlyphKey,
 };
 use serde::Serialize;
@@ -62,9 +62,9 @@ pub struct LifecycleRecord {
 /// real one from the fixture service instead of inventing an id. One face is the
 /// honest shape of the question too: a chart draws many glyphs of one font, and
 /// distinct keys come from the glyph index and the subpixel buckets.
-fn face() -> matplotlib_gx_core::text::FaceId {
+fn face() -> plotq_core::text::FaceId {
     use std::sync::OnceLock;
-    static FACE: OnceLock<matplotlib_gx_core::text::FaceId> = OnceLock::new();
+    static FACE: OnceLock<plotq_core::text::FaceId> = OnceLock::new();
     *FACE.get_or_init(|| {
         let mut service = crate::fixtures::service();
         let measured = service
@@ -85,18 +85,18 @@ fn face() -> matplotlib_gx_core::text::FaceId {
 /// are two different rasters -- the distinction case 1 relies on.
 fn key(glyph_id: u32, turn: u8) -> ResidentGlyphKey {
     let bucket = match turn % 4 {
-        0 => matplotlib_gx_core::text::SubpixelBucket::Zero,
-        1 => matplotlib_gx_core::text::SubpixelBucket::Quarter,
-        2 => matplotlib_gx_core::text::SubpixelBucket::Half,
-        _ => matplotlib_gx_core::text::SubpixelBucket::ThreeQuarter,
+        0 => plotq_core::text::SubpixelBucket::Zero,
+        1 => plotq_core::text::SubpixelBucket::Quarter,
+        2 => plotq_core::text::SubpixelBucket::Half,
+        _ => plotq_core::text::SubpixelBucket::ThreeQuarter,
     };
-    let raster = matplotlib_gx_core::text::RasterKey {
+    let raster = plotq_core::text::RasterKey {
         face: face(),
         glyph_id: (glyph_id % 4096) as u16,
         font_size_bits: 12.0f32.to_bits(),
         weight: 400,
         x_bucket: bucket,
-        y_bucket: matplotlib_gx_core::text::SubpixelBucket::Zero,
+        y_bucket: plotq_core::text::SubpixelBucket::Zero,
         flags: 0,
     };
     ResidentGlyphKey::new(raster, 0).expect("turn 0 is always valid")

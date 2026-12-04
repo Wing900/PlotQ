@@ -5,10 +5,10 @@
 //! input for a rejected frame or a stale plan, so the rejection is recorded
 //! here instead of being turned into a fake image comparison.
 
-use matplotlib_gx_core::draw::clip::{
+use plotq_core::draw::clip::{
     ClipError, ClipOutcome, ClipRect, ClipRequest, ClipTarget, resolve_clip,
 };
-use matplotlib_gx_core::draw::frame::{FrameError, FramePlan, FrameSlot, FrameTarget, plan_frame};
+use plotq_core::draw::frame::{FrameError, FramePlan, FrameSlot, FrameTarget, plan_frame};
 use serde_json::json;
 
 use crate::scene::{LogicalCase, Result, Scene, error};

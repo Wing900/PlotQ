@@ -13,7 +13,7 @@ def main():
     args=p.parse_args(); args.output.mkdir(parents=True,exist_ok=False)
     sys.path.insert(0,str(args.artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     from matplotlib import pyplot as plt
     from scene import create_scene
     for style in ('uniform','vector'):

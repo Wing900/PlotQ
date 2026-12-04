@@ -9,7 +9,7 @@ from pathlib import Path
 import sys
 
 import matplotlib
-matplotlib.use("module://matplotlib_gx.frontend.backend", force=True)
+matplotlib.use("module://plotq.frontend.backend", force=True)
 from matplotlib import pyplot as plt
 import numpy as np
 from PIL import Image
@@ -22,7 +22,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     fig, axs = plt.subplots(2, 2, sharex="col", sharey="row", figsize=(9, 6), dpi=120)
     fig.subplots_adjust(left=0.09, right=0.96, bottom=0.11, top=0.89, hspace=0.28, wspace=0.24)
-    fig.suptitle("GX shared columns / shared rows")
+    fig.suptitle("PlotQ shared columns / shared rows")
     x = np.linspace(0, 2*np.pi, 400)
     lines = []
     for i, (ax, color) in enumerate(zip(axs.flat, ("#e54b4b", "#2877cc", "#15976c", "#ae48b9"))):

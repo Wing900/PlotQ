@@ -38,7 +38,7 @@ def main():
         z.extractall(artifact)
     sys.path.insert(0,str(artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend' if args.backend=='gx' else 'Agg')
+    matplotlib.use('module://plotq.frontend.backend' if args.backend=='gx' else 'Agg')
     import numpy as np
     from matplotlib import pyplot as plt
     from PIL import Image
@@ -60,7 +60,7 @@ def main():
     environment=ROOT/'output/interaction-perf-20261205-build/environment.json'
     if environment.exists(): manifest['environment']=json.loads(environment.read_text(encoding='utf-8-sig'))
     if args.backend=='gx':
-        from matplotlib_gx import _native
+        from plotq import _native
         manifest['native_sha256']=sha(_native.__file__)
     probe = None
     if args.probe:

@@ -1,6 +1,6 @@
 //! Phase assertions; all GPU state remains in product SurfaceRenderer.
 use crate::{App, scene};
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{LineId, LineUpdate},
     render::{LineInstancing, PresentOutcome},
 };

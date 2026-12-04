@@ -2,9 +2,9 @@
 //!
 //! The experiment never touches the product renderer. It reproduces the
 //! *writes* that `LineResources::update` issues for a frame
-//! (`src-core/gx-engine/src/render/line/resources/mod.rs:305/311/349`) plus the
+//! (`src-core/plotq-core/src/render/line/resources/mod.rs:305/311/349`) plus the
 //! single descriptor write from `LineRenderer::upload_instances`
-//! (`src-core/gx-engine/src/render/line/renderer.rs:715-751`).
+//! (`src-core/plotq-core/src/render/line/renderer.rs:715-751`).
 //!
 //! Byte layout follows `render/buffer_arena/mod.rs`:
 //! - points: `point_offset * 8` bytes, 8 bytes per point.

@@ -3,7 +3,7 @@
 mod c10_local_upload;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::{
+use plotq_core::{
     render::{Antialiasing, OffscreenRenderer, RendererConfig, Scatter3dPoint},
     solve::camera3d::{Camera3dRequest, Projection3d},
 };
@@ -246,7 +246,7 @@ fn official_tie_order_can_change_overlap_pixels() {
         pixel_close(actual, [188, 137, 0, 255]);
         assert_eq!(actual == reference, n == 2);
         eprintln!(
-            "{n} points: Agg={:?}, GX official order={reference:?}, GX current order={actual:?}",
+            "{n} points: Agg={:?}, PlotQ official order={reference:?}, PlotQ current order={actual:?}",
             &values[3..7]
         );
     }
@@ -301,7 +301,7 @@ fn scatter_blend_with_fixed_official_order() {
         gx.set_scatter3d_with_blend(
             &points,
             8.,
-            matplotlib_gx_core::render::Scatter3dBlend::EncodedSrgb,
+            plotq_core::render::Scatter3dBlend::EncodedSrgb,
         )
         .unwrap();
         gx.draw_scatter3d_ordered(camera(0., 0.), &order).unwrap();
@@ -309,7 +309,7 @@ fn scatter_blend_with_fixed_official_order() {
         for (actual, expected) in encoded_pixel.into_iter().zip(agg) {
             encoded_worst = encoded_worst.max(actual.abs_diff(expected));
         }
-        eprintln!("encoded GX={encoded_pixel:?}, Agg={agg:?}");
+        eprintln!("encoded PlotQ={encoded_pixel:?}, Agg={agg:?}");
         let a = f64::from(alpha);
         let b = 1. - a;
         let source = [a, a * b, 0.];
@@ -324,7 +324,7 @@ fn scatter_blend_with_fixed_official_order() {
             );
             assert!(
                 pixel[ch].abs_diff(linear_light) <= 2,
-                "GX {pixel:?}, linear channel {linear_light}"
+                "PlotQ {pixel:?}, linear channel {linear_light}"
             );
             delta[ch] = i16::from(pixel[ch]) - i16::from(agg[ch]);
             worst = worst.max(delta[ch].abs());
@@ -334,16 +334,16 @@ fn scatter_blend_with_fixed_official_order() {
             assert_eq!(pixel, agg);
         }
         eprintln!(
-            "background={background:?}, alpha={alpha}: GX={pixel:?}, Agg={agg:?}, delta RGB={delta:?}"
+            "background={background:?}, alpha={alpha}: PlotQ={pixel:?}, Agg={agg:?}, delta RGB={delta:?}"
         );
         cases += 1;
     }
     assert_eq!(cases, 15);
     assert!(
         encoded_worst <= 3,
-        "encoded GX maximum channel delta: {encoded_worst}"
+        "encoded PlotQ maximum channel delta: {encoded_worst}"
     );
-    eprintln!("encoded GX maximum channel delta: {encoded_worst}");
+    eprintln!("encoded PlotQ maximum channel delta: {encoded_worst}");
     assert!(worst >= 50, "expected visible blend-space discrepancy");
     eprintln!("maximum absolute RGB delta: {worst}");
 }
@@ -351,7 +351,7 @@ fn scatter_blend_with_fixed_official_order() {
 #[test]
 #[ignore = "DX12 native mesh and overlay pixels"]
 fn native_mesh3d_depth_and_mixed_frame() {
-    use matplotlib_gx_core::render::{
+    use plotq_core::render::{
         Mesh3dVertex,
         primitives::stroke::{LineAppearance, projected3d::Stroke3dStyle},
     };
@@ -463,7 +463,7 @@ fn native_axes3d_rotate_without_geometry_upload() {
 #[test]
 #[ignore = "DX12 text and native axes share a submission"]
 fn native_axes3d_titles_add_text_pixels() {
-    use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+    use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
     #[allow(dead_code)]
     #[path = "../fixtures/gx-t1-text/manifest.rs"]
     mod manifest;

@@ -1,7 +1,7 @@
 //! Release-only metadata performance workload; contains no GPU timing claims.
 // Exercise the exact product source without pulling GPU/text dependencies into
 // the metadata-only timing endpoint. Dependency direction is experiment -> core.
-#[path = "../../../src-core/gx-engine/src/render/chart/composition/mod.rs"]
+#[path = "../../../src-core/plotq-core/src/render/chart/composition/mod.rs"]
 mod composition;
 
 use composition::*;

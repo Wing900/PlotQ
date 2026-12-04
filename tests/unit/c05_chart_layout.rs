@@ -18,19 +18,19 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use matplotlib_gx_core::solve::axes::layout::MockMeasurer;
-use matplotlib_gx_core::solve::axes::layout::assembly::{
+use plotq_core::solve::axes::layout::MockMeasurer;
+use plotq_core::solve::axes::layout::assembly::{
     ChartLayoutSolver, ChartRequest, TickStepHint,
 };
-use matplotlib_gx_core::solve::axes::layout::axis_work::AxisText;
-use matplotlib_gx_core::solve::axes::layout::chart_convergence;
-use matplotlib_gx_core::solve::axes::layout::product_cache::{ChartProductKey, ChartProductStats};
-use matplotlib_gx_core::solve::axes::layout::state::LayoutState;
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::layout::axis_work::AxisText;
+use plotq_core::solve::axes::layout::chart_convergence;
+use plotq_core::solve::axes::layout::product_cache::{ChartProductKey, ChartProductStats};
+use plotq_core::solve::axes::layout::state::LayoutState;
+use plotq_core::solve::axes::{
     AxesError, AxesRect, AxesRequest, AxisConfig, AxisName, Canvas, ChartLayout, HorizontalAlign,
     LabelStyle, SpineSide, TickDirection, TickKey, TickStyle, VerticalAlign, YLabelSide,
 };
-use matplotlib_gx_core::solve::{AxisRange, OffsetMode};
+use plotq_core::solve::{AxisRange, OffsetMode};
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
@@ -162,7 +162,7 @@ fn axis_names_clear_visible_tick_ink() -> TestResult {
 
 /// Sum of all six per-state revisions.
 fn sum_revisions(
-    revisions: &matplotlib_gx_core::solve::axes::layout::state::StateRevisions,
+    revisions: &plotq_core::solve::axes::layout::state::StateRevisions,
 ) -> u64 {
     LayoutState::ALL
         .iter()
@@ -735,7 +735,7 @@ fn tick_keys_handle_negative_zero_and_large_coordinates() {
 fn tiny_window_keeps_a_positive_plot_rectangle() -> TestResult {
     let base = request((0.0, 10.0), (0.0, 4.0), (2.0, 2.0, 24.0, 14.0))?;
     let req = chart_request(&base, empty_text(), empty_text(), YLabelSide::Left);
-    let layout = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let layout = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut mock(),
         TickStepHint::NONE,
@@ -829,7 +829,7 @@ fn tiny_window_with_right_furniture_stays_inside_on_all_sides() -> TestResult {
     // of the available area.
     let base = request((0.0, 10.0), (0.0, 4.0), (2.0, 2.0, 24.0, 14.0))?;
     let req = chart_request(&base, named_text(), y_text(), YLabelSide::Right);
-    let layout = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let layout = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut mock(),
         TickStepHint::NONE,
@@ -854,7 +854,7 @@ fn tiny_window_with_right_furniture_stays_inside_on_all_sides() -> TestResult {
         "the plot rect must not spill past the top edge of the available area"
     );
     // Deterministic: same input, same rectangle.
-    let again = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let again = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut mock(),
         TickStepHint::NONE,
@@ -865,7 +865,7 @@ fn tiny_window_with_right_furniture_stays_inside_on_all_sides() -> TestResult {
 
 #[test]
 fn fallback_four_sided_caps_each_side_independently() {
-    use matplotlib_gx_core::solve::axes::layout::margins::Margins;
+    use plotq_core::solve::axes::layout::margins::Margins;
 
     // Only the right side is huge: the fallback must cap it at 25% of the
     // width, and the left inset must stay the (small) left margin.
@@ -900,7 +900,7 @@ fn joint_convergence_respects_the_round_budget() -> TestResult {
     // axes) still settles within the three-round joint budget.
     let base = request((0.0, 10.0), (0.0, 4.0), (4.0, 4.0, 40.0, 30.0))?;
     let req = chart_request(&base, named_text(), y_text(), YLabelSide::Left);
-    let layout = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let layout = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut MockMeasurer::new(6.0, 14.0, 5.0),
         TickStepHint::NONE,
@@ -922,7 +922,7 @@ fn y_margin_change_moves_the_x_collision_domain() -> TestResult {
     // the plot rectangle (the "one geometry source" contract).
     let base = request((0.0, 10.0), (0.0, 4.0), (10.0, 10.0, 300.0, 120.0))?;
     let req = chart_request(&base, empty_text(), y_text(), YLabelSide::Left);
-    let layout = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let layout = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut MockMeasurer::new(10.0, 16.0, 5.0),
         TickStepHint::NONE,
@@ -945,7 +945,7 @@ fn x_margin_change_moves_the_y_collision_domain() -> TestResult {
     // collision pass must run against that final height.
     let base = request((0.0, 10.0), (0.0, 4.0), (10.0, 10.0, 300.0, 120.0))?;
     let req = chart_request(&base, named_text(), empty_text(), YLabelSide::Left);
-    let layout = matplotlib_gx_core::solve::axes::layout::assembly::layout_chart_once(
+    let layout = plotq_core::solve::axes::layout::assembly::layout_chart_once(
         &req,
         &mut MockMeasurer::new(8.0, 24.0, 8.0),
         TickStepHint::NONE,
@@ -964,7 +964,7 @@ fn x_margin_change_moves_the_y_collision_domain() -> TestResult {
 
 #[test]
 fn length_misalignment_fails_with_a_typed_invariant_error() {
-    use matplotlib_gx_core::solve::axes::layout::MeasureError;
+    use plotq_core::solve::axes::layout::MeasureError;
 
     // Constructing misalignment through the public API is impossible by
     // design; the invariant guard is exercised directly on the typed
@@ -994,7 +994,7 @@ fn length_misalignment_fails_with_a_typed_invariant_error() {
 
 #[test]
 fn product_key_changes_only_when_product_inputs_change() -> TestResult {
-    use matplotlib_gx_core::solve::axes::layout::axis_work::AxisRoundWork;
+    use plotq_core::solve::axes::layout::axis_work::AxisRoundWork;
 
     let base = default_request()?;
     let req = chart_request(&base, empty_text(), empty_text(), YLabelSide::Left);

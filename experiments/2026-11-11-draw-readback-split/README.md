@@ -1,6 +1,6 @@
 # Draw completion versus readback wait
 
-Diagnostic-only experiment for the GX offscreen stroke path. It answers one
+Diagnostic-only experiment for the PlotQ offscreen stroke path. It answers one
 question: on slow frames, is the CPU waiting before the GPU finishes the draw,
 or after the draw while the texture copy and buffer map are outstanding?
 

@@ -1,7 +1,7 @@
 # 默认线性轴布局复用合入
 
 状态：已应用产品源码，当前版本正确性与窗口验证通过；性能门例外及既有风险如下。用户在知悉既有FrameBusy和大背景收益限制后明确要求合入轴布局优化。
-范围：python/matplotlib_gx/frontend/axis_layout.py；仅扩展一次draw内默认独立线性轴刻度复用。保留既有log支持、prepare_axis接口、异常finally恢复；自定义ticker、共享轴与实例override不进入新增快路。无跨帧缓存，无Rust/ABI/提交/画质变化。
+范围：python/plotq/frontend/axis_layout.py；仅扩展一次draw内默认独立线性轴刻度复用。保留既有log支持、prepare_axis接口、异常finally恢复；自定义ticker、共享轴与实例override不进入新增快路。无跨帧缓存，无Rust/ABI/提交/画质变化。
 
 该模块在本轮前已是untracked文件，含既有log布局支持。只对该模块和本报告选择性提交；其他M0–M6未提交工作不纳入本次提交。相对本轮开始的差异及原文件保存在output/layout-integration-v1/。
 

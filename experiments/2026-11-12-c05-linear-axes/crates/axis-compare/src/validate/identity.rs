@@ -22,22 +22,22 @@ const ORACLE_SOURCE_FILES: [&str; 6] = [
 /// copy so dropping a file from the adapter manifest cannot silently shrink
 /// the recorded identity.
 const PRODUCT_SOURCE_FILES: [&str; 16] = [
-    "src-core/gx-engine/Cargo.toml",
-    "src-core/gx-engine/src/lib.rs",
-    "src-core/gx-engine/src/solve/mod.rs",
-    "src-core/gx-engine/src/solve/axes/mod.rs",
-    "src-core/gx-engine/src/solve/axes/display.rs",
-    "src-core/gx-engine/src/solve/axes/error.rs",
-    "src-core/gx-engine/src/solve/axes/placement.rs",
-    "src-core/gx-engine/src/solve/axes/request.rs",
-    "src-core/gx-engine/src/solve/axes/solution.rs",
-    "src-core/gx-engine/src/solve/axes/solve.rs",
-    "src-core/gx-engine/src/solve/axis/mod.rs",
-    "src-core/gx-engine/src/solve/axis/error.rs",
-    "src-core/gx-engine/src/solve/axis/formatter.rs",
-    "src-core/gx-engine/src/solve/axis/locator.rs",
-    "src-core/gx-engine/src/solve/transform/mod.rs",
-    "src-core/gx-engine/src/model/mod.rs",
+    "src-core/plotq-core/Cargo.toml",
+    "src-core/plotq-core/src/lib.rs",
+    "src-core/plotq-core/src/solve/mod.rs",
+    "src-core/plotq-core/src/solve/axes/mod.rs",
+    "src-core/plotq-core/src/solve/axes/display.rs",
+    "src-core/plotq-core/src/solve/axes/error.rs",
+    "src-core/plotq-core/src/solve/axes/placement.rs",
+    "src-core/plotq-core/src/solve/axes/request.rs",
+    "src-core/plotq-core/src/solve/axes/solution.rs",
+    "src-core/plotq-core/src/solve/axes/solve.rs",
+    "src-core/plotq-core/src/solve/axis/mod.rs",
+    "src-core/plotq-core/src/solve/axis/error.rs",
+    "src-core/plotq-core/src/solve/axis/formatter.rs",
+    "src-core/plotq-core/src/solve/axis/locator.rs",
+    "src-core/plotq-core/src/solve/transform/mod.rs",
+    "src-core/plotq-core/src/model/mod.rs",
 ];
 
 /// Manifest scope the adapter must declare for that subset.

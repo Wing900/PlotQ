@@ -1,20 +1,20 @@
 //! Mandatory hardware gate for resident markers inside an ordered Figure.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::chart::figure::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::chart::figure::{
     FigureFrame, FigureFrameReceipt, FigureItem, FigureMarker, FigureMarkers, FigurePrimitive,
     FigureRect,
 };
-use matplotlib_gx_core::render::primitives::marker::{
+use plotq_core::render::primitives::marker::{
     MarkerColor, MarkerGeometry, MarkerHandle, MarkerScene, MarkerShape, MarkerStyle,
 };
-use matplotlib_gx_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
-use matplotlib_gx_core::render::{
+use plotq_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
+use plotq_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RendererConfig,
 };
-use matplotlib_gx_core::solve::LinearTransform;
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::solve::LinearTransform;
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
 
@@ -506,7 +506,7 @@ fn figure_markers_clip_resize_and_empty_selection() {
 
 #[test]
 fn figure_vector_marker_attributes_residency_order_and_abort() {
-    use matplotlib_gx_core::render::primitives::marker::MarkerPointStyle;
+    use plotq_core::render::primitives::marker::MarkerPointStyle;
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
         let (mut gpu, mut service) = setup(aa);
         let mut scene = MarkerScene::new();
@@ -618,7 +618,7 @@ fn figure_vector_marker_attributes_residency_order_and_abort() {
 
 #[test]
 fn native_glyph_shared_offsets_hole_and_residency() {
-    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    use plotq_core::render::primitives::marker::GlyphPath;
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
         let (mut gpu, mut service) = setup(aa);
         let mut scene = MarkerScene::new();
@@ -669,7 +669,7 @@ fn native_glyph_shared_offsets_hole_and_residency() {
 
 #[test]
 fn native_glyph_half_global_order_and_shared_points() {
-    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    use plotq_core::render::primitives::marker::GlyphPath;
     let half = |x: f64| {
         GlyphPath::new(
             &[[0., -0.5], [x, -0.5], [x, 0.5], [0., 0.5]],
@@ -742,7 +742,7 @@ fn native_glyph_half_global_order_and_shared_points() {
 
 #[test]
 fn native_glyph_open_stroke_does_not_paint_implicit_closing_edge() {
-    use matplotlib_gx_core::render::primitives::marker::GlyphPath;
+    use plotq_core::render::primitives::marker::GlyphPath;
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
         let (mut gpu, mut service) = setup(aa);
         let mut scene = MarkerScene::new();

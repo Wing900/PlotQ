@@ -2,10 +2,10 @@
 import unittest
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend',force=True)
+matplotlib.use('module://plotq.frontend.backend',force=True)
 from matplotlib import pyplot as plt
 from matplotlib.collections import FillBetweenPolyCollection
-from matplotlib_gx.frontend.errors import UnsupportedProfileError
+from plotq.frontend.errors import UnsupportedProfileError
 
 class FillBetweenContracts(unittest.TestCase):
     def tearDown(self): plt.close('all')
@@ -53,7 +53,7 @@ class FillBetweenContracts(unittest.TestCase):
         with self.assertRaises((UnsupportedProfileError,ValueError)):fig.canvas.draw()
         np.testing.assert_array_equal(old,fig.canvas.buffer_rgba());artist.set_data([0,1,2],.5,1.5);fig.canvas.draw();np.testing.assert_array_equal(old,fig.canvas.buffer_rgba())
     def test_owned_boundary_conflict_bad_paths_and_authority(self):
-        from matplotlib_gx import _native
+        from plotq import _native
         session=_native.FillSession();path=np.array([[0.,0.],[1.,0.],[1.,1.],[0.,1.]],dtype=np.float64)[::-1]
         i=session.create_collection([path],(255,0,0,255));before=session.stats()['accepted_data_bytes'];path[:]=9
         with self.assertRaises(ValueError):session.set_paths(i,99,[])
@@ -71,11 +71,11 @@ class FillBetweenContracts(unittest.TestCase):
         fig,ax=self.figure()
         ax.imshow(np.full((2,4,3),[0,0,255],np.uint8),extent=(0,4,0,2),interpolation='nearest',aspect='auto',zorder=1)
         fill=ax.fill_between([0,1,2,3,4],.5,1.5,color='red',edgecolor='none',zorder=2)
-        from matplotlib_gx import _native
+        from plotq import _native
         has_scatter = hasattr(_native,'CollectionSession')
         if has_scatter:
             ax.scatter([2],[1],s=400,color='lime',edgecolors='none',zorder=3)
-        ax.text(.25,1,'GX',color='white',zorder=4)
+        ax.text(.25,1,'PlotQ',color='white',zorder=4)
         fig.canvas.draw();self.color(fig,ax,(2,1),[0,255,0] if has_scatter else [255,0,0]);self.color(fig,ax,(3,1),[255,0,0]);self.color(fig,ax,(3,.25),[0,0,255])
         left,bottom=ax.transData.transform((2,0));right,top=ax.transData.transform((4,2));fill.set_clip_box(Bbox.from_extents(left,bottom,right,top))
         fig.canvas.draw();self.color(fig,ax,(1,1),[0,0,255]);self.color(fig,ax,(3,1),[255,0,0]);self.assertEqual(fig.canvas._gx_receipt['fill_geometry_bytes'],0)
@@ -84,7 +84,7 @@ class FillBetweenContracts(unittest.TestCase):
     def test_interpolated_where_and_data_shape_boundaries(self):
         fig,ax=self.figure();artist=ax.fill_between([0,1,2],[0,2,0],1,where=[0,1,0],interpolate=True,color='red',edgecolor='none')
         fig.canvas.draw();self.color(fig,ax,(1,1.5),[255,0,0]);self.color(fig,ax,(.25,1.1),[255]*3)
-        from matplotlib_gx import _native
+        from plotq import _native
         session=_native.FillSession()
         for path in [np.ones((2,3),np.float64),np.ones((3,2),np.float32),np.array([[0.,0.],[1.,0.],[0.,np.nan]]),np.array([[0.,0.],[1.,0.],[2.,0.]])]:
             with self.assertRaises((TypeError,ValueError)):

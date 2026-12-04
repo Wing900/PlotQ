@@ -15,7 +15,7 @@ holds 5 alternating rounds for each of `composite-alpha` and `composite-geometry
 at the `update_and_draw_to_render_target_completion` endpoint with zero pixel
 readback on both sides. That run is retained as a **historical measurement with
 asymmetric update actions** and is not a fair speedup: Agg replaced data/path for
-every artist on the alpha workload while GX committed only geometry changes.
+every artist on the alpha workload while PlotQ committed only geometry changes.
 Both entries now derive a change mask from the frozen workload and record
 per-frame update counts; the runner rejects any asymmetry. Re-measurement awaits
 explicit authorization. See `reports/2026-11-12-c04-performance.md`. No
@@ -35,8 +35,8 @@ second produces real pixels on both sides from one neutral input.
 
 | Path | Role |
 | --- | --- |
-| `Cargo.toml` | Standalone package named `matplotlib-gx-core` so the spec's `use matplotlib_gx_core::...` resolves. Not a workspace member. |
-| `src/lib.rs` | Includes `src-core/gx-engine/src/draw/mod.rs` by `#[path]`, so the spec compiles against the real `draw::{order,frame,clip}` declarations. |
+| `Cargo.toml` | Standalone package named `plotq-core` so the spec's `use plotq_core::...` resolves. Not a workspace member. |
+| `src/lib.rs` | Includes `src-core/plotq-core/src/draw/mod.rs` by `#[path]`, so the spec compiles against the real `draw::{order,frame,clip}` declarations. |
 | `scenes/order-clip-scenes.json` | Neutral inputs for the logical layer: slot/kind/zorder/insertion/style/points/clip, expected order, expected action per slot, ROI and blank invariants, typed-error paths. |
 | `reference/agg_clip_reference.py` | Earlier official entry. Records the exact `gc.cliprect` Matplotlib hands to `RendererAgg::set_clipbox` and derives the integer box. Writes no image, and is **not** pixel verification. |
 | `scenes/image-scenes.json` | Neutral inputs for the image layer. 10 scenes, 10 image frames, 1 logical scene. Owns canvas, DPI, colours, widths, cap/join, background, clips, ROIs and negative controls. |
@@ -52,7 +52,7 @@ second produces real pixels on both sides from one neutral input.
 
 The spec file itself lives at `tests/unit/c04_order_clip.rs` because it ships
 with the product tests. It is registered as `c04_order_clip_contract` in
-`src-core/gx-engine/Cargo.toml`.
+`src-core/plotq-core/Cargo.toml`.
 
 ## The image layer
 
@@ -63,10 +63,10 @@ and neither derives geometry from the other.
   bottom-left, `+y` up, matching `Artist.get_transform()` output. The frame is
   physical pixels, origin top-left, `+y` down. Every expected scissor is
   `[x, y, width, height]`, half-open.
-- **Line width.** Points on both sides. GX computes `pt / 72 * dpi`; Matplotlib
+- **Line width.** Points on both sides. PlotQ computes `pt / 72 * dpi`; Matplotlib
   applies the same convention. Dash pattern and offset are also points on both
   sides: `lines.scale_dashes=True` (the official default) multiplies them by the
-  line width, then the backend converts with `dpi / 72`. GX's
+  line width, then the backend converts with `dpi / 72`. PlotQ's
   `LineDash::scale` applies those same two steps, so the two sides measure the
   same period. `False` would compare a scaled pattern against an unscaled one.
 - **Container.** The Figure owns every Artist directly through
@@ -76,7 +76,7 @@ and neither derives geometry from the other.
 - **Transform.** `IdentityTransform` everywhere. A display pixel stays a display
   pixel.
 - **Clip.** `Artist.set_clip_box(Bbox.from_extents(...))` in display pixels,
-  against the same integer rectangle GX resolves.
+  against the same integer rectangle PlotQ resolves.
 - **Scissor arithmetic**, identical on both sides: clamp to the canvas, add 0.5,
   floor; normalize reversed edges first; empty when `right <= left` or
   `bottom <= top`.
@@ -112,7 +112,7 @@ $env:MPLCONFIGDIR = "output/2026-11-12/$stamp/mpl"
   --run "output/2026-11-12/$stamp" `
   --source-commit d6632875f603fb08002d4449da7655cc1d91ed57
 
-# 2. GX candidates, same file, same run directory
+# 2. PlotQ candidates, same file, same run directory
 cd experiments/2026-11-12-c04-order-clip/gx-driver
 cargo run --offline --jobs 2 --bin c04-order-clip-driver -- `
   ../scenes/image-scenes.json "../../../output/2026-11-12/$stamp" `
@@ -217,7 +217,7 @@ Records carry `source_commit` as a caller-supplied label, plus
 captured before and after the run with `verified=unchanged`. The comparison
 entry treats a missing or changing identity as a hard failure. Records also carry
 the SHA-256 of every image, the Matplotlib version and file path, backend, pinned
-`rc_params` (including `lines.scale_dashes` and `dash_units`), the GX renderer
+`rc_params` (including `lines.scale_dashes` and `dash_units`), the PlotQ renderer
 identity, resolved order, per-slot action and scissor, and the prepare
 statistics.
 
@@ -256,7 +256,7 @@ dash units were aligned. The empty frame is exact (MAE 0).
 | `half-pixel-reversed-outside-thin` | 6 | `.49/.5/.51`, reversed bounds, off-canvas, 0.2 px and 0.5 px thin, 4 ROIs. |
 | `half-pixel-resize-dpi200` | 6 | 1280×960 at 200 dpi, same display rect ⇒ `[20,860,1,90]`. Resize plus DPI in one frame. |
 | `wide-round-dash-curve-one-clip` | 7 | 18 pt Round, 12 pt dashed Round, 16 pt cubic curve, one clip each. Controls `cap_disc_bleeds_outside_clip`, `dash_bleeds_left_of_clip`, `curve_bleeds_above_clip`. |
-| `zero-clip-sentinel-divergence` | 10 | All-zero rect is GX `Empty` and Agg full canvas. ROI `sentinel_divergence_band` declares `expect: expected_divergence` with `gx_expect: background`, `reference_expect: foreground`. |
+| `zero-clip-sentinel-divergence` | 10 | All-zero rect is PlotQ `Empty` and Agg full canvas. ROI `sentinel_divergence_band` declares `expect: expected_divergence` with `gx_expect: background`, `reference_expect: foreground`. |
 | `stale-plan-and-foreign-renderer` | 8 | `image: false`. 10 typed-error and value probes, plus two `not_available` gap entries. |
 
 Requirement 9 is carried by the controls themselves, one per failure mode:
@@ -335,5 +335,5 @@ cannot drift from the product.
   accessor.
 - MSAA is fixed at 4 samples. Sample-count dependence of the scissor edge is
   untested.
-- Cap spelling differs: GX `square` equals Matplotlib `projecting`. The driver
+- Cap spelling differs: PlotQ `square` equals Matplotlib `projecting`. The driver
   and the reference entry each map their own side.

@@ -19,7 +19,7 @@ def main():
     from math_3d_helix_window import create_scene as helix
     from math_3d_surface_window import create_scene as surface
     from matplotlib import pyplot as plt
-    from matplotlib_gx import _native
+    from plotq import _native
     report = dict(card='math-m6-v1', endpoint='Setter-through-submit',
         gpu_completion='NOT_MEASURED', present_scanout='NOT_MEASURED',
         python=sys.version, matplotlib=matplotlib.__version__, numpy=np.__version__,

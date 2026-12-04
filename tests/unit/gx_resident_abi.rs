@@ -223,7 +223,7 @@ fn local_quad_grows_downward_from_the_top_left() {
     let source = shader();
     assert!(
         source.contains("-size.y * corner.y"),
-        "GX +Y is up, so the bitmap's other corner is below its top-left"
+        "PlotQ +Y is up, so the bitmap's other corner is below its top-left"
     );
 }
 

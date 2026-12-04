@@ -4,13 +4,13 @@
 
 状态：**CLOSED / NATIVE_V1_DECLARED_DOMAIN**。C10.1–C10.7 已通过声明域验收，见 [结项审计](../reports/c10-native-interaction-closure.md)：69项范围内最终测试、三点/十万/百万各12项最终OS检查、显式引用、局部上传及资源证据齐全。原实时CSV读取阻塞已修复；跨DPI硬件、GPU时间/scanout缺测及35条GPU lint旧债明确保留。C09保持已结项，当前排程为 **C09 CLOSED → C10 CLOSED → C07 Python产品接入**；C10不创建新Python绘图API。
 
-设计输入为用户提供的交互技术调研，持久副本见 参考资料（历史记录已归档：`reports/c10-interaction-design-input.md`）。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 GX 实现和性能证据。
+设计输入为用户提供的交互技术调研，持久副本见 参考资料（历史记录已归档：`reports/c10-interaction-design-input.md`）。外部链接中的 main/dev 分支及未实测的性能建议只作待核实资料，不充当 PlotQ 实现和性能证据。
 
 **收尾完成：** 验收账本及三个计划（历史记录已归档：`reports/c10-closure-readiness.md`） 已同步；分项见 共享引用（历史记录已归档：`reports/c10-shared-references.md`）、规模性能（历史记录已归档：`reports/c10-scale-picking.md`）、[Windows输入](../reports/c10-window-acceptance.md)、[资源](../reports/c10-resource-acceptance.md)。百万点无60Hz承诺，最终短矩阵与120样本性能分开。
 
 ## 2. 核心契约
 
-- 数据拥有者持权威数据；GX 可保存显示快照及稀疏编辑预览，无权静默修改 Python 原始数组。
+- 数据拥有者持权威数据；PlotQ 可保存显示快照及稀疏编辑预览，无权静默修改 Python 原始数组。
 - 按下时确定目标并捕获拖动，移动期间不重复拾取；首版沿按下时固定的屏幕平面拖动。首轮数值实验使用正交相机，透视支持须另验。
 - 松手生成编辑提案，含编辑请求身份、稳定数据身份、基准数据版本及建议坐标。拥有者可接受、修正或拒绝。异步确认须关联原请求；未知或迟到确认不能覆盖新编辑。
 - 首版同一编辑器最多一个进行中或待确认的编辑。待确认期间保留预览并禁止开始下一次编辑；可取消，迟到确认失效。该限制不阻塞窗口重绘。

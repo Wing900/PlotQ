@@ -16,13 +16,13 @@ the sibling package:
 | `c05_oracle/cli.py` | Argument parsing, environment setup, scene loop, output writing |
 
 The split moved code between files; it did not change extraction behavior. The
-oracle imports only Matplotlib and the standard library. No GX product module
+oracle imports only Matplotlib and the standard library. No PlotQ product module
 and no A module is imported, so it cannot manufacture "expected" values from
 the implementation under test.
 
 ## Command
 
-From the GX repository root:
+From the PlotQ repository root:
 
 ```powershell
 .venv-baseline\Scripts\python.exe experiments\2026-11-12-c05-linear-axes\oracle\official_axes_oracle.py `

@@ -6,12 +6,12 @@ measurement rules live in one place.
 
 Units and conventions (frozen by ``schema.md``):
 
-- GX display space: physical pixels, bottom-left origin, ``+Y`` up.
+- PlotQ display space: physical pixels, bottom-left origin, ``+Y`` up.
 - ``pt * dpi / 72`` is applied exactly once.
 - ``ink_bounds`` is baseline-relative: left/right from the pen origin, bottom
   and top measured from the baseline with ``+Y`` up.
 - ``baseline_px`` is the distance from the top of the line box down to the
-  baseline, matching ``TextMetrics::baseline_px`` in the GX product.
+  baseline, matching ``TextMetrics::baseline_px`` in the PlotQ product.
 
 Coordinate scale of ``TextToPath``
 ----------------------------------
@@ -411,7 +411,7 @@ def _scale_box(box: dict | None, scale: float) -> dict | None:
 def _line_box(line_y_em: float, em_px: float) -> tuple[float, float, float, float]:
     """Ascent, descent, line height and baseline, in physical pixels.
 
-    The line box follows the GX product, which reads it from cosmic-text's
+    The line box follows the PlotQ product, which reads it from cosmic-text's
     ``LayoutRun``. cosmic-text builds one line per run from the face's hhea
     metrics normalised by ``units_per_em``::
 
@@ -476,7 +476,7 @@ def measure_label(
     Two kinds of number come out of here and they are kept apart on purpose:
 
     ``independent``
-        Values Matplotlib reports for this label with no GX formula applied:
+        Values Matplotlib reports for this label with no PlotQ formula applied:
         the advance, the tight ink extent from ``get_text_width_height_descent``,
         each glyph's real pen origin from ``get_glyphs_with_font``, the exact
         outline bounds of every glyph, and how far those bounds sit inside the
@@ -484,9 +484,9 @@ def measure_label(
 
     ``gx_convention``
         Values derived from the face ``hhea`` table through cosmic-text's
-        ``LayoutRun`` formula, which is GX's line-box rule. Agreement here shows
+        ``LayoutRun`` formula, which is PlotQ's line-box rule. Agreement here shows
         the shared convention was reproduced; it is not independent evidence
-        that Matplotlib places text the way GX does.
+        that Matplotlib places text the way PlotQ does.
 
     ``glyphs[*].y`` uses the real pen origin. The line box stays in
     ``gx_convention``.
@@ -534,7 +534,7 @@ def measure_label(
         for index in sorted(shaped_face_indices)
     }
 
-    # GX convention: the product takes the maximum ascent and descent across
+    # PlotQ convention: the product takes the maximum ascent and descent across
     # every face that shaped part of the run, so a pure-CJK label reports
     # SimHei's line box while a mixed label reports the taller DejaVu box.
     face_boxes = [
@@ -591,7 +591,7 @@ def measure_label(
                 advance_px = pen_origins_px[index + 1] - pen_origins_px[index]
             else:
                 advance_px = segment_width_px - pen_origins_px[index]
-            # `y` is the GX baseline-relative position, so the line box's
+            # `y` is the PlotQ baseline-relative position, so the line box's
             # baseline enters it. The real pen origin stays in `independent`,
             # where it can be compared on its own terms.
             glyph_y_px = line_y_px + pen_y_px
@@ -684,7 +684,7 @@ def measure_label(
             "per-glyph pen origins from get_glyphs_with_font, exact outline bounds "
             "including cubic and quadratic extrema; "
             "gx_convention: line box from the face hhea table through cosmic-text's "
-            "LayoutRun formula, which is GX's rule and therefore not independent"
+            "LayoutRun formula, which is PlotQ's rule and therefore not independent"
         ),
         "text_to_path_height_px": float(primary_height_px),
         "text_to_path_descent_px": float(primary_descent_px),

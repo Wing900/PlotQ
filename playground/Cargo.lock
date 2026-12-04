@@ -595,21 +595,21 @@ dependencies = [
 ]
 
 [[package]]
-name = "gx-app"
+name = "plotq"
 version = "0.1.0"
 dependencies = [
- "matplotlib-gx-core",
+ "plotq-core",
  "mp4",
  "openh264",
  "winit",
 ]
 
 [[package]]
-name = "gx-playground"
+name = "plotq-playground"
 version = "0.1.0"
 dependencies = [
- "gx-app",
- "matplotlib-gx-core",
+ "plotq",
+ "plotq-core",
  "sha2",
  "winit",
 ]
@@ -834,7 +834,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
-name = "matplotlib-gx-core"
+name = "plotq-core"
 version = "0.1.0"
 dependencies = [
  "cosmic-text",

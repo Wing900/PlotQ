@@ -1,7 +1,7 @@
 """Generate the frozen scheduling-experiment workloads.
 
 Deterministic: no random number generator, only fixed integer formulas. The same
-files are read by the old GX driver, the A/B adapters and the Agg reference, so
+files are read by the old PlotQ driver, the A/B adapters and the Agg reference, so
 no side re-derives the scene.
 
 Usage:

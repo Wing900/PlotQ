@@ -105,7 +105,7 @@ impl FillDevice {
             ));
         }
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("GX fill spike device"),
+            label: Some("PlotQ fill spike device"),
             ..Default::default()
         }))
         .map_err(|error| FillError::Pipeline(error.to_string()))?;
@@ -113,7 +113,7 @@ impl FillDevice {
         let pipelines = Pipelines::build(&device, &layout)?;
         let uniform_capacity = UNIFORM_SLOT_BYTES * 4096;
         let uniform_buffer = device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("GX fill uniforms"),
+            label: Some("PlotQ fill uniforms"),
             size: uniform_capacity,
             usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false,
@@ -221,13 +221,13 @@ impl FillDevice {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("GX fill frame encoder"),
+                label: Some("PlotQ fill frame encoder"),
             });
         let clear = encoded_clear(self.background);
         let encode;
         {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
-                label: Some("GX fill ordered pass"),
+                label: Some("PlotQ fill ordered pass"),
                 color_attachments: &[Some(wgpu::RenderPassColorAttachment {
                     view: &self.color_msaa_view,
                     depth_slice: None,
@@ -303,7 +303,7 @@ impl FillDevice {
         let padded = unpadded.div_ceil(256) * 256;
         let size = (padded as u64) * u64::from(self.height);
         let staging = self.device.create_buffer(&wgpu::BufferDescriptor {
-            label: Some("GX fill readback staging"),
+            label: Some("PlotQ fill readback staging"),
             size,
             usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
             mapped_at_creation: false,
@@ -311,7 +311,7 @@ impl FillDevice {
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
-                label: Some("GX fill readback encoder"),
+                label: Some("PlotQ fill readback encoder"),
             });
         encoder.copy_texture_to_buffer(
             wgpu::TexelCopyTextureInfo {
@@ -396,7 +396,7 @@ fn create_attachments(
         depth_or_array_layers: 1,
     };
     let color_msaa = device.create_texture(&wgpu::TextureDescriptor {
-        label: Some("GX fill MSAA color"),
+        label: Some("PlotQ fill MSAA color"),
         size: extent,
         mip_level_count: 1,
         sample_count: SAMPLE_COUNT,
@@ -407,7 +407,7 @@ fn create_attachments(
     });
     let color_msaa_view = color_msaa.create_view(&wgpu::TextureViewDescriptor::default());
     let color_resolved = device.create_texture(&wgpu::TextureDescriptor {
-        label: Some("GX fill resolved color"),
+        label: Some("PlotQ fill resolved color"),
         size: extent,
         mip_level_count: 1,
         sample_count: 1,
@@ -420,7 +420,7 @@ fn create_attachments(
     });
     let color_resolved_view = color_resolved.create_view(&wgpu::TextureViewDescriptor::default());
     let depth = device.create_texture(&wgpu::TextureDescriptor {
-        label: Some("GX fill depth"),
+        label: Some("PlotQ fill depth"),
         size: extent,
         mip_level_count: 1,
         sample_count: SAMPLE_COUNT,

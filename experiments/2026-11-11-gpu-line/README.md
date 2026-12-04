@@ -5,7 +5,7 @@ Unified execution now uses `cargo accept run` with `acceptance/standards/gpu-lin
 Status: **first 2D GPU line validated on real DX12; 23-frame Agg comparison REVIEW_REQUIRED; window capture and performance measured.**
 
 This directory is the experiment entry for the product route in
-`src-core/gx-engine/src/render/line/`. It contains no product algorithm.
+`src-core/plotq-core/src/render/line/`. It contains no product algorithm.
 
 ## Files
 
@@ -63,7 +63,7 @@ animation, resize and minimize/restore with no application pixel readback.
   status `REVIEW_REQUIRED` because image thresholds are not frozen.
 - Reference: Matplotlib 3.11.2/Agg. Candidate: Intel Iris Xe / DX12 /
   `Rgba8UnormSrgb` / MSAA4.
-- `miter-limited-bevel` differs at the tip: GX uses `miter_limit=1.2` and
+- `miter-limited-bevel` differs at the tip: PlotQ uses `miter_limit=1.2` and
   falls back to Bevel; Matplotlib `Line2D` does not expose a miter limit.
 - Rejections: transparency, duplicate LineId, sample mismatch, precision and
   stale frame plans all return typed errors. Square cap is supported; the new

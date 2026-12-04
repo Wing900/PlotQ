@@ -7,8 +7,8 @@ from matplotlib.colors import to_rgba
 from matplotlib.lines import Line2D
 import numpy as np
 
-from matplotlib_gx import _native
-from matplotlib_gx.frontend.artists.line2d import _LineAdapter
+from plotq import _native
+from plotq.frontend.artists.line2d import _LineAdapter
 
 
 class LineAdapterTests(unittest.TestCase):

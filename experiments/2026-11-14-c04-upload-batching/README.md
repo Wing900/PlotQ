@@ -23,7 +23,7 @@ Product identity this package was written against:
 
 ## Byte layout
 
-Mirrors `src-core/gx-engine/src/render/buffer_arena/mod.rs`:
+Mirrors `src-core/plotq-core/src/render/buffer_arena/mod.rs`:
 
 - `LineArena::acquire` rounds **each lease** to `POINT_ALIGN = 4` points
   (`buffer_arena/mod.rs:268`), so a 2-point line reserves 4 points: 16 bytes of

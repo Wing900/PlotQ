@@ -10,7 +10,7 @@ def main():
         path=args.source/name; before=path.read_text(encoding='utf-8'); assert old in before,(name,old)
         after=before.replace(old,new)
         patches.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='a/'+name,tofile='b/'+name)); path.write_text(after,encoding='utf-8')
-    base='src-core/gx-engine/examples/'
+    base='src-core/plotq-core/examples/'
     change(base+'c10_interaction_probe.rs','[2, 10_000, 100_000, 1_000_000]','[2, 100_000]')
     change(base+'c10_interaction_probe.rs','                samples.sort_unstable_by(f64::total_cmp);','''                for (frame, value) in samples.iter().enumerate() {
                     println!("raw,warm,{n},{batch},{cell},query,{frame},{value:.9}");

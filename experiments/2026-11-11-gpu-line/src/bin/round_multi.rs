@@ -12,9 +12,9 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
+use plotq_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use serde::Deserialize;

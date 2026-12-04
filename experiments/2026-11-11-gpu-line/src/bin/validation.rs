@@ -11,15 +11,15 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use matplotlib_gx_core::model::{
+use plotq_core::model::{
     Line2D, LineData, LineId, LineStyle, LineUpdate, Path2D, PathCommand, PathData, PathId,
     PathUpdate,
 };
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineCap, LineDash,
     LineDrawStats, LineJoin, LineView,
 };
-use matplotlib_gx_core::render::{
+use plotq_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use serde::{Deserialize, Serialize};
@@ -108,7 +108,7 @@ struct PathCommandSpec {
 }
 
 fn default_tolerance_px() -> f64 {
-    matplotlib_gx_core::render::primitives::stroke::DEFAULT_CURVE_TOLERANCE_PX
+    plotq_core::render::primitives::stroke::DEFAULT_CURVE_TOLERANCE_PX
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -423,7 +423,7 @@ fn parse_path_command(spec: &PathCommandSpec) -> Result<PathCommand> {
             control2: point(1)?,
             to: point(2)?,
         },
-        // `Path.CLOSEPOLY` carries one vertex that the rasterizer ignores; GX
+        // `Path.CLOSEPOLY` carries one vertex that the rasterizer ignores; PlotQ
         // closes back to the subpath start and accepts the field as optional.
         "close" => PathCommand::ClosePath,
         other => return Err(format!("unsupported path command code: {other}").into()),

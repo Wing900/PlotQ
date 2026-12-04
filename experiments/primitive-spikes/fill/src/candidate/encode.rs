@@ -86,9 +86,9 @@ impl DrawRoute {
     /// Pipeline label, so a validation error names the route.
     pub const fn pipeline_label(self) -> &'static str {
         match self {
-            Self::HardwareIndexed => "GX fill pipeline (hardware indexed)",
-            Self::StoragePull => "GX fill pipeline (storage pull)",
-            Self::Expanded => "GX fill pipeline (expanded)",
+            Self::HardwareIndexed => "PlotQ fill pipeline (hardware indexed)",
+            Self::StoragePull => "PlotQ fill pipeline (storage pull)",
+            Self::Expanded => "PlotQ fill pipeline (expanded)",
         }
     }
 

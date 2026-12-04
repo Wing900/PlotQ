@@ -7,7 +7,7 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::text::{FontManifest, ShapedText, TextService, TextStyle, TextWrap};
+use plotq_core::text::{FontManifest, ShapedText, TextService, TextStyle, TextWrap};
 
 // The fixture manifest is a test asset, not a product export. Including it by
 // path is the same thing the product's own benchmark does, so both arms load
@@ -155,7 +155,7 @@ pub fn fixture_dir() -> std::path::PathBuf {
 
 /// A service sized so the working set fits, as the product benchmark does.
 pub fn service() -> TextService {
-    use matplotlib_gx_core::text::TextLimits;
+    use plotq_core::text::TextLimits;
     let limits = TextLimits {
         shape_capacity: 32 * 1024,
         ..TextLimits::default()
@@ -338,7 +338,7 @@ pub struct ImageLabel {
     pub pen_x: f64,
     pub baseline_y: f64,
     pub style: TextStyle,
-    /// Clip in GX space (`[left, bottom, right, top]`), when clipped.
+    /// Clip in PlotQ space (`[left, bottom, right, top]`), when clipped.
     pub clip: Option<[f64; 4]>,
     /// Label colour, premultiplied-free RGBA.
     ///

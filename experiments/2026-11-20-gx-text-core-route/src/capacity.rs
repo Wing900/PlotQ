@@ -18,10 +18,10 @@
 
 use std::path::Path;
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     ResidentAtlas, ResidentGlyphKey,
 };
-use matplotlib_gx_core::text::RasterKey;
+use plotq_core::text::RasterKey;
 use serde_json::json;
 
 use crate::config;
@@ -128,9 +128,9 @@ fn key_for(glyph: u32, phase: u32, size_px: f32) -> ResidentGlyphKey {
 /// the honest shape of the question: a chart draws many glyphs of one font, and
 /// distinct keys come from the glyph index and the phase buckets, not from the
 /// face.
-fn face() -> matplotlib_gx_core::text::FaceId {
+fn face() -> plotq_core::text::FaceId {
     use std::sync::OnceLock;
-    static FACE: OnceLock<matplotlib_gx_core::text::FaceId> = OnceLock::new();
+    static FACE: OnceLock<plotq_core::text::FaceId> = OnceLock::new();
     *FACE.get_or_init(|| {
         let mut service = crate::fixtures::service();
         let measured = service
@@ -149,13 +149,13 @@ fn face() -> matplotlib_gx_core::text::FaceId {
 ///
 /// Exposed rather than duplicated so both suites build keys from the same face;
 /// two different faces would make their key counts incomparable.
-pub fn face_for_attribution() -> matplotlib_gx_core::text::FaceId {
+pub fn face_for_attribution() -> plotq_core::text::FaceId {
     face()
 }
 
 /// Map 0..4 onto the four subpixel buckets.
-fn bucket_from(index: u32) -> matplotlib_gx_core::text::SubpixelBucket {
-    use matplotlib_gx_core::text::SubpixelBucket;
+fn bucket_from(index: u32) -> plotq_core::text::SubpixelBucket {
+    use plotq_core::text::SubpixelBucket;
     match index % 4 {
         0 => SubpixelBucket::Zero,
         1 => SubpixelBucket::Quarter,

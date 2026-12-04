@@ -17,7 +17,7 @@ def main():
     if args.output.exists():
         parser.error('preserve previous evidence')
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend' if args.backend == 'gx' else 'Agg')
+    matplotlib.use('module://plotq.frontend.backend' if args.backend == 'gx' else 'Agg')
     import numpy as np
     from matplotlib import pyplot as plt
     root = Path(__file__).resolve().parents[1]
@@ -29,7 +29,7 @@ def main():
                   rounds_per_process=args.rounds,
                   scene_sha256=hashlib.sha256((root/'examples/interactive_math/logarithmic.py').read_bytes()).hexdigest())
     if args.backend == 'gx':
-        from matplotlib_gx import _native
+        from plotq import _native
         report['native_sha256'] = hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest()
     try:
         for round_index in range(args.rounds):

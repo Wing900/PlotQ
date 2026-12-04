@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the C04 composite paired benchmark and write one evidence directory.
 
-Each round runs the official Agg baseline and the GX candidate as separate
+Each round runs the official Agg baseline and the PlotQ candidate as separate
 processes, alternating which side goes first, so a warming clock or a background
 task cannot favour one side consistently. Both sides read the same frozen
 workload file, stop at render-target completion, and record zero pixel readback.
@@ -406,7 +406,7 @@ def markdown(result: dict) -> str:
         "",
         f"- endpoint: `{result['endpoint']}`",
         f"- rounds per workload: {result['rounds']} (order alternates each round)",
-        "- speedup = baseline median / candidate median; above 1 means GX finished sooner",
+        "- speedup = baseline median / candidate median; above 1 means PlotQ finished sooner",
         "",
     ]
     for workload in result["workloads"]:

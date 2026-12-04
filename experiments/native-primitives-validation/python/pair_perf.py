@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Pair the GX and Agg performance arms and write `performance/summary.json`.
+"""Pair the PlotQ and Agg performance arms and write `performance/summary.json`.
 
 The two arms do not share an endpoint:
-  * GX reports `frame_cpu_ns` (model update + prepare + encode + submit, with
+  * PlotQ reports `frame_cpu_ns` (model update + prepare + encode + submit, with
     readback excluded) and `frame_completion_ns` (submit to
     `wait_for_last_draw`, which is the GPU finishing);
   * Agg reports one number, the wall time of `FigureCanvasAgg.draw()`.
 
 Agg has no submit/completion split, so the only honest pairing is
-`Agg draw()` against GX `frame_completion_ns`: both answer "how long until the
+`Agg draw()` against PlotQ `frame_completion_ns`: both answer "how long until the
 frame's pixels exist". `frame_cpu_ns` is reported alongside, never divided
 against Agg.
 
-GX rounds are paired AB/BA, so each workload has 5 rounds of 200 frames.
+PlotQ rounds are paired AB/BA, so each workload has 5 rounds of 200 frames.
 The ratio is computed per round as `agg_p50 / gx_p50` and then reported as the
 median of the per-round ratios, with the per-round numbers kept.
 
@@ -38,7 +38,7 @@ def percentile(values: list[int], fraction: float) -> int:
 
 
 def load_gx(path: Path) -> dict[tuple[str, str, int], list[int]]:
-    """Group GX samples by (scene, workload, round) -> frame_completion_ns."""
+    """Group PlotQ samples by (scene, workload, round) -> frame_completion_ns."""
     grouped: dict[tuple[str, str, int], list[int]] = {}
     cpu: dict[tuple[str, str, int], list[int]] = {}
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -136,12 +136,12 @@ def main() -> int:
 
     document = {
         "endpoint_note": (
-            "agg_over_gx_completion pairs Agg draw() wall time with GX "
+            "agg_over_gx_completion pairs Agg draw() wall time with PlotQ "
             "frame_completion_ns. gx_cpu_p50_ns is reported separately and is "
             "never divided against Agg because Agg has no submit/completion "
             "split."
         ),
-        "gpu_ns_note": "gpu_ns is null in every GX sample: the product exposes no timestamp query.",
+        "gpu_ns_note": "gpu_ns is null in every PlotQ sample: the product exposes no timestamp query.",
         "throughput_note": (
             "Throughput is NOT_AVAILABLE: the product has no bounded in-flight "
             "queue with a public completion receipt, so frames/second cannot be "

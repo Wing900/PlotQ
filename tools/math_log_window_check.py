@@ -14,7 +14,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'examples'))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     import numpy as np
     from matplotlib import pyplot as plt
     from PIL import Image, ImageGrab
@@ -32,7 +32,7 @@ def main():
     canvas.mpl_connect('button_release_event', lambda e: report['events'].append(
         dict(name=e.name, xdata=e.xdata, ydata=e.ydata)))
     canvas.mpl_connect('close_event', lambda e: report['events'].append(dict(name=e.name)))
-    title = 'GX M5 log inverse OS acceptance'
+    title = 'PlotQ M5 log inverse OS acceptance'
     canvas.manager.set_window_title(title)
 
     def pump(seconds=.15):

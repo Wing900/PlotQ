@@ -1,6 +1,6 @@
 //! Numeric contract against the pinned mplot3d oracle.
 
-use matplotlib_gx_core::solve::camera3d::{
+use plotq_core::solve::camera3d::{
     Camera3dRequest, Projection3d, divide_clip, solve_camera3d,
 };
 

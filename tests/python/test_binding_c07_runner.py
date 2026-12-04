@@ -16,15 +16,15 @@ class WheelRunnerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.wheel = self.root / f"matplotlib_gx-0.1.0-{TAG}.whl"
+        self.wheel = self.root / f"plotq-0.1.0-{TAG}.whl"
         self.output = self.root / "fresh"
 
     def make_wheel(self, extra=None, tag=TAG):
         with zipfile.ZipFile(self.wheel, "w") as archive:
-            archive.writestr("matplotlib_gx/__init__.py", "")
+            archive.writestr("plotq/__init__.py", "")
             # A fixture only for unpack validation; native tests import a real wheel.
-            archive.writestr("matplotlib_gx/_native.cp312-win_amd64.pyd", b"fixture")
-            archive.writestr("matplotlib_gx-0.1.0.dist-info/WHEEL", f"Wheel-Version: 1.0\nTag: {tag}\n")
+            archive.writestr("plotq/_native.cp312-win_amd64.pyd", b"fixture")
+            archive.writestr("plotq-0.1.0.dist-info/WHEEL", f"Wheel-Version: 1.0\nTag: {tag}\n")
             if extra:
                 archive.writestr(*extra)
 
@@ -40,7 +40,7 @@ class WheelRunnerTests(unittest.TestCase):
 
     def test_rejects_traversal_windows_paths_and_case_duplicates_before_writing(self):
         for name in ("../escape.py", "/absolute.py", "C:/drive.py", "x\\..\\bad.py",
-                     "matplotlib_gx/__INIT__.py"):
+                     "plotq/__INIT__.py"):
             with self.subTest(name=name):
                 self.make_wheel((name, b"bad"))
                 with self.assertRaises(ValueError):
@@ -49,7 +49,7 @@ class WheelRunnerTests(unittest.TestCase):
         self.assertFalse((self.root / "escape.py").exists())
 
     def test_rejects_symlinks_before_writing(self):
-        link = zipfile.ZipInfo("matplotlib_gx/link")
+        link = zipfile.ZipInfo("plotq/link")
         link.create_system = 3
         link.external_attr = (stat.S_IFLNK | 0o777) << 16
         self.make_wheel((link, "../../outside"))

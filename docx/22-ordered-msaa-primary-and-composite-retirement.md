@@ -4,7 +4,7 @@
 
 ## 1. 决定
 
-GX 的二维描边统一采用 Ordered MSAA Depth。现有 Coverage/Composite 完整帧路线立即冻结，只承担迁移期 Oracle；不再增加功能、性能补丁或公共接口。路线1通过预先定义的一致性与性能闸门后，删除路线2产品代码、配置、fallback及活跃验收入口。历史事实由Git与报告保存。
+PlotQ 的二维描边统一采用 Ordered MSAA Depth。现有 Coverage/Composite 完整帧路线立即冻结，只承担迁移期 Oracle；不再增加功能、性能补丁或公共接口。路线1通过预先定义的一致性与性能闸门后，删除路线2产品代码、配置、fallback及活跃验收入口。历史事实由Git与报告保存。
 
 本决定针对二维线条、曲线描边、坐标轴和未来文字合成。多边形填充的 Non-Zero/Even-Odd、滤镜、Soft Clip、渐变等能力另立模块；不得为尚未实现的图元永久保留第二套完整Renderer。若某个已支持描边场景实测需要覆盖并集，先证明最小失败，再设计局部Mask/Tile算子；该算子共享路线1的PointArena、Artist顺序、上传事务和最终目标。
 
@@ -34,7 +34,7 @@ T3当前绘制到普通`Rgba8UnormSrgb` resolved target；路线1使用`Rgba8Uno
 - 冻结`render/composite/`、`render/coverage/`及`draw_frame_composite`；只允许为迁移驱动读取，不接受优化。
 - 固定现有Composite/Agg图像、原始输入、路线身份、设备和源码清单。
 - 新建`ordered-frame-v1`实验与标准；每份候选证据必须记录实际Route，禁止Auto静默回退。
-- 零Clip sentinel单列API契约：GX Core的零面积Clip继续表示Empty；未来Matplotlib绑定如需复刻Agg全零sentinel，在C07边界显式转换，不污染GPU路线判断。
+- 零Clip sentinel单列API契约：PlotQ Core的零面积Clip继续表示Empty；未来Matplotlib绑定如需复刻Agg全零sentinel，在C07边界显式转换，不污染GPU路线判断。
 
 ### R1.1 补齐描边能力
 

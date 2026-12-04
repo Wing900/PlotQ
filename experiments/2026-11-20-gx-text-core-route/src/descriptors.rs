@@ -14,8 +14,8 @@
 //! wrong. [`FamilyKey`] carries the product's `RasterKey` plus turn rather than
 //! restating its fields, so the two cannot drift apart.
 
-use matplotlib_gx_core::render::primitives::text::resident::ResidentGlyphKey;
-use matplotlib_gx_core::text::RasterKey;
+use plotq_core::render::primitives::text::resident::ResidentGlyphKey;
+use plotq_core::text::RasterKey;
 
 /// High half of a `family_handle`: the generation.
 pub const HANDLE_GENERATION_SHIFT: u32 = 16;
@@ -124,12 +124,12 @@ impl FamilyKey {
     /// the wrong place.
     #[allow(clippy::too_many_arguments)]
     pub fn from_parts(
-        face: matplotlib_gx_core::text::FaceId,
+        face: plotq_core::text::FaceId,
         glyph_id: u16,
         font_size_px: f32,
         weight: u16,
-        x_bucket: matplotlib_gx_core::text::SubpixelBucket,
-        y_bucket: matplotlib_gx_core::text::SubpixelBucket,
+        x_bucket: plotq_core::text::SubpixelBucket,
+        y_bucket: plotq_core::text::SubpixelBucket,
         turn: u8,
     ) -> Self {
         Self {
@@ -239,7 +239,7 @@ impl FamilyMeta {
 
 /// One glyph instance as the candidate uploads it: 16 bytes.
 ///
-/// Positions are local to the label and in GX display pixels, `+Y` up. The
+/// Positions are local to the label and in PlotQ display pixels, `+Y` up. The
 /// label's screen origin lives in the label uniform, so moving a label never
 /// rewrites an instance row.
 #[repr(C)]

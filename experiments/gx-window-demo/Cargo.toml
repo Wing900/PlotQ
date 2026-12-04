@@ -6,7 +6,7 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["gpu"] }
 winit = "=0.30.12"
 
 [lints]

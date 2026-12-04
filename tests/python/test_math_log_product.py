@@ -5,11 +5,11 @@ from contextlib import nullcontext
 from unittest.mock import patch
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.ticker import LogLocator, LogFormatterSciNotation
-from matplotlib_gx.frontend.errors import UnsupportedProfileError
+from plotq.frontend.errors import UnsupportedProfileError
 
 
 class LogContracts(unittest.TestCase):
@@ -71,7 +71,7 @@ class LogContracts(unittest.TestCase):
             np.testing.assert_allclose(ax.xaxis.get_minor_locator().tick_values(*ax.get_xlim()),
                                        LogLocator(base=base, subs=[1., 1.5]).tick_values(*ax.get_xlim()))
             cached = fig.canvas.buffer_rgba().copy()
-            with patch('matplotlib_gx.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
+            with patch('plotq.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
                 fig.canvas.draw()
             np.testing.assert_array_equal(cached, fig.canvas.buffer_rgba())
             plt.close(fig)
@@ -120,7 +120,7 @@ class LogContracts(unittest.TestCase):
         for left in (.5, 2., 4.):
             ax.set_xlim(left, 120.)
             fig.canvas.draw(); cached = fig.canvas.buffer_rgba().copy()
-            with patch('matplotlib_gx.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
+            with patch('plotq.frontend.semantics.log_layout_frame', lambda axes: nullcontext()):
                 fig.canvas.draw()
             np.testing.assert_array_equal(cached, fig.canvas.buffer_rgba())
         ax.xaxis.get_major_ticks()[0].label1.set_fontweight('bold')

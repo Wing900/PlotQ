@@ -6,7 +6,7 @@ rust-version.workspace = true
 publish.workspace = true
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu-text", "experimental-depth"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["gpu-text", "experimental-depth"] }
 pollster = "=0.4.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["float_roundtrip"] }

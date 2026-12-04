@@ -7,7 +7,7 @@
 use std::error::Error;
 use std::fmt;
 
-use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineJoin};
+use plotq_core::render::primitives::stroke::{LineCap, LineJoin};
 
 /// Driver result alias.
 pub type Result<T> = std::result::Result<T, Box<dyn Error>>;
@@ -190,9 +190,9 @@ impl Rect {
     /// # Errors
     ///
     /// Returns the product's typed error for a non-finite edge.
-    pub fn to_clip_rect(self) -> Result<matplotlib_gx_core::draw::clip::ClipRect> {
+    pub fn to_clip_rect(self) -> Result<plotq_core::draw::clip::ClipRect> {
         Ok(
-            matplotlib_gx_core::draw::clip::ClipRect::from_display_pixels(
+            plotq_core::draw::clip::ClipRect::from_display_pixels(
                 self.x0, self.y0, self.x1, self.y1,
             )?,
         )
@@ -350,7 +350,7 @@ pub fn parse_color(text: &str) -> Result<[f32; 4]> {
 }
 
 /// Parse a cap name. `projecting` is accepted as Matplotlib's spelling of
-/// GX's `square`.
+/// PlotQ's `square`.
 ///
 /// # Errors
 ///

@@ -1,8 +1,8 @@
 //! Retained path, rectangle and 3D objects. Run explicitly to open the window.
-use gx_app::*;
+use plotq::*;
 
 fn main() -> Result<(), AppError> {
-    App::new("GX primitives", 960, 720).run(
+    App::new("PlotQ primitives", 960, 720).run(
         |ctx| {
             ctx.set_camera3d(Camera3dRequest {
                 limits: [[-2., 2.]; 3],

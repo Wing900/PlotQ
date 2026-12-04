@@ -1,10 +1,10 @@
-"""Common standard 2D APIs on GX; PNGs use explicit RGBA readback, not savefig."""
+"""Common standard 2D APIs on PlotQ; PNGs use explicit RGBA readback, not savefig."""
 import argparse
 import json
 from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from matplotlib.patches import Polygon
 from PIL import Image
@@ -67,7 +67,7 @@ def main():
         plt.close(fig)
     evidence['all_sessions_closed']=all(s.stats()['closed']for s in sessions)
     (out/'evidence.json').write_text(json.dumps(evidence,indent=2)+'\n',encoding='utf-8')
-    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>GX common 2D gallery</title><style>body{font:16px system-ui;background:#eee}img{max-width:100%}</style><h1>Standard Matplotlib / GX common 2D</h1><h2>First frame</h2><img src="first.png"><h2>Standard setter updates</h2><img src="updated.png">',encoding='utf-8')
+    (out/'index.html').write_text('<!doctype html><meta charset="utf-8"><title>PlotQ common 2D gallery</title><style>body{font:16px system-ui;background:#eee}img{max-width:100%}</style><h1>Standard Matplotlib / PlotQ common 2D</h1><h2>First frame</h2><img src="first.png"><h2>Standard setter updates</h2><img src="updated.png">',encoding='utf-8')
     print(json.dumps(evidence,indent=2))
 
 

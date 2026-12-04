@@ -10,7 +10,7 @@ mod frame_profile;
 mod paired;
 mod scene;
 mod sf01;
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::frame::{FrameSlot, FrameTarget},
     render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
     render::{PresentOutcome, RendererConfig, SurfaceRenderer},
@@ -81,7 +81,7 @@ impl App {
         };
         let renderer = self.renderer.as_mut().ok_or("renderer missing")?;
         for index in self.scene.lines.len()..previous_lines {
-            renderer.remove_line(matplotlib_gx_core::model::LineId::new(index as u64 + 1));
+            renderer.remove_line(plotq_core::model::LineId::new(index as u64 + 1));
         }
         let text_started = Instant::now();
         let text = self.scene.text.as_ref().ok_or("text missing")?.clone();
@@ -167,7 +167,7 @@ impl App {
         let elapsed = self.stats_start.elapsed().as_secs_f64();
         if elapsed >= 1. {
             let phases = self.profile.finish_interval()?;
-            window.set_title(&format!("GX | {}x{} | {:.0} submit FPS | frame {:.2} ms | data {:.2} / text {:.2} / stroke {:.2} / encode {:.2} / acquire {:.2} ms | Space: animate", self.scene.curve_count, self.scene.points_per_curve, self.frames as f64/elapsed, self.cpu_ms/self.frames.max(1) as f64, phases[1], phases[2], phases[4], phases[5], phases[3]));
+            window.set_title(&format!("PlotQ | {}x{} | {:.0} submit FPS | frame {:.2} ms | data {:.2} / text {:.2} / stroke {:.2} / encode {:.2} / acquire {:.2} ms | Space: animate", self.scene.curve_count, self.scene.points_per_curve, self.frames as f64/elapsed, self.cpu_ms/self.frames.max(1) as f64, phases[1], phases[2], phases[4], phases[5], phases[3]));
             self.frames = 0;
             self.cpu_ms = 0.;
             self.stats_start = Instant::now();
@@ -184,7 +184,7 @@ impl ApplicationHandler for App {
             let window = Arc::new(
                 event_loop.create_window(
                     Window::default_attributes()
-                        .with_title("GX interactive - starting")
+                        .with_title("PlotQ interactive - starting")
                         .with_inner_size(winit::dpi::PhysicalSize::new(1000, 700)),
                 )?,
             );

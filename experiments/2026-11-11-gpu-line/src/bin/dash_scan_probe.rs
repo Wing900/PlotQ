@@ -11,11 +11,11 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::PathBuf;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde_json::json;
 
 type Result<T> = std::result::Result<T, Box<dyn Error>>;

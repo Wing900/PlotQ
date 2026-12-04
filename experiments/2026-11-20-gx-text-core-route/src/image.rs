@@ -32,14 +32,14 @@
 use std::path::Path;
 
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     FrameState, OverlayBindings, OverlayLabel, ResidentText,
 };
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::{
     GlyphonPlacement, TextBatchRequest, TextLabelSpec, TextResources,
 };
-use matplotlib_gx_core::render::TARGET_FORMAT;
-use matplotlib_gx_core::text::TextService;
+use plotq_core::render::TARGET_FORMAT;
+use plotq_core::text::TextService;
 
 use crate::fixtures::{self, ImageLabel};
 use crate::gpu::{Gpu, ImageDiff};
@@ -555,7 +555,7 @@ impl T3Arm {
                 .map_err(|error| format!("measure: {error}"))?
                 .shaped;
             specs.push(TextLabelSpec {
-                id: matplotlib_gx_core::render::primitives::text::TextLabelId::new(
+                id: plotq_core::render::primitives::text::TextLabelId::new(
                     index as u32,
                     self.generation,
                 ),
@@ -570,9 +570,9 @@ impl T3Arm {
                 rotation_degrees: 0.0,
                 visible: true,
                 clip: label.clip.map(|clip| {
-                    matplotlib_gx_core::render::primitives::text::ClipRect {
+                    plotq_core::render::primitives::text::ClipRect {
                         left_px: clip[0],
-                        // GX clip is `[left, bottom, right, top]` with +Y up;
+                        // PlotQ clip is `[left, bottom, right, top]` with +Y up;
                         // the struct wants the top edge and the extents.
                         top_px: clip[3],
                         width_px: clip[2] - clip[0],
@@ -587,7 +587,7 @@ impl T3Arm {
             target_width_px: gpu.width,
             target_height_px: gpu.height,
         };
-        let mut transaction = matplotlib_gx_core::render::primitives::text::TextBatchTransaction::new(request);
+        let mut transaction = plotq_core::render::primitives::text::TextBatchTransaction::new(request);
         transaction
             .prepare(&mut self.resources, service, &gpu.device, &gpu.queue)
             .map_err(|error| format!("t3 prepare: {error}"))?;
@@ -630,19 +630,19 @@ impl T3Arm {
 /// `init_resident_text` runs once per arm, not per frame: re-initialising
 /// discards the resident state the sequence is supposed to keep.
 pub(crate) struct ResidentArm {
-    pub(crate) renderer: matplotlib_gx_core::render::OffscreenRenderer,
+    pub(crate) renderer: plotq_core::render::OffscreenRenderer,
 }
 
 impl ResidentArm {
     /// Build the renderer and initialise resident text once.
     pub(crate) fn new() -> Result<Self, String> {
-        let mut renderer = matplotlib_gx_core::render::OffscreenRenderer::new(
-            matplotlib_gx_core::render::RendererConfig {
+        let mut renderer = plotq_core::render::OffscreenRenderer::new(
+            plotq_core::render::RendererConfig {
                 width: crate::config::WIDTH,
                 height: crate::config::HEIGHT,
                 background_srgb8: [255, 255, 255, 255],
-                antialiasing: matplotlib_gx_core::render::Antialiasing::None,
-                ..matplotlib_gx_core::render::RendererConfig::default()
+                antialiasing: plotq_core::render::Antialiasing::None,
+                ..plotq_core::render::RendererConfig::default()
             },
         )
         .map_err(|error| format!("offscreen renderer: {error}"))?;
@@ -671,7 +671,7 @@ impl ResidentArm {
                 // Slot identity stays stable across frames; the product detects a
                 // content change from the new shaped run, not from a bumped
                 // generation.
-                id: matplotlib_gx_core::render::primitives::text::TextLabelId::new(
+                id: plotq_core::render::primitives::text::TextLabelId::new(
                     index as u32,
                     0,
                 ),
@@ -681,7 +681,7 @@ impl ResidentArm {
                 color: label.color,
                 clip: match label.clip {
                     Some(clip) => {
-                        Some(matplotlib_gx_core::render::primitives::text::ClipRect {
+                        Some(plotq_core::render::primitives::text::ClipRect {
                             left_px: clip[0],
                             top_px: clip[3],
                             width_px: clip[2] - clip[0],
@@ -1250,7 +1250,7 @@ fn create_buffer(
 /// `upload_mask` refuses exactly this condition, so naming the glyph turns a
 /// refusal into a finding.
 fn probe_raster_lengths(service: &mut TextService, labels: &[ImageLabel], cell: &str) {
-    use matplotlib_gx_core::text::SubpixelBucket;
+    use plotq_core::text::SubpixelBucket;
     let buckets = [
         SubpixelBucket::Zero,
         SubpixelBucket::Quarter,
@@ -1275,7 +1275,7 @@ fn probe_raster_lengths(service: &mut TextService, labels: &[ImageLabel], cell: 
                     style.weight,
                     bucket,
                     SubpixelBucket::Zero,
-                    matplotlib_gx_core::text::CacheFlags::empty(),
+                    plotq_core::text::CacheFlags::empty(),
                 ) else {
                     eprintln!(
                         "PROBE-RASTER-REFUSED cell {cell} text {:?} glyph {} bucket {bucket:?}",

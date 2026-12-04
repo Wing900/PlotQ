@@ -1,4 +1,4 @@
-//! Thin C05 candidate adapter over [`matplotlib_gx_core::solve::axes`].
+//! Thin C05 candidate adapter over [`plotq_core::solve::axes`].
 //!
 //! ```text
 //! scenes.json ──decode──> AxesRequest ──solve_axes──> AxesSolution
@@ -36,7 +36,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process;
 
-use matplotlib_gx_core::solve::axes::solve_axes;
+use plotq_core::solve::axes::solve_axes;
 use serde::Serialize;
 use serde_json::Value;
 
@@ -368,7 +368,7 @@ fn next_value(arguments: &mut impl Iterator<Item = String>, flag: &str) -> Resul
 
 fn print_usage() {
     println!(
-        "gx-candidate-adapter: thin C05 candidate over matplotlib-gx-core solve::axes\n\
+        "gx-candidate-adapter: thin C05 candidate over plotq-core solve::axes\n\
          \n\
          --scenes <path> --output <path> [--overwrite]\n\
          \n\

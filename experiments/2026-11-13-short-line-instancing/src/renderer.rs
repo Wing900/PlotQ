@@ -646,7 +646,7 @@ pub struct Scissor {
 /// `right = max_x`, `top = height - max_y`, `bottom = height - min_y`,
 /// round with `floor(v + 0.5)` after the y flip, clamp to the target.
 pub fn scissor_for(
-    clip: Option<matplotlib_gx_core::draw::clip::ClipRect>,
+    clip: Option<plotq_core::draw::clip::ClipRect>,
     width: u32,
     height: u32,
 ) -> Option<Scissor> {

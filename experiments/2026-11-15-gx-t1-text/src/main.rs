@@ -16,7 +16,7 @@
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     FontFaceRecord, FontManifest, FontRole, ShapeCacheStatus, TextLimits, TextService, TextStyle,
     TextWrap,
 };

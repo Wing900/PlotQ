@@ -10,9 +10,9 @@ use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::PathBuf;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::TARGET_FORMAT;
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::TARGET_FORMAT;
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineError, LineJoin, LineRenderRequest, LineRenderer, LineTargetInfo,
     LineView,
 };
@@ -48,7 +48,7 @@ fn main() -> Result<()> {
         .ok_or("no hardware DX12 adapter")?;
     let adapter_info = adapter.get_info();
     let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-        label: Some("GX line rejection checks"),
+        label: Some("PlotQ line rejection checks"),
         ..Default::default()
     }))?;
     let mut renderer = LineRenderer::new(&device, TARGET_FORMAT, 4)?;

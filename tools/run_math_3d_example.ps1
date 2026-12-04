@@ -15,7 +15,7 @@ try {
     $env:PYTHONPATH = $artifact
     $env:PYTHONNOUSERSITE = '1'
     & $interpreter (Join-Path $projectRoot "examples/math_3d_${Example}_window.py")
-    if ($LASTEXITCODE -ne 0) { throw "GX 3D example exited with code $LASTEXITCODE" }
+    if ($LASTEXITCODE -ne 0) { throw "PlotQ 3D example exited with code $LASTEXITCODE" }
 }
 finally {
     $env:PYTHONPATH = $previousPythonPath

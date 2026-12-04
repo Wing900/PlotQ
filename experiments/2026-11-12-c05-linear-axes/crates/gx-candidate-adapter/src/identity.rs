@@ -25,7 +25,7 @@ use crate::hash::sha256_hex;
 /// Product package version this adapter was compiled against.
 pub(crate) const PRODUCT_VERSION: &str = "0.1.0";
 /// Product package name.
-pub(crate) const PRODUCT_NAME: &str = "matplotlib-gx-core";
+pub(crate) const PRODUCT_NAME: &str = "plotq-core";
 /// Adapter package name.
 pub(crate) const ADAPTER_NAME: &str = "gx-candidate-adapter";
 /// Name of the explicit product subset hashed by this adapter.
@@ -34,22 +34,22 @@ pub(crate) const MANIFEST_SCOPE: &str = "c05_executed_subset";
 /// Files whose bytes define the executed product. A missing file is an error:
 /// a partial manifest would misrepresent the identity.
 const PRODUCT_FILES: [&str; 16] = [
-    "src-core/gx-engine/Cargo.toml",
-    "src-core/gx-engine/src/lib.rs",
-    "src-core/gx-engine/src/solve/mod.rs",
-    "src-core/gx-engine/src/solve/axes/mod.rs",
-    "src-core/gx-engine/src/solve/axes/display.rs",
-    "src-core/gx-engine/src/solve/axes/error.rs",
-    "src-core/gx-engine/src/solve/axes/placement.rs",
-    "src-core/gx-engine/src/solve/axes/request.rs",
-    "src-core/gx-engine/src/solve/axes/solution.rs",
-    "src-core/gx-engine/src/solve/axes/solve.rs",
-    "src-core/gx-engine/src/solve/axis/mod.rs",
-    "src-core/gx-engine/src/solve/axis/error.rs",
-    "src-core/gx-engine/src/solve/axis/formatter.rs",
-    "src-core/gx-engine/src/solve/axis/locator.rs",
-    "src-core/gx-engine/src/solve/transform/mod.rs",
-    "src-core/gx-engine/src/model/mod.rs",
+    "src-core/plotq-core/Cargo.toml",
+    "src-core/plotq-core/src/lib.rs",
+    "src-core/plotq-core/src/solve/mod.rs",
+    "src-core/plotq-core/src/solve/axes/mod.rs",
+    "src-core/plotq-core/src/solve/axes/display.rs",
+    "src-core/plotq-core/src/solve/axes/error.rs",
+    "src-core/plotq-core/src/solve/axes/placement.rs",
+    "src-core/plotq-core/src/solve/axes/request.rs",
+    "src-core/plotq-core/src/solve/axes/solution.rs",
+    "src-core/plotq-core/src/solve/axes/solve.rs",
+    "src-core/plotq-core/src/solve/axis/mod.rs",
+    "src-core/plotq-core/src/solve/axis/error.rs",
+    "src-core/plotq-core/src/solve/axis/formatter.rs",
+    "src-core/plotq-core/src/solve/axis/locator.rs",
+    "src-core/plotq-core/src/solve/transform/mod.rs",
+    "src-core/plotq-core/src/model/mod.rs",
 ];
 
 /// Files that make up this adapter.
@@ -185,7 +185,7 @@ impl AdapterOut {
 
 /// Hash every product source file and verify the manifest version.
 fn product_sources(repo_root: &Path) -> Result<BTreeMap<String, String>, String> {
-    let manifest = read(repo_root, "src-core/gx-engine/Cargo.toml")?;
+    let manifest = read(repo_root, "src-core/plotq-core/Cargo.toml")?;
     let manifest_text = String::from_utf8_lossy(&manifest);
     let version_line = format!("version = \"{PRODUCT_VERSION}\"");
     if !manifest_text.contains(&version_line) {

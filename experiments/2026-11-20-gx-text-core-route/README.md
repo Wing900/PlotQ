@@ -1,13 +1,13 @@
-# GX text core route experiment
+# PlotQ text core route experiment
 
 Independent experiment crate for `tmp/gx-t4-t6/core-route-experiments-task.md`.
-It answers one question with numbers: is the GX text core route — bucket chosen on
+It answers one question with numbers: is the PlotQ text core route — bucket chosen on
 the GPU, instance rows that survive sub-pixel motion, label uniforms carrying the
 screen position — worth adopting, and where does it lose.
 
 ## Boundaries
 
-- **The product is read-only.** `src-core/gx-engine` is a path dependency opened
+- **The product is read-only.** `src-core/plotq-core` is a path dependency opened
   with `gpu-text`, `experimental-depth` and `test-hooks`. Nothing in this crate
   writes product sources. `scripts/run.ps1` re-checks
   `git diff --stat -- src-core tests Cargo.toml Cargo.lock` before and after every

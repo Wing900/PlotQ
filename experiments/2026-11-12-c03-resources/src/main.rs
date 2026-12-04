@@ -15,10 +15,10 @@
 //!   [envelope.json] [budget.json]` re-derives the verdict from recorded
 //!   evidence and the pending or frozen budget. It never touches the GPU.
 //!
-//! The gate module is the exact text of `tools/gx-acceptance/src/resources/`,
+//! The gate module is the exact text of `tools/plotq-acceptance/src/resources/`,
 //! included by path so the standalone driver and the adapter compile the same
 //! source.
-#[path = "../../../tools/gx-acceptance/src/resources/mod.rs"]
+#[path = "../../../tools/plotq-acceptance/src/resources/mod.rs"]
 mod resources;
 
 mod probe;

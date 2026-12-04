@@ -38,7 +38,7 @@ Public API / Scene Solve
 ## 2. 目标目录
 
 ```text
-src-core/gx-engine/src/render/
+src-core/plotq-core/src/render/
 ├── mod.rs                         # 瘦门面：公开类型与稳定 re-export
 ├── config.rs                      # 产品配置；无旧路线策略开关
 │
@@ -243,7 +243,7 @@ Backend 不拥有图元数学。
 | `render/coverage/` | 删除 | 验收完成后退出产品树 |
 | `render/line/coverage.rs` | 删除 | 旧路线适配层 |
 
-Oracle 代码不进入 `src-core/gx-engine/src/render/`。需要保留的参考实现放到 `experiments/` 或专用 test-support crate。
+Oracle 代码不进入 `src-core/plotq-core/src/render/`。需要保留的参考实现放到 `experiments/` 或专用 test-support crate。
 
 ## 6. 删除旧路线的先后关系
 

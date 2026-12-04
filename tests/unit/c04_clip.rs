@@ -5,7 +5,7 @@
 //! `tmp/c04-clip/driver/` compiles it without the rest of the crate.
 //!
 //! Contract under test:
-//! - [`ClipRect`] is GX display space: bottom-left origin, `+y` up, physical
+//! - [`ClipRect`] is PlotQ display space: bottom-left origin, `+y` up, physical
 //!   pixels already scaled by DPI.
 //! - [`ClipTarget`] is the physical target size; zero dimensions are rejected.
 //! - [`ScissorRect`] is wgpu top-left pixel indices, `+y` down.
@@ -17,7 +17,7 @@
 //!   slot order; `action` covers the case where the plan and the ordered slot
 //!   list live in one structure.
 
-use matplotlib_gx_core::draw::clip::{
+use plotq_core::draw::clip::{
     ClipEdge, ClipError, ClipOutcome, ClipPlan, ClipRect, ClipRequest, ClipTarget, ScissorAction,
     ScissorRect, resolve_clip,
 };

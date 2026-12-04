@@ -1,0 +1,24 @@
+[package]
+name = "plotq-python"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+render = ["plotq-core/gpu", "plotq-core/text", "plotq-core/gpu-image", "plotq-core/gpu-fill", "plotq-core/gpu-marker"]
+scatter = ["render"]
+window = ["render", "dep:winit"]
+
+[dependencies]
+plotq-core = { path = "../plotq-core" }
+pyo3 = { version = "=0.30.1", features = ["extension-module"] }
+numpy = "=0.30.0"
+winit = { version = "=0.30.12", optional = true }
+
+[lints]
+workspace = true

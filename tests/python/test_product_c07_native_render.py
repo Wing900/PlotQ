@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 import numpy as np
 from matplotlib import font_manager
-from matplotlib_gx import _native
+from plotq import _native
 
 FONT = font_manager.findfont(font_manager.FontProperties(family="DejaVu Sans"))
 SHA = hashlib.sha256(Path(FONT).read_bytes()).hexdigest()

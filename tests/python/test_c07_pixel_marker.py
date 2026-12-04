@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 from matplotlib.figure import Figure
-from matplotlib_gx.frontend.backend import FigureCanvasGX
+from plotq.frontend.backend import FigureCanvasGX
 
 
 class PixelMarker(unittest.TestCase):

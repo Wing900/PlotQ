@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Official Matplotlib 3.11.2 / Agg image reference for the C04 scene set.
 
-This entry renders the *same* neutral scene file the GX driver consumes, with a
+This entry renders the *same* neutral scene file the PlotQ driver consumes, with a
 real ``FigureCanvasAgg``. It writes pixels, not clip-formula records: every
 scene point is already a display pixel, so each Artist is placed through
 ``IdentityTransform`` and nothing is rescaled.
@@ -53,7 +53,7 @@ RECORD_SCHEMA = "gx.c04.order_clip.reference/2"
 
 # Every value that can move a pixel is pinned here and recorded in the identity
 # file. `lines.scale_dashes` stays at the official default so the scene pattern
-# is measured on the same footing as GX: points, scaled by line width, then
+# is measured on the same footing as PlotQ: points, scaled by line width, then
 # converted with dpi / 72.
 RC_PARAMS = {
     "path.simplify": False,
@@ -61,7 +61,7 @@ RC_PARAMS = {
     "agg.path.chunksize": 0,
     # Official default. A scene dash pattern and offset are in points, the
     # line width scales them, and the backend converts points to pixels with
-    # dpi / 72. GX's `LineDash::scale` applies the same two steps, so `False`
+    # dpi / 72. PlotQ's `LineDash::scale` applies the same two steps, so `False`
     # would compare two different dash periods.
     "lines.scale_dashes": True,
     "lines.antialiased": True,
@@ -95,7 +95,7 @@ def write_new_json(path: Path, value: object) -> None:
 
 
 def cap_style(value: str) -> str:
-    """GX names Agg's square_cap rule `square`; Matplotlib calls it `projecting`."""
+    """PlotQ names Agg's square_cap rule `square`; Matplotlib calls it `projecting`."""
     if value == "square":
         return "projecting"
     if value in {"butt", "round", "projecting"}:

@@ -26,17 +26,17 @@ use std::env;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
-use matplotlib_gx_core::draw::clip::ClipTarget;
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
-use matplotlib_gx_core::model::{
+use plotq_core::draw::clip::ClipTarget;
+use plotq_core::draw::frame::{FrameSlot, FrameTarget, plan_frame};
+use plotq_core::model::{
     Line2D, LineData, LineId, LineStyle, Path2D, PathCommand, PathData, PathId,
 };
-use matplotlib_gx_core::render::DepthUnsupported;
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::DepthUnsupported;
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineDash, LineRenderRequest,
     LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 use serde_json::json;
 
 use crate::scene::{
@@ -374,7 +374,7 @@ fn render_frame(
                 "rank_cap": report.rank_cap,
             });
         }
-        Err(matplotlib_gx_core::render::RenderError::DepthUnsupported(reason)) => {
+        Err(plotq_core::render::RenderError::DepthUnsupported(reason)) => {
             record["route"] = json!(format!("rejected:{}", variant_name(reason)));
             record["rejection"] = json!({
                 "variant": variant_name(reason),
@@ -439,7 +439,7 @@ fn summarize(records: &[serde_json::Value]) -> serde_json::Value {
     })
 }
 
-fn renderer_json(info: &matplotlib_gx_core::render::RendererInfo) -> serde_json::Value {
+fn renderer_json(info: &plotq_core::render::RendererInfo) -> serde_json::Value {
     json!({
         "adapter": info.adapter.clone(),
         "backend": info.backend.clone(),

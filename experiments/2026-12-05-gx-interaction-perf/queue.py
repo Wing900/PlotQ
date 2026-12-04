@@ -11,9 +11,9 @@ def main():
     p=argparse.ArgumentParser(__doc__); p.add_argument('--artifact',type=Path,required=True); p.add_argument('--output',type=Path,required=True)
     args=p.parse_args(); args.output.mkdir(parents=True,exist_ok=False); sys.path.insert(0,str(args.artifact.resolve()))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     from matplotlib import pyplot as plt
-    from matplotlib_gx import _native
+    from plotq import _native
     from scene import create_scene,trajectory
     rows=[]; failures=[]; inputs=trajectory()
     try:

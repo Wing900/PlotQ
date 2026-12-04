@@ -2,7 +2,7 @@
 mod pixels;
 mod scene;
 
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::{
         Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer,
@@ -31,7 +31,7 @@ pub struct Workload {
     items: Vec<FigureItem>,
     scene_clips: Vec<[u32; 4]>,
     overlap: bool,
-    labels: Vec<matplotlib_gx_core::render::primitives::text::resident::OverlayLabel>,
+    labels: Vec<plotq_core::render::primitives::text::resident::OverlayLabel>,
 }
 
 impl Workload {
@@ -93,17 +93,17 @@ impl Workload {
                 });
                 lines.push(line);
             }
-            let label = matplotlib_gx_core::render::primitives::text::resident::OverlayLabel {
-                id: matplotlib_gx_core::render::primitives::text::TextLabelId::new(i as u32, 1),
+            let label = plotq_core::render::primitives::text::resident::OverlayLabel {
+                id: plotq_core::render::primitives::text::TextLabelId::new(i as u32, 1),
                 shaped: service
                     .measure(
-                        "GX",
-                        matplotlib_gx_core::text::TextStyle {
+                        "PlotQ",
+                        plotq_core::text::TextStyle {
                             font_size_pt: 9.0,
                             dpi: 100.0,
                             weight: 400,
                             italic: false,
-                            wrap: matplotlib_gx_core::text::TextWrap::None,
+                            wrap: plotq_core::text::TextWrap::None,
                         },
                     )?
                     .shaped,

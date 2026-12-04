@@ -100,7 +100,7 @@ fn put_f32(bytes: &mut [u8], offset: usize, value: f32) {
 /// Bind group layout: uniform block, points, indices.
 pub fn create_bind_group_layout(device: &wgpu::Device) -> wgpu::BindGroupLayout {
     device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
-        label: Some("GX fill bind group layout"),
+        label: Some("PlotQ fill bind group layout"),
         entries: &[
             wgpu::BindGroupLayoutEntry {
                 binding: 0,
@@ -154,11 +154,11 @@ pub fn create_pipeline(
 ) -> Result<wgpu::RenderPipeline, FillError> {
     let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
-        label: Some("GX fill WGSL"),
+        label: Some("PlotQ fill WGSL"),
         source: wgpu::ShaderSource::Wgsl(include_str!("fill.wgsl").into()),
     });
     let pipeline_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
-        label: Some("GX fill pipeline layout"),
+        label: Some("PlotQ fill pipeline layout"),
         bind_group_layouts: &[Some(layout)],
         immediate_size: 0,
     });

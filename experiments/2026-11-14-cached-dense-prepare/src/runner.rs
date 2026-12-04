@@ -13,10 +13,10 @@
 
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView};
+use plotq_core::render::{
     Antialiasing, DepthFrameReport, LineInstancing, OffscreenRenderer, RendererConfig,
     RendererInfo, StorageStrategy,
 };
@@ -385,9 +385,9 @@ pub fn run_arm(scene: &Scene, arm: Arm, warmup: usize, frames: usize) -> Result<
     })
 }
 
-fn map_error(error: matplotlib_gx_core::render::RenderError) -> FrameFailure {
+fn map_error(error: plotq_core::render::RenderError) -> FrameFailure {
     match error {
-        matplotlib_gx_core::render::RenderError::DepthUnsupported(reason) => {
+        plotq_core::render::RenderError::DepthUnsupported(reason) => {
             FrameFailure::Rejected(format!("{reason:?}"))
         }
         other => FrameFailure::Failed(format!("{other:?}")),

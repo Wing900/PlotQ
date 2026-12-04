@@ -2,7 +2,7 @@
 
 Runs against the locked official Matplotlib 3.11.2 / Agg environment. It only
 observes public behavior and object identity; it does not modify Matplotlib and
-does not implement a GX binding.
+does not implement a PlotQ binding.
 """
 
 from __future__ import annotations

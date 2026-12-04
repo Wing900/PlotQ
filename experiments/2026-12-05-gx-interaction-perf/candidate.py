@@ -13,7 +13,7 @@ def main():
     p=argparse.ArgumentParser(__doc__); p.add_argument('--wheel',type=Path,required=True); p.add_argument('--output',type=Path,required=True)
     args=p.parse_args(); args.output.mkdir(parents=True,exist_ok=False)
     with zipfile.ZipFile(args.wheel) as z: files={n:z.read(n) for n in z.namelist()}
-    name='matplotlib_gx/frontend/axis_layout.py'
+    name='plotq/frontend/axis_layout.py'
     before=files[name].decode()
     after=Path(__file__).with_name('candidate_axis_layout.py').read_text(encoding='utf-8')
     files[name]=after.encode()

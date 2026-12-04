@@ -3,13 +3,13 @@ requires = ["maturin==1.16.0"]
 build-backend = "maturin"
 
 [project]
-name = "matplotlib-gx"
+name = "plotq"
 version = "0.1.0"
-description = "Experimental GX owned-line bridge and opt-in offscreen Matplotlib backend"
+description = "Experimental PlotQ owned-line bridge and opt-in offscreen Matplotlib backend"
 requires-python = ">=3.12,<3.13"
 dependencies = ["matplotlib==3.11.2", "numpy==2.5.4"]
 
 [tool.maturin]
-manifest-path = "src-core/gx-python/Cargo.toml"
+manifest-path = "src-core/plotq-python/Cargo.toml"
 python-source = "python"
-module-name = "matplotlib_gx._native"
+module-name = "plotq._native"

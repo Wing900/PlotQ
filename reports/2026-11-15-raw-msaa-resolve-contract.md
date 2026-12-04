@@ -159,7 +159,7 @@ cargo build --release --manifest-path tmp/ordered-route-final/a/raw-resolve-prob
 output/build/raw-resolve-probe/release/raw-resolve-probe.exe
 
 # 产品
-cargo build --release --manifest-path src-core/gx-engine/Cargo.toml \
+cargo build --release --manifest-path src-core/plotq-core/Cargo.toml \
   --features gpu,experimental-depth,experimental-composite,gpu-text \
   --target-dir output/build/ordered-final
 

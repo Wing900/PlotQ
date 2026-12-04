@@ -4,7 +4,7 @@
 
 ## 1. 目录负责存放，模块负责语义
 
-工作区包含 Matplotlib 官方只读源码、pygfx 算法只读源码与 GX 产品三个入口。产品、实验、验证和证据都归 GX 管理。历史目录迁移记录见项目 README；不要同时保留两个可写的实验或报告入口。
+工作区包含 Matplotlib 官方只读源码、pygfx 算法只读源码与 PlotQ 产品三个入口。产品、实验、验证和证据都归 PlotQ 管理。历史目录迁移记录见项目 README；不要同时保留两个可写的实验或报告入口。
 
 2026-11-11 主路线执行：折线逐点变换和几何展开迁往 GPU，`render/line/` 为新能力目录。旧 `geometry/stroke/`、旧 `render/stroke/`、lyon 直接依赖及旧 mesh 专用测试/实验已实际删除；不保留兼容 mesh 或 CPU fallback。当前 `render/line/` 已实现 CPU finite-run、anchor/local 编码、静态 WGSL segment/join 展开、Surface/离屏同帧接入与显式能力状态。迁移契约见 [12](12-gpu-line-primary-route.md)。
 
@@ -15,7 +15,7 @@ matplotlib-GX-dev/
 └── matplotlib-GX/
     ├── README.md
     ├── docx/                     # 当前手册
-    ├── python/matplotlib_gx/     # Python 产品模块
+    ├── python/plotq/     # Python 产品模块
     ├── src-core/                # Rust workspace 成员
     ├── tests/                   # 正式验证
     │   ├── unit/                # 纯逻辑、状态、数值
@@ -49,12 +49,12 @@ matplotlib-GX-dev/
 | `runtime/callbacks.py` | 事件/查询 → Python 行为 | 顺序、重入与回调生命周期 | 在 Native 热循环中隐式逐点回调 |
 | `_native.pyi` | 绑定声明 | 类型、单位、错误与所有权说明 | 与真实绑定接口长期漂移 |
 
-包名 `matplotlib_gx`，原生扩展模块建议 `matplotlib_gx._native`。公开接口提供类型与 docstring，内部复杂函数说明前置条件、单位、所有权和错误。
+包名 `plotq`，原生扩展模块建议 `plotq._native`。公开接口提供类型与 docstring，内部复杂函数说明前置条件、单位、所有权和错误。
 
 ## 3. Rust 层：核心先行，绑定按需
 
-- `src-core/gx-engine/`，crate `matplotlib-gx-core`：已建立，引擎实现，禁止依赖 PyO3 和 Python 对象。
-- `src-core/gx-python/`，crate `matplotlib-gx-python`：尚未建立；需要 Python 接入时再用 PyO3 处理 NumPy 边界、错误映射，并依赖核心引擎。
+- `src-core/plotq-core/`，crate `plotq-core`：已建立，引擎实现，禁止依赖 PyO3 和 Python 对象。
+- `src-core/plotq-python/`，crate `plotq-python`：尚未建立；需要 Python 接入时再用 PyO3 处理 NumPy 边界、错误映射，并依赖核心引擎。
 
 Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当前依赖，构建缓存进入 output/build/cargo。Python 构建与根 pyproject.toml 在绑定任务接入。先通过 Rust module 隔离职责，需要独立发布或依赖隔离时再拆 crate。当前源码契约见 [07](07-line2d-first-module.md)。
 
@@ -90,16 +90,16 @@ Cargo workspace 已位于项目根；Rust 固定 1.99.1，Cargo.lock 固定当�
 
 共享 Surface/离屏目标、单帧 clear/resolve、C04 有序绘制/Alpha、C05/C06 轴/文字和 C07 薄绑定。Painter 兼容排序与未来 Depth Buffer 模式分别建契约；本次不要求另建游戏引擎式 3D，也不宣称任意相交/透明几何都物理正确。目录、来源、子任务和验收见 13：原生三维计划（历史记录已归档：`docx/13-native-3d-compatibility-plan.md`）。
 
-`gx-python` 对输入做 dtype/shape/stride/生命周期处理，完成后传入核心类型。释放 GIL 前明确快照或独占策略；保留数组引用只能保证存活，无法保证内容不被并发修改。
+`plotq-python` 对输入做 dtype/shape/stride/生命周期处理，完成后传入核心类型。释放 GIL 前明确快照或独占策略；保留数组引用只能保证存活，无法保证内容不被并发修改。
 
 ## 4. 依赖规则
 
 ```text
 frontend / Python runtime
             ↓
-        gx-python
+        plotq-python
             ↓
- gx-engine runtime：编排
+ plotq-core runtime：编排
    model → compile / solve → geometry → draw → render
 ```
 
@@ -157,13 +157,13 @@ render/
 4. 契约确定后，`tests/unit/` 覆盖数值与失效，`tests/image/` 覆盖画面，`tests/perf/` 覆盖规模与动态更新。
 5. 产品模块无需搬家；实验继续保留为探针或复现实验。
 
-Rust 实验使用日期目录，直接依赖 `matplotlib-gx-core`；独立实验 Cargo 配置不作为产品依赖。需要 API 兼容或官方对照时才增加薄 Python 驱动。任何实验可粗糙，进入默认产品路径的代码必须满足接口、错误、资源和验证规范。
+Rust 实验使用日期目录，直接依赖 `plotq-core`；独立实验 Cargo 配置不作为产品依赖。需要 API 兼容或官方对照时才增加薄 Python 驱动。任何实验可粗糙，进入默认产品路径的代码必须满足接口、错误、资源和验证规范。
 
 ## 7. 修改 Matplotlib 的边界
 
-允许修改内部结构；官方 `../matplotlib/` 永久保留只读。确需 Fork 时另建 `../matplotlib-fork/`，固定来源和 GX 兼容版本，通过隔离环境安装，不通过硬编码源码路径或 PYTHONPATH 污染导入。
+允许修改内部结构；官方 `../matplotlib/` 永久保留只读。确需 Fork 时另建 `../matplotlib-fork/`，固定来源和 PlotQ 兼容版本，通过隔离环境安装，不通过硬编码源码路径或 PYTHONPATH 污染导入。
 
-优先把声明/更新/绘制调度的接入协议放 Fork，GX 算法与 GPU 实现放本库。每项 Fork 改动注明依赖的公开/私有 API 和版本；文档中的只读规则不限制新 Fork 的合法开发。
+优先把声明/更新/绘制调度的接入协议放 Fork，PlotQ 算法与 GPU 实现放本库。每项 Fork 改动注明依赖的公开/私有 API 和版本；文档中的只读规则不限制新 Fork 的合法开发。
 
 ## 8. 新增模块的检查
 

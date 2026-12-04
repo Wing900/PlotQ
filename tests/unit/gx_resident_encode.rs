@@ -7,11 +7,11 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     Chunk, DirtyRange, EncodeError, GlyphInstance, INSTANCE_BYTES, InstanceArena, LABEL_UNIFORM_BYTES,
     LabelUniformGpu, MIN_CHUNK, coalesce, plan_uploads,
 };
-use matplotlib_gx_core::render::primitives::text::ClipRect;
+use plotq_core::render::primitives::text::ClipRect;
 
 fn instance(label: u32, local: [f32; 2]) -> GlyphInstance {
     GlyphInstance::new(local, 0, label)

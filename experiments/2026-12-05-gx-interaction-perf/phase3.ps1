@@ -6,9 +6,9 @@ Set-Location $root
 $python=Join-Path $root '.venv-baseline/Scripts/python.exe'
 $driver='experiments/2026-12-05-gx-interaction-perf'
 $wheels=@{
- A='output/interaction-perf-20261205-build/wheels/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl'
- B='output/interaction-perf-e5-candidate/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl'
- D='output/interaction-perf-diagnostic-wheels-v3/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl'
+ A='output/interaction-perf-20261205-build/wheels/plotq-0.1.0-cp312-cp312-win_amd64.whl'
+ B='output/interaction-perf-e5-candidate/plotq-0.1.0-cp312-cp312-win_amd64.whl'
+ D='output/interaction-perf-diagnostic-wheels-v3/plotq-0.1.0-cp312-cp312-win_amd64.whl'
 }
 for ($batch=0; $batch -lt 3; $batch++) {
     $order=@(@('A','B','D'),@('D','A','B'),@('B','D','A'))[$batch]

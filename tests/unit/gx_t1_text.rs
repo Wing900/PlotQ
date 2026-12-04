@@ -13,7 +13,7 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     InkBounds, ShapeCacheStatus, ShapedText, TextError, TextLimits, TextService, TextStyle,
     TextWrap,
 };
@@ -43,7 +43,7 @@ fn service() -> TextService {
 fn manifest_digests_are_verified_before_any_face_loads() {
     let mut broken = manifest::dejavu_sans();
     broken.sha256 = "0".repeat(64);
-    let manifest = matplotlib_gx_core::text::FontManifest::new()
+    let manifest = plotq_core::text::FontManifest::new()
         .with_face(broken)
         .expect("a syntactically valid entry is accepted");
     let error =
@@ -71,7 +71,7 @@ fn manifest_rejects_a_second_primary_face() {
 fn missing_font_file_fails_instead_of_falling_back_to_an_os_font() {
     let mut face = manifest::dejavu_sans();
     face.path = manifest::fixture_dir().join("DoesNotExist.ttf");
-    let manifest = matplotlib_gx_core::text::FontManifest::new()
+    let manifest = plotq_core::text::FontManifest::new()
         .with_face(face)
         .expect("entry is syntactically valid");
     let error =
@@ -578,7 +578,7 @@ fn raster_cache_reuses_bitmaps_and_reports_hits() {
             cosmic_text_flags(),
         )
         .expect("the glyph rasterizes");
-    assert_eq!(status, matplotlib_gx_core::text::RasterStatus::Miss);
+    assert_eq!(status, plotq_core::text::RasterStatus::Miss);
     assert!(image.width > 0 && image.height > 0);
     assert_eq!(image.data.len(), (image.pixels()) as usize);
 
@@ -593,7 +593,7 @@ fn raster_cache_reuses_bitmaps_and_reports_hits() {
             cosmic_text_flags(),
         )
         .expect("the glyph rasterizes");
-    assert_eq!(status, matplotlib_gx_core::text::RasterStatus::Hit);
+    assert_eq!(status, plotq_core::text::RasterStatus::Hit);
     assert_eq!(again, image);
     assert!(service.raster_stats().hits >= 1);
 }
@@ -660,7 +660,7 @@ fn raster_face_id_matches_the_shaped_glyph_face() {
             cosmic_text_flags(),
         )
         .expect("the primary face rasterizes its own glyph");
-    assert_eq!(status, matplotlib_gx_core::text::RasterStatus::Miss);
+    assert_eq!(status, plotq_core::text::RasterStatus::Miss);
     assert!(image.width > 0);
 
     let han = service.measure("\u{4e2d}", style).expect("han shapes");
@@ -709,11 +709,11 @@ fn raster_face_id_matches_the_shaped_glyph_face() {
     );
 }
 
-fn cosmic_text_flags() -> matplotlib_gx_core::text::CacheFlags {
-    matplotlib_gx_core::text::CacheFlags::empty()
+fn cosmic_text_flags() -> plotq_core::text::CacheFlags {
+    plotq_core::text::CacheFlags::empty()
 }
 
-fn first_face_id(service: &mut TextService) -> matplotlib_gx_core::text::FaceId {
+fn first_face_id(service: &mut TextService) -> plotq_core::text::FaceId {
     service
         .face_id_for_family("DejaVu Sans")
         .expect("the primary face is loaded")

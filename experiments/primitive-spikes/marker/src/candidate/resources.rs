@@ -214,7 +214,7 @@ impl InstanceResources {
                 }
             };
             self.instance_buffer = Some(device.create_buffer(&wgpu::BufferDescriptor {
-                label: Some("GX marker instances"),
+                label: Some("PlotQ marker instances"),
                 size: self.instance_capacity,
                 usage,
                 mapped_at_creation: false,
@@ -270,7 +270,7 @@ impl InstanceResources {
                 },
             });
             self.bind_group = Some(device.create_bind_group(&wgpu::BindGroupDescriptor {
-                label: Some("GX marker bind group"),
+                label: Some("PlotQ marker bind group"),
                 layout,
                 entries: &entries,
             }));
@@ -315,7 +315,7 @@ impl InstanceResources {
         if self.mesh_capacity < vertex_bytes {
             self.mesh_capacity = grow(vertex_bytes);
             self.mesh_buffer = Some(device.create_buffer(&wgpu::BufferDescriptor {
-                label: Some("GX marker mesh vertices"),
+                label: Some("PlotQ marker mesh vertices"),
                 size: self.mesh_capacity,
                 usage: wgpu::BufferUsages::STORAGE | wgpu::BufferUsages::COPY_DST,
                 mapped_at_creation: false,
@@ -326,7 +326,7 @@ impl InstanceResources {
         if self.index_capacity < index_bytes {
             self.index_capacity = grow(index_bytes);
             self.index_buffer = Some(device.create_buffer(&wgpu::BufferDescriptor {
-                label: Some("GX marker mesh indices"),
+                label: Some("PlotQ marker mesh indices"),
                 size: self.index_capacity,
                 usage: wgpu::BufferUsages::INDEX | wgpu::BufferUsages::COPY_DST,
                 mapped_at_creation: false,

@@ -55,10 +55,10 @@ CPU 对象与 Handle 的删除立即可观察；GPU 缓存通过原有删除和 
 - 通过窗口键盘消息 C 清空：非白色像素为 0，进程继续响应。
 - 关闭窗口后退出码 0，stderr 为空；脚本只清理自己启动的进程。
 
-![实际窗口](../docs/gx-app-primitives.png)
+![实际窗口](../docs/plotq-app-primitives.png)
 
 原始截图、日志与像素统计位于本机 `output/primitives-acceptance/`。
-可复现脚本：[verify-gx-primitives-window.ps1](../tools/verify-gx-primitives-window.ps1)。
+可复现脚本：[verify-plotq-primitives-window.ps1](../tools/verify-plotq-primitives-window.ps1)。
 
 ## 复现
 
@@ -70,7 +70,7 @@ cargo test -p matplotlib-gx-core --features gpu-marker,gpu-fill,gpu-image,text,t
 cargo check -p matplotlib-gx-python --features render --locked --offline
 cargo check --manifest-path playground/Cargo.toml --examples --locked --offline
 cargo build --manifest-path playground/Cargo.toml --example primitives --locked --offline
-./tools/verify-gx-primitives-window.ps1
+./tools/verify-plotq-primitives-window.ps1
 ```
 
 曲线测试的设备分支有 GX_GPU_TESTS 开关；本轮已显式设置为 1，并在最终日志中确认

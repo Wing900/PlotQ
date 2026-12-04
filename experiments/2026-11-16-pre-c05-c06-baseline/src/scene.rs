@@ -7,12 +7,12 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::text::{ShapedText, TextStyle, TextWrap};
+use plotq_core::text::{ShapedText, TextStyle, TextWrap};
 use sha2::{Digest, Sha256};
 
 /// Target width in physical pixels.
@@ -295,7 +295,7 @@ pub fn tick_labels(count: usize) -> Vec<String> {
 /// Shaping happens outside every timing endpoint; the measured frame only
 /// prepares and encodes resident buffers.
 pub fn shape_labels(
-    service: &mut matplotlib_gx_core::text::TextService,
+    service: &mut plotq_core::text::TextService,
     scenario: &Scenario,
 ) -> Vec<Arc<ShapedText>> {
     scenario

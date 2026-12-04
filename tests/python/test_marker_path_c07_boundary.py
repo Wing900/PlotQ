@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import unittest
 import numpy as np
-from matplotlib_gx import _native
+from plotq import _native
 
 class MarkerPathBoundary(unittest.TestCase):
     def test_owned_strides_invalid_atomic_budget_and_close(self):

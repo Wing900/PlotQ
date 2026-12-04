@@ -20,12 +20,12 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
+use plotq_core::render::primitives::text::{
     GlyphonPlacement, TextBatchRequest, TextLabelId, TextLabelSpec,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 const WIDTH: u32 = 256;
 const HEIGHT: u32 = 128;
@@ -176,7 +176,7 @@ fn draw_resident(service: &mut TextService) -> Result<(Vec<u8>, String), String>
     // closed rectangle over the whole target to tell those two apart.
     let clip = if std::env::var_os("GX_DIAG_CLIP").is_some() {
         Some(
-            matplotlib_gx_core::render::primitives::text::ClipRect {
+            plotq_core::render::primitives::text::ClipRect {
                 left_px: 0.0,
                 top_px: f64::from(HEIGHT),
                 width_px: f64::from(WIDTH),

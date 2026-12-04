@@ -36,19 +36,19 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate, Revision};
-use matplotlib_gx_core::render::RenderImage as ProductImage;
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate, Revision};
+use plotq_core::render::RenderImage as ProductImage;
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineError, LineInstancing, LineJoin, LinePreparer, LineRenderRequest,
     LineView, PrepareLimits,
 };
-use matplotlib_gx_core::render::{
+use plotq_core::render::{
     Antialiasing, DepthFrameReport, OffscreenRenderer, RenderError, RendererConfig, RendererInfo,
     StorageStrategy,
 };
-use matplotlib_gx_core::render::core::memory::upload::{UploadSource, UploadTraceEntry};
+use plotq_core::render::core::memory::upload::{UploadSource, UploadTraceEntry};
 use serde::Serialize;
 
 use batch::{
@@ -1820,7 +1820,7 @@ fn identity_from_experiment_size(
 fn shader_hash(arm: Arm) -> String {
     if arm.is_product() {
         sha256_hex(include_bytes!(
-            "../../../src-core/gx-engine/src/render/line/instanced.wgsl"
+            "../../../src-core/plotq-core/src/render/line/instanced.wgsl"
         ))
     } else {
         sha256_hex(include_bytes!("instanced.wgsl"))

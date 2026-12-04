@@ -15,13 +15,13 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::{
     distinct_buffers, resolve_pen_origin, total_glyphs, validate_specs, AxisTextPlacement,
     BatchState, ClipRect, GlyphonPlacement, NamedLabelPlacement, PreparedTextBatch, RegistryError,
     TextAreaSpec, TextBatchRequest, TextBatchStats, TextLabelId, TextLabelRegistry, TextLabelSpec,
     TextRenderError, TextRenderStats, TickHorizontalAlign, TickLabelPlacement, TickVerticalAlign,
 };
-use matplotlib_gx_core::text::{StyleKey, TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::text::{StyleKey, TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
@@ -48,7 +48,7 @@ fn service() -> TextService {
         .expect("fixture fonts must load")
 }
 
-fn shaped(text: &str, style: TextStyle) -> Arc<matplotlib_gx_core::text::ShapedText> {
+fn shaped(text: &str, style: TextStyle) -> Arc<plotq_core::text::ShapedText> {
     let mut svc = service();
     let (shaped, _status) = svc.measure_handle(text, style).expect("shapes");
     shaped
@@ -443,7 +443,7 @@ fn label_spec_clip_converts_to_flipped_bounds() {
         painter_rank: 0,
     };
     let area = spec.to_area_spec(TARGET_W, TARGET_H);
-    // One flip: GX top 100 from bottom becomes 380 from the top.
+    // One flip: PlotQ top 100 from bottom becomes 380 from the top.
     assert_eq!(area.bounds.left, 10);
     assert_eq!(area.bounds.top, TARGET_H as i32 - 100);
     assert_eq!(area.bounds.right, 30);

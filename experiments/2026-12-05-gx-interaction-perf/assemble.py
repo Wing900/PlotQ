@@ -26,12 +26,12 @@ def main():
     audit=read(OUT/'interaction-perf-e1-audit/audit.json')
     assert audit['status']=='PASS_E1_MATRIX_COUNTERS_AND_DIAGNOSTIC_PIXEL_PARITY'
     req['E0_E1_full_matrix']=audit
-    candidate=OUT/'interaction-perf-e5-candidate/matplotlib_gx-0.1.0-cp312-cp312-win_amd64.whl'
+    candidate=OUT/'interaction-perf-e5-candidate/plotq-0.1.0-cp312-cp312-win_amd64.whl'
     original=OUT/'interaction-perf-20261205-build/wheels'/candidate.name
     with zipfile.ZipFile(original) as a, zipfile.ZipFile(candidate) as b:
         assert set(a.namelist())==set(b.namelist())
         changed=[n for n in a.namelist() if a.read(n)!=b.read(n)]
-        assert sorted(changed)==sorted(['matplotlib_gx/frontend/axis_layout.py','matplotlib_gx-0.1.0.dist-info/RECORD'])
+        assert sorted(changed)==sorted(['plotq/frontend/axis_layout.py','plotq-0.1.0.dist-info/RECORD'])
     req['single_variable_candidate']=dict(changed_members=changed,base_sha256=sha(original),candidate_sha256=sha(candidate),native_identical=True,product_applied=False)
     a=read(OUT/'interaction-perf-oracle-A/results.json'); b=read(OUT/'interaction-perf-oracle-B/results.json')
     assert a==b and a['status']=='PASS' and len(a['rows'])==34

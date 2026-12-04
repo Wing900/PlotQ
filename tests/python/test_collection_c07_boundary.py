@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 import numpy as np
-from matplotlib_gx import _native
+from plotq import _native
 
 
 class CollectionBoundaryContracts(unittest.TestCase):

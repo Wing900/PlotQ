@@ -1,6 +1,6 @@
 //! Rect integration cases, part of the mandatory Figure hardware target.
 use super::*;
-use matplotlib_gx_core::render::chart::figure::{FigureFrameReceipt, FigureRect};
+use plotq_core::render::chart::figure::{FigureFrameReceipt, FigureRect};
 
 fn rect(bounds: [f64; 4], color: [f32; 4], clip: Option<ClipRect>) -> FigureItem {
     item(FigurePrimitive::Rect(FigureRect { bounds, color }), clip)

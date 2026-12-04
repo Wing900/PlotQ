@@ -1,7 +1,7 @@
 """Private Rust-owned image session boundary, real extension required."""
 import unittest
 import numpy as np
-from matplotlib_gx import _native
+from plotq import _native
 
 
 def config():

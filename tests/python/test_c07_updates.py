@@ -1,4 +1,4 @@
-"""Official-reference contracts, not GX binding acceptance tests."""
+"""Official-reference contracts, not PlotQ binding acceptance tests."""
 import json
 import unittest
 from unittest.mock import patch

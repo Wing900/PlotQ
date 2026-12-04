@@ -77,7 +77,7 @@ GPU 顶点计算、图元组装、存储读取等具体子阶段尚未用硬件�
 ## 复现与证据
 
 [对比控制器](../tools/interactive_agg_compare.py)、[Rust 工作进程](../playground/examples/interactive_perf.rs)、
-[CPU/尺寸/Timestamp 诊断](../tools/gx_interactive_diagnose.py)。
+[CPU/尺寸/Timestamp 诊断](../tools/plotq_interactive_diagnose.py)。
 
 ```powershell
 $env:CARGO_TARGET_DIR='C:\Windows\Temp\gx-clean-verify-cargo'
@@ -141,7 +141,7 @@ RGB 平均绝对差为 0.141/255，任一色通道差超过 16/255 的像素占�
 GPU 内部细分到顶点指令、三角形组装和局部过绘的占比仍需硬件计数器，现有结果
 不支持给这些子项各报一个精确百分比。
 
-复现工具：[密集折线控制实验](../tools/gx_line_density_probe.py)。
+复现工具：[密集折线控制实验](../tools/plotq_line_density_probe.py)。
 证据：[禁用拐角诊断](agg-interactive-comparison-data/diagnostics-no-join/diagnostics.json)、
 [归约方法与画面误差](agg-interactive-comparison-data/diagnostics-density/density.json)、
 [原始曲线](agg-interactive-comparison-data/diagnostics-density/full.png)、

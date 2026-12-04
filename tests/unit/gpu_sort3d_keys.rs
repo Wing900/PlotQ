@@ -1,7 +1,7 @@
 //! Compare executed WGSL depth keys with pinned upstream f64 permutations.
 use std::{sync::mpsc, time::Duration};
 
-use matplotlib_gx_core::solve::camera3d::{Camera3dRequest, Projection3d, solve_camera3d};
+use plotq_core::solve::camera3d::{Camera3dRequest, Projection3d, solve_camera3d};
 use wgpu::util::DeviceExt;
 
 const CASES: &str = include_str!("../fixtures/c09-sort3d/depth_probe.tsv");

@@ -7,7 +7,7 @@ edition = "2024"
 publish = false
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["experimental-composite"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["experimental-composite"] }
 wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"] }
 
 [lints.rust]

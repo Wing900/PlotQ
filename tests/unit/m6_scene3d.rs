@@ -1,6 +1,6 @@
 //! Real sample1/4 managed-scene depth, overlay and transaction contracts.
 #![allow(clippy::unwrap_used, clippy::expect_used)]
-use matplotlib_gx_core::{
+use plotq_core::{
     render::{
         Antialiasing, Mesh3dVertex, OffscreenRenderer, RendererConfig, Scatter3dPoint,
         backends::scene3d::{Scene3d, Scene3dChange, Scene3dFrame},

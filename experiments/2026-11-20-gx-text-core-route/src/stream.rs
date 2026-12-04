@@ -100,8 +100,8 @@ fn b3_pen(index: usize, frame: u32) -> (f64, f64) {
 fn build_frame(
     arm: StreamArm,
     atlas: &mut crate::shared::MaskAtlas,
-    service: &mut matplotlib_gx_core::text::TextService,
-    shaped: &[(usize, std::sync::Arc<matplotlib_gx_core::text::ShapedText>)],
+    service: &mut plotq_core::text::TextService,
+    shaped: &[(usize, std::sync::Arc<plotq_core::text::ShapedText>)],
     frame: u32,
     target: (u32, u32),
 ) -> Result<(usize, usize), String> {
@@ -110,7 +110,7 @@ fn build_frame(
     // with `clip: None` for this scene (the product passes `None` too).
     let mut tuples: Vec<(
         u32,
-        &matplotlib_gx_core::text::ShapedText,
+        &plotq_core::text::ShapedText,
         f64,
         f64,
         [u8; 4],
@@ -147,7 +147,7 @@ fn build_frame(
 fn run_arm(
     arm: StreamArm,
     run: u32,
-    service: &mut matplotlib_gx_core::text::TextService,
+    service: &mut plotq_core::text::TextService,
     rows: &mut Vec<FrameRow>,
 ) -> Result<ArmSummary, String> {
     let style = crate::fixtures::scene_style();

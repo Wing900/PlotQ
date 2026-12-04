@@ -31,12 +31,12 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::resident::{OverlayLabel, ResidentText};
+use plotq_core::render::primitives::text::{
     GlyphonPlacement, TextBatchRequest, TextLabelId, TextLabelSpec,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig, TARGET_FORMAT};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
@@ -62,7 +62,7 @@ fn service() -> TextService {
 
 const WIDTH: u32 = 192;
 const HEIGHT: u32 = 192;
-/// Where both routes place the label, in GX bottom-left pixels.
+/// Where both routes place the label, in PlotQ bottom-left pixels.
 const PEN_X: f64 = 60.0;
 const BASELINE_Y: f64 = 60.0;
 
@@ -240,7 +240,7 @@ fn compare(a: &[u8], b: &[u8]) -> (usize, u8) {
 /// # The one allowed difference: antialiased edge rows
 ///
 /// glyphon snaps its quad to integer pixels (`pos: vec2<i32>` in its vertex
-/// shader) while the resident route keeps GX world coordinates in `f32`, so a
+/// shader) while the resident route keeps PlotQ world coordinates in `f32`, so a
 /// mask's first and last row can differ in partial coverage. That is boundary
 /// antialiasing of at most one row above and one below, not a placement error.
 /// The assertion therefore requires the ink **bounding box** to match exactly,
@@ -337,7 +337,7 @@ fn an_illegal_turn_is_refused_not_silently_unrotated() {
     assert!(
         matches!(
             error,
-            matplotlib_gx_core::render::primitives::text::resident::OverlayError::UnsupportedTurn {
+            plotq_core::render::primitives::text::resident::OverlayError::UnsupportedTurn {
                 slot: 0,
                 turn: 4
             }
@@ -571,7 +571,7 @@ fn the_product_path_is_measured_against_the_t3_reference() {
 // and diverges at every fractional one, so the sweep below has to include the
 // fractions that cross a bin boundary.
 
-/// Render `text` through T3 at an arbitrary GX pen position.
+/// Render `text` through T3 at an arbitrary PlotQ pen position.
 fn render_t3_at(service: &mut TextService, text: &str, pen_x: f64, baseline_y: f64) -> Vec<u8> {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,
@@ -636,7 +636,7 @@ fn render_t3_at(service: &mut TextService, text: &str, pen_x: f64, baseline_y: f
     renderer.readback().expect("readback").rgba
 }
 
-/// Render `text` through the resident overlay at an arbitrary GX pen position.
+/// Render `text` through the resident overlay at an arbitrary PlotQ pen position.
 fn render_resident_at(service: &mut TextService, text: &str, pen_x: f64, baseline_y: f64) -> Vec<u8> {
     let mut renderer = OffscreenRenderer::new(RendererConfig {
         width: WIDTH,

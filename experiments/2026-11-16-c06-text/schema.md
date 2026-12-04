@@ -20,7 +20,7 @@
 | italic | `false` | 本切片不使用斜体 |
 | wrap | `none` | 本切片不换行（reject 覆盖 `width` 以测试拒绝路径） |
 
-官方参考：本地只读源码 `../matplotlib/`，tag `v3.11.2`，commit `d3ca9172e39204ec242b90e8423e88d1a3000b2`。运行环境为 GX 根目录独立 `.venv-baseline/` 中的官方 Matplotlib 3.11.2 wheel，Agg backend。
+官方参考：本地只读源码 `../matplotlib/`，tag `v3.11.2`，commit `d3ca9172e39204ec242b90e8423e88d1a3000b2`。运行环境为 PlotQ 根目录独立 `.venv-baseline/` 中的官方 Matplotlib 3.11.2 wheel，Agg backend。
 
 ## 2. `scenes.json`
 
@@ -117,7 +117,7 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
     "notes": "thin adapter over text::TextService; no shaping math"
   },
   "product": {
-    "name": "matplotlib-gx-core",
+    "name": "plotq-core",
     "version": "0.1.0",
     "git_revision": null,
     "git_dirty": null,
@@ -215,7 +215,7 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
 - `metrics`：`advance_px` / `ink`（`null` 当无 ink）/ `ascent_px` / `descent_px` / `line_height_px` / `baseline_px` / `glyph_count`。
 - `ink_bounds`：`InkBounds` 或 `null`。与 `advance_px` 分开报告，避免把裁剪与笔位移混淆。
 
-值为物理像素，GX display space（左下原点，+Y up）。adapter 不做单位换算。
+值为物理像素，PlotQ display space（左下原点，+Y up）。adapter 不做单位换算。
 
 ## 4. 拒绝类别
 
@@ -266,18 +266,18 @@ rejections     : [{ "id": "...", "category": "...", "detail": "..." }, ...]
 
 2026-11-17 实测：23 场景中 3 `MATCH`、20 `REVIEW_REQUIRED`、0 `DIFF`、0 `FAIL_STRUCTURE`；137 条残留 diff 全部为 ink，绝对值 0.50–1.65 px（中位数 0.75）。非 ink 字段全部一致。
 
-### oracle 的独立测量与 GX 约定
+### oracle 的独立测量与 PlotQ 约定
 
 oracle 输出分成两块，不能混为一谈：
 
 | 块 | 字段 | 来源 |
 |---|---|---|
 | `independent` | `advance_px`、`ink_height_px`、`ink_descent_px`、`pen_y_px`、`glyph_pen_y_px`、`ink_bounds`、`control_hull_excess_px` | Matplotlib 自身报告：Agg 测量路径、`get_glyphs_with_font` 的真实笔原点、含三次与二次 Bezier 极值的精确轮廓包围盒 |
-| `gx_convention` | `ascent_px`、`descent_px`、`line_height_px`、`baseline_px`、`line_y_px`、`ascent_em`、`descent_em` | 字体 `hhea` 表经 cosmic-text `LayoutRun` 公式推导，即 GX 的行盒规则 |
+| `gx_convention` | `ascent_px`、`descent_px`、`line_height_px`、`baseline_px`、`line_y_px`、`ascent_em`、`descent_em` | 字体 `hhea` 表经 cosmic-text `LayoutRun` 公式推导，即 PlotQ 的行盒规则 |
 
-`glyphs[*].y` 是 GX 的 baseline 相对位置，因此含 `gx_convention.line_y_px`；每个字形的真实笔原点在 `independent.glyph_pen_y_px` 里单独记录，首个字形另见 `independent.pen_y_px`。
+`glyphs[*].y` 是 PlotQ 的 baseline 相对位置，因此含 `gx_convention.line_y_px`；每个字形的真实笔原点在 `independent.glyph_pen_y_px` 里单独记录，首个字形另见 `independent.pen_y_px`。
 
-`gx_convention` 一致只证明共同约定被复现，不构成“Matplotlib 的实际布局与 GX 一致”的独立证据。
+`gx_convention` 一致只证明共同约定被复现，不构成“Matplotlib 的实际布局与 PlotQ 一致”的独立证据。
 
 每个 label 还带 `face_identity`（实际解析到的文件、其 SHA-256、声明值、是否一致）与 `face_sha_matches`；任一 label 的文件与声明不符时 oracle 以 exit 4 失败，比较器也会记 `FAIL_STRUCTURE`。
 
@@ -303,7 +303,7 @@ REVIEW_REQUIRED 仅有警告；ink 超容差属于此类，数值仍记录在 di
 
 ## 8. 出处
 
-- `src-core/gx-engine/src/text/`：`TextService`、`ShapedText`、`TextMetrics`、`FontManifest`、`ShapeCache`、`RasterCache`。
+- `src-core/plotq-core/src/text/`：`TextService`、`ShapedText`、`TextMetrics`、`FontManifest`、`ShapeCache`、`RasterCache`。
 - `tests/fixtures/gx-t1-text/manifest.json`：锁定字体清单（DejaVu Sans + SimHei）。
 - `../matplotlib/lib/matplotlib/text.py`：`Text.get_window_extent()`、`TextPath`。
 - `../matplotlib/lib/matplotlib/_ft2font.pyi`：FreeType face/metrics 接口。

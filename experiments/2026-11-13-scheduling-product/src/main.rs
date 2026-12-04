@@ -1,6 +1,6 @@
 ﻿//! Round-3 product verification driver.
 //!
-//! Builds against the live product tree (`src-core/gx-engine`), never a frozen
+//! Builds against the live product tree (`src-core/plotq-core`), never a frozen
 //! copy. It reads the frozen `gx.scheduling.workload/1` inputs and writes
 //! `gx.scheduling.result/1` extended with the arm, requested strategy and
 //! resource mode actually exercised.
@@ -28,17 +28,17 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
-use matplotlib_gx_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
-use matplotlib_gx_core::render::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::composite::{Background, FrameReport, LayerPaint, Paint, Srgba8};
+use plotq_core::render::primitives::stroke::{LineCap, LineDash, LineJoin};
+use plotq_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RenderImage,
     RendererConfig, counters,
 };
 #[cfg(feature = "arena")]
-use matplotlib_gx_core::render::StorageStrategy;
+use plotq_core::render::StorageStrategy;
 use serde::Deserialize;
 use serde_json::json;
 
@@ -719,8 +719,8 @@ fn read_image(
 /// verification failure rather than a quietly different measurement.
 #[cfg(feature = "depth")]
 mod depth_arm {
-    use matplotlib_gx_core::draw::frame::FrameSlot;
-    use matplotlib_gx_core::render::{
+    use plotq_core::draw::frame::FrameSlot;
+    use plotq_core::render::{
         DepthFrameReport, LineRenderRequest, OffscreenRenderer, RenderImage, TransparentRoute,
         TransparentStrategy,
     };

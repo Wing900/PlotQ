@@ -1,10 +1,10 @@
-"""Standard bar/barh via GX, explicit RGBA readback to PNG."""
+"""Standard bar/barh via PlotQ, explicit RGBA readback to PNG."""
 import argparse
 import json
 from pathlib import Path
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend', force=True)
+matplotlib.use('module://plotq.frontend.backend', force=True)
 from matplotlib import pyplot as plt
 from PIL import Image
 
@@ -41,9 +41,9 @@ def main():
     plt.close(fig)
     evidence['closed'] = canvas._gx_renderer.stats()['closed']
     (args.output/'evidence.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
-    (args.output/'index.html').write_text('<meta charset="utf-8"><title>GX standard bars</title>'
+    (args.output/'index.html').write_text('<meta charset="utf-8"><title>PlotQ standard bars</title>'
         '<style>body{font:18px sans-serif;background:#eee}img{max-width:100%}</style>'
-        '<h1>GX standard bar / barh</h1><h2>First</h2><img src="first.png">'
+        '<h1>PlotQ standard bar / barh</h1><h2>First</h2><img src="first.png">'
         '<h2>Updated height / width / color</h2><img src="updated.png">', encoding='utf-8')
     print(json.dumps(evidence, indent=2))
 

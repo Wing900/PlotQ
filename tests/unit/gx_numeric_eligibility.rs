@@ -7,7 +7,7 @@
 
 #![allow(clippy::expect_used, clippy::unwrap_used)]
 
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     MAX_FAST_GLYPHS, NumericEligibility, NumericRefusal, ShapeCacheStatus, ShapedText, TextStyle,
     TextWrap, numeric_eligibility,
 };
@@ -177,7 +177,7 @@ fn refusal_names_are_stable() {
 // glyph ids, same pen positions, same advances, same metrics. A mismatch here
 // means a numeric tick label would drift from every other label.
 
-use matplotlib_gx_core::text::{FontManifest, TextLimits, TextService};
+use plotq_core::text::{FontManifest, TextLimits, TextService};
 
 fn fixture_service() -> TextService {
     TextService::new(&manifest::latin_and_han(), TextLimits::default()).expect("fixture fonts")
@@ -431,12 +431,12 @@ fn a_font_revision_change_invalidates_a_fast_path_entry() {
     let mut service = fixture_service();
     let first = service.measure("42", style()).expect("measure");
     assert!(
-        matches!(first.status, matplotlib_gx_core::text::ShapeCacheStatus::Miss),
+        matches!(first.status, plotq_core::text::ShapeCacheStatus::Miss),
         "the first measure is a miss"
     );
     let again = service.measure("42", style()).expect("measure");
     assert!(
-        matches!(again.status, matplotlib_gx_core::text::ShapeCacheStatus::Hit),
+        matches!(again.status, plotq_core::text::ShapeCacheStatus::Hit),
         "the same label is a hit, so the fast path entry really was cached"
     );
     // The revision is part of the cache key. It is derived from the manifest,
@@ -541,10 +541,10 @@ fn a_thousand_and_five_thousand_numeric_labels_report_their_cost() {
         // the cache capacity the batch thrashes, and the second pass re-shapes
         // everything. That is a real budget observation, reported rather than
         // asserted away — see the note in `integration-status.md` §I5.
-        if count > matplotlib_gx_core::text::DEFAULT_SHAPE_CAPACITY {
+        if count > plotq_core::text::DEFAULT_SHAPE_CAPACITY {
             println!(
                 "C1 note: {count} labels exceed DEFAULT_SHAPE_CAPACITY={}, so the second                  pass thrashes instead of hitting",
-                matplotlib_gx_core::text::DEFAULT_SHAPE_CAPACITY
+                plotq_core::text::DEFAULT_SHAPE_CAPACITY
             );
         } else {
             assert!(
@@ -611,7 +611,7 @@ fn the_fast_path_reads_each_glyphs_own_advance() {
     // A wider glyph in the same face must produce a larger step.
     let wide = service.measure("8888", style()).expect("measure wide");
     let narrow = service.measure("1111", style()).expect("measure narrow");
-    let step = |layout: &matplotlib_gx_core::text::LayoutOutput, index: usize| -> f64 {
+    let step = |layout: &plotq_core::text::LayoutOutput, index: usize| -> f64 {
         layout.shaped.glyphs[index].x
     };
     // Whatever the face does, the *positions* must come from the per-glyph
@@ -643,7 +643,7 @@ fn a_different_face_key_invalidates_the_fast_path_entry() {
     let first = service.measure("42", style()).expect("measure");
     assert!(matches!(
         first.status,
-        matplotlib_gx_core::text::ShapeCacheStatus::Miss
+        plotq_core::text::ShapeCacheStatus::Miss
     ));
 
     // Same text, different weight: a different face, so a different entry.
@@ -653,7 +653,7 @@ fn a_different_face_key_invalidates_the_fast_path_entry() {
     assert!(
         matches!(
             heavy_layout.status,
-            matplotlib_gx_core::text::ShapeCacheStatus::Miss
+            plotq_core::text::ShapeCacheStatus::Miss
         ),
         "a different weight is a cache miss, not a reused entry"
     );
@@ -662,9 +662,9 @@ fn a_different_face_key_invalidates_the_fast_path_entry() {
     let again = service.measure("42", style()).expect("measure");
     assert!(matches!(
         again.status,
-        matplotlib_gx_core::text::ShapeCacheStatus::Hit
+        plotq_core::text::ShapeCacheStatus::Hit
     ));
-    let ids = |layout: &matplotlib_gx_core::text::LayoutOutput| -> Vec<u16> {
+    let ids = |layout: &plotq_core::text::LayoutOutput| -> Vec<u16> {
         layout.shaped.glyphs.iter().map(|g| g.glyph_id).collect()
     };
     assert_eq!(

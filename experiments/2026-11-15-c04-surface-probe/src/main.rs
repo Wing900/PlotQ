@@ -1,7 +1,7 @@
 //! Bounded Surface lifecycle probe. No CPU pixel readback and no speed claims.
 mod scene;
 mod steps;
-use matplotlib_gx_core::{
+use plotq_core::{
     model::Line2D,
     render::{Antialiasing, LineInstancing, RendererConfig, StorageStrategy, SurfaceRenderer},
 };
@@ -35,7 +35,7 @@ impl ApplicationHandler for App {
             let window = Arc::new(
                 event_loop.create_window(
                     Window::default_attributes()
-                        .with_title("GX C04 Surface lifecycle probe")
+                        .with_title("PlotQ C04 Surface lifecycle probe")
                         .with_visible(self.visible)
                         .with_inner_size(winit::dpi::PhysicalSize::new(320, 240)),
                 )?,

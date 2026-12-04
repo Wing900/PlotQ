@@ -2,7 +2,7 @@
 import unittest
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend',force=True)
+matplotlib.use('module://plotq.frontend.backend',force=True)
 from matplotlib import pyplot as plt
 from matplotlib.patches import Polygon
 from matplotlib.collections import LineCollection
@@ -24,7 +24,7 @@ class AlphaContracts(unittest.TestCase):
 
     def test_curved_outline_alpha_retention_and_native_atomic_style(self):
         from matplotlib.patches import Circle
-        from matplotlib_gx import _native
+        from plotq import _native
         fig,ax=self.figure();circle=Circle((.5,.5),.3,facecolor='none',edgecolor=(1,0,0,.5),linewidth=10)
         ax.add_patch(circle);fig.canvas.draw();self.color(fig,ax,(.5,.8),blend((1,0,0),.5))
         before=[s.stats()['accepted_data_bytes']for s in(fig.canvas._gx_session,fig.canvas._gx_fills)]

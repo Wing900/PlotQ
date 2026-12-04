@@ -11,9 +11,9 @@ use std::time::Duration;
 #[path = "scheduling/product_regressions.rs"]
 mod product_regressions;
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::{
     Antialiasing, DepthUnsupported, LineRenderRequest, LineView, OffscreenRenderer, RenderError,
     RendererConfig, StorageStrategy,
 };

@@ -14,14 +14,14 @@ use std::io::Write;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, Origin, TexelRect,
 };
-use matplotlib_gx_core::render::primitives::marker::{
+use plotq_core::render::primitives::marker::{
     MarkerColor, MarkerDraw, MarkerGeometry, MarkerShape, MarkerStyle,
 };
-use matplotlib_gx_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
+use plotq_core::solve::LinearTransform;
 
 use crate::gx;
 use crate::json::Value;
@@ -205,7 +205,7 @@ fn replay_markers(
     order: &str,
     raw: &mut std::fs::File,
 ) -> Result<usize, String> {
-    let mut markers = matplotlib_gx_core::render::primitives::marker::MarkerScene::new();
+    let mut markers = plotq_core::render::primitives::marker::MarkerScene::new();
     let handle = markers
         .insert(
             scene.offsets.clone(),

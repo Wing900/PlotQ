@@ -5,7 +5,7 @@ use super::{
 };
 use crate::resources::ProbeSpec;
 use crate::resources::types::ScenarioRecord;
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{Line2D, LineData, LineId, LineUpdate, Path2D, PathId, PathUpdate},
     render::{
         RendererConfig,

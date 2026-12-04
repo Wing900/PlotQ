@@ -1,6 +1,6 @@
 # C04 统一验收与交接
 
-本入口验证当前 C04 切片：顺序、裁剪、透明合成、Surface 生命周期、共享资源和配对完成时间。它不代表填充、文字、Python API 或完整 Matplotlib 兼容验收。实现位于 `tools/gx-acceptance/src/c04/`，标准为 `acceptance/standards/c04-frame-v1.json`。
+本入口验证当前 C04 切片：顺序、裁剪、透明合成、Surface 生命周期、共享资源和配对完成时间。它不代表填充、文字、Python API 或完整 Matplotlib 兼容验收。实现位于 `tools/plotq-acceptance/src/c04/`，标准为 `acceptance/standards/c04-frame-v1.json`。
 
 ## 使用方式
 

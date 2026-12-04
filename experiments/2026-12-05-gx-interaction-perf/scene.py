@@ -37,7 +37,7 @@ def create_scene(n, style):
         colors = np.column_stack((rng.uniform(.1,.5,n),rng.uniform(.3,.7,n),rng.uniform(.5,.9,n),np.ones(n)))
         sizes = rng.uniform(4,16,n)
     fig, ax = plt.subplots(figsize=(9.6,7.2),dpi=100)
-    ax.set(xlim=(0,1),ylim=(0,1),title='GX interaction performance: static background')
+    ax.set(xlim=(0,1),ylim=(0,1),title='PlotQ interaction performance: static background')
     ax.set_autoscale_on(False)
     bg = ax.scatter(points[:,0],points[:,1],s=sizes,c=colors,edgecolors='none')
     control = ax.scatter([.82],[.5],s=64,c='red',edgecolors='none',zorder=5)

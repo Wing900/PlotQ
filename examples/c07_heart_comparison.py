@@ -1,4 +1,4 @@
-"""Controlled GX / official Agg heart rasterization comparison."""
+"""Controlled PlotQ / official Agg heart rasterization comparison."""
 import argparse
 from pathlib import Path
 import json
@@ -10,7 +10,7 @@ parser.add_argument('--dpi', type=int, required=True)
 parser.add_argument('--output', type=Path, default=Path('output/c07-closure/heart-comparison'))
 args = parser.parse_args()
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend' if args.backend == 'gx' else 'Agg')
+matplotlib.use('module://plotq.frontend.backend' if args.backend == 'gx' else 'Agg')
 from matplotlib import pyplot as plt
 import numpy as np
 from PIL import Image
@@ -28,7 +28,7 @@ for scale, color in [(1., '#ff527e'),(.84,'#ff995e'),(.68,'#ffd76a'),(.52,'#74e6
 ax.set_xlim(-20,20)
 ax.set_ylim(-21,18)
 ax.set_axis_off()
-ax.set_title('GX!',color='white',fontsize=26,pad=16)
+ax.set_title('PlotQ!',color='white',fontsize=26,pad=16)
 ax.text(0,-19.4,'GPU',color='#b9c9eb',ha='center',fontsize=11)
 try:
     start=time.perf_counter()

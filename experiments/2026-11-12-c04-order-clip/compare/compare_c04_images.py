@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the GX C04 candidates with the official Agg references.
+"""Compare the PlotQ C04 candidates with the official Agg references.
 
 Inputs, all inside one run directory created by the reference entry:
 
@@ -243,7 +243,7 @@ def main(argv: list[str]) -> int:
             "schema": "gx.c04.order_clip.comparison/1",
             "status": "NOT_RUN",
             "missing": missing,
-            "note": "No comparison was attempted. Run the reference entry and the GX driver first.",
+            "note": "No comparison was attempted. Run the reference entry and the PlotQ driver first.",
             "thresholds": None,
         }
         write_new_json(run / "comparison.json", record)
@@ -287,7 +287,7 @@ def main(argv: list[str]) -> int:
                 {
                     "scene": scene["name"],
                     "status": "NOT_APPLICABLE",
-                    "note": "logical-only scene; the GX driver records typed rejections in "
+                    "note": "logical-only scene; the PlotQ driver records typed rejections in "
                     "candidate/logical/<scene>.json and Agg has no equivalent input",
                 }
             )
@@ -457,7 +457,7 @@ def main(argv: list[str]) -> int:
     comparison = {
         "schema": "gx.c04.order_clip.comparison/1",
         "status": status,
-        "scope": "GX C04 ordered clipped frames versus locked official Matplotlib 3.11.2/Agg",
+        "scope": "PlotQ C04 ordered clipped frames versus locked official Matplotlib 3.11.2/Agg",
         "thresholds": None,
         "note": "No image threshold is frozen. Clean frames stay REVIEW_REQUIRED; identity, "
         "dimension, declared ROI and scene-sensitivity failures are FAIL; a frame without both "
@@ -492,7 +492,7 @@ def _markdown(comparison: dict, reference_run: dict) -> str:
         "- Thresholds: none frozen",
         f"- Reference: Matplotlib {identity.get('matplotlib_version')} / {identity.get('backend')}",
         f"- Matplotlib file: `{identity.get('matplotlib_file')}`",
-        "- Candidate: GX offscreen `draw_frame_ordered`, MSAA 4x",
+        "- Candidate: PlotQ offscreen `draw_frame_ordered`, MSAA 4x",
         f"- Scenes sha256: `{comparison['scenes_sha256']}`",
         "",
         "| scene/frame | status | MAE | RMSE | max | changed | SSIM |",

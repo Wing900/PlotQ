@@ -26,7 +26,7 @@ image/benchmark 执行支持 `gpu-line-v1/v2`、`gpu-line-round-v1/v2`、`gpu-li
 
 ## 当前未完成的判定条件
 
-2026-11-12 的接缝修复（末段曲线回起点的 join、退化闭合 run 的 cap 端点）改动了 `render/line` 的源码身份，并已有对应测试：`cargo test -p matplotlib-gx-core --features gpu --lib` 为 54 passed / 5 ignored，`gpu_curve_contract`（`GX_GPU_TESTS=1`）为 23 passed / 0 failed。两个 profile 已按新源码重跑：`output/2026-11-12/100431-accept-close-seam-fix-final/` 为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，二者的 `evidence_source` 都是 `same_source_content`。`000600`（曲线）与 `084902`（闭合路径，含 33 帧图像 PASS）仍只作为修复前的历史证据；两条修复后运行的性能与曲线图像阈值仍未冻结，C03 不因重跑而闭环。
+2026-11-12 的接缝修复（末段曲线回起点的 join、退化闭合 run 的 cap 端点）改动了 `render/line` 的源码身份，并已有对应测试：`cargo test -p plotq-core --features gpu --lib` 为 54 passed / 5 ignored，`gpu_curve_contract`（`GX_GPU_TESTS=1`）为 23 passed / 0 failed。两个 profile 已按新源码重跑：`output/2026-11-12/100431-accept-close-seam-fix-final/` 为工程/语义/图像 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，二者的 `evidence_source` 都是 `same_source_content`。`000600`（曲线）与 `084902`（闭合路径，含 33 帧图像 PASS）仍只作为修复前的历史证据；两条修复后运行的性能与曲线图像阈值仍未冻结，C03 不因重跑而闭环。
 
 各 profile 共用 schema_version 1。`gpu-line-close-v1` 已冻结 `baseline_manifest`、`thresholds_calibrated: true` 与五项图像阈值（含 `min_ssim`）；其余 profile 的 `baseline_manifest` 仍为 null、`thresholds_calibrated` 为 false，图像阈值和性能目标为 null，内存预算未冻结。图像 Baseline 比对与 SSIM 重算已实现（仅闭合路径 profile 启用）；资源 runner NOT_RUN。缺失证据、空阈值、缺参考图集均不能解释为默认通过。
 
@@ -43,7 +43,7 @@ image/benchmark 执行支持 `gpu-line-v1/v2`、`gpu-line-round-v1/v2`、`gpu-li
 - `schema_version`：当前固定为 1。
 - `id` / `scope`：标准身份和可解释范围；输出保留原文。
 - `required_gates`：本 profile 必需的闸门。不能把可运行的子集替代整个列表。
-- `fixture_root`：相对 GX 项目根的中立输入目录；无场景 profile 为 null。运行器从该目录读取输入，无需访问历史 output。
+- `fixture_root`：相对 PlotQ 项目根的中立输入目录；无场景 profile 为 null。运行器从该目录读取输入，无需访问历史 output。
 - `expected_renderer`：GPU 标准固定为 wgpu；仅工程标准为 null。
 - `baseline_manifest`：审核冻结的参考清单路径；当前缺失，后续须单独审核。
 - `thresholds_calibrated`：只有图像/性能口径与对应规则完成评审才可修订为 true，禁止根据一次候选结果自动置位。

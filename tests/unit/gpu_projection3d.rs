@@ -2,7 +2,7 @@
 
 use std::{sync::mpsc, time::Duration};
 
-use matplotlib_gx_core::{
+use plotq_core::{
     render::projection3d::{EDGE_BYTES, ProjectionError, ProjectionPipeline, ResidentSegments},
     solve::camera3d::{Camera3d, Camera3dRequest, Projection3d, solve_camera3d},
 };
@@ -146,7 +146,7 @@ fn anchored_rotation_and_homogeneous_clipping_on_dx12() {
 #[test]
 #[ignore = "explicit hardware DX12 execution and pixel readback"]
 fn projected_stroke_keeps_join_and_does_not_bridge_breaks() {
-    use matplotlib_gx_core::render::primitives::stroke::{
+    use plotq_core::render::primitives::stroke::{
         LineAppearance, LineTargetInfo,
         projected3d::{ProjectedStroke3d, Stroke3dPipeline, Stroke3dStyle},
     };
@@ -337,7 +337,7 @@ fn projected_stroke_keeps_join_and_does_not_bridge_breaks() {
 #[test]
 #[ignore = "explicit hardware DX12 execution and offscreen readback"]
 fn offscreen_line3d_lifecycle_and_resolve() {
-    use matplotlib_gx_core::render::{
+    use plotq_core::render::{
         Antialiasing, OffscreenRenderer, RendererConfig,
         primitives::stroke::{LineAppearance, projected3d::Stroke3dStyle},
     };

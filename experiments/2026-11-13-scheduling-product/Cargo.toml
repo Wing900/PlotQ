@@ -12,7 +12,7 @@ publish = false
 [features]
 # Enables the depth arms. The product feature `experimental-depth` now exists,
 # so this forwards to it. A default build keeps the two control arms only.
-depth = ["matplotlib-gx-core/experimental-depth"]
+depth = ["plotq-core/experimental-depth"]
 # Enables the arena arms. Deliberately empty: `RendererConfig.storage` is the
 # product-side switch, so this flag only turns on the driver's use of it.
 arena = []
@@ -28,7 +28,7 @@ name = "scheduling-surface-smoke"
 path = "src/surface_smoke.rs"
 
 [dependencies]
-matplotlib-gx-core = { path = "../../src-core/gx-engine", features = ["gpu", "experimental-composite"] }
+plotq-core = { path = "../../src-core/plotq-core", features = ["gpu", "experimental-composite"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 winit = "=0.30.12"

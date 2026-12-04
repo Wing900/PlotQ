@@ -15,7 +15,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'examples'))
     import matplotlib
-    matplotlib.use('module://matplotlib_gx.frontend.backend')
+    matplotlib.use('module://plotq.frontend.backend')
     from matplotlib import pyplot as plt
     import numpy as np
     from PIL import ImageGrab
@@ -41,7 +41,7 @@ def main():
             # An initial physical/logical size mixup enlarges text relative to
             # panels and clips the example's instructions on scaled monitors.
             np.testing.assert_allclose(figure.get_size_inches(), (12, 7.2), atol=.01)
-            title = 'GX M4 gallery acceptance ' + name
+            title = 'PlotQ M4 gallery acceptance ' + name
             canvas.manager.set_window_title(title)
             hwnd = user.FindWindowW(None, title)
             assert hwnd

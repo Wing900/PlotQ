@@ -1,5 +1,5 @@
 //! Complete chart through the product layout and ordered frame APIs.
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::frame::{FrameSlot, FrameTarget},
     model::{Line2D, LineData, LineId, LineStyle},
     render::chart::{ChartTextAdapter, ChartTextStyle, ChartTextStyles},
@@ -70,7 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         axes,
         AxisText {
             axis_name: "Time".into(),
-            title: "GX product chart".into(),
+            title: "PlotQ product chart".into(),
         },
         AxisText {
             axis_name: "Amplitude".into(),

@@ -8,7 +8,7 @@
 
 use std::collections::BTreeMap;
 
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::solve::axes::{
     AxesRequest, AxesSolution, AxisSolution, HorizontalAlign, TickDirection, VerticalAlign,
 };
 use serde::Serialize;

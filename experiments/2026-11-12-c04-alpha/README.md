@@ -22,7 +22,7 @@ transparent_background export=64x48 max_alpha=128 alpha_zero_pixels=2448
 renderer_replaced export=128x96
 ```
 
-Source: `src-core/gx-engine/src/render/composite/frame/`. It reuses existing GPU
+Source: `src-core/plotq-core/src/render/composite/frame/`. It reuses existing GPU
 stroke geometry and accumulates each artist once into a single-sample encoded
 scene. Window presentation stays on the GPU; export requires explicit readback.
 The ordinary opaque renderer continues to reject transparent inputs.
@@ -38,7 +38,7 @@ the validation record（历史记录已归档：`reports/2026-11-12-c04-validati
 suite is green (377 passed / 0 failed / 6 ignored) after the nine failures were
 dispositioned. The post-compute/pre-submit abort/retry contract is covered by
 the ignored DX12 test in
-`src-core/gx-engine/src/render/offscreen/composite.rs`. The implementation
+`src-core/plotq-core/src/render/offscreen/composite.rs`. The implementation
 history is in
 this integration round（历史记录已归档：`reports/2026-11-12-c04-integration-ds.md`）. No
 image threshold, performance figure or RSS budget is approved here.

@@ -1,6 +1,6 @@
 //! Interactive thin-lens bench. All optical calculations live in this example.
 //! Run: cargo run --manifest-path playground/Cargo.toml --example optics --release
-use gx_app::*;
+use plotq::*;
 use sha2::{Digest, Sha256};
 
 const BACKGROUND: Color = Color::rgba(252, 249, 246, 255);
@@ -520,7 +520,7 @@ fn chinese_fonts() -> Result<FontManifest, AppError> {
 
 fn main() -> Result<(), AppError> {
     App::new(
-        "GX 光学实验台 | C 切换透镜 | +/- 调焦 | V 虚线 | R 复位",
+        "PlotQ 光学实验台 | C 切换透镜 | +/- 调焦 | V 虚线 | R 复位",
         1440,
         900,
     )

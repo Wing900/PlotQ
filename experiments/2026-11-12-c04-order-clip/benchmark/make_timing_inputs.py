@@ -2,7 +2,7 @@
 """Generate the frozen C04 composite paired-benchmark inputs.
 
 The two files are the *complete* workload: geometry, order and the two update
-states each frame alternates between. Both the GX candidate and the official
+states each frame alternates between. Both the PlotQ candidate and the official
 Agg baseline read the same file, so neither side derives state from the other.
 
 Usage:

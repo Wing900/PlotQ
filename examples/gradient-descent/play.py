@@ -1,4 +1,4 @@
-"""GX gradient descent playground. Run this file; close the window to quit."""
+"""PlotQ gradient descent playground. Run this file; close the window to quit."""
 from pathlib import Path
 import sys
 
@@ -6,10 +6,10 @@ ROOT = Path(__file__).resolve().parents[2]
 # Use the current validated Python frontend and the verified native extension.
 ARTIFACT = ROOT / 'output/layout-revalidation-candidate-v1/artifact'
 sys.path.insert(0, str(ARTIFACT))
-import matplotlib_gx
-matplotlib_gx.__path__.insert(0, str(ROOT / 'python/matplotlib_gx'))
+import plotq
+plotq.__path__.insert(0, str(ROOT / 'python/plotq'))
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend')
+matplotlib.use('module://plotq.frontend.backend')
 import numpy as np
 from matplotlib import pyplot as plt
 from matplotlib.patches import Rectangle
@@ -19,7 +19,7 @@ class Playground:
     def __init__(self):
         plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 10})
         self.fig = plt.figure(figsize=(12, 7.5), dpi=100, facecolor='#f6f8fc')
-        self.fig.canvas.manager.set_window_title('GX - Gradient descent playground')
+        self.fig.canvas.manager.set_window_title('PlotQ - Gradient descent playground')
         self.map = self.fig.add_axes([.075, .16, .48, .69], facecolor='white')
         self.loss = self.fig.add_axes([.64, .56, .31, .29], facecolor='white')
         self.controls = self.fig.add_axes([.60, .12, .37, .34])
@@ -180,6 +180,6 @@ if __name__ == '__main__':
         Image.fromarray(np.asarray(app.fig.canvas.buffer_rgba())).save(Path(__file__).with_name('preview.png'))
         app.fig.show(); app.fig.canvas.start_event_loop(.3)
         plt.close(app.fig)
-        print('GX multi-axes gradient descent smoke passed', flush=True)
+        print('PlotQ multi-axes gradient descent smoke passed', flush=True)
     else:
         plt.show()

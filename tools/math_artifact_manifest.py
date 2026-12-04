@@ -48,7 +48,7 @@ def main():
                 continue
             checksum = digest(archive.read(name))
             manifest["wheel_members"][name] = checksum
-            if name.startswith("matplotlib_gx/") and name.endswith((".py", ".pyi")):
+            if name.startswith("plotq/") and name.endswith((".py", ".pyi")):
                 source = root / "python" / name
                 manifest["python_source_match"][name] = source.is_file() and digest(source.read_bytes()) == checksum
     manifest["logs"] = {str(p.relative_to(root)): digest(p.read_bytes())

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the GX arm against the Agg oracle and prove the comparison works.
+"""Compare the PlotQ arm against the Agg oracle and prove the comparison works.
 
 Metrics follow `experiments/primitive-spikes/marker/src/driver/compare.rs` so
 the vocabulary matches the earlier spikes:

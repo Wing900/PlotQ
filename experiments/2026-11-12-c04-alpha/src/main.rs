@@ -14,19 +14,19 @@
 
 use std::error::Error;
 
-use matplotlib_gx_core::draw::clip::{ClipOutcome, ClipTarget};
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::composite::{
+use plotq_core::draw::clip::{ClipOutcome, ClipTarget};
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::composite::{
     ArtistLayer, Background, CompositePlan, CoverageGeometry, FrameSchedule, GeometryKind,
     LayerPaint, Paint, SceneExportMode, SlotGeometry, Srgba8, export_straight_rgba,
     present_supported, ring_capacity_for,
 };
-use matplotlib_gx_core::render::coverage::{CoverageError, CoveragePipelines};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::render::coverage::{CoverageError, CoveragePipelines};
+use plotq_core::render::primitives::stroke::{
     LineAppearance, LineCap, LineDash, LineJoin, LineRenderRequest, LineView,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
 
 const RED: Srgba8 = Srgba8 {
     r: 214,
@@ -102,11 +102,11 @@ fn contract() -> Result<(), Box<dyn Error>> {
         None,
     ];
     let schedule = FrameSchedule::plan(&order, &plan, &sources, target)?;
-    let spec = matplotlib_gx_core::render::coverage::CoverageTargetSpec::new(
+    let spec = plotq_core::render::coverage::CoverageTargetSpec::new(
         96,
         64,
         4,
-        matplotlib_gx_core::render::coverage::CoverageFormat::R8Unorm,
+        plotq_core::render::coverage::CoverageFormat::R8Unorm,
     )?;
     let stats = schedule.stats(spec);
 
@@ -259,7 +259,7 @@ fn describe<T, E: std::fmt::Display>(result: Result<T, E>) -> String {
 }
 
 fn describe_image<E: std::fmt::Display>(
-    result: Result<matplotlib_gx_core::render::RenderImage, E>,
+    result: Result<plotq_core::render::RenderImage, E>,
 ) -> String {
     match result {
         Ok(image) => format!("{}x{}", image.width, image.height),

@@ -1,6 +1,6 @@
 """Explicit M0 offscreen measurement runner; never run during import.
 
-Run old/new GX in separate environments, with identical arguments. Agg is an
+Run old/new PlotQ in separate environments, with identical arguments. Agg is an
 explicit reference backend only. draw() endpoints differ and are labeled below.
 """
 import argparse
@@ -20,14 +20,14 @@ def main():
     parser.add_argument("--background-points", type=int, choices=(0, 100000), default=0)
     parser.add_argument("--positive-only", action="store_true",
                         help="paired old/new card excluding exact zero unsupported by old HEAD")
-    parser.add_argument("--window", action="store_true", help="measure the real GX FIFO Surface endpoint")
+    parser.add_argument("--window", action="store_true", help="measure the real PlotQ FIFO Surface endpoint")
     args = parser.parse_args()
     if args.window and args.backend != 'gx':
-        parser.error('--window requires GX')
+        parser.error('--window requires PlotQ')
     if args.output.exists():
         parser.error("output already exists; preserve previous raw measurements")
     import matplotlib
-    matplotlib.use("module://matplotlib_gx.frontend.backend" if args.backend == "gx" else "Agg")
+    matplotlib.use("module://plotq.frontend.backend" if args.backend == "gx" else "Agg")
     import numpy as np
     from matplotlib import pyplot as plt
     root = Path(__file__).resolve().parents[1]
@@ -47,7 +47,7 @@ def main():
         "rows": [], "status": "MEASURED_NOT_ACCEPTED",
     }
     if args.backend == "gx":
-        from matplotlib_gx import _native
+        from plotq import _native
         report["native_binary"] = str(Path(_native.__file__).resolve())
         report["native_sha256"] = hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest()
     if args.window:

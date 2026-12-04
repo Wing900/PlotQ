@@ -19,9 +19,9 @@
 //! an unsupported artist truncates the current batch, renders in place, and the
 //! next batch starts after it. Instance indices stay dense across both classes.
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::model::Line2D;
-use matplotlib_gx_core::render::primitives::stroke::LineCap;
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::model::Line2D;
+use plotq_core::render::primitives::stroke::LineCap;
 
 use crate::workload::Artist;
 
@@ -225,7 +225,7 @@ pub fn plan_commands(slots: &[Slot], merge: bool) -> Vec<Command> {
 #[cfg(test)]
 mod tests {
     use super::{Batch, Command, Legacy, Slot, SlotClass, plan_commands};
-    use matplotlib_gx_core::draw::clip::ClipRect;
+    use plotq_core::draw::clip::ClipRect;
 
     fn instanced(start: u32, clip: Option<ClipRect>) -> Slot {
         Slot {

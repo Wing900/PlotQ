@@ -42,13 +42,13 @@ PACKAGE_FILES = [
 # Product files the experiment mirrors. These are read-only in this experiment
 # and frozen; the hashes prove the mirror did not drift.
 PRODUCT_FILES = [
-    "src-core/gx-engine/src/render/line/prepare.rs",
-    "src-core/gx-engine/src/render/line/frame.rs",
-    "src-core/gx-engine/src/render/line/types.rs",
-    "src-core/gx-engine/src/render/line/dash/mod.rs",
-    "src-core/gx-engine/src/model/line/mod.rs",
-    "src-core/gx-engine/src/draw/clip/rect.rs",
-    "src-core/gx-engine/src/render/depth/select.rs",
+    "src-core/plotq-core/src/render/line/prepare.rs",
+    "src-core/plotq-core/src/render/line/frame.rs",
+    "src-core/plotq-core/src/render/line/types.rs",
+    "src-core/plotq-core/src/render/line/dash/mod.rs",
+    "src-core/plotq-core/src/model/line/mod.rs",
+    "src-core/plotq-core/src/draw/clip/rect.rs",
+    "src-core/plotq-core/src/render/depth/select.rs",
 ]
 
 

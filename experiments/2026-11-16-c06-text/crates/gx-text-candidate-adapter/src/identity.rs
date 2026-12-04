@@ -25,7 +25,7 @@ use crate::hash::sha256_hex;
 /// Product package version this adapter was compiled against.
 pub(crate) const PRODUCT_VERSION: &str = "0.1.0";
 /// Product package name.
-pub(crate) const PRODUCT_NAME: &str = "matplotlib-gx-core";
+pub(crate) const PRODUCT_NAME: &str = "plotq-core";
 /// Adapter package name.
 pub(crate) const ADAPTER_NAME: &str = "gx-text-candidate-adapter";
 /// Name of the explicit product subset hashed by this adapter.
@@ -34,17 +34,17 @@ pub(crate) const MANIFEST_SCOPE: &str = "c06_executed_subset";
 /// Files whose bytes define the executed product. A missing file is an error:
 /// a partial manifest would misrepresent the identity.
 const PRODUCT_FILES: [&str; 11] = [
-    "src-core/gx-engine/Cargo.toml",
-    "src-core/gx-engine/src/lib.rs",
-    "src-core/gx-engine/src/text/mod.rs",
-    "src-core/gx-engine/src/text/types.rs",
-    "src-core/gx-engine/src/text/service.rs",
-    "src-core/gx-engine/src/text/glyph.rs",
-    "src-core/gx-engine/src/text/metrics.rs",
-    "src-core/gx-engine/src/text/cache.rs",
-    "src-core/gx-engine/src/text/fonts.rs",
-    "src-core/gx-engine/src/text/raster.rs",
-    "src-core/gx-engine/src/text/error.rs",
+    "src-core/plotq-core/Cargo.toml",
+    "src-core/plotq-core/src/lib.rs",
+    "src-core/plotq-core/src/text/mod.rs",
+    "src-core/plotq-core/src/text/types.rs",
+    "src-core/plotq-core/src/text/service.rs",
+    "src-core/plotq-core/src/text/glyph.rs",
+    "src-core/plotq-core/src/text/metrics.rs",
+    "src-core/plotq-core/src/text/cache.rs",
+    "src-core/plotq-core/src/text/fonts.rs",
+    "src-core/plotq-core/src/text/raster.rs",
+    "src-core/plotq-core/src/text/error.rs",
 ];
 
 /// Files that make up this adapter.
@@ -184,7 +184,7 @@ impl AdapterOut {
 
 /// Hash every product source file and verify the manifest version.
 fn product_sources(repo_root: &Path) -> Result<BTreeMap<String, String>, String> {
-    let manifest = read(repo_root, "src-core/gx-engine/Cargo.toml")?;
+    let manifest = read(repo_root, "src-core/plotq-core/Cargo.toml")?;
     let manifest_text = String::from_utf8_lossy(&manifest);
     let version_line = format!("version = \"{PRODUCT_VERSION}\"");
     if !manifest_text.contains(&version_line) {

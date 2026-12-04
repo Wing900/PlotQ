@@ -27,11 +27,11 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::render::primitives::text::TextAreaSpec;
-use matplotlib_gx_core::render::{
+use plotq_core::render::primitives::text::TextAreaSpec;
+use plotq_core::render::{
     Antialiasing, CompletionTiming, OffscreenRenderer, RendererConfig, StorageStrategy,
 };
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     FontFaceRecord, FontManifest, FontRole, ShapedText, TextLimits, TextService,
 };
 use serde::Serialize;
@@ -359,8 +359,8 @@ fn apply_mode(scenario: &mut Scenario, mode: &str, frame: usize) -> Result<(), B
                     .collect();
                 let revision = line.revisions().commit;
                 line.commit(
-                    matplotlib_gx_core::model::LineUpdate::new(revision)
-                        .with_data(matplotlib_gx_core::model::LineData::from_points(points)),
+                    plotq_core::model::LineUpdate::new(revision)
+                        .with_data(plotq_core::model::LineData::from_points(points)),
                 )?;
             }
         }
@@ -775,7 +775,7 @@ fn workspace_root() -> Result<PathBuf, Box<dyn std::error::Error>> {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .ancestors()
         .skip(1)
-        .find(|path| path.join("src-core/gx-engine/Cargo.toml").is_file())
+        .find(|path| path.join("src-core/plotq-core/Cargo.toml").is_file())
         .map(Path::to_path_buf)
         .ok_or_else(|| "cannot locate workspace root".into())
 }

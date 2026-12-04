@@ -46,21 +46,21 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-use matplotlib_gx_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
-use matplotlib_gx_core::render::primitives::stroke::{
+use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+use plotq_core::model::{LineStyle, Path2D, PathCommand, PathData, PathId};
+use plotq_core::render::primitives::stroke::{
     CurveLimits, CurveRenderRequest, CurveTolerance, LineAppearance, LineView,
 };
-use matplotlib_gx_core::render::core::target::{ExportMode, FinalColorTarget, straight_rgba};
-use matplotlib_gx_core::render::primitives::text::TextAreaSpec;
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RenderImage, RendererConfig};
-use matplotlib_gx_core::solve::OffsetMode;
-use matplotlib_gx_core::solve::axes::layout::{AxisRoundWork, ServiceMeasurer, layout_once};
-use matplotlib_gx_core::solve::axes::{
+use plotq_core::render::core::target::{ExportMode, FinalColorTarget, straight_rgba};
+use plotq_core::render::primitives::text::TextAreaSpec;
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RenderImage, RendererConfig};
+use plotq_core::solve::OffsetMode;
+use plotq_core::solve::axes::layout::{AxisRoundWork, ServiceMeasurer, layout_once};
+use plotq_core::solve::axes::{
     AxesRect, AxesRequest, AxisConfig, AxisName, AxisRange, Canvas, LabelStyle, TickDirection,
     TickStyle,
 };
-use matplotlib_gx_core::text::{
+use plotq_core::text::{
     FontFaceRecord, FontManifest, FontRole, StyleKey, TextLimits, TextService, TextStyle, TextWrap,
 };
 mod png;
@@ -965,7 +965,7 @@ fn run_batch(
 fn collect_axis_specs(
     specs: &mut Vec<TextAreaSpec>,
     work: &AxisRoundWork,
-    visibility: &matplotlib_gx_core::solve::axes::layout::VisibilityMask,
+    visibility: &plotq_core::solve::axes::layout::VisibilityMask,
     measurer: &ServiceMeasurer<'_>,
     color: [u8; 4],
 ) {
@@ -979,7 +979,7 @@ fn collect_axis_specs(
         let Some(boxed) = work.label_boxes().get(index) else {
             continue;
         };
-        // The box is the label's ink extent in GX pixels, bottom-left origin.
+        // The box is the label's ink extent in PlotQ pixels, bottom-left origin.
         // glyphon anchors a text area at its top-left corner, and the box's
         // bottom edge (min_y) is where the glyph baseline sits, so that is the
         // height that flips into the glyphon top.
@@ -1149,7 +1149,7 @@ fn write_new_json(
 /// Encode one RGBA image as PNG bytes into a create-new file.
 fn write_png_new(
     path: &Path,
-    image: &matplotlib_gx_core::render::RenderImage,
+    image: &plotq_core::render::RenderImage,
 ) -> Result<(), Box<dyn std::error::Error>> {
     let mut png_bytes = Vec::new();
     png::encode_png_into(&mut png_bytes, image.width, image.height, &image.rgba)?;
@@ -1228,7 +1228,7 @@ fn content_tree_sha256() -> Result<(String, usize), Box<dyn std::error::Error>> 
     let manifest_dir = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let workspace = workspace_root()?;
     let roots = [
-        workspace.join("src-core/gx-engine/src"),
+        workspace.join("src-core/plotq-core/src"),
         manifest_dir.join("src"),
     ];
     let mut hasher = Sha256::new();
@@ -1265,7 +1265,7 @@ fn content_tree_sha256() -> Result<(String, usize), Box<dyn std::error::Error>> 
     for input in [
         workspace.join("Cargo.lock"),
         workspace.join("Cargo.toml"),
-        workspace.join("src-core/gx-engine/Cargo.toml"),
+        workspace.join("src-core/plotq-core/Cargo.toml"),
         manifest_dir.join("Cargo.toml"),
     ] {
         let relative = input
@@ -1447,7 +1447,7 @@ fn run_transparency_scene(
         italic: false,
         wrap: TextWrap::None,
     };
-    let text = "GX 閫忔槑鏂囧瓧楠岃瘉";
+    let text = "PlotQ 閫忔槑鏂囧瓧楠岃瘉";
     let (shaped, _) = service.measure_handle(text, label_style)?;
     let specs = vec![TextAreaSpec::from_top_left(
         shaped, 120.0, 200.0, HEIGHT, text_color,
@@ -1591,8 +1591,8 @@ fn out_dir_marker() -> Result<PathBuf, Box<dyn std::error::Error>> {
         .ok_or("run directory was never recorded")?)
 }
 
-fn depth_representation() -> matplotlib_gx_core::render::core::target::ColorRepresentation {
-    matplotlib_gx_core::render::DEPTH_COLOR_REPRESENTATION
+fn depth_representation() -> plotq_core::render::core::target::ColorRepresentation {
+    plotq_core::render::DEPTH_COLOR_REPRESENTATION
 }
 
 /// A flat sine curve whose authored alpha exercises the premultiplied store.

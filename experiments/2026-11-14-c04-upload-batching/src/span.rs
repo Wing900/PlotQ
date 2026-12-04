@@ -3,7 +3,7 @@
 //! A *span* is one `copy_buffer_to_buffer` command: a source range in the
 //! staging arena and a destination range in one target buffer. The product
 //! records one span per `FrameUploads::write` and encodes one copy per span
-//! (`src-core/gx-engine/src/render/upload/mod.rs:516-525`).
+//! (`src-core/plotq-core/src/render/upload/mod.rs:516-525`).
 //!
 //! - **U0** reproduces that exactly: one span per write, in write order.
 //! - **U1** only *analyses* how many neighbouring spans could legally merge.

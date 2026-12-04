@@ -10,12 +10,12 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     LabelRequest, LabelUniform, ResidentGlyph, ResidentGlyphKey, ResidentGlyphRef, ResidentStore,
     StoreError, glyph_ref,
 };
-use matplotlib_gx_core::render::primitives::text::{ClipRect, TextLabelId};
-use matplotlib_gx_core::text::{
+use plotq_core::render::primitives::text::{ClipRect, TextLabelId};
+use plotq_core::text::{
     GlyphInk, InkBounds, RasterKey, ShapedText, StyleKey, SubpixelBucket, TextMetrics,
 };
 
@@ -24,7 +24,7 @@ fn shaped(n: usize, tag: u8) -> Arc<ShapedText> {
     let mut glyphs = Vec::new();
     let mut x = 0.0;
     for index in 0..n {
-        glyphs.push(matplotlib_gx_core::text::GlyphPlacement {
+        glyphs.push(plotq_core::text::GlyphPlacement {
             face_index: 0,
             glyph_id: (index as u16) + u16::from(tag),
             x,

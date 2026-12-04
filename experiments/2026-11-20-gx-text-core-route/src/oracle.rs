@@ -10,7 +10,7 @@
 //! `LayoutGlyph::physical(offset, scale)` takes a layout-space offset — for a
 //! text area that is its left/top in layout pixels — and returns the physical
 //! integer position plus the subpixel bucket. This module evaluates that
-//! function; it does not claim anything about the GX baseline→device transform,
+//! function; it does not claim anything about the PlotQ baseline→device transform,
 //! which the product applies separately and the image matrix checks.
 
 use cosmic_text::{LayoutGlyph, SubpixelBin};
@@ -75,8 +75,8 @@ pub fn reference(input: &OracleInput, template: &LayoutGlyph) -> OracleAnswer {
 /// private crate. Taking the glyph from a real `Buffer` avoids that entirely and
 /// matches the task's requirement that the reference run on glyphs the font
 /// actually produced: only the numeric inputs are replaced.
-pub fn template_glyph(service: &mut matplotlib_gx_core::text::TextService) -> LayoutGlyph {
-    use matplotlib_gx_core::text::{TextStyle, TextWrap};
+pub fn template_glyph(service: &mut plotq_core::text::TextService) -> LayoutGlyph {
+    use plotq_core::text::{TextStyle, TextWrap};
     let style = TextStyle {
         font_size_pt: 12.0,
         dpi: 96.0,
@@ -123,8 +123,8 @@ pub fn bin_of(position: f32) -> (i32, u32) {
 /// arithmetic on the glyph positions the product actually produces, which is
 /// what the task's A1 clause asks for. Every glyph of every string is included:
 /// no sampling.
-pub fn real_layout_matrix(service: &mut matplotlib_gx_core::text::TextService) -> Vec<OracleInput> {
-    use matplotlib_gx_core::text::{TextStyle, TextWrap};
+pub fn real_layout_matrix(service: &mut plotq_core::text::TextService) -> Vec<OracleInput> {
+    use plotq_core::text::{TextStyle, TextWrap};
 
     // Same text set as the image matrix, so a numeric disagreement can be traced
     // to the image it would have changed.

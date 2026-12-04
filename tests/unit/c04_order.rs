@@ -9,7 +9,7 @@
 //! `insertion_index`, then ascending `slot`. One slot is one drawable, so the
 //! plan never reorders an Artist's segment/join/cap sub-passes separately.
 
-use matplotlib_gx_core::draw::order::{OrderEntry, OrderError, OrderPlan, plan_order};
+use plotq_core::draw::order::{OrderEntry, OrderError, OrderPlan, plan_order};
 
 fn entry(slot: u32, zorder: f64, insertion_index: u64) -> OrderEntry {
     OrderEntry {

@@ -1,21 +1,21 @@
-//! GX arm: build product objects from a [`Scene`] and drive one frame.
+//! PlotQ arm: build product objects from a [`Scene`] and drive one frame.
 //!
 //! Everything here goes through the product's public API: `MarkerScene`,
 //! `FillScene`, `ImageScene`, `SceneFrame`, `SceneItem` and
 //! `OffscreenRenderer`. No product algorithm is reimplemented.
 
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::render::primitives::fill::{FillMesh, FillScene, FillStyle};
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::render::primitives::fill::{FillMesh, FillScene, FillStyle};
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, LutSpec, Origin,
 };
-use matplotlib_gx_core::render::primitives::marker::{
+use plotq_core::render::primitives::marker::{
     MarkerColor, MarkerDraw, MarkerGeometry, MarkerHandle, MarkerScene, MarkerShape, MarkerStyle,
 };
-use matplotlib_gx_core::render::{
+use plotq_core::render::{
     LineInstancing, OffscreenRenderer, RendererConfig, SceneFrame, SceneItem, StorageStrategy,
 };
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::solve::LinearTransform;
 
 use crate::scenes::{Kind, Rgba, Scene, Shape};
 
@@ -32,7 +32,7 @@ pub struct Built {
     /// Images.
     pub images: ImageScene,
     /// Image handles in painter order.
-    pub image_order: Vec<matplotlib_gx_core::render::primitives::image::ImageHandle>,
+    pub image_order: Vec<plotq_core::render::primitives::image::ImageHandle>,
     /// Image draws in the same order.
     pub image_draws: Vec<ImageDraw>,
     /// Final painter order.

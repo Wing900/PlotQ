@@ -43,8 +43,8 @@ def main():
         hashes[name]=hashlib.sha256(source.read_bytes()).hexdigest()
     # Restore every packaged frontend byte from the measured wheel, insulating
     # the experiment from concurrent M6 edits.
-    for source in (args.baseline/'artifact'/'matplotlib_gx').rglob('*.py'):
-        dest=target/'python'/'matplotlib_gx'/source.relative_to(args.baseline/'artifact'/'matplotlib_gx')
+    for source in (args.baseline/'artifact'/'plotq').rglob('*.py'):
+        dest=target/'python'/'plotq'/source.relative_to(args.baseline/'artifact'/'plotq')
         dest.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(source,dest)
     patches=[]
     def change(name,old,new):
@@ -53,15 +53,15 @@ def main():
         after=before.replace(old,new)
         patches.extend(difflib.unified_diff(before.splitlines(True),after.splitlines(True),fromfile='a/'+name,tofile='b/'+name))
         path.write_text(after,encoding='utf-8')
-    change('src-core/gx-python/Cargo.toml','[features]\n','[features]\nperf-diagnostics = ["matplotlib-gx-core/perf-diagnostics"]\n')
-    change('src-core/gx-engine/Cargo.toml','[features]\n','[features]\nperf-diagnostics = []\n')
-    name='src-core/gx-engine/src/render/primitives/marker/resources/mod.rs'
+    change('src-core/plotq-python/Cargo.toml','[features]\n','[features]\nperf-diagnostics = ["plotq-core/perf-diagnostics"]\n')
+    change('src-core/plotq-core/Cargo.toml','[features]\n','[features]\nperf-diagnostics = []\n')
+    name='src-core/plotq-core/src/render/primitives/marker/resources/mod.rs'
     change(name,'    pub descriptor_bytes: u64,','    pub descriptor_bytes: u64,\n    /// Diagnostic subset of descriptor traffic for per-point styles.\n    #[cfg(feature = "perf-diagnostics")]\n    pub style_bytes: u64,')
     change(name,'        self.descriptor_bytes = self.descriptor_bytes.saturating_add(other.descriptor_bytes);','        self.descriptor_bytes = self.descriptor_bytes.saturating_add(other.descriptor_bytes);\n        #[cfg(feature = "perf-diagnostics")]\n        { self.style_bytes = self.style_bytes.saturating_add(other.style_bytes); }')
     change(name,'                    stats.descriptor_bytes += self.uploads.stage_attributes(','                    let style_bytes = self.uploads.stage_attributes(')
     change(name,'                        &self.point_scratch,\n                    );','                        &self.point_scratch,\n                    );\n                    stats.descriptor_bytes += style_bytes;\n                    #[cfg(feature = "perf-diagnostics")]\n                    { stats.style_bytes += style_bytes; }')
-    change('src-core/gx-python/src/rendering.rs','            result.set_item("marker_point_bytes", markers.point_bytes)?;','            result.set_item("marker_point_bytes", markers.point_bytes)?;\n            #[cfg(feature = "perf-diagnostics")]\n            {\n                result.set_item("marker_style_bytes", markers.style_bytes)?;\n                result.set_item("marker_descriptor_bytes", markers.descriptor_bytes - markers.style_bytes)?;\n                result.set_item("marker_uniform_bytes", markers.uniform_bytes)?;\n                result.set_item("marker_layout_rebuilds", markers.layout_rebuilds)?;\n            }')
-    change('src-core/gx-python/src/rendering.rs','        result.set_item("submitted", true)?;','''        #[cfg(feature = "perf-diagnostics")]
+    change('src-core/plotq-python/src/rendering.rs','            result.set_item("marker_point_bytes", markers.point_bytes)?;','            result.set_item("marker_point_bytes", markers.point_bytes)?;\n            #[cfg(feature = "perf-diagnostics")]\n            {\n                result.set_item("marker_style_bytes", markers.style_bytes)?;\n                result.set_item("marker_descriptor_bytes", markers.descriptor_bytes - markers.style_bytes)?;\n                result.set_item("marker_uniform_bytes", markers.uniform_bytes)?;\n                result.set_item("marker_layout_rebuilds", markers.layout_rebuilds)?;\n            }')
+    change('src-core/plotq-python/src/rendering.rs','        result.set_item("submitted", true)?;','''        #[cfg(feature = "perf-diagnostics")]
         {
             if let Some(overlay) = renderer.resident_text() {
                 let stats = overlay.stats();
@@ -79,7 +79,7 @@ def main():
             result.set_item("text_raster_misses_cumulative", raster.misses)?;
         }
         result.set_item("submitted", true)?;''')
-    change('src-core/gx-python/src/rendering.rs',"    fn stats<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {",'''    #[cfg(feature = "perf-diagnostics")]
+    change('src-core/plotq-python/src/rendering.rs',"    fn stats<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {",'''    #[cfg(feature = "perf-diagnostics")]
     fn diagnostic_wait(&self) -> PyResult<u64> {
         self.ensure_open()?;
         let renderer = self.renderer.as_ref().ok_or_else(|| runtime("target not configured"))?;
@@ -87,7 +87,7 @@ def main():
         Ok(elapsed.as_nanos() as u64)
     }
     fn stats<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {''')
-    change('src-core/gx-python/src/rendering.rs','        d.set_item("closed", self.closed)?;','''        d.set_item("closed", self.closed)?;
+    change('src-core/plotq-python/src/rendering.rs','        d.set_item("closed", self.closed)?;','''        d.set_item("closed", self.closed)?;
         #[cfg(feature = "perf-diagnostics")]
         if let Some(renderer) = self.renderer.as_ref()
             && let Some(overlay) = renderer.resident_text()
@@ -95,7 +95,7 @@ def main():
             d.set_item("text_pinned_glyph_keys", overlay.stats().outstanding)?;
             d.set_item("text_retained_submissions", overlay.diagnostic_submission_count())?;
         }''')
-    change('src-core/gx-engine/src/render/primitives/text/resident/overlay.rs','    pub fn stats(&self) -> OverlayStats {','''    #[cfg(feature = "perf-diagnostics")]
+    change('src-core/plotq-core/src/render/primitives/text/resident/overlay.rs','    pub fn stats(&self) -> OverlayStats {','''    #[cfg(feature = "perf-diagnostics")]
     pub fn diagnostic_submission_count(&self) -> usize {
         self.atlas.in_flight_ids().len()
     }

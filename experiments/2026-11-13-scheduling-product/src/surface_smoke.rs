@@ -36,9 +36,9 @@ mod smoke {
     use std::sync::Arc;
     use std::time::{Duration, Instant};
 
-    use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-    use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-    use matplotlib_gx_core::render::{
+    use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+    use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+    use plotq_core::render::{
         Antialiasing, LineRenderRequest, LineView, PresentOutcome, RendererConfig, SurfaceRenderer,
         TransparentStrategy,
     };
@@ -49,7 +49,7 @@ mod smoke {
     use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
     use winit::window::{Window, WindowId};
 
-    const WINDOW_TITLE: &str = "GX scheduling product surface smoke";
+    const WINDOW_TITLE: &str = "PlotQ scheduling product surface smoke";
     const POINT_COUNT: usize = 240;
     const DEFAULT_FRAMES: u32 = 30;
     const X_MIN: f64 = -0.18;

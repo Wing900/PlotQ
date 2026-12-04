@@ -1,4 +1,4 @@
-//! Performance mode: paired GX workload experiments at the task book's
+//! Performance mode: paired PlotQ workload experiments at the task book's
 //! endpoints.
 //!
 //! Each scene is rendered in a fixed workload order. Every sample records the
@@ -9,12 +9,12 @@ use std::io::Write;
 use std::path::Path;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageScene, ImageStyle, InterpMode, LutSpec, Origin, TexelRect,
 };
-use matplotlib_gx_core::render::primitives::marker::{MarkerColor, MarkerDraw, MarkerGeometry};
-use matplotlib_gx_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
-use matplotlib_gx_core::solve::LinearTransform;
+use plotq_core::render::primitives::marker::{MarkerColor, MarkerDraw, MarkerGeometry};
+use plotq_core::render::{OffscreenRenderer, SceneFrame, SceneItem};
+use plotq_core::solve::LinearTransform;
 
 use crate::gx;
 use crate::json::Value;
@@ -177,15 +177,15 @@ impl Sampling {
 }
 
 struct MarkerState {
-    scene: matplotlib_gx_core::render::primitives::marker::MarkerScene,
-    handle: matplotlib_gx_core::render::primitives::marker::MarkerHandle,
+    scene: plotq_core::render::primitives::marker::MarkerScene,
+    handle: plotq_core::render::primitives::marker::MarkerHandle,
     base: Vec<[f64; 2]>,
     size: f64,
 }
 
 struct ImageState {
     scene: ImageScene,
-    handle: matplotlib_gx_core::render::primitives::image::ImageHandle,
+    handle: plotq_core::render::primitives::image::ImageHandle,
     base: Vec<f32>,
     side: u32,
     style: ImageStyle,
@@ -232,26 +232,26 @@ fn run_scene(
     let mut order: Vec<SceneItem> = Vec::new();
 
     if !spec.points.is_empty() {
-        let mut scene = matplotlib_gx_core::render::primitives::marker::MarkerScene::new();
+        let mut scene = plotq_core::render::primitives::marker::MarkerScene::new();
         let handle = scene
             .insert(
                 spec.points.clone(),
                 MarkerGeometry {
                     shape: match spec.shape {
                         Shape::Circle => {
-                            matplotlib_gx_core::render::primitives::marker::MarkerShape::Circle
+                            plotq_core::render::primitives::marker::MarkerShape::Circle
                         }
                         Shape::Square => {
-                            matplotlib_gx_core::render::primitives::marker::MarkerShape::Square
+                            plotq_core::render::primitives::marker::MarkerShape::Square
                         }
                         Shape::Triangle => {
-                            matplotlib_gx_core::render::primitives::marker::MarkerShape::Triangle
+                            plotq_core::render::primitives::marker::MarkerShape::Triangle
                         }
                     },
                     size: spec.size,
                     dpi: crate::DPI,
                 },
-                matplotlib_gx_core::render::primitives::marker::MarkerStyle::filled(
+                plotq_core::render::primitives::marker::MarkerStyle::filled(
                     MarkerColor::new(30, 120, 200, 200),
                 ),
             )
@@ -347,7 +347,7 @@ fn run_scene(
                                 .scene
                                 .set_style(
                                     state.handle,
-                                    matplotlib_gx_core::render::primitives::marker::MarkerStyle::filled(
+                                    plotq_core::render::primitives::marker::MarkerStyle::filled(
                                         face,
                                     ),
                                 )
@@ -366,7 +366,7 @@ fn run_scene(
                                 .set_geometry(
                                     state.handle,
                                     MarkerGeometry {
-                                        shape: matplotlib_gx_core::render::primitives::marker::MarkerShape::Circle,
+                                        shape: plotq_core::render::primitives::marker::MarkerShape::Circle,
                                         size,
                                         dpi: crate::DPI,
                                     },

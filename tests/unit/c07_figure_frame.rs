@@ -1,13 +1,13 @@
 //! Required hardware tests: one figure frame, ordered native strokes and text.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::chart::figure::{FigureFrame, FigureItem, FigurePrimitive};
-use matplotlib_gx_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
-use matplotlib_gx_core::render::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::chart::figure::{FigureFrame, FigureItem, FigurePrimitive};
+use plotq_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
+use plotq_core::render::{
     Antialiasing, LineAppearance, LineRenderRequest, LineView, OffscreenRenderer, RendererConfig,
 };
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 #[cfg(feature = "experimental-depth")]
 #[path = "c07_figure_alpha.rs"]
 mod alpha;

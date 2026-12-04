@@ -14,9 +14,9 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::primitives::stroke::{LineAppearance, LineCap, LineJoin, LineView};
+use plotq_core::render::{
     Antialiasing, LineRenderRequest, OffscreenRenderer, RendererConfig,
 };
 use sha2::{Digest, Sha256};
@@ -343,7 +343,7 @@ fn view_for(workload: Workload, frame: usize) -> Result<LineView> {
     )?)
 }
 
-fn stats_json(stats: matplotlib_gx_core::render::primitives::stroke::LineDrawStats) -> serde_json::Value {
+fn stats_json(stats: plotq_core::render::primitives::stroke::LineDrawStats) -> serde_json::Value {
     serde_json::json!({
         "line_count": stats.line_count,
         "point_count": stats.point_count,
@@ -412,11 +412,11 @@ fn source_identity() -> Result<serde_json::Value> {
         .and_then(Path::parent)
         .ok_or("workspace root unavailable")?;
     let files = [
-        "src-core/gx-engine/src/render/line/mod.rs",
-        "src-core/gx-engine/src/render/line/prepare.rs",
-        "src-core/gx-engine/src/render/line/resources.rs",
-        "src-core/gx-engine/src/render/line/pipeline.rs",
-        "src-core/gx-engine/src/render/line/line.wgsl",
+        "src-core/plotq-core/src/render/line/mod.rs",
+        "src-core/plotq-core/src/render/line/prepare.rs",
+        "src-core/plotq-core/src/render/line/resources.rs",
+        "src-core/plotq-core/src/render/line/pipeline.rs",
+        "src-core/plotq-core/src/render/line/line.wgsl",
         "Cargo.lock",
     ];
     let mut hashes = Vec::new();

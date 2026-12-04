@@ -50,7 +50,7 @@ multi-line text with a newline.
 ## Ordered runbook
 
 Every command below is a draft. Steps 1-4 need explicit user authorization;
-none has been run in this round. Run them from the GX repository root.
+none has been run in this round. Run them from the PlotQ repository root.
 
 ### 0. Preflight: neutral input
 
@@ -66,10 +66,10 @@ invalid. This is a static gate, not a result.
 ### 1. Product regression
 
 ```powershell
-cargo test -p matplotlib-gx-core --test gx_t1_text_contract --locked --features text
+cargo test -p plotq-core --test gx_t1_text_contract --locked --features text
 ```
 
-The test target is registered in `src-core/gx-engine/Cargo.toml` with
+The test target is registered in `src-core/plotq-core/Cargo.toml` with
 `required-features = ["text"]`. A failure here stops the sequence: comparing
 against a product that fails its own contract would measure the wrong thing.
 

@@ -22,15 +22,15 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-use matplotlib_gx_core::render::core::memory::upload::FlushOutcome;
-use matplotlib_gx_core::render::primitives::text::TextLabelId;
-use matplotlib_gx_core::render::primitives::text::resident::OverlayLabel;
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+use plotq_core::render::core::memory::upload::FlushOutcome;
+use plotq_core::render::primitives::text::TextLabelId;
+use plotq_core::render::primitives::text::resident::OverlayLabel;
+use plotq_core::render::{
     PresentOutcome, RendererConfig, SurfaceAcquire, SurfaceRenderer,
     primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
 };
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 use winit::application::ApplicationHandler;
 use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, EventLoop};
@@ -459,8 +459,8 @@ fn surface_resident_frames_follow_the_line_lifecycle() {
 
 #[cfg(all(feature = "gpu-text", feature = "experimental-depth"))]
 fn ordered_text_matches_t3(renderer: &mut SurfaceRenderer<'static>) {
-    use matplotlib_gx_core::draw::frame::{FrameSlot, FrameTarget};
-    use matplotlib_gx_core::render::primitives::text::{
+    use plotq_core::draw::frame::{FrameSlot, FrameTarget};
+    use plotq_core::render::primitives::text::{
         ClipRect, GlyphonPlacement, TextBatchRequest, TextLabelSpec,
     };
     let mut service = service();

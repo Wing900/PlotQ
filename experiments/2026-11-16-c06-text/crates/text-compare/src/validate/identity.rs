@@ -8,17 +8,17 @@ use super::output::check_scene_output;
 
 /// Product files the adapter manifest covers.
 const PRODUCT_SOURCE_FILES: [&str; 11] = [
-    "src-core/gx-engine/Cargo.toml",
-    "src-core/gx-engine/src/lib.rs",
-    "src-core/gx-engine/src/text/mod.rs",
-    "src-core/gx-engine/src/text/types.rs",
-    "src-core/gx-engine/src/text/service.rs",
-    "src-core/gx-engine/src/text/glyph.rs",
-    "src-core/gx-engine/src/text/metrics.rs",
-    "src-core/gx-engine/src/text/cache.rs",
-    "src-core/gx-engine/src/text/fonts.rs",
-    "src-core/gx-engine/src/text/raster.rs",
-    "src-core/gx-engine/src/text/error.rs",
+    "src-core/plotq-core/Cargo.toml",
+    "src-core/plotq-core/src/lib.rs",
+    "src-core/plotq-core/src/text/mod.rs",
+    "src-core/plotq-core/src/text/types.rs",
+    "src-core/plotq-core/src/text/service.rs",
+    "src-core/plotq-core/src/text/glyph.rs",
+    "src-core/plotq-core/src/text/metrics.rs",
+    "src-core/plotq-core/src/text/cache.rs",
+    "src-core/plotq-core/src/text/fonts.rs",
+    "src-core/plotq-core/src/text/raster.rs",
+    "src-core/plotq-core/src/text/error.rs",
 ];
 
 /// Manifest scope the adapter must declare.

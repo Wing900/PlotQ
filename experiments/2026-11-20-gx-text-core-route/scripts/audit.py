@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent audit of the GX text core route experiment.
+"""Independent audit of the PlotQ text core route experiment.
 
 Reads the raw records under a run directory and re-derives every claim this
 report makes. It never reads the report itself: a number that appears in the

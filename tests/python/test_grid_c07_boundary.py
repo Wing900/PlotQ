@@ -1,7 +1,7 @@
 """Native bulk grid ownership, style/geometry isolation and guarded failures."""
 import unittest
 import numpy as np
-from matplotlib_gx import _native
+from plotq import _native
 
 class GridBoundary(unittest.TestCase):
     def coordinates(self):

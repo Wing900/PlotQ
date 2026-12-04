@@ -4,7 +4,7 @@
 
 ## 1. 职责与边界
 
-`src-core/gx-engine/src/solve/axis/` 提供独立的线性坐标轴刻度求解：
+`src-core/plotq-core/src/solve/axis/` 提供独立的线性坐标轴刻度求解：
 
 ```text
 AxisRange + locator config + caller tick_space
@@ -24,11 +24,11 @@ labels + offset + order of magnitude + decimals
 ## 2. 公开接口
 
 ```rust
-use matplotlib_gx_core::solve::{
+use plotq_core::solve::{
     AutoLocator, AxisRange, MaxNLocator, ScalarFormatter,
 };
 
-fn ticks() -> Result<(), matplotlib_gx_core::solve::AxisError> {
+fn ticks() -> Result<(), plotq_core::solve::AxisError> {
     let view = AxisRange::new(1_000_000.0, 1_000_010.0)?;
     let locator = MaxNLocator::new(5)?;
     let locations = locator.tick_values(view)?;
@@ -62,9 +62,9 @@ fn ticks() -> Result<(), matplotlib_gx_core::solve::AxisError> {
 
 - 只实现 `axes.autolimit_mode="data"` 主路径，不实现 `round_numbers`、3D 特例、minor ticks、autoscale/view_limits。
 - 不实现完整 ScalarFormatter、MathText、TeX、locale、`axes.formatter.min_exponent`。
-- 官方非有限 view 会回退到 `_nonsingular` 默认范围；GX 返回 `NonFiniteRange`。
+- 官方非有限 view 会回退到 `_nonsingular` 默认范围；PlotQ 返回 `NonFiniteRange`。
 - `AutoLocator` 的目标刻度容量由调用方显式给出；官方 `Axis.get_tick_space()` 的字体/像素启发式未实现。
-- 官方 locator 达到 1000 刻度时 warning；GX 返回错误。
+- 官方 locator 达到 1000 刻度时 warning；PlotQ 返回错误。
 - 固定 15 例官方对照与 24 个正式回归已通过；其他范围、极端 f64 和完整 Axis 集成仍待验证。
 
 ## 5. 验证结果与入口

@@ -178,12 +178,12 @@ pub const MAX_TICKS: usize;
 
 产品文件：
 
-- `src-core/gx-engine/src/solve/axis/mod.rs`：范围、十进制幂、模块入口与重导出。
-- `src-core/gx-engine/src/solve/axis/locator.rs`：`MaxNLocator`、`AutoLocator`、`_nonsingular`/`scale_range`/`_Edge_integer`/`floor_div_mod` 对应逻辑。
-- `src-core/gx-engine/src/solve/axis/formatter.rs`：`ScalarFormatter`、`FormattedTicks`、offset/科学计数/精度逻辑。
-- `src-core/gx-engine/src/solve/axis/error.rs`：`AxisError`。
-- `src-core/gx-engine/src/solve/mod.rs`：模块与公开类型导出。
-- `src-core/gx-engine/Cargo.toml`：注册 `axis_ticks_contract` 测试 target。
+- `src-core/plotq-core/src/solve/axis/mod.rs`：范围、十进制幂、模块入口与重导出。
+- `src-core/plotq-core/src/solve/axis/locator.rs`：`MaxNLocator`、`AutoLocator`、`_nonsingular`/`scale_range`/`_Edge_integer`/`floor_div_mod` 对应逻辑。
+- `src-core/plotq-core/src/solve/axis/formatter.rs`：`ScalarFormatter`、`FormattedTicks`、offset/科学计数/精度逻辑。
+- `src-core/plotq-core/src/solve/axis/error.rs`：`AxisError`。
+- `src-core/plotq-core/src/solve/mod.rs`：模块与公开类型导出。
+- `src-core/plotq-core/Cargo.toml`：注册 `axis_ticks_contract` 测试 target。
 - `Cargo.toml` / `Cargo.lock`：加入实验 crate 与 serde 依赖解析。
 
 实验与验证文件：

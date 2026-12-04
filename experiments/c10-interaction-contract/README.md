@@ -2,7 +2,7 @@
 
 No third-party dependencies, no Python, and no product API changes. `main.rs` tests a single sparse preview, a pending edit proposal, owner confirmation/correction/rejection, stale/deleted targets, cancellation, and explicit Painter-ordered candidate cycling.
 
-From the GX repository root:
+From the PlotQ repository root:
 
 ```bash
 mkdir -p output/c10-interaction

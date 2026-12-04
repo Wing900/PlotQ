@@ -1,4 +1,4 @@
-//! Compare GX linear-axis ticks with an official Matplotlib fixture.
+//! Compare PlotQ linear-axis ticks with an official Matplotlib fixture.
 //!
 //! Execution requires explicit user authorization. This binary never updates
 //! the official fixture and writes only into a new output directory.
@@ -9,7 +9,7 @@ use std::fs;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use matplotlib_gx_core::solve::{
+use plotq_core::solve::{
     AutoLocator, AxisError, AxisRange, MaxNLocator, OffsetMode, Prune, ScalarFormatter,
 };
 use serde::{Deserialize, Serialize};
@@ -333,7 +333,7 @@ fn compare_case(case: &OfficialCase) -> CaseResult {
         Err(error) => CaseResult {
             id: case.id.clone(),
             status: "DIFF",
-            detail: format!("GX error: {error}"),
+            detail: format!("PlotQ error: {error}"),
             official_ticks,
             rust_ticks: 0,
             max_abs_error: None,
@@ -421,7 +421,7 @@ fn parse_decimals(format: &str) -> Option<usize> {
 
 fn render_markdown(report: &ComparisonReport) -> String {
     let mut text = String::new();
-    text.push_str("# GX vs official Matplotlib linear ticks\n\n");
+    text.push_str("# PlotQ vs official Matplotlib linear ticks\n\n");
     text.push_str(&format!(
         "- Official fixture: `{}`\n",
         report.official_report
@@ -432,7 +432,7 @@ fn render_markdown(report: &ComparisonReport) -> String {
         "- Result: {} total, {} match, {} differ\n\n",
         report.summary.total, report.summary.matched, report.summary.differed
     ));
-    text.push_str("| case | status | ticks official/GX | max abs error | labels | offset | order | decimals |\n");
+    text.push_str("| case | status | ticks official/PlotQ | max abs error | labels | offset | order | decimals |\n");
     text.push_str("|---|---|---:|---:|---|---|---|---|\n");
     for case in &report.cases {
         let error = case

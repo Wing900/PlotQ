@@ -1,6 +1,6 @@
-# GX 临时实验场
+# PlotQ 临时实验场
 
-演示和实验与内核分开维护。本工程单向依赖 `gx-app` / `gx-engine`；内核不依赖本目录。
+演示和实验与内核分开维护。本工程单向依赖 `plotq` / `plotq-core`；内核不依赖本目录。
 这里的物理模型、按钮布局、拖动规则和轨迹记录均属于场景代码，不进入通用 API。
 
 当前入口为 `examples/collision.rs`：黑白界面，少量青绿色；播放后拖动滑块撞球。
@@ -15,7 +15,7 @@ cargo run --manifest-path playground/Cargo.toml --example collision --release --
 需要 Windows、兼容的显卡驱动以及本机微软雅黑。字体未随文件分发。
 
 其他入口：`pendulum`、`optics`、`projectile`、`interactive_perf`，为旧演示或诊断工具，
-均已从 `src-core/gx-app/examples` 移出。对应运行命令同上，替换 example 名称。
+均已从 `src-core/plotq/examples` 移出。对应运行命令同上，替换 example 名称。
 性能诊断的数据生成与控制脚本仍在 `tools/`，历史结果保存在 `reports/`。
 
 碰撞模型采用无重力平面运动。滑块由鼠标驱动，视作受外力控制的刚性障碍；

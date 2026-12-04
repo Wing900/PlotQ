@@ -58,12 +58,12 @@ pub fn source_hashes() -> Vec<SourceHash> {
     files.push(root.join("Cargo.lock"));
     files.push(root.join("agg_reference.py"));
     for product in [
-        "src-core/gx-engine/src/render/core/target/contract.rs",
-        "src-core/gx-engine/src/render/core/target/export.rs",
-        "src-core/gx-engine/src/render/backends/offscreen/depth/route.rs",
-        "src-core/gx-engine/src/render/primitives/stroke/instanced/classify.rs",
-        "src-core/gx-engine/src/render/primitives/stroke/pipeline.rs",
-        "src-core/gx-engine/src/render/primitives/instanced.wgsl",
+        "src-core/plotq-core/src/render/core/target/contract.rs",
+        "src-core/plotq-core/src/render/core/target/export.rs",
+        "src-core/plotq-core/src/render/backends/offscreen/depth/route.rs",
+        "src-core/plotq-core/src/render/primitives/stroke/instanced/classify.rs",
+        "src-core/plotq-core/src/render/primitives/stroke/pipeline.rs",
+        "src-core/plotq-core/src/render/primitives/instanced.wgsl",
     ] {
         let path = repo.join(product);
         if path.is_file() {

@@ -7,13 +7,13 @@
 
 use std::path::{Path, PathBuf};
 
-use matplotlib_gx_core::text::{FontFaceRecord, FontManifest, FontRole};
+use plotq_core::text::{FontFaceRecord, FontManifest, FontRole};
 
 /// Directory holding the frozen font files.
 ///
 /// `CARGO_MANIFEST_DIR` is the including crate's root. `tests/fixtures` is
 /// shared by the whole workspace, so the path climbs to the workspace root
-/// (`src-core/gx-engine` and `experiments/*` are one level below it).
+/// (`src-core/plotq-core` and `experiments/*` are one level below it).
 pub fn fixture_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/gx-t1-text")
 }

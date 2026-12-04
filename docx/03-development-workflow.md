@@ -6,7 +6,7 @@
 
 历史文档中的“计划不授权测试”“只写源码等待授权”描述属于当时任务约束；与本节冲突时，后续新任务以本节及用户最新指令为准。本节不要求文档研究阶段立即启动测试。
 
-下一轮算法情境：Fill / Marker / Image 调研情境（历史记录已归档：`docx/25-fill-marker-image-research-context.md`）。先返回算法、支持边界与 GX 接入分析，再制定三路独立实验计划。
+下一轮算法情境：Fill / Marker / Image 调研情境（历史记录已归档：`docx/25-fill-marker-image-research-context.md`）。先返回算法、支持边界与 PlotQ 接入分析，再制定三路独立实验计划。
 
 当前 GPU 折线主性能任务选 `gpu-line-v2`，端点为“更新开始 → 绘制实际完成”，无像素读回；历史 CPU-readable-RGBA/导出复验保留 `gpu-line-v1`。先执行只读 plan 校验固定输入；测试/图像/测速仍需明确授权，使用对应执行标志。提交前审查五闸报告，分别记录 PASS、REVIEW_REQUIRED 和 NOT_RUN；历史独立实验不能替代新 runner 回执。执行协议见 [10](10-unified-acceptance.md)，主端点交接见 报告（历史记录已归档：`reports/2026-11-11-gpu-line-render-completion-baseline.md`）。
 
@@ -19,7 +19,7 @@
 ## 2. 开工：先读、再选、再写任务卡
 
 1. 阅读项目 README、手册入口、最近交接与对应模块说明。
-2. 确认工作目录、已有改动和 Git 根。GX 项目的版本库位于 `matplotlib-GX/`，相邻 `matplotlib/` 是独立的官方参考仓库。
+2. 确认工作目录、已有改动和 Git 根。PlotQ 项目的版本库位于 `matplotlib-GX/`，相邻 `matplotlib/` 是独立的官方参考仓库。
 3. 选一个问题，在 `tmp/<task-id>/task.md` 写任务草稿/执行指令，临时命令存 `commands.ps1`，派发边界可记入 `dispatch.json`。重要范围与已采纳决策最终写入手册、ADR 或交接；已有 reports 任务卡无需迁移或删除。模板可参考 [06](06-work-templates.md)，不要求为每次临时任务新建永久报告。
 4. 写清输入、输出、模块边界、假设 ID、支持和排除的语义、对照场景、成功标准、失败与停止条件。
 5. 判断走模块优先还是探索优先。没有实验价值的确定性修复可直接开发和回归，无须人为制造实验。

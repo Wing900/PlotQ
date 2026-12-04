@@ -1,11 +1,11 @@
 """Standard mplot3d helix + circles. Space changes source data; drag or scroll.
 
-GX M6: opaque surfaces depth-test internally; lines/circles remain foreground.
+PlotQ M6: opaque surfaces depth-test internally; lines/circles remain foreground.
 Axes use a fixed-corner teaching triad with horizontal, readable axis titles.
 """
 import numpy as np
 import matplotlib
-matplotlib.use('module://matplotlib_gx.frontend.backend')
+matplotlib.use('module://plotq.frontend.backend')
 from matplotlib import pyplot as plt
 
 
@@ -27,7 +27,7 @@ def create_scene():
             state[0] += .3
             update(state[0]); fig.canvas.draw_idle()
     fig.canvas.mpl_connect('key_press_event',key)
-    fig.canvas.manager.set_window_title('GX M6 helix | Space: update | Drag: orbit | Wheel: zoom')
+    fig.canvas.manager.set_window_title('PlotQ M6 helix | Space: update | Drag: orbit | Wheel: zoom')
     return fig,ax,update
 
 

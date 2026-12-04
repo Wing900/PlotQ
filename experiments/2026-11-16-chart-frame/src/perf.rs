@@ -8,7 +8,7 @@
 //! This is a measurement entry, not an acceptance verdict: it writes numbers
 //! and the deltas between matching runs, and leaves the threshold decision to
 //! the reader.
-use matplotlib_gx_core::{
+use plotq_core::{
     draw::frame::{FrameSlot, FrameTarget},
     model::{Line2D, LineData, LineId, LineStyle},
     render::primitives::stroke::{LineAppearance, LineRenderRequest, LineView},
@@ -73,10 +73,10 @@ fn labels(service: &mut TextService, count: usize) -> Fallible<Vec<TextLabelSpec
         let text = format!("{index}");
         let shaped = service.measure(&text, style())?.shaped;
         specs.push(TextLabelSpec {
-            id: matplotlib_gx_core::render::primitives::text::TextLabelId::new(index as u32, 0),
+            id: plotq_core::render::primitives::text::TextLabelId::new(index as u32, 0),
             shaped,
             placement:
-                matplotlib_gx_core::render::primitives::text::GlyphonPlacement::from_gx_top_left(
+                plotq_core::render::primitives::text::GlyphonPlacement::from_gx_top_left(
                     f64::from(column) * cell_x + 2.0,
                     f64::from(row) * cell_y + 2.0,
                     HEIGHT,
@@ -133,7 +133,7 @@ fn measure(
         let started = Instant::now();
         let cpu_ns = match specs {
             Some(specs) => {
-                let request = matplotlib_gx_core::render::primitives::text::TextBatchRequest {
+                let request = plotq_core::render::primitives::text::TextBatchRequest {
                     labels: specs.to_vec(),
                     target_width_px: WIDTH,
                     target_height_px: HEIGHT,

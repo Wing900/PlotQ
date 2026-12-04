@@ -5,9 +5,9 @@ The previous round wrote an "AB"/"BA" label without ever running the other arm,
 so a ratio compared two different bodies of work. This scheduler runs both arms
 itself, in alternating order across rounds:
 
-    round 0: GX then Agg      (AB)
-    round 1: Agg then GX      (BA)
-    round 2: GX then Agg      (AB)
+    round 0: PlotQ then Agg      (AB)
+    round 1: Agg then PlotQ      (BA)
+    round 2: PlotQ then Agg      (AB)
     ...
 
 Both arms replay the same frozen frame manifest, and every sample carries the

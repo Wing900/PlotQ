@@ -32,18 +32,18 @@ async fn probe() -> Result<(), Box<dyn std::error::Error>> {
     println!("selected={:?}", adapter.get_info());
     let (device, queue) = adapter
         .request_device(&wgpu::DeviceDescriptor {
-            label: Some("GX bootstrap probe"),
+            label: Some("PlotQ bootstrap probe"),
             ..Default::default()
         })
         .await?;
     let buffer = device.create_buffer(&wgpu::BufferDescriptor {
-        label: Some("GX clear destination"),
+        label: Some("PlotQ clear destination"),
         size: 4,
         usage: wgpu::BufferUsages::COPY_DST,
         mapped_at_creation: false,
     });
     let mut encoder = device.create_command_encoder(&wgpu::CommandEncoderDescriptor {
-        label: Some("GX bootstrap clear"),
+        label: Some("PlotQ bootstrap clear"),
     });
     encoder.clear_buffer(&buffer, 0, None);
     let submission = queue.submit([encoder.finish()]);

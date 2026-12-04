@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Feature-matrix gate for matplotlib-gx-core.
+"""Feature-matrix gate for plotq-core.
 
 Every combination below must check, lint and test clean. The matrix exists
 because feature-gated code hides breakage: a `pub fn` that names a type from an
@@ -18,7 +18,7 @@ from __future__ import annotations
 import subprocess
 import sys
 
-PACKAGE = "matplotlib-gx-core"
+PACKAGE = "plotq-core"
 
 # Default build, then each feature on the way to the full text + depth build.
 COMBINATIONS: list[tuple[str, list[str]]] = [

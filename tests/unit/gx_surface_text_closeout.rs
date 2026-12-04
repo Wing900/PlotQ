@@ -1,11 +1,11 @@
 //! Paired sampling and pixel evidence on the actual swapchain.
 
 use super::*;
-use matplotlib_gx_core::render::RenderImage;
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::RenderImage;
+use plotq_core::render::primitives::text::{
     GlyphonPlacement, TextBatchRequest, TextLabelSpec,
 };
-use matplotlib_gx_core::text::ShapedText;
+use plotq_core::text::ShapedText;
 use std::path::Path;
 
 const SCENES: [&str; 7] = [

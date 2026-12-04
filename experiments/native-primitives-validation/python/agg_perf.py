@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Agg timing arm for the V4 performance comparison.
 
-The GX driver measures `frame_cpu_ns` (model update + prepare + encode +
+The PlotQ driver measures `frame_cpu_ns` (model update + prepare + encode +
 submit, readback excluded) and `frame_completion_ns` (submit to
 `wait_for_last_draw`). The Agg arm has one comparable endpoint: the wall time
 of `FigureCanvasAgg.draw()` for the same scene and the same workload. That is

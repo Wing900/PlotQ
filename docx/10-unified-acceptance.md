@@ -6,7 +6,7 @@
 
 统一入口负责读取版本化标准、规划所需检查、按授权执行或评估既有证据，并产生一致的状态与摘要。验收范围始终绑定具体 profile；工程检查通过无法代表图像、语义、资源和性能同时通过。
 
-Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-square-v1` 与 `gpu-line-round-v2` 是同端点专项 profile；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
+Rust 工具位于 `tools/plotq-acceptance/`，提供 `plan`、`evaluate` 和固定命令 `run`。`engineering-v1` 用于工程检查；`gpu-line-v2` 是当前主性能 profile，端点为“更新开始 → render target 绘制实际完成”，双方均无 CPU 像素读回；`gpu-line-square-v1` 与 `gpu-line-round-v2` 是同端点专项 profile；`gpu-line-v1` 保留为历史 CPU-readable-RGBA/导出 profile。`stroke-gpu-v1` 已退役。 [标准说明](../acceptance/standards/README.md)
 
 此前独立 GPU 折线验证保留其原始结果。新统一入口已于 2026-11-11 完成首轮五闸门执行：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN，总状态 REVIEW_REQUIRED（exit 2）。首轮修复了语义日志误判、三个关键 ROI 漏检与 evaluate 路径规范化；图像 Baseline、阈值、性能目标仍待冻结，资源 runner 尚未实现，不宣称统一验收 PASS。旧证据不会自动变成新 profile 的执行证据。 首轮完整执行交接（历史记录已归档：`reports/2026-11-11-gpu-line-unified-acceptance-run.md`）
 
@@ -34,7 +34,7 @@ Rust 工具位于 `tools/gx-acceptance/`，提供 `plan`、`evaluate` 和固定�
 
 ## 2. 固定命令接口
 
-从 GX 项目根目录调用以下命令。输出目录须使用新路径，其父目录须已存在。
+从 PlotQ 项目根目录调用以下命令。输出目录须使用新路径，其父目录须已存在。
 
 `cargo accept` 是 Cargo alias，可能按需编译 CLI 工具本身。plan/evaluate 不会因此启动产品的验收构建、测试、绘图或 benchmark；工具引导编译与 profile 内的检查执行分别记录。
 
@@ -97,7 +97,7 @@ cargo accept evaluate --standard acceptance/standards/gpu-line-v2.json --evidenc
 
 输出：`images/` 保存原图/候选/差异/ROI；`benchmark-inputs/` 保存两端共读的预生成坐标和视图；`paired/` 保存每进程原始样本与工作量；`performance.json` 进入已有预算判定；`logs/` 和固定命令回执关联源码、标准及产物哈希。新增 JSON 输入/标准也参与源码身份，改动后旧回执失效。
 
-测速使用 Butt/Bevel、2pt，避免 Agg 不公开 miter limit 带来的尖角语义差异。两端读取同一输入，数据更新成本计时；生成输入、初始化、预热和文件 I/O 排除。GX 为正常 draw + 显式读回，Agg 为 draw + RGBA copy；没有 GPU timestamp 探针。报告仅代表 CPU 可读离屏输出，GPU kernel 与无读回显示另测。128 点组判 p95 回归，16384 点组判 p50 提速，全部组判峰值 RSS。目标与 Baseline identity 为 null 时保持 REVIEW_REQUIRED。
+测速使用 Butt/Bevel、2pt，避免 Agg 不公开 miter limit 带来的尖角语义差异。两端读取同一输入，数据更新成本计时；生成输入、初始化、预热和文件 I/O 排除。PlotQ 为正常 draw + 显式读回，Agg 为 draw + RGBA copy；没有 GPU timestamp 探针。报告仅代表 CPU 可读离屏输出，GPU kernel 与无读回显示另测。128 点组判 p95 回归，16384 点组判 p50 提速，全部组判峰值 RSS。目标与 Baseline identity 为 null 时保持 REVIEW_REQUIRED。
 
 图像分数由 Rust 从 PNG 重算，脚本汇总不作为通过依据；空/单点场景验证空白，其他场景拒绝全白，断线 ROI 必须为空。`miter-limited-bevel` 保留为显式语义差异审核项，不因全图平均分低而自动接受。Baseline 哈希比对、SSIM 重算与图像 PASS promotion 已在 `gpu-line-close-v1` 上实现并执行；其余 profile 的首次 Baseline 审核、负例校准和资源生命周期仍待处理，图像 PASS promotion 对其保持关闭。
 
@@ -148,7 +148,7 @@ required 闸门的聚合顺序为 FAIL → REVIEW_REQUIRED → NOT_RUN → UNSUP
 2. 重复生成同条件官方输出，了解稳定性；建立错误移位、缺线、全白、NaN 桥接等负例及应被拒绝的理由。
 3. 验证指标/ROI/结构规则能检出负例，再确定真实阈值和可接受的边缘差异。
 4. 将校准证据、批准人、版本和时间写入新标准/Baseline 记录，保留旧 null 标准历史。
-5. 对 GX 重新评估；首次冻结后，满足全部机器条件且无关键异常的旧场景可自动回归。
+5. 对 PlotQ 重新评估；首次冻结后，满足全部机器条件且无关键异常的旧场景可自动回归。
 
 边缘带分析可帮助定位 MSAA/Agg 的抗锯齿差异；它不能成为通行证。禁止把偏移、线宽变化、错误连接或缺失像素统一归入“边缘”，也禁止自动平移、模糊或裁切候选提高指标。
 
@@ -156,7 +156,7 @@ required 闸门的聚合顺序为 FAIL → REVIEW_REQUIRED → NOT_RUN → UNSUP
 
 > **RETIRED 2026-11-11.** 以下命令、数据和阶段归因属于已删除的 CPU/lyon mesh 路径。旧 target 已移除，`--execute-benchmarks` 现在返回明确 unsupported；这些结果不得用于证明 GPU line 正确或更快。
 
-授权测速后，从 GX 根目录执行：
+授权测速后，从 PlotQ 根目录执行：
 
 ```powershell
 $date = Get-Date -Format yyyy-MM-dd
@@ -165,20 +165,20 @@ $run = "output/$date/" + (Get-Date -Format HHmmss) + '-stroke-timing'
 cargo accept run --standard acceptance/standards/stroke-gpu-v1.json --output $run --execute-benchmarks
 ```
 
-Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，轮流让原版或 GX 先跑。每个进程预热 10 帧，再测 40 帧。两边使用同一组交替更新的点，采集器核对实际生成坐标的 SHA-256。画布为 640×480、100 DPI、白底黑线，GX 使用 DX12 和 4× MSAA，原版使用 Agg 抗锯齿。
+Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，轮流让原版或 PlotQ 先跑。每个进程预热 10 帧，再测 40 帧。两边使用同一组交替更新的点，采集器核对实际生成坐标的 SHA-256。画布为 640×480、100 DPI、白底黑线，PlotQ 使用 DX12 和 4× MSAA，原版使用 Agg 抗锯齿。
 
-计时包含数据替换、准备、绘制以及把 RGBA 结果交到 CPU 内存的成本。GPU 读回与 Agg 图像复制均计入。初始化、预热、PNG 编码和磁盘写入在计时范围之外。当前结果只覆盖离屏实线。轴、文字、窗口显示与 GX Python 接入尚未纳入。
+计时包含数据替换、准备、绘制以及把 RGBA 结果交到 CPU 内存的成本。GPU 读回与 Agg 图像复制均计入。初始化、预热、PNG 编码和磁盘写入在计时范围之外。当前结果只覆盖离屏实线。轴、文字、窗口显示与 PlotQ Python 接入尚未纳入。
 
 窗口直显将另设场景，以相同视图和输入序列测量事件到提交显示的延迟、帧间隔及最终状态。取得可靠的呈现反馈后再报告事件到实际呈现的延迟。首轮离屏数据继续作为导出路径的参考，窗口基准由最小宿主实跑建立。
 
 首轮记录在 `output/2026-11-11/091326-stroke-timing/`。以下每项为五轮各自统计值的中位数，单位为毫秒。
 
-| 场景 | Agg p50 | GX p50 | Agg p95 | GX p95 |
+| 场景 | Agg p50 | PlotQ p50 | Agg p95 | PlotQ p95 |
 |---|---:|---:|---:|---:|
 | 128 点 | 1.003 | 0.940 | 1.146 | 3.911 |
 | 16,384 点 | 3.180 | 3.337 | 3.595 | 6.350 |
 
-当前性能结果为 `REVIEW_REQUIRED`，性能预算尚未冻结。小图典型帧的差异小于轮次波动，两个场景的 GX p95 均偏高。用这轮作为改动前的参考，单独采集几何准备、打包与提交、GPU 完成与读回阶段的数据。运行耗时和阶段归因应分开采集。
+当前性能结果为 `REVIEW_REQUIRED`，性能预算尚未冻结。小图典型帧的差异小于轮次波动，两个场景的 PlotQ p95 均偏高。用这轮作为改动前的参考，单独采集几何准备、打包与提交、GPU 完成与读回阶段的数据。运行耗时和阶段归因应分开采集。
 
 分段诊断在 `output/2026-11-11/091950-stroke-stages/`。每个场景由三个 Release 进程各采 40 帧。按总耗时挑出最慢 10% 的帧，小图的读回等待中位数从其余帧的 0.311 ms 上升至 4.065 ms，密集线条从 0.656 ms 上升至 4.699 ms。CPU 像素复制中位数保持约 0.23 ms。等待区间包含此前的 GPU 绘制、纹理复制和映射完成，需进一步区分原因。密集线条典型帧的几何生成约 0.90 ms，打包上传与提交约 1.10 ms。诊断探针与首轮原版配对测速独立运行。
 
@@ -207,7 +207,7 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 - 一次中间运行因 Windows 写回 CRLF 被图像身份闸门拒绝；恢复冻结输入 LF 后重跑。失败目录保留。
 - 只读 evaluate 曾把合法回执误报为 `missing execution`：run 保存绝对参数，evaluate 却传入未规范化的 evidence。统一绝对路径后，相对路径 evaluate 已复验为 REVIEW_REQUIRED。
 
-`miter-limited-bevel` 的差异为已知口径差：GX 按 `miter_limit=1.2` 退化为 bevel；Matplotlib `Line2D` 不暴露该参数，官方 Agg 仍为 miter。该帧保留语义审核，不通过改官方图或放宽阈值消除。
+`miter-limited-bevel` 的差异为已知口径差：PlotQ 按 `miter_limit=1.2` 退化为 bevel；Matplotlib `Line2D` 不暴露该参数，官方 Agg 仍为 miter。该帧保留语义审核，不通过改官方图或放宽阈值消除。
 
 性能只代表离屏 CPU 可读 RGBA 端点：static/pan 的扫描、点上传、run-id 上传与 buffer 创建均为 0；dense 为 12N 顶点、2 draw/run；small p95 仍显著慢于 Agg，dense p50 虽快但 p95 亦退化。完整细节见 首轮交接（历史记录已归档：`reports/2026-11-11-gpu-line-unified-acceptance-run.md`）。
 
@@ -221,13 +221,13 @@ Windows 采集器为 128 点与 16,384 点场景各运行五对独立进程，�
 
 ### 5.4 2026-11-11 主性能端点：更新到绘制完成
 
-新的主 profile 为 `gpu-line-v2`，端点 ID 为 `update_and_draw_to_render_target_completion`。官方 Agg 侧从数据/视图更新前开始，到 `canvas.draw()` 返回停止，不调用 `buffer_rgba()`/`bytes()`。GX 侧同样从更新前开始，包含 prepare、上传、编码、`Queue::submit`，再用 `Device::poll(PollType::Wait { submission_index: Some(本次索引), timeout })` 等待本次 submission 完成；只接受 `WaitSucceeded/QueueEmpty`，不执行纹理复制或 `map_async`。
+新的主 profile 为 `gpu-line-v2`，端点 ID 为 `update_and_draw_to_render_target_completion`。官方 Agg 侧从数据/视图更新前开始，到 `canvas.draw()` 返回停止，不调用 `buffer_rgba()`/`bytes()`。PlotQ 侧同样从更新前开始，包含 prepare、上传、编码、`Queue::submit`，再用 `Device::poll(PollType::Wait { submission_index: Some(本次索引), timeout })` 等待本次 submission 完成；只接受 `WaitSucceeded/QueueEmpty`，不执行纹理复制或 `map_async`。
 
 最终干净运行 `output/2026-11-11/153036-accept-gpu-line-v2-clean/`，标准哈希 `452093a5…`，源码哈希 `14733fe9…`，exit 2；只读复验 `153405` 同样为 `REVIEW_REQUIRED`。五闸门：工程/语义 PASS，图像/性能 REVIEW_REQUIRED，资源 NOT_RUN。
 
 60 个 paired raw 记录的 `endpoint` 均为新值，`pixel_readback_bytes=0`、`readback_calls=0`。static/pan 仍为零扫描零上传；update 保持设计内扫描/上传；12N 顶点、2 draw/run。
 
-| 场景 | 最低 p50（Agg/GX） | 最差 p95 变化 | 峰值 RSS |
+| 场景 | 最低 p50（Agg/PlotQ） | 最差 p95 变化 | 峰值 RSS |
 |---|---:|---:|---:|
 | small-static | 1.9409× | +142.29% | 111,312,896 B |
 | small-pan | 1.2182× | +128.88% | 111,316,992 B |
@@ -242,15 +242,15 @@ small p95 与 dense-update p95 仍退化，slow-frame 问题存在。CPU 完成�
 
 在标准的 `performance` 中锁定 `baseline_sha256`、三项预算及 `workloads`。每个场景指定 `id`、`input_sha256`、`frames_per_round` 和 `small`。至少配置一个小图场景和一个目标场景。场景哈希覆盖输入、帧序列和绘制条件。
 
-`performance.json` 使用 `schema_version: 1`，包含 `standard_sha256`、`source_sha256`、`baseline_sha256`、`environment_sha256` 和标准声明的 `endpoint`。`gpu-line-v1` 使用 `update_and_draw_to_completion`（含 CPU RGBA 读回）；`gpu-line-v2` 使用 `update_and_draw_to_render_target_completion`（GX 等待本次 submission，无像素读回）。前两个哈希对应验收结果的标准身份和 `evidence_source.current_source_sha256`。验收工具核对同目录 `performance-baseline.json` 和 `performance-environment.json` 的文件哈希。每个进程的原始样本放在 `benchmark/`。
+`performance.json` 使用 `schema_version: 1`，包含 `standard_sha256`、`source_sha256`、`baseline_sha256`、`environment_sha256` 和标准声明的 `endpoint`。`gpu-line-v1` 使用 `update_and_draw_to_completion`（含 CPU RGBA 读回）；`gpu-line-v2` 使用 `update_and_draw_to_render_target_completion`（PlotQ 等待本次 submission，无像素读回）。前两个哈希对应验收结果的标准身份和 `evidence_source.current_source_sha256`。验收工具核对同目录 `performance-baseline.json` 和 `performance-environment.json` 的文件哈希。每个进程的原始样本放在 `benchmark/`。
 
 `workloads` 中每项包含 `id`、`input_sha256` 和 `rounds`。每轮记录唯一 `id`、`order`（`baseline_first` 或 `candidate_first`）、`baseline_ns` 与 `candidate_ns` 正整数数组、`candidate_peak_rss_bytes`。每个场景至少五轮，两种顺序均须出现。每侧每轮至少 20 个正式帧，帧数与标准一致。预热不计入数组。端点为收到更新开始至本帧绘制完成，比较双方采用同一可观测终点和绘制条件。
 
 | 条件 | 比较规则 |
 |---|---|
-| 目标场景 `min_speedup` | 每轮原版 p50 ÷ GX p50，取最小值，与提速下限比较 |
-| 小图 `max_small_case_p95_regression_fraction` | 每轮 GX p95 ÷ 原版 p95 − 1，取最大值，与退化上限比较 |
-| `max_memory_bytes` | 每个场景取所有轮次的 GX 进程峰值驻留内存最大值 |
+| 目标场景 `min_speedup` | 每轮原版 p50 ÷ PlotQ p50，取最小值，与提速下限比较 |
+| 小图 `max_small_case_p95_regression_fraction` | 每轮 PlotQ p95 ÷ 原版 p95 − 1，取最大值，与退化上限比较 |
+| `max_memory_bytes` | 每个场景取所有轮次的 PlotQ 进程峰值驻留内存最大值 |
 
 p50 取中位数，p95 取排序后第 `ceil(0.95 × 样本数)` 个值。所有场景满足各自耗时及内存预算时，性能闸门为 `PASS`。现有标准先输出实测比值与峰值，等首轮数据形成可审查的预算后再冻结通过线。其他必需闸门独立汇总。
 

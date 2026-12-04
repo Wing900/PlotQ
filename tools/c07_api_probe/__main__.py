@@ -55,7 +55,7 @@ def run_probe(output: Path, *, collectors=None, environment_check=None) -> int:
                 if failed:
                     print(f"FAIL: {failed}/{len(cases)} official-reference cases", file=sys.stderr)
                     return 1
-                print(f"PASS: {len(cases)} official-reference cases; GX binding NOT_IMPLEMENTED; {output / 'evidence.json'}")
+                print(f"PASS: {len(cases)} official-reference cases; PlotQ binding NOT_IMPLEMENTED; {output / 'evidence.json'}")
                 return 0
             finally:
                 for key, value in old.items():

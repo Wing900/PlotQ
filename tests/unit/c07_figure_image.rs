@@ -1,16 +1,16 @@
 //! Mandatory real GPU tests: resident images in the ordered Figure transaction.
 #![allow(clippy::expect_used, clippy::unwrap_used)]
-use matplotlib_gx_core::draw::clip::ClipRect;
-use matplotlib_gx_core::render::chart::figure::{
+use plotq_core::draw::clip::ClipRect;
+use plotq_core::render::chart::figure::{
     FigureFrame, FigureFrameReceipt, FigureImage, FigureImages, FigureItem, FigurePrimitive,
     FigureRect, FigureResources,
 };
-use matplotlib_gx_core::render::primitives::image::{
+use plotq_core::render::primitives::image::{
     ImageData, ImageDraw, ImageHandle, ImageScene, ImageStyle, InterpMode, LutSpec, Origin,
 };
-use matplotlib_gx_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
-use matplotlib_gx_core::solve::LinearTransform;
-use matplotlib_gx_core::text::{TextLimits, TextService};
+use plotq_core::render::{Antialiasing, OffscreenRenderer, RendererConfig};
+use plotq_core::solve::LinearTransform;
+use plotq_core::text::{TextLimits, TextService};
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
 fn setup(aa: Antialiasing) -> (OffscreenRenderer, TextService) {
@@ -419,14 +419,14 @@ fn figure_images_signed_view_spatial_orientation() {
 #[cfg(feature = "gpu-marker")]
 #[test]
 fn figure_images_interleave_all_primitives_and_abort_shared_uploads() {
-    use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle};
-    use matplotlib_gx_core::render::chart::figure::{FigureMarker, FigureMarkers};
-    use matplotlib_gx_core::render::primitives::marker::{
+    use plotq_core::model::{Line2D, LineData, LineId, LineStyle};
+    use plotq_core::render::chart::figure::{FigureMarker, FigureMarkers};
+    use plotq_core::render::primitives::marker::{
         MarkerColor, MarkerGeometry, MarkerScene, MarkerShape, MarkerStyle,
     };
-    use matplotlib_gx_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
-    use matplotlib_gx_core::render::{LineAppearance, LineRenderRequest, LineView};
-    use matplotlib_gx_core::text::{TextStyle, TextWrap};
+    use plotq_core::render::primitives::text::{TextLabelId, resident::OverlayLabel};
+    use plotq_core::render::{LineAppearance, LineRenderRequest, LineView};
+    use plotq_core::text::{TextStyle, TextWrap};
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
         let (mut gpu, mut service) = setup(aa);
         gpu.init_resident_text(8, 512, 2048, 8).unwrap();

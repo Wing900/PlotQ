@@ -6,7 +6,7 @@
 //! and never reads pixels. Probe results must not be substituted for official
 //! paired samples.
 
-use matplotlib_gx_core::{
+use plotq_core::{
     model::{Line2D, LineData, LineId, LineStyle, LineUpdate},
     render::{
         Antialiasing, CompletionTiming, LineRenderRequest, OffscreenRenderer, RendererConfig,
@@ -187,7 +187,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 fn sample_json(
     frame: usize,
     timing: CompletionTiming,
-    stats: matplotlib_gx_core::render::primitives::stroke::LineDrawStats,
+    stats: plotq_core::render::primitives::stroke::LineDrawStats,
 ) -> serde_json::Value {
     json!({
         "frame": frame,

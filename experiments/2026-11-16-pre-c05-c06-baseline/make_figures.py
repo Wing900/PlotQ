@@ -133,11 +133,11 @@ def fig_scale_curve(off, agg, out: Path):
         gx = [cells[(scenario, m)]["cpu_submit_total"]["p50"] / US for m in ("static", "pan", "update")]
         ag = [agg_cells[(scenario, m)]["draw_only"]["p50"] / US for m in ("static", "pan", "update")]
         modes = ["static", "pan", "update"]
-        ax1.plot(modes, gx, marker="o", label=f"GX {label}")
+        ax1.plot(modes, gx, marker="o", label=f"PlotQ {label}")
         ax2.plot(modes, ag, marker="o", label=f"Agg {label}")
 
     ax1.set_yscale("log")
-    ax1.set_title("GX CPU submit total by mode")
+    ax1.set_title("PlotQ CPU submit total by mode")
     ax1.set_ylabel("p50 us (log)")
     ax1.legend(frameon=False, fontsize=7)
     ax1.grid(alpha=0.3)

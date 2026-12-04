@@ -1,7 +1,7 @@
 //! Minimal Windows GPU window demo for the new line route.
 //!
 //! The window, event loop and data live here. Rendering stays in
-//! `matplotlib-gx-core::render::SurfaceRenderer`. Each frame commits new f64
+//! `plotq-core::render::SurfaceRenderer`. Each frame commits new f64
 //! data, the line route re-encodes on the data revision, and the GPU draws into
 //! the acquired surface target. No pixel readback occurs on this path.
 //!
@@ -13,8 +13,8 @@ use std::f64::consts::TAU;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use matplotlib_gx_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
-use matplotlib_gx_core::render::{
+use plotq_core::model::{Line2D, LineData, LineId, LineStyle, LineUpdate};
+use plotq_core::render::{
     Antialiasing, LineRenderRequest, PresentOutcome, RendererConfig, SurfaceRenderer,
     primitives::stroke::{LineAppearance, LineView},
 };
@@ -24,7 +24,7 @@ use winit::event::WindowEvent;
 use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop};
 use winit::window::{Window, WindowId};
 
-const WINDOW_TITLE: &str = "GX Surface Demo - GPU line";
+const WINDOW_TITLE: &str = "PlotQ Surface Demo - GPU line";
 const INITIAL_WIDTH: u32 = 1000;
 const INITIAL_HEIGHT: u32 = 700;
 const POINT_COUNT: usize = 240;

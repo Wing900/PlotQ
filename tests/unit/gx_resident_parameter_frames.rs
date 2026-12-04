@@ -22,19 +22,19 @@
 
 use std::sync::Arc;
 
-use matplotlib_gx_core::render::primitives::text::resident::{
+use plotq_core::render::primitives::text::resident::{
     LABEL_UNIFORM_BYTES, OverlayLabel, ResidentText,
 };
-use matplotlib_gx_core::render::primitives::text::{
+use plotq_core::render::primitives::text::{
     GlyphonPlacement, TextBatchRequest, TextLabelId, TextLabelSpec,
 };
-use matplotlib_gx_core::render::{OffscreenRenderer, RendererConfig};
-use matplotlib_gx_core::text::{TextLimits, TextService, TextStyle, TextWrap};
+use plotq_core::render::{OffscreenRenderer, RendererConfig};
+use plotq_core::text::{TextLimits, TextService, TextStyle, TextWrap};
 
 #[path = "../fixtures/gx-t1-text/manifest.rs"]
 mod manifest;
 
-use matplotlib_gx_core::render::{Antialiasing, TARGET_FORMAT};
+use plotq_core::render::{Antialiasing, TARGET_FORMAT};
 
 const WIDTH: u32 = 256;
 const HEIGHT: u32 = 128;
