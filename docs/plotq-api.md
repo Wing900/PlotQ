@@ -259,6 +259,9 @@ let summary = video.finish()?;
 
 性能诊断可选启用 `video-diagnostics`，通过 `capture_timed(&canvas)` 获取回读等待、
 颜色转换、编码和 sample 写入四项墙钟时长；时序边界见 [分项计时](plotq-video.md#可选分项计时)。
+其中 `readback_profile.cpu` 进一步提供 prepare/wait/copy 三段。独立 GPU 探针使用
+`canvas.render_profiled()` 与 `video.capture_profiled(&mut canvas, VideoCaptureProbe)`；
+正常绘图与导出无需使用诊断接口。
 
 ## 错误与验证状态
 

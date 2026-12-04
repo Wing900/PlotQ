@@ -11,6 +11,8 @@ pub struct Canvas {
     fonts: TextService,
     view: View,
     pub(crate) size: [u32; 2],
+    #[cfg(feature = "video-diagnostics")]
+    pub(crate) profile_ready: bool,
 }
 impl App {
     /// Initialize once without creating a window or running an event loop.
@@ -32,6 +34,8 @@ impl App {
             scene,
             view: self.view,
             size: self.size,
+            #[cfg(feature = "video-diagnostics")]
+            profile_ready: false,
         };
         Ok((canvas, state))
     }
@@ -55,6 +59,10 @@ impl Canvas {
     }
     /// Submit the current objects. No readback, capture or automatic time advance.
     pub fn render(&mut self) -> Result<(), AppError> {
+        #[cfg(feature = "video-diagnostics")]
+        {
+            self.profile_ready = false;
+        }
         self.scene.draw(
             &mut self.renderer,
             None,
@@ -64,5 +72,24 @@ impl Canvas {
             1.,
         )?;
         Ok(())
+    }
+    /// Diagnostic stamped render with an explicit completion wait and query read.
+    /// This perturbs synchronization; compare against ordinary render/capture separately.
+    #[cfg(feature = "video-diagnostics")]
+    pub fn render_profiled(&mut self) -> Result<RenderTiming, AppError> {
+        self.profile_ready = false;
+        let mut timing = None;
+        self.scene.draw_profiled(
+            &mut self.renderer,
+            None,
+            &mut self.fonts,
+            self.view,
+            self.size,
+            1.,
+            Some(&mut timing),
+        )?;
+        let timing = timing.ok_or_else(|| AppError::backend("missing GPU render timing"))?;
+        self.profile_ready = true;
+        Ok(timing)
     }
 }

@@ -121,8 +121,8 @@ OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection�
 
 ## 预算
 
-当前 app 源码和已有测试 3060 行，playground 1854 行，旧跨目录适配 89 行，
-共享回读净增适配 40 行，合计 **5043 行**，当前上限 **7000 行**，剩余 **1957 行**。
+当前 app 源码和已有测试 3141 行，playground 1854 行，旧跨目录适配 89 行，
+共享回读与诊断适配 114 行，合计 **5198 行**，当前上限 **7000 行**，剩余 **1802 行**。
 包括用户授权性能测量新增的可选诊断入口，全部 feature 代码均计入。
 逐文件列表由 tools/check-plotq-glue-budget.ps1 输出。
 
@@ -146,3 +146,26 @@ OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection�
 普通 `capture` 不读取分项时钟；它与诊断入口共用实现，避免维护两套编码流程。
 用户的 update、render 和 finish 可在外层单独计时。render 返回是提交端点，
 不能把其 CPU 耗时当成独立 GPU 执行时间；readback_wait 也不能直接解释成纯传输耗时。
+
+进一步拆分通过 `timing.readback_profile` 读取：`cpu.prepare` 为复制/映射请求，
+`cpu.wait` 为等待，`cpu.copy` 为映射取数、去行填充和解除映射。
+
+GPU 探针使用以下顺序，类型均由 video-diagnostics 提供：
+
+```rust
+let render = canvas.render_profiled()?;
+let capture = video.capture_profiled(&mut canvas, VideoCaptureProbe {
+    spin_wait: false,
+    gpu_timestamps: true,
+})?;
+```
+
+`render.gpu_frame` 和 `capture.readback_profile.gpu` 的 draw/copy 来自 GPU 时间戳。
+render_profiled 显式等待绘制完成并读取查询结果，capture 的 GPU 探针额外读取查询，
+开销分别记录在 `render.timestamp_read` 和 `capture.readback_profile.timestamp_read`。
+它们会改变同步位置，用于独立归因；GPU 区间与 CPU 等待相互重叠，不能相加或硬相减。
+普通 render/capture 保持原策略，不启用这些探针。
+
+`spin_wait` 为诊断忙轮询选项；本机三轮未显示稳定提速，默认仍为 false。
+时间戳模式要求最近一次调用 render_profiled，设备不支持时返回显式错误。
+三轮数据、首帧分解和画面对照见 [回读细分报告](../reports/plotq-readback-performance.md)。

@@ -269,7 +269,10 @@ impl OffscreenRenderer {
         Ok(self.read_gpu_timestamp_range(2)?.map(|timing| timing.draw))
     }
 
-    fn read_gpu_timestamp_range(&mut self, count: u32) -> Result<Option<GpuTiming>, RenderError> {
+    pub(crate) fn read_gpu_timestamp_range(
+        &self,
+        count: u32,
+    ) -> Result<Option<GpuTiming>, RenderError> {
         let Some(probe) = self.timestamp_probe.as_ref() else {
             return Ok(None);
         };

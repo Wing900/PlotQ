@@ -250,6 +250,18 @@ impl Scene {
         size: [u32; 2],
         scale: f64,
     ) -> Result<Option<FigureFrameReceipt>, AppError> {
+        self.draw_profiled(renderer, surface, service, view, size, scale, None)
+    }
+    pub(crate) fn draw_profiled(
+        &mut self,
+        renderer: &mut OffscreenRenderer,
+        surface: Option<&mut FigureSurface>,
+        service: &mut TextService,
+        view: View,
+        size: [u32; 2],
+        scale: f64,
+        _profile: Option<&mut Option<plotq_core::render::backends::composition::CompositionTiming>>,
+    ) -> Result<Option<FigureFrameReceipt>, AppError> {
         for id in self.removed_lines.drain(..) {
             renderer.remove_line(id);
         }
@@ -480,11 +492,18 @@ impl Scene {
                 ..Default::default()
             },
         };
-        let receipt = match surface {
-            Some(surface) => {
+        let receipt = match (surface, _profile) {
+            (Some(surface), _) => {
                 renderer.draw_composition_on_surface(surface, frame, service, resources)
             }
-            None => renderer
+            #[cfg(feature = "video-diagnostics")]
+            (None, Some(profile)) => renderer
+                .draw_composition_stamped(frame, service, resources)
+                .map(|(receipt, timing)| {
+                    *profile = Some(timing);
+                    Some(receipt)
+                }),
+            (None, _) => renderer
                 .draw_composition_frame(frame, service, resources)
                 .map(Some),
         }

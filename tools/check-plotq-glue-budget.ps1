@@ -14,8 +14,8 @@ $files = foreach ($folder in @('src-core/plotq', 'playground')) {
 # Frozen cross-directory adapter baselines; count regardless of enabled features.
 # 45 pre-primitive adapters + 44 primitive adapters, recorded in plotq-app.md.
 $legacyAdapters = 89
-# Shared FrameReadback integration: 57 added, 17 replaced physical lines.
-$readbackAdapter = 40
+# Shared FrameReadback base 40 + readback profiling 74 net physical lines.
+$readbackAdapter = 114
 $total = [int](($files | Measure-Object -Property lines -Sum).Sum + $legacyAdapters + $readbackAdapter)
 $result = [pscustomobject]@{
     files = @($files)

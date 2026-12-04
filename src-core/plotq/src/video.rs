@@ -5,7 +5,7 @@ use openh264::{
     encoder::*,
     formats::{RgbaSliceU8, YUVBuffer},
 };
-use plotq_core::render::FrameReadback;
+use plotq_core::render::{FrameReadback, ReadbackProfile};
 use std::time::{Duration, Instant};
 use std::{fs::File, io::BufWriter, path::Path};
 
@@ -14,12 +14,22 @@ use std::{fs::File, io::BufWriter, path::Path};
 pub struct VideoCaptureTiming {
     /// Readback and synchronization, including any preceding unfinished GPU draw.
     pub readback_wait: Duration,
+    /// Detailed CPU phases and optional GPU timestamps, excluding their resolve overhead.
+    pub readback_profile: ReadbackProfile,
     /// RGBA8 to YUV420 conversion.
     pub conversion: Duration,
     /// H.264 encoding.
     pub encoding: Duration,
     /// NAL packaging and MP4 sample writes; final flush is measured by the caller.
     pub packetize_write: Duration,
+}
+/// Diagnostic-only probes. Spinning uses CPU time; timestamp mode changes synchronization.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct VideoCaptureProbe {
+    /// Poll the copy fence without a blocking sleep; never enabled by normal capture.
+    pub spin_wait: bool,
+    /// Read GPU draw/copy ranges after Canvas::render_profiled.
+    pub gpu_timestamps: bool,
 }
 #[inline]
 fn lap(clock: &mut Option<Instant>) -> Duration {
@@ -135,16 +145,30 @@ impl VideoWriter {
     /// Append the canvas's latest committed frame. Repeated captures are permitted.
     /// Blocks under readback/encoding pressure; never advances time or silently drops a frame.
     pub fn capture(&mut self, canvas: &Canvas) -> Result<(), AppError> {
-        self.capture_inner::<false>(canvas).map(|_| ())
+        self.capture_inner::<false>(canvas, VideoCaptureProbe::default())
+            .map(|_| ())
     }
     /// Capture one frame with CPU phase timing. GPU execution can overlap render submission.
     #[cfg(feature = "video-diagnostics")]
     pub fn capture_timed(&mut self, canvas: &Canvas) -> Result<VideoCaptureTiming, AppError> {
-        self.capture_inner::<true>(canvas)
+        self.capture_inner::<true>(canvas, VideoCaptureProbe::default())
+    }
+    /// Capture with explicit diagnostic probes; timestamp mode requires a profiled render.
+    #[cfg(feature = "video-diagnostics")]
+    pub fn capture_profiled(
+        &mut self,
+        canvas: &mut Canvas,
+        probe: VideoCaptureProbe,
+    ) -> Result<VideoCaptureTiming, AppError> {
+        if probe.gpu_timestamps && !canvas.profile_ready {
+            return Err(AppError::input("GPU capture requires render_profiled"));
+        }
+        self.capture_inner::<true>(canvas, probe)
     }
     fn capture_inner<const TIMED: bool>(
         &mut self,
         canvas: &Canvas,
+        probe: VideoCaptureProbe,
     ) -> Result<VideoCaptureTiming, AppError> {
         if self.failed {
             return Err(AppError::backend("video writer has failed"));
@@ -155,11 +179,19 @@ impl VideoWriter {
             ));
         }
         let mut clock = TIMED.then(Instant::now);
-        let rgba = self
-            .reader
-            .read(&canvas.renderer)
-            .map_err(AppError::backend)?;
-        let readback_wait = lap(&mut clock);
+        let (rgba, readback_profile) = if TIMED {
+            self.reader
+                .read_profiled(&canvas.renderer, probe.spin_wait, probe.gpu_timestamps)
+                .map_err(AppError::backend)?
+        } else {
+            (
+                self.reader
+                    .read(&canvas.renderer)
+                    .map_err(AppError::backend)?,
+                ReadbackProfile::default(),
+            )
+        };
+        let readback_wait = lap(&mut clock).saturating_sub(readback_profile.timestamp_read);
         self.failed = true;
         self.yuv.read_rgba8(RgbaSliceU8::new(
             rgba,
@@ -233,6 +265,7 @@ impl VideoWriter {
         self.failed = false;
         Ok(VideoCaptureTiming {
             readback_wait,
+            readback_profile,
             conversion,
             encoding,
             packetize_write: lap(&mut clock),

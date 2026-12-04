@@ -12,7 +12,9 @@ pub use canvas::Canvas;
 #[cfg(feature = "video")]
 mod video;
 #[cfg(feature = "video-diagnostics")]
-pub use video::VideoCaptureTiming;
+pub use plotq_core::render::backends::composition::CompositionTiming as RenderTiming;
+#[cfg(feature = "video-diagnostics")]
+pub use video::{VideoCaptureProbe, VideoCaptureTiming};
 #[cfg(feature = "video")]
 pub use video::{VideoComplexity, VideoOptions, VideoSummary, VideoWriter};
 #[cfg(test)]

@@ -17,6 +17,67 @@ impl FrameReadback {
     /// Read a committed ordinary Figure target, retaining staging and CPU capacity.
     /// Independent legacy depth targets require their own readback entry.
     pub fn read<'a>(&'a mut self, renderer: &OffscreenRenderer) -> Result<&'a [u8], RenderError> {
+        self.prepare(renderer)?;
+        renderer.readback_into::<false, false>(&mut self.staging, &mut self.rgba, None)?;
+        Ok(&self.rgba)
+    }
+
+    /// Diagnostic read with reusable buffers. Serialize timestamp probes for this renderer.
+    /// Timestamp mode requires a preceding stamped Composition frame.
+    pub fn read_profiled<'a>(
+        &'a mut self,
+        renderer: &OffscreenRenderer,
+        spin: bool,
+        timestamps: bool,
+    ) -> Result<(&'a [u8], ReadbackProfile), RenderError> {
+        self.prepare(renderer)?;
+        let queries = if timestamps {
+            Some(
+                renderer
+                    .timestamp_probe
+                    .as_ref()
+                    .ok_or_else(|| RenderError::Readback("no stamped frame".into()))?
+                    .query_set
+                    .clone(),
+            )
+        } else {
+            None
+        };
+        let cpu = if spin {
+            renderer.readback_into::<true, true>(
+                &mut self.staging,
+                &mut self.rgba,
+                queries.as_ref(),
+            )?
+        } else {
+            renderer.readback_into::<true, false>(
+                &mut self.staging,
+                &mut self.rgba,
+                queries.as_ref(),
+            )?
+        };
+        let started = Instant::now();
+        let gpu = if timestamps {
+            renderer.read_gpu_timestamp_range(4)?
+        } else {
+            None
+        };
+        let timestamp_read = if timestamps {
+            started.elapsed()
+        } else {
+            Duration::ZERO
+        };
+        Ok((
+            &self.rgba,
+            ReadbackProfile {
+                cpu,
+                gpu,
+                timestamp_read,
+            },
+        ))
+    }
+
+    fn prepare(&mut self, renderer: &OffscreenRenderer) -> Result<(), RenderError> {
         if renderer.last_draw_submission.is_none() {
             return Err(RenderError::Readback("no submitted frame".into()));
         }
@@ -26,13 +87,12 @@ impl FrameReadback {
             self.device = Some(renderer.device.clone());
             self.size = size;
         }
-        renderer.readback_into::<false, false>(&mut self.staging, &mut self.rgba, None)?;
-        Ok(&self.rgba)
+        Ok(())
     }
 }
 
 /// CPU wall-clock durations for an explicit diagnostic readback.
-#[derive(Debug, Default)]
+#[derive(Clone, Copy, Debug, Default)]
 pub struct ReadbackTiming {
     /// Allocate staging, submit the texture copy and request mapping.
     pub prepare: Duration,
@@ -40,6 +100,17 @@ pub struct ReadbackTiming {
     pub wait: Duration,
     /// Copy mapped bytes into the output and unmap staging.
     pub copy: Duration,
+}
+
+/// Pixel readback CPU stages and optional independent GPU timestamp ranges.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct ReadbackProfile {
+    /// CPU prepare/wait/copy phases, excluding timestamp resolve overhead.
+    pub cpu: ReadbackTiming,
+    /// GPU draw and texture-copy ranges; overlap CPU waits and must not be added to them.
+    pub gpu: Option<crate::render::GpuTiming>,
+    /// Extra query resolve/map overhead, diagnostic only.
+    pub timestamp_read: Duration,
 }
 
 impl OffscreenRenderer {
