@@ -7,6 +7,7 @@
 | 设计原则、职责边界、代码预算 | [API 总纲](gx-api-spec-v0.1.md) |
 | 实现过程、历史计划和演示 | [gx-app 开发记录](gx-app.md) |
 | 后续按需编译与多平台分发设想 | [分发开发设想](gx-distribution-plan.md) |
+| 持续提速、底层算法与性能衡量 | [绘制性能开发方向](gx-performance-plan.md) |
 | 如何逐帧导出视频、编码参数 | [视频使用与构建说明](gx-video.md) |
 | 视频最初的实施约定 | [视频计划](gx-video-plan.md) |
 | 新增五类原语验证了什么 | [原语验收](../reports/gx-app-primitives-acceptance.md) |
