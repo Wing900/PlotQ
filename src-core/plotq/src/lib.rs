@@ -27,3 +27,9 @@ pub use runtime::App;
 pub use types::*;
 pub use winit::event::MouseButton;
 pub use winit::keyboard::KeyCode;
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
+mod web;
+#[cfg(feature = "web")]
+pub mod web_api;
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
+pub use web_api::{WebAppExt, WebRuntimeControl};

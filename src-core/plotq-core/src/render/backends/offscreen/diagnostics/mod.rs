@@ -1,9 +1,14 @@
 use std::{
     sync::{
-        Arc, Mutex,
-        atomic::{AtomicBool, AtomicU64, Ordering},
+        Arc,
+        atomic::{AtomicBool, Ordering},
     },
     time::{Duration, Instant},
+};
+#[cfg(not(target_arch = "wasm32"))]
+use std::sync::{
+    Mutex,
+    atomic::AtomicU64,
 };
 
 use super::{OffscreenRenderer, RenderError};
@@ -99,6 +104,9 @@ impl OffscreenRenderer {
     /// The observer thread polls `Device::poll(Poll)` and records when the
     /// `on_submitted_work_done` callback runs. Comparing that time with the
     /// blocking wait separates fence-signal latency from main-thread wake-up.
+    // A browser target has no OS threads, so this observer is native-only; the
+    // plain waits above stay available everywhere.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn wait_last_draw_observed(&self) -> Result<ObservedWait, RenderError> {
         if self.last_draw_submission.is_none() {
             return Err(RenderError::Poll("no draw submission to wait for".into()));

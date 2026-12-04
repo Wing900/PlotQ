@@ -298,6 +298,50 @@ Canvas 允许显式更新和绘制，复用已有对象/上下文；VideoWriter 
   AppError 提供稳定的 `kind()`：InvalidInput、InvalidHandle、Unsupported、Backend、
   Application。调用方不需要解析错误文本；Display 保留具体诊断。
 
+### 浏览器嵌入扩展（Web）
+
+用户已授权在隔离工作树实现最小浏览器端口。契约文件为
+`src-core/plotq/src/web_api.rs`，由协调者提供，公开符号如下，签名不得改动：
+
+```rust
+pub trait WebRuntimeControl {
+    fn on_frame(&mut self, now_ms: f64) -> Result<(), AppError>;
+    fn resize(&mut self, width: u32, height: u32, dpr: f64) -> Result<(), AppError>;
+    fn frame_presented(&self) -> u64;
+    fn failure(&self) -> Option<&str>;
+    fn dispose(&mut self);
+}
+
+pub trait WebAppExt: Sized {
+    fn run_on_canvas<S: 'static, I, U>(
+        self,
+        canvas: web_sys::HtmlCanvasElement,
+        setup: I,
+        update: U,
+    ) -> impl Future<Output = Result<Box<dyn WebRuntimeControl>, AppError>>
+    where
+        I: FnOnce(&mut InitCtx<'_>) -> Result<S, AppError> + 'static,
+        U: FnMut(&mut S, &mut FrameCtx<'_>) -> Result<(), AppError> + 'static;
+}
+```
+
+职责边界：
+
+- 只在 `target_arch = "wasm32"` 且显式 feature `web` 下导出；原生构建不引入任何
+  Web 类型，原生 `App::run`、离屏与视频入口签名保持不变。
+- `run_on_canvas` 只做异步 GPU 初始化（`request_adapter` / `request_device`，
+  WebGPU 后端），完成后返回拥有所有权的控制对象；不 `block_on`、不轮询等待。
+- 浏览器实现复用已有 `Scene`、`InitCtx`、`FrameCtx`、`OffscreenRenderer` 与
+  `FigureSurface`，不新增几何、场景语言或 GPU 资源池。
+- `on_frame(now_ms)` 用毫秒时间戳推进既有用户 update 回调（换算为秒的 dt，首帧为 0），
+  呈现真实 surface 结果；`frame_presented` 只在真实成功呈现后自增，初始化成功不计。
+- `resize` 接收物理像素宽高与 DPR，逻辑尺寸用于输入映射；设备与表面错误通过
+  `failure()` 与 `on_frame` 返回，不伪装成成功。
+- 字体走既有内嵌字节与 manifest 机制：Web 路径不调用 `std::fs`、不扫描系统字体，
+  不建立第二套文本栈；manifest 记录 `path` 只作为稳定身份，不读取文件。
+- 输入监听器与帧资源归该运行时所有；`dispose` 幂等，移除监听器并释放资源，
+  其后调用不再渲染。
+
 本规范记录设计方向，不作为实现完成或画面验证通过的证明。代码状态与单摆截图
 继续记录在 [plotq 开发与验证记录](plotq-app.md)。
 

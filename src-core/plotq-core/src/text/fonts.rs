@@ -14,6 +14,7 @@
 
 use std::collections::BTreeSet;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use cosmic_text::fontdb::{self, Source};
 use cosmic_text::{Fallback, FontSystem};
@@ -68,12 +69,16 @@ pub struct FontFaceRecord {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct FontManifest {
     faces: Vec<FontFaceRecord>,
+    owned: Vec<Option<Arc<[u8]>>>,
 }
 
 impl FontManifest {
     /// Empty manifest. A service built from it fails on the first measurement.
     pub fn new() -> Self {
-        Self { faces: Vec::new() }
+        Self {
+            faces: Vec::new(),
+            owned: Vec::new(),
+        }
     }
 
     /// Append one entry. Order is the fallback order.
@@ -86,7 +91,39 @@ impl FontManifest {
     pub fn with_face(mut self, face: FontFaceRecord) -> Result<Self, TextError> {
         validate_face(&face, &self.faces)?;
         self.faces.push(face);
+        self.owned.push(None);
         Ok(self)
+    }
+
+    /// Append one entry whose bytes travel with the manifest.
+    ///
+    /// This is the platform-independent companion of [`Self::with_face`]: the
+    /// record keeps its `path` as a stable identity and the bytes are read from
+    /// memory instead of the filesystem. A browser build uses this entry so it
+    /// never reaches `std::fs` or an operating-system font scan.
+    ///
+    /// # Errors
+    ///
+    /// Returns the manifest errors of [`Self::with_face`].
+    pub fn with_face_bytes(
+        mut self,
+        face: FontFaceRecord,
+        bytes: impl Into<Arc<[u8]>>,
+    ) -> Result<Self, TextError> {
+        validate_face(&face, &self.faces)?;
+        self.faces.push(face);
+        self.owned.push(Some(bytes.into()));
+        Ok(self)
+    }
+
+    /// Owned bytes for entry `index`, when the entry carries its bytes.
+    pub fn face_bytes(&self, index: usize) -> Option<&[u8]> {
+        self.owned.get(index)?.as_deref()
+    }
+
+    /// Whether every entry carries its bytes instead of a filesystem path.
+    pub fn owns_all_bytes(&self) -> bool {
+        !self.faces.is_empty() && self.owned.iter().all(Option::is_some)
     }
 
     /// Entries in declaration order.
@@ -166,6 +203,10 @@ pub struct ResolvedFonts {
 impl ResolvedFonts {
     /// Read, verify and load every manifest entry.
     ///
+    /// Entries that carry their own bytes are read from memory; the others are
+    /// read from `path`. A service therefore never requires a filesystem for a
+    /// manifest built with [`FontManifest::with_face_bytes`].
+    ///
     /// # Errors
     ///
     /// - [`TextError::FontUnreadable`] when a file cannot be read.
@@ -182,12 +223,17 @@ impl ResolvedFonts {
         let mut verified = Vec::with_capacity(manifest.faces().len());
         let mut loaded = BTreeSet::new();
 
-        for face in manifest.faces() {
-            let bytes = std::fs::read(&face.path).map_err(|error| TextError::FontUnreadable {
-                role: face.family.clone(),
-                path: face.path.display().to_string(),
-                reason: error.to_string(),
-            })?;
+        for (index, face) in manifest.faces().iter().enumerate() {
+            let bytes = match manifest.face_bytes(index) {
+                Some(bytes) => bytes.to_vec(),
+                None => {
+                    std::fs::read(&face.path).map_err(|error| TextError::FontUnreadable {
+                        role: face.family.clone(),
+                        path: face.path.display().to_string(),
+                        reason: error.to_string(),
+                    })?
+                }
+            };
             let actual = sha256_hex(&bytes);
             if actual != face.sha256 {
                 return Err(TextError::FontHashMismatch {

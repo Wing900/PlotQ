@@ -9,10 +9,12 @@ use plotq_core::{
     render::{OffscreenRenderer, RendererConfig, backends::FigureSurface},
     text::TextService,
 };
-use std::{
-    sync::Arc,
-    time::{Duration, Instant},
-};
+use std::sync::Arc;
+// winit's wait deadlines use `web_time` on a browser target; std time elsewhere.
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::{Duration, Instant};
+#[cfg(target_arch = "wasm32")]
+use web_time::{Duration, Instant};
 use winit::{
     application::ApplicationHandler,
     dpi::LogicalSize,

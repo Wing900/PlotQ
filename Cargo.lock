@@ -237,6 +237,8 @@ version = "0.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "af491d569909a7e4dee0ad7db7f5341fef5c614d5b8ec8cf765732aba3cff681"
 dependencies = [
+ "serde",
+ "termcolor",
  "unicode-width",
 ]
 
@@ -661,26 +663,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "plotq-acceptance"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
- "tiny-skia 0.12.0",
-]
-
-[[package]]
-name = "plotq"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "mp4",
- "openh264",
- "winit",
-]
-
-[[package]]
 name = "gx-axis-ticks"
 version = "0.1.0"
 dependencies = [
@@ -986,31 +968,6 @@ name = "lru"
 version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
-
-[[package]]
-name = "plotq-core"
-version = "0.1.0"
-dependencies = [
- "cosmic-text",
- "earcut",
- "glyphon",
- "pollster",
- "sha2",
- "swash",
- "unicode-script",
- "wgpu",
- "winit",
-]
-
-[[package]]
-name = "plotq-python"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "numpy",
- "pyo3",
- "winit",
-]
 
 [[package]]
 name = "matrixmultiply"
@@ -1574,6 +1531,57 @@ name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+
+[[package]]
+name = "plotq"
+version = "0.1.0"
+dependencies = [
+ "js-sys",
+ "mp4",
+ "openh264",
+ "plotq-core",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+ "web-time",
+ "winit",
+]
+
+[[package]]
+name = "plotq-acceptance"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "tiny-skia 0.12.0",
+]
+
+[[package]]
+name = "plotq-core"
+version = "0.1.0"
+dependencies = [
+ "cosmic-text",
+ "earcut",
+ "glyphon",
+ "pollster",
+ "sha2",
+ "swash",
+ "unicode-script",
+ "web-sys",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "plotq-python"
+version = "0.1.0"
+dependencies = [
+ "numpy",
+ "plotq-core",
+ "pyo3",
+ "winit",
+]
 
 [[package]]
 name = "png"
@@ -2157,6 +2165,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 
 [[package]]
+name = "termcolor"
+version = "1.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "06794f8f6c5c898b3275aebefa6b8a1cb24cd2c6c79397ab15774837a0bc5755"
+dependencies = [
+ "winapi-util",
+]
+
+[[package]]
 name = "thiserror"
 version = "1.0.69"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2583,6 +2600,7 @@ dependencies = [
  "hashbrown 0.17.1",
  "js-sys",
  "log",
+ "naga",
  "portable-atomic",
  "profiling",
  "raw-window-handle",

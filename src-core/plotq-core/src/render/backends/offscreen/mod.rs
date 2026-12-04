@@ -16,6 +16,8 @@ mod renderer;
 mod resize;
 mod scatter3d;
 mod scene3d;
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
+mod web;
 pub use axes3d::Axis3dLabel;
 pub use scene3d::Scene3dFrameReceipt;
 #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
@@ -46,10 +48,6 @@ impl OffscreenRenderer {
     /// This performs GPU initialization and therefore must not run at import
     /// time of a Python module or in a library constructor.
     pub fn new(config: RendererConfig) -> Result<Self, RenderError> {
-        let use_arena = config.storage.uses_arena();
-        if config.width == 0 || config.height == 0 {
-            return Err(RenderError::InvalidSize);
-        }
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
         descriptor.backends = wgpu::Backends::DX12;
         let instance = wgpu::Instance::new(descriptor);
@@ -64,6 +62,50 @@ impl OffscreenRenderer {
             })
             .ok_or(RenderError::NoHardwareAdapter)?;
         let adapter_info = adapter.get_info();
+        let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+            label: Some("PlotQ offscreen renderer"),
+            required_features: timestamp_features(&adapter),
+            ..Default::default()
+        }))
+        .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
+        Self::assemble(config, instance, adapter, adapter_info, device, queue)
+    }
+
+    /// Build the device-backed renderer from an already initialised adapter.
+    ///
+    /// Native construction and browser construction differ only in how the
+    /// instance, adapter and device are obtained. Pipeline creation, target
+    /// textures and support checks are shared so both platforms draw through
+    /// one code path.
+    ///
+    /// # Errors
+    ///
+    /// Returns the antialiasing, dimension-limit and pipeline failures of
+    /// [`Self::new`].
+    #[cfg(feature = "experimental-depth")]
+    pub fn from_adapter(
+        config: RendererConfig,
+        instance: wgpu::Instance,
+        adapter: wgpu::Adapter,
+        device: wgpu::Device,
+        queue: wgpu::Queue,
+    ) -> Result<Self, RenderError> {
+        let adapter_info = adapter.get_info();
+        Self::assemble(config, instance, adapter, adapter_info, device, queue)
+    }
+
+    fn assemble(
+        config: RendererConfig,
+        instance: wgpu::Instance,
+        adapter: wgpu::Adapter,
+        adapter_info: wgpu::AdapterInfo,
+        device: wgpu::Device,
+        queue: wgpu::Queue,
+    ) -> Result<Self, RenderError> {
+        let use_arena = config.storage.uses_arena();
+        if config.width == 0 || config.height == 0 {
+            return Err(RenderError::InvalidSize);
+        }
         let requests = config.antialiasing.sample_count();
         if requests != 1 {
             let features = adapter.get_texture_format_features(TARGET_FORMAT);
@@ -89,12 +131,6 @@ impl OffscreenRenderer {
                 });
             }
         }
-        let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("PlotQ offscreen renderer"),
-            required_features: timestamp_features(&adapter),
-            ..Default::default()
-        }))
-        .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
         let limit = device.limits().max_texture_dimension_2d;
         if config.width > limit || config.height > limit {
             return Err(RenderError::DeviceRequest(format!(
@@ -152,9 +188,7 @@ impl OffscreenRenderer {
                     .into(),
         };
         Ok(Self {
-            #[cfg(all(feature = "experimental-depth", feature = "text"))]
             instance,
-            #[cfg(all(feature = "experimental-depth", feature = "text"))]
             adapter,
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,

@@ -12,6 +12,15 @@ text = ["dep:cosmic-text", "dep:sha2", "dep:swash", "dep:unicode-script"]
 # GPU line preparation and outer target integration. Off by default so model/solve/
 # finite-run consumers stay device-independent.
 gpu = ["dep:wgpu", "dep:pollster"]
+# Browser WebGPU backend for the same Figure renderer. The only difference from
+# a native build is how the instance, adapter and device are obtained; native
+# DX12 selection is untouched because that path stays in `OffscreenRenderer::new`.
+web = [
+    "gpu",
+    "experimental-depth",
+    "wgpu/webgpu",
+    "dep:web-sys",
+]
 # Compile-only opt-in for the ordered MSAA depth route for translucent artists.
 # It shares the line renderer's device, queue and resident resources.
 experimental-depth = ["gpu"]
@@ -40,6 +49,7 @@ sha2 = { version = "0.10", optional = true }
 unicode-script = { version = "=0.5.9", optional = true }
 swash = { version = "=0.2.10", default-features = false, features = ["render", "scale"], optional = true }
 wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
+web-sys = { version = "=0.3.107", features = ["HtmlCanvasElement"], optional = true }
 
 [dev-dependencies]
 # The surface acquisition contract needs a real window surface to acquire from.

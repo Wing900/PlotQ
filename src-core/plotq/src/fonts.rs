@@ -14,6 +14,7 @@ impl Drop for TemporaryFont {
         let _ = std::fs::remove_file(&self.0);
     }
 }
+#[allow(dead_code)]
 pub(crate) fn service(manifest: &FontManifest) -> Result<TextService, AppError> {
     if !manifest.is_empty() {
         return TextService::new(manifest, TextLimits::default()).map_err(AppError::backend);
@@ -46,4 +47,30 @@ pub(crate) fn service(manifest: &FontManifest) -> Result<TextService, AppError> 
         .map_err(AppError::backend)?;
     // The service owns loaded bytes. The temporary file is removed on return.
     TextService::new(&manifest, TextLimits::default()).map_err(AppError::backend)
+}
+
+/// Browser text service: bundled bytes only, no filesystem and no OS font scan.
+///
+/// The manifest `path` is a stable identity for the bundled face, never read.
+#[cfg(all(target_arch = "wasm32", feature = "web"))]
+pub(crate) fn web_service(manifest: &FontManifest) -> Result<TextService, AppError> {
+    if !manifest.is_empty() {
+        return TextService::new(manifest, TextLimits::default()).map_err(AppError::backend);
+    }
+    let embedded = FontManifest::new()
+        .with_face_bytes(
+            FontFaceRecord {
+                role: FontRole::Primary,
+                family: "DejaVu Sans".into(),
+                path: std::path::PathBuf::from("embedded:DejaVuSans.ttf"),
+                sha256: "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22".into(),
+                face_index: 0,
+                weight: 400,
+                license: "Bitstream Vera / DejaVu; assets/LICENSE_DEJAVU.txt".into(),
+                covers_han: false,
+            },
+            &include_bytes!("../assets/DejaVuSans.ttf")[..],
+        )
+        .map_err(AppError::backend)?;
+    TextService::new(&embedded, TextLimits::default()).map_err(AppError::backend)
 }
