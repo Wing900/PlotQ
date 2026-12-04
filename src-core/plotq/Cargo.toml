@@ -7,6 +7,7 @@ publish.workspace = true
 
 [features]
 video = ["dep:openh264", "dep:mp4"]
+video-diagnostics = ["video"]
 
 [dependencies]
 plotq-core = { path = "../plotq-core", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }

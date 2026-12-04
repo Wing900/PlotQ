@@ -13,6 +13,7 @@
 | 视频最初的实施约定 | [视频计划](plotq-video-plan.md) |
 | 新增五类原语验证了什么 | [原语验收](../reports/gx-app-primitives-acceptance.md) |
 | 视频样片、耗时与未覆盖项 | [视频验收](../reports/gx-video-acceptance.md) |
+| 视频导出三轮测量与耗时分解 | [视频性能测量](../reports/plotq-video-performance.md) |
 | Matplotlib/Agg 兼容程度 | [二维能力表](../reports/c07-2d-capability-map.md)、[Agg 缺口](../reports/agg-rendering-gaps.md) |
 
 使用手册描述当前公开接口；总纲约束设计；开发记录保存实现过程；验收报告保存

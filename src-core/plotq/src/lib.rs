@@ -11,6 +11,8 @@ mod types;
 pub use canvas::Canvas;
 #[cfg(feature = "video")]
 mod video;
+#[cfg(feature = "video-diagnostics")]
+pub use video::VideoCaptureTiming;
 #[cfg(feature = "video")]
 pub use video::{VideoComplexity, VideoOptions, VideoSummary, VideoWriter};
 #[cfg(test)]

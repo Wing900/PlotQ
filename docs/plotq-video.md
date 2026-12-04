@@ -108,6 +108,8 @@ FFmpeg 完整解码无错误；600 个解码帧哈希各异，时间戳逐帧连
 本机一次端到端生成耗时 4.496 秒（约 133 帧/秒），进程峰值工作集观测为 169.8 MiB。
 包含 GPU/字体初始化、绘制、回读、编码及封口；这是简单红点场景，不能外推到复杂
 场景或 4K。尚未做长期内存趋势、复杂文字/细线质量和独立编码器性能对比。
+后续经用户授权完成三轮分项测量，普通导出中位数：红点 4.519 秒、多波 10.314 秒；
+分项边界、帧哈希对照与局限见 [性能报告](../reports/plotq-video-performance.md)。
 启用 video feature 的外壳 4 项、Figure 14 项、GPU 曲线 23 项和 3D 场景 1 项
 相关离屏回归均通过，合计 42 PASS；设备曲线路径已设置 GX_GPU_TESTS=1。
 非法参数、空流及故障后的 writer 状态目前为源码核对，未增加专项运行测试。
@@ -119,10 +121,28 @@ OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection�
 
 ## 预算
 
-当前 app 源码和已有测试 3015 行，playground 1854 行，旧跨目录适配 89 行，
-本轮共享回读净增适配 40 行，合计 **4998 行**，当前上限 **7000 行**，剩余 **2002 行**。全部 feature 代码均计入。
+当前 app 源码和已有测试 3060 行，playground 1854 行，旧跨目录适配 89 行，
+共享回读净增适配 40 行，合计 **5043 行**，当前上限 **7000 行**，剩余 **1957 行**。
+包括用户授权性能测量新增的可选诊断入口，全部 feature 代码均计入。
 逐文件列表由 tools/check-plotq-glue-budget.ps1 输出。
 
 旧预算中的“历史副本 260 行”在本次盘点时不在当前项目树，清理记录说明历史副本已于
 之前集中归档。本轮没有搬移或删除源文件来释放预算。旧报告保留当时的保守口径；
 当前核算只计当前源码与跨目录适配，上限已按用户要求从 5000 行调整为 7000 行。
+
+## 可选分项计时
+
+启用 `video-diagnostics` feature 会同时启用 video，并提供
+`VideoWriter::capture_timed(&Canvas) -> Result<VideoCaptureTiming, AppError>`。
+它执行与 capture 相同的抓拍，额外返回四个 CPU 墙钟时长：
+
+| 字段 | 范围 |
+| --- | --- |
+| `readback_wait` | 纹理回读与同步，包含此前尚未完成的 GPU 绘制等待 |
+| `conversion` | RGBA8 → YUV420 |
+| `encoding` | OpenH264 编码 |
+| `packetize_write` | NAL 打包与 MP4 sample 写入；不含 finish 的最终 flush/sync |
+
+普通 `capture` 不读取分项时钟；它与诊断入口共用实现，避免维护两套编码流程。
+用户的 update、render 和 finish 可在外层单独计时。render 返回是提交端点，
+不能把其 CPU 耗时当成独立 GPU 执行时间；readback_wait 也不能直接解释成纯传输耗时。

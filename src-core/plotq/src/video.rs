@@ -1,12 +1,35 @@
 use crate::{AppError, Canvas};
-use plotq_core::render::FrameReadback;
 use mp4::{AvcConfig, Mp4Config, Mp4Sample, Mp4Writer, TrackConfig};
 use openh264::{
     OpenH264API, Timestamp,
     encoder::*,
     formats::{RgbaSliceU8, YUVBuffer},
 };
+use plotq_core::render::FrameReadback;
+use std::time::{Duration, Instant};
 use std::{fs::File, io::BufWriter, path::Path};
+
+/// CPU wall-clock phases of one capture, available through video-diagnostics.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct VideoCaptureTiming {
+    /// Readback and synchronization, including any preceding unfinished GPU draw.
+    pub readback_wait: Duration,
+    /// RGBA8 to YUV420 conversion.
+    pub conversion: Duration,
+    /// H.264 encoding.
+    pub encoding: Duration,
+    /// NAL packaging and MP4 sample writes; final flush is measured by the caller.
+    pub packetize_write: Duration,
+}
+#[inline]
+fn lap(clock: &mut Option<Instant>) -> Duration {
+    clock.as_mut().map_or(Duration::ZERO, |previous| {
+        let now = Instant::now();
+        let elapsed = now.duration_since(*previous);
+        *previous = now;
+        elapsed
+    })
+}
 
 pub use openh264::encoder::Complexity as VideoComplexity;
 /// Fixed-size H.264/MP4 output options. No simulation or wall-clock timing.
@@ -112,6 +135,17 @@ impl VideoWriter {
     /// Append the canvas's latest committed frame. Repeated captures are permitted.
     /// Blocks under readback/encoding pressure; never advances time or silently drops a frame.
     pub fn capture(&mut self, canvas: &Canvas) -> Result<(), AppError> {
+        self.capture_inner::<false>(canvas).map(|_| ())
+    }
+    /// Capture one frame with CPU phase timing. GPU execution can overlap render submission.
+    #[cfg(feature = "video-diagnostics")]
+    pub fn capture_timed(&mut self, canvas: &Canvas) -> Result<VideoCaptureTiming, AppError> {
+        self.capture_inner::<true>(canvas)
+    }
+    fn capture_inner<const TIMED: bool>(
+        &mut self,
+        canvas: &Canvas,
+    ) -> Result<VideoCaptureTiming, AppError> {
         if self.failed {
             return Err(AppError::backend("video writer has failed"));
         }
@@ -120,21 +154,25 @@ impl VideoWriter {
                 "capture requires a rendered canvas of the fixed video size",
             ));
         }
+        let mut clock = TIMED.then(Instant::now);
         let rgba = self
             .reader
             .read(&canvas.renderer)
             .map_err(AppError::backend)?;
+        let readback_wait = lap(&mut clock);
         self.failed = true;
         self.yuv.read_rgba8(RgbaSliceU8::new(
             rgba,
             (canvas.size[0] as usize, canvas.size[1] as usize),
         ));
+        let conversion = lap(&mut clock);
         let time =
             Timestamp::from_millis(u64::from(self.frames) * 1000 / u64::from(self.options.fps));
         let bits = self
             .encoder
             .encode_at(&self.yuv, time)
             .map_err(AppError::backend)?;
+        let encoding = lap(&mut clock);
         let mut sps = Vec::new();
         let mut pps = Vec::new();
         let mut sync = false;
@@ -193,7 +231,12 @@ impl VideoWriter {
             .map_err(AppError::backend)?;
         self.frames += 1;
         self.failed = false;
-        Ok(())
+        Ok(VideoCaptureTiming {
+            readback_wait,
+            conversion,
+            encoding,
+            packetize_write: lap(&mut clock),
+        })
     }
     /// Finalize sample tables, flush the file and report success. Empty or failed streams error.
     pub fn finish(mut self) -> Result<VideoSummary, AppError> {

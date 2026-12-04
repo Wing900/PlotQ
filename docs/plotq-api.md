@@ -257,6 +257,9 @@ let summary = video.finish()?;
 同步压力通过阻塞体现，不自动丢帧；帧缓冲复用，MP4 索引元数据仍随帧数增长。
 详细色彩、构建、NASM 和运行证据见 [视频说明](plotq-video.md)。
 
+性能诊断可选启用 `video-diagnostics`，通过 `capture_timed(&canvas)` 获取回读等待、
+颜色转换、编码和 sample 写入四项墙钟时长；时序边界见 [分项计时](plotq-video.md#可选分项计时)。
+
 ## 错误与验证状态
 
 公共操作使用 `Result`，通过 `error.kind()` 读取 `AppErrorKind`，通过 Display 查看细节。
