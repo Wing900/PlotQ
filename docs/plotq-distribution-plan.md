@@ -61,7 +61,9 @@ Cargo 的 feature 声明与链接裁剪共同生效；无法根据场景运行�
 用户进一步询问导出 HTML。可行路线是将 PlotQ 编译为 WASM，保留原生原语与实验
 逻辑，由浏览器 WebGPU 绘制到 canvas；HTML 提供加载入口。常规交付物为 HTML、
 WASM 和作品资源；单文件内嵌可作为包装选择，不能替代浏览器后端适配。
-目前没有一键 HTML 导出实现。需处理 GPU backend feature、异步初始化、浏览器
+目前没有一键 HTML 导出实现，已有隔离的 WASM 编译与单 HTML 打包试制，
+体积与尚未完成的运行核对见 [WASM 试制记录](../reports/plotq-wasm-size-probe.md)。
+需处理 GPU backend feature、异步初始化、浏览器
 事件循环、内存字体加载及可选编码器的平台边界。桌面字体临时文件加载流程无法
 直接搬到浏览器。此路线独立推进，不将实验改写为 JavaScript Canvas 绘制。
 
