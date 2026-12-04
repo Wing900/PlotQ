@@ -5,6 +5,32 @@ use std::{
 
 use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 
+/// Reusable frame-copy storage. No window, scene or clock ownership.
+#[derive(Default)]
+pub struct FrameReadback {
+    staging: Option<wgpu::Buffer>,
+    device: Option<wgpu::Device>,
+    size: [u32; 2],
+    rgba: Vec<u8>,
+}
+impl FrameReadback {
+    /// Read a committed ordinary Figure target, retaining staging and CPU capacity.
+    /// Independent legacy depth targets require their own readback entry.
+    pub fn read<'a>(&'a mut self, renderer: &OffscreenRenderer) -> Result<&'a [u8], RenderError> {
+        if renderer.last_draw_submission.is_none() {
+            return Err(RenderError::Readback("no submitted frame".into()));
+        }
+        let size = [renderer.width, renderer.height];
+        if self.size != size || self.device.as_ref() != Some(&renderer.device) {
+            self.staging = None;
+            self.device = Some(renderer.device.clone());
+            self.size = size;
+        }
+        renderer.readback_into::<false, false>(&mut self.staging, &mut self.rgba, None)?;
+        Ok(&self.rgba)
+    }
+}
+
 /// CPU wall-clock durations for an explicit diagnostic readback.
 #[derive(Debug, Default)]
 pub struct ReadbackTiming {
@@ -54,6 +80,32 @@ impl OffscreenRenderer {
         &mut self,
         query_set: Option<&wgpu::QuerySet>,
     ) -> Result<(RenderImage, ReadbackTiming), RenderError> {
+        let mut staging = if REUSE {
+            self.readback_staging.take()
+        } else {
+            None
+        };
+        let mut rgba = Vec::new();
+        let timing = self.readback_into::<TIMED, SPIN>(&mut staging, &mut rgba, query_set)?;
+        if REUSE {
+            self.readback_staging = staging;
+        }
+        Ok((
+            RenderImage {
+                width: self.width,
+                height: self.height,
+                rgba,
+            },
+            timing,
+        ))
+    }
+
+    fn readback_into<const TIMED: bool, const SPIN: bool>(
+        &self,
+        cache: &mut Option<wgpu::Buffer>,
+        rgba: &mut Vec<u8>,
+        query_set: Option<&wgpu::QuerySet>,
+    ) -> Result<ReadbackTiming, RenderError> {
         if self.readback_needs_frame && self.last_draw_submission.is_none() {
             return Err(RenderError::Readback(
                 "resized target has no successful frame".into(),
@@ -70,11 +122,7 @@ impl OffscreenRenderer {
             .checked_mul(u64::from(self.height))
             .ok_or_else(|| RenderError::Readback("buffer size overflow".into()))?;
         // On an error the local buffer is dropped instead of retaining a pending map.
-        let previous = if REUSE {
-            self.readback_staging.take()
-        } else {
-            None
-        };
+        let previous = cache.take();
         let staging = previous.unwrap_or_else(|| {
             self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("GX readback staging"),
@@ -142,15 +190,14 @@ impl OffscreenRenderer {
             .slice(..)
             .get_mapped_range()
             .map_err(|error| RenderError::Readback(error.to_string()))?;
-        let mut rgba = Vec::with_capacity(unpadded * self.height as usize);
+        rgba.clear();
+        rgba.reserve(unpadded * self.height as usize);
         for row in view.chunks_exact(padded).take(self.height as usize) {
             rgba.extend_from_slice(&row[..unpadded]);
         }
         drop(view);
         staging.unmap();
-        if REUSE {
-            self.readback_staging = Some(staging);
-        }
+        *cache = Some(staging);
         let timing = match (started, wait_started, copy_started) {
             (Some(start), Some(wait), Some(copy)) => ReadbackTiming {
                 prepare: wait.duration_since(start),
@@ -159,13 +206,6 @@ impl OffscreenRenderer {
             },
             _ => ReadbackTiming::default(),
         };
-        Ok((
-            RenderImage {
-                width: self.width,
-                height: self.height,
-                rgba,
-            },
-            timing,
-        ))
+        Ok(timing)
     }
 }

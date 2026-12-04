@@ -25,10 +25,10 @@ use winit::{
 /// Native window application. Construction performs no GPU initialization.
 pub struct App {
     title: String,
-    size: [u32; 2],
-    view: View,
-    fonts: FontManifest,
-    background: Color,
+    pub(crate) size: [u32; 2],
+    pub(crate) view: View,
+    pub(crate) fonts: FontManifest,
+    pub(crate) background: Color,
 }
 impl App {
     /// Window title and initial client size in logical pixels.
@@ -59,6 +59,16 @@ impl App {
         self.background = color;
         self
     }
+    pub(crate) fn validate(&self) -> Result<(), AppError> {
+        self.view.validate()?;
+        if self.background.0[3] != 255 {
+            return Err(AppError::input("canvas background must be opaque"));
+        }
+        if self.size.contains(&0) {
+            return Err(AppError::input("canvas dimensions must be positive"));
+        }
+        Ok(())
+    }
     /// Run setup once, then update existing objects before each drawn frame.
     /// The main thread owns the event loop. Any callback or backend error exits and returns Err.
     pub fn run<S: 'static, I, U>(self, setup: I, update: U) -> Result<(), AppError>
@@ -66,13 +76,7 @@ impl App {
         I: FnOnce(&mut InitCtx<'_>) -> Result<S, AppError>,
         U: FnMut(&mut S, &mut FrameCtx<'_>) -> Result<(), AppError>,
     {
-        self.view.validate()?;
-        if self.background.0[3] != 255 {
-            return Err(AppError::input("window background must be opaque"));
-        }
-        if self.size.contains(&0) {
-            return Err(AppError::input("window dimensions must be positive"));
-        }
+        self.validate()?;
         let events = EventLoop::new().map_err(AppError::backend)?;
         let scene = Scene::new()?;
         let service = crate::fonts::service(&self.fonts)?;

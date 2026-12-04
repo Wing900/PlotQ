@@ -7,6 +7,13 @@ publish = false
 # Independent demos: the engine and API never depend on this package.
 [workspace]
 
+[features]
+video = ["gx-app/video"]
+
+[[example]]
+name = "video"
+required-features = ["video"]
+
 [dependencies]
 gx-app = { path = "../src-core/gx-app" }
 matplotlib-gx-core = { path = "../src-core/gx-engine", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }

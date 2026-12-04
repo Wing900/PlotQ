@@ -72,7 +72,7 @@ pub use backends::offscreen::{
 pub use backends::offscreen::{
     CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
 };
-pub use backends::readback::ReadbackTiming;
+pub use backends::readback::{FrameReadback, ReadbackTiming};
 pub use backends::surface::{
     OrderedSurfaceTiming, PresentOutcome, SurfaceAcquire, SurfaceRenderer, SurfaceTiming,
 };

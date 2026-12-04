@@ -14,8 +14,12 @@
 - [对标 Agg 的绘制缺口](reports/agg-rendering-gaps.md)
 - [保留的结果与性能记录](reports/README.md)
 - [架构和模块](docx/02-architecture-and-modules.md)
-- [GX API Specification v0.1](docs/gx-api-spec-v0.1.md)：胶水层强制设计依据，总代码量最多 5000 行。
-- [直接编写 Rust 的 gx-app 接口与开发计划](docs/gx-app.md)：独立 2D 保留绘制外壳，首个示例为单摆。
+- [GX API Specification v0.1](docs/gx-api-spec-v0.1.md)：胶水层强制设计依据，总代码量最多 7000 行。
+- [GX Rust API 使用手册](docs/gx-api.md)：10 类 2D/3D 原语、创建/更新、样式、错误和视频输出。
+- [Rust 内核导航](src-core/README.md)：三个 crate 的职责与源码阅读入口。
+- [文档索引](docs/README.md)：区分使用手册、总纲、开发记录和验收证据。
+- [被动视频输出](docs/gx-video.md)：用户显式循环、抓拍和封口，内嵌 OpenH264；基础样片验收通过，故障与压力覆盖仍有缺口。
+- [gx-app 开发记录](docs/gx-app.md)：保留式 2D/3D 外壳的实现、预算和演示记录。
 
 ## 构建与验证入口
 
@@ -41,10 +45,12 @@ Python 构建由 `pyproject.toml` 定义，GPU wheel 需显式启用 `render` �
 
 ## 目录
 
-- `src-core/`：Rust 核心与 Python 绑定。
+- `src-core/`：gx-engine 绘制内核、gx-app Rust 外壳、gx-python 绑定，详见模块导航。
 - `python/`：Matplotlib 绘图接入。
 - `tools/`、`acceptance/`、`tests/`：可复现验证工具、标准与输入。
 - `examples/`：使用示例。
+- `playground/`：独立 Rust 演示与场景代码。
+- `docs/`：Rust API 手册、总纲与开发记录。
 - `experiments/`：仍被工作区或复现实验引用的代码，保留。
 - `reports/`：精选结果、能力边界、性能问题及必要证据。
 - `docx/`：架构、开发和验证约定。

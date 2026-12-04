@@ -1,0 +1,128 @@
+# 被动视频输出
+
+状态：源代码已接入；用户追加“测试”授权后完成样片和基础运行验收，全程无窗口。
+具体证据和限制见 [视频验收记录](../reports/gx-video-acceptance.md)。
+实现计划见 [gx-video-plan.md](gx-video-plan.md)。视频是独立输出工具，无 SceneItem。
+
+## 使用
+
+依赖 gx-app 时显式开启 `features = ["video"]`；普通窗口和 Canvas 无需此 feature。
+源代码：[video.rs](../src-core/gx-app/src/video.rs)、[canvas.rs](../src-core/gx-app/src/canvas.rs)。
+完整例子：[playground/examples/video.rs](../playground/examples/video.rs)。
+
+```rust
+let (mut canvas, point) = App::new("orbit", 1280, 720).offscreen(|ctx| {
+    ctx.add_scatter([[1., 0.]], ScatterStyle::new().size(12.))
+})?;
+let mut video = VideoWriter::new("orbit.mp4", VideoOptions {
+    size: [1280, 720],
+    ..Default::default()
+})?;
+for frame in 0..600 {
+    let t = f64::from(frame) / 60.;
+    canvas.update(1. / 60., |ctx| ctx.set_scatter(point, &[[t.cos(), t.sin()]]))?;
+    canvas.render()?;
+    video.capture(&canvas)?;
+}
+let result = video.finish()?;
+```
+
+App::offscreen 消费配置，初始化对象一次，返回 Canvas 与用户状态。Canvas::update
+接收用户的 dt，复用 FrameCtx 更新；Canvas::render 复用 Scene 和统一 Composition
+事务。尺寸使用固定物理像素、scale=1，不创建窗口，不提供鼠标键盘输入。
+
+capture 接收封装已有 Renderer 的 Canvas，不公开 GPU buffer、纹理或设备。第一版
+限定统一 Figure/Composition 结果，避免旧 depth route 独立纹理的歧义。
+
+## 时序与失败
+
+- 用户可多次执行物理子步后抓一帧，也可按绝对时间计算对象。写入器不推进模型时间。
+- 每次成功 capture 追加一帧；重复拍摄同一画面合法。输出时长 = 帧数 / FPS。
+- 没有成功 render 的 Canvas 会被底层帧状态检查拒绝。update 不会自动 render，
+  因此更新后直接 capture 得到上一张已提交画面，这是显式抓拍的定义。
+- Canvas 要求不透明背景；固定尺寸，视频不自动裁剪、缩放或补帧。不支持音频。
+- 非法参数、文件已存在、回读失败会返回 AppError。回读失败尚未推进编码，可重试。
+- 编码/封装开始后的失败使 writer 失效；后续 capture 与 finish 返回错误。
+- finish 消费 writer，写索引与封口、flush 并同步文件。空流无法成功封口。
+- Drop 仅释放资源，不替代 finish；失败或中途退出可能留下未封口文件，需用户处理。
+
+## 编码、内存与质量
+
+使用 OpenH264 0.9.10 的 Rust 封装及 mp4 0.14.0；不调用外部 FFmpeg，不下载运行时
+编码 DLL。构建时会编译第三方 C/C++ 源码，Windows 需要相应 C++ 构建工具。
+
+VideoOptions 默认 1920×1080、60 FPS、QP bound=20、Medium 复杂度。尺寸须为正偶数，
+最大为 3840×2160 或对应竖屏；FPS 范围 1..=240，QP 0..=51。
+quantizer 越低通常量化越细、文件越大；complexity 可选 Low/Medium/High。
+默认选择为实施起点，尚无实际画质、文件大小或速度达标证据。
+
+编码配置显式关闭跳帧，采用 Quality rate control 和固定 QP 范围；码率提示按
+像素数与 FPS 估计。编码器若未返回图像 NAL，capture 明确失败，不悄悄少写一帧。
+样本时基为 FPS、duration=1；H.264 时间戳由帧编号生成，与墙上时钟无关。
+
+复用 GPU staging、CPU RGBA 容量、YUV 和 NAL 组装缓冲；RGBA→YUV 使用第三方库的
+SIMD/标量实现。最终编码 sample 仍有复制，MP4 内部有 chunk 缓冲，索引随帧数增长。
+没有零拷贝、恒定总内存、实时输出或性能普遍优势承诺。
+
+颜色沿用 GX 的 encoded RGBA；Canvas 的不透明背景使导出无需反预乘。所选库当前
+转换使用 limited-range BT.601 矩阵，H.264 VUI 对应标记该矩阵，并注明 BT.709
+色度坐标与 sRGB 传递函数。YUV420 色度降采样会影响细彩色线条，需后续用解码图像
+核对文字、边缘、颜色和抗锯齿；不得把 QP 参数当作无损保证。
+
+## 构建
+
+```powershell
+cargo check -p gx-app --locked --offline
+cargo check -p gx-app --features video --locked --offline
+cargo check --manifest-path playground/Cargo.toml --examples --features video --locked --offline
+cargo build --manifest-path playground/Cargo.toml --example video --features video --release --locked --offline
+./tools/check-gx-glue-budget.ps1
+```
+
+OpenH264 的 NASM 优化取决于构建环境。缺少 NASM 时第三方构建脚本会回退为无该汇编
+优化的构建；追求 CPU 编码性能时应先配置 NASM，并重新构建 openh264-sys2。
+本机工具只存于 output/build-tools，未修改全局环境。本机 NASM 2.16.03 在中文
+Cargo 缓存路径下无法打开源文件；通过 output/build-tools/cargo-home 的 ASCII
+路径 Junction 指向现有 Cargo 缓存，在单次构建命令中设置 CARGO_HOME 与 NASM
+后重建解决，没有修改第三方源码。该 Junction 仅为本地构建缓存别名，不是源码归档。
+
+本机优化构建复现（先确保上述本地工具和缓存别名存在）：
+
+```powershell
+$env:CARGO_HOME = Join-Path (Get-Location) 'output/build-tools/cargo-home'
+$env:NASM = Join-Path (Get-Location) 'output/build-tools/nasm-2.16.03/nasm-2.16.03/nasm.exe'
+cargo build --manifest-path playground/Cargo.toml --example video --features video --release --locked --offline
+```
+
+编译记录：默认 gx-app、video feature、全部 playground 示例、gpu-only 核心和
+Python render 绑定均通过 cargo check。Release 视频示例链接通过，生成文件
+9,375,232 字节（8.94 MiB，包含完整绘制示例，不能当作编码库增量体积）。最终
+OpenH264 构建有 19 个汇编对象、0 次 NASM 回退；本机记录保存在 output/gx-video-build.json。
+gpu-only 核心检查有既有的 abort_compute_validated 未使用警告。
+
+已运行 Release 视频示例：1280×720、60 FPS、600 帧，MP4 时长 10 秒、67,255 字节。
+FFmpeg 完整解码无错误；600 个解码帧哈希各异，时间戳逐帧连续。五个采样帧的红点
+位置符合用户公式，中心 RGB 各通道误差小于 15，白色背景正常。再次运行拒绝覆盖
+原文件且 SHA-256 不变。FFmpeg/FFprobe 仅用于验收，产品运行仍使用内嵌编码。
+
+本机一次端到端生成耗时 4.496 秒（约 133 帧/秒），进程峰值工作集观测为 169.8 MiB。
+包含 GPU/字体初始化、绘制、回读、编码及封口；这是简单红点场景，不能外推到复杂
+场景或 4K。尚未做长期内存趋势、复杂文字/细线质量和独立编码器性能对比。
+启用 video feature 的外壳 4 项、Figure 14 项、GPU 曲线 23 项和 3D 场景 1 项
+相关离屏回归均通过，合计 42 PASS；设备曲线路径已设置 GX_GPU_TESTS=1。
+非法参数、空流及故障后的 writer 状态目前为源码核对，未增加专项运行测试。
+OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection；禁用跳帧时
+码率不受严格控制，与固定 QP/不丢帧契约一致，未当作编码失败。
+
+依赖接口参考：[openh264 0.9.10](https://docs.rs/openh264/0.9.10/openh264/)、
+[mp4 0.14.0](https://docs.rs/mp4/0.14.0/mp4/)。
+
+## 预算
+
+当前 app 源码和已有测试 3015 行，playground 1854 行，旧跨目录适配 89 行，
+本轮共享回读净增适配 40 行，合计 **4998 行**，当前上限 **7000 行**，剩余 **2002 行**。全部 feature 代码均计入。
+逐文件列表由 tools/check-gx-glue-budget.ps1 输出。
+
+旧预算中的“历史副本 260 行”在本次盘点时不在当前项目树，清理记录说明历史副本已于
+之前集中归档。本轮没有搬移或删除源文件来释放预算。旧报告保留当时的保守口径；
+当前核算只计当前源码与跨目录适配，上限已按用户要求从 5000 行调整为 7000 行。

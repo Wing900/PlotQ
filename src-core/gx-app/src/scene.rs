@@ -516,11 +516,7 @@ pub(crate) fn make_line(
     Line2D::new(
         gx::model::LineId::new(index as u64 + 1),
         LineData::from_points(points.to_vec()),
-        gx::model::LineStyle {
-            width_points: style.width,
-            color: style.color.0.map(|v| f32::from(v) / 255.),
-            visible: true,
-        },
+        model_style(style),
     )
     .map_err(AppError::backend)
 }

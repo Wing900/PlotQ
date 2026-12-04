@@ -1,4 +1,5 @@
 //! Retained drawing directly from Rust. See `docs/gx-app.md` in the repository.
+mod canvas;
 mod context;
 mod fonts;
 mod geometry;
@@ -7,6 +8,11 @@ mod native3d;
 mod runtime;
 mod scene;
 mod types;
+pub use canvas::Canvas;
+#[cfg(feature = "video")]
+mod video;
+#[cfg(feature = "video")]
+pub use video::{VideoComplexity, VideoOptions, VideoSummary, VideoWriter};
 #[cfg(test)]
 mod acceptance;
 

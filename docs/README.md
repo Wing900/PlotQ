@@ -1,0 +1,17 @@
+# GX 文档导航
+
+| 我想了解 | 阅读入口 |
+| --- | --- |
+| 原语完成情况、如何使用 Rust API | [GX Rust API 使用手册](gx-api.md) |
+| crate、模块和源文件放在哪里 | [Rust 内核导航](../src-core/README.md) |
+| 设计原则、职责边界、代码预算 | [API 总纲](gx-api-spec-v0.1.md) |
+| 实现过程、历史计划和演示 | [gx-app 开发记录](gx-app.md) |
+| 后续按需编译与多平台分发设想 | [分发开发设想](gx-distribution-plan.md) |
+| 如何逐帧导出视频、编码参数 | [视频使用与构建说明](gx-video.md) |
+| 视频最初的实施约定 | [视频计划](gx-video-plan.md) |
+| 新增五类原语验证了什么 | [原语验收](../reports/gx-app-primitives-acceptance.md) |
+| 视频样片、耗时与未覆盖项 | [视频验收](../reports/gx-video-acceptance.md) |
+| Matplotlib/Agg 兼容程度 | [二维能力表](../reports/c07-2d-capability-map.md)、[Agg 缺口](../reports/agg-rendering-gaps.md) |
+
+使用手册描述当前公开接口；总纲约束设计；开发记录保存实现过程；验收报告保存
+当时证据。历史报告中的预算和验证结论按报告时间阅读，当前预算上限为 7000 行。
