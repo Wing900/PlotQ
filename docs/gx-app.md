@@ -1,6 +1,6 @@
-# gx-app：Rust 保留式绘制 API 开发记录
+# PlotQ：Rust 保留式绘制 API 开发记录
 
-使用当前接口请先读 [GX Rust API 使用手册](gx-api.md)；本页保留实现与开发历史。
+使用当前接口请先读 [PlotQ Rust API 使用手册](gx-api.md)；本页保留实现与开发历史。
 
 后续开发设想见 [按需编译与多平台分发](gx-distribution-plan.md)：按需编译的核心目标是
 尽可能缩小作品分发体积；多平台复用实验逻辑，各系统分别构建、打包和验证。

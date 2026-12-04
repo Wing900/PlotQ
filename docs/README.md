@@ -1,10 +1,11 @@
-# GX 文档导航
+# PlotQ 文档导航
 
 | 我想了解 | 阅读入口 |
 | --- | --- |
-| 原语完成情况、如何使用 Rust API | [GX Rust API 使用手册](gx-api.md) |
+| 原语完成情况、如何使用 Rust API | [PlotQ Rust API 使用手册](gx-api.md) |
 | crate、模块和源文件放在哪里 | [Rust 内核导航](../src-core/README.md) |
 | 设计原则、职责边界、代码预算 | [API 总纲](gx-api-spec-v0.1.md) |
+| 项目改名与技术标识迁移 | [PlotQ 改名计划](plotq-rename-plan.md) |
 | 实现过程、历史计划和演示 | [gx-app 开发记录](gx-app.md) |
 | 后续按需编译与多平台分发设想 | [分发开发设想](gx-distribution-plan.md) |
 | 持续提速、底层算法与性能衡量 | [绘制性能开发方向](gx-performance-plan.md) |

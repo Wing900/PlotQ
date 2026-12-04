@@ -1,7 +1,7 @@
-千万不要做超过 Agg 以外的事情。
-
-范围仅限替代 Agg 的绘制功能及其正确性、速度与窗口显示验证。保留 Matplotlib
-负责范围、刻度、布局等计算；停止全面重写 Matplotlib 的原生计算迁移。
+项目现名 PlotQ，原名 Matplotlib-GX；网站计划名 PlotCat。
+独立引擎方向涵盖已授权的绘制、窗口交互与视频输出，遵循现有原语总纲与模块边界。
+保留 Matplotlib 兼容路径；该路径继续由 Matplotlib 负责范围、刻度、布局等计算。
+既有全面重写 Matplotlib 计算的原生迁移仍停止并归档，不因改名自动恢复。
 不启动子代理。不启动测试，除非用户明确要求。
 现有算法缺口见 reports/agg-rendering-gaps.md；该清单是源码审计，不表示已授权继续开发。
 
@@ -48,3 +48,8 @@ Canvas 复用已有 Scene/FrameCtx/Renderer，用户掌控循环；VideoWriter �
 用户进一步要求记录持续提速与算法优化方向，见 `docs/gx-performance-plan.md`。
 目标是提高绘制吞吐、降低交互延迟，持续优化算法与 CPU/GPU 协作；以实际完成端点
 和代表场景验证，保留正确性与既定画质。本次仅更新文档，不启动优化、测试或基准。
+
+用户决定更名为 PlotQ，标语 Fast. Interactive. Beautiful. / 高速、交互、美观。
+README 记录 Matplotlib-GX 来历及对 John Hunter 和贡献者的敬意。改名前 tag 为
+`before-plotq-rename-20261204`；本轮先更新品牌文档，技术标识迁移见
+`docs/plotq-rename-plan.md`，现有 crate、Python 导入和目录标识尚未迁移。

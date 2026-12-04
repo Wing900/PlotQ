@@ -1,6 +1,7 @@
-# GX Rust API 使用手册
+# PlotQ Rust API 使用手册
 
-本页描述当前 `gx-app` 公开接口，按 2026-12-04 源码核对。
+项目已更名 PlotQ；当前技术标识仍为 `gx-app` / `gx_app`，按 2026-12-04 源码核对。
+技术标识迁移见 [改名计划](plotq-rename-plan.md)，以下示例继续使用真实可用的导入名。
 设计原则见 [API 总纲](gx-api-spec-v0.1.md)，实现历史见 [开发记录](gx-app.md)。
 
 ## 原语写到哪了

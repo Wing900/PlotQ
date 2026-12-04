@@ -1,10 +1,10 @@
-# Rust 内核导航
+# PlotQ Rust 内核导航
 
 ## 从哪里看
 
 | 目的 | 入口 |
 | --- | --- |
-| 用 Rust 创建图形/导出视频 | [GX API 使用手册](../docs/gx-api.md) |
+| 用 Rust 创建图形/导出视频 | [PlotQ API 使用手册](../docs/gx-api.md) |
 | 核对设计边界、7000 行约束 | [API 总纲](../docs/gx-api-spec-v0.1.md) |
 | 看实现与验证状态 | [开发记录](../docs/gx-app.md)、[原语验收](../reports/gx-app-primitives-acceptance.md)、[视频验收](../reports/gx-video-acceptance.md) |
 | 从 Matplotlib 使用 GX | [仓库入口](../README.md) |
