@@ -1,4 +1,5 @@
 //! Resident circle positions, colors and CPU-ordered GPU indices.
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::{
     render::Transfer3dStats,
     solve::{camera3d::Camera3d, scatter3d::DepthOrder},
@@ -37,7 +38,7 @@ impl ResidentScatter {
         samples: u32,
         format: wgpu::TextureFormat,
     ) -> Result<wgpu::RenderPipeline, String> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ 3D scatter"),
             source: wgpu::ShaderSource::Wgsl(
@@ -80,7 +81,7 @@ impl ResidentScatter {
             multiview_mask: None,
             cache: None,
         });
-        match pollster::block_on(scope.pop()) {
+        match scope.finish() {
             Some(e) => Err(e.to_string()),
             None => Ok(pipeline),
         }

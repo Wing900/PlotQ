@@ -188,6 +188,8 @@ impl OffscreenRenderer {
                     .into(),
         };
         Ok(Self {
+            #[cfg(all(target_arch = "wasm32", feature = "web"))]
+            web_errors: None,
             instance,
             adapter,
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]

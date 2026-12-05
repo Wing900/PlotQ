@@ -10,6 +10,7 @@
 use super::LineError;
 use super::dash::pipeline::{DashPipelines, create_depth_render_pipeline};
 use super::pipeline::LinePipelines;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Depth pipeline state choices used by the experiment's negative cases.
 #[derive(Debug, Clone, Copy)]
@@ -47,7 +48,7 @@ pub(crate) fn create_depth_stages(
     dash: Option<&DashPipelines>,
     config: DepthPipelineConfig,
 ) -> Result<DepthStages, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let vertex = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ depth line vertex WGSL"),
         source: wgpu::ShaderSource::Wgsl(
@@ -127,7 +128,7 @@ pub(crate) fn create_depth_stages(
             config,
         },
     );
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     let dash = match dash {

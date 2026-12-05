@@ -1,5 +1,6 @@
 use super::LineError;
 use super::resources::UNIFORM_BYTES;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Outer-owned target metadata for one line frame.
 ///
@@ -29,7 +30,7 @@ pub(crate) fn create_pipelines(
     format: wgpu::TextureFormat,
     sample_count: u32,
 ) -> Result<LinePipelines, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ line WGSL"),
         source: wgpu::ShaderSource::Wgsl(
@@ -131,7 +132,7 @@ pub(crate) fn create_pipelines(
             label: "PlotQ line round join pipeline",
         },
     );
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     Ok(LinePipelines {

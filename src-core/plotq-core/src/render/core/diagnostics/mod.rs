@@ -10,3 +10,5 @@
 pub mod completion;
 pub mod counters;
 pub mod transfer3d;
+#[cfg(feature = "gpu")]
+pub(crate) mod validation;

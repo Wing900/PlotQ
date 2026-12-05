@@ -46,10 +46,21 @@ impl OffscreenRenderer {
             })
             .await
             .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
-        let renderer = Self::from_adapter(config, instance, adapter, device, queue)?;
+        let errors = crate::render::core::diagnostics::validation::WebErrors::attach(&device);
+        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let mut renderer = Self::from_adapter(config, instance, adapter, device.clone(), queue)?;
         let surface = renderer
             .create_figure_surface(wgpu::SurfaceTarget::Canvas(canvas.clone()))
             .map_err(|error| RenderError::Surface(error.to_string()))?;
+        if let Some(error) = scope.pop().await {
+            return Err(RenderError::DeviceRequest(error.to_string()));
+        }
+        renderer.web_errors = Some(errors);
         Ok((renderer, surface))
+    }
+
+    /// First asynchronous device-validation failure, if the browser reported one.
+    pub fn web_failure(&self) -> Option<String> {
+        self.web_errors.as_ref().and_then(|errors| errors.failure())
     }
 }

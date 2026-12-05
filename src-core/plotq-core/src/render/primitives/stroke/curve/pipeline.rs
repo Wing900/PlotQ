@@ -1,5 +1,6 @@
 //! Curve flatten compute layouts and pipelines.
 use super::super::LineError;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Compute pipelines for the three flattening passes and the argument pass.
 pub(crate) struct CurvePipelines {
@@ -11,7 +12,7 @@ pub(crate) struct CurvePipelines {
 }
 
 pub(crate) fn create_pipelines(device: &wgpu::Device) -> Result<CurvePipelines, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ curve flatten WGSL"),
         source: wgpu::ShaderSource::Wgsl(include_str!("flatten.wgsl").into()),
@@ -57,7 +58,7 @@ pub(crate) fn create_pipelines(device: &wgpu::Device) -> Result<CurvePipelines, 
     let scan = build("PlotQ curve scan", "cs_scan");
     let emit = build("PlotQ curve emit", "cs_emit");
     let args = build("PlotQ curve args", "cs_args");
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     Ok(CurvePipelines {

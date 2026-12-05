@@ -1,4 +1,5 @@
 //! Atomic offscreen attachment replacement, preserving device and pipelines.
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::render::{OffscreenRenderer, RenderError, TARGET_FORMAT, multisample_view};
 impl OffscreenRenderer {
     /// Replace target attachments; old pixels are invalidated only on success.
@@ -16,7 +17,7 @@ impl OffscreenRenderer {
         if [width, height] == [self.width, self.height] {
             return Ok(());
         }
-        let scope = self.device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&self.device);
         let resolved = self.device.create_texture(&wgpu::TextureDescriptor {
             label: Some("PlotQ resized target"),
             size: wgpu::Extent3d {
@@ -41,7 +42,7 @@ impl OffscreenRenderer {
             height,
             self.info.sample_count,
         );
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(RenderError::DeviceRequest(error.to_string()));
         }
         self.resolved = resolved;

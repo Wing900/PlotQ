@@ -1,7 +1,7 @@
 //! Opt-in scheduling controls and completion observation for surface probes.
 //! All resource state remains owned by LineRenderer; display never calls wait.
+use crate::render::core::clock::Duration;
 use crate::render::{RenderError, SurfaceRenderer};
-use std::time::Duration;
 
 impl SurfaceRenderer<'_> {
     /// Select the shared-arena point merge path for subsequent frames.

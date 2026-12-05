@@ -167,7 +167,7 @@ impl ResidentText {
             if self.pool_budget_for_test().free > 0 {
                 return true;
             }
-            std::thread::sleep(std::time::Duration::from_millis(5));
+            std::thread::sleep(crate::render::core::clock::Duration::from_millis(5));
         }
         false
     }

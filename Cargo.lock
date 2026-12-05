@@ -1569,6 +1569,7 @@ dependencies = [
  "swash",
  "unicode-script",
  "web-sys",
+ "web-time",
  "wgpu",
  "winit",
 ]

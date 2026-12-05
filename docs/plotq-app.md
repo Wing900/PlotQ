@@ -249,3 +249,9 @@ cargo run --manifest-path playground/Cargo.toml --example optics --release --loc
 轨迹来自实际位置，附带阴影、球面高光与碰撞扩散环。
 Release 构建与打开窗口属于演示交付，未运行测试套件。
 独立 EXE 保存到 `D:\project_2\exports\gx-collision\GX-Collision.exe`。
+
+## 浏览器运行边界（2026-12-05）
+
+Web入口继续复用原有Scene与Figure渲染器。资源构造的GPU校验统一经过ValidationScope：原生路径同步读取错误，Web初始化在异步错误域中等待，后续GPU错误由device回调记录并交给WebRuntimeControl的failure通道。渲染计时统一采用平台时钟，浏览器使用web-time，原生仍使用std::time；浏览器主线程不进行同步GPU等待。
+
+原生与wasm目标构建检查通过；PlotCat可信模板已在独立origin的Preview中实际显示线条与运动点，首帧由引擎present计数报告，resize后持续成帧，dispose回报已观察。生成代码的隔离编译服务与模型闭环另行验收；本轮未运行测试。

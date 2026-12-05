@@ -86,7 +86,7 @@ impl SurfaceRenderer<'_> {
                 .rebind(&self.device, route.resolved_view());
         }
         let resources = self.scene.as_mut().ok_or(RenderError::InvalidSize)?;
-        let prepare_started = std::time::Instant::now();
+        let prepare_started = crate::render::core::clock::Instant::now();
         let mut prepared = scene::prepare(
             &self.device,
             &self.queue,
@@ -105,7 +105,7 @@ impl SurfaceRenderer<'_> {
         let image = &resources.image;
         #[cfg(feature = "gpu-marker")]
         let marker = &mut resources.marker;
-        let encode_started = std::time::Instant::now();
+        let encode_started = crate::render::core::clock::Instant::now();
         let mut encoder = self
             .device
             .create_command_encoder(&wgpu::CommandEncoderDescriptor {
@@ -176,7 +176,7 @@ impl SurfaceRenderer<'_> {
             }
         };
         let encode = encode_started.elapsed();
-        let submit_started = std::time::Instant::now();
+        let submit_started = crate::render::core::clock::Instant::now();
         upload_recovery::submit_upload_recovery(&mut self.line, &self.device, &self.queue);
         self.queue.submit([encoder.finish()]);
         let submit = submit_started.elapsed();

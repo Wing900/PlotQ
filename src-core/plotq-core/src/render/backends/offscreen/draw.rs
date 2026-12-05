@@ -1,4 +1,4 @@
-use std::time::{Duration, Instant};
+use crate::render::core::clock::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
 use crate::model::{LineId, PathId};

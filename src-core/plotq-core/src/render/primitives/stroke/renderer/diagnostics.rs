@@ -42,7 +42,7 @@ impl LineRenderer {
         device
             .poll(wgpu::PollType::Wait {
                 submission_index: None,
-                timeout: Some(std::time::Duration::from_secs(30)),
+                timeout: Some(crate::render::core::clock::Duration::from_secs(30)),
             })
             .map_err(|error| LineError::Pipeline(error.to_string()))?;
         receiver
@@ -116,7 +116,7 @@ impl LineRenderer {
         device
             .poll(wgpu::PollType::Wait {
                 submission_index: None,
-                timeout: Some(std::time::Duration::from_secs(30)),
+                timeout: Some(crate::render::core::clock::Duration::from_secs(30)),
             })
             .map_err(|error| LineError::Pipeline(error.to_string()))?;
         receiver

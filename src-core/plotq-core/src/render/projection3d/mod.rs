@@ -1,6 +1,7 @@
 //! Resident segment projection. The output is an intermediate storage ABI,
 //! pending integration with Stroke's point/run and cap/join contracts.
 
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::{render::Transfer3dStats, solve::camera3d::Camera3d};
 use std::sync::atomic::{AtomicU64, Ordering};
 use wgpu::util::DeviceExt;
@@ -33,7 +34,7 @@ pub struct ProjectionPipeline(wgpu::ComputePipeline);
 impl ProjectionPipeline {
     /// Compile and validate the projection pipeline.
     pub fn new(device: &wgpu::Device) -> Result<Self, ProjectionError> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ 3D segments"),
             source: wgpu::ShaderSource::Wgsl(include_str!("segments.wgsl").into()),
@@ -46,7 +47,7 @@ impl ProjectionPipeline {
             compilation_options: Default::default(),
             cache: None,
         });
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(ProjectionError::Pipeline(error.to_string()));
         }
         Ok(Self(pipeline))

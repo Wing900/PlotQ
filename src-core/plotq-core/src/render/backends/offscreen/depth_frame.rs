@@ -11,7 +11,7 @@
 //! report; a submitted frame commits the compute and publishes the report.
 //! Nothing here maps a buffer or waits for the GPU.
 
-use std::time::{Duration, Instant};
+use crate::render::core::clock::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
 use crate::render::backends::offscreen::depth::{

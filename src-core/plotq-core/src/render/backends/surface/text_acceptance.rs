@@ -124,7 +124,7 @@ impl SurfaceRenderer<'_> {
         &mut self,
         buffer: wgpu::Buffer,
     ) -> Result<(), RenderError> {
-        let timeout = std::time::Duration::from_secs(10);
+        let timeout = crate::render::core::clock::Duration::from_secs(10);
         let (tx, rx) = std::sync::mpsc::channel();
         let slice = buffer.slice(..);
         slice.map_async(wgpu::MapMode::Read, move |result| {

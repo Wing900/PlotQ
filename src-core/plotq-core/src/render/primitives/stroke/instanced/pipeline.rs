@@ -6,6 +6,7 @@
 
 use super::super::LineError;
 use super::descriptor::INSTANCE_STRIDE_BYTES;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Bind group layout for the instanced pipeline.
 ///
@@ -52,7 +53,7 @@ pub(crate) fn create_pipeline(
     compare: wgpu::CompareFunction,
     depth_write: bool,
 ) -> Result<wgpu::RenderPipeline, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ instanced line WGSL"),
         source: wgpu::ShaderSource::Wgsl(include_str!("../instanced.wgsl").into()),
@@ -109,7 +110,7 @@ pub(crate) fn create_pipeline(
         multiview_mask: None,
         cache: None,
     });
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     Ok(pipeline)

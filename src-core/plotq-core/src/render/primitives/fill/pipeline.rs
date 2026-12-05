@@ -1,5 +1,6 @@
 //! One pipeline and one shared binding layout for every fill in a scene.
 use super::FillError;
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::render::core::target::{COLOR_FORMAT, SAMPLE_COUNT};
 
 #[cfg(test)]
@@ -43,7 +44,7 @@ impl Pipeline {
         sample_count: u32,
         fragment: &str,
     ) -> Result<Self, FillError> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let layout = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
             label: Some("PlotQ fill shared table layout"),
             entries: &[
@@ -121,7 +122,7 @@ impl Pipeline {
             multiview_mask: None,
             cache: None,
         });
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(FillError::Pipeline(error.to_string()));
         }
         Ok(Self { layout, render })

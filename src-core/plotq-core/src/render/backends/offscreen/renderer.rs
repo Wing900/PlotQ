@@ -23,6 +23,8 @@ use crate::render::primitives::text::{TextRenderStats, TextResources};
 /// Reusable offscreen target: one instance, adapter, device, queue, line entry
 /// and fixed-size target textures live for the renderer's whole lifetime.
 pub struct OffscreenRenderer {
+    #[cfg(all(target_arch = "wasm32", feature = "web"))]
+    pub(crate) web_errors: Option<crate::render::core::diagnostics::validation::WebErrors>,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]
     pub(crate) instance: wgpu::Instance,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]

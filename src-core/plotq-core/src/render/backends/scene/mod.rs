@@ -141,11 +141,11 @@ pub struct SceneReport {
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SceneCpuStages {
     /// CPU planning, precision checks, packing and staging decisions.
-    pub prepare: std::time::Duration,
+    pub prepare: crate::render::core::clock::Duration,
     /// Upload/compute/pass command encoding, before Queue submit.
-    pub encode: std::time::Duration,
+    pub encode: crate::render::core::clock::Duration,
     /// Recovery handoff and Queue submit, excluding completion wait.
-    pub submit: std::time::Duration,
+    pub submit: crate::render::core::clock::Duration,
 }
 
 pub(crate) struct PreparedScene {

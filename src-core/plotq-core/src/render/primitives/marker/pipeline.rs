@@ -7,6 +7,7 @@
 
 use super::descriptor::{INSTANCE_STRIDE_BYTES, UNIFORM_STRIDE_BYTES};
 use super::error::MarkerError;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Bind group layout for the marker pipeline.
 ///
@@ -117,7 +118,7 @@ fn create_pipeline_inner(
     sample_count: u32,
     fragment: &str,
 ) -> Result<wgpu::RenderPipeline, MarkerError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ marker WGSL"),
         source: wgpu::ShaderSource::Wgsl(
@@ -177,7 +178,7 @@ fn create_pipeline_inner(
         multiview_mask: None,
         cache: None,
     });
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(MarkerError::Pipeline(error.to_string()));
     }
     Ok(pipeline)

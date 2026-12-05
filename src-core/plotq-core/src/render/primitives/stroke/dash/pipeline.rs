@@ -1,5 +1,6 @@
 //! Dash compute/render pipelines and binding layouts.
 use super::super::LineError;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Shared dash bind-group layouts. Created once on the first dash request.
 #[derive(Clone)]
@@ -44,7 +45,7 @@ pub(crate) fn create_pipelines(
     format: wgpu::TextureFormat,
     sample_count: u32,
 ) -> Result<DashPipelines, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ dash compute WGSL"),
         source: wgpu::ShaderSource::Wgsl(include_str!("dash.wgsl").into()),
@@ -158,7 +159,7 @@ pub(crate) fn create_pipelines(
         sample_count,
     );
 
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     Ok(DashPipelines {
@@ -240,7 +241,7 @@ pub(crate) fn create_depth_render_pipeline(
     compare: wgpu::CompareFunction,
     depth_write: bool,
 ) -> Result<wgpu::RenderPipeline, LineError> {
-    let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let error_scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ dash depth render WGSL"),
         source: wgpu::ShaderSource::Wgsl(include_str!("depth_render.wgsl").into()),
@@ -292,7 +293,7 @@ pub(crate) fn create_depth_render_pipeline(
         multiview_mask: None,
         cache: None,
     });
-    if let Some(error) = pollster::block_on(error_scope.pop()) {
+    if let Some(error) = error_scope.finish() {
         return Err(LineError::Pipeline(error.to_string()));
     }
     Ok(pipeline)

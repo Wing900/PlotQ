@@ -3,6 +3,7 @@
 //! Depth clears between stroke slots implement one Source-over per covered
 //! sample per path. The Figure attachment blends encoded sRGB, matching Agg's
 //! color arithmetic. No queue submission/readback here.
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::render::primitives::stroke::{DepthStages, LineRenderer};
 use crate::render::{RenderError, TARGET_FORMAT};
 
@@ -24,7 +25,7 @@ impl FigureAlpha {
             wgpu::CompareFunction::Less,
             true,
         )?;
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let depth = device
             .create_texture(&wgpu::TextureDescriptor {
                 label: Some("PlotQ Figure per-stroke coverage depth"),
@@ -41,7 +42,7 @@ impl FigureAlpha {
                 view_formats: &[],
             })
             .create_view(&wgpu::TextureViewDescriptor::default());
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(RenderError::Figure(error.to_string()));
         }
         Ok(Self { stages, depth })

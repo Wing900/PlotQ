@@ -20,6 +20,7 @@ web = [
     "experimental-depth",
     "wgpu/webgpu",
     "dep:web-sys",
+    "dep:web-time",
 ]
 # Compile-only opt-in for the ordered MSAA depth route for translucent artists.
 # It shares the line renderer's device, queue and resident resources.
@@ -50,6 +51,7 @@ unicode-script = { version = "=0.5.9", optional = true }
 swash = { version = "=0.2.10", default-features = false, features = ["render", "scale"], optional = true }
 wgpu = { version = "=30.0.1", default-features = false, features = ["std", "dx12", "wgsl"], optional = true }
 web-sys = { version = "=0.3.107", features = ["HtmlCanvasElement"], optional = true }
+web-time = { version = "=1.1.0", optional = true }
 
 [dev-dependencies]
 # The surface acquisition contract needs a real window surface to acquire from.

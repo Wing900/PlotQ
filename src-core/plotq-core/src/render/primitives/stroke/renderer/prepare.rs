@@ -243,7 +243,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         let mut probe = super::super::frame::PrepareProbe::default();
         #[cfg(feature = "experimental-depth")]
-        let mut probe_at = std::time::Instant::now();
+        let mut probe_at = crate::render::core::clock::Instant::now();
         self.check_target(target)?;
         if let Some(ranks) = ranks
             && (ranks.len() != slots.len() || ranks.iter().any(|rank| *rank >= 65536))
@@ -292,7 +292,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         {
             probe.validate = probe_at.elapsed();
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         // Stable requests reuse exact identities; store generation/epoch checks
         // catch removal, slot reuse and clear without a hot-path hash lookup.
@@ -336,7 +336,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         {
             probe.reserve = probe_at.elapsed();
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         let mut plan = LineFramePlan::new(
             self.instance,
@@ -396,7 +396,7 @@ impl LineRenderer {
         for (index, request) in requests.iter().enumerate() {
             let slot = plan.line_slot(index)?;
             #[cfg(feature = "experimental-depth")]
-            let line_probe_at = std::time::Instant::now();
+            let line_probe_at = crate::render::core::clock::Instant::now();
             #[cfg(feature = "experimental-depth")]
             if batched {
                 let Self {
@@ -453,9 +453,11 @@ impl LineRenderer {
             #[cfg(feature = "experimental-depth")]
             {
                 let elapsed = line_probe_at.elapsed();
-                let scan = update.as_ref().map_or(std::time::Duration::ZERO, |update| {
-                    update.update.prepare_scan
-                });
+                let scan = update
+                    .as_ref()
+                    .map_or(crate::render::core::clock::Duration::ZERO, |update| {
+                        update.update.prepare_scan
+                    });
                 probe.geometry_scan += scan;
                 probe.geometry_bookkeeping += elapsed.saturating_sub(scan);
             }
@@ -469,7 +471,7 @@ impl LineRenderer {
         {
             probe.geometry = probe_at.elapsed();
 
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         // The instanced decision is part of the frame, not part of the upload
         // skip. Building descriptors here keeps the control arm a real control:
@@ -509,7 +511,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         {
             probe.instances = probe_at.elapsed();
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         for (index, _request) in requests.iter().enumerate() {
             let Some((slot, legacy)) = pending[index].take() else {
@@ -552,7 +554,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         {
             probe.legacy = probe_at.elapsed();
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         #[cfg(feature = "experimental-depth")]
         let mut descriptor_bytes = 0_u64;
@@ -589,7 +591,7 @@ impl LineRenderer {
         #[cfg(feature = "experimental-depth")]
         {
             probe.upload = probe_at.elapsed();
-            probe_at = std::time::Instant::now();
+            probe_at = crate::render::core::clock::Instant::now();
         }
         // Every request has run, so the collector's counts are final.
         let (upload_calls, copy_commands, uploaded_bytes) = {

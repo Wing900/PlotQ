@@ -23,6 +23,7 @@
 //! command buffer stays alive through `wgpu`'s own resource tracking; unlike a
 //! buffer range, a whole-texture swap cannot alias a live slot.
 
+use crate::render::core::diagnostics::validation::ValidationScope;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
@@ -1006,7 +1007,7 @@ pub(crate) fn create_pipeline_sampled(
         bind_group_layouts: &[Some(&mask), Some(&label), Some(&params), Some(&instances)],
         immediate_size: 0,
     });
-    let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let scope = ValidationScope::new(&device);
     let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
         label: Some("PlotQ resident text"),
         layout: Some(&pipeline_layout),
@@ -1042,7 +1043,7 @@ pub(crate) fn create_pipeline_sampled(
         multiview_mask: None,
         cache: None,
     });
-    if let Some(error) = pollster::block_on(scope.pop()) {
+    if let Some(error) = scope.finish() {
         return Err(GpuError::Pipeline {
             message: error.to_string(),
         });

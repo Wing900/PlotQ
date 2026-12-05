@@ -1,7 +1,7 @@
-﻿//! Color, depth and resolve attachments owned by one depth route size.
+//! Color, depth and resolve attachments owned by one depth route size.
 
+use crate::render::core::clock::Duration;
 use std::sync::mpsc;
-use std::time::Duration;
 
 use crate::render::{RenderError, RenderImage};
 /// One size's depth-route attachments.

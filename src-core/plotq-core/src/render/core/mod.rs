@@ -8,6 +8,7 @@
 //! `diagnostics` holds the process-wide resource counters and the explicit
 //! completion-wait helpers.
 
+pub(crate) mod clock;
 pub mod diagnostics;
 pub mod memory;
 pub mod target;

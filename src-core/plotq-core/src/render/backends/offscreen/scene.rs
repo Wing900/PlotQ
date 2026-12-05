@@ -3,8 +3,8 @@ use crate::render::backends::offscreen::depth::{
     DepthRoute, check_slots, check_support, encoded_clear,
 };
 use crate::render::backends::{scene, upload_recovery};
+use crate::render::core::clock::Instant;
 use crate::render::{DrawCpuStages, OffscreenRenderer, RenderError, SceneFrame, SceneReport};
-use std::time::Instant;
 
 #[cfg(feature = "gpu-text")]
 use crate::render::primitives::text::{
@@ -240,7 +240,7 @@ impl OffscreenRenderer {
         self.last_depth_report = Some(depth.clone());
         self.last_draw_cpu = Some(DrawCpuStages {
             pack: pack + encode,
-            write: std::time::Duration::ZERO,
+            write: crate::render::core::clock::Duration::ZERO,
             submit,
         });
         #[cfg(feature = "gpu-text")]

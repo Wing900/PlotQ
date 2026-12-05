@@ -53,10 +53,9 @@ impl Listeners {
 
     fn detach(&self) {
         for (name, closure) in self.entries.borrow_mut().drain(..) {
-            let _ = self.target.remove_event_listener_with_callback(
-                name,
-                closure.as_ref().unchecked_ref(),
-            );
+            let _ = self
+                .target
+                .remove_event_listener_with_callback(name, closure.as_ref().unchecked_ref());
         }
     }
 }
@@ -115,6 +114,9 @@ where
     fn on_frame(&mut self, now_ms: f64) -> Result<(), Error> {
         if self.disposed {
             return Err(Error::input("browser runtime is disposed"));
+        }
+        if let Some(reason) = self.output.renderer.web_failure() {
+            return Err(self.fail(Error::backend(reason)));
         }
         if let Some(reason) = &self.failure {
             return Err(Error::backend(reason.clone()));
@@ -264,6 +266,11 @@ fn attach_input(
         };
         let mut state = move_input.borrow_mut();
         if let Some(point) = position(&event.into()) {
+            if let Some(previous) = state.cursor {
+                for axis in 0..2 {
+                    state.motion[axis] += point[axis] - previous[axis];
+                }
+            }
             state.cursor = Some(point);
         }
     });
@@ -309,6 +316,7 @@ fn attach_input(
         let Ok(event) = event.dyn_into::<web_sys::WheelEvent>() else {
             return;
         };
+        event.prevent_default();
         let mut state = wheel_input.borrow_mut();
         state.wheel += f64::from(event.delta_y()) / 40.;
     });
@@ -374,14 +382,12 @@ impl App {
             let [width, height] = canvas_pixels(&canvas);
             let dpr = device_pixel_ratio();
             // Browser initialisation is asynchronous; nothing waits or blocks.
-            let (renderer, surface) =
-                OffscreenRenderer::open_web_canvas(RendererConfig::new(
-                    width,
-                    height,
-                    app.background.0,
-                ), &canvas)
-                .await
-                .map_err(Error::backend)?;
+            let (renderer, surface) = OffscreenRenderer::open_web_canvas(
+                RendererConfig::new(width, height, app.background.0),
+                &canvas,
+            )
+            .await
+            .map_err(Error::backend)?;
             let service = crate::fonts::web_service(&app.fonts)?;
             let mut scene = Scene::new()?;
             let state = setup(&mut InitCtx { scene: &mut scene })?;

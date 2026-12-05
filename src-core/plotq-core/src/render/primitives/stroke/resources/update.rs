@@ -33,7 +33,7 @@ impl LineResources {
         }
         let resident_revision = self.resident_data_revision;
         #[cfg(feature = "experimental-depth")]
-        let scan_at = std::time::Instant::now();
+        let scan_at = crate::render::core::clock::Instant::now();
         let outcome = self.preparer.prepare(line, view)?;
         #[cfg(feature = "experimental-depth")]
         let scan_time = scan_at.elapsed();

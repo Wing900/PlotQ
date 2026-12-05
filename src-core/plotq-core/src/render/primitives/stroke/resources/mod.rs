@@ -110,7 +110,7 @@ pub(crate) struct LineUpdate {
     /// line. The frame probe subtracts it from the per-line total to split the
     /// data scan from the resource bookkeeping.
     #[cfg(feature = "experimental-depth")]
-    pub(crate) prepare_scan: std::time::Duration,
+    pub(crate) prepare_scan: crate::render::core::clock::Duration,
 }
 
 /// A prepared line whose per-artist writes are still unrecorded.

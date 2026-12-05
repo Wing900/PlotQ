@@ -1,3 +1,4 @@
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::solve::camera3d::{Camera3d, Camera3dRequest, Projection3d};
 use wgpu::util::DeviceExt;
 
@@ -27,7 +28,7 @@ impl ResidentMesh {
         samples: u32,
         format: wgpu::TextureFormat,
     ) -> Result<wgpu::RenderPipeline, String> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ mesh 3D"),
             source: wgpu::ShaderSource::Wgsl(
@@ -72,7 +73,7 @@ impl ResidentMesh {
             multiview_mask: None,
             cache: None,
         });
-        match pollster::block_on(scope.pop()) {
+        match scope.finish() {
             Some(e) => Err(e.to_string()),
             None => Ok(pipeline),
         }

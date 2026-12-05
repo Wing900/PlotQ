@@ -18,7 +18,7 @@ mod resident_text;
 #[cfg(all(feature = "gpu-text", feature = "test-hooks"))]
 mod text_acceptance;
 
-use std::time::{Duration, Instant};
+use crate::render::core::clock::{Duration, Instant};
 
 use crate::draw::frame::FrameSlot;
 use crate::model::LineId;

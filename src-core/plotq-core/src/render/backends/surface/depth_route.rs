@@ -16,11 +16,11 @@ use crate::render::backends::offscreen::depth::{
     DepthFrameReport, DepthPresent, DepthRoute, DepthUnsupported, check_slots, check_support,
     encoded_clear,
 };
+use crate::render::core::clock::Instant;
 use crate::render::primitives::stroke::{
     CurveRenderRequest, LineInstancing, LineRenderRequest, LineTargetInfo,
 };
 use crate::render::{PresentOutcome, RenderError, SurfaceRenderer};
-use std::time::Instant;
 
 #[cfg(feature = "gpu-text")]
 use crate::render::backends::ordered_text;

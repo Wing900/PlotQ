@@ -7,6 +7,7 @@
 
 use super::error::ImageError;
 use super::request::{DataPath, ImageRequest, Origin};
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Shader-visible params, 64 bytes, written verbatim into the uniform.
 #[repr(C)]
@@ -278,7 +279,7 @@ fn create_pipeline_inner(
     sample_count: u32,
     fragment: &str,
 ) -> Result<wgpu::RenderPipeline, ImageError> {
-    let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+    let scope = ValidationScope::new(&device);
     let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
         label: Some("PlotQ image shader"),
         source: wgpu::ShaderSource::Wgsl(include_str!("image.wgsl").into()),
@@ -327,7 +328,7 @@ fn create_pipeline_inner(
         multiview_mask: None,
         cache: None,
     });
-    if let Some(error) = pollster::block_on(scope.pop()) {
+    if let Some(error) = scope.finish() {
         return Err(ImageError::Pipeline(error.to_string()));
     }
     Ok(pipeline)

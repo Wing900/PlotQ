@@ -1,5 +1,6 @@
 //! Depthless display-space rectangles for ordinary sRGB attachments.
 //! No target, encoder, queue, submission, user identity or point algorithm.
+use crate::render::core::diagnostics::validation::ValidationScope;
 use std::fmt;
 use wgpu::util::DeviceExt;
 
@@ -94,7 +95,7 @@ impl RectRenderer {
         format: wgpu::TextureFormat,
         sample_count: u32,
     ) -> Result<Self, RectError> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ depthless rectangle"),
             source: wgpu::ShaderSource::Wgsl(
@@ -145,7 +146,7 @@ impl RectRenderer {
             multiview_mask: None,
             cache: None,
         });
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(RectError::Pipeline(error.to_string()));
         }
         Ok(Self {

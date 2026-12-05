@@ -1,7 +1,5 @@
-use std::{
-    sync::mpsc,
-    time::{Duration, Instant},
-};
+use crate::render::core::clock::{Duration, Instant};
+use std::sync::mpsc;
 
 use super::DrawCpuStages;
 use crate::render::backends::readback::ReadbackTiming;

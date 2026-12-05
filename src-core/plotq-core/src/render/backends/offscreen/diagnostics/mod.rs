@@ -1,15 +1,10 @@
-use std::{
-    sync::{
-        Arc,
-        atomic::{AtomicBool, Ordering},
-    },
-    time::{Duration, Instant},
+use crate::render::core::clock::{Duration, Instant};
+use std::sync::{
+    Arc,
+    atomic::{AtomicBool, Ordering},
 };
 #[cfg(not(target_arch = "wasm32"))]
-use std::sync::{
-    Mutex,
-    atomic::AtomicU64,
-};
+use std::sync::{Mutex, atomic::AtomicU64};
 
 use super::{OffscreenRenderer, RenderError};
 

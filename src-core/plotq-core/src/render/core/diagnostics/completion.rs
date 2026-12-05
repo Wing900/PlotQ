@@ -1,6 +1,6 @@
 //! Explicit completion waits, shared by target diagnostics. Never used by draw.
 use crate::render::RenderError;
-use std::time::Duration;
+use crate::render::core::clock::Duration;
 
 pub(crate) fn wait_for_completion(
     device: &wgpu::Device,

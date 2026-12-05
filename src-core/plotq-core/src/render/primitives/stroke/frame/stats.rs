@@ -1,7 +1,7 @@
 //! Prepare, compute and encode observations for one stroke frame.
 
 #[cfg(feature = "experimental-depth")]
-use std::time::Duration;
+use crate::render::core::clock::Duration;
 
 /// Observation-only split of one prepare call.
 ///

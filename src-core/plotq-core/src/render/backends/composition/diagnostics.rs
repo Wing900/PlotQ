@@ -1,9 +1,9 @@
 //! Explicit profiling endpoint. Normal draw never waits, stamps or reads queries.
 use super::CompositionResources;
 use crate::render::chart::figure::{FigureFrame, FigureFrameReceipt};
+use crate::render::core::clock::{Duration, Instant};
 use crate::render::{OffscreenRenderer, RenderError};
 use crate::text::TextService;
-use std::time::{Duration, Instant};
 
 /// Separate endpoints; the wait includes GPU work and must not be added to it.
 #[derive(Clone, Copy, Debug)]

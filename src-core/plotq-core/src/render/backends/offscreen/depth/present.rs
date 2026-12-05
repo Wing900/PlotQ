@@ -18,6 +18,7 @@
 //! see `crate::render::output`.
 
 use crate::render::RenderError;
+use crate::render::core::diagnostics::validation::ValidationScope;
 
 /// Whether the bridge forwards the stored alpha or forces it opaque.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -91,7 +92,7 @@ impl DepthPresent {
         surface_format: wgpu::TextureFormat,
         alpha: PresentAlpha,
     ) -> Result<Self, RenderError> {
-        let error_scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let error_scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ depth present WGSL"),
             source: wgpu::ShaderSource::Wgsl(include_str!("depth_present.wgsl").into()),
@@ -148,7 +149,7 @@ impl DepthPresent {
             multiview_mask: None,
             cache: None,
         });
-        if let Some(error) = pollster::block_on(error_scope.pop()) {
+        if let Some(error) = error_scope.finish() {
             return Err(RenderError::DeviceRequest(format!(
                 "depth present pipeline: {error}"
             )));

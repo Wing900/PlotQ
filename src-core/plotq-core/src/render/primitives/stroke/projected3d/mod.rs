@@ -6,6 +6,7 @@ use super::{
     resources::{LineUniformInput, LineUniforms},
     round_geometry::arc_segments_for_half_width,
 };
+use crate::render::core::diagnostics::validation::ValidationScope;
 use crate::render::projection3d::{EDGE_BYTES, ResidentSegments};
 use wgpu::util::DeviceExt;
 
@@ -44,7 +45,7 @@ impl Stroke3dPipeline {
         format: wgpu::TextureFormat,
         sample_count: u32,
     ) -> Result<Self, LineError> {
-        let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
+        let scope = ValidationScope::new(&device);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ projected stroke compaction"),
             source: wgpu::ShaderSource::Wgsl(include_str!("compact.wgsl").into()),
@@ -93,7 +94,7 @@ impl Stroke3dPipeline {
                 cache: None,
             })
         };
-        if let Some(error) = pollster::block_on(scope.pop()) {
+        if let Some(error) = scope.finish() {
             return Err(LineError::Pipeline(error.to_string()));
         }
         Ok(Self {

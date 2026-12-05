@@ -28,6 +28,7 @@ pub trait WebRuntimeControl {
 
 /// Additive canvas entry for App; existing native run/offscreen APIs remain.
 pub trait WebAppExt: Sized {
+    /// Initialize the shared renderer asynchronously on a browser-owned canvas.
     fn run_on_canvas<S: 'static, I, U>(
         self,
         canvas: web_sys::HtmlCanvasElement,
