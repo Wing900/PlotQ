@@ -42,6 +42,7 @@ Rust API 已统一为 `plotq`，内核为 `plotq-core`，Python 命名空间为 
 - [Rust 内核导航](src-core/README.md) 与 [文档索引](docs/README.md)。
 - [按需编译与多平台](docs/plotq-distribution-plan.md)。
 - [持续优化绘制性能与算法](docs/plotq-performance-plan.md)。
+- [运行时 TeX 公式与文字混排计划](docs/plotq-math-text-plan.md)：可选能力、统一 Text 对象与模块解耦，尚未实施。
 - [项目改名计划与保存点](docs/plotq-rename-plan.md)。
 
 ## Matplotlib 兼容路径与历史证据

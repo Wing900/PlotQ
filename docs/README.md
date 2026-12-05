@@ -11,6 +11,7 @@
 | 持续提速、底层算法与性能衡量 | [绘制性能开发方向](plotq-performance-plan.md) |
 | 如何逐帧导出视频、编码参数 | [视频使用与构建说明](plotq-video.md) |
 | 视频最初的实施约定 | [视频计划](plotq-video-plan.md) |
+| 运行时 TeX 公式、文字混排与解耦设计 | [公式与混排计划](plotq-math-text-plan.md) |
 | 新增五类原语验证了什么 | [原语验收](../reports/gx-app-primitives-acceptance.md) |
 | 视频样片、耗时与未覆盖项 | [视频验收](../reports/gx-video-acceptance.md) |
 | 视频导出三轮测量与耗时分解 | [视频性能测量](../reports/plotq-video-performance.md) |

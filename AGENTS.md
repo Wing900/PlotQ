@@ -59,3 +59,8 @@ README 记录 Matplotlib-GX 来历及对 John Hunter 和贡献者的敬意。改
 `before-plotq-rename-20261204`；本轮先更新品牌文档，技术标识迁移见
 `docs/plotq-rename-plan.md`。用户随后明确要求完整改名，Rust API 为 `plotq`，内核为
 `plotq-core`，Python 命名空间为 `plotq`；目录与构建脚本同步迁移。
+
+用户 2026-12-05 确定采用运行时 TeX 数学公式与文字混排，要求可解耦，先编写
+`docs/plotq-math-text-plan.md`。对外沿用同一种 Text 对象与 add_text/set_text；
+数学排版属于可选底层模块，胶水复用现有 Renderer、资源与生命周期。
+本轮只写计划，不启动实现、测试、基准或演示；高频数值的局部重排尚未纳入首版承诺。
